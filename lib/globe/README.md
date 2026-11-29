@@ -16,7 +16,7 @@ This server forbids the browser to keep any file, so a reload always shows the g
 
 The page loads three.js r159 from the jsDelivr CDN, so the first load needs an internet connection. It needs a browser with WebGL 2.
 
-Drag to orbit the camera and scroll to zoom. The buttons at the bottom left, above the imagery credit, are the globe's controls:
+Drag to orbit the camera and scroll to zoom. The buttons at the bottom left are the globe's controls:
 
 | Button | Each press | Starts at |
 | --- | --- | --- |
@@ -159,7 +159,7 @@ The script downloads about 40 MB of source maps into the system temp directory o
 
 ## Sources
 
-All imagery is from NASA's Earth Observatory and is in the public domain.
+All imagery is from NASA's Earth Observatory and is in the public domain. The globe shows no credit over itself; this section and the README of each Implementation credit the imagery, as NASA Blue Marble and Earth at Night.
 
 - Day colour: Blue Marble Next Generation with topography and bathymetry, August 2004.
 - Night lights: Earth at Night 2012.

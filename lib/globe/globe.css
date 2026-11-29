@@ -39,7 +39,7 @@
   pointer-events: none;
 }
 
-/* The controls sit at the bottom left, above the imagery credit. */
+/* The controls sit at the bottom left. The imagery is credited in README.md, not over the globe. */
 .globe-hud {
   position: absolute;
   left: 16px;
@@ -100,11 +100,4 @@
 .globe-readout {
   min-width: 64px;
   border-color: transparent;
-}
-
-.globe-credit {
-  margin: 0;
-  font: 13px/1.4 var(--font-body, system-ui, sans-serif);
-  color: var(--text-muted, #9c978a);
-  pointer-events: none;
 }

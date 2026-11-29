@@ -43,5 +43,5 @@ export interface GlobeHandle {
   dispose(): void
 }
 
-/** Fills `container`, which sets the globe's size, with the globe, its controls, its imagery credit, and its messages. */
+/** Fills `container`, which sets the globe's size, with the globe, its controls, and its messages. */
 export function mountGlobe(container: HTMLElement, options?: GlobeOptions): GlobeHandle
