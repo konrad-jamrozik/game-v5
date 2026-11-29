@@ -44,7 +44,7 @@ The work the Agency discovers and undertakes. [Investigations](investigations.md
 | Investigation | One effort by a team of Agents to investigate one Lead, from its start until it concludes. | Attempt. Attempts to execute commands or undertake Missions remain distinct. |
 | Mission site | A place where Enemies of one Faction are present for a limited time, and to which the Agency can deploy one team of Agents. | Open Mission; available Mission; pending Mission, for which say Active Mission site; Mission template, for which say MissionSiteArchetype; expiry, for which say expiration; expiry, for which say expiration |
 | Initiative Mission site | A Mission site the Agency found by completing an Investigation of a Lead. | Offensive mission |
-| Response Mission site | A Mission site created by a Faction operation occurrence, where the Agency can stop that operation. | Defensive mission |
+| Response Mission site | A Mission site created by a Faction operation occurrence, or by game data at a fixed turn number, where the Agency can stop a Faction's operation. | Defensive mission |
 | Mission | One deployment of a team of Agents to one Mission site, together with its outcome. | Mission deployment; deployment, as a thing; Mission definition, for which say MissionArchetype. Deployment as the ordinary act of deploying remains valid. |
 | Initiative Mission | A Mission at an Initiative Mission site. |  |
 | Response Mission | A Mission at a Response Mission site. |  |
@@ -103,14 +103,14 @@ Each game concept has the following modeling role and multiplicity.
 | Agency | [Campaign instance](../foundation/core-concepts.md#campaign-instances) [Type](../foundation/core-concepts.md#data-modeling) | [Exactly one](#agency-per-campaign) | [Economy and Upgrades](economy-and-upgrades.md) |
 | Agent | Campaign instance Type | Any number; the roster is [limited](economy-and-upgrades.md#agency-caps) | [Agents](agents-spec.md) |
 | Investigation | Campaign instance Type | Any number; [at most one Active Investigation per Lead](investigations.md#one-active-investigation-per-lead) | [Investigations](investigations.md) |
-| Mission site | Campaign instance Type | Any number; [none](#initial-campaign-state) in the initial [Campaign state](../foundation/core-concepts.md#campaign-and-session); [exactly one Response Mission site](#how-concepts-relate) per Faction operation occurrence | [Missions](missions.md) |
+| Mission site | Campaign instance Type | Any number; [none](#initial-campaign-state) in the initial [Campaign state](../foundation/core-concepts.md#campaign-and-session); [exactly one Response Mission site](#how-concepts-relate) per Faction operation occurrence, and one for each that game data creates at a fixed turn number | [Missions](missions.md) |
 | Mission | Campaign instance Type | Any number; [at most one](#how-concepts-relate) per Mission site | [Missions](missions.md) |
 | Enemy | Campaign instance Type | Any number, each [belonging to exactly one](#how-concepts-relate) Mission site | [Combat](combat.md) |
 | Faction | Campaign instance Type | [Exactly one](#initial-campaign-state) per FactionArchetype supplied by the [Game build](../foundation/core-concepts.md#game-build-and-content) | [Factions](factions.md) |
 | Combatant Role Type | [Role Type](../foundation/campaign-instances.md#glossary) adopted by Agent and Enemy; not a Campaign instance Type | No Campaign instances | [Combatant Role Type](agents-spec.md#combatant-role-type) in Agents |
 | Lead | GDR serving the Referenced [GDR](../foundation/core-concepts.md#game-build-and-content) and Key for campaign facts [purposes](../foundation/game-data-records.md#purposes-of-gdrs) | Not a Campaign instance | [Leads and Progression](leads-and-progression.md) |
 | Combat report | Part of the Turn report of the Advance turn in which its Combat was fought; not a Campaign instance and not part of any Mission | Exactly one per fought Combat, so at most one per Mission | [Combat report](combat.md#combat-report) in Combat |
-| Faction operation occurrence | Values in the [Constants](../foundation/core-concepts.md#campaign-instances) of the Response Mission site it creates, whose [Instance ID](../foundation/campaign-instances.md#glossary) identifies it; not a Campaign instance | Exactly one per Response Mission site | [Faction operation occurrence generation](factions.md#faction-operation-occurrence-generation) in Factions |
+| Faction operation occurrence | Values in the [Constants](../foundation/core-concepts.md#campaign-instances) of the Response Mission site it creates, whose [Instance ID](../foundation/campaign-instances.md#glossary) identifies it; not a Campaign instance | Exactly one per Response Mission site that game data did not create at a fixed turn number | [Faction operation occurrence generation](factions.md#faction-operation-occurrence-generation) in Factions |
 | Weapon GDRs | GDRs | Not Campaign instances | [Weapon](combat.md#weapon) in Combat |
 | Armor GDRs | GDRs | Not Campaign instances | [Armor](combat.md#armor) in Combat |
 | AmmoType GDRs | GDRs | Not Campaign instances | [AmmoType](combat.md#ammotype) in Combat |
@@ -137,7 +137,7 @@ flowchart TD
     Participation -->|records past| Investigations
     Participation -->|records past| Missions
     MissionSites -->|each owns| Enemies["Enemies"]
-    MissionSites -->|each retains| Origin["Investigation origin or Faction operation occurrence origin"]
+    MissionSites -->|each retains| Origin["Investigation origin, Faction operation occurrence origin, or origin in game data"]
     Missions -->|each takes place at one| MissionSites
     Missions -->|each holds| Team["Current team"]
     CampaignState -->|Turn report holds one per Combat fought in the latest Advance turn| Result["Combat reports"]
@@ -157,7 +157,7 @@ Campaign instances reference each other as follows. Every row holds in every [Wo
 | Investigation | The Lead GDR it investigates | Exactly one | Immutable reference |
 | Mission site | The Faction it targets | Exactly one | Immutable reference |
 | Initiative Mission site | Its origin: the Investigation whose completion created it | Exactly one | Immutable reference |
-| Response Mission site | Its origin: the Faction operation occurrence that created it, which identifies the initiating Faction | Exactly one; each Faction operation occurrence creates exactly one Response Mission site | Immutable reference |
+| Response Mission site | Its origin: the Faction operation occurrence that created it, which identifies the initiating Faction, or, for one that game data creates at a fixed turn number, the GDR that creates it | Exactly one; each Faction operation occurrence creates exactly one Response Mission site | Immutable reference |
 | Mission | The Mission site at which it takes place | Exactly one; a Mission site has at most one Mission | Immutable reference |
 | Enemy | The Mission site at which it is present | Exactly one | Immutable reference |
 

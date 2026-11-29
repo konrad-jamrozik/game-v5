@@ -1,0 +1,5 @@
+id: red_dawn_first_recruitment_push
+type: ScheduledMissionSite
+turn: 3
+faction: red_dawn
+mission_site_archetype: foil_recruitment_push

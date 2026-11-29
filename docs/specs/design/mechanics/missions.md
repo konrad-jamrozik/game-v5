@@ -10,7 +10,7 @@
 
 # Overview
 
-Missions are where the [Agency](domain-model.md#agency-and-agents) confronts a [Faction](domain-model.md#factions) directly. Some it seeks out: an Initiative [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) comes from a completed [Investigation](domain-model.md#leads-investigations-mission-sites-and-missions). Others are forced on it: a [Response Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) comes from a [Faction operation occurrence](domain-model.md#factions), and ignoring one has a price.
+Missions are where the [Agency](domain-model.md#agency-and-agents) confronts a [Faction](domain-model.md#factions) directly. Some it seeks out: an Initiative [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) comes from a completed [Investigation](domain-model.md#leads-investigations-mission-sites-and-missions). Others are forced on it: a [Response Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) comes from a [Faction operation occurrence](domain-model.md#factions), or at a turn number the story sets, and ignoring one has a price.
 
 A Mission site is an opportunity that does not wait. It stays Active for a number of Advance turns, and the player may deploy one team of Agents to it, only once, which immediately creates its one [Mission](domain-model.md#leads-investigations-mission-sites-and-missions). The Mission's [Combat](domain-model.md#combat) is fought in the next Advance turn: the Mission is Won when the [Combat outcome](combat.md#combat-rounds-and-results) is Won, and Lost otherwise. What follows depends on the kind of Mission site. A Won [Initiative Mission](domain-model.md#leads-investigations-mission-sites-and-missions) rewards the Agency and can eliminate its target Faction. A Lost [Response Mission](domain-model.md#leads-investigations-mission-sites-and-missions), like an Expired Response Mission site, raises [Panic](domain-model.md#campaign-standing) and changes funding.
 
@@ -25,11 +25,13 @@ Missions builds on [Factions](./factions.md): Factions says when a Faction opera
 | Health-adjusted base skill | Of an [Enemy](domain-model.md#combat) at the end of a [Combat](domain-model.md#combat): its [base skill](agents-spec.md#combatant-attributes) times its [current health](agents-spec.md#combatant-attributes) divided by its [effective max health](agents-spec.md#combatant-attributes). Its [exhaustion](agents-spec.md#combatant-attributes) and [effective skill](agents-spec.md#combatant-attributes) do not count. |
 | Loss severity | Of a Lost [Mission](domain-model.md#leads-investigations-mission-sites-and-missions): how much of its Enemies' strength still stands when its [Combat ends](combat.md#combat-rounds-and-results), i.e. the sum of the Health-adjusted base skill of its Enemies that the Combat ended [able to fight](combat.md#combatant-condition-in-a-combat), divided by the sum of the base skill of all its Enemies. It is above 0 and at most 1. |
 | Capable for deployment | Of an [Agent](domain-model.md#agency-and-agents): not meeting the [incapacitation condition](combat.md#incapacitation-condition) of [Combat](domain-model.md#combat) with its current values, so that it would not be [Incapacitated](combat.md#combatant-condition-in-a-combat) as soon as it is deployed. |
+| Scheduled Mission site | A [Response Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) that a ScheduledMissionSite creates at a fixed turn number, rather than a [Faction operation occurrence](domain-model.md#factions), so that the story can bring a [Faction](domain-model.md#factions)'s operation at a set moment of every [Campaign](../foundation/core-concepts.md#campaign-and-session). |
+| Scheduled origin | The origin of a Scheduled Mission site: an Immutable reference to its ScheduledMissionSite and an Immutable reference to the FactionOperationLevel whose `level` is the `operation_level` of its MissionSiteArchetype. |
 | Deployable Agent | A [Serving](agents-spec.md#agent-statuses) Agent that is [In base](agents-spec.md#agent-statuses), [can take orders](agents-spec.md#agents-that-can-take-orders), and is Capable for deployment, i.e. one [At assignment](domain-model.md#agency-and-agents) on a [Base Assignment](agents-spec.md#assignments) that [`deployAgents` accepts](#deploying-agents) while the [Transport cap](economy-and-upgrades.md#glossary) has a place left. A [Recovering](agents-spec.md#agent-statuses) Agent is In base but cannot take orders, so it is never a Deployable Agent. |
 
 # Mission GDRs
 
-A Mission site has a MissionSiteArchetype and a [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) a MissionArchetype as its [Archetype](../foundation/core-concepts.md#campaign-instances); both are [Game Data Record](../foundation/core-concepts.md#game-build-and-content) (GDR) [Types](../foundation/core-concepts.md#data-modeling). Two properties of the FactionOperationLevel Type give the Consequences of a [Response Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) and its Mission.
+A Mission site has a MissionSiteArchetype and a [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) a MissionArchetype as its [Archetype](../foundation/core-concepts.md#campaign-instances); both are [Game Data Record](../foundation/core-concepts.md#game-build-and-content) (GDR) [Types](../foundation/core-concepts.md#data-modeling). A third GDR Type, the ScheduledMissionSite, creates a Scheduled Mission site. Two properties of the FactionOperationLevel Type give the Consequences of a [Response Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) and its Mission.
 
 ## MissionSiteArchetype
 
@@ -54,6 +56,16 @@ Every Mission has the one MissionArchetype as its Archetype. None of the [Game r
 | -------- | ---------------------------------------- | --------------------------------------------------------- |
 | `name`   | The display name of the kind of Mission. | [Player-visible information](#player-visible-information) |
 
+## ScheduledMissionSite
+
+A ScheduledMissionSite describes one Scheduled Mission site that every Campaign meets at the same turn number. No two ScheduledMissionSites share both a `turn` and a `faction`.
+
+| Property | Meaning | Read by |
+| --- | --- | --- |
+| `turn` | The turn number of the first [Turn](../foundation/engine-contract.md#player-actions-and-turns) in which the Scheduled Mission site is Active, a whole number of at least 2. | [Scheduled Mission site creation](#scheduled-mission-site-creation) |
+| `faction` | The identifier of the [FactionArchetype](factions.md#factionarchetype) whose Faction is the initiating Faction and the target Faction. | Scheduled Mission site creation |
+| `mission_site_archetype` | The identifier of a MissionSiteArchetype whose `kind` is `response`. | Scheduled Mission site creation |
+
 ## FactionOperationLevel properties used by Missions
 
 Two Effect lists of the [FactionOperationLevel](factions.md#factionoperationlevel) in a Response Mission site's origin are the [Consequences](#consequences) of that Mission site and its Mission. Each may hold one Effect of each of the Effect kinds its row names.
@@ -74,7 +86,7 @@ A Mission site is a Campaign instance whose Archetype is a MissionSiteArchetype.
 | Property | Part | Value |
 | --- | --- | --- |
 | Kind | Constants | Initiative or Response, as the `kind` of its MissionSiteArchetype says. |
-| Origin | Constants | For an Initiative Mission site, an Immutable reference to the [Investigation](domain-model.md#leads-investigations-mission-sites-and-missions) whose completion created it. For a Response Mission site, its Faction operation occurrence: an Immutable reference to the initiating Faction and an Immutable reference to the FactionOperationLevel of the occurrence. |
+| Origin | Constants | For an Initiative Mission site, an Immutable reference to the [Investigation](domain-model.md#leads-investigations-mission-sites-and-missions) whose completion created it. For a Scheduled Mission site, its Scheduled origin. For any other Response Mission site, its Faction operation occurrence: an Immutable reference to the initiating Faction and an Immutable reference to the FactionOperationLevel of the occurrence. |
 | Target Faction | Constants | An Immutable reference to the Faction whose Enemies are present at the Mission site. |
 | Turn created | Constants | The turn number of the [Turn](../foundation/engine-contract.md#player-actions-and-turns) whose Advance turn created the Mission site. |
 | Creation [Combat rating](combat.md#combatant-condition-in-a-combat) | Constants | The [Combat rating](combat.md#combat-rating) of its Enemies taken as one side when the Mission site was created, so that how strong it was stays known after a Combat has changed its Enemies. |
@@ -92,10 +104,11 @@ In every [World state](../foundation/engine-contract.md#player-actions-and-turns
 
 # Mission site creation
 
-A Mission site comes into existence only during an Advance turn, on one of two occasions; the [initial Campaign state](domain-model.md#initial-campaign-state) contains none.
+A Mission site comes into existence only during an Advance turn, on one of three occasions; the [initial Campaign state](domain-model.md#initial-campaign-state) contains none.
 
 1. **From a completed Investigation:** the [completion effect](leads-and-progression.md#completion-effect) of a [Lead](domain-model.md#leads-investigations-mission-sites-and-missions) applies an Effect of the kind [`create_mission_site`](#mission-site-effect-kind). The Mission site is an Initiative Mission site, with the origin Investigation and the target Faction that the completion effect supplies.
 2. **From a Faction operation occurrence:** each [Faction operation occurrence](factions.md#faction-operation-occurrence-generation) creates one Response Mission site. Its MissionSiteArchetype is the value of the occurrence's [MissionSiteArchetype selection](#missionsitearchetype-selection) outcome, its origin is the occurrence, and its target Faction is the initiating Faction.
+3. **From a ScheduledMissionSite:** a ScheduledMissionSite creates one Scheduled Mission site, as [Scheduled Mission site creation](#scheduled-mission-site-creation) states.
 
 A new Mission site is Active, its Turns until expiration is the `expires_in_turns` of its MissionSiteArchetype, and its Enemies are [created with it](#enemy-creation).
 
@@ -109,6 +122,21 @@ The [Effect kind](../foundation/effect-lists.md#effect-kinds) `create_mission_si
 - **Change:** applying one Effect creates one Initiative Mission site of the MissionSiteArchetype the value names, in the [Turn advancement step](domain-model.md#turn-advancement-steps) that applies the Effect.
 - **Supplied inputs:** the origin Investigation and the target Faction, which the rule that applies the Effect supplies.
 - **Combined result:** several Effects applied in one Turn advancement step each create their own Mission site.
+
+## Scheduled Mission site creation
+
+A Scheduled Mission site brings a Faction's operation at the turn number the game data sets, alongside the Faction's own operations and without changing them.
+
+In the [Faction activity](factions.md#faction-activity) step of the Advance turn that ends the Turn whose turn number is one less than a ScheduledMissionSite's `turn`, the ScheduledMissionSite creates one Scheduled Mission site, after every Response Mission site of the step's Faction operation occurrences. Its MissionSiteArchetype is the one its `mission_site_archetype` names, its origin is its Scheduled origin, and its target Faction is the Faction of its `faction`. Nothing is created when that Faction is Eliminated when the step begins. Several ScheduledMissionSites of one Advance turn create their Mission sites in their authored order.
+
+A Scheduled Mission site is not a Faction operation occurrence, so it leaves Faction activity as it would be without it:
+
+1. It changes neither countdown of any Faction.
+2. It has no random outcome.
+3. It is not the previous operation of its Faction in [MissionSiteArchetype selection](#missionsitearchetype-selection).
+4. It is not an earlier occurrence in [Operation level spacing](factions.md#operation-level-spacing).
+
+E.g., a ScheduledMissionSite with a `turn` of 3 creates its Mission site in the Advance turn that ends Turn 2, and with an `expires_in_turns` of 1 the Player can deploy to it only in Turn 3.
 
 ## MissionSiteArchetype selection
 
@@ -290,7 +318,7 @@ E.g., a Mission site created in the Advance turn that ends Turn 4, with an `expi
 
 What a final state changes depends on the kind of the Mission site: an Initiative Mission site only rewards a win, while a Response Mission site rewards a win and punishes a loss and neglect alike.
 
-"The operation level" in the table is the FactionOperationLevel in the Response Mission site's origin.
+"The operation level" in the table is the FactionOperationLevel in the Response Mission site's origin, whether a Faction operation occurrence or a Scheduled origin.
 
 | Final state | Initiative | Response |
 | --- | --- | --- |
@@ -330,7 +358,7 @@ The [History entry](../foundation/world-history.md#glossary) of the Turn the Adv
 
 A player decides where to send a team from what stands at a Mission site and what its outcome would change, so nothing about a Mission site or a Mission is hidden except why one cannot exist.
 
-Every value of a Mission site and of a Mission, and every property of a MissionSiteArchetype and of the MissionArchetype, is [Player-visible information](../foundation/engine-contract.md#api-surfaces) from the moment it exists, whatever the lifecycle state. The one exception is the `can_exist_when` of a MissionSiteArchetype: neither it nor whether it or any part of it holds is Player-visible information.
+Every value of a Mission site and of a Mission, and every property of a MissionSiteArchetype and of the MissionArchetype, is [Player-visible information](../foundation/engine-contract.md#api-surfaces) from the moment it exists, whatever the lifecycle state. The exceptions are the `can_exist_when` of a MissionSiteArchetype, of which neither it nor whether it or any part of it holds is Player-visible information, and every ScheduledMissionSite, which is not Player-visible information until its Scheduled Mission site exists.
 
 A MissionSiteArchetype also has a Derived value that is Player-visible information, so that a player or an [Autopilot AI](../foundation/engine-contract.md#principals-and-access) can weigh a Mission site before one exists: the [Combat rating](combat.md#combat-rating) of its Enemies, i.e. the Creation Combat rating that [Mission site creation](#mission-site-creation) gives every Mission site of that MissionSiteArchetype. It is never rated another way, e.g. by summing the Enemies' skill.
 

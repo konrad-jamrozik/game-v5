@@ -73,6 +73,8 @@ The three Factions share every MissionSiteArchetype, and each supplies only its 
 
 Only a Terminate Lead makes a Faction Eliminated: no `on_win` of a MissionSiteArchetype holds an `eliminate_faction` [Effect](../foundation/effect-lists.md#glossary).
 
+One ScheduledMissionSite opens every Campaign with a Foil recruitment push of Red Dawn that is Active in [Turn](../foundation/engine-contract.md#player-actions-and-turns) 3, so that the Player meets a [Response Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) early and on a known Turn, before Red Dawn's first [Faction operation occurrence](../mechanics/domain-model.md#factions) can come.
+
 ## Combat GDRs
 
 The EnemyArchetypes form a ladder, and each tier of the Victory path brings its next rungs into play. Among the rank and file, a soldier roughly matches a newly hired [Agent](../mechanics/domain-model.md#agency-and-agents), the initiate and the operative are weaker, and an elite is about twice as skilled as a soldier. Each has an officer: the handler leads initiates and operatives, the lieutenant leads soldiers, and the commander leads elites. Above them stand the high commander and the cult leader, who leads a Faction and is met only at its headquarters.
@@ -104,7 +106,7 @@ The GDRs are authored in YAML files under the `content/` directory at the reposi
 | `content/economy-and-upgrades/` | [Economy and Upgrades](../mechanics/economy-and-upgrades.md) | `agency_archetypes.yaml`, `economy_parameters.yaml`, `upgrades.yaml` |
 | `content/leads-and-progression/` | [Leads and Progression](../mechanics/leads-and-progression.md) | `leads.yaml` |
 | `content/investigations/` | [Investigations](../mechanics/investigations.md) | `investigation_archetypes.yaml`, `investigation_parameters.yaml` |
-| `content/missions/` | [Missions](../mechanics/missions.md) | `mission_site_archetypes.yaml`, `mission_archetypes.yaml` |
+| `content/missions/` | [Missions](../mechanics/missions.md) | `mission_site_archetypes.yaml`, `mission_archetypes.yaml`, `scheduled_mission_sites.yaml` |
 | `content/combat/` | [Combat](../mechanics/combat.md) | `enemy_archetypes.yaml`, `weapons.yaml`, `armors.yaml`, `ammo_types.yaml`, `combat_parameters.yaml` |
 | `content/equipment/` | [Equipment](../mechanics/equipment.md) | `equipment_parameters.yaml` |
 | `content/agent-recovery/` | [Agent Recovery](../mechanics/agent-recovery.md) | `recovery_parameters.yaml` |
