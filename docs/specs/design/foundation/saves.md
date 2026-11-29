@@ -107,9 +107,10 @@ One further Autosave, and the removal of the Autosaves of abandoned play, belong
 - whether it is an Autosave, and of which kind;
 - the Turn its saved World state belongs to;
 - the number of Player actions that lead from the start of that Turn to its saved World state, not counting Advance turn or any action that was undone; e.g., 0 when no Player action has been committed in that Turn yet;
-- the time it was last written, so that a user interface can tell which Campaign save is the most recent.
+- the time it was last written, so that a user interface can tell which Campaign save is the most recent;
+- whether the Game build [rejects](#game-build-compatibility) it as written by a different Game build, judged from the Game build that wrote it without reading its saved World state.
 
-Listing does not verify that a Campaign save can be loaded: a listed Campaign save may still fail to load.
+Listing does not otherwise verify that a Campaign save can be loaded: a listed Campaign save that the Game build does not reject may still fail to load.
 
 # Deleting Campaign saves
 
