@@ -30,7 +30,7 @@ The Globe devastation controls let the Game designer set the devastation by hand
 
 | Setting | Permitted values | Game build default | Set by |
 | --- | --- | --- | --- |
-| Globe devastation controls shown | On or off | Off | The "Show Globe devastation controls" checkbox of the [developer tools](../gui.md#developer-tools), which [Dev mode](../../foundation/engine-contract.md#principals-and-access) gates. |
+| Globe devastation controls shown | On or off | Off | The "Show Globe devastation controls" checkbox of the [Developer settings](../gui.md#developer-settings), which [Dev mode](../../foundation/engine-contract.md#principals-and-access) on gates. |
 
 While the setting is on and Dev mode is enabled, the controls stand at the top left corner of the Globe stage, drawn as the globe's own controls are, and are hidden while a [Detail view](../gui.md#glossary) covers the Globe stage:
 
@@ -134,7 +134,7 @@ Autopilot is a tool for the Game designer and for testing, not part of playing t
 
 | Setting | Permitted values | Game build default | Set by |
 | --- | --- | --- | --- |
-| Autopilot controls shown | On or off | Off | The "Show Autopilot controls" checkbox of the [developer tools](../gui.md#developer-tools), which Dev mode gates. |
+| Autopilot controls shown | On or off | Off | The "Show Autopilot controls" checkbox of the [Developer settings](../gui.md#developer-settings), which Dev mode on gates. |
 | Autopilot controls expanded | On or off | Off | The toggle of the Autopilot controls. |
 | Autopilot AI | The name of an Autopilot AI, or none | None, which shows the first available Autopilot AI | The Autopilot AI selector of the Autopilot controls. |
 | Autopilot Turns | A whole number of at least 1 | 10 | The Turns field of the Autopilot controls, whenever the Player leaves it holding a permitted value, e.g. 100 stays 100 in every later Session. |
