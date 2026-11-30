@@ -1,17 +1,17 @@
 id: missions_view_artwork
 type: BackgroundArtwork
 detail_view: missions
-image: assets/images/v03ai-nano21-command-center.jpg
+image: assets/images/missions_background.jpg
 opacity_pct: 30
 ---
 id: agents_view_artwork
 type: BackgroundArtwork
 detail_view: agents
-image: assets/images/chatgpt-agents-i2.png
+image: assets/images/agents_background.png
 opacity_pct: 30
 ---
 id: leads_view_artwork
 type: BackgroundArtwork
 detail_view: leads
-image: assets/images/chatgpt-investigation-i3.png
+image: assets/images/leads_background.png
 opacity_pct: 30
