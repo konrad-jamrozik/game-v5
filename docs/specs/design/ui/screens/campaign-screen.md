@@ -30,7 +30,7 @@ The Globe devastation controls let the Game designer set the devastation by hand
 
 | Setting | Permitted values | Game build default | Set by |
 | --- | --- | --- | --- |
-| Globe devastation controls shown | On or off | Off | The "Show Globe devastation controls" checkbox of the [Developer settings](../gui.md#developer-settings), which [Dev mode](../../foundation/engine-contract.md#principals-and-access) on gates. |
+| Globe devastation controls shown | On or off | Off | The "Show Globe devastation controls" checkbox of the [developer tools](../gui.md#developer-tools), which [Dev mode](../../foundation/engine-contract.md#principals-and-access) gates. |
 
 While the setting is on and Dev mode is enabled, the controls stand at the top left corner of the Globe stage, drawn as the globe's own controls are, and are hidden while a [Detail view](../gui.md#glossary) covers the Globe stage:
 
@@ -45,7 +45,7 @@ The Side panel is the Player's way into every [Detail view](../gui.md#glossary) 
 
 1. **[Navigation](#navigation):** a button for every Detail view.
 2. **[Situation panel](situation-panel.md):** it scrolls inside when its content is taller than the room it has.
-3. **Footer:** while [Dev mode](../../foundation/engine-contract.md#principals-and-access) is enabled and [Autopilot](../../foundation/engine-contract.md#autopilot) controls shown is on, the [Autopilot controls](#autopilot-controls); otherwise the Side panel has no footer.
+3. **Footer:** while [Autopilot](../../foundation/engine-contract.md#autopilot) controls shown is on, the [Autopilot controls](#autopilot-controls); otherwise the Side panel has no footer.
 
 ## Navigation
 
@@ -134,7 +134,7 @@ Autopilot is a tool for the Game designer and for testing, not part of playing t
 
 | Setting | Permitted values | Game build default | Set by |
 | --- | --- | --- | --- |
-| Autopilot controls shown | On or off | Off | The "Show Autopilot controls" checkbox of the [Developer settings](../gui.md#developer-settings), which Dev mode on gates. |
+| Autopilot controls shown | On or off | Off | The "Show Autopilot controls" checkbox of its row of the [Settings panel](../gui.md#settings-panel). |
 | Autopilot controls expanded | On or off | Off | The toggle of the Autopilot controls. |
 | Autopilot AI | The name of an Autopilot AI, or none | None, which shows the first available Autopilot AI | The Autopilot AI selector of the Autopilot controls. |
 | Autopilot Turns | A whole number of at least 1 | 10 | The Turns field of the Autopilot controls, whenever the Player leaves it holding a permitted value, e.g. 100 stays 100 in every later Session. |

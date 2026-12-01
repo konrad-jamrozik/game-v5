@@ -60,7 +60,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 17 | MVIEW Missions View | AGENT, CINST, COMBAT, DOM, ECON, ENG, FACTION, GUI, MISSION, WHIST |
 | 17 | SITP Situation Panel | AGENT, CORE, DOM, ECON, ENG, GUI |
 | 17 | STVIEW Storage View | COMBAT, CORE, DOM, ENG, EQUIP, GUI |
-| 18 | CSIM Combat Simulator | AGENT, COMBAT, CORE, CRPLAY, DOM, ENG, GUI, LIFE |
+| 18 | CSIM Combat Simulator | AGENT, COMBAT, CORE, CRPLAY, DOM, GUI, LIFE |
 | 18 | TSUM Turn Summary | AGENT, COMBAT, CORE, CRPLAY, CSTATE, DOM, ECON, ENG, EQUIP, GUI, INVSTG, SITP |
 | 19 | SOUNDS Sounds | COMBAT, COMP, COMPV, CORE, CRPLAY, ENG, GUI, TSUM |
 | 19 | TRVIEW Turn Report View | AGENT, COMBAT, CSTATE, DOM, ENG, EQUIP, GUI, TSUM |
