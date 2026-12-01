@@ -10,9 +10,9 @@
 
 # Overview
 
-The Player learns the game by playing it, so the GUI teaches only when the Player asks and never stops play to do it. It teaches in two steps. Before the first Turn, a short Tutorial intro names what the Agency does and where to learn more. After that, each screen carries a few Tutorial bubbles, each beside one thing a new Player may not understand, and the Player selects one to read a few sentences about it. A bubble pulses until the Player has opened it, then stays dim for a few Turns so that the Player can read it again, and then disappears, so that a screen the Player has learned is left clean. What a bubble said stays in the [Compendium View](screens/compendium-view.md), and the [Compendium](../mechanics/compendium.md) holds the depth.
+The Player learns the game by playing it, so the GUI teaches only when the Player asks and never stops play to do it. Before the first Turn, a short Tutorial intro names what the Agency does and where to learn more. After that, each screen carries a few Tutorial bubbles, each beside one thing a new Player may not understand, and the Player selects one to read a few sentences about it. A bubble pulses until the Player has opened it, then stays dim for a few Turns so that the Player can read it again, and then disappears, so that a screen the Player has learned is left clean. What a bubble said stays in the [Compendium View](screens/compendium-view.md), and the [Compendium](../mechanics/compendium.md) holds the depth.
 
-Tutorials belong to the [Graphical User Interface](gui.md) alone. They change no [Campaign state](../foundation/core-concepts.md#campaign-and-session), so a [Campaign](../foundation/core-concepts.md#campaign-and-session) plays the same with them or without them. What the Player has been taught belongs to the Player rather than to a Campaign, so it is kept in [Global configuration](../foundation/configuration.md#global-configuration): a bubble opened in one Campaign stays opened in the next, and loading, undo, and other [Timeline](../foundation/timeline.md) navigation never bring one back.
+Tutorials belong to the [Graphical User Interface](gui.md) alone. They change no [Campaign state](../foundation/core-concepts.md#campaign-and-session), so a [Campaign](../foundation/core-concepts.md#campaign-and-session) plays the same with them or without them. What the Player has been taught belongs to the Player rather than to a Campaign, so it is kept in [Global configuration](../foundation/configuration.md#global-configuration): loading, undo, and other [Timeline](../foundation/timeline.md) navigation never bring a bubble back, but a new Campaign started with Tutorials on brings them all back.
 
 # Glossary
 
@@ -34,13 +34,15 @@ Whether the game teaches the Player is the Player's choice, made once and kept f
 | Tutorials on | `true` or `false` | `true` | The Tutorials checkbox of the `campaign_start` [Special event](screens/turn-summary.md#special-events) and the "Tutorials enabled" checkbox of the [Settings panel](gui.md#settings-panel), which show the same value. |
 | Tutorial bubble lifetime | A whole number from 1 to 100, inclusive. | 3 | Its row among the other settings of the [Settings panel](gui.md#glossary). |
 | Player Turn count | A whole number of at least 0. | 0 | The GUI, which adds 1 when an Advance turn the Player requested is committed. |
-| Tutorial progress | A set of TutorialBubble identifiers, each with a whole number. | Empty | The GUI, when the Player [opens a Tutorial bubble](#tutorial-notes), and the "Reset tutorials" button of the Settings panel, which empties it. |
+| Tutorial progress | A set of TutorialBubble identifiers, each with a whole number. | Empty | The GUI, when the Player [opens a Tutorial bubble](#tutorial-notes) and when it empties it for a new Campaign, and the "Reset tutorials" button of the Settings panel, which empties it. |
 
 The Player Turn count counts the Advance turns the Player requested, not the [Turns](../foundation/engine-contract.md#player-actions-and-turns) of a Campaign, so it never decreases: undo, loading a [Campaign save](../foundation/engine-contract.md#persisted-data), and starting a new Campaign leave it as it is. An Advance turn that [Autopilot](../foundation/engine-contract.md#autopilot) requested does not count, because the Player was not watching it.
 
 While Tutorials on is `false`, the GUI shows no Tutorial bubble and skips the Tutorial intro, and nothing else changes. Turning it on again brings back every bubble that has not disappeared.
 
 Tutorial progress and the Player Turn count are [left out of the list of changed settings](gui.md#changed-settings), since the Player does not set them; the "Reset tutorials" button is the Player's way to start over, and it leaves the Player Turn count as it is.
+
+When the Player closes the Special event of `campaign_start` as it is first shown for a new Campaign, while Tutorials on is `true`, the GUI empties Tutorial progress, as the "Reset tutorials" button does, before it shows the Tutorial intro. Replaying that Special event from the [Turn summary button](screens/turn-report-view.md#turn-summary-button) empties nothing, so that bubbles opened before the first Turn stay opened.
 
 # Tutorial intro
 
