@@ -21,9 +21,9 @@ It shows only what the Combat report holds and fights nothing again, so in a Cam
 | Combat replay | The view, e.g. of the Turn Report View, that plays one [Combat](../../mechanics/domain-model.md#combat) back from its [Combat report](../../mechanics/domain-model.md#combat), as attacks between the figures of its [Combatants](../../mechanics/domain-model.md#combat) on the Battlefield. |
 | Battlefield | The square grid of the Combat replay on which one figure stands for each [Combatant](../../mechanics/domain-model.md#combat) of both sides. |
 
-# Visualize button
+# Watch Combat replay button
 
-The Player reaches the Combat replay from wherever a [Combat](../../mechanics/domain-model.md#combat) is summed up. A Visualize button stands beside each [Combat report](../../mechanics/domain-model.md#combat) button, i.e. on a row of the Missions section of the Turn Report View and in the title row of a Combat report, and the Combat replay link of a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) in the [Turn summary](turn-summary.md#links) does the same. It opens the Turn Report View with that Mission's Combat replay shown in place of its content, as a Follow, and the Combat replay then covers the [whole screen](#whole-screen).
+The Player reaches the Combat replay from wherever a [Combat](../../mechanics/domain-model.md#combat) is summed up. A neutral button labelled "Watch Combat replay" stands beside each [Combat report](../../mechanics/domain-model.md#combat) button, i.e. on a row of the Missions section of the Turn Report View and in the title row of a Combat report, and the Watch Combat replay button of a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) in the [Turn summary](turn-summary.md#links) does the same. It opens the Turn Report View with that Mission's Combat replay shown in place of its content, as a Follow, and the Combat replay then covers the [whole screen](#whole-screen).
 
 # Battlefield layout
 
