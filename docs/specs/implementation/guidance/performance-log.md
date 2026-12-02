@@ -108,3 +108,29 @@ The first 200 ms is the refresh that runs in the same render that closes the Equ
 | A smaller Campaign save: the Retired world state and the History in records appended once per Turn, the Enemies of Mission sites no longer in play dropped, or older History entries kept in summary | Campaign saves | Proposed | The Campaign save grows every Turn, 2.2 MiB at Turn 226; changes [Saves](../../design/foundation/saves.md) and [Storage Schema](storage-schema.md) | Not estimated |
 | Lead discovery only when Missions change, or a Won Mission index kept in the Campaign state | Engine actions | Proposed | Every Player action reads every Mission the Campaign ever had | About 7 ms per Player action |
 | Invariant checks only at Advance turn or in [Dev mode](../../design/foundation/engine-contract.md#principals-and-access) and tests | Engine commit | Proposed | An alternative to checking only the changed instances | About 4 ms per Player action |
+
+# Autopilot Autosave investigation, 2026-12-01
+
+The Game designer asked whether an [Autopilot engagement](../../design/foundation/engine-contract.md#autopilot) keeps the Campaign state in memory and writes its [Autosaves](../../design/foundation/saves.md#autosave-kinds) only when it ends. It does not, because [Saves](../../design/foundation/saves.md#autosave-kinds) requires it to write as it goes. It writes the whole Current Autosave after every Player action of the Autopilot AI and after every Advance turn. At every Advance turn it also writes an [Autopilot Autosave](../../design/foundation/saves.md#autosave-kinds) and then removes the oldest one above the [Autopilot Autosave limit](../../design/foundation/saves.md#limits), so a 100-Turn engagement with the default limit of 5 writes 100 Autopilot Autosaves and removes 95.
+
+- **T3 thread:** Weapon Assignment UI Lag, `f952fe7d-076d-4fae-bf73-9002119903d9`, 2026-12-01.
+- **Benchmark:** the Basic Autopilot AI from seed `seed-2` for 230 Turns, ending with 132 Agents, in Node, on `game-v5-impl-web` at `f494a2d`. It ran three times with the Autosaves written and three times with the Current Autosave and the Autopilot Autosaves stubbed out, alternating. Separately, headless Chromium timed IndexedDB writes of Campaign saves of three sizes, in one transaction with their header as the GUI's Game storage writes them.
+
+| Measurement                                             | Autosaves written       | Autosaves stubbed out |
+| ------------------------------------------------------- | ----------------------- | --------------------- |
+| Run time in Node                                        | 9.3 s, 13.5 s, 13.8 s   | 9.3 s, 12.0 s, 12.4 s |
+| Campaign saves written                                  | 1,552, about 7 per Turn | 2                     |
+| Text written                                            | 1,759 MiB               | 2 MiB                 |
+| Time encoding and writing to the in-memory Game storage | 0.9 to 1.3 s            | Under 0.1 s           |
+
+| Campaign save size | One IndexedDB write in headless Chromium |
+| ------------------ | ---------------------------------------- |
+| 0.5 MiB            | 1.7 ms                                   |
+| 1.1 MiB            | 3.1 ms                                   |
+| 2.2 MiB            | 5.3 ms                                   |
+
+The run times vary by a few seconds between rounds because the machine's load changed, so the gain in Node is read from the time spent writing rather than from the totals. In the browser, the 1,759 MiB at about 2.6 ms per MiB is about 4.6 s of IndexedDB writes on top of the encoding. Not measured: the whole Autopilot engagement in the browser, and the GUI's refresh of every query after each Player action during it, which took about 35 ms per refresh at Turn 226 in the GUI Player action investigation and may cost more than the Autosaves.
+
+| Performance change | Subsystem | Status | Reason | Estimated gain |
+| --- | --- | --- | --- | --- |
+| Autosaves of an Autopilot engagement written only when it ends: the Campaign state kept in memory, and the Current Autosave and the last Autopilot Autosaves, up to the Autopilot Autosave limit, written when disengagement completes and when the page is hidden | Campaign saves | Proposed | Nearly all of the 1,552 Campaign saves are replaced or removed within the same engagement. On 2026-12-01 the Game designer decided that an Autopilot engagement needs no crash safety, i.e. a crash may lose the play since its [Engagement Autosave](../../design/foundation/saves.md#autosave-kinds). Needs a change to [Saves](../../design/foundation/saves.md#autosave-kinds), whose Current Autosave is always current | About 1 s of 9 to 14 s in Node, about 10%; in the browser about 5 to 6 s more over 230 Turns, about 40 to 50 ms per late Turn |
