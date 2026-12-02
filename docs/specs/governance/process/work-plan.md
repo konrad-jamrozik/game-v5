@@ -58,20 +58,27 @@ Waits on: whether the Game designer wants either option drafted as a design chan
 
 Started on 2026-11-28 in two T3 threads: `Combat Replay Visual Upgrade Ideas`, ID `ad29d65a-3462-4ef4-91c7-ba2aca1ff431`, and `Isometric Wireframe of Armored Soldier`, ID `5823a6e6-4870-4937-a243-f359390294cc`.
 
-The goal is a step change in the [Combatants](../../design/mechanics/domain-model.md#combat) of the [Combat replay](../../design/ui/screens/combat-replay.md), toward a sober, tense, lived-in look, not a refinement of the current SVG figures. The Game designer approved the "Combatant Art Bible", <https://claude.ai/artifact/Fo76KfRBekqjw7eDRFqjnJ>: three mood pillars, squared Agents against asymmetric Enemies, values before hues, one cold light, no outlines, full bodies with legs, and a look of its own for each [Faction](../../design/mechanics/domain-model.md#factions). Blender and other external art tools are ruled out.
+The goal is a step change in the [Combatants](../../design/mechanics/domain-model.md#combat) of the [Combat replay](../../design/ui/screens/combat-replay.md), toward a sober, tense, lived-in look, not a refinement of the current SVG figures. The Game designer approved the "Combatant Art Bible", <https://claude.ai/artifact/Fo76KfRBekqjw7eDRFqjnJ>: three mood pillars, squared Agents against asymmetric Enemies, values before hues, one cold light, no outlines, full bodies with legs, and a look of its own for each [Faction](../../design/mechanics/domain-model.md#factions). Blender and other external 3D modelling tools are ruled out.
 
-Three prototypes exist, each a candidate route:
+The Game designer chose the route: rigged models, made by this pipeline.
 
-- **Lit SVG figures:** "Combatant Silhouettes", <https://claude.ai/artifact/AHLBGUConB9ysuWNciyicY>. A jointed skeleton lit by browser filters, with every silhouette told apart at 40 px and a hero frame. It reads as lit clay when enlarged.
-- **Wireframe 3D kit:** "Combatant Wireframes", <https://claude.ai/artifact/4KFEM2Lpwzheo6Y1KY9hYq>, and "Wireframe [Combat](../../design/mechanics/domain-model.md#combat) Feed", <https://claude.ai/artifact/HmwisNXiWCzWgG1gbdhb6W>. Every Combatant is assembled from the game's Armor, Weapon, [Rank](../../design/ui/gui.md#glossary) and EnemyArchetype records; it plays three Combats the engine fought at 60 frames per second with 87 Combatants. Blind readers named side, Rank and Armor at [Battlefield](../../design/ui/screens/combat-replay.md#glossary) size but not the kind of Weapon.
-- **Rigged models:** "Rigged Soldier Trial", <https://claude.ai/artifact/9WLrvy1xwtr4hWbZEWf94Q>. A soldier and a rifle from Tripo, exported as GLB with the Mixamo skeleton, which holds, aims and fires with sound. Covering the content takes 8 Agent bodies, 27 [Enemy](../../design/mechanics/domain-model.md#combat) bodies and 9 Weapons, at 1k or 2k textures.
+1. **Input art:** the Game designer's reference images and the art bible.
+2. **Image generation:** an image model makes a concept image of each body and each Weapon.
+3. **T-pose:** Tripo turns the concept image into a T-pose of the figure.
+4. **Model and rigging:** Tripo builds the 3D model and rigs it as Humanoid with the Mixamo skeleton, exported as GLB at 1k or 2k textures.
+5. **Post-processing by Claude:** code poses the bones to hold, aim and fire each Weapon, adds the hit, [Incapacitated](../../design/mechanics/combat.md#combatant-condition-in-a-combat) and dead poses, and brings the models into the [Combat replay](../../design/ui/screens/combat-replay.md#glossary).
 
-Waits on two decisions of the Game designer:
+The "Rigged Soldier Trial", <https://claude.ai/artifact/9WLrvy1xwtr4hWbZEWf94Q>, is where this stands: one soldier and one rifle made this way, which hold, aim and fire with recoil, a muzzle flash and sound. It found:
 
-- Which route to take, or which mix, e.g. rigged models for the look and the wireframe kit's Battlefield and Combat playback.
-- For rigged models: whether to first put this soldier on the Battlefield with 87 copies to measure the frame rate, which the trial recommends before more models are made, or first add the hit, [Incapacitated](../../design/mechanics/combat.md#combatant-condition-in-a-combat) and dead poses.
+- **Works as delivered:** all 65 Mixamo bones arrive, fingers included, so the hands close on the grip and the handguard.
+- **Short arms:** the arms are short for a 187 cm figure, so the torso turns far side-on to shoulder the rifle.
+- **Armor bends like cloth:** the model is one skin, so plates stretch when the arms come up.
+- **Per Weapon work:** each Weapon needs its grip, handguard, butt, muzzle and casing points set by hand.
+- **Size:** 4.8 MB for the soldier and 3.2 MB for the rifle at 4k textures; covering the content takes 8 Agent bodies, 27 [Enemy](../../design/mechanics/domain-model.md#combat) bodies and 9 Weapons.
 
-Next: once the route is chosen, finish the prototype, then specify the new [Combat replay](../../design/ui/screens/combat-replay.md#glossary) art with the `apply` skill.
+The earlier prototypes are superseded and remain only as reference: "Combatant Silhouettes", <https://claude.ai/artifact/AHLBGUConB9ysuWNciyicY>, for silhouettes told apart at 40 px; "Combatant Wireframes", <https://claude.ai/artifact/4KFEM2Lpwzheo6Y1KY9hYq>; and "Wireframe [Combat](../../design/mechanics/domain-model.md#combat) Feed", <https://claude.ai/artifact/HmwisNXiWCzWgG1gbdhb6W>, whose playback of three Combats the engine fought, with turning to face the target, aiming, flinching and falling, is the motion the rigged models take over.
+
+Next: put the trial soldier on the [Battlefield](../../design/ui/screens/combat-replay.md#glossary) with 87 copies to measure the frame rate, as the trial recommends before more models are made; then add the missing poses; then the Game designer makes the remaining bodies and Weapons through the pipeline, and the new [Combat replay](../../design/ui/screens/combat-replay.md#glossary) art is specified with the `apply` skill.
 
 # Write one art bible for images, Sounds and music
 
