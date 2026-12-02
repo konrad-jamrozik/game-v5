@@ -72,3 +72,25 @@ Waits on two decisions of the Game designer:
 - For rigged models: whether to first put this soldier on the Battlefield with 87 copies to measure the frame rate, which the trial recommends before more models are made, or first add the hit, [Incapacitated](../../design/mechanics/combat.md#combatant-condition-in-a-combat) and dead poses.
 
 Next: once the route is chosen, finish the prototype, then specify the new [Combat replay](../../design/ui/screens/combat-replay.md#glossary) art with the `apply` skill.
+
+# Write one art bible for images, Sounds and music
+
+Requested on 2026-12-01 by the Game designer, from the "Combatant Art Bible", <https://claude.ai/artifact/Fo76KfRBekqjw7eDRFqjnJ>, which the T3 thread `Combat Replay Visual Upgrade Ideas`, ID `ad29d65a-3462-4ef4-91c7-ba2aca1ff431`, wrote and the Game designer approved on 2026-11-28.
+
+The game has no single source for its mood. Visual Design holds only the tokens and components of the GUI; [Music](../../design/ui/music.md) says how the [Soundtrack](../../design/ui/music.md#glossary) plays, and its moods are only a list in `assets/music/music-taxonomy.md`; Sounds says when each [Sound](../../design/ui/sounds.md#glossary) plays, not how it should sound; and the prompts that made the [Background artwork](../../design/ui/visual-design.md#glossary) and the reference images are not recorded. The Combatant Art Bible covers only the Combatants of the Combat replay.
+
+The art bible extends that page to every medium, so that a new image, Sound or Soundtrack track can be made from it without the threads' context:
+
+- **Mood:** the Combatant Art Bible's three pillars, "light is rationed", "issued, worn, repaired" and "the threat stays partly unseen", stated once for all media, with the Soundtrack's "psychological tension and the fear of the unknown rather than action or heroism".
+- **Images:** the value-first palette, the lighting script, the shape language of Agents against Enemies, the look of each Faction, and the list of what the art must never do, extended from Combatants to Background artwork, concept sheets and any future art.
+- **Sounds:** the character of each kind, e.g. a shot, a hit, a click, and what they must never be, e.g. cartoonish or bright.
+- **Music:** the moods, instruments and exclusions of the music taxonomy, as rules rather than an index of past prompts.
+- **Prompts:** a tested prompt template for each tool in use, e.g. the image model of the reference images, Tripo for 3D models, and Suno for tracks, with the reference images each prompt should be given.
+- **References:** the Game designer's reference images, with what each one is a reference for.
+
+Open questions for the Game designer:
+
+- Where it lives: a [Design specification](../conventions/spec-conventions.md#specifications) beside Visual Design and Sounds, which the `apply` skill keeps true, or a document under `assets/` beside the music taxonomy.
+- Whether the reference images in OneDrive, e.g. the Exalt Liquidator and Black Lotus images, are copied into `assets/images/` so the art bible can link them.
+
+Next: once those are settled, write the art bible from the Combatant Art Bible, the music taxonomy, Sounds and Visual Design, and link it from each of them.
