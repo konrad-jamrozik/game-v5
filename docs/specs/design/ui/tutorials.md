@@ -36,7 +36,7 @@ Whether the game teaches the Player is the Player's choice, made once and kept f
 | Player Turn count | A whole number of at least 0. | 0 | The GUI, which adds 1 when an Advance turn the Player requested is committed. |
 | Tutorial progress | A set of TutorialBubble identifiers, each with a whole number. | Empty | The GUI, when the Player [opens a Tutorial bubble](#tutorial-notes) and when it empties it for a new Campaign, and the "Reset tutorials" button of the Settings panel, which empties it. |
 
-The Player Turn count counts the Advance turns the Player requested, not the [Turns](../foundation/engine-contract.md#player-actions-and-turns) of a Campaign, so it never decreases: undo, loading a [Campaign save](../foundation/engine-contract.md#persisted-data), and starting a new Campaign leave it as it is. An Advance turn that [Autopilot](../foundation/engine-contract.md#autopilot) requested does not count, because the Player was not watching it.
+The Player Turn count counts the Advance turns the Player requested, not the [Turns](../foundation/engine-contract.md#player-actions-and-turns) of a Campaign, so it never decreases: undo, loading a [Campaign save](../foundation/engine-contract.md#persisted-data), and starting a new Campaign leave it as it is. Only the "Reset all to defaults" button of the [Changed settings](gui.md#changed-settings) row takes it back to 0, and Tutorial progress with it. An Advance turn that [Autopilot](../foundation/engine-contract.md#autopilot) requested does not count, because the Player was not watching it.
 
 While Tutorials on is `false`, the GUI shows no Tutorial bubble and skips the Tutorial intro, and nothing else changes. Turning it on again brings back every bubble that has not disappeared.
 
