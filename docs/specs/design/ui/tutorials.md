@@ -87,6 +87,7 @@ The GUI names the parts of its screens that a bubble may stand beside, so that g
 | `agents_view.assign_to` | The Assign to controls of the Agents View. |
 | `agents_view.equip` | The Equip button of the Agents View. |
 | `agents_view.exhaustion_column` | The heading of the [Exhaustion](../mechanics/agents-spec.md#combatant-attributes) column of the [Agent](../mechanics/domain-model.md#agency-and-agents) table of the Agents View. |
+| `missions_view.deploy_combat_rating` | The [Combat rating](../mechanics/combat.md#combatant-condition-in-a-combat) of the checked Agents in the deployment pane of the Missions View. |
 
 An `anchor` that names no anchor of this table is a [data defect](../foundation/game-data-records.md#data-defects).
 

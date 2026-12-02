@@ -74,3 +74,12 @@ text: >-
   Work wears Agents down. Above a free amount, exhaustion lowers how well an Agent works and fights. Rest on Standby
   brings it back down, and an Agent too exhausted is not fit to start work.
 article: mechanics_exhaustion
+---
+id: missions_view_deploy_combat_rating_bubble
+type: TutorialBubble
+anchor: missions_view.deploy_combat_rating
+title: Combat rating
+text: >-
+  How strong the checked Agents are as a team, and what share that is of the Enemies' Combat rating. At 110% or more
+  your team has a good chance to win, but no share guarantees it: every attack hits or misses at random.
+article: mechanics_combat_rating
