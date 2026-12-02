@@ -216,7 +216,7 @@ The Player learns a keyboard shortcut from the control it presses, so the toolti
 
 ## Inputs
 
-Inputs share one shape so that every editable value is recognisable. An input or a select is 40 px tall, has a Background fill, a Border outline, and Body text. Its label sits above it in the Label style, or to its left with a muted hint below the label when the input is one row of a settings list. A numeric input uses the Figure style and aligns its value to the right.
+Inputs share one shape so that every editable value is recognisable. An input or a select is 40 px tall, has a Background fill, a Border outline, and Body text. Its label sits above it in the Label style, or to its left with a muted hint below the label when the input is one row of a settings list, except that a row whose input is one checkbox has neither: the checkbox's own label, at the left of the row, is all it holds, so that no row names its setting twice. A numeric input uses the Figure style and aligns its value to the right.
 
 ## Steppers
 

@@ -53,9 +53,8 @@ The Settings panel is titled Settings and holds these rows from top to bottom, e
 3. **Sounds volume:** the [Sounds toggle and the Sounds volume slider](sounds.md#sound-settings).
 4. **Tutorials:** a checkbox labelled "Tutorials enabled" that shows and sets [Tutorials on](tutorials.md#tutorials-settings), and after it the [neutral button "Reset tutorials"](tutorials.md#tutorials-settings).
 5. **Other settings:** one row for each other Global configuration setting, e.g. the [Autosave limit](../foundation/saves.md#glossary) or the [Screen limit](visual-design.md#screen-limit), with its input, except a setting that a control elsewhere sets where the Player uses it, e.g. Autopilot [Turns](../foundation/engine-contract.md#player-actions-and-turns).
-6. **[Dev mode](../foundation/engine-contract.md#principals-and-access):** the [Dev mode checkbox](#developer-tools).
-7. **Tools:** a neutral button for the [keyboard shortcuts](screens/campaign-screen.md#keyboard-shortcuts), and one for the developer tools. Each closes the Settings panel and opens what it names. On the Main Menu the developer tools button is disabled, with "Start or load a Campaign first." as its tooltip, because the developer tools act on the [Current campaign](../foundation/core-concepts.md#campaign-and-session).
-8. **Changed settings:** what the Player has [changed](#changed-settings).
+6. **Tools:** a neutral button for the [keyboard shortcuts](screens/campaign-screen.md#keyboard-shortcuts), and one for the developer tools. Each closes the Settings panel and opens what it names. On the Main Menu the developer tools button is disabled, with "Start or load a Campaign first." as its tooltip, because the developer tools act on the [Current campaign](../foundation/core-concepts.md#campaign-and-session).
+7. **Changed settings:** what the Player has [changed](#changed-settings).
 
 The Settings panel is the same on both screens but for that one disabled button.
 
@@ -69,10 +68,10 @@ The developer tools are for the Game designer and for testing, not for playing t
 
 | Setting | Permitted values | Game build default | Set by |
 | --- | --- | --- | --- |
-| Dev mode on | On or off | Off | The "Dev mode" [checkbox](visual-design.md#checkboxes) of the Dev mode row of the Settings panel, on either screen, so that the Game designer can turn it on before any Campaign is current. |
+| Dev mode on | On or off | Off | The "Dev mode" checkbox of the developer tools. |
 | Reveal hidden content on | On or off | Off | The "Reveal hidden content" checkbox of the developer tools. |
 
-- **Gated by Dev mode:** While Dev mode is disabled, every control of the developer tools is disabled, with "Enable Dev mode in the Settings panel first." as its tooltip, and a checkbox among them keeps its value.
+- **Gated by Dev mode:** Their first control is a [checkbox](visual-design.md#checkboxes) labelled "Dev mode", which enables and disables Dev mode. While Dev mode is disabled, every other control of the developer tools is disabled, with "Enable Dev mode first." as its tooltip, and a checkbox among them keeps its value.
 - **Kept across Sessions:** While Dev mode on is on, the GUI enables Dev mode whenever a Campaign is current and Dev mode is disabled, e.g. after a create or a load, which disable it, and in a new Session; while it is off, the GUI disables Dev mode. Reveal hidden content is on exactly while Reveal hidden content on is on, and it is in effect only while Dev mode is enabled.
 - **Fixed during an engagement:** The "Dev mode" checkbox is disabled while an [Autopilot](../foundation/engine-contract.md#autopilot) engagement is active, because Dev mode cannot change then.
 
