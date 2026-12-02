@@ -130,11 +130,11 @@ The Player sets up Autopilot once rather than in every [Session](../../foundatio
 
 ## Autopilot settings
 
-Autopilot is a tool for the Game designer and for testing, not part of playing the game, so its controls stay out of the Player's way until they are asked for, and the Game designer who uses them sets them up once rather than in every Session. Four [Global configuration](../../foundation/configuration.md#global-configuration) settings govern them:
+Autopilot is a tool for the Game designer and for testing, and shows a Player how the game plays, so its controls are shown until the Player hides them, and the Game designer who uses them sets them up once rather than in every Session. Four [Global configuration](../../foundation/configuration.md#global-configuration) settings govern them:
 
 | Setting | Permitted values | Game build default | Set by |
 | --- | --- | --- | --- |
-| Autopilot controls shown | On or off | Off | The "Show Autopilot controls" checkbox of its row of the [Settings panel](../gui.md#settings-panel). |
+| Autopilot controls shown | On or off | On | The "Show Autopilot controls" checkbox of its row of the [Settings panel](../gui.md#settings-panel). |
 | Autopilot controls expanded | On or off | Off | The toggle of the Autopilot controls. |
 | Autopilot AI | The name of an Autopilot AI, or none | None, which shows the first available Autopilot AI | The Autopilot AI selector of the Autopilot controls. |
 | Autopilot Turns | A whole number of at least 1 | 10 | The Turns field of the Autopilot controls, whenever the Player leaves it holding a permitted value, e.g. 100 stays 100 in every later Session. |
