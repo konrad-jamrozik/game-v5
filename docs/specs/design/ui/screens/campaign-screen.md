@@ -103,17 +103,20 @@ The status bar keeps in view the values that decide whether the Campaign is goin
 5. **Panic:** [Panic](../../mechanics/domain-model.md#campaign-standing) as a [meter](../visual-design.md#meters) against the [Panic limit](../../mechanics/panic-and-endings.md#glossary).
 6. **Enemy quiet:** the number of Turns since a [Response Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) last appeared, written with "T", e.g. "4 T", so that the Player senses how long the [Factions](../../mechanics/domain-model.md#factions) have been quiet without the status bar naming any of them. Its tooltip names it in full: "Turns since last enemy activity". It is the current Turn number minus 1 minus the greatest [Turn created](../../mechanics/missions.md#mission-site-properties) of any Response Mission site, whatever its lifecycle state, and the current Turn number minus 1 before any Response Mission site exists.
 
+No value moves when another one changes, e.g. while Autopilot plays and the money grows from 37,801 to 1,204,500: the money stands right-aligned in the width of "9,999,999", and its projected income and projected upkeep right-aligned in the width of "+999,999", so that each value after them keeps its place.
+
 # Status bar controls
 
 The status bar's controls are:
 
 1. **Undo** and **Redo,** the buttons of [Undo and redo](#undo-and-redo).
-2. **Save,** which [writes a Campaign save](../../foundation/saves.md#saving) of the [Current campaign](../../foundation/core-concepts.md#campaign-and-session).
-3. **[Main menu](../../foundation/campaign-lifecycle.md#glossary),** which [closes the Current campaign](../../foundation/campaign-lifecycle.md#campaign-selection) and shows the Main menu.
-4. **Settings,** a square button showing a cogwheel, with the accessible name "Settings", which opens the [Settings panel](../gui.md#settings-panel).
-5. **Advance turn,** the primary button, which makes the Advance turn Player action. The N key presses it. While the engine reports Advance turn unavailable, the button is disabled and its tooltip gives the reason the engine reports.
+2. **[Main menu](../../foundation/campaign-lifecycle.md#glossary),** which [closes the Current campaign](../../foundation/campaign-lifecycle.md#campaign-selection) and shows the Main menu.
+3. **Settings,** a square button showing a cogwheel, with the accessible name "Settings", which opens the [Settings panel](../gui.md#settings-panel).
+4. **Advance turn,** the primary button, which makes the Advance turn Player action. The N key presses it. While the engine reports Advance turn unavailable, the button is disabled and its tooltip gives the reason the engine reports.
 
-While an [Autopilot engagement](../../foundation/engine-contract.md#autopilot) is active, every status bar control but Settings is disabled, because the [Session controller](../../foundation/engine-contract.md#principals-and-access) [cannot use their operations](../../foundation/autopilot.md#autopilot-lifecycle-and-concurrency) until disengagement completes.
+The status bar has no Save button, so that its values have room. The F5 key [writes a Campaign save](../../foundation/saves.md#saving) of the [Current campaign](../../foundation/core-concepts.md#campaign-and-session) in place of reloading the page, and the [Main menu](main-menu.md#layout) offers Save for the Campaign just left.
+
+While an [Autopilot engagement](../../foundation/engine-contract.md#autopilot) is active, the F5 key writes nothing and every status bar control but Settings is disabled, because the [Session controller](../../foundation/engine-contract.md#principals-and-access) [cannot use their operations](../../foundation/autopilot.md#autopilot-lifecycle-and-concurrency) until disengagement completes.
 
 # Autopilot controls
 
@@ -156,7 +159,7 @@ The Player undoes and redoes with one Undo button and one Redo button in the sta
 
 The operations are those of [Action navigation](../../foundation/timeline.md#action-navigation) and [Autosave navigation](../../foundation/timeline.md#autosave-navigation), which also reports whether a step crosses an Autopilot engagement. A button with no available operation is disabled and keeps its Action label. A button is a neutral button while it takes an Action step, a [weighty button](../visual-design.md#buttons) while it takes a Turn step, and an Autopilot button while it takes an Autopilot step. It keeps one width, that of its widest label, so that no control moves when its label changes. A Turn or Autopilot step's tooltip names the Turn and [Autosave](../../foundation/saves.md#autosave-kinds) it loads, e.g. "Back to the end of Turn 12" or "Back to Turn 5, before Autopilot was engaged". The U and R keys press the Undo and Redo buttons, except that the R key belongs to the [Combat replay](combat-replay.md#playback) while it is shown.
 
-While [Ctrl](../gui.md#glossary) is held, both buttons take their step across Turns, so that the Player who wants the last Turn back skips the Actions within it in one press: each button takes `undoToAutosave()` or `redoToAutosave()` even when its Action step is available, labelled and styled as the table gives for that operation, e.g. Undo Turn or Redo Autopilot, and is disabled with the label Undo Turn or Redo Turn when that operation is unavailable.
+While [Ctrl](../gui.md#glossary) is held, both buttons take their step across Turns, so that the Player who wants the last Turn back skips the Actions within it in one press: each button takes `undoToAutosave()` or `redoToAutosave()` even when its Action step is available, labelled and styled as the table gives for that operation, e.g. Undo Turn or Redo Autopilot, and is disabled with the label Undo Turn or Redo Turn when that operation is unavailable. So that the Player finds this out from the button itself, a button that takes an Action step while Ctrl is not held, and whose `undoToAutosave()` or `redoToAutosave()` is available, ends its tooltip with "Ctrl+click:" followed by the tooltip of that Turn or Autopilot step, e.g. "Undo Action · Ctrl+click: back to the end of Turn 12".
 
 # Keyboard shortcuts
 
