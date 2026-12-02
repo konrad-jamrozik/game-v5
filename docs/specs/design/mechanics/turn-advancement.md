@@ -108,7 +108,7 @@ Mission sites and their Enemies are the only Campaign instances created during A
 
 # Prologue
 
-A Campaign can begin already under way, so that every screen has something to show from the first moment, e.g. for pictures of the game. The [Campaign configuration](../foundation/campaign-state.md#glossary) value Prologue, preset property `prologue`, is 0 or 1 and is fixed after creation. When it is 0, the player receives the initial Campaign state.
+A Campaign can begin already under way, so that every screen has something to show from the first moment, e.g. for pictures of the game. The [Campaign configuration](../foundation/campaign-state.md#glossary) value Prologue, preset property `prologue`, is 0 or 1 and is fixed after creation. Only the preset sets it, e.g. 1 in the Showcase preset, because it decides what kind of Campaign the preset makes rather than tuning one: a [Preset edit](../foundation/configuration.md#glossary) of it is rejected. When it is 0, the player receives the initial Campaign state.
 
 When it is 1, campaign creation continues from the initial Campaign state: the engine takes Player actions and advances Turns, each as a player could, and the player receives the Campaign at the start of the Turn this Prologue reached. The [History](../foundation/campaign-state.md#glossary) holds the Turns of the Prologue like any other Turns. The Prologue may fix Random outcomes to reach what it must; which Player actions it takes and how many Turns it advances is not decided here.
 

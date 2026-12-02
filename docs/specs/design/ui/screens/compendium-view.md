@@ -76,9 +76,10 @@ The Article pane shows the parts of one article in a fixed order, so that every 
 1. **Title row:** the displayed title and the two buttons of the [Article history](#following-links).
 2. **Article art:** a picture of what the article is about, laid out as below.
 3. **Body:** the resolved `body`, as one paragraph.
-4. **Formulas,** for a Mechanics article: the heading "Formulas" and one row for each resolved formula row in order, its `label` above its `text`, as in a Data sheet.
-5. **Data sheet,** for a Subject article: the [Data sheet](#subject-data-sheets) of its subject.
-6. **See also:** the heading "See also" and the [See also entries](../../mechanics/compendium.md#see-also) of the article in order, separated by "·".
+4. **Category button,** for an article of the Mechanics category whose displayed title is the name of another category, e.g. Agents: a neutral button labelled "More in the Agents tab", naming that category, which selects its tab and shows its first article, as selecting a category does. An overview of a kind of thing in Mechanics would otherwise hide that a whole tab holds the details of that kind.
+5. **Formulas,** for a Mechanics article: the heading "Formulas" and one row for each resolved formula row in order, its `label` above its `text`, as in a Data sheet.
+6. **Data sheet,** for a Subject article: the [Data sheet](#subject-data-sheets) of its subject.
+7. **See also:** the heading "See also" and the [See also entries](../../mechanics/compendium.md#see-also) of the article in order, separated by "·".
 
 Every resolved text is shown segment by segment: plain text and inserted values as they are, with nothing that sets an inserted value apart, and each [Article link](../../mechanics/compendium.md#glossary) as a link the Player [follows](#following-links).
 
