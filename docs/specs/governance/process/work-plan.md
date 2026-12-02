@@ -1,0 +1,74 @@
+# Work Plan
+
+| Metadata    | Value                                                                                      |
+| ----------- | ------------------------------------------------------------------------------------------ |
+| Spec ID     | WORKPLAN                                                                                   |
+| Family      | Process                                                                                    |
+| Audience    | Game designer, Implementer                                                                 |
+| Owns        | The work planned when development paused on 2026-12-01, and where each piece of it stands. |
+| Conventions | [Specification Conventions](../conventions/spec-conventions.md)                            |
+
+# Overview
+
+Development of the game paused on 2026-12-01. Each topic section below is one line of work that a T3 thread started and left unfinished: what was done, what decision it waits on, and the next step. Work set aside before the pause stays in [TODOs](todos.md); it is planned work too.
+
+None of the work below has changed the Implementation. Its prototypes are private claude.ai pages; their sources were written to temporary session folders and may be gone, so a resumed thread rebuilds from the published pages.
+
+# Make Player actions in the GUI respond within the Responsiveness targets
+
+Started on 2026-11-27 in the T3 thread `Weapon Assignment UI Lag`, ID `f952fe7d-076d-4fae-bf73-9002119903d9`.
+
+Equipping an [Agent](../../design/mechanics/domain-model.md#agency-and-agents) with a Weapon at [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns) 244 with 132 Agents took about 400 ms. The investigation measured why and recorded it in [Performance Log](../../implementation/guidance/performance-log.md#gui-player-action-investigation-2026-11-27), whose method and Responsiveness targets are in [Implementation Performance](../../implementation/guidance/implementation-performance.md). Its two earlier pages, "[Autopilot](../../design/foundation/engine-contract.md#autopilot) Speed-up Plan", <https://claude.ai/artifact/VFaA2KENgokxxsA68xjuFJ>, and "Autopilot Turn Growth", <https://claude.ai/artifact/Dp6eyvbNYzUvs15CdSTBFP>, were brought up to date with the log on 2026-12-01.
+
+Waits on two decisions of the [Game designer](../conventions/spec-conventions.md#participants):
+
+- Which of the eight Proposed rows of the GUI [Player action](../../design/foundation/engine-contract.md#player-actions-and-turns) investigation to carry out. The largest gains: engine queries cached by revision alone, about 70 of 105 ms; closing the Equipment picker in its own render, the first 200 ms as perceived; available actions without copies of the [World state](../../design/foundation/engine-contract.md#player-actions-and-turns), 25 ms to under 1 ms per refresh.
+- Whether the Responsiveness targets are right. The agent wrote them; the Game designer never stated them.
+
+The five Proposed rows of the Autopilot Turn investigation are also undecided, the largest being batched [Upgrade](../../design/mechanics/domain-model.md#agency-and-agents) purchases, which needs a [specification](../conventions/spec-conventions.md#specifications) change.
+
+Next: run the `apply` skill for the chosen rows, then fill in their [Observed gain](../../implementation/guidance/implementation-performance.md#glossary) in the Performance Log.
+
+# Add Motion to panels and dialogs
+
+Started on 2026-11-29 in the T3 thread `Game UI Panel and Popup Animations`, ID `ef07f7be-74c5-4e30-bf19-4ee02325a90e`.
+
+The proposal: a Motion section of the [Design tokens](../../design/ui/visual-design.md#glossary) in [Visual Design](../../design/ui/visual-design.md#design-tokens), with two or three durations and two easings; one rule for every view, which arrives by fading in and moving a few pixels and leaves faster than it arrived; no animation ever delays input; reduced motion replaces movement with an instant change or a plain fade; the [Screenshot](../../design/ui/visual-design.md#glossary) capture and the Playwright tests run with reduced motion. It rolls out in two passes: first the tokens, the reduced-motion rule and dialogs; then [Detail views](../../design/ui/gui.md#glossary), the [Settings panel](../../design/ui/gui.md#glossary), the open-Detail-view marker and numbers that count to their new value after Advance turn.
+
+The "Motion Lab" page, <https://claude.ai/artifact/1zL8MjpfTWYEj3CA58Jjvi>, is a clickable mock of the [Campaign](../../design/foundation/core-concepts.md#campaign-and-session) screen with variants for the [Turn summary](../../design/ui/screens/turn-summary.md#glossary), opening, closing and switching Detail views, the open-Detail-view marker, the Settings panel and Advance turn.
+
+Waits on: the Game designer trying the variants in the Motion Lab and choosing one for each part of the screen.
+
+Next: write the choices into Visual Design, adding the new token names to its Glossary, and build the first pass with the `apply` skill.
+
+# Decide the future of the Prologue
+
+Started on 2026-11-29 in the T3 thread `Showcase Campaign Prologue Tradeoffs`, ID `d16ff654-76bf-4bd6-93b8-396988680cbb`.
+
+The [Prologue](../../design/mechanics/turn-advancement.md#prologue) exists so that every screen, and every Screenshot, shows content from the first moment. Replacing it with a richer [Initial Campaign state](../../design/mechanics/domain-model.md#initial-campaign-state) would break the rule that every Campaign has the same initial [Campaign instances](../../design/foundation/core-concepts.md#campaign-instances), leave the [History](../../design/foundation/campaign-state.md#glossary) empty, and risk [Campaign states](../../design/foundation/core-concepts.md#campaign-and-session) no play can reach. Removing it would drop about 1,070 lines of policy code that breaks when balance changes.
+
+Two middle options keep the Initial Campaign state rule:
+
+- Load a [Campaign save](../../design/foundation/engine-contract.md#persisted-data) generated once, e.g. by an Autopilot AI playthrough. It keeps a real History but goes stale when the [Game build](../../design/foundation/core-concepts.md#game-build-and-content) changes.
+- Run the [Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access) for a fixed number of Turns on a fixed [Campaign seed](../../design/foundation/determinism-and-randomness.md#glossary). The content is then checked on that one seed instead of guaranteed on every seed.
+
+Waits on: whether the Game designer wants either option drafted as a design change. Commit `4f5f196` since made the Prologue a value only the preset sets.
+
+# Raise the art of Combatants in the Combat replay
+
+Started on 2026-11-28 in two T3 threads: `Combat Replay Visual Upgrade Ideas`, ID `ad29d65a-3462-4ef4-91c7-ba2aca1ff431`, and `Isometric Wireframe of Armored Soldier`, ID `5823a6e6-4870-4937-a243-f359390294cc`.
+
+The goal is a step change in the [Combatants](../../design/mechanics/domain-model.md#combat) of the [Combat replay](../../design/ui/screens/combat-replay.md), toward a sober, tense, lived-in look, not a refinement of the current SVG figures. The Game designer approved the "Combatant Art Bible", <https://claude.ai/artifact/Fo76KfRBekqjw7eDRFqjnJ>: three mood pillars, squared Agents against asymmetric Enemies, values before hues, one cold light, no outlines, full bodies with legs, and a look of its own for each [Faction](../../design/mechanics/domain-model.md#factions). Blender and other external art tools are ruled out.
+
+Three prototypes exist, each a candidate route:
+
+- **Lit SVG figures:** "Combatant Silhouettes", <https://claude.ai/artifact/AHLBGUConB9ysuWNciyicY>. A jointed skeleton lit by browser filters, with every silhouette told apart at 40 px and a hero frame. It reads as lit clay when enlarged.
+- **Wireframe 3D kit:** "Combatant Wireframes", <https://claude.ai/artifact/4KFEM2Lpwzheo6Y1KY9hYq>, and "Wireframe [Combat](../../design/mechanics/domain-model.md#combat) Feed", <https://claude.ai/artifact/HmwisNXiWCzWgG1gbdhb6W>. Every Combatant is assembled from the game's Armor, Weapon, [Rank](../../design/ui/gui.md#glossary) and EnemyArchetype records; it plays three Combats the engine fought at 60 frames per second with 87 Combatants. Blind readers named side, Rank and Armor at [Battlefield](../../design/ui/screens/combat-replay.md#glossary) size but not the kind of Weapon.
+- **Rigged models:** "Rigged Soldier Trial", <https://claude.ai/artifact/9WLrvy1xwtr4hWbZEWf94Q>. A soldier and a rifle from Tripo, exported as GLB with the Mixamo skeleton, which holds, aims and fires with sound. Covering the content takes 8 Agent bodies, 27 [Enemy](../../design/mechanics/domain-model.md#combat) bodies and 9 Weapons, at 1k or 2k textures.
+
+Waits on two decisions of the Game designer:
+
+- Which route to take, or which mix, e.g. rigged models for the look and the wireframe kit's Battlefield and Combat playback.
+- For rigged models: whether to first put this soldier on the Battlefield with 87 copies to measure the frame rate, which the trial recommends before more models are made, or first add the hit, [Incapacitated](../../design/mechanics/combat.md#combatant-condition-in-a-combat) and dead poses.
+
+Next: once the route is chosen, finish the prototype, then specify the new [Combat replay](../../design/ui/screens/combat-replay.md#glossary) art with the `apply` skill.

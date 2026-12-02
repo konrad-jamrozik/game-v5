@@ -16,6 +16,10 @@ The game is developed in rounds: the Game designer says what should change, the 
 
 [TODOs](todos.md) answers _what work has the Game designer set aside for later?_ It lists each Set-aside task with the T3 thread it came from.
 
+## Work Plan
+
+[Work Plan](work-plan.md) answers _what work was under way when development paused?_ It gives each unfinished line of work, the decision it waits on, and its next step.
+
 # How they relate
 
 The Development Loop relies on the Design and Implementation specifications for what each artifact owns, and on the `apply` skill for the steps of a change. TODOs holds work that has left a round unfinished, until a later round picks it up.

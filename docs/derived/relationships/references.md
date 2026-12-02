@@ -83,6 +83,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 22 | AISTUDY1 Basic Autopilot AI Study, 2026-11-25 | AGENT, ALAB, BASICAI, COMBAT, CONFIG, CORE, DOM, ECON, ENG, EQUIP, FACTION, GDR |
 | 22 | GDRS GDRs | AGENT, COMBAT, COMP, CORE, DOM, ECON, EFFECT, ENG, EQUIP, FACTION, GDR, LEAD, LICENSE, MUSIC, TSUM, VIS |
 | 22 | PERFLOG Performance Log | AGENT, BASICAI, COMBAT, COND, CORE, CSTATE, DOM, ECON, ENG, PERF, PLACE, SAVES, WHIST |
+| 22 | WORKPLAN Work Plan | COMBAT, CORE, CRPLAY, CSTATE, DETERM, DOM, ENG, GUI, PERF, TSUM, VIS |
 | 23 | AISTUDY4 Basic Autopilot AI Study, 2026-11-27, current AI | AGENT, AIEXPECT, BASICAI, COMBAT, CORE, DOM, ECON, ENG, GDR |
 
 ## Governance specifications
@@ -95,6 +96,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 2     | LOOP Development Loop                          | CONV       |
 | 2     | REL Artifact Relationships                     | CONV       |
 | 2     | TERM Terminology Conventions                   | CONV       |
+| 2     | WORKPLAN Work Plan                             | CONV       |
 | 3     | DCONV Design Specification Conventions         | CONV, TERM |
 | 3     | GLOSS Glossary Conventions                     | CONV, TERM |
 | 3     | ICONV Implementation Specification Conventions | CONV, REL  |
