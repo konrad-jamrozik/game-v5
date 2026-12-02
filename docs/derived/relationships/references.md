@@ -70,6 +70,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 20 | CONFIG Configuration | CORE, CRPLAY, CSIM, CSTATE, DETERM, ENG, GDR, GUI, SAVES, TIMELINE, TUTOR, VIS, WHIST |
 | 20 | CSCR Campaign Screen | AGENT, AUTO, CORE, CSTATE, DOM, ENDING, ENG, GUI, LIFE, SAVES, SITP, SOUNDS, TSUM |
 | 20 | PLACE Implementation Placement | CORE, MUSIC, SOUNDS, VIS |
+| 20 | WORKPLAN Work Plan | COMBAT, CORE, CRPLAY, CSTATE, DETERM, DOM, ENG, GUI, MUSIC, SOUNDS, TSUM, VIS |
 | 21 | ALAB Autopilot Lab | BASICAI, COMBAT, CONFIG, CORE, CSIM, DOM, ECON, ENG, FACTION, GDR |
 | 21 | CTEST Campaign Tests | BASICAI, CORE, DOM, ENG, PLACE |
 | 21 | GLOBE Globe Integration | CORE, ENG, GUI, PLACE |
@@ -83,7 +84,6 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 22 | AISTUDY1 Basic Autopilot AI Study, 2026-11-25 | AGENT, ALAB, BASICAI, COMBAT, CONFIG, CORE, DOM, ECON, ENG, EQUIP, FACTION, GDR |
 | 22 | GDRS GDRs | AGENT, COMBAT, COMP, CORE, DOM, ECON, EFFECT, ENG, EQUIP, FACTION, GDR, LEAD, LICENSE, MUSIC, TSUM, VIS |
 | 22 | PERFLOG Performance Log | AGENT, BASICAI, COMBAT, COND, CORE, CSTATE, DOM, ECON, ENG, PERF, PLACE, SAVES, WHIST |
-| 22 | WORKPLAN Work Plan | COMBAT, CORE, CRPLAY, CSTATE, DETERM, DOM, ENG, GUI, MUSIC, PERF, SOUNDS, TSUM, VIS |
 | 23 | AISTUDY4 Basic Autopilot AI Study, 2026-11-27, current AI | AGENT, AIEXPECT, BASICAI, COMBAT, CORE, DOM, ECON, ENG, GDR |
 
 ## Governance specifications

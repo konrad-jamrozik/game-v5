@@ -14,21 +14,6 @@ Development of the game paused on 2026-12-01. Each topic section below is one li
 
 None of the work below has changed the Implementation. Its prototypes are private claude.ai pages; their sources were written to temporary session folders and may be gone, so a resumed thread rebuilds from the published pages.
 
-# Make Player actions in the GUI respond within the Responsiveness targets
-
-Started on 2026-11-27 in the T3 thread `Weapon Assignment UI Lag`, ID `f952fe7d-076d-4fae-bf73-9002119903d9`.
-
-Equipping an [Agent](../../design/mechanics/domain-model.md#agency-and-agents) with a Weapon at [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns) 244 with 132 Agents took about 400 ms. The investigation measured why and recorded it in [Performance Log](../../implementation/guidance/performance-log.md#gui-player-action-investigation-2026-11-27), whose method and Responsiveness targets are in [Implementation Performance](../../implementation/guidance/implementation-performance.md). Its two earlier pages, "[Autopilot](../../design/foundation/engine-contract.md#autopilot) Speed-up Plan", <https://claude.ai/artifact/VFaA2KENgokxxsA68xjuFJ>, and "Autopilot Turn Growth", <https://claude.ai/artifact/Dp6eyvbNYzUvs15CdSTBFP>, were brought up to date with the log on 2026-12-01.
-
-Waits on two decisions of the [Game designer](../conventions/spec-conventions.md#participants):
-
-- Which of the eight Proposed rows of the GUI [Player action](../../design/foundation/engine-contract.md#player-actions-and-turns) investigation to carry out. The largest gains: engine queries cached by revision alone, about 70 of 105 ms; closing the Equipment picker in its own render, the first 200 ms as perceived; available actions without copies of the [World state](../../design/foundation/engine-contract.md#player-actions-and-turns), 25 ms to under 1 ms per refresh.
-- Whether the Responsiveness targets are right. The agent wrote them; the Game designer never stated them.
-
-The five Proposed rows of the Autopilot Turn investigation are also undecided, the largest being batched [Upgrade](../../design/mechanics/domain-model.md#agency-and-agents) purchases, which needs a [specification](../conventions/spec-conventions.md#specifications) change.
-
-Next: run the `apply` skill for the chosen rows, then fill in their [Observed gain](../../implementation/guidance/implementation-performance.md#glossary) in the Performance Log.
-
 # Add Motion to panels and dialogs
 
 Started on 2026-11-29 in the T3 thread `Game UI Panel and Popup Animations`, ID `ef07f7be-74c5-4e30-bf19-4ee02325a90e`.
@@ -37,7 +22,7 @@ The proposal: a Motion section of the [Design tokens](../../design/ui/visual-des
 
 The "Motion Lab" page, <https://claude.ai/artifact/1zL8MjpfTWYEj3CA58Jjvi>, is a clickable mock of the [Campaign](../../design/foundation/core-concepts.md#campaign-and-session) screen with variants for the [Turn summary](../../design/ui/screens/turn-summary.md#glossary), opening, closing and switching Detail views, the open-Detail-view marker, the Settings panel and Advance turn.
 
-Waits on: the Game designer trying the variants in the Motion Lab and choosing one for each part of the screen.
+Waits on: the [Game designer](../conventions/spec-conventions.md#participants) trying the variants in the Motion Lab and choosing one for each part of the screen.
 
 Next: write the choices into Visual Design, adding the new token names to its Glossary, and build the first pass with the `apply` skill.
 
@@ -50,7 +35,7 @@ The [Prologue](../../design/mechanics/turn-advancement.md#prologue) exists so th
 Two middle options keep the Initial Campaign state rule:
 
 - Load a [Campaign save](../../design/foundation/engine-contract.md#persisted-data) generated once, e.g. by an Autopilot AI playthrough. It keeps a real History but goes stale when the [Game build](../../design/foundation/core-concepts.md#game-build-and-content) changes.
-- Run the [Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access) for a fixed number of Turns on a fixed [Campaign seed](../../design/foundation/determinism-and-randomness.md#glossary). The content is then checked on that one seed instead of guaranteed on every seed.
+- Run the [Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access) for a fixed number of [Turns](../../design/foundation/engine-contract.md#player-actions-and-turns) on a fixed [Campaign seed](../../design/foundation/determinism-and-randomness.md#glossary). The content is then checked on that one seed instead of guaranteed on every seed.
 
 Waits on: whether the Game designer wants either option drafted as a design change. Commit `4f5f196` since made the Prologue a value only the preset sets.
 
@@ -74,7 +59,7 @@ The "Rigged Soldier Trial", <https://claude.ai/artifact/9WLrvy1xwtr4hWbZEWf94Q>,
 - **Short arms:** the arms are short for a 187 cm figure, so the torso turns far side-on to shoulder the rifle.
 - **Armor bends like cloth:** the model is one skin, so plates stretch when the arms come up.
 - **Per Weapon work:** each Weapon needs its grip, handguard, butt, muzzle and casing points set by hand.
-- **Size:** 4.8 MB for the soldier and 3.2 MB for the rifle at 4k textures; covering the content takes 8 Agent bodies, 27 [Enemy](../../design/mechanics/domain-model.md#combat) bodies and 9 Weapons.
+- **Size:** 4.8 MB for the soldier and 3.2 MB for the rifle at 4k textures; covering the content takes 8 [Agent](../../design/mechanics/domain-model.md#agency-and-agents) bodies, 27 [Enemy](../../design/mechanics/domain-model.md#combat) bodies and 9 Weapons.
 
 The earlier prototypes are superseded and remain only as reference: "Combatant Silhouettes", <https://claude.ai/artifact/AHLBGUConB9ysuWNciyicY>, for silhouettes told apart at 40 px; "Combatant Wireframes", <https://claude.ai/artifact/4KFEM2Lpwzheo6Y1KY9hYq>; and "Wireframe [Combat](../../design/mechanics/domain-model.md#combat) Feed", <https://claude.ai/artifact/HmwisNXiWCzWgG1gbdhb6W>, whose playback of three Combats the engine fought, with turning to face the target, aiming, flinching and falling, is the motion the rigged models take over.
 
