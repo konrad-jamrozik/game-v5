@@ -42,9 +42,9 @@ The Combat simulator V2 gives the screen to the Map view, under one row of contr
 
 - **Combat map:** a select of every [CombatMap](../../mechanics/tactical-combat.md#combatmap) that `session.combatSimulator.getCombatMaps()` returns, in that order, each shown by its `name`. The screen opens with the first, and selecting another shows it in the [opening view](#camera).
 - **Walls:** a neutral button that turns [cutting walls down](#walls-cut-down) off and on, and that the W key presses. It reads "Show all walls" while walls are cut down, as they are when the screen opens, and "Cut walls" while every wall stands at its full height.
+- **Combat:** a neutral button that opens and closes the [Combat panel](#combat-panel), and that the C key presses. It reads "Set up combat" while the Combat panel is closed and "Close combat" while it is open.
 - **Legend:** a neutral button that hides and shows the legend, and that the L key presses. It reads "Hide legend" while the legend is shown, as it is when the screen opens, and "Show legend" while it is hidden. The choice lasts while the screen is open.
 - **Reset view:** a neutral button that brings the Map view back to its opening view.
-- **Combat:** a neutral button that opens and closes the [Combat panel](#combat-panel), and that the C key presses. It reads "Set up combat" while the Combat panel is closed and "Close combat" while it is open.
 
 Under the row, at the left side of the Map view, a legend, while it is shown, names each kind of [Piece](../../mechanics/tactical-combat.md#pieces) and each [Starting area](../../mechanics/tactical-combat.md#combat-map) beside its colour.
 
