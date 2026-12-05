@@ -308,10 +308,11 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 
 # Tactical AI in the Session API
 
-The Tactical AI needs no operation of its own to act: it decides as the Ticks of `advanceTacticalCombat` pass. Two operations of `session.combatSimulator` let whoever plays a Tactical combat steer it and see why it decides as it does:
+The Tactical AI needs no operation of its own to act: it decides as the Ticks of `advanceTacticalCombat` pass. Three operations of `session.combatSimulator` let whoever plays a Tactical combat steer it and see why it decides as it does:
 
 - **`applyTacticalInput(state, input)`** also takes the Set Stance input and the Set Tactical AI input.
 - **`getTileScores(state, combatant)`** returns, for a Combatant Able to fight in the fight, its Caution, whether it has not made its move of the Bound, keeps its Tile, or neither, each of its Candidate Tiles with its Tile score, Offence, Exposure, Travel, Pull, and Spacing, and the Tile that a decision made on that state would have the Combatant keep or take.
+- **`getExposures(state)`** returns, for each Combatant Able to fight in the fight, its Exposure on the Tile it stands on.
 
 # TODOs
 

@@ -52,7 +52,7 @@ The Combat simulator V2 gives the screen to the Map view, under one row of contr
 - **Panel:** a neutral button that steps the Combat panel through wide, narrow, and hidden, and that the P key presses. It reads what the Combat panel is, e.g. "Panel: narrow", and the Combat panel opens wide.
 - **Help:** a "?" that looks like a [Tutorial bubble](../tutorials.md#glossary) and opens a note as one does. The note tells how a [Combatant](../../mechanics/domain-model.md#combat) is placed and told what to do with the pointer, and lists the keys of the screen, so that no part of the Combat panel spends a line on them.
 
-Under the row, at the left side of the Map view, stands a legend. Its heading "Legend" is a button with an arrow, which the L key presses: it collapses the legend to its heading and expands it again, and the legend opens expanded. Expanded, it names each kind of [Piece](../../mechanics/tactical-combat.md#pieces) and each [Starting area](../../mechanics/tactical-combat.md#combat-map) beside its colour. While the [Sight part](#sight) tints the [Watched Tiles](../../mechanics/tactical-combat.md#position-and-sight) of a side, the legend also shows the four steps of that tint, and while it draws [Sight lines](../../mechanics/tactical-combat.md#position-and-sight), their three looks.
+Under the row, at the left side of the Map view, stands a legend. Its heading "Legend" is a button with an arrow, which the L key presses: it collapses the legend to its heading and expands it again, and the legend opens expanded. Expanded, it names each kind of [Piece](../../mechanics/tactical-combat.md#pieces) and each [Starting area](../../mechanics/tactical-combat.md#combat-map) beside its colour. While the [Sight part](#sight) tints the [Watched Tiles](../../mechanics/tactical-combat.md#position-and-sight) of a side, the legend also shows the four steps of that tint, and while it draws [Sight lines](../../mechanics/tactical-combat.md#position-and-sight), their three looks. While the [Symbols part](#symbols) shows the symbols of the [Tasks](../../mechanics/tactical-ai.md#deciding), the legend names each, and while it shows the [Exposure](../../mechanics/tactical-ai.md#tile-score) symbols, the legend shows that symbol at the severities 0%, 50%, and 100%.
 
 [Combat Map Editor](combat-map-editor.md) states what drawing a Combat map adds to the row and to the select.
 
@@ -63,7 +63,8 @@ How the Game designer looks at a fight seldom changes, so the screen opens as it
 - whether [walls are cut down](#walls-cut-down), and whether the legend is expanded;
 - what the Panel button was last set to, and the Speed;
 - the checkbox and the select of the [Tile scores](#tile-scores);
-- the Watched Tiles select, the Sight lines checkbox, and the [Aim lines](combat-replay.md#glossary) checkbox of the [Sight part](#sight).
+- the Watched Tiles select, the Sight lines checkbox, and the [Aim lines](combat-replay.md#glossary) checkbox of the [Sight part](#sight);
+- the two checkboxes and the select of the [Symbols part](#symbols).
 
 Its [Game build default](../../foundation/engine-contract.md#persisted-data) is what each control is said to open at, e.g. the Speed 1×.
 
@@ -162,9 +163,10 @@ A Tactical combat runs by itself, so the Game designer lets it run, stops it whe
 3. **Selected Combatant:** its name, its Weapon, whether its weapon is raised or lowered, and its [Tactical order](../../mechanics/tactical-combat.md#play), e.g. "Go to (12, 7)", followed by "by hand" where an Order input gave it. Under them stand the same four Stance buttons for this Combatant alone, with the one in force marked, and Cancel order, a neutral button that makes the Order input that takes its Tactical order from it.
 4. **[Tile scores](../../mechanics/tactical-ai.md#tile-score):** the checkbox, the select, and the readout of the [Tile scores](#tile-scores).
 5. **Sight:** the select and the checkbox of the [Sight part](#sight).
-6. **Readouts:** the lines of the [Path](../../mechanics/tactical-combat.md#position-and-sight) and of the outlook, which [Orders by pointer](#orders-by-pointer) describes.
-7. **[Tactical log](../../mechanics/tactical-combat.md#play):** the [lines of the Tactical log](#log-lines) of the fight so far.
-8. **End combat:** a neutral button that, after a confirmation, drops the Tactical combat and shows the setup.
+6. **Symbols:** the checkboxes and the select of the [Symbols part](#symbols).
+7. **Readouts:** the lines of the [Path](../../mechanics/tactical-combat.md#position-and-sight) and of the outlook, which [Orders by pointer](#orders-by-pointer) describes.
+8. **[Tactical log](../../mechanics/tactical-combat.md#play):** the [lines of the Tactical log](#log-lines) of the fight so far.
+9. **End combat:** a neutral button that, after a confirmation, drops the Tactical combat and shows the setup.
 
 A Tile is named by its column and its row, counted from 1 from the west and from the north, e.g. "(12, 7)".
 
@@ -220,6 +222,47 @@ While the Sight lines checkbox is on, each Sight line of the selected Combatant,
 
 While the Aim lines checkbox is off, the Map view draws no line of an [Aim](#combatants-on-the-map-view), e.g. where the lines of many Combatants hide what they do.
 
+### Symbols
+
+What each Combatant is about stands in the Combat panel, but a fight is watched on the Map view, so the Map view tells it too, in symbols. The Symbols part holds a "Task symbols" checkbox, which the T key presses, an "Exposure symbols" checkbox, which the X key presses, and a "Go to marks" select of Off, Tiles, and Tiles and Paths, whose options the O key steps through. The checkboxes open on, and the select opens at Tiles. All three follow the fight as it runs, and none shows anything for a Combatant that is not Able to fight.
+
+While the Task symbols checkbox is on, the symbol of its [Task](../../mechanics/tactical-ai.md#deciding) stands over the head of each Combatant, on a dark disc, turned to the camera and seen through walls. It is in Text, and in Accent for a Bounding Combatant that has not made its move of the Bound.
+
+| Task                                                    | Symbol                     |
+| ------------------------------------------------------- | -------------------------- |
+| Advancing                                               | An arrow.                  |
+| Bounding                                                | Two chevrons.              |
+| Overwatching                                            | An eye.                    |
+| Holding                                                 | A shield.                  |
+| [Falling back](../../mechanics/tactical-ai.md#deciding) | An arrow that points back. |
+
+While the Exposure symbols checkbox is on, a triangle stands beside the place of the Task symbol for the [Exposure](../../mechanics/tactical-ai.md#tile-score) of each Combatant on the Tile it stands on, from `getExposures`. Its severity is the share of the current health of the Combatant that the Exposure would take in 20 Time Units, at most 100%:
+
+```text
+Severity = Exposure × 20 / current health
+```
+
+The triangle has the colour of that severity on the [Danger scale](../visual-design.md#danger-scale), and its opacity runs from 40% at a severity of 0% to 100% at a severity of 100%. A Combatant with an Exposure of 0 has none. E.g., a Combatant with a current health of 24 and an Exposure of 0.60 has a severity of 50%, so its triangle is in Accent text at an opacity of 70%.
+
+The Go to marks select says what of the [Go to](../../mechanics/tactical-combat.md#play) of every Combatant the floor shows:
+
+| Option | Shown |
+| --- | --- |
+| Off | Nothing. |
+| Tiles | The Tile that the Go to of each Combatant names is marked on the floor in the colour of the Starting area of its side. |
+| Tiles and Paths | Also the Path from each such Combatant to that Tile, from `getTacticalPath`, as a thin line on the floor in the same colour. |
+
+The mark of the Go to of the selected Combatant stays in Accent, as [Orders by pointer](#orders-by-pointer) says.
+
+What a side as a whole is commanded to do stands in one line above the Map view, in the fight and at its end, the Agents' side at the left and the Enemies' side at the right. For each side it holds, from left to right:
+
+- **Side:** the name of the side, in the colour of its Starting area.
+- **Stance:** the symbol and the name of the [Stance](../../mechanics/tactical-ai.md#deciding) that every Combatant of the side Able to fight has, e.g. the arrow and "Advance", followed by "AI" while the Stance of each of them is left to the Tactical AI. The symbol of Advance is that of [Advancing](../../mechanics/tactical-ai.md#deciding), the symbol of Hold position that of [Holding](../../mechanics/tactical-ai.md#deciding), and the symbol of Fall back that of Falling back. Where their Stances differ it reads "Mixed Stances", without a symbol.
+- **[Bounding overwatch](../../mechanics/tactical-ai.md#bounding-overwatch):** once the side is in [Bounding overwatch](../../mechanics/tactical-ai.md#tactician), the symbol of Bounding and the [Fire team](../../mechanics/tactical-ai.md#tactician) that makes the Bound, "Fire team 1" for the first and "Fire team 2" for the second.
+- **Retreating:** for the Agents' side, "Retreating" in Warning while it is retreating.
+
+A side with no Combatant Able to fight reads its name alone.
+
 ### Log lines
 
 What happened stays readable while the fight goes on. The Tactical log part lists the Tactical log from the Begin input on, one line for each entry, the latest last and in view. Each line opens with its time, e.g. "55.2 ·", and goes on:
@@ -245,7 +288,7 @@ A Tactical combat that has ended is worth watching again: why a side lost shows 
 1. **Outcome line:** the [Combat outcome](../../mechanics/combat.md#combat-rounds-and-results) and the time at which it came, e.g. "Won after 412.5 TU". Under it, one line for each side gives the shots it made and the shots that hit, e.g. "Agents' side: 14 shots, 6 hits".
 2. **Replay:** a slider over the time from 0 to the end, whose time the Time line of the Run controls reads. The Map view and the Combatants below show the Tactical combat as it stood at the time of the slider, from the state that `getTacticalStateAt` returns. Play moves the slider on as the time of the fight passed, with all that is [seen on the figures](#combatants-on-the-map-view), and stops at the end. The replay opens at the end, and the Left arrow key and the Right arrow key move the slider by 1 Time Unit.
 3. **Combatants:** as in the fight. Selecting one shows its outlook at the time of the slider.
-4. **Tile scores and Sight:** the [Tile scores](#tile-scores) part and the [Sight part](#sight) of the fight, which show the selected Combatant and the two sides at the time of the slider.
+4. **Tile scores, Sight, and Symbols:** the [Tile scores](#tile-scores) part, the [Sight part](#sight), and the [Symbols part](#symbols) of the fight, which show the Combatants and the two sides at the time of the slider.
 5. **Tactical log:** every line of the Tactical log, with the last line at or before the time of the slider marked in Accent. Pressing a line moves the slider to its time.
 6. **New combat:** the primary button, which drops the Tactical combat and shows the setup with its rows as they were.
 
