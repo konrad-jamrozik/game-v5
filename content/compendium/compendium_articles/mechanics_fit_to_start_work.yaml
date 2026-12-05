@@ -14,4 +14,4 @@ formulas:
     text: 'Full: no health lost'
   - label: 'Deploying to a Mission site'
     text: 'Needs no fitness to start work, only that the Agent could still fight'
-see_also: [mechanics_exhaustion, mechanics_health, mechanics_assignments, mechanics_fully_rested_agent]
+see_also: [mechanics_exhaustion, mechanics_health, mechanics_assignments, mechanics_rested_agent]

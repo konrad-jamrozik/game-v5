@@ -104,7 +104,7 @@ Agents are the people of your Agency. Each one has [skill](#skill), [health](#he
 | A hired Agent       | Starts on Standby, armed with only a Knife, and arrives next turn                       |
 | Killed or dismissed | The Agent is gone for good, and its skill with it                                       |
 
-See also: [Skill](#skill) · [Health](#health) · [Exhaustion](#exhaustion) · [Assignments](#assignments) · [Hiring and upkeep](#hiring-and-upkeep) · [Deployable Agent](#deployable-agent) · [Fit to start work](#fit-to-start-work) · [In base Agent](#in-base-agent) · [Away Agent](#away-agent) · [Fully rested Agent](#fully-rested-agent) · [Recovering Agent](#recovering-agent) · [Incapacitated Agent](#incapacitated-agent) · [Field agent](#field-agent)
+See also: [Skill](#skill) · [Health](#health) · [Exhaustion](#exhaustion) · [Assignments](#assignments) · [Hiring and upkeep](#hiring-and-upkeep) · [Deployable Agent](#deployable-agent) · [Fit to start work](#fit-to-start-work) · [In base Agent](#in-base-agent) · [Away Agent](#away-agent) · [Rested Agent](#rested-agent) · [Recovering Agent](#recovering-agent) · [Incapacitated Agent](#incapacitated-agent) · [Field agent](#field-agent)
 
 ### Ammo in a Combat
 
@@ -447,7 +447,7 @@ See also: [Faction operations](#faction-operations) · [Panic](#panic) · [Winni
 
 Source: `content/compendium/compendium_articles/mechanics_fit_to_start_work.yaml`
 
-An [Agent](#agents) that is Fit to start work is rested and healthy enough to begin [Contracting](#contracting), [Training](#training), or an [Investigation](#investigations). An Agent already at work keeps working until it is too [tired](#exhaustion), even once it is no longer fit to start.
+An [Agent](#agents) that is Fit to start work is [rested](#rested-agent) and healthy enough to begin [Contracting](#contracting), [Training](#training), or an [Investigation](#investigations). An Agent already at work keeps working until it is too [tired](#exhaustion), even once it is no longer fit to start.
 
 | Formulas |  |
 | --- | --- |
@@ -455,21 +455,7 @@ An [Agent](#agents) that is Fit to start work is rested and healthy enough to be
 | [Health](#health) | Full: no health lost |
 | Deploying to a [Mission site](#mission-sites) | Needs no fitness to start work, only that the Agent could still fight |
 
-See also: [Exhaustion](#exhaustion) · [Health](#health) · [Assignments](#assignments) · [Fully rested Agent](#fully-rested-agent)
-
-### Fully rested Agent
-
-Source: `content/compendium/compendium_articles/mechanics_fully_rested_agent.yaml`
-
-A Fully rested Agent has no [exhaustion](#exhaustion) left, so more rest cannot make it any fresher. Its [health](#health) may still be low.
-
-| Formulas |  |
-| --- | --- |
-| Exhaustion | 0 |
-| Getting there | Each [turn](#turns) on [Standby](#assignments) or [Recovery](#recovery) lowers exhaustion by 5, plus [Upgrades](#upgrades) |
-| Max [combat rating](#combat-rating) | The combat rating the [Agent](#agents) would have if it were fully rested and had lost no health |
-
-See also: [Exhaustion](#exhaustion) · [Fit to start work](#fit-to-start-work) · [Combat rating](#combat-rating)
+See also: [Exhaustion](#exhaustion) · [Health](#health) · [Assignments](#assignments) · [Rested Agent](#rested-agent)
 
 ### Health
 
@@ -678,6 +664,20 @@ An [Agent](#agents) that comes back from a [Mission](#missions) with lost [healt
 
 See also: [Health](#health) · [Exhaustion](#exhaustion) · [Health recovery](#health-recovery) · [Exhaustion recovery](#exhaustion-recovery)
 
+### Rested Agent
+
+Source: `content/compendium/compendium_articles/mechanics_rested_agent.yaml`
+
+A Rested Agent has no [exhaustion](#exhaustion) left, so more rest cannot make it any fresher. Its [health](#health) may still be low.
+
+| Formulas |  |
+| --- | --- |
+| Exhaustion | 0 |
+| Getting there | Each [turn](#turns) on [Standby](#assignments) or [Recovery](#recovery) lowers exhaustion by 5, plus [Upgrades](#upgrades) |
+| Max [combat rating](#combat-rating) | The combat rating the [Agent](#agents) would have if it were Rested and had lost no health |
+
+See also: [Exhaustion](#exhaustion) · [Fit to start work](#fit-to-start-work) · [Combat rating](#combat-rating)
+
 ### Retreat
 
 Source: `content/compendium/compendium_articles/mechanics_retreat.yaml`
@@ -697,7 +697,7 @@ See also: [Combat](#combat) · [Combat outcome](#combat-outcome) · [Missions](#
 
 Source: `content/compendium/compendium_articles/mechanics_skill.yaml`
 
-Skill is how good an [Agent](#agents) is at everything it does: earning [money](#money-and-funding), investigating, and fighting. [Training](#training) and [Missions](#missions) raise it for good, and nothing lowers it. Lost [health](#health) and [exhaustion](#exhaustion) reduce how much of its skill an Agent can use, until it has healed and rested; what is left is its effective skill.
+Skill is how good an [Agent](#agents) is at everything it does: earning [money](#money-and-funding), investigating, and fighting. [Training](#training) and [Missions](#missions) raise it for good, and nothing lowers it. Lost [health](#health) and [exhaustion](#exhaustion) reduce how much of its skill an Agent can use, until it has healed and [rested](#rested-agent); what is left is its effective skill.
 
 | Formulas |  |
 | --- | --- |
@@ -1044,7 +1044,7 @@ A senior officer who directs the larger [operations](#faction-operations) of a c
 
 Source: `content/compendium/compendium_articles/cult_leader_article.yaml`
 
-The heart of a cult, guarded in its headquarters. Only a strong, rested team should face the Cult leader, who must be captured and interrogated before the cult can be ended.
+The heart of a cult, guarded in its headquarters. Only a strong, [rested](#rested-agent) team should face the Cult leader, who must be captured and interrogated before the cult can be ended.
 
 | `cult_leader`  | EnemyArchetype          |
 | -------------- | ----------------------- |
