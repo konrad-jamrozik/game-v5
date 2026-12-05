@@ -25,15 +25,15 @@ The Turn summary tells the Player, as soon as an Advance turn ends, what it did 
 
 After an Advance turn that the Player requested through the GUI is committed, the GUI shows the Turn summary when that Advance turn has at least one Summary event other than an Expired [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), which the [Situation panel](situation-panel.md#glossary) [already shows](situation-panel.md#groups), and shows nothing otherwise. Once shown, or reopened, the Turn summary shows the Expired Mission sites as well. It reads every Summary event from the [Turn report](../../foundation/campaign-state.md#glossary) and the [Current world state](../../foundation/engine-contract.md#player-actions-and-turns).
 
-The Summary events come in these kinds, in this order, and in the order of the Turn report within a kind. Each kind has a colour, which marks its [dot](#stepping-through-events) and the eyebrow above its title.
+The Summary events come in these kinds, in this order, and in the order of the Turn report within a kind; the Mission sites come first, as in the [Turn Report View](turn-report-view.md#sections). Each kind has a colour, which marks its [dot](#stepping-through-events) and the eyebrow above its title.
 
 | Kind | One Summary event for each | Colour |
 | --- | --- | --- |
+| New Mission site | [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) [created in the Advance turn](../../mechanics/missions.md#turn-report) | Warning |
+| Expired Mission site | Mission site that became Expired in the Advance turn; one that became Cancelled is left out | Danger deep |
 | Mission | [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) resolved, Won or Lost | Accent when Won, Danger when Lost |
 | Investigation completed | [Investigation](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) that [completed in the Advance turn](../../mechanics/investigations.md#turn-report) | Investigation |
 | Lead discovered | [Lead](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) [discovered in the Advance turn](../../mechanics/leads-and-progression.md#turn-report) | Notice |
-| New Mission site | Mission site [created in the Advance turn](../../mechanics/missions.md#turn-report) | Warning |
-| Expired Mission site | Mission site that became Expired in the Advance turn; one that became Cancelled is left out | Danger deep |
 | Investigation interrupted | item of the [section of that name](turn-report-view.md#sections) in the Turn Report View | Text muted |
 
 Each Summary event has a title, a tag beside its kind, a meta line under its title, and details, so that the Player needs the full Turn report only for what a Summary event does not hold:
