@@ -42,10 +42,11 @@ The Combat simulator V2 gives the screen to the Map view, under one row of contr
 
 - **Combat map:** a select of every [CombatMap](../../mechanics/tactical-combat.md#combatmap) that `session.combatSimulator.getCombatMaps()` returns, in that order, each shown by its `name`. The screen opens with the first, and selecting another shows it in the [opening view](#camera).
 - **Walls:** a neutral button that turns [cutting walls down](#walls-cut-down) off and on, and that the W key presses. It reads "Show all walls" while walls are cut down, as they are when the screen opens, and "Cut walls" while every wall stands at its full height.
+- **Legend:** a neutral button that hides and shows the legend, and that the L key presses. It reads "Hide legend" while the legend is shown, as it is when the screen opens, and "Show legend" while it is hidden. The choice lasts while the screen is open.
 - **Reset view:** a neutral button that brings the Map view back to its opening view.
 - **Combat:** a neutral button that opens and closes the [Combat panel](#combat-panel), and that the C key presses. It reads "Set up combat" while the Combat panel is closed and "Close combat" while it is open.
 
-Under the row, at the left side of the Map view, a legend names each kind of [Piece](../../mechanics/tactical-combat.md#pieces) and each [Starting area](../../mechanics/tactical-combat.md#combat-map) beside its colour.
+Under the row, at the left side of the Map view, a legend, while it is shown, names each kind of [Piece](../../mechanics/tactical-combat.md#pieces) and each [Starting area](../../mechanics/tactical-combat.md#combat-map) beside its colour.
 
 [Combat Map Editor](combat-map-editor.md) states what drawing a Combat map adds to the row and to the select.
 
@@ -72,7 +73,7 @@ A Piece is told from another by its shape and its colour alone, so the Map view 
 The camera never distorts the ground: it draws without perspective, so that a Tile has the same size wherever it lies and distances compare across the Combat map. In the opening view it looks at the centre of the Combat map from the south-east, down along the diagonal of a cube, i.e. the isometric angle, zoomed so that the whole Combat map is in view.
 
 - **Pan:** dragging with the primary mouse button, or with the middle one, moves the point the camera looks at over the floor, and never past the rim of the Combat map.
-- **Turn:** dragging with the secondary mouse button turns the camera around the vertical line through the point it looks at, and never changes how steeply it looks down. The Q key and the E key turn it by 45° to the left and to the right.
+- **Turn:** dragging with the secondary mouse button turns the camera around the vertical line through the point it looks at, and never changes how steeply it looks down. While the Q key or the E key is held, the camera turns to the left or to the right at a steady 90° a second, and stops when the key is released; while both are held it does not turn.
 - **Zoom:** the mouse wheel zooms in and out, between the whole Combat map in view and 6 Tiles across the height of the Map view.
 
 One mouse button both moves the camera and acts on the Combat map, so a click is told from a drag by how far the pointer travels. A press of a mouse button is a click when the button is released before the pointer has been more than 4 pixels from where it was pressed. Any other press is a drag, which moves the camera once the pointer is that far and is never also a click. The Map view never opens the context menu of the browser.
