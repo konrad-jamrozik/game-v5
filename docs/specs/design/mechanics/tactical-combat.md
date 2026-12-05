@@ -29,7 +29,7 @@ The ground of a Tactical combat and its parts.
 | Tile | One square of a Combat map, 1 metre on a side. | Cell; square, naming a Tile |
 | Edge | One side of a Tile: the line between two neighbouring Tiles, or between a Tile and the rim of the Combat map. | Boundary or border, naming an Edge |
 | Starting area | The Tiles of a Combat map on which the Combatants of one side stand when a Tactical combat starts. | Spawn area; deployment zone |
-| Starting location | One group of Tiles of a Starting area that are joined Edge to Edge, in which the Combatants of a side start together. | Spawn point; start zone |
+| Starting location | The Tiles of a Starting area near one Tile of it, on which the Combatants of a side start together. | Spawn point; start zone |
 
 ## Pieces
 
@@ -129,7 +129,7 @@ The Letter is the character that stands for the Piece in a [CombatMap](#combatma
 
 Each side needs ground of its own to stand on before the first attack. A Combat map has two Starting areas, one for the [Agents' side](combat.md#combatant-condition-in-a-combat) and one for the [Enemies' side](combat.md#combatant-condition-in-a-combat). A Tile belongs to at most one Starting area, and a Tile that holds a Tile object to neither.
 
-A side need not start in the same place twice, so a Starting area is made of one or more Starting locations. Two of its Tiles belong to one Starting location when one is reached from the other by going from Tile to Tile of that Starting area, each time to one that shares an Edge with the last.
+A Starting area may be far larger than a side needs, e.g. 3 Tiles deep along a whole side of the Combat map, and a side starts together, so it starts in a Starting location. The Starting location around a Tile of a Starting area is every Tile of that Starting area at most 3 columns and at most 3 rows away from it. Where those are fewer Tiles than the side has Combatants, it reaches further, by the least whole number of columns and rows at which they are not.
 
 # Valid Combat maps
 
@@ -176,7 +176,7 @@ The [effective skill](agents-spec.md#effective-skill) of a Combatant is formed f
 
 Where a side starts is its first decision, so a Tactical combat starts with Placement rather than with the Combatants already in place. No time passes in Placement, which starts with every Combatant on a Tile and takes two Tactical inputs, Place and Begin.
 
-- **Start:** the seed draws where each side starts, so that no two Tactical combats need start alike. First each side, the Agents' side before the Enemies' side, comes to have one Starting location: a random outcome whose possible values are the Starting locations of its Starting area that have at least as many Tiles as the side has Combatants, each with the same [Probability](../foundation/numbers.md#glossary). A side for which none has as many starts on its whole Starting area in place of one Starting location. Then the Combatants are put down one after another, the Agents' side first and each side in its order. The Tile of each is a random outcome whose possible values are the Tiles of the Starting location of its side that leave it room, i.e. those on which no Combatant stands and around which none stands on any of the eight Tiles, each with the same Probability. When no Tile leaves it room, they are the Tiles on which no Combatant stands. Each has the Facing nearest to the direction from the middle of the Starting location of its side to the middle of that of the other side, where the middle is the mean of the centres of its Tiles, and north when the two middles are one point.
+- **Start:** the seed draws where each side starts, so that no two Tactical combats need start alike. First each side, the Agents' side before the Enemies' side, comes to have one Starting location: the one around a Tile that is a random outcome whose possible values are the Tiles of its Starting area, each with the same [Probability](../foundation/numbers.md#glossary). Then the Combatants are put down one after another, the Agents' side first and each side in its order. The Tile of each is a random outcome whose possible values are the Tiles of the Starting location of its side that leave it room, i.e. those on which no Combatant stands and around which none stands on any of the eight Tiles, each with the same Probability. When no Tile leaves it room, they are the Tiles on which no Combatant stands. Each has the Facing nearest to the direction from the middle of the Starting location of its side to the middle of that of the other side, where the middle is the mean of the centres of its Tiles, and north when the two middles are one point.
 - **Place:** puts a Combatant on any Tile of the Starting area of its side on which no other Combatant stands, with any Facing. It may be made any number of times, for either side in any order.
 - **Begin:** ends Placement and starts the fight at the time 0. Every Combatant then has its weapon lowered and no Tactical order.
 
