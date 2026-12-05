@@ -285,7 +285,7 @@ A column that shows a game quantity is wide enough for the widest value that qua
 | Health | Three digits, followed by the max health it is out of when the column shows both, e.g. "123/123". |
 | Armor | Three digits, e.g. "123". |
 | Damage, e.g. a Weapon's damage or the damage a participant dealt or took in a Combat | Three digits, e.g. "123". |
-| Experience gained, e.g. Mission experience | Three digits after its sign, e.g. "+123". |
+| Experience gained, e.g. Mission experience | Four digits after its sign, e.g. "+1,234", because combat experience counts every attack of a Combat. |
 | Chance, e.g. a hit chance | Two digits and one decimal before the percent sign, e.g. "99.9%". |
 
 A column that shows a value at two moments joined by "→" holds the widest value on both sides, e.g. "1,234 → 1,234" for an effective skill, "123 → 123/123" for a health, and "123 → 123" for an armor. A column that shows several quantities in one value holds the widest value of each, e.g. "99.9% (1,234 vs 1,234)" for a hit chance with the effective skills it compares.
