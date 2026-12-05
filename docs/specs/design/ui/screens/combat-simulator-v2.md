@@ -103,16 +103,21 @@ Place is the primary button. It has `session.combatSimulator.startTacticalCombat
 
 ## Combatants on the Map view
 
-A Combatant must be told from the ground and from the other side at a glance, and its [Facing](../../mechanics/tactical-combat.md#position-and-sight) must read from wherever the camera stands. Each is a figure of a few solids on its Tile: a body in the colour of the Starting area of its side, a head, and its weapon, a bar that points along its Facing. The selected Combatant stands in a ring on the floor in Accent.
+A Combatant must be told from the ground and from the other side at a glance, and its [Facing](../../mechanics/tactical-combat.md#position-and-sight) must read from wherever the camera stands. Each is the figure of a person on its Tile, with a head, a torso, arms, legs, and boots, clothed in the colour of the Starting area of its side, and it holds its weapon in its hands. What it wears and holds is read off the figure:
+
+- **Armor:** the more [effective armor](../../mechanics/agents-spec.md#combatant-attributes) a Combatant has, the more the figure wears: plain clothes and a bare head, then a vest and a helmet, then plates on its limbs, and at the most a closed helmet.
+- **Weapon shape:** the weapon has the shape of its kind, by the `shot` of its Weapon, e.g. a pistol, a rifle with a sight, a machine gun, or a laser rifle, whose lens glows in the colour of its beam.
+
+The selected Combatant stands in a ring on the floor in Accent.
 
 What a Combatant does is seen on its figure, so that the fight is read off the Map view:
 
-- **Step and [Rotation](../../mechanics/tactical-combat.md#position-and-sight):** a figure glides from the Tile it leaves to the Tile it goes to over the time of its [Step](../../mechanics/tactical-combat.md#position-and-sight), and turns over the time of its Rotation.
-- **Weapon:** the weapon hangs low at the side of the figure while it is lowered, and is level at the height of the shoulders while it is raised. It swings up over a [Raise](../../mechanics/tactical-combat.md#shots) and down over a [Lower](../../mechanics/tactical-combat.md#shots).
+- **Step and [Rotation](../../mechanics/tactical-combat.md#position-and-sight):** a figure walks from the Tile it leaves to the Tile it goes to over the time of its [Step](../../mechanics/tactical-combat.md#position-and-sight), two paces to a Step, and turns over the time of its Rotation.
+- **Weapon:** while the weapon is lowered the figure holds it low, a long one across its body and a short one at its side. While it is raised the figure holds it level at the height of its shoulders, pointing along its Facing, a long one against its shoulder and a short one in both hands ahead of it. It swings up over a [Raise](../../mechanics/tactical-combat.md#shots) and down over a [Lower](../../mechanics/tactical-combat.md#shots).
 - **Aim:** a faint line from the weapon to the target grows over the [Aim](../../mechanics/tactical-combat.md#shots).
 - **Fire:** the weapon flashes at its muzzle and lights the floor around it for a moment, and the shot crosses to the target at once: a round with a streak for a kinetic shot and a beam for an energy shot, the two kinds that the [shots of the Combat replay](combat-replay.md#shots) tell apart by the `shot` of the Weapon, in the colours they have there. A hit ends at the target, throws sparks from it, and shakes it, and a miss flies on past it.
 - **Recover:** the weapon kicks back at the [Fire](../../mechanics/tactical-combat.md#shots) and comes forward again over the [Recover](../../mechanics/tactical-combat.md#shots).
-- **Fallen:** a Combatant that ceases to be [Able to fight](../../mechanics/combat.md#combatant-condition-in-a-combat) topples, and then lies on the floor of its Tile, darkened.
+- **Fallen:** a Combatant that ceases to be [Able to fight](../../mechanics/combat.md#combatant-condition-in-a-combat) collapses, and then lies curled on the floor of its Tile, darkened, with its weapon beside it.
 
 What a shot sounds like is said by the [Tactical combat Sounds](../sounds.md#tactical-combat-sounds).
 
