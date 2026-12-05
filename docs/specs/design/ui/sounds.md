@@ -5,14 +5,14 @@
 | Spec ID | SOUNDS |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | The short sounds the graphical user interface plays in answer to the Player and for the attacks of the Combat replay: the Sound set, when each Sound plays, and its settings. |
+| Owns | The short sounds the graphical user interface plays in answer to the Player, for the attacks of the Combat replay, and for the shots of a Tactical combat: the Sound set, when each Sound plays, and its settings. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
 
 The GUI answers the Player's clicks with short sounds, so that the command console feels like a responsive instrument and the Player hears that an order was taken without looking for its effect. Each Sound has one meaning: one Sound answers a Main click, which does something, another answers a Select click, which only chooses what to look at or act on, a third answers a Go back, which leaves or cancels something, and a fourth announces that an Advance turn brought news worth a Turn summary.
 
-The Combat replay is the one place where the GUI plays Sounds for what it shows rather than for a click: the Player watches a Combat there, so each attack is heard as it is seen, with a Sound for its Weapon and another for its hit.
+The Combat replay and the Combat simulator V2 are where the GUI plays Sounds for what it shows rather than for a click: a fight is watched there, so each shot is heard as it is seen, with a Sound for its Weapon and another for its hit.
 
 Sounds belong to the [Graphical User Interface](gui.md) alone, like the [Music](music.md) they play over. They read no game state beyond what the GUI already shows, change no [Campaign state](../foundation/core-concepts.md#campaign-and-session), and draw no random outcome of a [Campaign](../foundation/core-concepts.md#campaign-and-session); the [Command-Line Interface](cli.md) plays no sounds. Their two settings are part of [Global configuration](../foundation/engine-contract.md#persisted-data), so a choice the Player makes once applies in every later [Session](../foundation/core-concepts.md#campaign-and-session).
 
@@ -20,8 +20,9 @@ Sounds belong to the [Graphical User Interface](gui.md) alone, like the [Music](
 
 | Term | Definition |
 | --- | --- |
-| Sound | One short sound that the GUI plays in answer to the Player or for an attack of the [Combat replay](screens/combat-replay.md#glossary), [supplied as one audio file](#sound-set) and named by its Sound name. |
+| Sound | One short sound that the GUI plays in answer to the Player, for an attack of the [Combat replay](screens/combat-replay.md#glossary), or for a shot of a [Tactical combat](../mechanics/tactical-combat.md#combat-map), [supplied as one audio file](#sound-set) and named by its Sound name. |
 | Combat replay Sound | A Sound that the GUI plays [for an attack that the Combat replay plays](#combat-replay-sounds), e.g. `shot-rifle`. |
+| Tactical combat Sound | A Sound that the GUI plays [for a shot of a Tactical combat that the Map view shows](#tactical-combat-sounds), e.g. `hit-energy`. |
 | Sound name | The name of a Sound, which is the name of its file without the extension, e.g. `main-click`. |
 | Sound set | The [Sounds](#sound-set) that the [Game build](../foundation/core-concepts.md#game-build-and-content) supplies for the GUI to play. |
 | Main click | A Player input that [does something](#main-click), e.g. opens a Detail view, advances the Turn, or hires Agents. |
@@ -48,13 +49,13 @@ The GUI plays the following Sounds. A file of the directory whose Sound name is 
 | `select-click` | On every [Select click](#select-click). |
 | `go-back-click` | On every [Go back](#go-back). |
 | `interesting-turn-summary` | When the [Turn summary](screens/turn-summary.md#glossary) [appears after an Advance turn](#turn-summary). |
-| `shot-` followed by a [shot](screens/combat-replay.md#shots) with a hyphen for each underscore, e.g. `shot-light-pistol` | When a Weapon with that shot [fires in the Combat replay](#combat-replay-sounds). |
-| `hit-blade`, `hit-kinetic`, `hit-energy` | When a shot of that kind [hits its defender in the Combat replay](#combat-replay-sounds). |
-| `miss-kinetic-1`, `miss-kinetic-2`, `miss-kinetic-3` | One of the three when a kinetic shot [passes its defender in the Combat replay](#combat-replay-sounds). |
+| `shot-` followed by a [shot](screens/combat-replay.md#shots) with a hyphen for each underscore, e.g. `shot-light-pistol` | When a Weapon with that shot [fires in the Combat replay](#combat-replay-sounds) or [in a Tactical combat](#tactical-combat-sounds). |
+| `hit-blade`, `hit-kinetic`, `hit-energy` | When a shot of that kind [hits its defender in the Combat replay](#combat-replay-sounds) or [its target in a Tactical combat](#tactical-combat-sounds). |
+| `miss-kinetic-1`, `miss-kinetic-2`, `miss-kinetic-3` | One of the three when a kinetic shot [passes its defender in the Combat replay](#combat-replay-sounds) or [its target in a Tactical combat](#tactical-combat-sounds). |
 
 # When Sounds play
 
-Every Sound but a [Combat replay Sound](#combat-replay-sounds) answers one input of the Player, so the Player hears such a Sound only for what they did, never for what the game does on its own, e.g. an [Advance turn](../foundation/engine-contract.md#player-actions-and-turns) that [Autopilot](../foundation/engine-contract.md#autopilot) requests plays no Sound. The Player's inputs fall into four kinds: a Main click, a Select click, a Go back, and every other input, which plays no Sound. A key that does what a button does, e.g. a keyboard shortcut, plays the Sound that the button plays.
+Every Sound but a [Combat replay Sound](#combat-replay-sounds) and a [Tactical combat Sound](#tactical-combat-sounds) answers one input of the Player, so the Player hears such a Sound only for what they did, never for what the game does on its own, e.g. an [Advance turn](../foundation/engine-contract.md#player-actions-and-turns) that [Autopilot](../foundation/engine-contract.md#autopilot) requests plays no Sound. The Player's inputs fall into four kinds: a Main click, a Select click, a Go back, and every other input, which plays no Sound. A key that does what a button does, e.g. a keyboard shortcut, plays the Sound that the button plays.
 
 ## Main click
 
@@ -97,7 +98,7 @@ Reopening the Turn summary from the [Turn Report View](screens/turn-report-view.
 
 ## Combat replay Sounds
 
-The [Combat replay](screens/combat-replay.md) is watched rather than operated, so its Sounds follow what the [Battlefield](screens/combat-replay.md#glossary) shows: each marks a moment of a [shot](screens/combat-replay.md#shots), and plays at the instant the Player sees that moment. They are the only Sounds that answer no single input of the Player; the Player still hears them only for a playing they started.
+The [Combat replay](screens/combat-replay.md) is watched rather than operated, so its Sounds follow what the [Battlefield](screens/combat-replay.md#glossary) shows: each marks a moment of a [shot](screens/combat-replay.md#shots), and plays at the instant the Player sees that moment. They answer no single input of the Player; the Player still hears them only for a playing they started.
 
 For each attack that the Combat replay plays, whether at a pace, as a step, or picked with the slider or a row of the [Combat log](../mechanics/combat.md#combat-rounds-and-results), the GUI plays:
 
@@ -108,6 +109,16 @@ For each attack that the Combat replay plays, whether at a pace, as a step, or p
 An attack that is shown without being played plays no Sound, e.g. after the Rewind button, and neither does a paused attack until it plays on.
 
 With Overlap or Instant on, many attacks play at once, and a wall of Sounds would say less than a few. So of the Combat replay Sounds of one Sound name that would start at the same moment only one is played, the three `miss-kinetic` Sounds counting as one Sound name, and at most 6 Combat replay Sounds play at the same time: one that would start while 6 are playing is not played. So that a Weapon fired again and again does not sound like a machine, the Sounds of each attack are played up to 6% lower or higher in pitch than authored, by an amount that follows from the attack's place in the Combat log, so that the same attack always sounds the same.
+
+## Tactical combat Sounds
+
+A Tactical combat is watched on the [Map view](screens/combat-simulator-v2.md#glossary) of the [Combat simulator V2](screens/combat-simulator-v2.md#glossary) as a [Combat](../mechanics/domain-model.md#combat) is in the Combat replay, so its shots are heard in the same Sounds. For each [Fire](../mechanics/tactical-combat.md#shots) that the Map view shows as the Tactical combat runs, or as its replay plays, the GUI plays:
+
+1. **Shot:** the `shot-` Sound of the `shot` of the Weapon of the shooter, once, at the Fire.
+2. **Hit:** when the shot hits, one Sound as it lands on the target: `hit-kinetic` for a kinetic shot, and `hit-energy` for an energy shot.
+3. **Miss:** when a kinetic shot misses, one of `miss-kinetic-1`, `miss-kinetic-2`, and `miss-kinetic-3` once, as it passes the target. Which one follows from the place of the Fire in the [Tactical log](../mechanics/tactical-combat.md#play).
+
+A Fire that is shown without being played plays no Sound, e.g. while the Tactical combat is paused or while the slider of its replay is dragged. The [limits on Combat replay Sounds](#combat-replay-sounds) hold for the Tactical combat Sounds as well, i.e. one Sound of a Sound name at one moment, at most 6 at the same time, and the shift in pitch, which follows from the place of the Fire in the Tactical log.
 
 # Sound settings
 

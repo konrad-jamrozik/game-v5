@@ -1,13 +1,14 @@
 id: tactical_combat_parameters
 type: TacticalCombatParameters
-time_units_base: 40 # the Maximum Time Units of a Combatant with a Tactical speed of 0
-time_units_per_speed: 0.25 # a Tactical speed of 60 gives 40 + 15 = 55 Maximum Time Units
-step_cost: 4 # a straight Step
-diagonal_step_cost: 5.7 # a diagonal Step: 4 times the square root of 2, rounded up to a tenth
-door_opening_cost: 4 # added to the Step that opens a Door
-rotation_cost: 1 # each 45 degrees of a Rotation
+step_time: 4 # a straight Step, in Time Units
+diagonal_step_time: 5.7 # a diagonal Step: 4 times the square root of 2, rounded up to a tenth
+door_opening_time: 4 # added to the Step that opens a Door
+rotation_time: 1 # each 45 degrees of a Rotation
+settle_time: 8 # how long after a Step a Combatant is still Moving
 distance_penalty: 2 # percentage points a shot loses for each Tile beyond its range
 half_cover_factor: 0.6 # what a shot keeps of its Hit chance against a target in Half cover
 full_cover_factor: 0.3 # and against a target in Full cover
 unseen_attacker_factor: 1.2 # what the shot of an Unseen attacker gains
-incapacitation_health_fraction: 0.1 # a Combatant at or below this share of its effective max health is Incapacitated
+moving_shooter_factor: 0.7 # what a shot keeps of its Hit chance when its shooter is Moving
+moving_target_factor: 0.7 # and when its target is Moving
+time_limit: 6000 # the time at which a Tactical combat ends as Retreated, whatever its state

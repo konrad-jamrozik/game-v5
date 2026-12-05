@@ -20,6 +20,7 @@ It shows only what the Combat report holds and fights nothing again, so in a Cam
 | --- | --- |
 | Combat replay | The view, e.g. of the Turn Report View, that plays one [Combat](../../mechanics/domain-model.md#combat) back from its [Combat report](../../mechanics/domain-model.md#combat), as attacks between the figures of its [Combatants](../../mechanics/domain-model.md#combat) on the Battlefield. |
 | Battlefield | The square grid of the Combat replay on which one figure stands for each [Combatant](../../mechanics/domain-model.md#combat) of both sides. |
+| Aim lines | The one of the [Options](#options) of the Combat replay that joins each attacker to its defender by a faint dashed line. |
 
 # Watch Combat replay button
 

@@ -15,7 +15,7 @@ These informative views are derived from the registered Markdown specifications.
 | Governance         | Conventions       | 8              |
 | Governance         | Process           | 3              |
 | Design             | Foundation        | 17             |
-| Design             | Mechanics         | 14             |
+| Design             | Mechanics         | 15             |
 | Design             | Content           | 1              |
 | Design             | UI                | 23             |
 | Design             | Autopilot AIs     | 3              |
@@ -83,7 +83,8 @@ These informative views are derived from the registered Markdown specifications.
 | LEAD | [Leads and Progression](../specs/design/mechanics/leads-and-progression.md) | What a Lead GDR describes, Lead discovery, Lead availability, Lead status, the effect of completing a Lead, the Initiative operation level, and the Contracting cap growth that Initiative wins bring. |
 | MISSION | [Missions](../specs/design/mechanics/missions.md) | What a Mission site and a Mission have, Mission site creation, the Mission site and Mission lifecycles, the deployAgents action, Mission resolution, expiration, and the Consequences for the Campaign. |
 | RECOVER | [Agent Recovery](../specs/design/mechanics/agent-recovery.md) | Health recovery and exhaustion recovery of Agents, and the RecoveryParameters GDR. |
-| TCOMBAT | [Tactical Combat](../specs/design/mechanics/tactical-combat.md) | Tactical combat: the Combat map it is fought on, with its Tiles, Edges, Pieces, and Starting areas; Placement, Tactical rounds, and Tactical actions; Time Units, Move, and Rotation; Line of sight, cover against a Tile, and the Cone; the Standard shot and the Aimed shot, the Hit chance of a shot, and what a shot does; how a Tactical combat ends; the Tactical log; and the CombatMap GDRs, the TacticalWeapon GDRs, and the TacticalCombatParameters GDR. |
+| TAI | [Tactical AI](../specs/design/mechanics/tactical-ai.md) | The Tactical AI: for which Combatants of a Tactical combat it decides, and when; the Stance of a Combatant; the Tile score and its terms; the Tactical order that a decision gives; the retreat it starts for the Agents' side; the Tactical inputs that steer it; and the TacticalAiParameters GDR. |
+| TCOMBAT | [Tactical Combat](../specs/design/mechanics/tactical-combat.md) | Tactical combat: the Combat map it is fought on, with its Tiles, Edges, Pieces, and Starting areas; Placement; its time in Time Units and Ticks; the Tactical actions that take time, the Tactical orders that string them together, and the Tactical inputs that steer it; Line of sight, cover against a Tile, and the Cone; the parts of a shot, the Hit chance of a shot, and what a shot does; how a Tactical combat ends; the Tactical log; and the CombatMap GDRs, the WeaponHandling GDRs, and the TacticalCombatParameters GDR. |
 | TURN | [Turn Advancement](../specs/design/mechanics/turn-advancement.md) | The canonical order of Turn advancement steps, which values each step uses, and the Prologue. |
 
 ## Content
@@ -102,7 +103,7 @@ These informative views are derived from the registered Markdown specifications.
 | CRPLAY | [Combat Replay](../specs/design/ui/screens/combat-replay.md) | How the Combat replay opens from the Turn Report View and covers its screen, how it draws the Combatants and their attacks on the Battlefield, and how the Player steps and plays it. |
 | CSCR | [Campaign Screen](../specs/design/ui/screens/campaign-screen.md) | The regions of the Campaign screen of the graphical user interface, its Side panel, its Detail views and the View trail through them, its status bar values and controls, its Autopilot controls, the devastation its globe shows and its Globe devastation controls, and its keyboard shortcuts view. |
 | CSIM | [Combat Simulator](../specs/design/ui/screens/combat-simulator.md) | The Combat simulator screen of the graphical user interface: how it opens, how the Game designer sets up the two teams, and how the Combat it fights is shown. |
-| CSIM2 | [Combat Simulator V2](../specs/design/ui/screens/combat-simulator-v2.md) | The Combat simulator V2 screen of the graphical user interface: how it opens, how its Map view draws a Combat map and is turned, zoomed, and moved, and its Combat panel, in which a Tactical combat is set up, placed, and played by hand. |
+| CSIM2 | [Combat Simulator V2](../specs/design/ui/screens/combat-simulator-v2.md) | The Combat simulator V2 screen of the graphical user interface: how it opens, how its Map view draws a Combat map and is turned, zoomed, and moved, and its Combat panel, in which a Tactical combat is set up, placed, watched, and steered. |
 | CVIEW | [Charts View](../specs/design/ui/screens/charts-view.md) | Which charts the Charts View of the Campaign screen shows, what each Agency chart and Faction chart counts, and in which order. |
 | GUI | [Graphical User Interface](../specs/design/ui/gui.md) | Which screens the graphical user interface has, the progress indicators that several of them show, the warnings it gives, its developer tools, how it names an Agent, an Enemy, and a Mission site, and the Ranks of Agents. |
 | HVIEW | [History View](../specs/design/ui/screens/history-view.md) | What the History View of the Campaign screen shows and in which order: its columns, the events of each Turn with the links from its Missions to their Mission sites, and the list of each Turn's Player actions. |
@@ -112,7 +113,7 @@ These informative views are derived from the registered Markdown specifications.
 | MUSIC | [Music](../specs/design/ui/music.md) | The music of the graphical user interface: the Soundtrack, how it is played, its settings, and the Music control. |
 | MVIEW | [Missions View](../specs/design/ui/screens/missions-view.md) | What the Missions View of the Campaign screen shows, how its panes are arranged, and how it deploys Agents. |
 | SITP | [Situation Panel](../specs/design/ui/screens/situation-panel.md) | What the Situation panel of the Campaign screen shows. |
-| SOUNDS | [Sounds](../specs/design/ui/sounds.md) | The short sounds the graphical user interface plays in answer to the Player and for the attacks of the Combat replay: the Sound set, when each Sound plays, and its settings. |
+| SOUNDS | [Sounds](../specs/design/ui/sounds.md) | The short sounds the graphical user interface plays in answer to the Player, for the attacks of the Combat replay, and for the shots of a Tactical combat: the Sound set, when each Sound plays, and its settings. |
 | STVIEW | [Storage View](../specs/design/ui/screens/storage-view.md) | What the Storage View of the Campaign screen shows of the Agency's Items and Ammo and of what it can buy, and how it sells and buys them. |
 | TRVIEW | [Turn Report View](../specs/design/ui/screens/turn-report-view.md) | What the Turn Report View of the Campaign screen shows of the most recent Turn report, and how it opens a Combat report or reopens the Turn summary. |
 | TSUM | [Turn Summary](../specs/design/ui/screens/turn-summary.md) | When the Turn summary dialog of the Campaign screen appears, which Summary events it shows, and how the Player steps through them; the Special events and the SpecialEvent GDRs. |

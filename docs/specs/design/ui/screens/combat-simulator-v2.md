@@ -5,14 +5,14 @@
 | Spec ID | CSIM2 |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | The Combat simulator V2 screen of the graphical user interface: how it opens, how its Map view draws a Combat map and is turned, zoomed, and moved, and its Combat panel, in which a Tactical combat is set up, placed, and played by hand. |
+| Owns | The Combat simulator V2 screen of the graphical user interface: how it opens, how its Map view draws a Combat map and is turned, zoomed, and moved, and its Combat panel, in which a Tactical combat is set up, placed, watched, and steered. |
 | Conventions | [Specification Conventions](../../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
 
 A [Tactical combat](../../mechanics/tactical-combat.md#combat-map) is decided by where things stand, so it cannot be judged from a table of numbers: the Game designer has to see the ground. The Combat simulator V2 is the screen that shows a [Combat map](../../mechanics/tactical-combat.md#combat-map) in three dimensions, from any side, as the place where Tactical combat is built and tried.
 
-What must be read off the screen is the layout: where a Combatant can pass, see, and take cover. So its Map view draws plainly, in one flat colour for each kind of Piece, looks down at a slant from outside the Combat map, and cuts down the walls that would hide a floor. A Tactical combat is set up, played by hand for both sides, and played back on that same view, which answers before a decision what it would cost and what it would leave open.
+What must be read off the screen is the layout: where a Combatant can pass, see, and take cover. So its Map view draws plainly, in one flat colour for each kind of Piece, looks down at a slant from outside the Combat map, and cuts down the walls that would hide a floor. A Tactical combat is set up, fought by both sides at once while the Game designer watches and steers, and played back on that same view, which also shows why a Combatant goes where it goes.
 
 It is a tool for the Game designer and it is unfinished, so it is hidden twice: behind a setting that is off, and behind Dev mode. It stands beside the [Combat simulator](combat-simulator.md), which it leaves as it is.
 
@@ -22,7 +22,7 @@ It is a tool for the Game designer and it is unfinished, so it is hidden twice: 
 | --- | --- |
 | Combat simulator V2 | The screen of the GUI that shows a [Combat map](../../mechanics/tactical-combat.md#combat-map) in the Map view, and on which the Game designer builds and tries [Tactical combat](../../mechanics/tactical-combat.md#combat-map). |
 | Map view | The drawing of one Combat map in three dimensions, which the Game designer turns, zooms, and moves. |
-| Combat panel | The part of the Combat simulator V2 in which the Game designer sets up a Tactical combat and plays it, one [Tactical action](../../mechanics/tactical-combat.md#play) at a time. |
+| Combat panel | The part of the Combat simulator V2 in which the Game designer sets up a Tactical combat, lets it run, and steers it by [Tactical inputs](../../mechanics/tactical-combat.md#play). |
 
 # Opening the Combat simulator V2
 
@@ -84,13 +84,18 @@ A wall of a building hides the floor behind it from a camera that looks down at 
 
 # Combat panel
 
-A Tactical combat is tried where its ground is seen, so the Combat panel stands at the right side of the Map view, and the Map view is where its [Combatants](../../mechanics/domain-model.md#combat) are placed and moved. The Combat panel shows one of four parts, after how far the Tactical combat has come: the setup, [Placement](../../mechanics/tactical-combat.md#play), the [Tactical rounds](../../mechanics/tactical-combat.md#play), or [its end](#end-and-replay).
+A Tactical combat is tried where its ground is seen, so the Combat panel stands at the right side of the Map view, and the Map view is where its [Combatants](../../mechanics/domain-model.md#combat) are placed, watched, and told what to do. The Combat panel shows one of four parts, after how far the Tactical combat has come: the setup, [Placement](../../mechanics/tactical-combat.md#play), [the fight](#fight), or [its end](#end-and-replay).
 
-Closing the Combat panel loses nothing: a Tactical combat under way stands as it was when the Combat panel opens again, until the screen closes. While one is under way, the Combat map select is disabled.
+Closing the Combat panel loses nothing: a Tactical combat under way is paused, and stands as it was when the Combat panel opens again, until the screen closes. While one is under way, the Combat map select is disabled.
 
 ## Setup
 
-Who fights is set before where they stand. The setup lists the Agents' side above the Enemies' side, each as one row per Combatant in the order of the side. A row holds a Name field, one field for each number of a [Combatant](../../mechanics/tactical-combat.md#combatants), a select of every [Tactical weapon](../../mechanics/tactical-combat.md#shots) that `session.combatSimulator.getTacticalWeapons()` returns, in that order, and a Remove button, which is disabled on the only row of a side. The fields are headed "Max" for the [effective max health](../../mechanics/agents-spec.md#combatant-attributes), "Armor" for the [effective armor](../../mechanics/agents-spec.md#combatant-attributes), "[Tactical speed](../../mechanics/tactical-combat.md#play)", "[Shooting accuracy](../../mechanics/tactical-combat.md#shots)", and "Tactical weapon", and the tooltip of a short head gives its term in full. An Add button under each side appends a row named after its side and its place, e.g. "Agent 5", with the values of the row above it. The setup opens with 4 Combatants on each side, each with an effective max health of 30, an effective armor of 0, a Tactical speed of 60, a Shooting accuracy of 60, and the first Tactical weapon. While it shows the setup, the Combat panel is wider than otherwise, so that a row stays one line.
+Who fights is set before where they stand, and the two sides are set up as they are for a [Combat](../../mechanics/domain-model.md#combat), so that the same teams are tried in both. The setup holds the two teams as the [Teams pane](combat-simulator.md#teams) of the [Combat simulator](combat-simulator.md#glossary) holds them: one row for each Combatant with the same fields, the same Weapon, Armor, and EnemyArchetype selects, the same Add and Remove buttons, and the same preset select for each side, each doing what it does there. It differs in these:
+
+- **Sides:** the Agents' side stands above the Enemies' side, and while it shows the setup the Combat panel is wider than otherwise, so that a row stays one line.
+- **Weapons:** a Weapon select offers only the Weapons that a WeaponHandling of `session.combatSimulator.getWeaponHandlings()` names, and an EnemyArchetype select only the EnemyArchetypes whose `weapon` is one of them. The Weapon of an [Enemy](../../mechanics/domain-model.md#combat) is the `weapon` of its EnemyArchetype.
+- **Names:** an [Agent](../../mechanics/domain-model.md#agency-and-agents) is named after its place in its side, e.g. "Agent 3", and an Enemy after its EnemyArchetype and its place among the Enemies of that EnemyArchetype, e.g. "Soldier 2".
+- **Opening:** the setup opens with the first DetachedCombatTeam, and with the first MissionSiteArchetype whose Enemies number at most the Tiles of the Starting area of the Enemies' side on the Combat map shown.
 
 Under the two sides stands the Seed field, which holds the [seed](../../mechanics/tactical-combat.md#tactical-log) of the Tactical combat and opens holding "1".
 
@@ -98,84 +103,101 @@ Place is the primary button. It has `session.combatSimulator.startTacticalCombat
 
 ## Combatants on the Map view
 
-A Combatant must be told from the ground and from the other side at a glance, and its [Facing](../../mechanics/tactical-combat.md#position-and-sight) must read from wherever the camera stands. Each is a figure of a few solids on its Tile: a body in the colour of the Starting area of its side, a head, and a bar at the height of its shoulders that points along its Facing. The selected Combatant stands in a ring on the floor in Accent.
+A Combatant must be told from the ground and from the other side at a glance, and its [Facing](../../mechanics/tactical-combat.md#position-and-sight) must read from wherever the camera stands. Each is a figure of a few solids on its Tile: a body in the colour of the Starting area of its side, a head, and its weapon, a bar that points along its Facing. The selected Combatant stands in a ring on the floor in Accent.
 
-- **Aiming:** the Combatant that made the last [Tactical action](../../mechanics/tactical-combat.md#play), when that was a shot, holds its bar out twice as long, and a line runs from it to its target at the height of the shoulders: in Accent for a hit, and thin and pale for a miss.
-- **Fallen:** a Combatant that is not [Able to fight](../../mechanics/combat.md#combatant-condition-in-a-combat) lies on the floor of its Tile, darkened, without a bar.
+What a Combatant does is seen on its figure, so that the fight is read off the Map view:
 
-While the Combat panel shows Placement or the Tactical rounds, a click on the Map view acts, and a drag moves the [camera](#camera) as ever: a click of the primary mouse button selects, moves, and picks, and a click of the secondary mouse button aims the selected Combatant, as [Placement](#placement) and [Tactical rounds](#tactical-rounds) say. The pointer is read on the floor: the Tile under the pointer is the one whose floor the pointer is over. While a Combatant is selected, the Escape key deselects it and leaves the screen open.
+- **Step and [Rotation](../../mechanics/tactical-combat.md#position-and-sight):** a figure glides from the Tile it leaves to the Tile it goes to over the time of its [Step](../../mechanics/tactical-combat.md#position-and-sight), and turns over the time of its Rotation.
+- **Weapon:** the weapon hangs low at the side of the figure while it is lowered, and is level at the height of the shoulders while it is raised. It swings up over a [Raise](../../mechanics/tactical-combat.md#shots) and down over a [Lower](../../mechanics/tactical-combat.md#shots).
+- **Aim:** a faint line from the weapon to the target grows over the [Aim](../../mechanics/tactical-combat.md#shots).
+- **Fire:** the weapon flashes at its muzzle and lights the floor around it for a moment, and the shot crosses to the target at once: a round with a streak for a kinetic shot and a beam for an energy shot, the two kinds that the [shots of the Combat replay](combat-replay.md#shots) tell apart by the `shot` of the Weapon, in the colours they have there. A hit ends at the target, throws sparks from it, and shakes it, and a miss flies on past it.
+- **Recover:** the weapon kicks back at the [Fire](../../mechanics/tactical-combat.md#shots) and comes forward again over the [Recover](../../mechanics/tactical-combat.md#shots).
+- **Fallen:** a Combatant that ceases to be [Able to fight](../../mechanics/combat.md#combatant-condition-in-a-combat) topples, and then lies on the floor of its Tile, darkened.
+
+What a shot sounds like is said by the [Tactical combat Sounds](../sounds.md#tactical-combat-sounds).
+
+While the Combat panel shows Placement or the fight, a click on the Map view acts, as [Placement](#placement) and [Orders by pointer](#orders-by-pointer) say, and a drag moves the [camera](#camera) as ever. The pointer is read on the floor: the Tile under the pointer is the one whose floor the pointer is over. While a Combatant is selected, the Escape key deselects it and leaves the screen open.
 
 ## Placement
 
-Placement is done by hand on the Map view, where the Starting areas are seen. The Combat panel lists the Combatants and shows the selected one as it does in the Tactical rounds, and during Placement pressing the row of any Combatant selects it.
+Placement is done by hand on the Map view, where the Starting areas are seen. The Combat panel lists the Combatants and shows the selected one, and pressing the row of a Combatant selects it.
 
-- **Drag:** pressing the primary mouse button on a Combatant selects it, and dragging it to a Tile of the Starting area of its side on which no other Combatant stands makes the Place action there, with the Facing it has. Released anywhere else, it stays where it was. A drag that starts anywhere but on a Combatant pans the camera.
-- **Face:** a click of the secondary mouse button on a Tile other than the one the selected Combatant stands on makes the Place action for it where it stands, with the Facing nearest to the direction from its Tile to that Tile.
-- **Rotate left, Rotate right:** two neutral buttons, which the Left arrow key and the Right arrow key press. Each makes the Place action for the selected Combatant where it stands, with the Facing 45° to the left or to the right of the one it has.
-- **Begin:** the primary button, which makes the Begin action and shows the Tactical rounds.
+- **Drag:** pressing the primary mouse button on a Combatant selects it, and dragging it to a Tile of the Starting area of its side on which no other Combatant stands makes the Place input there, with the Facing it has. Released anywhere else, it stays where it was. A drag that starts anywhere but on a Combatant pans the camera.
+- **Turn:** a click of the secondary mouse button on a Tile other than the one the selected Combatant stands on makes the Place input for it where it stands, with the Facing nearest to the direction from its Tile to that Tile.
+- **Rotate left, Rotate right:** two neutral buttons, which the Left arrow key and the Right arrow key press. Each makes the Place input for the selected Combatant where it stands, with the Facing 45° to the left or to the right of the one it has.
+- **Begin:** the primary button, which makes the Begin input and shows the fight.
 - **Back to setup:** a neutral button that drops the Tactical combat and shows the setup with its rows as they were.
 
-## Tactical rounds
+## Fight
 
-The Game designer plays both sides, so the Combat panel always says whose [Tactical phase](../../mechanics/tactical-combat.md#play) it is, and offers only what that side can do. From top to bottom it holds:
+A Tactical combat runs by itself, so the Game designer watches it, stops it where something is worth a look, and steers it. The fight opens paused at the time 0. While it runs, 10 [Time Units](../../mechanics/tactical-combat.md#play) pass in a second at the Speed 1×, and in proportion at another Speed. From top to bottom the Combat panel holds:
 
-1. **Phase line:** the Tactical round and the side, e.g. "Tactical round 2 · Agents' side".
-2. **Combatants:** every Combatant, the Agents' side first, each with its name, its [current health](../../mechanics/agents-spec.md#combatant-attributes) over its effective max health, e.g. "24 / 30", after it its current armor while it has any, e.g. "+5", and its [Time Units](../../mechanics/tactical-combat.md#play) over its [Maximum Time Units](../../mechanics/tactical-combat.md#play), e.g. "41.3 / 55.0 TU". A Combatant that is not Able to fight reads "Dead" or "[Incapacitated](../../mechanics/combat.md#combatant-condition-in-a-combat)" in place of its Time Units. Pressing a row of the side whose Tactical phase it is selects its Combatant when it is Able to fight, as a click of the primary mouse button on its figure does.
-3. **Selected Combatant:** its name, its Facing, its Tactical weapon, and the Rotate left and Rotate right buttons, which the Left arrow key and the Right arrow key press. Each makes the [Rotation](../../mechanics/tactical-combat.md#rotation) by 45° to that side, reads its cost, e.g. "Rotate left (1.0 TU)", and is disabled while the Combatant has fewer Time Units.
-4. **Shots:** the [shots](#shot-rows) of the selected Combatant.
-5. **Readouts:** the lines of the [Path](../../mechanics/tactical-combat.md#position-and-sight) and of the outlook, which are described below.
-6. **[Tactical log](../../mechanics/tactical-combat.md#play):** the [Tactical log](#log-lines) of the Tactical rounds so far.
-7. **End phase:** the primary button, which the N key presses. It makes the End phase action and deselects.
-8. **Retreat:** a neutral button that, after a confirmation, makes the [Retreat action](../../mechanics/tactical-combat.md#end-of-a-tactical-combat). It is disabled while the rules do not allow the action.
+1. **Time line:** the time of the Tactical combat, e.g. "Time 123.4 TU", followed by "Retreating" while the Agents' side is retreating.
+2. **Run controls:** Play, the primary button, which reads Pause while the Tactical combat runs and which the Space key presses; a Speed select of 0.25×, 0.5×, 1×, 2×, and 4×, which opens at 1×; and "+1 TU", a neutral button that the Period key presses and that lets 1 Time Unit pass in a paused Tactical combat.
+3. **Sides:** one line for each side, with an "AI plays this side" checkbox, which makes the Set Tactical AI input, and four neutral buttons, AI, [Push forward](../../mechanics/tactical-ai.md#deciding), [Hold position](../../mechanics/tactical-ai.md#deciding), and [Fall back](../../mechanics/tactical-ai.md#deciding), which make the Set [Stance](../../mechanics/tactical-ai.md#deciding) input for every Combatant of the side, AI leaving their Stances to the Tactical AI. The line of the Agents' side also has Retreat, which makes the Start retreat input. While the Agents' side is retreating it reads Cancel retreat and makes the Cancel retreat input.
+4. **Combatants:** every Combatant, the Agents' side first, each with its name, its [current health](../../mechanics/agents-spec.md#combatant-attributes) over its [effective max health](../../mechanics/agents-spec.md#combatant-attributes), e.g. "24 / 30", after it its current armor while it has any, e.g. "+5", what it does, e.g. "Aims at Soldier 2" or "Waits", and its Stance, followed by "set" where a Set Stance input gave it. A Combatant that is not Able to fight reads "Dead" or "[Incapacitated](../../mechanics/combat.md#combatant-condition-in-a-combat)" in place of the last two. Pressing a row selects its Combatant, as a click of the primary mouse button on its figure does.
+5. **Selected Combatant:** its name, its Weapon, whether its weapon is raised or lowered, and its [Tactical order](../../mechanics/tactical-combat.md#play), e.g. "Go to (12, 7)", followed by "by hand" where an Order input gave it. Under them stand the same four Stance buttons for this Combatant alone, with the one in force marked, and Cancel order, a neutral button that makes the Order input that takes its Tactical order from it.
+6. **[Tile scores](../../mechanics/tactical-ai.md#tile-score):** the checkbox, the select, and the readout of the [Tile scores](#tile-scores).
+7. **Readouts:** the lines of the [Path](../../mechanics/tactical-combat.md#position-and-sight) and of the outlook, which [Orders by pointer](#orders-by-pointer) describes.
+8. **[Tactical log](../../mechanics/tactical-combat.md#play):** the [lines of the Tactical log](#log-lines) of the fight so far.
 9. **End combat:** a neutral button that, after a confirmation, drops the Tactical combat and shows the setup.
 
-What a decision costs and what it leaves open is shown before it is made, on the Map view and in the readouts, from `getTacticalOptions` for the selected Combatant and `getTacticalOutlook` for a Tile:
+A Tile is named by its column and its row, counted from 1 from the west and from the north, e.g. "(12, 7)".
 
-- **Reach:** each Tile on which a [Move](../../mechanics/tactical-combat.md#position-and-sight) of the selected Combatant can end is tinted, the stronger the more Time Units the Move leaves.
-- **Path:** while the pointer is over such a Tile, the Path to it is drawn as a line on the floor, and a readout gives its cost and what it leaves, e.g. "Move: 13.7 TU, 41.3 TU left". A click of the primary mouse button there makes the Move.
-- **Outlook:** the outlook is that of the Tile under the pointer while a Move of the selected Combatant can end there, and otherwise that of the Tile it stands on. Each side of the Tile that has cover is marked by a bar along its Edge, low for [Half cover](../../mechanics/tactical-combat.md#pieces) and high for [Full cover](../../mechanics/tactical-combat.md#pieces), and a line runs from the Tile to each Combatant of the other side in [Line of sight](../../mechanics/tactical-combat.md#position-and-sight). A readout names each of those Combatants with the cover the Tile has against it, says where the Tile lies outside its [Cone](../../mechanics/tactical-combat.md#position-and-sight), and gives the [Hit chance](../../mechanics/combat.md#combat-rounds-and-results) of each shot the selected Combatant would have at it from the Tile, from `getTacticalShots`, e.g. "Enemy 2: Half cover, outside its Cone · Standard 26.6% · Aimed 41.0%".
+### Orders by pointer
+
+A Combatant of either side is told what to do where the Game designer points, whether the Tactical combat runs or is paused. A click on the Map view acts after its button and what stands on the Tile under the pointer:
+
+- **Select:** a click of the primary mouse button on the figure of a Combatant selects it.
+- **[Go to](../../mechanics/tactical-combat.md#play):** a click of the primary mouse button on any other Tile makes the Order input that gives the selected Combatant the Go to that Tile.
+- **Shoot:** a click of the secondary mouse button on the Tile of a Combatant of the other side that is Able to fight makes the Order input that gives the selected Combatant the [Shoot](../../mechanics/tactical-combat.md#play) at it, with the [Standard shot](../../mechanics/tactical-combat.md#shots), or with the [Aimed shot](../../mechanics/tactical-combat.md#shots) while the Shift key is held.
+- **Face:** a click of the secondary mouse button on any other Tile but the one the selected Combatant stands on makes the Order input that gives it the [Face](../../mechanics/tactical-combat.md#play) with the Facing nearest to the direction from its Tile to that Tile.
+
+When the rules reject a Tactical input, e.g. an Aimed shot with a Weapon that has none, nothing changes, and the message of the rejection stands among the readouts in Warning until the next Tactical input or another selection.
+
+What an order would bring is shown before it is given, on the Map view and in the readouts:
+
+- **Path:** while the pointer is over a Tile to which `getTacticalPath` returns a Path for the selected Combatant, that Path is drawn as a line on the floor, and a readout gives its time, e.g. "Go to: 13.7 TU".
+- **Order:** the Tile that the Go to of the selected Combatant names is marked on the floor in Accent.
+- **Outlook:** the outlook, from `getTacticalOutlook`, is that of the Tile under the pointer, and that of the Tile the selected Combatant stands on while the pointer is over none. Each side of the Tile that has cover is marked by a bar along its Edge, low for [Half cover](../../mechanics/tactical-combat.md#pieces) and high for [Full cover](../../mechanics/tactical-combat.md#pieces), and a line runs from the Tile to each Combatant of the other side in [Line of sight](../../mechanics/tactical-combat.md#position-and-sight). A readout names each of those Combatants with the cover the Tile has against it, says where the Tile lies outside its [Cone](../../mechanics/tactical-combat.md#position-and-sight), and gives the [Hit chance](../../mechanics/combat.md#combat-rounds-and-results) of each shot the selected Combatant would have at it from the Tile, from `getTacticalShots`, e.g. "Soldier 2: Half cover, outside its Cone · Standard 26.6% · Aimed 41.0%".
 - **Cone:** the Cone of the selected Combatant is drawn on the floor as a wedge 120° wide and 8 Tiles long from the centre of its Tile. While the pointer is over the Tile of another Combatant, the Cone of that Combatant is drawn instead.
 
-### Shot rows
+### Tile scores
 
-A shot is chosen with its Hit chance and its cost in view. The Shots part lists each target of the selected Combatant, i.e. each Combatant its [shots](../../mechanics/tactical-combat.md#shots) from `getTacticalOptions` name, in the order of the other side. A row holds:
+Why a Combatant goes where it goes is read off the ground: the Tile score of each Tile it weighs is shown as a tint, the whole of it or one of its terms. The Tile scores part holds a "Tile scores" checkbox, which the H key presses and which opens off, and a select of what is shown: Tile score, [Offence](../../mechanics/tactical-ai.md#tile-score), [Exposure](../../mechanics/tactical-ai.md#tile-score), [Travel](../../mechanics/tactical-ai.md#tile-score), [Pull](../../mechanics/tactical-ai.md#tile-score), or [Spacing](../../mechanics/tactical-ai.md#tile-score).
 
-- **Target line:** the name of the target, the distance, the cover the target has against the selected Combatant, and "unseen" where the selected Combatant is an [Unseen attacker](../../mechanics/tactical-combat.md#shots), e.g. "Enemy 2 · 14 Tiles · Half cover · unseen".
-- **Shot buttons:** one neutral button for each [Shot type](../../mechanics/tactical-combat.md#shots) the Tactical weapon offers, which reads the Shot type, the Hit chance, and the cost, e.g. "Standard 26.6% · 13.8 TU", and makes the shot. It is disabled while the Combatant has fewer Time Units.
+While the checkbox is on and the selected Combatant is Able to fight, the Map view shows what `getTileScores` returns for it, and follows the fight as it runs:
 
-A click of the primary mouse button on the figure of a target picks it: its row is outlined in Accent, and the S key and the A key make the [Standard shot](../../mechanics/tactical-combat.md#shots) and the [Aimed shot](../../mechanics/tactical-combat.md#shots) at it. While the selected Combatant has exactly one target, that one is picked. Without a target the part reads "No Combatant of the other side in Line of sight."
-
-### Aiming by click
-
-A Combatant is aimed where the Game designer points, without a look away to the Combat panel. A click of the secondary mouse button on a Tile acts for the selected Combatant, after what stands on the Tile:
-
-- **Shot:** on the Tile of a Combatant of the other side that is Able to fight, it makes the Standard shot at that Combatant, or the Aimed shot while the Shift key is held.
-- **Rotation:** on any other Tile but the one the selected Combatant stands on, it makes the [Rotation](../../mechanics/tactical-combat.md#rotation) to the Facing nearest to the direction from its Tile to that Tile, and nothing when the Combatant has that Facing.
-
-Neither is made in part. When the rules reject the Tactical action, e.g. a shot without Line of sight or a Rotation that costs more Time Units than the Combatant has, nothing changes, and the message of the rejection stands among the readouts in Warning until the next Tactical action or another selection.
+- **Tint:** each [Candidate Tile](../../mechanics/tactical-ai.md#deciding) is tinted by the value selected, in Positive where the value adds to the Tile score and in Danger where it takes from it, the stronger the greater the value is beside the greatest among the Candidate Tiles. A value of 0 has no tint.
+- **Choice:** the Tile that a decision would have the Combatant keep or take is outlined on the floor in Text.
+- **Readout:** a line gives the Tile score of the Candidate Tile under the pointer with every term, e.g. "Tile score 0.82 = Offence 1.10 − Caution 1.20 × Exposure 0.33 − Travel 0.12 + Pull 0.30 − Spacing 0.06".
 
 ### Log lines
 
-What happened stays readable while the Game designer plays on. The Tactical log part lists the [Tactical log](../../mechanics/tactical-combat.md#play) from the Begin action on, one line for each Tactical action, the latest last and in view:
+What happened stays readable while the fight goes on. The Tactical log part lists the Tactical log from the Begin input on, one line for each entry, the latest last and in view. Each line opens with its time, e.g. "55.2 ·", and goes on:
 
-| Tactical action | Line, e.g. |
+| Entry | Line, e.g. |
 | --- | --- |
-| Begin, End phase | The Tactical phase that starts, as the Phase line reads: "Tactical round 2 · Enemies' side" |
-| Move | "[Agent](../../mechanics/domain-model.md#agency-and-agents) 1 moves 5 Tiles (23.4 TU)" |
-| Rotation | "Agent 1 faces north (2.0 TU)" |
-| Standard shot, Aimed shot | "Agent 1 → [Enemy](../../mechanics/domain-model.md#combat) 2: Standard shot (13.8 TU), 26.6%, Hit (by 9.0%): armor −4, health −9", or "…, Miss (by 5.2%)"; a shot that leaves its target dead or Incapacitated ends ", Enemy 2 is dead" or ", Enemy 2 is Incapacitated" |
-| Retreat | "The Agents retreat." |
+| Begin input | "The fight begins" |
+| Fire | "Agent 1 → Soldier 2: Standard shot, 26.6%, Hit (by 9.0%): armor −4, health −9", or "…, Miss (by 5.2%)"; a Fire that leaves its target dead or Incapacitated ends ", Soldier 2 is dead" or ", Soldier 2 is Incapacitated" |
+| Order input | "Agent 1 is ordered: Go to (12, 7)", "…: Shoot at Soldier 2, Aimed shot", "…: Face north", or "…: no order" |
+| Set Stance input | "Agent 1 is set to Hold position", "The Enemies' side is set to Fall back", or "Agent 1 is left to the AI" |
+| Set Tactical AI input | "The AI of the Enemies' side is turned off", or "… on" |
+| A Stance that the Tactical AI changed | "Agent 3 takes the Stance Fall back" |
+| Start of the retreat | "The Agents retreat" |
+| Cancel retreat input | "The Agents fight on" |
+| The end | The [Combat outcome](../../mechanics/combat.md#combat-rounds-and-results), e.g. "Won" |
 
 The margin after "by" is the difference between the Hit chance and the [Hit roll](../../mechanics/combat.md#combat-rounds-and-results), as a percentage with one decimal place.
 
 ## End and replay
 
-A Tactical combat that has ended is worth reading back: why a side lost shows in the order of its decisions. When the Tactical combat has ended, the Combat panel shows its end, and nothing on the Map view acts. From top to bottom it holds:
+A Tactical combat that has ended is worth watching again: why a side lost shows in how the fight went. When the Tactical combat has ended, the Combat panel shows its end, and no click on the Map view gives a Tactical order. From top to bottom it holds:
 
-1. **Outcome line:** the [Combat outcome](../../mechanics/combat.md#combat-rounds-and-results) and the Tactical round in which it came, e.g. "Won in Tactical round 6". Under it, one line for each side gives the shots it made and the shots that hit, e.g. "Agents' side: 14 shots, 6 hits".
-2. **Combatants:** as in the Tactical rounds, with no row to press.
-3. **Replay:** the replay shows the Tactical combat as one Tactical action left it, from the states that `getTacticalReplay` returns: on the Map view, with the shot of that Tactical action drawn, and in the Combatants above. A position line reads which, e.g. "Tactical action 41 of 57", and "Start" before the first. It opens at the last. Four neutral buttons move it: First, Back, Forward, and Last. The Left arrow key and the Right arrow key press Back and Forward.
-4. **Tactical log:** every line of the Tactical log, the Place actions among them, e.g. "Agent 1 is placed", with the line of the Tactical action shown marked in Accent. Pressing a line shows the Tactical combat as that Tactical action left it.
+1. **Outcome line:** the [Combat outcome](../../mechanics/combat.md#combat-rounds-and-results) and the time at which it came, e.g. "Won after 412.5 TU". Under it, one line for each side gives the shots it made and the shots that hit, e.g. "Agents' side: 14 shots, 6 hits".
+2. **Replay:** a slider over the time from 0 to the end, a line that reads its time, e.g. "Time 123.4 of 412.5 TU", and the Play button and the Speed select of the fight. The Map view and the Combatants below show the Tactical combat as it stood at the time of the slider, from the state that `getTacticalStateAt` returns. Play moves the slider on as the time of the fight passed, with all that is [seen on the figures](#combatants-on-the-map-view), and stops at the end. The replay opens at the end, and the Left arrow key and the Right arrow key move the slider by 1 Time Unit.
+3. **Combatants:** as in the fight. Selecting one shows its outlook and its [Tile scores](#tile-scores) at the time of the slider.
+4. **Tactical log:** every line of the Tactical log, with the last line at or before the time of the slider marked in Accent. Pressing a line moves the slider to its time.
 5. **New combat:** the primary button, which drops the Tactical combat and shows the setup with its rows as they were.
 
 # TODOs

@@ -5,18 +5,16 @@
 | Spec ID | TCOMBAT |
 | Family | Mechanics |
 | Audience | Engine designer, Content designer, Implementer |
-| Owns | Tactical combat: the Combat map it is fought on, with its Tiles, Edges, Pieces, and Starting areas; Placement, Tactical rounds, and Tactical actions; Time Units, Move, and Rotation; Line of sight, cover against a Tile, and the Cone; the Standard shot and the Aimed shot, the Hit chance of a shot, and what a shot does; how a Tactical combat ends; the Tactical log; and the CombatMap GDRs, the TacticalWeapon GDRs, and the TacticalCombatParameters GDR. |
+| Owns | Tactical combat: the Combat map it is fought on, with its Tiles, Edges, Pieces, and Starting areas; Placement; its time in Time Units and Ticks; the Tactical actions that take time, the Tactical orders that string them together, and the Tactical inputs that steer it; Line of sight, cover against a Tile, and the Cone; the parts of a shot, the Hit chance of a shot, and what a shot does; how a Tactical combat ends; the Tactical log; and the CombatMap GDRs, the WeaponHandling GDRs, and the TacticalCombatParameters GDR. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
 
 In a [Combat](domain-model.md#combat), where a Combatant stands means nothing: every Combatant can attack every opponent. A Tactical combat gives the clash a place. It is fought on a Combat map, where the ground decides whom a Combatant can reach, what it sees, and what shields it.
 
-A Combat map is a grid of square Tiles, and everything that shapes the ground is a Piece. A Piece stands on the Edge between two Tiles, as a Wall does, or on a Tile, as Sandbags do. Edges keep walls thin, and each kind of Piece says for itself what it does to movement, to sight, and to an attack that crosses it.
+A Combat map is a grid of square Tiles, and everything that shapes the ground is a Piece, which stands on the Edge between two Tiles, as a Wall does, or on a Tile, as Sandbags do. On that ground both sides act at the same time. Everything a Combatant does is a Tactical action that takes time, counted in Time Units, so that going somewhere, looking another way, and bringing a weapon to bear compete for the same moments, and the Combatant whose weapon is ready first makes the first shot.
 
-On that ground the two sides act one after the other. Each Combatant pays for what it does from one supply of Time Units, fresh in every Tactical round, so that going far, looking another way, and shooting compete. Where it stands and which way it faces decide whom it sees, how likely its shot hits, and what shields it.
-
-Tactical combat stands beside Combat and changes nothing of it. No [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) is decided by one: it is being built in a tool of the Game designer.
+Tactical combat stands beside Combat: its Combatants have the values of a Combat, and a hit means the same in both, but no [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) is decided by one. It is being built in a tool of the Game designer.
 
 # Glossary
 
@@ -52,18 +50,20 @@ What stands on a Combat map and shapes the ground.
 
 ## Play
 
-How a Tactical combat goes from its start, one decision at a time.
+How a Tactical combat goes from its start, as its time passes.
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Tactical action | One thing done in a Tactical combat, which takes effect at once and turns the state of the Tactical combat into its next state, e.g. a Move. |  |
-| Placement | The opening part of a Tactical combat, before its first Tactical round, in which the Combatants of each side are put on Tiles of the Starting area of their side. | Deployment, naming Placement |
-| Tactical round | One pass of a Tactical combat after Placement: the Tactical phase of the Agents' side, then that of the [Enemies' side](combat.md#combatant-condition-in-a-combat). | Round or Combat round, naming a Tactical round |
-| Tactical phase | The part of a Tactical round in which the Combatants of one side act, in any order and each any number of times. | Agents' phase or Enemies' phase, naming a Tactical phase |
-| Time Unit | The unit in which the cost of a Tactical action is counted; its abbreviation is TU. | Action point; AP |
-| Maximum Time Units | The Time Units a Combatant has at the start of each Tactical phase of its side. |  |
-| Tactical speed | The whole number of a Combatant that says how much it gets done in one Tactical phase: its Maximum Time Units follow from it. |  |
-| Tactical log | The list of every Tactical action made in one Tactical combat, in the order in which it was made, each with what it did. | Combat log, naming a Tactical log |
+| Placement | The opening part of a Tactical combat, before its time starts, in which the Combatants of each side are put on Tiles of the Starting area of their side. | Deployment, naming Placement |
+| Time Unit | The unit in which the time of a Tactical combat is counted; its abbreviation is TU. | Action point; AP |
+| Tick | The smallest span of time of a Tactical combat, a tenth of a Time Unit. | Frame; turn, naming a Tick |
+| Tactical action | One thing a Combatant does in a Tactical combat, which takes time, e.g. a Step. |  |
+| Tactical order | What a Combatant has set out to do, which it carries out as one Tactical action after another: a Go to, a Shoot, or a Face. | Command; task |
+| Go to | The Tactical order to reach one Tile. | Move, naming a Tactical order |
+| Shoot | The Tactical order to make one shot at one Combatant of the other side. | Attack, naming a Tactical order |
+| Face | The Tactical order to take one Facing and stand there with the weapon raised. | Overwatch; guard |
+| Tactical input | One thing that whoever plays a Tactical combat does to it from outside, e.g. giving a Combatant a Tactical order. | Player action, naming a Tactical input |
+| Tactical log | The list of what happened in one Tactical combat that is worth reading back, each with the time at which it happened. | Combat log, naming a Tactical log |
 
 ## Position and sight
 
@@ -72,26 +72,30 @@ Where a Combatant stands, where it goes, and what it sees.
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
 | Facing | The direction a Combatant looks toward: north, north-east, east, south-east, south, south-west, west, or north-west. | Heading; orientation |
-| Step | The going of a Combatant from its Tile to one of the eight Tiles around it: a straight Step to a Tile that shares an Edge with it, or a diagonal Step to a Tile that shares only a corner with it. |  |
+| Step | The Tactical action by which a Combatant goes from its Tile to one of the eight Tiles around it: a straight Step to a Tile that shares an Edge with it, or a diagonal Step to a Tile that shares only a corner with it. |  |
 | Path | A sequence of Steps, each from the Tile that the Step before it reached. | Route |
-| Move | The Tactical action by which a Combatant goes along a Path. |  |
-| Rotation | The Tactical action by which a Combatant takes another Facing where it stands. | Turn, naming a Rotation |
+| Rotation | The Tactical action by which a Combatant takes the Facing 45° to the left or to the right of the one it has. | Turn, naming a Rotation |
+| Moving | What a Combatant is while it makes a Step and for a short time after: its shots hit less often, and it is harder to hit. | Running; in motion |
 | Open Door | A Door that a Combatant has stepped through in the Tactical combat. |  |
 | Line of sight | What two Tiles have when the straight line between their centres is not blocked: a Combatant on one sees a Combatant on the other. | LOS |
 | Cone | The Tiles a Combatant looks into: those in a direction at most 60° away from its Facing. | Field of view; view cone |
 
 ## Shots
 
-What a Combatant shoots with, and the two ways it shoots.
+The weapon a shot is made with, the two ways it is made, and its parts.
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Tactical weapon | What a Combatant shoots with in a Tactical combat: one TacticalWeapon [GDR](../foundation/core-concepts.md#game-build-and-content), which says what its shots cost, how accurate they are, how far they reach, and how much a hit removes. | Gun; firearm |
-| Shooting accuracy | The whole number of a Combatant that says how well it shoots, as a percentage: with the accuracy of its Tactical weapon it gives the [Hit chance](combat.md#combat-rounds-and-results) of its shots. | Aim, naming Shooting accuracy; firing accuracy |
-| Shot type | One of the two ways a Combatant shoots: the Standard shot or the Aimed shot. | Fire mode |
-| Standard shot | The Tactical action by which a Combatant shoots at a Combatant of the other side without taking its time: the Shot type that costs fewer Time Units and hits less often. | Snap shot; quick shot |
-| Aimed shot | The Tactical action by which a Combatant shoots at a Combatant of the other side after taking aim: the Shot type that costs more Time Units and hits more often. | Careful shot |
-| Unseen attacker | A Combatant that shoots from a Tile outside the Cone of the Combatant it shoots at. | Flanker; backstabber |
+| Weapon handling | What a Tactical combat reads of one [Weapon](domain-model.md#combat): one WeaponHandling [GDR](../foundation/core-concepts.md#game-build-and-content), which says how long the parts of a shot with the Weapon take, how accurate its shots are, and how far they reach. | Tactical weapon |
+| Shot type | One of the two ways a shot is made: the Standard shot or the Aimed shot. | Fire mode |
+| Standard shot | The Shot type whose Aim takes less time and that hits less often. | Snap shot; quick shot |
+| Aimed shot | The Shot type whose Aim takes more time and that hits more often. | Careful shot |
+| Raise | The Tactical action by which a Combatant brings its lowered weapon up, as an Aim needs it. | Presentation; mount; ready position, naming a raised or a lowered weapon |
+| Aim | The Tactical action by which a Combatant settles its raised weapon on the Combatant it is to hit, and which a Fire follows. | Sight picture; sight alignment |
+| Fire | The Tactical action in which a shot is made: it lasts one Tick, and the shot hits or misses in it. | Shot break; discharge |
+| Recover | The Tactical action that follows every Fire, by which a Combatant brings its weapon back from the recoil. | Follow-through; recoil management; recoil recovery |
+| Lower | The Tactical action by which a Combatant brings its raised weapon down, so that it can make a Step. | Return to ready |
+| Unseen attacker | A Combatant that makes a shot from a Tile outside the Cone of the Combatant the shot is made at. | Flanker; backstabber |
 
 # Tiles and Edges
 
@@ -149,77 +153,70 @@ E.g., on a Combat map 3 Tiles wide and 2 high, `north_edges` of `WDW`, `...`, an
 
 # Course of a Tactical combat
 
-A Tactical combat is played one decision at a time, so that the same rules serve a hand that plays it, a replay, and an AI. At every moment it has one state: its Combat map, its Open Doors, each Combatant with its Tile, its Facing, its Time Units, and [what a shot can take from it](#combatants), its seed, its Tactical log, and how far it has come, i.e. Placement, the number of the Tactical round and the side whose Tactical phase it is, or [its end](#end-of-a-tactical-combat). A Tactical action turns that state into the next, and the next state follows from the state and the Tactical action alone. Nothing of the state is hidden from either side.
+A Tactical combat runs by itself: once it has begun, its time passes, each Combatant carries out the Tactical order it has, and nothing waits for a decision. Whoever plays it steers it from outside, by [Tactical inputs](#tactical-inputs), so that the same rules serve a hand that plays it and a replay.
 
-| Tactical action | When | What it does |
-| --- | --- | --- |
-| Place | During [Placement](#placement) | Puts one Combatant on a Tile of the Starting area of its side, with a Facing. |
-| Begin | During Placement | Ends Placement and starts Tactical round 1. |
-| [Move](#move) | In the Tactical phase of the side of its Combatant | Takes the Combatant along a Path, for Time Units. |
-| [Rotation](#rotation) | In the Tactical phase of the side of its Combatant | Gives the Combatant another Facing, for Time Units. |
-| [Standard shot](#shots), [Aimed shot](#shots) | In the Tactical phase of the side of its Combatant | Shoots at one Combatant of the other side, for Time Units. |
-| End phase | In a Tactical phase | Ends the Tactical phase. |
-| [Retreat](#end-of-a-tactical-combat) | In the Tactical phase of the Agents' side | Ends the Tactical combat. |
-
-A Tactical action that these rules do not allow is rejected and changes nothing. Each Tactical action that is made is added to the [Tactical log](#tactical-log).
+At every moment it has one state: its Combat map, its Open Doors, its [time](#time), each Combatant with its Tile, its Facing, whether its weapon is raised, its Tactical order, the Tactical action it is making with the time that has passed of it, and [what a shot can take from it](#combatants), its seed, each Tactical input made after Placement with its time, its Tactical log, and how far it has come, i.e. Placement, the fight, or [its end](#end-of-a-tactical-combat). Nothing of the state is hidden from either side.
 
 ## Combatants
 
-A Tactical combat is fought by Combatants that whoever starts it supplies as values, as a [Detached Combat](combat.md#detached-combat) is, so that it needs no Campaign. Each side has at least 1 Combatant and at most as many as its Starting area has Tiles, in a fixed order. A Tile holds at most one Combatant [Able to fight](combat.md#combatant-condition-in-a-combat). Each Combatant has a name, the side it fights on, and these values:
+A Tactical combat is fought by Combatants that whoever starts it supplies as values, as a [Detached Combat](combat.md#detached-combat) is, so that it needs no Campaign, and they are the values a [Combat](domain-model.md#combat) reads, so that the same teams fight either. Each side has at least 1 Combatant and at most as many as its Starting area has Tiles, in a fixed order. A Tile holds at most one Combatant [Able to fight](combat.md#combatant-condition-in-a-combat). Each Combatant has:
 
-| Value | Permitted values | What it is for |
-| --- | --- | --- |
-| Tactical speed | A whole number from 0 to 200. | Its [Maximum Time Units](#time-units). |
-| [Effective max health](agents-spec.md#combatant-attributes) | A whole number from 1 to 9999. | Its [current health](agents-spec.md#combatant-attributes) at the start, which [hits take](#effects-of-a-shot). |
-| [Effective armor](agents-spec.md#combatant-attributes) | A whole number from 0 to 9999. | Its [current armor](agents-spec.md#combatant-attributes) at the start, which hits take before current health. |
-| Shooting accuracy | A whole number from 0 to 200. | The [Hit chance](#hit-chance-of-a-shot) of its shots. |
-| Tactical weapon | A [TacticalWeapon](#tacticalweapon) by its identifier. | What its shots cost and do. |
+- **A name and a side:** the side is the Agents' side or the Enemies' side.
+- **The values of a Combat:** those of an [explicit entry of a Detached Combat](combat.md#detached-combat). Its [current armor](agents-spec.md#combatant-attributes) at the start is its [effective armor](agents-spec.md#combatant-attributes).
+- **A Weapon:** by its identifier, and only one that a [Weapon handling](#weaponhandling) names, e.g. not a knife that none names.
+
+The [effective skill](agents-spec.md#effective-skill) of a Combatant is formed from its values as they stand in the Tick that reads it.
 
 ## Placement
 
-Where a side starts is its first decision, so a Tactical combat starts with Placement rather than with the Combatants already in place.
+Where a side starts is its first decision, so a Tactical combat starts with Placement rather than with the Combatants already in place. No time passes in Placement, which starts with every Combatant on a Tile and takes two Tactical inputs, Place and Begin.
 
 - **Start:** the Combatants of each side stand on the Tiles of the Starting area of their side, taken row by row from the north and each row from the west, in the order of the side. Each has the Facing nearest to the direction from the middle of the Starting area of its side to the middle of the other, where the middle is the mean of the centres of its Tiles, and north when the two middles are one point.
-- **Place:** puts a Combatant on any Tile of the Starting area of its side on which no other Combatant stands, with any Facing. It costs nothing and may be done any number of times, for either side in any order.
-- **Begin:** ends Placement. No Tactical action places a Combatant after it.
+- **Place:** puts a Combatant on any Tile of the Starting area of its side on which no other Combatant stands, with any Facing. It may be made any number of times, for either side in any order.
+- **Begin:** ends Placement and starts the fight at the time 0. Every Combatant then has its weapon lowered and no Tactical order.
 
-## Tactical rounds
+# Time
 
-After Placement a Tactical combat goes in Tactical rounds, counted from 1. Each has two Tactical phases, first that of the Agents' side and then that of the Enemies' side, so that a side acts with all it has before the other answers. In a Tactical phase the Combatants of its side act in any order, one Tactical action at a time: e.g. one moves, another moves, and the first moves again. Only the End phase action ends a Tactical phase while the Tactical combat lasts; after that of the Enemies' side comes the next Tactical round.
+Both sides act at once, so time is cut into spans too short for either side to gain by going first. The time of a Tactical combat is counted in Time Units from the Begin input, as a [Decimal quantity](../foundation/numbers.md#glossary) that is always a whole multiple of 0.1, so it is shown with one decimal place, e.g. 55.2. A Tick is 0.1 Time Units, time passes one Tick at a time, and every duration of these rules is a whole number of Ticks.
 
-# Time Units
+- **One state for all:** whatever starts in a Tick starts by the state the Tick found, e.g. a Combatant starts an Aim at a target whose Tile it sees as the Tick begins, though a Step of the target takes effect in that Tick and takes it out of sight.
+- **Effects together:** everything that takes effect in a Tick takes effect together, e.g. two Combatants whose Fires fall in one Tick both make their shot, though each shot leaves the other shooter dead.
+- **One Tile, several Steps:** where several Combatants would start a Step to the same Tile in the same Tick, one of them starts it, and the others start no Tactical action in that Tick. Each such Tile of each Tick has one random outcome, the Step winner, whose possible values are those Combatants, each with the same [Probability](../foundation/numbers.md#glossary).
 
-What a Combatant gets done in one Tactical phase is limited by one supply, so that every Tactical action competes with every other. The Time Units of a Combatant are a [Decimal quantity](../foundation/numbers.md#glossary) that is always a whole multiple of 0.1, so they are shown with one decimal place, e.g. 55.2.
+# Tactical actions
 
-- **Maximum Time Units:** follow from Tactical speed and two values of [TacticalCombatParameters](#tacticalcombatparameters), with [Round down](../foundation/numbers.md#glossary):
+Everything a Combatant does takes time, so that who is ready first matters. A Combatant Able to fight makes one Tactical action at a time, or waits. A Tactical action lasts a set time and takes effect when that time has passed, and the Combatant may start another in the same Tick.
 
-  ```text
-  Maximum Time Units = Round down(10 × (time_units_base + Tactical speed × time_units_per_speed)) / 10
-  ```
+The weapon of a Combatant is raised or lowered, and which it is decides what the Combatant can start. A Tactical action that is broken off ends at once and takes no effect, and the time spent on it is lost.
 
-  E.g., with a `time_units_base` of 40, a `time_units_per_speed` of 0.25, and a Tactical speed of 61, they are Round down(10 × 55.25) / 10 = 55.2.
+| Tactical action | Lasts                                | Its weapon                               | Broken off  |
+| --------------- | ------------------------------------ | ---------------------------------------- | ----------- |
+| Step            | The [time of the Step](#step)        | Lowered                                  | Never       |
+| Rotation        | `rotation_time`                      | Raised or lowered                        | Never       |
+| Raise           | The `raise` of its Weapon handling   | Lowered, and raised when it takes effect | In any Tick |
+| Aim             | The [time of the Aim](#shots)        | Raised                                   | In any Tick |
+| Fire            | One Tick                             | Raised                                   | Never       |
+| Recover         | The `recover` of its Weapon handling | Raised                                   | Never       |
+| Lower           | The `lower` of its Weapon handling   | Raised, and lowered when it takes effect | In any Tick |
 
-- **Supply:** at the start of each Tactical phase of its side a Combatant has its Maximum Time Units. What it had left from the Tactical round before is lost.
-- **Cost:** a Move, a Rotation, a Standard shot, and an Aimed shot each have a cost in Time Units. The Combatant must have at least the cost, and the cost is taken from its Time Units. Every other Tactical action costs nothing.
+## Step
 
-# Move
+A Step takes a Combatant to a Tile beside its own, and the ground and the other Combatants decide whether it can be made.
 
-A Move takes a Combatant along a Path that whoever acts for it chooses, so that the way around a wall costs what it is long. A Move is one Tactical action: its cost is the sum of the costs of its Steps, and the Combatant is at the end of the Path at once. Each Step of the Path obeys these rules:
-
-- **Where a Step goes:** to a Tile of the Combat map that holds no Tile object and no Combatant of the other side.
+- **Where a Step goes:** to a Tile of the Combat map that holds no Tile object, on which no Combatant Able to fight stands, and to which no other Combatant is making a Step.
 - **Straight Step:** it crosses the Edge between the two Tiles, which holds no Edge piece or one whose Movement is Open.
 - **Diagonal Step:** it passes the corner that the two Tiles share. None of the Edges that meet at that corner holds an Edge piece, and neither of the two other Tiles at that corner holds a Tile object, so that no Combatant cuts the corner of a wall or slips between two Pieces.
-- **Facing:** the Step gives the Combatant the Facing of the direction it goes, at no cost.
-- **Doors:** a straight Step across an Edge whose Door is not an Open Door opens it. The Door is an Open Door from then until the Tactical combat ends, and an Open Door acts as a [Doorway](#pieces) in every rule: its Movement and its Sight are Open and its Cover is None.
-- **Cost:** `step_cost` for a straight Step and `diagonal_step_cost` for a diagonal Step, plus `door_opening_cost` when the Step opens a Door.
+- **Facing:** from the start of the Step the Combatant has the Facing of the direction it goes.
+- **Where it stands:** until the Step takes effect the Combatant stands on the Tile it leaves, in every rule, e.g. for Line of sight. From then on it stands on the Tile it went to.
+- **Doors:** a straight Step across an Edge whose Door is not an Open Door opens it. The Door is an Open Door once `door_opening_time` of the Step has passed, until the Tactical combat ends, and an Open Door acts as a [Doorway](#pieces) in every rule: its Movement and its Sight are Open and its Cover is None.
+- **Time:** `step_time` for a straight Step and `diagonal_step_time` for a diagonal Step, plus `door_opening_time` when the Step opens a Door.
+- **Moving:** a Combatant is Moving from the Tick in which it starts a Step until `settle_time` after the Step takes effect.
 
-A Path has at least one Step. It may pass Tiles on which Combatants of the side of the Combatant stand, and it ends on a Tile on which no other Combatant stands.
+A Path has at least one Step, each of which these rules allow as the Combatants stand, and its time is the sum of the times of its Steps. E.g., with a `step_time` of 4 and a `diagonal_step_time` of 5.7, a Path of 3 straight Steps and 2 diagonal Steps takes 3 × 4 + 2 × 5.7 = 23.4 Time Units, and 27.4 when one of its straight Steps opens a Door at a `door_opening_time` of 4.
 
-E.g., with a `step_cost` of 4 and a `diagonal_step_cost` of 5.7, a Path of 3 straight Steps and 2 diagonal Steps costs 3 × 4 + 2 × 5.7 = 23.4 Time Units, and 27.4 when one of its straight Steps opens a Door at a `door_opening_cost` of 4.
+## Rotation
 
-# Rotation
-
-A Combatant looks one way, and looking another way takes time. A Rotation gives a Combatant a Facing other than the one it has. It costs `rotation_cost` for each 45° between the two Facings, counted the shorter way round, e.g. with a `rotation_cost` of 1, 1 Time Unit from north to north-east and 4 from north to south.
+A Combatant looks one way, and looking another way takes time. A Rotation gives a Combatant the Facing 45° to the left or to the right of the one it has, so turning further takes one Rotation after another, e.g. with a `rotation_time` of 1, 4 Time Units from north to south.
 
 # Line of sight
 
@@ -247,128 +244,162 @@ A Combatant does not see behind itself. Its Cone holds its own Tile and every Ti
 
 # Shots
 
-A shot is how one Combatant harms another, and whether it is worth its Time Units depends on where both stand. A Combatant shoots with its Tactical weapon by one of the two Shot types: the Standard shot, or the Aimed shot, which costs more Time Units and hits more often. Each is one Tactical action of one Combatant, the shooter, on one Combatant of the other side, its target:
+A shot is how one Combatant harms another, and it is made in parts, so that a Combatant whose weapon is already up makes its shot long before one that must bring it up first. A Combatant makes a shot with its Weapon at one Combatant of the other side, its target, by one of the two Shot types: the Standard shot, or the Aimed shot, which only some Weapon handlings offer. The shot itself is the Fire, and the other parts lead up to it and away from it:
 
-- **Target:** the target is Able to fight, and its Tile has Line of sight to the Tile of the shooter.
-- **Shot type:** the Tactical weapon of the shooter offers it. E.g., a Tactical weapon without an `aimed_shot` makes no Aimed shot.
-- **Cost:** the share of the Maximum Time Units of the shooter that the Tactical weapon sets for the Shot type, with [Round up](../foundation/numbers.md#glossary), so that a quick Combatant shoots no more often than a slow one:
+- **Raise:** brings the weapon up. It lasts the `raise` of the Weapon handling.
+- **Aim:** settles the weapon on the target, for one Shot type. It starts only while the target is Able to fight, its Tile has Line of sight to the Tile of the shooter, and its Tile lies in the Cone of the shooter. It lasts the `aim` of the Shot type, or its `aim_again` when the last Aim the shooter completed was at the same target and its weapon has been raised ever since. In every Tick of it the shooter has the Facing nearest to the direction from its Tile to the Tile of the target. It is broken off in the Tick in which the target is not Able to fight or the two Tiles have no Line of sight.
+- **Fire:** follows a completed Aim at once. In its one Tick the shot hits or misses by its [Hit chance](#hit-chance-of-a-shot), and a hit [takes armor and health](#effects-of-a-shot) from the target.
+- **Recover:** follows every Fire, and lasts the `recover` of the Weapon handling.
+- **Lower:** brings the weapon down. It lasts the `lower` of the Weapon handling.
 
-  ```text
-  cost = Round up(10 × Maximum Time Units × cost_share / 100) / 10
-  ```
-
-  E.g., a `cost_share` of 25 costs a Combatant with 60 Maximum Time Units 15 Time Units, and a `cost_share` of 60 costs one with 55.2 Maximum Time Units Round up(331.2) / 10 = 33.2.
-
-- **Facing:** the shot gives the shooter the Facing nearest to the direction from its Tile to the Tile of the target, at no cost.
-- **Outcome:** the shot hits or misses by its [Hit chance](#hit-chance-of-a-shot), and a hit [takes armor and health](#effects-of-a-shot) from the target.
+E.g., with a `raise` of 3, an `aim` of 4, an `aim_again` of 2, and a `recover` of 2, a Combatant that starts with its weapon lowered makes its first Standard shot in the Tick that ends at 7.1 Time Units, and each further one at the same target 4.1 Time Units after the last.
 
 ## Hit chance of a shot
 
-How likely a shot hits is how well the shooter shoots with its Tactical weapon, less what distance takes and what shields the target. The Hit chance of a shot is a [Hit chance](combat.md#glossary), a whole number of thousandths. It is formed in percentage points, evaluated exactly, and rounded once, with [Round down](../foundation/numbers.md#glossary):
+How likely a shot hits is how well the shooter fights against its target, as in a Combat, times how accurate its Weapon is in the Shot type, less what distance takes and what shields the target. The [Hit chance](combat.md#combat-rounds-and-results) of a shot is a whole number of thousandths, as that of an attack of a Combat is, formed from how both Combatants stand in the Tick of the Fire. It is formed in percentage points, evaluated exactly, and rounded once, with [Round down](../foundation/numbers.md#glossary):
 
 ```text
-base       = Shooting accuracy × accuracy / 100
+skill      = 100 × A² / (A² + D²)
+base       = skill × accuracy / 100
 ranged     = base − distance_penalty × max(0, distance − range)
-hit chance = min(999, max(1, Round down(10 × ranged × cover factor × unseen factor)))
+hit chance = min(999, max(1, Round down(10 × ranged × cover factor × unseen factor × shooter factor × target factor)))
 ```
 
-- **Accuracy and range:** `accuracy` and `range` are those of the Shot type of the Tactical weapon of the shooter.
+- **Skill:** A is the [effective skill](agents-spec.md#combatant-attributes) of the shooter and D that of the target, as in the [hit outcome](combat.md#hit-outcome) of an attack.
+- **Accuracy and range:** `accuracy` and `range` are those of the Shot type in the Weapon handling of the Weapon of the shooter.
 - **Distance:** the distance between the centres of the two Tiles, in Tiles, rounded down: the greatest whole number whose square is at most Δx² + Δy², where the two Tiles lie Δx columns and Δy rows apart. E.g., Tiles 3 columns and 4 rows apart are at a distance of 5, and Tiles 1 column and 1 row apart at a distance of 1.
 - **Cover factor:** `full_cover_factor` where the Tile of the target has Full cover [against the Tile](#cover) of the shooter, `half_cover_factor` where it has Half cover, and 1 where it has None.
-- **Unseen factor:** `unseen_attacker_factor` where the shooter is an Unseen attacker, and 1 otherwise. The Cone is that of the target as it faces when the shot is made.
+- **Unseen factor:** `unseen_attacker_factor` where the shooter is an Unseen attacker, and 1 otherwise.
+- **Shooter factor:** `moving_shooter_factor` where the shooter is [Moving](#step), and 1 otherwise.
+- **Target factor:** `moving_target_factor` where the target is Moving, and 1 otherwise.
 
 No shot is refused for its distance: beyond its `range` a shot loses `distance_penalty` percentage points for each Tile, down to the least Hit chance.
 
-E.g., a Combatant with a Shooting accuracy of 60 makes a shot with an `accuracy` of 75 and a `range` of 20 at a target 24 Tiles away, which has Half cover against it and does not look its way. With a `distance_penalty` of 2, a `half_cover_factor` of 0.6, and an `unseen_attacker_factor` of 1.2, `base` is 45, `ranged` is 45 − 2 × 4 = 37, and the Hit chance is Round down(10 × 37 × 0.6 × 1.2) = Round down(266.4) = 266, i.e. 26.6%.
+E.g., a shooter with an effective skill of 120 makes a shot with an `accuracy` of 75 and a `range` of 20 at a target with an effective skill of 80 that is 24 Tiles away, has Half cover against it, does not look its way, and is Moving. With a `distance_penalty` of 2, a `half_cover_factor` of 0.6, an `unseen_attacker_factor` of 1.2, and a `moving_target_factor` of 0.7, `skill` is 100 × 14400 / 20800 = 69.23…, `base` is 51.92…, `ranged` is 51.92… − 2 × 4 = 43.92…, and the Hit chance is Round down(10 × 43.92… × 0.6 × 1.2 × 0.7) = Round down(221.37…) = 221, i.e. 22.1%.
 
 ## Effects of a shot
 
-A shot is resolved as an attack of a [Combat](domain-model.md#combat) is, so that a hit means the same in both. One shot applies these effects, in this order, before the next Tactical action:
+A shot is resolved as an attack of a [Combat](domain-model.md#combat) is, so that a hit means the same in both. One Fire applies these effects, in this order:
 
 1. **Hit outcome:** the shot has the [hit outcome](combat.md#hit-outcome) of an attack with its Hit chance, and with it a [Hit roll](combat.md#combat-rounds-and-results).
-2. **Damage outcome:** a shot that hits has the [damage outcome](combat.md#damage-outcome) of an attack whose [effective weapon damage](agents-spec.md#combatant-attributes) is the `damage` of the Tactical weapon of the shooter, with the `weapon_damage_range` of [CombatParameters](combat.md#combatparameters).
-3. **Armor and health:** on a hit, the current armor of the target falls by the [Armor removed](combat.md#combat-rounds-and-results), and its current health by the [Health removed](combat.md#combat-rounds-and-results). A miss changes neither.
-4. **Evaluation:** the target is dead when its current health is 0. Otherwise it is [Incapacitated](combat.md#combatant-condition-in-a-combat) when its current health is at most `incapacitation_health_fraction` × its effective max health, compared [exactly](../foundation/numbers.md#exact-evaluation).
+2. **Damage outcome:** a shot that hits has the [damage outcome](combat.md#damage-outcome) of an attack with the [effective weapon damage](agents-spec.md#combatant-attributes) of the shooter and the `weapon_damage_range` of [CombatParameters](combat.md#combatparameters).
+3. **Armor and health:** on a hit, the current armor of the target falls by the [Armor removed](combat.md#combat-rounds-and-results), and its [current health](agents-spec.md#combatant-attributes) by the [Health removed](combat.md#combat-rounds-and-results). A miss changes neither.
+4. **Evaluation:** the target is dead when its current health is 0. Otherwise it is [Incapacitated](combat.md#combatant-condition-in-a-combat) when it meets the [Incapacitation condition](combat.md#incapacitation-condition).
 
 A shot changes nothing else: it adds no [exhaustion](agents-spec.md#combatant-attributes), gives no [Experience](agents-spec.md#growth), and spends no [Ammo](combat.md#ammo).
 
-E.g., with an `incapacitation_health_fraction` of 0.1, a target with an effective max health of 30, current health 12, and current armor 4 that is hit with the damage outcome 13 is left with current armor 0 and current health 3, and it is Incapacitated, since 3 ≤ 3.
+E.g., a target with current health 12 and current armor 4 that is hit with the damage outcome 13 is left with current armor 0 and current health 3.
 
 ## Combatants out of the fight
 
-A Combatant that is dead or Incapacitated is not Able to fight, and stays so until the Tactical combat ends. It makes no Tactical action and is the target of no shot. It stays where it fell and holds its Tile no longer: every rule treats its Tile as one on which no Combatant stands, so that no fallen Combatant closes a Doorway.
+A Combatant that is dead or Incapacitated is not Able to fight, and stays so until the Tactical combat ends. The Tactical action it was making ends without taking effect, it has no Tactical order, and it is the target of no shot. It stays on the Tile it stood on and holds it no longer: every rule treats that Tile as one on which no Combatant stands, so that no fallen Combatant closes a Doorway.
+
+# Tactical orders
+
+A Combatant is told what to achieve and not each thing to do: a Tactical order names an end, and the Combatant makes the Tactical actions that lead there, one after another. A Combatant has at most one Tactical order, and one that has none waits. A Tactical order ends when it is carried out or when it fails.
+
+| Tactical order | Names | The Combatant makes | Ends | Fails |
+| --- | --- | --- | --- | --- |
+| Go to | A Tile | A Lower when its weapon is raised, then the Steps of a Path of the least time from its Tile to that Tile, which is found again before each Step. | When it stands on the Tile. | When no Path leads to the Tile. |
+| Shoot | A target and a Shot type that its Weapon handling offers | Rotations the shorter way round until the Tile of the target lies in its Cone, a Raise when its weapon is lowered, then the Aim, the Fire, and the Recover. | After the Recover. | When the Aim cannot start, or is broken off. |
+| Face | A Facing | Rotations the shorter way round until it has the Facing, then a Raise when its weapon is lowered. | When it has the Facing and its weapon is raised. | Never. |
+
+A Combatant that is given a Tactical order drops the one it has. The Tactical action it is making goes on where the new Tactical order would have it start that same Tactical action, e.g. a Raise under way when it is given a Shoot. Otherwise it is broken off where that is allowed, and takes effect first where it is not; a Fire is still followed by its Recover.
+
+E.g., a Combatant that stands with its weapon raised and has a Doorway in its Cone needs only the Aim for a shot at a Combatant that steps into the Doorway, while that Combatant, which made a Step, needs a Raise and an Aim.
+
+# Tactical inputs
+
+A Tactical combat is steered from outside, and what was done to it is kept, so that it is played again from its start. A Tactical input is made on a state, between two Ticks, by whoever plays the Tactical combat, for either side. One that the rules do not allow is rejected and changes nothing. Besides [Place and Begin](#placement), which are made only during Placement, the Tactical inputs are made only in the fight:
+
+- **Order:** gives one Combatant Able to fight a Tactical order, or takes from it the one it has.
+- **Start retreat:** starts the [retreat of the Agents' side](#end-of-a-tactical-combat).
+- **Cancel retreat:** ends it.
 
 # End of a Tactical combat
 
-A Tactical combat ends the moment one side can no longer fight, or when the Agents leave the ground. It ends with one of the three [Combat outcomes](combat.md#combat-rounds-and-results), which is final:
+A Tactical combat ends the moment one side can no longer fight, when the Agents have left the ground, or when it has gone on too long. After each Tick these checks are made in this order, and the first that holds ends it with its [Combat outcome](combat.md#combat-rounds-and-results), which is final:
 
-- **Won:** after a shot, no [Enemy](domain-model.md#combat) is Able to fight.
-- **Wiped:** after a shot, no [Agent](domain-model.md#agency-and-agents) is Able to fight.
-- **Retreated:** the Retreat action is made. It costs nothing and is allowed in the Tactical phase of the Agents' side while every Agent Able to fight stands on a Tile of the Starting area of the Agents' side, so the Agents retreat from where they came in.
+1. **Won:** no [Enemy](domain-model.md#combat) is Able to fight.
+2. **Wiped:** no [Agent](domain-model.md#agency-and-agents) is Able to fight.
+3. **Retreated:** the Agents' side is retreating, and every Agent Able to fight stands on a Tile of the Starting area of the Agents' side and makes no Step, so the Agents retreat from where they came in.
+4. **Out of time:** the time of the Tactical combat is `time_limit`. The Combat outcome is Retreated.
 
-After its end a Tactical combat takes no Tactical action, and the Tactical round and the Tactical phase in which it ended stay as they were.
+The Agents' side is retreating from the Tick in which its retreat starts until a Cancel retreat input ends it. After its end a Tactical combat takes no Tactical input, and no time passes in it.
 
 # Tactical log
 
-What happened is kept with the state, so that a Tactical combat is read back, and played again, from its state alone. The Tactical log holds one entry for each Tactical action made, Place and Begin among them, in the order in which they were made. An entry holds the Tactical action, the Tactical round and the side of the Tactical phase in which it was made, and the Time Units it cost. The entry of a shot also holds its Hit chance, its Hit roll, its hit outcome, its damage outcome, the Armor removed, the Health removed, and whether it left the target dead or Incapacitated.
+What happened is kept with the state, so that a Tactical combat is read back from its state alone. The Tactical log holds these, each with its time and in the order in which they happened:
 
-- **Seed:** whoever starts a Tactical combat supplies its seed, text that is a permitted [Campaign seed](../foundation/determinism-and-randomness.md#campaign-seed). Every random outcome of a shot derives from the seed and from the number of shots made before it, with the distribution its rule states, and from nothing else.
-- **Replay:** the state at the start of Placement follows from every later state, which holds the Combat map, the parameter values, and each Combatant as it was supplied. Making the Tactical actions of the Tactical log again from that start, in their order, gives each state the Tactical combat went through, and last the state itself.
+- **Fires:** every Fire, with its shooter, its target, its Shot type, its Hit chance, its Hit roll, its hit outcome, its damage outcome, the Armor removed, the Health removed, and whether it left the target dead or Incapacitated.
+- **Tactical inputs:** every Tactical input from Begin on.
+- **The end:** the Combat outcome.
 
-# TacticalWeapon
+A Tactical combat is also played again from its state:
 
-Which Tactical weapons there are is content, so that a new one changes no rule: each is one GDR of Type TacticalWeapon, in `tactical_weapons.yaml`, which serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. A Tactical weapon is no [Weapon](combat.md#weapon): no Agent of a Campaign is equipped with one.
+- **Seed:** whoever starts a Tactical combat supplies its seed, text that is a permitted [Campaign seed](../foundation/determinism-and-randomness.md#campaign-seed). Every random outcome of the Tactical combat derives from the seed alone, with the distribution its rule states.
+- **Played again:** the state at the start of Placement follows from every later state, which holds the Combat map, the parameter values, and each Combatant as it was supplied. Making again from that start the Tactical inputs the state holds, each at its time, gives each state the Tactical combat went through, and last the state itself.
+
+# WeaponHandling
+
+How a Weapon handles in a Tactical combat is content of its own, apart from what a Combat reads of the Weapon, so that either is tuned without the other. Each Weapon handling is one GDR of Type WeaponHandling, in `weapon_handlings.yaml`, which serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. No two name the same Weapon. Each time is a number of Time Units that is a whole multiple of 0.1 and at least 0.1.
 
 | Property | Meaning | Read by |
 | --- | --- | --- |
-| `name` | The display name of the Tactical weapon, e.g. "Rifle". It is non-empty text. | [Tactical combat in the Session API](#tactical-combat-in-the-session-api) |
-| `damage` | The effective weapon damage of a Combatant that shoots with it, in health points: a whole number of at least 1. | [Effects of a shot](#effects-of-a-shot) |
-| `standard_shot` | The Standard shot with it. | [Shots](#shots) |
-| `aimed_shot` | Optional: the Aimed shot with it. A Tactical weapon without it makes no Aimed shot. | [Shots](#shots) |
+| `weapon` | A reference to the [Weapon](combat.md#weapon) it describes. | [Combatants](#combatants) |
+| `raise` | How long a Raise of the Weapon lasts. | [Shots](#shots) |
+| `lower` | How long a Lower of the Weapon lasts. | [Shots](#shots) |
+| `recover` | How long a Recover with the Weapon lasts. | [Shots](#shots) |
+| `standard_shot` | The Standard shot with the Weapon. | [Shots](#shots) |
+| `aimed_shot` | Optional: the Aimed shot with the Weapon. A Weapon whose Weapon handling has none makes no Aimed shot. | [Shots](#shots) |
 
 Each of `standard_shot` and `aimed_shot` has these properties:
 
-| Property | Meaning |
-| --- | --- |
-| `cost_share` | The share of the Maximum Time Units of the shooter that the shot costs, in percent: a whole number from 1 to 100. |
-| `accuracy` | How accurate the Tactical weapon is in this Shot type, in percent: a whole number from 1 to 500. |
-| `range` | The distance in Tiles up to which the shot loses nothing: a whole number of at least 1. |
+| Property    | Meaning                                                                                 |
+| ----------- | --------------------------------------------------------------------------------------- |
+| `aim`       | How long an Aim for the Shot type lasts.                                                |
+| `aim_again` | How long it lasts at the target of the last completed Aim, at most `aim`.               |
+| `accuracy`  | How accurate the Weapon is in this Shot type, in percent: a whole number from 1 to 500. |
+| `range`     | The distance in Tiles up to which the shot loses nothing: a whole number of at least 1. |
 
 # TacticalCombatParameters
 
-What a Tactical action costs, and how much distance and cover take from a shot, is content, so that the pace of a Tactical combat is tuned without a change of rule. One GDR of Type TacticalCombatParameters, in `tactical_combat_parameters.yaml`, bundles these numbers. It serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. Each property that is a cost, and `time_units_base`, is a number of Time Units, so a whole multiple of 0.1; each other property has at most two digits after the decimal point.
+How long a Tactical action lasts, and how much distance, cover, and movement take from a shot, is content, so that the pace of a Tactical combat is tuned without a change of rule. One GDR of Type TacticalCombatParameters, in `tactical_combat_parameters.yaml`, bundles these numbers. It serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. Each property that is a time is a number of Time Units, so a whole multiple of 0.1; each other property has at most two digits after the decimal point.
 
 | Property | Meaning | Read by |
 | --- | --- | --- |
-| `time_units_base` | The Maximum Time Units of a Combatant with a Tactical speed of 0, at least 0. | [Time Units](#time-units) |
-| `time_units_per_speed` | What one point of Tactical speed adds to the Maximum Time Units before rounding: a number of at least 0 with at most two digits after the decimal point. | [Time Units](#time-units) |
-| `step_cost` | The cost of a straight Step, at least 0.1. | [Move](#move) |
-| `diagonal_step_cost` | The cost of a diagonal Step, at least `step_cost`. | [Move](#move) |
-| `door_opening_cost` | What opening a Door adds to the cost of its Step, at least 0. | [Move](#move) |
-| `rotation_cost` | The cost of 45° of a Rotation, at least 0. | [Rotation](#rotation) |
+| `step_time` | The time of a straight Step, at least 0.1. | [Step](#step) |
+| `diagonal_step_time` | The time of a diagonal Step, at least `step_time`. | [Step](#step) |
+| `door_opening_time` | What opening a Door adds to the time of its Step, at least 0. | [Step](#step) |
+| `rotation_time` | The time of a Rotation, at least 0.1. | [Tactical actions](#tactical-actions) |
+| `settle_time` | How long after a Step a Combatant is still Moving, at least 0. | [Step](#step) |
 | `distance_penalty` | The percentage points a shot loses for each Tile of distance beyond its `range`, at least 0. | [Hit chance of a shot](#hit-chance-of-a-shot) |
 | `half_cover_factor` | What a shot keeps of its Hit chance against a target in Half cover, from 0 to 1. | [Hit chance of a shot](#hit-chance-of-a-shot) |
 | `full_cover_factor` | What a shot keeps of its Hit chance against a target in Full cover, from 0 to `half_cover_factor`. | [Hit chance of a shot](#hit-chance-of-a-shot) |
 | `unseen_attacker_factor` | What the shot of an Unseen attacker gains, at least 1. | [Hit chance of a shot](#hit-chance-of-a-shot) |
-| `incapacitation_health_fraction` | The fraction of its effective max health at or below which the current health of a Combatant makes it Incapacitated, at least 0 and less than 1. | [Effects of a shot](#effects-of-a-shot) |
+| `moving_shooter_factor` | What a shot keeps of its Hit chance when its shooter is Moving, from 0 to 1. | [Hit chance of a shot](#hit-chance-of-a-shot) |
+| `moving_target_factor` | What a shot keeps of its Hit chance when its target is Moving, from 0 to 1. | [Hit chance of a shot](#hit-chance-of-a-shot) |
+| `time_limit` | The time at which a Tactical combat ends whatever its state, at least 0.1. | [End of a Tactical combat](#end-of-a-tactical-combat) |
 
 # Tactical combat in the Session API
 
-A Tactical combat reads no Campaign and changes none, so operations of `session.combatSimulator` serve it, on the terms of a [Detached Combat without a Current campaign](combat.md#detached-combat-without-a-current-campaign). None of them keeps anything: the caller holds the state and hands it back. None of them draws a random outcome but `applyTacticalAction` for a shot, so what a shot would do is read before it is made.
+A Tactical combat reads no Campaign and changes none, so operations of `session.combatSimulator` serve it, on the terms of a [Detached Combat without a Current campaign](combat.md#detached-combat-without-a-current-campaign). None of them keeps anything: the caller holds the state and hands it back.
 
-- **`getTacticalWeapons()`** returns every [TacticalWeapon](#tacticalweapon) of the Game build with all its properties, in their authored order.
-- **`startTacticalCombat(setup)`** returns the state of a new Tactical combat at the start of Placement. `setup` holds a Combat map as a value with the properties of a [CombatMap](#combatmap), so that a Combat map that is not content can be fought on, the [Combatants](#combatants) of each side in their order, each with its values, and the [seed](#tactical-log). It rejects a Combat map that is not valid, Combatants that the rules for them do not allow, and a seed that is not permitted.
-- **`applyTacticalAction(state, action)`** returns the state that the Tactical action leaves, or rejects it and says why. The state holds everything the rules read, among them the values of TacticalCombatParameters and, for each Combatant, of its Tactical weapon with the least and the greatest damage outcome of a hit, so the same state and Tactical action give the same state whatever happened in between.
-- **`getTacticalOptions(state, combatant)`** returns what the Combatant can do in the Tactical phase of its side: each Tile a Move of it can end on, with a Path to it of the least cost, that cost, and the Time Units the Move leaves; each other Facing with the cost of the Rotation to it, where the Combatant has that many; each shot it can make from its Tile, as `getTacticalShots` returns them; and whether the Retreat action is allowed. Outside the Tactical phase of its side, and for a Combatant that is not Able to fight, it returns none of these.
-- **`getTacticalShots(state, combatant, tile)`** returns each shot the Combatant would have from `tile`, whoever's Tactical phase it is: for each Combatant of the other side that is Able to fight and whose Tile has Line of sight to `tile`, and each Shot type its Tactical weapon offers, the cost of the shot, whether the Combatant has that many Time Units now, its Hit chance, the distance, the cover of the target against `tile`, whether the shooter would be an Unseen attacker, and the least and the greatest damage outcome of a hit.
+- **`getWeaponHandlings()`** returns every [WeaponHandling](#weaponhandling) of the Game build with all its properties, in their authored order.
+- **`startTacticalCombat(setup)`** returns the state of a new Tactical combat at the start of Placement. `setup` holds a Combat map as a value with the properties of a [CombatMap](#combatmap), so that a Combat map that is not content can be fought on, the [Combatants](#combatants) of each side in their order, and the [seed](#tactical-log). It rejects a Combat map that is not valid, Combatants that the rules for them do not allow, and a seed that is not permitted.
+- **`applyTacticalInput(state, input)`** returns the state that the Tactical input leaves, or rejects it and says why.
+- **`advanceTacticalCombat(state, ticks)`** returns the state after that many Ticks have passed, or the state at the end of the Tactical combat when it ends first. The same state and number of Ticks give the same state, whatever happened in between.
+- **`getTacticalPath(state, combatant, tile)`** returns the Path of the least time that a Go to of the Combatant to `tile` would start along, with its time, or that none leads there.
+- **`getTacticalShots(state, combatant, tile)`** returns each shot the Combatant would have from `tile`: for each Combatant of the other side that is Able to fight and whose Tile has Line of sight to `tile`, and each Shot type its Weapon handling offers, the time of its Aim, its Hit chance with both Combatants as they stand but the shooter on `tile`, the distance, the cover of the target against `tile`, whether the shooter would be an Unseen attacker, and the least and the greatest damage outcome of a hit.
 - **`getTacticalOutlook(state, side, tile)`** returns what would hold for a Combatant of `side` standing on `tile`: the cover of each of the four sides of the Tile, and each Combatant of the other side that is Able to fight and whose Tile has Line of sight to the Tile, with the cover the Tile has against the Tile of that Combatant and whether the Tile lies in the Cone of that Combatant.
-- **`getTacticalReplay(state)`** returns the [replay](#tactical-log) of the Tactical combat: the state at the start of Placement, and after it the state that each Tactical action of the Tactical log left, in their order.
+- **`getTacticalStateAt(state, time)`** returns the state the Tactical combat had at `time`, a time from 0 to the time of `state`, [played again](#tactical-log) from its start.
 
 Each Time Units value of these operations is held in hundredths, as every Decimal quantity is.
 
 # TODOs
 
 - TODO (later): What becomes of an Incapacitated Agent when the Agents retreat.
-- TODO (later): An attack without a Tactical weapon on a Combatant that stands on a Tile beside the attacker.
-- TODO (later): The AI that acts for a side of a Tactical combat.
+- TODO (later): An attack with a Weapon that has no Weapon handling, on a Combatant that stands on a Tile beside the attacker.
+- TODO (later): Exhaustion that a Tactical combat adds, and Ammo that its shots spend.
+- TODO (later): A Combatant that crouches, and a Step with the weapon raised.
 - TODO (later): Tactical combat in a Campaign.

@@ -41,7 +41,7 @@ The Custom Combat maps are a [Global configuration](../../foundation/configurati
 
 The Map editor is a way of using the Combat simulator V2, not a screen of its own, so one button of that screen's row of controls opens it: after the button that turns [cutting walls down](combat-simulator-v2.md#walls-cut-down) off and on stands a neutral button that the M key presses. It reads "Edit map" while the Map editor is closed and "Close editor" while it is open. Opening the [Combat panel](combat-simulator-v2.md#glossary) closes the Map editor, and the button is disabled while the Combat panel is open, so that no Stroke changes the ground of a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) under way.
 
-While the Map editor is open, its panel stands at the right side of the Map view, and on a Custom Combat map the primary mouse button on the Map view makes [Strokes](#strokes). The camera is then panned with the middle mouse button alone, and turned as it always is. Closing the Map editor loses nothing.
+While the Map editor is open, its panel stands at the right side of the Map view, and on a Custom Combat map the primary mouse button on the Map view makes [Strokes](#strokes), and a click of the secondary one [erases what is under the pointer](#erasing-by-click). The camera is then panned with the middle mouse button alone, and turned as it always is. Closing the Map editor loses nothing.
 
 From top to bottom the panel holds the [map controls](#map-controls), the [Brushes](#brushes), the Undo and Redo buttons, the [checks](#checks), the Export and Import buttons, and the [Try it](#try-it) button.
 
@@ -80,9 +80,19 @@ The pointer is read on the floor, so that a wall in front never hides the place 
 
 The Map view highlights what the selected Brush would start on, the Edge or the Tile under the pointer, and during a Stroke everything the Stroke covers. A Stroke changes the Custom Combat map when the button is released, as one change. The Escape key during a Stroke drops the Stroke, changes nothing, and leaves the screen open. A pointer that leaves the Combat map during a Stroke counts as on the Tile of the rim nearest to it.
 
+## Erasing by click
+
+Taking one thing away needs no change of Brush. On a Custom Combat map, a click of the secondary mouse button erases what is under the pointer, whichever Brush is selected. It erases by the first of these that finds something to erase, and changes nothing when none does:
+
+1. **Edge nearby:** the Edge piece of the Edge under the pointer, while the pointer is at most a quarter of a Tile from that Edge.
+2. **Tile:** what the Tile under the pointer holds, as the Erase Tile Brush removes it.
+3. **Edge:** the Edge piece of the Edge under the pointer.
+
+A drag with the secondary mouse button turns the camera, as it does without the Map editor.
+
 # Undo and redo
 
-Drawing is trying, so a change must be cheap to take back. Each change of a Custom Combat map by a Stroke, by Resize, or by a new name is one step. The Undo button, which [Ctrl](../gui.md#glossary)+Z presses, takes the last step back, and the Redo button, which Ctrl+Y presses, makes a step taken back again; a new step drops the steps taken back.
+Drawing is trying, so a change must be cheap to take back. Each change of a Custom Combat map by a Stroke, by a click that erases, by Resize, or by a new name is one step. The Undo button, which [Ctrl](../gui.md#glossary)+Z presses, takes the last step back, and the Redo button, which Ctrl+Y presses, makes a step taken back again; a new step drops the steps taken back.
 
 The Map editor keeps the last 100 steps of the Custom Combat map shown, and forgets them when the select shows another Combat map or the screen closes. New, Duplicate, Delete, and Import are not steps.
 

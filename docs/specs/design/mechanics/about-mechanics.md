@@ -46,7 +46,11 @@ Mechanics specifications own the player-facing game systems: their rules, transi
 
 ## Tactical Combat
 
-[Tactical Combat](tactical-combat.md) answers _what ground is a clash fought on when position matters, and what can a Combatant do, see, and hit on it?_ It stands beside Combat, and no Mission is decided by it.
+[Tactical Combat](tactical-combat.md) answers _what ground is a clash fought on when position matters, and what can a Combatant do, see, and hit on it as time passes?_ It stands beside Combat, and no Mission is decided by it.
+
+## Tactical AI
+
+[Tactical AI](tactical-ai.md) answers _what does a Combatant of a Tactical combat do when nobody tells it?_ It chooses only among what Tactical Combat lets a Combatant do.
 
 ## Missions
 
