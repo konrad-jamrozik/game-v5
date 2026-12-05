@@ -39,7 +39,7 @@ The Custom Combat maps are a [Global configuration](../../foundation/configurati
 
 # Opening the Map editor
 
-The Map editor is a way of using the Combat simulator V2, not a screen of its own, so one button of that screen's row of controls opens it: after the button that turns [cutting walls down](combat-simulator-v2.md#walls-cut-down) off and on stands a neutral button that the M key presses. It reads "Edit map" while the Map editor is closed and "Close editor" while it is open. Opening the [Combat panel](combat-simulator-v2.md#glossary) closes the Map editor, and the button is disabled while the Combat panel is open, so that no Stroke changes the ground of a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) under way.
+The Map editor is a way of using the Combat simulator V2, not a screen of its own, so one button of that screen's row of controls opens it: after the button that turns [cutting walls down](combat-simulator-v2.md#walls-cut-down) off and on stands a neutral button that the M key presses. It reads "Edit map" while the Map editor is closed and "Close editor" while it is open. The Map editor stands in the place of the [Combat panel](combat-simulator-v2.md#glossary) while it is open, and the button is disabled from Place until a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) is dropped, so that no Stroke changes its ground.
 
 While the Map editor is open, its panel stands at the right side of the Map view, and on a Custom Combat map the primary mouse button on the Map view makes [Strokes](#strokes), and a click of the secondary one [erases what is under the pointer](#erasing-by-click). The camera is then panned with the middle mouse button alone, and turned as it always is. Closing the Map editor loses nothing.
 
@@ -114,4 +114,4 @@ A Custom Combat map becomes content as a CombatMap [GDR](../../foundation/core-c
 
 # Try it
 
-Whether a Combat map works shows only when it is fought on, so the way from drawing to fighting is one button. Try it is a neutral button that opens the [Combat panel](combat-simulator-v2.md#glossary), which closes the Map editor, and starts a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) of the rows of its [setup](combat-simulator-v2.md#setup) on the Combat map shown, of either kind, as the Place button of the setup does. It is disabled while a check fails, and while a Tactical combat is under way.
+Whether a Combat map works shows only when it is fought on, so the way from drawing to fighting is one button. Try it is a neutral button that closes the Map editor, so that the [Combat panel](combat-simulator-v2.md#glossary) shows, and starts a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) of the rows of its [setup](combat-simulator-v2.md#setup) on the Combat map shown, of either kind, as the Place button of the setup does. It is disabled while a check fails.
