@@ -217,7 +217,7 @@ Outside a Combat no Combatant has the property Incapacitated, so there a Combata
 
 ## Combat timing
 
-A Combat takes no game time of its own. It begins and ends within one [Turn advancement step](domain-model.md#turn-advancement-steps) of one Advance turn, the step in which [Missions](missions.md#mission-resolution) has it fought, and nothing else happens between its first and its last attack; a Detached Combat begins and ends within one call of its [Developer tool](../foundation/engine-contract.md#api-surfaces) and belongs to no Advance turn. No [World state](../foundation/engine-contract.md#player-actions-and-turns) therefore contains a Combat in progress, a Combat round, the Incapacitated property, or current armor.
+A Combat takes no game time of its own. It begins and ends within one [Turn advancement step](domain-model.md#turn-advancement-steps) of one [Advance turn](../foundation/engine-contract.md#player-actions-and-turns), the step in which [Missions](missions.md#mission-resolution) has it fought, and nothing else happens between its first and its last attack; a Detached Combat begins and ends within one call of its [Developer tool](../foundation/engine-contract.md#api-surfaces) and belongs to no Advance turn. No [World state](../foundation/engine-contract.md#player-actions-and-turns) therefore contains a Combat in progress, a Combat round, the Incapacitated property, or current armor.
 
 # Combat rating
 

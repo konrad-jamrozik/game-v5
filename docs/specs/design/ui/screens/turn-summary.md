@@ -16,7 +16,7 @@ The Turn summary tells the Player, as soon as an Advance turn ends, what it did 
 
 | Term | Definition |
 | --- | --- |
-| Turn summary | The dialog that shows what an Advance turn did, one [Summary event](#summary-events) at a time, shown after it only when it did something the Player must know. |
+| Turn summary | The dialog that shows what an [Advance turn](../../foundation/engine-contract.md#player-actions-and-turns) did, one [Summary event](#summary-events) at a time, shown after it only when it did something the Player must know. |
 | Summary event | One thing an Advance turn did that the Turn summary [shows on its own](#summary-events), e.g. one Mission resolved or one new Mission site. |
 | Event art | The [picture](#layout) at the top of the Turn summary that illustrates the Summary event shown. |
 | Special event | A story beat that the GUI shows in the Turn summary's dialog when a [trigger](#special-events) of its own is met, rather than because an Advance turn did something, e.g. the welcome to a new Campaign. |

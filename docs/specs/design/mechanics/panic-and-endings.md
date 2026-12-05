@@ -19,7 +19,7 @@ Within an Advance turn, [Panic](domain-model.md#campaign-standing) does not move
 | Term | Definition |
 | --- | --- |
 | Panic limit | The [Panic](domain-model.md#campaign-standing) at which the [Campaign](../foundation/core-concepts.md#campaign-and-session) is lost: the value of `defeat_at_panic_pct` in the EndingParameters [Game Data Record](../foundation/core-concepts.md#game-build-and-content) (GDR). |
-| Pending panic change | The sum of every Panic increase minus every Panic reduction that the rules of the earlier [Turn advancement steps](turn-advancement.md#turn-advancement-steps) of one Advance turn have added so far, which the [Turn advancement step](domain-model.md#turn-advancement-steps) Panic then applies. |
+| Pending panic change | The sum of every Panic increase minus every Panic reduction that the rules of the earlier [Turn advancement steps](turn-advancement.md#turn-advancement-steps) of one [Advance turn](../foundation/engine-contract.md#player-actions-and-turns) have added so far, which the [Turn advancement step](domain-model.md#turn-advancement-steps) Panic then applies. |
 | Ending reason | A [condition](#ending-reasons) that held when a [Campaign ending](domain-model.md#campaign-standing) was recorded and caused it: Campaign objective achieved, Panic at the limit, Money below zero, or Existential operation not stopped. |
 | Pending victory | Whether a `win_campaign` [Effect](../foundation/effect-lists.md#glossary) has been applied so far in one Advance turn, which the Ending check step then reads. |
 | Pending defeat | Whether a `defeat` [Effect](../foundation/effect-lists.md#glossary) has been applied so far in one Advance turn; the Ending check step then reads it. |

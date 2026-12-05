@@ -41,7 +41,7 @@ EconomyParameters bundles the values that hiring, upkeep, Agency income, and the
 | Property | Meaning | Read by |
 | --- | --- | --- |
 | `hire_cost` | The money one hire costs. | [Hiring Agents](#hiring-agents) |
-| `upkeep_per_agent` | The money each Serving Agent costs in one Advance turn. | [Upkeep](#upkeep) |
+| `upkeep_per_agent` | The money each Serving Agent costs in one [Advance turn](../foundation/engine-contract.md#player-actions-and-turns). | [Upkeep](#upkeep) |
 | `contracting_income_per_agent` | The money an Agent working on Contracting with [effective skill](agents-spec.md#combatant-attributes) 100 earns in one Advance turn. | [Agency income](#agency-income) |
 | `contracting_skill_scale` | How strongly contracting income depends on effective skill: the points of effective skill above or below 100 that change an Agent's contribution by one whole `contracting_income_per_agent`. It is at least 100, so that no Agent's contribution is negative. | [Agency income](#agency-income) |
 | `base_agent_cap` | The Agent cap before any Upgrade is acquired. | [Agency caps](#agency-caps) |

@@ -150,7 +150,7 @@ E.g., with a `spoils_ammo_max` of 4, a Won Mission against four Enemies with rif
 
 # Turn report
 
-The [Turn report](../foundation/campaign-state.md#glossary) of an Advance turn holds, for each Mission resolved in it, the Items lost, the Recovered Items, and the Spoils of war, each as counts per Item or AmmoType, and, for each [Combat report](combat.md#combat-report), the rounds of each AmmoType its Combat spent. It also holds the Items and AmmoTypes that became Unlocked in it. The [History entry](../foundation/world-history.md#glossary) of the Turn the Advance turn ends holds all of these.
+The [Turn report](../foundation/campaign-state.md#glossary) of an [Advance turn](../foundation/engine-contract.md#player-actions-and-turns) holds, for each Mission resolved in it, the Items lost, the Recovered Items, and the Spoils of war, each as counts per Item or AmmoType, and, for each [Combat report](combat.md#combat-report), the rounds of each AmmoType its Combat spent. It also holds the Items and AmmoTypes that became Unlocked in it. The [History entry](../foundation/world-history.md#glossary) of the Turn the Advance turn ends holds all of these.
 
 # Player-visible information
 

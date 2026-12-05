@@ -52,7 +52,7 @@ The specification that owns the value, or the [Campaign instance](core-concepts.
 2. **Value:** the shape and range of the value an Effect of the kind may have, e.g. a whole number that may be negative.
 3. **Change:** exactly what applying one Effect of the kind changes, and when the change takes place.
 4. **Supplied inputs:** anything the change needs that the Effect's value does not give, which the rule that applies the Effect supplies, e.g. which participant of a battle gains the money.
-5. **Combined result:** the result when several Effects of the kind are applied to the same value within one [Player action](engine-contract.md#player-actions-and-turns), or within one of the parts into which the [Game rules](core-concepts.md#game-build-and-content) divide an Advance turn. The result must not depend on the order in which the Effects are applied.
+5. **Combined result:** the result when several Effects of the kind are applied to the same value within one [Player action](engine-contract.md#player-actions-and-turns), or within one of the parts into which the [Game rules](core-concepts.md#game-build-and-content) divide an [Advance turn](engine-contract.md#player-actions-and-turns). The result must not depend on the order in which the Effects are applied.
 
 Game data cannot add an Effect kind: the Effect kinds of a [Game build](core-concepts.md#game-build-and-content) are those its specifications define, and an Effect whose key is not the name of one is invalid.
 

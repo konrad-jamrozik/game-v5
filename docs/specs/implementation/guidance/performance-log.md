@@ -23,7 +23,7 @@ Every Applied Performance change adds code that a game with far fewer Agents and
 
 # Autopilot Turn investigation, 2026-11-21
 
-The Game designer found that Turns played by the [Basic Autopilot AI](../../design/autopilot-ais/basic-autopilot-ai.md) grew slow as the [Agency](../../design/mechanics/domain-model.md#agency-and-agents) grew. Profiling showed the rules of Advance turn took about 4% of the time and the [Per-action cost](implementation-performance.md#glossary) the rest.
+The Game designer found that Turns played by the [Basic Autopilot AI](../../design/autopilot-ais/basic-autopilot-ai.md) grew slow as the [Agency](../../design/mechanics/domain-model.md#agency-and-agents) grew. Profiling showed the rules of [Advance turn](../../design/foundation/engine-contract.md#player-actions-and-turns) took about 4% of the time and the [Per-action cost](implementation-performance.md#glossary) the rest.
 
 - **T3 thread:** Speed Up Autopilot Turn Performance, `3bcde20e-372a-4a94-93ba-2c69831310ce`, 2026-11-21 to 2026-11-22.
 - **Artifacts:** [Autopilot Speed-up Plan](https://claude.ai/artifact/VFaA2KENgokxxsA68xjuFJ), with the profile of one Player action and the estimated against the observed gains of each tier; [Autopilot Turn Growth](https://claude.ai/artifact/Dp6eyvbNYzUvs15CdSTBFP), with the time per Turn up to 3,580 Agents and the share and growth of each remaining cost.

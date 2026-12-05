@@ -23,7 +23,7 @@ The [Turn](../../foundation/engine-contract.md#player-actions-and-turns) by Turn
 | Turn | The turn number t. | A number. |
 | Money | [Money at the start of turn](../../mechanics/economy-and-upgrades.md#turn-series-of-money) for Turn t. | A number. |
 | Spent | The money spent by the [Player actions](../../foundation/engine-contract.md#player-actions-and-turns) of Turn t: the sum of the money changes below 0 in its [Action record](../../foundation/world-history.md#action-record), as a positive amount. | "−" and the amount in Danger, or "0" in Text muted when nothing was spent. |
-| Income | The [Agency income](../../mechanics/economy-and-upgrades.md#agency-income) of the Advance turn ending Turn t. | "+" and the amount in Positive. |
+| Income | The [Agency income](../../mechanics/economy-and-upgrades.md#agency-income) of the [Advance turn](../../foundation/engine-contract.md#player-actions-and-turns) ending Turn t. | "+" and the amount in Positive. |
 | Upkeep | The [upkeep](../../mechanics/economy-and-upgrades.md#upkeep) that Advance turn charged. | "−" and the amount in Danger. |
 | Panic | [Panic](../../mechanics/domain-model.md#campaign-standing) after that Advance turn. | A percentage with two decimals. |
 | Agents | The number of [Serving](../../mechanics/agents-spec.md#agent-statuses) [Agents](../../mechanics/domain-model.md#agency-and-agents) in the [Turn-end state](../../foundation/engine-contract.md#player-actions-and-turns) of Turn t. | A number. |

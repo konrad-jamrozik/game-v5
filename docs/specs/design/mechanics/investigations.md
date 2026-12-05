@@ -22,7 +22,7 @@ The work accumulates. In every Advance turn, [Investigation progress](domain-mod
 | Actual required progress | The progress points an Investigation must reach to complete, drawn when it starts. It is hidden from the player. |
 | Assessed | Whether an Investigation's progress has ever reached the [assessment threshold](#assessment) of its Lead. |
 | Assessed Lead | A Lead with at least one Assessed Investigation. Its Required progress and Required progress range are Player-visible. |
-| Working member | In an Advance turn: a member of an Investigation's [Current team](domain-model.md#leads-investigations-mission-sites-and-missions) that is a [Working Agent](agents-spec.md#assignments), i.e. that is [At assignment](domain-model.md#agency-and-agents) on the Investigation when the [Investigation progress](domain-model.md#leads-investigations-mission-sites-and-missions) step begins. A member [In transit](domain-model.md#agency-and-agents) to the Investigation is not a Working member, including one that arrives in the Previous turn transit arrivals step of that Advance turn. |
+| Working member | In an [Advance turn](../foundation/engine-contract.md#player-actions-and-turns): a member of an Investigation's [Current team](domain-model.md#leads-investigations-mission-sites-and-missions) that is a [Working Agent](agents-spec.md#assignments), i.e. that is [At assignment](domain-model.md#agency-and-agents) on the Investigation when the [Investigation progress](domain-model.md#leads-investigations-mission-sites-and-missions) step begins. A member [In transit](domain-model.md#agency-and-agents) to the Investigation is not a Working member, including one that arrives in the Previous turn transit arrivals step of that Advance turn. |
 
 # Investigation GDRs
 

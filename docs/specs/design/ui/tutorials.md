@@ -22,7 +22,7 @@ Tutorials belong to the [Graphical User Interface](gui.md) alone. They change no
 | Tutorial bubble | A golden "?" beside one part of a screen, which the Player selects to read a short explanation of that part in its Tutorial note. |
 | Tutorial note | The small popup that a Tutorial bubble opens, holding its explanation. |
 | Tutorial anchor | The name of a part of a screen that a Tutorial bubble stands beside, e.g. `agents_view.exhaustion_column`. |
-| Player Turn count | How many Advance turns the Player has requested through the GUI, in every Campaign together. |
+| Player Turn count | How many [Advance turns](../foundation/engine-contract.md#player-actions-and-turns) the Player has requested through the GUI, in every Campaign together. |
 | Tutorial progress | Which Tutorial bubbles the Player has opened, each with the Player Turn count when it was first opened. |
 
 # Tutorials settings

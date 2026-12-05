@@ -34,7 +34,7 @@ A FactionArchetype is the [Archetype](../foundation/core-concepts.md#campaign-in
 | Property | Meaning | Read by |
 | --- | --- | --- |
 | `name` | The Faction's display name. | [Player-visible information](#player-visible-information) |
-| `initial_lasts_turns` | A pair `[lo, hi]` of whole numbers of Advance turns with `0 ≤ lo ≤ hi`: the inclusive range of how long the new Faction stays at the first level. | [Level duration](#level-duration) |
+| `initial_lasts_turns` | A pair `[lo, hi]` of whole numbers of [Advance turns](../foundation/engine-contract.md#player-actions-and-turns) with `0 ≤ lo ≤ hi`: the inclusive range of how long the new Faction stays at the first level. | [Level duration](#level-duration) |
 
 ## FactionActivityLevel
 

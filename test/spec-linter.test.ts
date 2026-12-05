@@ -1574,6 +1574,14 @@ describe('term mentions', () => {
     expect(mentions('Widget counting is exact. Each Widgets total is kept.')).toEqual(['beta.md Widgets none #parts'])
   })
 
+  test('does not read a word of a name written with underscores as a lowercase use of a term', () => {
+    const files = mentionCorpus(
+      'Each gear is counted.',
+      'Alpha reads `gear_ratio`, `gear_size`, `gear_speed`, `gear_load`, `gear_count`, and `big_gear`.',
+    )
+    expect(termMentionsRaw({ files: withOverviews(files) })).toEqual([])
+  })
+
   test('skips terms of Governance specifications in other specifications', () => {
     expect(mentions('Each Convention is followed.')).toEqual([])
   })

@@ -18,7 +18,7 @@ Each Mechanics specification says what its rules do; Turn Advancement says when 
 
 # Canonical order
 
-A rule applied during Advance turn has a place in the order of the [Turn advancement steps](domain-model.md#turn-advancement-steps), and only Turn Advancement states that place, so two specifications cannot come to disagree about it.
+A rule applied during [Advance turn](../foundation/engine-contract.md#player-actions-and-turns) has a place in the order of the [Turn advancement steps](domain-model.md#turn-advancement-steps), and only Turn Advancement states that place, so two specifications cannot come to disagree about it.
 
 - **One step per rule:** Every rule that a specification states is applied during Advance turn belongs to exactly one step of [Turn advancement steps](#turn-advancement-steps). A rule that belongs to no step is not applied during Advance turn.
 - **The canonical order takes precedence:** When another specification contradicts Turn Advancement about which step a rule belongs to, the order of the steps, or [which values a rule uses](#values-a-step-uses), that specification is defective and is corrected. What a rule computes or changes is decided by the specification that owns the rule.

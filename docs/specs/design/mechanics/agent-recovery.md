@@ -20,7 +20,7 @@ Agent Recovery builds on [Agents](agents-spec.md): Agents says what current heal
 
 | Term | Definition |
 | --- | --- |
-| Health recovery rate | The [current health](agents-spec.md#combatant-attributes), as a [Decimal quantity](../foundation/numbers.md#glossary), that one [Agent](domain-model.md#agency-and-agents) regains in each Advance turn in which it recovers; it depends on the Agent's [effective max health](agents-spec.md#combatant-attributes). |
+| Health recovery rate | The [current health](agents-spec.md#combatant-attributes), as a [Decimal quantity](../foundation/numbers.md#glossary), that one [Agent](domain-model.md#agency-and-agents) regains in each [Advance turn](../foundation/engine-contract.md#player-actions-and-turns) in which it recovers; it depends on the Agent's [effective max health](agents-spec.md#combatant-attributes). |
 | Recovery turns remaining | The number of further Advance turns in which an Agent on [Recovery](agents-spec.md#assignments) will regain current health before its current health reaches its effective max health, counted from the first Advance turn in which the Agent is [Recovering](agents-spec.md#agent-statuses). |
 
 # Recovery parameters

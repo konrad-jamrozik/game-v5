@@ -65,7 +65,7 @@ Every registered specification declares exactly one of these Families in metadat
 | Governance | Conventions | `governance/conventions/` | How specifications are written, registered, and related | Nothing |
 | Governance | Process | `governance/process/` | How the game is developed, and how work on the specifications is planned and tracked | Nothing |
 | Design | Foundation | `design/foundation/` | Cross-cutting vocabulary, modeling, engine execution, numeric, undo and redo, and save contracts | Nothing |
-| Design | Mechanics | `design/mechanics/` | Game concepts, player-facing game-system rules, transitions, formulas, and effects, and the order of Advance turn | Foundation |
+| Design | Mechanics | `design/mechanics/` | Game concepts, player-facing game-system rules, transitions, formulas, and effects, and the order in which they apply when a turn ends | Foundation |
 | Design | Content | `design/content/` | Versioned game data, named parameters, catalogs, and starting configurations | Foundation, Mechanics |
 | Design | UI | `design/ui/` | Non-behavioural guidance on how user interfaces present the engine API to the Player | Foundation, Mechanics |
 | Design | Autopilot AIs | `design/autopilot-ais/` | The goals and priorities of each AI that plays the game for the player | Foundation, Mechanics |

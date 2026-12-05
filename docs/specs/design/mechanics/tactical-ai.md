@@ -5,16 +5,16 @@
 | Spec ID | TAI |
 | Family | Mechanics |
 | Audience | Engine designer, Content designer, Implementer |
-| Owns | The Tactical AI: for which Combatants of a Tactical combat it decides, and when; the Stance of a Combatant; the Tactician of a side, with its Fire teams, its Pathfinder, and its Bounds; the Tile score and its terms; the Tactical order that a decision gives; the retreat it starts for the Agents' side; the Tactical inputs that steer it; and the TacticalAiParameters GDR. |
+| Owns | The Tactical AI: for which Combatants of a Tactical combat it decides, and when; the Stance of a Combatant and its Task; the Tactician of a side, with its Fire teams and its Pathfinder; the Tile score and its terms; the Tactical order that a decision gives; the retreat it starts for the Agents' side; the Tactical inputs that steer it; and the TacticalAiParameters GDR. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
 
-In a [Tactical combat](tactical-combat.md#combat-map) every Combatant acts at the same time, so nobody can tell each of them what to do. The Tactical AI does, for both sides and by the same rules. Whoever plays the Tactical combat steers from above, by the Stance of a Combatant, and overrides the Tactical AI wherever they give a Tactical order themselves.
+In a [Tactical combat](tactical-combat.md#combat-map) every Combatant acts at the same time, so nobody can tell each of them what to do. The Tactical AI does, for both sides and by the same rules. Whoever plays the Tactical combat steers by the Stance of a Combatant, and overrides the Tactical AI wherever they give a Tactical order themselves.
 
-One number carries every decision. The Tile score says, for a Tile a Combatant could stand on, what the Combatant would deal from there, less what it would take there and what getting there costs. A Stance and a wound only change how much what it would take weighs, so a wounded Combatant draws back by the same sum that sends a fresh one forward.
+One number carries every decision. The Tile score says, for a Tile a Combatant could stand on, what it would deal from there, less what it would take there and what getting there costs. Its Task and a wound only change how much what it would take weighs, so a wounded Combatant draws back by the same sum that sends a fresh one forward.
 
-Combatants that each decide alone do not fight as one, so each side has a Tactician. It divides the side into two Fire teams that go forward in turn, one making a Bound from cover to cover while the other stands with weapons raised, and it picks the Pathfinder, whose way the whole side takes.
+Combatants that each decide alone do not fight as one, so each side has a Tactician. It divides the side into two Fire teams that go forward in turn, the Combatants of one Advancing from cover to cover while those of the other are Covering with weapons raised, and it picks the Pathfinder, whose way the whole side takes.
 
 The Tactical AI chooses only among what [Tactical Combat](tactical-combat.md) lets a Combatant do, and the state it reads hides nothing.
 
@@ -27,10 +27,15 @@ Who decides for a [Combatant](domain-model.md#combat), and what steers the decis
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
 | Tactical AI | What gives the Combatants of a [Tactical combat](tactical-combat.md#combat-map) their [Tactical orders](tactical-combat.md#play) where no [Tactical input](tactical-combat.md#play) does. | Bot; computer player; enemy AI |
-| Stance | How boldly one Combatant is to fight: Push forward, Hold position, or Fall back. | Posture; behaviour; aggression |
-| Push forward | The Stance that draws a Combatant toward the Combatants of the other side. | Advance; attack, naming a Stance |
+| Stance | What one Combatant is commanded to do: Advance, Hold position, or Fall back. | Posture; behaviour; aggression |
+| Advance | The Stance that sends a Combatant toward the Combatants of the other side. | Push forward; attack, naming a Stance |
 | Hold position | The Stance that keeps a Combatant near the [Tile](tactical-combat.md#combat-map) on which it took the Stance. | Defend; stay |
-| Fall back | The Stance that draws a Combatant toward the [Starting area](tactical-combat.md#combat-map) of its side. | Withdraw; retreat, naming a Stance |
+| Fall back | The Stance that sends a Combatant toward the [Starting area](tactical-combat.md#combat-map) of its side. | Withdraw; retreat, naming a Stance |
+| Task | What a Combatant does right now to carry out its Stance: Advancing, Covering, Holding, or Falling back. | Role, naming a Task; activity, naming a Task |
+| Advancing | The Task of a Combatant that goes toward the Combatants of the other side. | Bounding; Bound; moving, naming a Task |
+| Covering | The Task of a Combatant that keeps its Tile, with its weapon raised, while the other Fire team of its side goes. | Overwatch, naming Covering; supporting |
+| Holding | The Task of a Combatant that stays near the Tile on which it came to have that Task. | Defending; staying |
+| Falling back | The Task of a Combatant that goes toward the Starting area of its side. | Withdrawing; retreating, naming a Task |
 | Candidate Tile | A Tile that a Combatant weighs standing on when the Tactical AI decides for it. | Option, naming a Tile |
 
 ## Tactician
@@ -41,10 +46,7 @@ What makes the Combatants of one side fight together.
 | --- | --- | --- |
 | Tactician | What settles, for one side of a Tactical combat, how its Combatants go forward together: who goes, who stands ready meanwhile, and by which way. | Commander, naming the Tactician; squad leader |
 | Fire team | One of the two groups into which a Tactician divides the Combatants of its side. | Element; squad, naming a Fire team |
-| Bound | One move of a Fire team, in which each of its Combatants goes to a Tile and then keeps it. | Rush; leap; advance, naming a Bound |
-| Bounding | What a Fire team is from the start of its Bound until the other Fire team starts one, and each Combatant of it whose Stance is not Fall back. | Advancing; moving, naming Bounding |
-| Covering | What the other Fire team is meanwhile, and each Combatant of it whose Stance is not Fall back: it keeps its Tile, with its weapon raised. | Overwatch, naming Covering; supporting |
-| Pathfinder | The Combatant of a side by whose way forward Push forward draws every Combatant of that side. | Lead, naming the Pathfinder; leader; point man |
+| Pathfinder | The Combatant of a side by whose way forward every Advancing Combatant of that side is drawn. | Lead, naming the Pathfinder; leader; point man |
 | Sheltered Tile | A Tile on which a Combatant has cover against every opponent that would see it there, and against the nearest one. | Safe Tile; covered Tile |
 
 ## Tile score
@@ -59,7 +61,7 @@ The number that compares Candidate Tiles, and what it is made of.
 | Exposure | What a Combatant would take on a Tile: the Damage rates against it there. | Danger, naming Exposure; threat |
 | Caution | How much Exposure weighs against Offence for one Combatant. | Fear; aggression, naming Caution |
 | Travel | What getting to a Candidate Tile takes from its Tile score. | Path cost |
-| Pull | What a Candidate Tile gains for lying nearer to what the Stance of the Combatant draws it toward. | Attraction |
+| Pull | What a Candidate Tile gains for lying nearer to what the Task of the Combatant draws it toward. | Attraction |
 | Spacing | What a Candidate Tile loses for each Combatant of the same side beside it. | Crowding |
 
 # Combatants the Tactical AI decides for
@@ -75,29 +77,37 @@ Two Tactical inputs steer the Tactical AI, and both are made only in the fight:
 - **Set Stance:** gives one Combatant, or every Combatant of one side, one of the three Stances, or leaves its Stance to the Tactical AI.
 - **Set Tactical AI:** turns the Tactical AI of one side off or on. Turning it off takes from each Combatant of the side the Tactical order that the Tactical AI gave it.
 
-The state of a Tactical combat also holds whether the Tactical AI of each side is on and whether the Tactical AI may still [start a retreat](#retreat-of-the-agents-side). For each side it also holds what its [Tactician](#tactician-of-a-side) has settled: its Pathfinder, and, once the side bounds, which of its Fire teams is Bounding and when the Bound of that Fire team started. For each Combatant it also holds its Stance, the Tile on which it came to have it, whether a Set Stance input gave it, its Fire team, the Tile on which it stood when the Bound it has to make started, the Tile that its last [Step](tactical-combat.md#position-and-sight) left and when that Step took effect, whether an Order input gave it its Tactical order, and when it next decides. Its [Tactical log](tactical-combat.md#play) also holds, each with its time, every change of the Stance of a Combatant that no Set Stance input made, and the retreat that the Tactical AI started.
+The state of a Tactical combat also holds whether the Tactical AI of each side is on and whether the Tactical AI may still [start a retreat](#retreat-of-the-agents-side). For each side it also holds what its [Tactician](#tactician-of-a-side) has settled: its Pathfinder, and, once the side goes by Fire teams, which of its Fire teams goes and when it started to go. For each Combatant it also holds its Stance, whether a Set Stance input gave it, its Task, the Tile on which it came to have that Task, its Fire team, the Tile on which it stood when its Fire team started to go while it has yet to go, the Tile that its last [Step](tactical-combat.md#position-and-sight) left and when that Step took effect, whether an Order input gave it its Tactical order, and when it next decides. Its [Tactical log](tactical-combat.md#play) also holds, each with its time, every change of the Task of a Combatant to or from Falling back that no Set Stance input made, and the retreat that the Tactical AI started.
 
 In these rules the opponents of a Combatant are the Combatants of the other side that are Able to fight, and the others of its side are the Combatants of its own side, apart from itself, that are Able to fight.
 
-# Stance
+# Stance and Task
 
-A Stance tells a Combatant how boldly to fight without telling it what to do. Each Combatant has one Stance throughout the fight, by the first of these that holds:
+A Stance is the command a Combatant has, and its Task is what it does right now to carry that command out. The two differ, e.g. a Combatant with Advance is Covering while the other Fire team of its side goes. Each Combatant has one Stance throughout the fight, by the first of these that holds:
 
 1. **Retreating:** an [Agent](domain-model.md#agency-and-agents) has Fall back while the [Agents' side is retreating](tactical-combat.md#end-of-a-tactical-combat).
 2. **Set:** a Combatant to which a Set Stance input gave a Stance has that Stance, until a Set Stance input leaves its Stance to the Tactical AI.
-3. **Left to the Tactical AI:** every other Combatant, so each Combatant at Begin, has Fall back while its [current health](agents-spec.md#combatant-attributes) is at most `fall_back_health_fraction` × its [effective max health](agents-spec.md#combatant-attributes), and Push forward while it is more.
+3. **Left to the Tactical AI:** every other Combatant, so each Combatant at Begin, has Advance.
 
-The Stance of a Combatant decides three things:
+Each Combatant also has one Task, by the first of these that holds:
 
-| Stance | [Candidate Tiles](#candidate-tiles) | [Pull](#pull) | Stance factor of [Caution](#caution) |
+1. **Falling back:** its Stance is Fall back, or no Set Stance input gave it its Stance and its [current health](agents-spec.md#combatant-attributes) is at most `fall_back_health_fraction` × its [effective max health](agents-spec.md#combatant-attributes). So a wounded Combatant draws back by itself, and a Stance that was set keeps it in the fight.
+2. **Holding:** its Stance is Hold position.
+3. **Covering:** its side [goes by Fire teams](#advancing-and-covering) and its Fire team is not the one that goes.
+4. **Advancing:** every other Combatant.
+
+The Task of a Combatant decides three things:
+
+| Task | [Candidate Tiles](#candidate-tiles) | [Pull](#pull) | Task factor of [Caution](#caution) |
 | --- | --- | --- | --- |
-| Push forward | Every Tile it reaches | Toward where it would see an opponent in range | `push_forward_caution` |
-| Hold position | Those near where it took the Stance | None | `hold_position_caution` |
-| Fall back | Those that take it nearer to the Starting area of its side | Toward the Starting area of its side | `fall_back_caution` |
+| Advancing | Every Tile it reaches, and those of a short way once its side goes by Fire teams | Toward where it would see an opponent in range | `advance_caution` |
+| Covering | The Tile it stands on | Toward where it would see an opponent in range | `advance_caution` |
+| Holding | Those near where it came to have the Task | None | `hold_position_caution` |
+| Falling back | Those that take it nearer to the Starting area of its side | Toward the Starting area of its side | `fall_back_caution` |
 
 # Tactician of a side
 
-A side fights as one only when something settles who goes with whom, by which way, and whose turn it is to go. The Tactician of a side settles these three and nothing else: it gives no Tactical order, and what it settles only changes which Candidate Tiles a Combatant has and where Push forward draws it. It acts while the Tactical AI of its side is on, at Begin, after every [Tick](tactical-combat.md#play), and after every Tactical input made in the fight, each time by the state as it then stands.
+A side fights as one only when something settles who goes with whom, by which way, and whose turn it is to go. The Tactician of a side settles these three and nothing else: it gives no Tactical order, and what it settles only changes whether a Combatant is Advancing or Covering, which Candidate Tiles it has, and where it is drawn. It acts while the Tactical AI of its side is on, at Begin, after every [Tick](tactical-combat.md#play), and after every Tactical input made in the fight, each time by the state as it then stands.
 
 ## Fire teams
 
@@ -105,26 +115,24 @@ Two groups that go in turn must be of like size and must both last. At Begin the
 
 ## Pathfinder
 
-A side that takes one way stays together, so one Combatant finds the way for all, as [Pull](#pull) says. The Pathfinder of a side is a random outcome whose possible values are the Combatants of the side that are Able to fight and have the Stance Push forward, each with the same [Probability](../foundation/numbers.md#glossary). The Tactician draws it at Begin, and again whenever the side has no Pathfinder or its Pathfinder is no longer one of those Combatants. A side that has no such Combatant has no Pathfinder.
+A side that takes one way stays together, so one Combatant finds the way for all, as [Pull](#pull) says. The Pathfinder of a side is a random outcome whose possible values are the Combatants of the side that are Able to fight and have the Task Advancing or Covering, each with the same [Probability](../foundation/numbers.md#glossary). The Tactician draws it at Begin, and again whenever the side has no Pathfinder or its Pathfinder is no longer one of those Combatants. A side that has no such Combatant has no Pathfinder.
 
-## Bounds
+## Advancing and Covering
 
-Far from the other side nobody needs to stand ready, so a side first goes forward together, each Combatant by its own decisions. A side starts to bound once one of its Combatants Able to fight stands at a distance of at most `bounding_distance` from an opponent, whether or not it sees it, and it bounds from then until the Tactical combat ends.
+Far from the other side nobody needs to stand ready, so a side first goes forward together, each Combatant by its own decisions. A side starts to go by Fire teams once one of its Combatants Able to fight stands at a distance of at most `advance_distance` from an opponent, whether or not it sees it, and it does so from then until the Tactical combat ends.
 
-While a side bounds, one of its Fire teams is Bounding and the other is Covering, and the two change places with every Bound. A Combatant with the Stance Fall back takes no part in the Bounds: it has no Bound to make, it does not keep its Tile, and no Bound waits for it, so that it goes back at once and without a halt. For every other Combatant of the side:
+While a side goes by Fire teams, one of its Fire teams goes and the other stands ready, and the two change over again and again. Only its Advancing and its Covering Combatants take part. One that is Holding or Falling back never has yet to go, does not keep its Tile, and no Fire team waits for it, so that e.g. a Falling back Combatant goes back at once and without a halt. For those that take part:
 
-- **Start of a Bound:** each such Combatant of the Fire team that starts it has its Bound to make, from the Tile on which it then stands, and a decision falls due for it at once. At the first Bound of a side a decision falls due at once for each such Combatant of the side, so that those of the other Fire team stop where they are. The first Bound is that of the first Fire team, or of the second while no Combatant of the first is Able to fight.
-- **Bound to make:** a Combatant has its Bound to make until a decision has it keep the Tile it stands on, until a [Go to](tactical-combat.md#play) that a decision gave it ends on the Tile it names, until an Order input gives it a Tactical order, or until it comes to have the Stance Fall back.
-- **Keeping its Tile:** such a Combatant of a side that bounds, which has no Bound to make, has the Tile it stands on as its only Candidate Tile. So each Covering Combatant, and each Bounding one that has made its Bound, shoots from where it stands, or stands there with its weapon raised.
-- **End of a Bound:** the other Fire team starts its Bound after the first Tick after which both of these hold: `bound_pause` has passed since the Bound started, and, of the Bounding Combatants for which the Tactical AI decides, none has its Bound to make and each has its weapon raised. While no Combatant of the other Fire team is Able to fight, the Bounding Fire team starts its next Bound instead.
+- **Starting to go:** when a Fire team starts to go, each Advancing Combatant of it has yet to go, from the Tile on which it then stands, and a decision falls due for it at once. When a side starts to go by Fire teams, a decision falls due at once for each Covering Combatant of it too, so that it stops where it is. The first Fire team goes first, or the second while no Combatant of the first is Able to fight.
+- **Yet to go:** a Combatant has yet to go until a decision has it keep the Tile it stands on, until a [Go to](tactical-combat.md#play) that a decision gave it ends on the Tile it names, until an Order input gives it a Tactical order, or until its Task is no longer Advancing.
+- **Keeping its Tile:** a Covering Combatant, and an Advancing one of such a side that does not have yet to go, has the Tile it stands on as its only Candidate Tile. So it shoots from where it stands, or stands there with its weapon raised.
+- **Changing over:** the other Fire team starts to go, so that the Fire teams swap Tasks, after the first Tick after which both of these hold: `advance_pause` has passed since the Fire team that goes started to, and, of the Advancing Combatants for which the Tactical AI decides, none has yet to go and each has its weapon raised. While no Combatant of the other Fire team is Able to fight, the same Fire team starts to go again instead.
 
-A Bound takes each Combatant where its Stance draws it: one with Push forward toward the other side, and one with Hold position no further than its Stance lets it go.
-
-E.g., with a `bound_pause` of 10, the first Fire team of a side starts a Bound at 40.0 Time Units. Its two Combatants reach their Tiles at 52.3 and at 61.0 and have their weapons raised at 55.1 and at 64.2, so the second Fire team starts its Bound at 64.2, and its Combatants go while the first two stand ready.
+E.g., with an `advance_pause` of 10, the first Fire team of a side starts to go at 40.0 Time Units. Its two Combatants reach their Tiles at 52.3 and at 61.0 and have their weapons raised at 55.1 and at 64.2, so the second Fire team starts to go at 64.2: its Combatants are now Advancing, and the first two are Covering.
 
 ## Sheltered Tiles
 
-A Bound ends in cover, and cover counts against those who shoot now and against the direction from which the other side comes. A Tile is a Sheltered Tile for a Combatant when it has [Half cover](tactical-combat.md#pieces) or [Full cover](tactical-combat.md#pieces) [against the Tile](tactical-combat.md#cover) of each of these opponents:
+A Combatant that goes by Fire teams stops in cover, and cover counts against those who shoot now and against the direction from which the other side comes. A Tile is a Sheltered Tile for a Combatant when it has [Half cover](tactical-combat.md#pieces) or [Full cover](tactical-combat.md#pieces) [against the Tile](tactical-combat.md#cover) of each of these opponents:
 
 - **Those that would see it:** each opponent whose Tile has [Line of sight](tactical-combat.md#position-and-sight) to the Tile.
 - **The nearest:** each opponent at the least distance from the Tile, whether or not its Tile has Line of sight to it, so that a Tile which nobody sees yet still shields the Combatant from where an opponent is likeliest to appear.
@@ -135,12 +143,12 @@ E.g., a Tile with [Sandbags](tactical-combat.md#pieces) on the Tile east of it a
 
 A Combatant does not think in every [Tick](tactical-combat.md#play): it decides when it has nothing to do, a moment after something happens around it, and now and then besides. A decision is made at the start of a Tick, by the state the Tick found, for a Combatant that the Tactical AI then decides for. It falls due:
 
-- **At once:** when the fight begins, when the Tactical AI of its side is turned on, when a [Bound](#bounds) says so, and when the Combatant loses its Tactical order, because it ended, it failed, or an Order input took it.
+- **At once:** when the fight begins, when the Tactical AI of its side is turned on, when [Advancing and Covering](#advancing-and-covering) says so, and when the Combatant loses its Tactical order, because it ended, it failed, or an Order input took it.
 - **After a delay:** `reaction_delay` after each of the following happens. After one of the first two the delay is `unseen_reaction_delay` instead when that opponent then stands on a Tile outside the [Cone](tactical-combat.md#position-and-sight) of the Combatant.
   - The Tile of the Combatant and the Tile of an opponent come to have [Line of sight](tactical-combat.md#position-and-sight), or cease to have it, or an opponent on a Tile that has it ceases to be Able to fight.
   - The Combatant is the target of the [Fire](tactical-combat.md#shots) of an opponent.
   - One of the others of its side ceases to be Able to fight.
-  - Its Stance changes.
+  - Its Task changes, other than between Advancing and Covering.
 - **In any case:** `rethink_time` after its last decision.
 
 A decision that falls due while the Combatant makes a Step, a [Rotation](tactical-combat.md#position-and-sight), a Fire, or a [Recover](tactical-combat.md#shots) waits until that [Tactical action](tactical-combat.md#play) has taken effect, and after a Fire until its Recover has. Once a decision is made, every delay that was running ends.
@@ -149,7 +157,7 @@ Two Combatants of a side that decided by the same state would set off for the sa
 
 # Tile score
 
-Where a Combatant should stand has many sides: what it could hit from there, what could hit it, how long it takes to get there, and where its Stance sends it. The Tile score puts them into one number, so that they are weighed against each other. It is formed for a Combatant and one of its Candidate Tiles, from terms that are each a [Decimal quantity](../foundation/numbers.md#glossary), and it is [evaluated exactly](../foundation/numbers.md#exact-evaluation) and rounded once:
+Where a Combatant should stand has many sides: what it could hit from there, what could hit it, how long it takes to get there, and where its Task sends it. The Tile score puts them into one number, so that they are weighed against each other. It is formed for a Combatant and one of its Candidate Tiles, from terms that are each a [Decimal quantity](../foundation/numbers.md#glossary), and it is [evaluated exactly](../foundation/numbers.md#exact-evaluation) and rounded once:
 
 ```text
 Tile score = Round down to hundredths(Offence − Caution × Exposure − Travel + Pull − Spacing)
@@ -163,18 +171,18 @@ A Combatant weighs the Tile it stands on against the Tiles it could soon stand o
 
 - a [Path](tactical-combat.md#position-and-sight) of a time of at most `reach_time` leads from the Tile it stands on to the Tile;
 - no [Go to](tactical-combat.md#play) of one of the others of its side names the Tile;
-- when its Stance is Hold position, the Tile is at a [distance](tactical-combat.md#hit-chance-of-a-shot) of at most `hold_radius` from the Tile on which the Combatant stood when it last came to have that Stance;
-- when its Stance is Fall back, the Tile belongs to the Starting area of its side where the Combatant stands on a Tile of that Starting area, and otherwise the [way left](#pull) from the Tile is less than the way left from the Tile the Combatant stands on;
-- when it has its [Bound to make](#bounds), the [way](#pull) to the Tile from the Tile on which the Combatant stood when that Bound started is at most `bound_time`, and, when its Stance is Push forward and the way left from the Tile it stands on is more than 0, the way left from the Tile is less than that.
+- when its Task is Holding, the Tile is at a [distance](tactical-combat.md#hit-chance-of-a-shot) of at most `hold_radius` from the Tile on which the Combatant stood when it last came to have that Task;
+- when its Task is Falling back, the Tile belongs to the Starting area of its side where the Combatant stands on a Tile of that Starting area, and otherwise the [way left](#pull) from the Tile is less than the way left from the Tile the Combatant stands on;
+- when it has [yet to go](#advancing-and-covering), the [way](#pull) to the Tile from the Tile on which the Combatant stood when its Fire team started to go is at most `advance_time`, and, when the way left from the Tile it stands on is more than 0, the way left from the Tile is less than that.
 
-A Combatant that has its Bound to make goes from cover to cover: when at least one of those other Tiles is a [Sheltered Tile](#sheltered-tiles) for it, only the Sheltered Tiles among them are Candidate Tiles. A Combatant that [keeps its Tile](#bounds) has no Candidate Tile but the one it stands on. E.g., a Combatant with the Stance Hold position and its Bound to make, for which these rules leave 20 other Tiles, 4 of them Sheltered Tiles, weighs those 4 and the Tile it stands on. Where none of the 20 is a Sheltered Tile, it weighs all 20, so that open ground stops no side for good.
+A Combatant that has yet to go goes from cover to cover: when at least one of those other Tiles is a [Sheltered Tile](#sheltered-tiles) for it, only the Sheltered Tiles among them are Candidate Tiles. A Combatant that [keeps its Tile](#advancing-and-covering) has no Candidate Tile but the one it stands on. E.g., a Combatant that has yet to go, for which these rules leave 20 other Tiles, 4 of them Sheltered Tiles, weighs those 4 and the Tile it stands on. Where none of the 20 is a Sheltered Tile, it weighs all 20, so that open ground stops no side for good.
 
 Two kinds of Combatant go rather than weigh whether to: each has the Tile it stands on as a Candidate Tile only when it has no other.
 
-- **With Fall back:** a Combatant with the Stance Fall back that stands outside the Starting area of its side, so that it goes back whatever lies on the way, and stays once it is there. E.g., such a Combatant with a way left of 40 Time Units weighs a Tile with a way left of 36 and not one with a way left of 44, however little Exposure that one has.
-- **With Push forward:** a Combatant with the Stance Push forward that has its Bound to make and stands on a Tile from which the way left is more than 0, so that each of its Bounds takes it nearer until it would see an opponent in range. Without this a Bound, which is short, would seldom be worth its Travel, and a side would stop short of the other for good.
+- **Falling back:** a Falling back Combatant that stands outside the Starting area of its side, so that it goes back whatever lies on the way, and stays once it is there. E.g., such a Combatant with a way left of 40 Time Units weighs a Tile with a way left of 36 and not one with a way left of 44, however little Exposure that one has.
+- **Yet to go:** a Combatant that has yet to go and stands on a Tile from which the way left is more than 0, so that each time its Fire team goes it comes nearer, until it would see an opponent in range. Without this so short a way would seldom be worth its Travel, and a side would stop short of the other for good.
 
-The Tactical AI sends no Combatant straight back to where it came from. For each Combatant, no Path of these rules enters the Tile that its last Step left, from when that Step took effect until `rethink_time` later, or until its Stance changes if that is sooner. That holds for the Path to a Candidate Tile, so the Tile it left is no Candidate Tile, and for the Path of a Go to that a decision gave, which fails when no other Path leads to its Tile. This keeps two Combatants that come to see each other from both going back and out again without end. E.g., with a `rethink_time` of 20, a Combatant whose last Step took effect at 31.5 Time Units is sent over the Tile it left no sooner than at 51.5, unless its Stance changes before.
+The Tactical AI sends no Combatant straight back to where it came from. For each Combatant, no Path of these rules enters the Tile that its last Step left, from when that Step took effect until `rethink_time` later, or until its Task changes, other than between Advancing and Covering, if that is sooner. That holds for the Path to a Candidate Tile, so the Tile it left is no Candidate Tile, and for the Path of a Go to that a decision gave, which fails when no other Path leads to its Tile. This keeps two Combatants that come to see each other from both going back and out again without end. E.g., with a `rethink_time` of 20, a Combatant whose last Step took effect at 31.5 Time Units is sent over the Tile it left no sooner than at 51.5, unless its Task so changes before.
 
 ## Damage rate
 
@@ -212,10 +220,10 @@ E.g., a Tile on which one opponent that sees one of the others has a Damage rate
 How much a Combatant minds what it would take is what makes it bold or careful, and it minds more the less health it has left:
 
 ```text
-Caution = Round down to hundredths(caution × (1 + wounded_caution × (1 − current health / effective max health)) × Stance factor)
+Caution = Round down to hundredths(caution × (1 + wounded_caution × (1 − current health / effective max health)) × Task factor)
 ```
 
-The Stance factor is the one that the [Stance](#stance) of the Combatant has. E.g., with a `caution` of 1, a `wounded_caution` of 1.5, and a Stance factor of 0.7, a Combatant with a current health of 24 and an effective max health of 30 has a Caution of Round down to hundredths(1 × 1.3 × 0.7) = 0.91.
+The Task factor is the one that the [Task](#stance-and-task) of the Combatant has. E.g., with a `caution` of 1, a `wounded_caution` of 1.5, and a Task factor of 0.7, a Combatant with a current health of 24 and an effective max health of 30 has a Caution of Round down to hundredths(1 × 1.3 × 0.7) = 0.91.
 
 ## Travel
 
@@ -234,17 +242,17 @@ E.g., with a `travel_weight` of 0.01 and a `route_exposure_weight` of 0.02, a Co
 
 ## Pull
 
-A Stance draws a Combatant somewhere, and Pull is what a Candidate Tile gains for lying nearer to it than the Tile the Combatant stands on:
+A Task draws a Combatant somewhere, and Pull is what a Candidate Tile gains for lying nearer to it than the Tile the Combatant stands on:
 
 ```text
 Pull = Round down to hundredths(pull_weight × (way left from the Tile it stands on − way left from the Candidate Tile))
 ```
 
-The way between two Tiles is the least time of a sequence of Steps from one to the other that would be allowed if no Combatant stood on the [Combat map](tactical-combat.md#combat-map), so that a Combatant in the way changes no Pull, and the way from a Tile to itself is 0. The way left from a Tile follows from the Stance:
+The way between two Tiles is the least time of a sequence of Steps from one to the other that would be allowed if no Combatant stood on the [Combat map](tactical-combat.md#combat-map), so that a Combatant in the way changes no Pull, and the way from a Tile to itself is 0. The way left from a Tile follows from the Task:
 
-- **Push forward:** 0 from a Tile from which the Combatant would see an opponent in range, i.e. one that has Line of sight to the Tile of an opponent and lies at a distance of at most the `range` of the [Standard shot](tactical-combat.md#shots) of the Combatant from it. From every other Tile it is the way from that Tile to one such Tile, the same for all of them: the one at the least way from the Tile on which the [Pathfinder](#pathfinder) of its side stands, and of several at that way the northernmost, and of those the westernmost. So every Combatant of a side is drawn the way its Pathfinder would go, round a [Wall](tactical-combat.md#pieces) that hides an opponent, and no closer than it must come. A Combatant whose side has no Pathfinder takes the Tile it stands on in place of that of the Pathfinder.
-- **Fall back:** the least way from the Tile to a Tile of the Starting area of its side.
-- **Hold position:** 0.
+- **Advancing and Covering:** 0 from a Tile from which the Combatant would see an opponent in range, i.e. one that has Line of sight to the Tile of an opponent and lies at a distance of at most the `range` of the [Standard shot](tactical-combat.md#shots) of the Combatant from it. From every other Tile it is the way from that Tile to one such Tile, the same for all of them: the one at the least way from the Tile on which the [Pathfinder](#pathfinder) of its side stands, and of several at that way the northernmost, and of those the westernmost. So every Combatant of a side is drawn the way its Pathfinder would go, round a [Wall](tactical-combat.md#pieces) that hides an opponent, and no closer than it must come. A Combatant whose side has no Pathfinder takes the Tile it stands on in place of that of the Pathfinder.
+- **Falling back:** the least way from the Tile to a Tile of the Starting area of its side.
+- **Holding:** 0.
 
 E.g., the Pathfinder of a side, whose Standard shot has a `range` of 20, stands 3 Tiles from an opponent behind a Wall, and the nearest Tile that has Line of sight to the Tile of that opponent lies round the corner, at a way of 28 Time Units. With a `pull_weight` of 0.02, a Candidate Tile from which the way to that Tile is 12 Time Units has a Pull of 0.02 × (28 − 12) = 0.32 for the Pathfinder, and a Candidate Tile from which it would itself see an opponent in range has a Pull of 0.02 × (28 − 0) = 0.56.
 
@@ -276,17 +284,17 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 | `unseen_reaction_delay` | That time when the opponent that brought it stands outside the Cone of the Combatant, at least `reaction_delay`. | [Decisions](#decisions) |
 | `rethink_time` | The longest time from one decision of a Combatant to the next, and the time for which a Combatant is not sent back to the Tile it left, at least 0.1. | [Decisions](#decisions), [Candidate Tiles](#candidate-tiles) |
 | `reach_time` | The longest time of a Path to a Candidate Tile, at least 0.1. | [Candidate Tiles](#candidate-tiles) |
-| `hold_radius` | The greatest distance, in Tiles, of a Candidate Tile from where a Combatant came to have the Stance Hold position: a whole number of at least 0. | [Candidate Tiles](#candidate-tiles) |
-| `bounding_distance` | The distance, in Tiles, from an opponent at or within which a side starts to bound: a whole number of at least 0. | [Bounds](#bounds) |
-| `bound_time` | The greatest way to a Candidate Tile of a Combatant that has its Bound to make, from the Tile on which it stood when the Bound started, at least 0.1. | [Candidate Tiles](#candidate-tiles) |
-| `bound_pause` | The least time from the start of one Bound of a side to the start of its next, at least 0.1. | [Bounds](#bounds) |
+| `hold_radius` | The greatest distance, in Tiles, of a Candidate Tile from where a Combatant came to have the Task Holding: a whole number of at least 0. | [Candidate Tiles](#candidate-tiles) |
+| `advance_distance` | The distance, in Tiles, from an opponent at or within which a side starts to go by Fire teams: a whole number of at least 0. | [Advancing and Covering](#advancing-and-covering) |
+| `advance_time` | The greatest way to a Candidate Tile of a Combatant that has yet to go, from the Tile on which it stood when its Fire team started to go, at least 0.1. | [Candidate Tiles](#candidate-tiles) |
+| `advance_pause` | The least time from when one Fire team of a side starts to go to when the next does, at least 0.1. | [Advancing and Covering](#advancing-and-covering) |
 | `commitment_margin` | By how much the Tile score of another Candidate Tile must exceed that of the present Tile, at least 0. | [Tactical order of a decision](#tactical-order-of-a-decision) |
-| `fall_back_health_fraction` | The share of its effective max health at or below which a Combatant whose Stance is left to the Tactical AI has Fall back, from 0 to 1. | [Stance](#stance) |
-| `caution` | The Caution of a Combatant at full health whose Stance factor is 1, at least 0. | [Caution](#caution) |
+| `fall_back_health_fraction` | The share of its effective max health at or below which a Combatant whose Stance no Set Stance input gave is Falling back, from 0 to 1. | [Stance and Task](#stance-and-task) |
+| `caution` | The Caution of a Combatant at full health whose Task factor is 1, at least 0. | [Caution](#caution) |
 | `wounded_caution` | How much greater Caution is at no health than at full health, as a share of it, at least 0. | [Caution](#caution) |
-| `push_forward_caution` | The Stance factor of Push forward, at least 0. | [Stance](#stance) |
-| `hold_position_caution` | The Stance factor of Hold position, at least 0. | [Stance](#stance) |
-| `fall_back_caution` | The Stance factor of Fall back, at least 0. | [Stance](#stance) |
+| `advance_caution` | The Task factor of Advancing and of Covering, at least 0. | [Stance and Task](#stance-and-task) |
+| `hold_position_caution` | The Task factor of Holding, at least 0. | [Stance and Task](#stance-and-task) |
+| `fall_back_caution` | The Task factor of Falling back, at least 0. | [Stance and Task](#stance-and-task) |
 | `travel_weight` | What each Time Unit of getting to a Candidate Tile takes from its Tile score, at least 0. | [Travel](#travel) |
 | `route_exposure_weight` | What each Time Unit of a Path under an Exposure of 1 takes from it at a Caution of 1, at least 0. | [Travel](#travel) |
 | `pull_weight` | What each Time Unit by which a Candidate Tile lies nearer adds to its Tile score, at least 0. | [Pull](#pull) |
@@ -298,12 +306,12 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 The Tactical AI needs no operation of its own to act: it decides as the Ticks of `advanceTacticalCombat` pass. Two operations of `session.combatSimulator` let whoever plays a Tactical combat steer it and see why it decides as it does:
 
 - **`applyTacticalInput(state, input)`** also takes the Set Stance input and the Set Tactical AI input.
-- **`getTileScores(state, combatant)`** returns, for a Combatant Able to fight in the fight, its Caution, whether it has its Bound to make, keeps its Tile, or neither, each of its Candidate Tiles with its Tile score, Offence, Exposure, Travel, Pull, and Spacing, and the Tile that a decision made on that state would have the Combatant keep or take.
+- **`getTileScores(state, combatant)`** returns, for a Combatant Able to fight in the fight, its Caution, whether it has yet to go, keeps its Tile, or neither, each of its Candidate Tiles with its Tile score, Offence, Exposure, Travel, Pull, and Spacing, and the Tile that a decision made on that state would have the Combatant keep or take.
 
 # TODOs
 
 - TODO (later): A Combatant that knows only what it and its side see.
-- TODO (later): A personality of the Tactician of a side, which shapes the Stances of its Combatants and how boldly the side bounds.
+- TODO (later): A personality of the Tactician of a side, which shapes the Stances of its Combatants and how boldly the side goes forward.
 - TODO (later): Fire teams that take different ways, so that one comes at the other side from its flank.
 - TODO (later): Stances that engage from long range and that flank.
 - TODO (later): How well and how fast a Combatant decides, as a value of the Combatant.

@@ -87,7 +87,7 @@ An Autosave is a Campaign save and holds [what every Campaign save holds](#campa
 | Autosave | Written | Holds | Kept |
 | --- | --- | --- | --- |
 | Current Autosave | When a Campaign is created or loaded, and whenever the Campaign state of the Current campaign changes | The current Campaign state of the Current campaign | One for each Campaign |
-| Turn-end Autosave | When an Advance turn commits outside an Autopilot engagement | The Turn-end state of the Turn that Advance turn ends | One for each of the most recent Turns, up to the Autosave limit |
+| Turn-end Autosave | When an [Advance turn](engine-contract.md#player-actions-and-turns) commits outside an Autopilot engagement | The Turn-end state of the Turn that Advance turn ends | One for each of the most recent Turns, up to the Autosave limit |
 | Autopilot Autosave | When an Advance turn commits during an Autopilot engagement | The Turn-end state of the Turn that Advance turn ends | One for each of the most recent Turns, up to the Autopilot Autosave limit |
 | Engagement Autosave | When [Autopilot](engine-contract.md#autopilot) is engaged | The World state in which the Autopilot engagement begins | One for each Campaign |
 | Disengagement Autosave | When an Autopilot engagement ends, whatever ends it | The World state in which the Autopilot engagement ended | One for each Campaign |

@@ -61,7 +61,7 @@ Every Sound but a [Combat replay Sound](#combat-replay-sounds) and a [Tactical c
 
 A Main click is the Player selecting a button that does something: it opens a view or a dialog, asks the engine for a [Player action](../foundation/engine-contract.md#player-actions-and-turns), confirms a choice, starts, loads, or saves a [Campaign](../foundation/core-concepts.md#campaign-and-session), or changes a setting of Global configuration. E.g., opening a Detail view from the [Side panel](gui.md#glossary), confirming a deployment at the [warning on deploying tired Agents](gui.md#warning-on-deploying-tired-agents), and the Music toggle of the [Music control](music.md#music-control), whichever way it turns the music, are Main clicks.
 
-The GUI plays `main-click` when the Player selects the button, before the engine answers, so the Sound does not wait for a long Player action. Advance turn is the one exception: its Sound [waits for the Advance turn to end](#turn-summary). The Sounds toggle plays `main-click` when it turns Sounds on and no Sound when it turns them off.
+The GUI plays `main-click` when the Player selects the button, before the engine answers, so the Sound does not wait for a long Player action. [Advance turn](../foundation/engine-contract.md#player-actions-and-turns) is the one exception: its Sound [waits for the Advance turn to end](#turn-summary). The Sounds toggle plays `main-click` when it turns Sounds on and no Sound when it turns them off.
 
 The following inputs play no Sound, because each only changes how something is shown or prepares a later input:
 

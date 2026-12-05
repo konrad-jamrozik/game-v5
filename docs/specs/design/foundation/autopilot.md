@@ -18,7 +18,7 @@ The guiding principle is that an Autopilot AI plays as an ordinary player would,
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Autopilot limit | The bound on an [Autopilot engagement](engine-contract.md#autopilot), fixed when [Autopilot](engine-contract.md#autopilot) is engaged: one [Player action](engine-contract.md#player-actions-and-turns) other than Advance turn, the Player actions of the current [Turn](engine-contract.md#player-actions-and-turns), or a number of Turn advancements. | Delegation scope |
+| Autopilot limit | The bound on an [Autopilot engagement](engine-contract.md#autopilot), fixed when [Autopilot](engine-contract.md#autopilot) is engaged: one [Player action](engine-contract.md#player-actions-and-turns) other than [Advance turn](engine-contract.md#player-actions-and-turns), the Player actions of the current [Turn](engine-contract.md#player-actions-and-turns), or a number of Turn advancements. | Delegation scope |
 | Autopilot engagement ID | The [Independent identifier](determinism-and-randomness.md#glossary) identifying one Autopilot engagement, assigned when Autopilot is engaged. |  |
 | Autopilot progress | The number of Player actions other than Advance turn and the number of Advance turn actions that have committed in the current Autopilot engagement, reported to the [Session controller](engine-contract.md#principals-and-access). The [Autopilot AI](engine-contract.md#principals-and-access) does not receive it. |  |
 

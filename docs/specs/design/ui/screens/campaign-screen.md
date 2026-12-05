@@ -112,7 +112,7 @@ The status bar's controls are:
 1. **Undo** and **Redo,** the buttons of [Undo and redo](#undo-and-redo).
 2. **[Main menu](../../foundation/campaign-lifecycle.md#glossary),** which [closes the Current campaign](../../foundation/campaign-lifecycle.md#campaign-selection) and shows the Main menu.
 3. **Settings,** a square button showing a cogwheel, with the accessible name "Settings", which opens the [Settings panel](../gui.md#settings-panel).
-4. **Advance turn,** the primary button, which makes the Advance turn Player action. The N key presses it. While the engine reports Advance turn unavailable, the button is disabled and its tooltip gives the reason the engine reports.
+4. **[Advance turn](../../foundation/engine-contract.md#player-actions-and-turns),** the primary button, which makes the Advance turn Player action. The N key presses it. While the engine reports Advance turn unavailable, the button is disabled and its tooltip gives the reason the engine reports.
 
 The status bar has no Save button, so that its values have room. The F5 key [writes a Campaign save](../../foundation/saves.md#saving) of the [Current campaign](../../foundation/core-concepts.md#campaign-and-session) in place of reloading the page, and the [Main menu](main-menu.md#layout) offers Save for the Campaign just left.
 

@@ -165,7 +165,8 @@ function lowerFirst(value: string): string {
  * The terms written in prose with a lowercase first letter, e.g. "current health", although a Glossary table starts
  * every term with a capital. A term of several words is one of them when its owner's own text writes it lowercase more
  * often than capitalized; a one-word term, when at least five times as often. Uses that open a sentence, and uses
- * inside a longer term, e.g. "state" inside "Campaign state", are not counted. Every other term keeps its capital, so
+ * inside a longer term, e.g. "state" inside "Campaign state", or inside a name written with underscores, are not
+ * counted. Every other term keeps its capital, so
  * that ordinary words, e.g. "turn", are not read as the term "Turn".
  */
 function lowercaseTerms(
@@ -181,6 +182,10 @@ function lowercaseTerms(
     for (const match of content.matchAll(anyCase)) {
       const definition = byForm.get(normalizeTerm(match[1] ?? ''))
       if (definition?.ownerPath !== specification.path || startsSentence(content, match.index)) continue
+      // A word of a name written with underscores, e.g. "advance" in `advance_pause`, is no use of the term.
+      const end = match.index + match[0].length
+      if (/[\p{L}\p{N}]_$/u.test(content.slice(0, match.index)) || /^_[\p{L}\p{N}]/u.test(content.slice(end, end + 2)))
+        continue
       const count = counts.get(definition.term) ?? { lower: 0, upper: 0 }
       if (/^\p{Ll}/u.test(match[0])) count.lower += 1
       else count.upper += 1
