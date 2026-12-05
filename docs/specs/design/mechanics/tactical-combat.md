@@ -5,7 +5,7 @@
 | Spec ID | TCOMBAT |
 | Family | Mechanics |
 | Audience | Engine designer, Content designer, Implementer |
-| Owns | Tactical combat: the Combat map it is fought on, with its Tiles, Edges, Pieces, and Starting areas; Placement; its time in Time Units and Ticks; the Tactical actions that take time, the Tactical orders that string them together, and the Tactical inputs that steer it; Line of sight, cover against a Tile, and the Cone; the parts of a shot, the Hit chance of a shot, and what a shot does; how a Tactical combat ends; the Tactical log; and the CombatMap GDRs, the WeaponHandling GDRs, and the TacticalCombatParameters GDR. |
+| Owns | Tactical combat: the Combat map it is fought on, with its Tiles, Edges, Pieces, and Starting areas; Placement; its time in Time Units and Ticks; the Tactical actions that take time, the Tactical orders that string them together, and the Tactical inputs that steer it; Line of sight, cover against a Tile, the Cone, and what a Combatant watches; the parts of a shot, the Hit chance of a shot, and what a shot does; how a Tactical combat ends; the Tactical log; and the CombatMap GDRs, the WeaponHandling GDRs, and the TacticalCombatParameters GDR. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -77,8 +77,10 @@ Where a Combatant stands, where it goes, and what it sees.
 | Rotation | The Tactical action by which a Combatant takes the Facing 45° to the left or to the right of the one it has. | Turn, naming a Rotation |
 | Moving | What a Combatant is while it makes a Step and for a short time after: its shots hit less often, and it is harder to hit. | Running; in motion |
 | Open Door | A Door that a Combatant has stepped through in the Tactical combat. |  |
-| Line of sight | What two Tiles have when the straight line between their centres is not blocked: a Combatant on one sees a Combatant on the other. | LOS |
+| Line of sight | What two Tiles have when the straight line between their centres is not blocked: a Combatant on one sees a Combatant on the other. | LOS; sight line, naming Line of sight |
 | Cone | The Tiles a Combatant looks into: those in a direction at most 60° away from its Facing. | Field of view; view cone |
+| Watched Tile | A Tile that a Combatant watches: one that lies in its Cone and has Line of sight to the Tile it stands on. | Visible Tile; seen Tile |
+| Sight line | What joins two Combatants of opposite sides when at least one of them watches the Tile the other stands on. | Line of sight, naming a Sight line |
 
 ## Shots
 
@@ -242,12 +244,16 @@ E.g., a Tile with a Half-wall on its north Edge and nothing on the others has Ha
 
 A Combatant does not see behind itself. Its Cone holds its own Tile and every Tile whose centre lies, seen from the centre of its own Tile, in a direction at most 60° away from its Facing, so the Cone is 120° wide. E.g., the Cone of a Combatant that faces north holds the Tile 2 rows to the north and 3 columns to the east, which lies 56.3° from north, and not the Tile 1 row to the north and 2 columns to the east, which lies 63.4° from it.
 
+What a Combatant looks at is what lies in its Cone and is not hidden from it. A Combatant Able to fight watches each Tile that lies in its Cone and has Line of sight to the Tile it stands on, and each such Tile is a Watched Tile of it. It watches another Combatant when it watches the Tile on which that Combatant stands. A Sight line joins two Combatants of opposite sides, both Able to fight, when at least one of them watches the other.
+
+E.g., two Combatants that stand in Line of sight, each in the Cone of the other, watch each other. When a Rotation of one takes the other out of its Cone, only the other still watches, and the Sight line between them stays.
+
 # Shots
 
 A shot is how one Combatant harms another, and it is made in parts, so that a Combatant whose weapon is already up makes its shot long before one that must bring it up first. A Combatant makes a shot with its Weapon at one Combatant of the other side, its target, by one of the two Shot types: the Standard shot, or the Aimed shot, which only some Weapon handlings offer. The shot itself is the Fire, and the other parts lead up to it and away from it:
 
 - **Raise:** brings the weapon up. It lasts the `raise` of the Weapon handling.
-- **Aim:** settles the weapon on the target, for one Shot type. It starts only while the target is Able to fight, its Tile has Line of sight to the Tile of the shooter, and its Tile lies in the Cone of the shooter. It lasts the `aim` of the Shot type, or its `aim_again` when the last Aim the shooter completed was at the same target and its weapon has been raised ever since. In every Tick of it the shooter has the Facing nearest to the direction from its Tile to the Tile of the target. It is broken off in the Tick in which the target is not Able to fight or the two Tiles have no Line of sight.
+- **Aim:** settles the weapon on the target, for one Shot type. It starts only while the target is Able to fight and the shooter [watches](#cone) it. It lasts the `aim` of the Shot type, or its `aim_again` when the last Aim the shooter completed was at the same target and its weapon has been raised ever since. In every Tick of it the shooter has the Facing nearest to the direction from its Tile to the Tile of the target. It is broken off in the Tick in which the target is not Able to fight or the two Tiles have no Line of sight.
 - **Fire:** follows a completed Aim at once. In its one Tick the shot hits or misses by its [Hit chance](#hit-chance-of-a-shot), and a hit [takes armor and health](#effects-of-a-shot) from the target.
 - **Recover:** follows every Fire, and lasts the `recover` of the Weapon handling.
 - **Lower:** brings the weapon down. It lasts the `lower` of the Weapon handling.
@@ -392,6 +398,8 @@ A Tactical combat reads no Campaign and changes none, so operations of `session.
 - **`getTacticalPath(state, combatant, tile)`** returns the Path of the least time that a Go to of the Combatant to `tile` would start along, with its time, or that none leads there.
 - **`getTacticalShots(state, combatant, tile)`** returns each shot the Combatant would have from `tile`: for each Combatant of the other side that is Able to fight and whose Tile has Line of sight to `tile`, and each Shot type its Weapon handling offers, the time of its Aim, its Hit chance with both Combatants as they stand but the shooter on `tile`, the distance, the cover of the target against `tile`, whether the shooter would be an Unseen attacker, and the least and the greatest damage outcome of a hit.
 - **`getTacticalOutlook(state, side, tile)`** returns what would hold for a Combatant of `side` standing on `tile`: the cover of each of the four sides of the Tile, and each Combatant of the other side that is Able to fight and whose Tile has Line of sight to the Tile, with the cover the Tile has against the Tile of that Combatant and whether the Tile lies in the Cone of that Combatant.
+- **`getWatchedTiles(state, who)`** returns the Watched Tiles of `who`, which is one Combatant or one side: every Tile that the Combatant watches, or that at least one Combatant of the side watches, each with the number of them that watch it.
+- **`getSightLines(state, combatant)`** returns the Sight lines of the Combatant: each Combatant of the other side that one joins it to, with whether the Combatant alone watches, that one alone watches, or each watches the other.
 - **`getTacticalStateAt(state, time)`** returns the state the Tactical combat had at `time`, a time from 0 to the time of `state`, [played again](#tactical-log) from its start.
 
 Each Time Units value of these operations is held in hundredths, as every Decimal quantity is.

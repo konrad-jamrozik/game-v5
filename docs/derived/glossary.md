@@ -384,6 +384,7 @@ This page inventories declared glossary entries. It does not establish terminolo
 | Short Enemy label | The [short form](../specs/design/ui/gui.md#enemy-labels) of an Enemy label, by the EnemyArchetype's abbreviation, e.g. "init-2", used only where a full one has no room. | [GUI — Graphical User Interface](../specs/design/ui/gui.md#glossary) |
 | Shot type | One of the two ways a shot is made: the Standard shot or the Aimed shot. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Side panel | The region at the right of the Campaign screen that opens Detail views and holds the summary of the work waiting for the Player. | [GUI — Graphical User Interface](../specs/design/ui/gui.md#glossary) |
+| Sight line | What joins two Combatants of opposite sides when at least one of them watches the Tile the other stands on. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Situation panel | The panel of the [Campaign](../specs/design/foundation/core-concepts.md#campaign-and-session) screen that lists [the work under way and the work waiting for the Player](../specs/design/ui/screens/situation-panel.md#groups). | [SITP — Situation Panel](../specs/design/ui/screens/situation-panel.md#glossary) |
 | Skill evenness factor | How much uneven skill lowers the Combat rating of an Agents' side: one less `rating_agent_skill_gini_penalty` times the [Gini coefficient](../specs/design/mechanics/combat.md#combat-rating) of the effective skill of its Agents able to fight, from 0 to 1, and 1 for a side of one Agent. | [COMBAT — Combat](../specs/design/mechanics/combat.md#glossary) |
 | Skill gain | Base skill an Agent gains. It has exactly two sources: its [training skill gain](../specs/design/mechanics/agents-spec.md#training-growth), and its Experience, of which every point it gains [gives it exactly one point of base skill](../specs/design/mechanics/agents-spec.md#mission-growth). | [AGENT — Agents](../specs/design/mechanics/agents-spec.md#glossary) |
@@ -475,6 +476,7 @@ This page inventories declared glossary entries. It does not establish terminolo
 | View trail | The places that the Player came through to reach the one shown, most recent last, which [the Escape key retraces](../specs/design/ui/screens/campaign-screen.md#view-trail). | [GUI — Graphical User Interface](../specs/design/ui/gui.md#glossary) |
 | Wall | An Edge piece of full height that nothing passes and nothing is seen through. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Wall with window | A Wall with an opening that a Combatant sees and attacks through but cannot pass. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
+| Watched Tile | A Tile that a Combatant watches: one that lies in its Cone and has Line of sight to the Tile it stands on. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Weapon handling | What a Tactical combat reads of one [Weapon](../specs/design/mechanics/domain-model.md#combat): one WeaponHandling [GDR](../specs/design/foundation/core-concepts.md#game-build-and-content), which says how long the parts of a shot with the Weapon take, how accurate its shots are, and how far they reach. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Whole quantity | A stored quantity that is a whole number of its unit, e.g. an amount of money or a count. Every stored quantity is one unless the specification that defines it names it a Decimal quantity. | [NUMBERS — Numbers](../specs/design/foundation/numbers.md#glossary) |
 | Winning team | A set of Agents whose Combat rating is at least the Required rating share of the Combat rating of a Mission site's Enemies, whose number is at least the number of those Enemies divided by Enemies per Agent, rounded up, and that the Transport cap [allows to deploy](../specs/design/mechanics/missions.md#deploying-agents). | [BASICAI — Basic Autopilot AI](../specs/design/autopilot-ais/basic-autopilot-ai.md#glossary) |
@@ -569,7 +571,7 @@ Each row lists the Prohibited synonyms that the owning Glossary records for a te
 | Attempt. Attempts to execute commands or undertake Missions remain distinct. | Investigation | [DOM — Domain Model](../specs/design/mechanics/domain-model.md#glossary) |
 | Inventory item; gear piece | Item | [EQUIP — Equipment](../specs/design/mechanics/equipment.md#glossary) |
 | Opportunity. Ordinary uses, e.g. opportunity cost, remain valid. | Lead | [DOM — Domain Model](../specs/design/mechanics/domain-model.md#glossary) |
-| LOS | Line of sight | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
+| LOS; sight line, naming Line of sight | Line of sight | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Active world state | Live world state | [CSTATE — Campaign State](../specs/design/foundation/campaign-state.md#glossary) |
 | Return to ready | Lower | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Hit points upgrade | Max health Upgrade | [ECON — Economy and Upgrades](../specs/design/mechanics/economy-and-upgrades.md#glossary) |
@@ -604,6 +606,7 @@ Each row lists the Prohibited synonyms that the owning Glossary records for a te
 | Work item; backlog item | Set-aside task | [CONV — Specification Conventions](../specs/governance/conventions/spec-conventions.md#glossary) |
 | Attack, naming a Tactical order | Shoot | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Fire mode | Shot type | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
+| Line of sight, naming a Sight line | Sight line | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Crowding | Spacing | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Loot | Spoils of war | [EQUIP — Equipment](../specs/design/mechanics/equipment.md#glossary) |
 | Posture; behaviour; aggression | Stance | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
@@ -631,5 +634,6 @@ Each row lists the Prohibited synonyms that the owning Glossary records for a te
 | Schema; programming-language type; Definition, as a modeling category. API and serialization schemas, actual programming-language declarations, explanatory language analogies, and the definition of a term remain valid. | Type | [CORE — Core Concepts](../specs/design/foundation/core-concepts.md#glossary) |
 | Flanker; backstabber | Unseen attacker | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Window, naming the Edge piece | Wall with window | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
+| Visible Tile; seen Tile | Watched Tile | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Tactical weapon | Weapon handling | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Committed state; History position; history cursor | World state | [ENG — Engine Contract](../specs/design/foundation/engine-contract.md#glossary) |
