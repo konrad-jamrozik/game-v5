@@ -43,7 +43,7 @@ The Map editor is a way of using the Combat simulator V2, not a screen of its ow
 
 While the Map editor is open, its panel stands at the right side of the Map view, and on a Custom Combat map the primary mouse button on the Map view makes [Strokes](#strokes). The camera is then turned with the middle mouse button or with the Q key and the E key. Closing the Map editor loses nothing.
 
-From top to bottom the panel holds the [map controls](#map-controls), the [Brushes](#brushes), the Undo and Redo buttons, the [checks](#checks), and the Export and Import buttons.
+From top to bottom the panel holds the [map controls](#map-controls), the [Brushes](#brushes), the Undo and Redo buttons, the [checks](#checks), the Export and Import buttons, and the [Try it](#try-it) button.
 
 While the Combat map shown is a CombatMap of the Game build, the line "A Combat map of the Game build is not edited. Duplicate it to edit a copy." stands at the top of the panel, and every control that would change the Combat map is disabled: the Name field, the size fields, Resize, Delete, the Brushes, Undo, and Redo.
 
@@ -102,6 +102,6 @@ A Custom Combat map becomes content as a CombatMap [GDR](../../foundation/core-c
 - **Export:** a neutral button that opens a dialog titled "Export Combat map". It holds the Combat map shown, of either kind, as the read-only text of one CombatMap GDR file, and a Copy button that copies the text. The identifier in the text is the name in lowercase, with each run of characters other than letters and digits replaced by `_`.
 - **Import:** a neutral button that opens a dialog titled "Import Combat map", with an empty text field and an Import button. Import makes a Custom Combat map from the text of one CombatMap GDR file, with the name the text gives, and shows it. The Custom Combat map made need not be valid. A text that is not one CombatMap with the size and the texts of a [CombatMap](../../mechanics/tactical-combat.md#combatmap) makes nothing, and the dialog says what is wrong with it.
 
-# TODOs
+# Try it
 
-- TODO (later): A button that starts a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) on the Combat map shown.
+Whether a Combat map works shows only when it is fought on, so the way from drawing to fighting is one button. Try it is a neutral button that opens the [Combat panel](combat-simulator-v2.md#glossary), which closes the Map editor, and starts a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) of the rows of its [setup](combat-simulator-v2.md#setup) on the Combat map shown, of either kind, as the Place button of the setup does. It is disabled while a check fails, and while a Tactical combat is under way.

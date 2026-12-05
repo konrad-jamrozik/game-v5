@@ -108,7 +108,7 @@ The GDRs are authored in YAML files under the `content/` directory at the reposi
 | `content/investigations/` | [Investigations](../mechanics/investigations.md) | `investigation_archetypes.yaml`, `investigation_parameters.yaml` |
 | `content/missions/` | [Missions](../mechanics/missions.md) | `mission_site_archetypes.yaml`, `mission_archetypes.yaml`, `scheduled_mission_sites.yaml` |
 | `content/combat/` | [Combat](../mechanics/combat.md) | `enemy_archetypes.yaml`, `weapons.yaml`, `armors.yaml`, `ammo_types.yaml`, `combat_parameters.yaml` |
-| `content/tactical-combat/` | [Tactical Combat](../mechanics/tactical-combat.md) | `tactical_combat_parameters.yaml`, and the directory `combat_maps/`, with one file for each CombatMap |
+| `content/tactical-combat/` | [Tactical Combat](../mechanics/tactical-combat.md) | `tactical_combat_parameters.yaml`, `tactical_weapons.yaml`, and the directory `combat_maps/`, with one file for each CombatMap |
 | `content/equipment/` | [Equipment](../mechanics/equipment.md) | `equipment_parameters.yaml` |
 | `content/agent-recovery/` | [Agent Recovery](../mechanics/agent-recovery.md) | `recovery_parameters.yaml` |
 | `content/factions/` | [Factions](../mechanics/factions.md) | `faction_archetypes.yaml`, `faction_activity_levels.yaml`, `faction_operation_levels.yaml` |
@@ -134,6 +134,11 @@ The [coverage of parameter GDRs](../mechanics/compendium.md#coverage-of-paramete
 | `tactical_combat_parameters` | `diagonal_step_cost` | As for `time_units_base`. |
 | `tactical_combat_parameters` | `door_opening_cost` | As for `time_units_base`. |
 | `tactical_combat_parameters` | `rotation_cost` | As for `time_units_base`. |
+| `tactical_combat_parameters` | `distance_penalty` | As for `time_units_base`. |
+| `tactical_combat_parameters` | `half_cover_factor` | As for `time_units_base`. |
+| `tactical_combat_parameters` | `full_cover_factor` | As for `time_units_base`. |
+| `tactical_combat_parameters` | `unseen_attacker_factor` | As for `time_units_base`. |
+| `tactical_combat_parameters` | `incapacitation_health_fraction` | As for `time_units_base`. |
 
 The repository check `npm run compendium:check` reads the exemptions from this table, so a property added to a parameter GDR fails the check until an article explains the property or the table exempts it.
 

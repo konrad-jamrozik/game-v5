@@ -65,15 +65,12 @@ Finished when Factions specifies the mechanic with its GDR values, the Implement
 - T3 thread: Tactical Grid Combat Simulator V2
 - T3 thread ID: `b599fb59-dc4a-4954-86a9-b1a6c5f4b3c7`
 
-Build the remaining phases of the "Combat Simulator V2 Plan", <https://claude.ai/artifact/RGRbJdKXSGMRcaBJKKToBd>. Its first three phases are done: Tactical Combat specifies the Combat map and how Combatants move, turn, and see on it, the Combat simulator V2 shows a Combat map in three dimensions and plays a Tactical combat on it by hand, and the Combat Map Editor draws one. The plan calls Tactical combat "Combat V2" and an Edge an "edge".
+Build the remaining phases of the "Combat Simulator V2 Plan", <https://claude.ai/artifact/RGRbJdKXSGMRcaBJKKToBd>. Its first four phases are done: Tactical Combat specifies the Combat map, how Combatants move, turn, see, and shoot on it, and how a Tactical combat ends, the Combat simulator V2 shows a Combat map in three dimensions, plays a Tactical combat on it by hand, and plays it back, and the Combat Map Editor draws one. The plan calls Tactical combat "Combat V2" and an Edge an "edge".
 
-Each remaining phase of the plan's first part is one run of the `apply` skill, in this order:
-
-1. Shots, with both sides played by hand: the Standard shot and the Aimed shot, each costing a share of the Combatant's maximum Time Units, the Hit chance, damage, how a Tactical combat ends, and its replay.
-2. The AI that plays either side, previews a plan for one Agent, or plays the whole Tactical combat.
+The remaining phase of the plan's first part is one run of the `apply` skill: the AI that plays either side, previews a plan for one Agent, or plays the whole Tactical combat.
 
 The plan's second part stays set aside until the Game designer asks for it, e.g. crouching, reaction fire, and hidden positions.
 
-Before each phase, the Game designer reviews the plan's "Decisions to review for the first version" that the phase relies on, e.g. that a step turns the Combatant at no cost, and each new term is defined in a Glossary before it is used.
+Before the phase, the Game designer reviews the plan's "Decisions to review for the first version" that the phase relies on, e.g. that a step turns the Combatant at no cost, and each new term is defined in a Glossary before it is used.
 
-Finished when the four phases are specified and built, or the Game designer drops them.
+Finished when the phase is specified and built, or the Game designer drops it.
