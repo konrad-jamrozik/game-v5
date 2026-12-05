@@ -58,7 +58,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 16 | CVIEW Charts View | AGENT, COMBAT, CORE, DOM, ECON, ENDING, ENG, GUI, MISSION, WHIST |
 | 16 | LVIEW Leads View | AGENT, CINST, DOM, ECON, EFFECT, ENG, GUI, INVSTG, LEAD |
 | 16 | MUSIC Music | CORE, ENG, GUI, LIFE |
-| 16 | MVIEW Missions View | AGENT, CINST, COMBAT, DOM, ENG, FACTION, GUI, MISSION, WHIST |
+| 16 | MVIEW Missions View | AGENT, CINST, COMBAT, DOM, ENG, EQUIP, FACTION, GUI, MISSION, WHIST |
 | 16 | SITP Situation Panel | AGENT, CORE, DOM, ECON, ENG, GUI |
 | 16 | STVIEW Storage View | COMBAT, CORE, DOM, ENG, EQUIP, GUI |
 | 17 | CSIM Combat Simulator | AGENT, COMBAT, CORE, CRPLAY, DOM, GUI, LIFE |
