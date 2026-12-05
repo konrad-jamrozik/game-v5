@@ -161,7 +161,7 @@ The Agents View as the game draws it:
 
 ![Agents View Screenshot](../../../../images/screens/agents-view.png)
 
-_Captured on 2026-12-05 06:34 UTC._
+_Captured on 2026-12-05 06:59 UTC._
 
 ![Memorial Screenshot](../../../../images/screens/agents-memorial.png)
 

@@ -59,7 +59,7 @@ The Turn Report View as the game draws it:
 
 ![Turn Report View Screenshot](../../../../images/screens/turn-report-view.png)
 
-_Captured on 2026-12-02 03:17 UTC._
+_Captured on 2026-12-05 06:59 UTC._
 
 ![Combat report Screenshot](../../../../images/screens/combat-report.png)
 
