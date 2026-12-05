@@ -16,7 +16,7 @@ Finding new gear is part of what the Player discovers, as finding new [Compendiu
 
 # Equip button
 
-Trading and equipping go hand in hand, so a neutral Equip button at the right end of the title row, before the [Back control](../gui.md#glossary), opens the [Equip table](agents-view.md#equip-table) of the [Agents View](agents-view.md) as a [Follow](campaign-screen.md#view-trail). The Player puts what was just bought on the Agents and returns with the Back control, "‹ [Storage](../../mechanics/equipment.md#glossary)"; the Equip table's Storage button leads back the same way.
+Trading and equipping go hand in hand, so a neutral Equip button at the right end of the title row, before the [Back control](../gui.md#glossary), opens the [Equip table](agents-view.md#equip-table) of the [Agents View](agents-view.md) as a [Follow](campaign-screen.md#view-trail). The Player puts what was just bought on the Agents and returns with the Back control, "‹ [Storage](../../mechanics/equipment.md#glossary)"; the Equip table's Storage button leads back the same way. While the Back control already returns to the Equip table, the Equip button is not shown, so that two controls never lead to the same place.
 
 # Totals
 
