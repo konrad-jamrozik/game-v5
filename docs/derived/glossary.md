@@ -412,6 +412,7 @@ This page inventories declared glossary entries. It does not establish terminolo
 | Standard shot | The Shot type whose Aim takes less time and that hits less often. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Standby | The Assignment of an Agent with no work. | [AGENT — Agents](../specs/design/mechanics/agents-spec.md#glossary) |
 | Starting area | The Tiles of a Combat map on which the Combatants of one side stand when a Tactical combat starts. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
+| Starting location | One group of Tiles of a Starting area that are joined Edge to Edge, in which the Combatants of a side start together. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | State | Values owned by this Campaign instance that may change under gameplay rules. State is specific to this Campaign instance and is distinct from Campaign state, which describes the whole playthrough. | [CORE — Core Concepts](../specs/design/foundation/core-concepts.md#glossary) |
 | Step | The Tactical action by which a Combatant goes from its Tile to one of the eight Tiles around it: a straight Step to a Tile that shares an Edge with it, or a diagonal Step to a Tile that shares only a corner with it. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Step-start value | A value as it is when a Turn advancement step begins: after every earlier step of the same Advance turn, and before any rule of that step. | [DOM — Domain Model](../specs/design/mechanics/domain-model.md#glossary) |
@@ -630,6 +631,7 @@ Each row lists the Prohibited synonyms that the owning Glossary records for a te
 | Posture; behaviour; aggression | Stance | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Snap shot; quick shot | Standard shot | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Spawn area; deployment zone | Starting area | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
+| Spawn point; start zone | Starting location | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | MutableState; Instance state that does not separate State from Constants; Changeable reference, for which say Mutable reference | State | [CORE — Core Concepts](../specs/design/foundation/core-concepts.md#glossary) |
 | Inventory; armory | Storage | [EQUIP — Equipment](../specs/design/mechanics/equipment.md#glossary) |
 | Survival bonus; survival skill gain | Survival experience | [AGENT — Agents](../specs/design/mechanics/agents-spec.md#glossary) |
