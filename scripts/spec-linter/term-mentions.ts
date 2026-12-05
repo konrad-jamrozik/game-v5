@@ -182,7 +182,7 @@ function lowercaseTerms(
     for (const match of content.matchAll(anyCase)) {
       const definition = byForm.get(normalizeTerm(match[1] ?? ''))
       if (definition?.ownerPath !== specification.path || startsSentence(content, match.index)) continue
-      // A word of a name written with underscores, e.g. "advance" in `advance_pause`, is no use of the term.
+      // A word of a name written with underscores, e.g. "advance" in `advance_caution`, is no use of the term.
       const end = match.index + match[0].length
       if (/[\p{L}\p{N}]_$/u.test(content.slice(0, match.index)) || /^_[\p{L}\p{N}]/u.test(content.slice(end, end + 2)))
         continue
