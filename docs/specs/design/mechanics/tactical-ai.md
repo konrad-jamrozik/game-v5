@@ -59,7 +59,7 @@ Two Tactical inputs steer the Tactical AI, and both are made only in the fight:
 - **Set Stance:** gives one Combatant, or every Combatant of one side, one of the three Stances, or leaves its Stance to the Tactical AI.
 - **Set Tactical AI:** turns the Tactical AI of one side off or on. Turning it off takes from each Combatant of the side the Tactical order that the Tactical AI gave it.
 
-The state of a Tactical combat also holds whether the Tactical AI of each side is on, the Stance of each Combatant and whether a Set Stance input gave it, whether an Order input gave a Combatant its Tactical order, whether the Tactical AI may still [start a retreat](#retreat-of-the-agents-side), and when each Combatant next decides. Its [Tactical log](tactical-combat.md#play) also holds, each with its time, every change of the Stance of a Combatant that no Set Stance input made, and the retreat that the Tactical AI started.
+The state of a Tactical combat also holds whether the Tactical AI of each side is on and whether the Tactical AI may still [start a retreat](#retreat-of-the-agents-side). For each Combatant it also holds its Stance, the Tile on which it came to have it, whether a Set Stance input gave it, the Tile that its last [Step](tactical-combat.md#position-and-sight) left and when that Step took effect, whether an Order input gave it its Tactical order, and when it next decides. Its [Tactical log](tactical-combat.md#play) also holds, each with its time, every change of the Stance of a Combatant that no Set Stance input made, and the retreat that the Tactical AI started.
 
 In these rules the opponents of a Combatant are the Combatants of the other side that are Able to fight, and the others of its side are the Combatants of its own side, apart from itself, that are Able to fight.
 
@@ -75,9 +75,9 @@ The Stance of a Combatant decides three things:
 
 | Stance | [Candidate Tiles](#candidate-tiles) | [Pull](#pull) | Stance factor of [Caution](#caution) |
 | --- | --- | --- | --- |
-| Push forward | Every Tile it reaches | Toward the nearest opponent | `push_forward_caution` |
+| Push forward | Every Tile it reaches | Toward where it would see an opponent in range | `push_forward_caution` |
 | Hold position | Those near where it took the Stance | None | `hold_position_caution` |
-| Fall back | Every Tile it reaches | Toward the Starting area of its side | `fall_back_caution` |
+| Fall back | Those that take it nearer to the Starting area of its side | Toward the Starting area of its side | `fall_back_caution` |
 
 # Decisions
 
@@ -91,7 +91,7 @@ A Combatant does not think in every [Tick](tactical-combat.md#play): it decides 
   - Its Stance changes.
 - **In any case:** `rethink_time` after its last decision.
 
-A decision that falls due while the Combatant makes a [Step](tactical-combat.md#position-and-sight), a [Rotation](tactical-combat.md#position-and-sight), a Fire, or a [Recover](tactical-combat.md#shots) waits until that [Tactical action](tactical-combat.md#play) has taken effect, and after a Fire until its Recover has. Once a decision is made, every delay that was running ends.
+A decision that falls due while the Combatant makes a Step, a [Rotation](tactical-combat.md#position-and-sight), a Fire, or a [Recover](tactical-combat.md#shots) waits until that [Tactical action](tactical-combat.md#play) has taken effect, and after a Fire until its Recover has. Once a decision is made, every delay that was running ends.
 
 # Tile score
 
@@ -109,7 +109,12 @@ A Combatant weighs the Tile it stands on against the Tiles it could soon stand o
 
 - a [Path](tactical-combat.md#position-and-sight) of a time of at most `reach_time` leads from the Tile it stands on to the Tile;
 - no [Go to](tactical-combat.md#play) of one of the others of its side names the Tile;
-- when its Stance is Hold position, the Tile is at a [distance](tactical-combat.md#hit-chance-of-a-shot) of at most `hold_radius` from the Tile on which the Combatant stood when it last came to have that Stance.
+- when its Stance is Hold position, the Tile is at a [distance](tactical-combat.md#hit-chance-of-a-shot) of at most `hold_radius` from the Tile on which the Combatant stood when it last came to have that Stance;
+- when its Stance is Fall back, the Tile belongs to the Starting area of its side where the Combatant stands on a Tile of that Starting area, and otherwise the [way left](#pull) from the Tile is less than the way left from the Tile the Combatant stands on.
+
+A Combatant with the Stance Fall back that stands outside the Starting area of its side has the Tile it stands on as a Candidate Tile only when it has no other, so that it goes back whatever lies on the way, and stays once it is there. E.g., such a Combatant with a way left of 40 Time Units weighs a Tile with a way left of 36 and not one with a way left of 44, however little Exposure that one has.
+
+The Tactical AI sends no Combatant straight back to where it came from. For each Combatant, no Path of these rules enters the Tile that its last Step left, from when that Step took effect until `rethink_time` later, or until its Stance changes if that is sooner. That holds for the Path to a Candidate Tile, so the Tile it left is no Candidate Tile, and for the Path of a Go to that a decision gave, which fails when no other Path leads to its Tile. This keeps two Combatants that come to see each other from both going back and out again without end. E.g., with a `rethink_time` of 20, a Combatant whose last Step took effect at 31.5 Time Units is sent over the Tile it left no sooner than at 51.5, unless its Stance changes before.
 
 ## Damage rate
 
@@ -175,13 +180,13 @@ A Stance draws a Combatant somewhere, and Pull is what a Candidate Tile gains fo
 Pull = Round down to hundredths(pull_weight × (way left from the Tile it stands on − way left from the Candidate Tile))
 ```
 
-The way between two Tiles is the least time of a sequence of Steps from one to the other that would be allowed if no Combatant stood on the [Combat map](tactical-combat.md#combat-map), so that a Combatant in the way changes no Pull. The way left from a Tile follows from the Stance:
+The way between two Tiles is the least time of a sequence of Steps from one to the other that would be allowed if no Combatant stood on the [Combat map](tactical-combat.md#combat-map), so that a Combatant in the way changes no Pull, and the way from a Tile to itself is 0. The way left from a Tile follows from the Stance:
 
-- **Push forward:** the least way from the Tile to the Tile of an opponent, less `step_time` × the `range` of the [Standard shot](tactical-combat.md#shots) of the Combatant, and at least 0, so that a Combatant within reach of an opponent is drawn no closer.
+- **Push forward:** the least way from the Tile to a Tile that has Line of sight to the Tile of an opponent and lies at a distance of at most the `range` of the [Standard shot](tactical-combat.md#shots) of the Combatant from it, so that the Combatant is drawn to where it would see an opponent in range, round a [Wall](tactical-combat.md#pieces) that hides one, and no closer.
 - **Fall back:** the least way from the Tile to a Tile of the Starting area of its side.
 - **Hold position:** 0.
 
-E.g., with a `pull_weight` of 0.02, a `step_time` of 4, and a `range` of 20, a Combatant with the Stance Push forward whose way to the nearest opponent is 140 Time Units from the Tile it stands on and 124 from a Candidate Tile has a Pull of 0.02 × (60 − 44) = 0.32 there.
+E.g., a Combatant with the Stance Push forward, whose Standard shot has a `range` of 20, stands 3 Tiles from an opponent behind a Wall, and the nearest Tile that has Line of sight to the Tile of that opponent lies round the corner, at a way of 28 Time Units. With a `pull_weight` of 0.02, a Candidate Tile from which that way is 12 Time Units has a Pull of 0.02 × (28 − 12) = 0.32.
 
 ## Spacing
 
@@ -209,7 +214,7 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 | --- | --- | --- |
 | `reaction_delay` | The time from something happening to the decision it brings, at least 0.1. | [Decisions](#decisions) |
 | `unseen_reaction_delay` | That time when the opponent that brought it stands outside the Cone of the Combatant, at least `reaction_delay`. | [Decisions](#decisions) |
-| `rethink_time` | The longest time from one decision of a Combatant to the next, at least 0.1. | [Decisions](#decisions) |
+| `rethink_time` | The longest time from one decision of a Combatant to the next, and the time for which a Combatant is not sent back to the Tile it left, at least 0.1. | [Decisions](#decisions), [Candidate Tiles](#candidate-tiles) |
 | `reach_time` | The longest time of a Path to a Candidate Tile, at least 0.1. | [Candidate Tiles](#candidate-tiles) |
 | `hold_radius` | The greatest distance, in Tiles, of a Candidate Tile from where a Combatant came to have the Stance Hold position: a whole number of at least 0. | [Candidate Tiles](#candidate-tiles) |
 | `commitment_margin` | By how much the Tile score of another Candidate Tile must exceed that of the present Tile, at least 0. | [Tactical order of a decision](#tactical-order-of-a-decision) |

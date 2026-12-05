@@ -214,7 +214,7 @@ A Step takes a Combatant to a Tile beside its own, and the ground and the other 
 - **Time:** `step_time` for a straight Step and `diagonal_step_time` for a diagonal Step, plus `door_opening_time` when the Step opens a Door.
 - **Moving:** a Combatant is Moving from the Tick in which it starts a Step until `settle_time` after the Step takes effect.
 
-A Path has at least one Step, each of which these rules allow as the Combatants stand, and its time is the sum of the times of its Steps. E.g., with a `step_time` of 4 and a `diagonal_step_time` of 5.7, a Path of 3 straight Steps and 2 diagonal Steps takes 3 × 4 + 2 × 5.7 = 23.4 Time Units, and 27.4 when one of its straight Steps opens a Door at a `door_opening_time` of 4.
+A Path has at least one Step, each of which these rules allow as the Combatants stand, and its time is the sum of the times of its Steps. A Path may also enter a Tile that a Combatant is leaving by a Step, and a Combatant whose next Step goes to such a Tile waits until that Step has taken effect, so that one Combatant follows another through a passage one Tile wide. E.g., with a `step_time` of 4 and a `diagonal_step_time` of 5.7, a Path of 3 straight Steps and 2 diagonal Steps takes 3 × 4 + 2 × 5.7 = 23.4 Time Units, and 27.4 when one of its straight Steps opens a Door at a `door_opening_time` of 4.
 
 ## Rotation
 
@@ -348,7 +348,7 @@ A Tactical combat is also played again from its state:
 
 # WeaponHandling
 
-How a Weapon handles in a Tactical combat is content of its own, apart from what a Combat reads of the Weapon, so that either is tuned without the other. Each Weapon handling is one GDR of Type WeaponHandling, in `weapon_handlings.yaml`, which serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. No two name the same Weapon. Each time is a number of Time Units that is a whole multiple of 0.1 and at least 0.1.
+How a Weapon handles in a Tactical combat is content of its own, apart from what a Combat reads of the Weapon, so that either is tuned without the other. Each Weapon handling is one GDR of Type WeaponHandling, in `weapon_handlings.yaml`, which serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. No two name the same Weapon. Each time is a number of Time Units that is a whole multiple of 0.1, at least 0.1, and at most 1,000.
 
 | Property | Meaning | Read by |
 | --- | --- | --- |
@@ -370,7 +370,7 @@ Each of `standard_shot` and `aimed_shot` has these properties:
 
 # TacticalCombatParameters
 
-How long a Tactical action lasts, and how much distance, cover, and movement take from a shot, is content, so that the pace of a Tactical combat is tuned without a change of rule. One GDR of Type TacticalCombatParameters, in `tactical_combat_parameters.yaml`, bundles these numbers. It serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. Each property that is a time is a number of Time Units, so a whole multiple of 0.1; each other property has at most two digits after the decimal point.
+How long a Tactical action lasts, and how much distance, cover, and movement take from a shot, is content, so that the pace of a Tactical combat is tuned without a change of rule. One GDR of Type TacticalCombatParameters, in `tactical_combat_parameters.yaml`, bundles these numbers. It serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. Each property that is a time is a number of Time Units, so a whole multiple of 0.1, and each of them but `time_limit` is at most 1,000; each other property has at most two digits after the decimal point.
 
 | Property | Meaning | Read by |
 | --- | --- | --- |
