@@ -85,7 +85,7 @@ A Combatant does not think in every [Tick](tactical-combat.md#play): it decides 
 
 - **At once:** when the fight begins, when the Tactical AI of its side is turned on, and when the Combatant loses its Tactical order, because it ended, it failed, or an Order input took it.
 - **After a delay:** `reaction_delay` after each of the following happens. After one of the first two the delay is `unseen_reaction_delay` instead when that opponent then stands on a Tile outside the [Cone](tactical-combat.md#position-and-sight) of the Combatant.
-  - The Tile of the Combatant and the Tile of an opponent come to have [Line of sight](tactical-combat.md#position-and-sight), or cease to have it.
+  - The Tile of the Combatant and the Tile of an opponent come to have [Line of sight](tactical-combat.md#position-and-sight), or cease to have it, or an opponent on a Tile that has it ceases to be Able to fight.
   - The Combatant is the target of the [Fire](tactical-combat.md#shots) of an opponent.
   - One of the others of its side ceases to be Able to fight.
   - Its Stance changes.
@@ -243,3 +243,4 @@ The Tactical AI needs no operation of its own to act: it decides as the Ticks of
 - TODO (later): A commander of a side, whose personality shapes the Stances of its Combatants.
 - TODO (later): Stances that engage from long range and that flank.
 - TODO (later): How well and how fast a Combatant decides, as a value of the Combatant.
+- TODO (later): The least Hit chance at which a decision gives the Shoot. A decision gives it at any Hit chance, e.g. at one under 1%.
