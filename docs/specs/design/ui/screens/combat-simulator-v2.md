@@ -71,9 +71,11 @@ A Piece is told from another by its shape and its colour alone, so the Map view 
 
 The camera never distorts the ground: it draws without perspective, so that a Tile has the same size wherever it lies and distances compare across the Combat map. In the opening view it looks at the centre of the Combat map from the south-east, down along the diagonal of a cube, i.e. the isometric angle, zoomed so that the whole Combat map is in view.
 
-- **Turn:** dragging with the primary mouse button, or with the middle one, turns the camera around the vertical line through the point it looks at, and never changes how steeply it looks down. The Q key and the E key turn it by 45° to the left and to the right.
+- **Pan:** dragging with the primary mouse button, or with the middle one, moves the point the camera looks at over the floor, and never past the rim of the Combat map.
+- **Turn:** dragging with the secondary mouse button turns the camera around the vertical line through the point it looks at, and never changes how steeply it looks down. The Q key and the E key turn it by 45° to the left and to the right.
 - **Zoom:** the mouse wheel zooms in and out, between the whole Combat map in view and 6 Tiles across the height of the Map view.
-- **Pan:** dragging with the secondary mouse button moves the point the camera looks at over the floor, and never past the rim of the Combat map.
+
+One mouse button both moves the camera and acts on the Combat map, so a click is told from a drag by how far the pointer travels. A press of a mouse button is a click when the button is released before the pointer has been more than 4 pixels from where it was pressed. Any other press is a drag, which moves the camera once the pointer is that far and is never also a click. The Map view never opens the context menu of the browser.
 
 ## Walls cut down
 
@@ -100,13 +102,14 @@ A Combatant must be told from the ground and from the other side at a glance, an
 - **Aiming:** the Combatant that made the last [Tactical action](../../mechanics/tactical-combat.md#play), when that was a shot, holds its bar out twice as long, and a line runs from it to its target at the height of the shoulders: in Accent for a hit, and thin and pale for a miss.
 - **Fallen:** a Combatant that is not [Able to fight](../../mechanics/combat.md#combatant-condition-in-a-combat) lies on the floor of its Tile, darkened, without a bar.
 
-While the Combat panel shows Placement or the Tactical rounds, the primary mouse button on the Map view selects and acts, so the camera is turned with the middle mouse button or with the Q key and the E key. The pointer is read on the floor: the Tile under the pointer is the one whose floor the pointer is over. While a Combatant is selected, the Escape key deselects it and leaves the screen open.
+While the Combat panel shows Placement or the Tactical rounds, a click on the Map view acts, and a drag moves the [camera](#camera) as ever: a click of the primary mouse button selects, moves, and picks, and a click of the secondary mouse button aims the selected Combatant, as [Placement](#placement) and [Tactical rounds](#tactical-rounds) say. The pointer is read on the floor: the Tile under the pointer is the one whose floor the pointer is over. While a Combatant is selected, the Escape key deselects it and leaves the screen open.
 
 ## Placement
 
 Placement is done by hand on the Map view, where the Starting areas are seen. The Combat panel lists the Combatants and shows the selected one as it does in the Tactical rounds, and during Placement pressing the row of any Combatant selects it.
 
-- **Drag:** pressing the primary mouse button on a Combatant selects it, and dragging it to a Tile of the Starting area of its side on which no other Combatant stands makes the Place action there, with the Facing it has. Released anywhere else, it stays where it was.
+- **Drag:** pressing the primary mouse button on a Combatant selects it, and dragging it to a Tile of the Starting area of its side on which no other Combatant stands makes the Place action there, with the Facing it has. Released anywhere else, it stays where it was. A drag that starts anywhere but on a Combatant pans the camera.
+- **Face:** a click of the secondary mouse button on a Tile other than the one the selected Combatant stands on makes the Place action for it where it stands, with the Facing nearest to the direction from its Tile to that Tile.
 - **Rotate left, Rotate right:** two neutral buttons, which the Left arrow key and the Right arrow key press. Each makes the Place action for the selected Combatant where it stands, with the Facing 45° to the left or to the right of the one it has.
 - **Begin:** the primary button, which makes the Begin action and shows the Tactical rounds.
 - **Back to setup:** a neutral button that drops the Tactical combat and shows the setup with its rows as they were.
@@ -116,7 +119,7 @@ Placement is done by hand on the Map view, where the Starting areas are seen. Th
 The Game designer plays both sides, so the Combat panel always says whose [Tactical phase](../../mechanics/tactical-combat.md#play) it is, and offers only what that side can do. From top to bottom it holds:
 
 1. **Phase line:** the Tactical round and the side, e.g. "Tactical round 2 · Agents' side".
-2. **Combatants:** every Combatant, the Agents' side first, each with its name, its [current health](../../mechanics/agents-spec.md#combatant-attributes) over its effective max health, e.g. "24 / 30", after it its current armor while it has any, e.g. "+5", and its [Time Units](../../mechanics/tactical-combat.md#play) over its [Maximum Time Units](../../mechanics/tactical-combat.md#play), e.g. "41.3 / 55.0 TU". A Combatant that is not Able to fight reads "Dead" or "[Incapacitated](../../mechanics/combat.md#combatant-condition-in-a-combat)" in place of its Time Units. Pressing a row of the side whose Tactical phase it is selects its Combatant when it is Able to fight, as pressing the primary mouse button on its figure does.
+2. **Combatants:** every Combatant, the Agents' side first, each with its name, its [current health](../../mechanics/agents-spec.md#combatant-attributes) over its effective max health, e.g. "24 / 30", after it its current armor while it has any, e.g. "+5", and its [Time Units](../../mechanics/tactical-combat.md#play) over its [Maximum Time Units](../../mechanics/tactical-combat.md#play), e.g. "41.3 / 55.0 TU". A Combatant that is not Able to fight reads "Dead" or "[Incapacitated](../../mechanics/combat.md#combatant-condition-in-a-combat)" in place of its Time Units. Pressing a row of the side whose Tactical phase it is selects its Combatant when it is Able to fight, as a click of the primary mouse button on its figure does.
 3. **Selected Combatant:** its name, its Facing, its Tactical weapon, and the Rotate left and Rotate right buttons, which the Left arrow key and the Right arrow key press. Each makes the [Rotation](../../mechanics/tactical-combat.md#rotation) by 45° to that side, reads its cost, e.g. "Rotate left (1.0 TU)", and is disabled while the Combatant has fewer Time Units.
 4. **Shots:** the [shots](#shot-rows) of the selected Combatant.
 5. **Readouts:** the lines of the [Path](../../mechanics/tactical-combat.md#position-and-sight) and of the outlook, which are described below.
@@ -128,7 +131,7 @@ The Game designer plays both sides, so the Combat panel always says whose [Tacti
 What a decision costs and what it leaves open is shown before it is made, on the Map view and in the readouts, from `getTacticalOptions` for the selected Combatant and `getTacticalOutlook` for a Tile:
 
 - **Reach:** each Tile on which a [Move](../../mechanics/tactical-combat.md#position-and-sight) of the selected Combatant can end is tinted, the stronger the more Time Units the Move leaves.
-- **Path:** while the pointer is over such a Tile, the Path to it is drawn as a line on the floor, and a readout gives its cost and what it leaves, e.g. "Move: 13.7 TU, 41.3 TU left". Pressing the primary mouse button there makes the Move.
+- **Path:** while the pointer is over such a Tile, the Path to it is drawn as a line on the floor, and a readout gives its cost and what it leaves, e.g. "Move: 13.7 TU, 41.3 TU left". A click of the primary mouse button there makes the Move.
 - **Outlook:** the outlook is that of the Tile under the pointer while a Move of the selected Combatant can end there, and otherwise that of the Tile it stands on. Each side of the Tile that has cover is marked by a bar along its Edge, low for [Half cover](../../mechanics/tactical-combat.md#pieces) and high for [Full cover](../../mechanics/tactical-combat.md#pieces), and a line runs from the Tile to each Combatant of the other side in [Line of sight](../../mechanics/tactical-combat.md#position-and-sight). A readout names each of those Combatants with the cover the Tile has against it, says where the Tile lies outside its [Cone](../../mechanics/tactical-combat.md#position-and-sight), and gives the [Hit chance](../../mechanics/combat.md#combat-rounds-and-results) of each shot the selected Combatant would have at it from the Tile, from `getTacticalShots`, e.g. "Enemy 2: Half cover, outside its Cone · Standard 26.6% · Aimed 41.0%".
 - **Cone:** the Cone of the selected Combatant is drawn on the floor as a wedge 120° wide and 8 Tiles long from the centre of its Tile. While the pointer is over the Tile of another Combatant, the Cone of that Combatant is drawn instead.
 
@@ -139,7 +142,16 @@ A shot is chosen with its Hit chance and its cost in view. The Shots part lists 
 - **Target line:** the name of the target, the distance, the cover the target has against the selected Combatant, and "unseen" where the selected Combatant is an [Unseen attacker](../../mechanics/tactical-combat.md#shots), e.g. "Enemy 2 · 14 Tiles · Half cover · unseen".
 - **Shot buttons:** one neutral button for each [Shot type](../../mechanics/tactical-combat.md#shots) the Tactical weapon offers, which reads the Shot type, the Hit chance, and the cost, e.g. "Standard 26.6% · 13.8 TU", and makes the shot. It is disabled while the Combatant has fewer Time Units.
 
-Pressing the primary mouse button on the figure of a target picks it: its row is outlined in Accent, and the S key and the A key make the [Standard shot](../../mechanics/tactical-combat.md#shots) and the [Aimed shot](../../mechanics/tactical-combat.md#shots) at it. While the selected Combatant has exactly one target, that one is picked. Without a target the part reads "No Combatant of the other side in Line of sight."
+A click of the primary mouse button on the figure of a target picks it: its row is outlined in Accent, and the S key and the A key make the [Standard shot](../../mechanics/tactical-combat.md#shots) and the [Aimed shot](../../mechanics/tactical-combat.md#shots) at it. While the selected Combatant has exactly one target, that one is picked. Without a target the part reads "No Combatant of the other side in Line of sight."
+
+### Aiming by click
+
+A Combatant is aimed where the Game designer points, without a look away to the Combat panel. A click of the secondary mouse button on a Tile acts for the selected Combatant, after what stands on the Tile:
+
+- **Shot:** on the Tile of a Combatant of the other side that is Able to fight, it makes the Standard shot at that Combatant, or the Aimed shot while the Shift key is held.
+- **Rotation:** on any other Tile but the one the selected Combatant stands on, it makes the [Rotation](../../mechanics/tactical-combat.md#rotation) to the Facing nearest to the direction from its Tile to that Tile, and nothing when the Combatant has that Facing.
+
+Neither is made in part. When the rules reject the Tactical action, e.g. a shot without Line of sight or a Rotation that costs more Time Units than the Combatant has, nothing changes, and the message of the rejection stands among the readouts in Warning until the next Tactical action or another selection.
 
 ### Log lines
 
