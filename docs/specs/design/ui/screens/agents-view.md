@@ -45,21 +45,22 @@ The Agents View has two kinds of filter: one decides which Agents the table show
 
 ## Row filters
 
-Four row filters, each with its count, need no Label, because their names say what they filter: All, Fit, [In base](../../mechanics/agents-spec.md#agent-statuses), and [Away](../../mechanics/agents-spec.md#agent-statuses) stand in the title row after the places free. The Equip button and the Memorial button, which open the [Equip table](#equip-table) and the [Memorial](#memorial), stand in the [column of controls](#agent-table) at the right of the table, under the checkboxes. Each of the three groups, the row filters, Equip with Memorial, and the [checkboxes](#row-filters), stands on a [Control backdrop](../visual-design.md#colours), so that the [Background artwork](../visual-design.md#glossary) does not blur them. Exactly one row filter is on at a time, and All is on whenever the Agents View opens.
+Five row filters, each with its count, need no Label, because their names say what they filter: All, Fit, [Fully rested](../../mechanics/agents-spec.md#combatant-attributes), [In base](../../mechanics/agents-spec.md#agent-statuses), and [Away](../../mechanics/agents-spec.md#agent-statuses) stand in the title row after the places free. The Equip button and the Memorial button, which open the [Equip table](#equip-table) and the [Memorial](#memorial), stand in the [column of controls](#agent-table) at the right of the table, under the checkboxes. Each of the three groups, the row filters, Equip with Memorial, and the [checkboxes](#row-filters), stands on a [Control backdrop](../visual-design.md#colours), so that the [Background artwork](../visual-design.md#glossary) does not blur them. Exactly one row filter is on at a time, and All is on whenever the Agents View opens.
 
 - **All:** every Serving [Agent](../../mechanics/domain-model.md#agency-and-agents).
 - **Fit:** every Agent that [can take orders](../../mechanics/agents-spec.md#agents-that-can-take-orders) and is [Fit to start work](../../mechanics/agents-spec.md#assignments), i.e. every Agent the Player can give new work now.
+- **Fully rested:** every Agent Fully rested, i.e. whose [exhaustion](../../mechanics/agents-spec.md#combatant-attributes) is 0, so that the Player finds the Agents ready for the hardest work.
 - **[In base](../../mechanics/agents-spec.md#agent-statuses):** every Agent In base.
 - **[Away](../../mechanics/agents-spec.md#agent-statuses):** every Agent Away.
 
-At the top of the column of controls, two checkboxes, one above the other, hide more Agents from the table that All, Fit, In base, or Away shows, so that the Player can keep in view only the Agents ready for work:
+At the top of the column of controls, two checkboxes, one above the other, hide more Agents from the table that the row filter shows, so that the Player can keep in view only the Agents ready for work:
 
 - **Hide too exhausted to start work:** hides every Agent whose [exhaustion](../../mechanics/agents-spec.md#combatant-attributes) is above `exhaustion_work_start_max` of [AgentParameters](../../mechanics/agents-spec.md#agentparameters), so that it is not [Fit to start work](../../mechanics/agents-spec.md#start-work-gate) whatever its health.
 - **Hide recovering:** hides every Agent whose Assignment is [Recovery](../../mechanics/agents-spec.md#assignments), whether it is [Recovering](../../mechanics/agents-spec.md#agent-statuses) or [In transit](../../mechanics/domain-model.md#agency-and-agents).
 
 Both are unchecked whenever the Agents View opens. They change no count of the row filters.
 
-The [Equip table](#equip-table) shows the same four row filters, All, Fit, In base, and Away, in its title row after its title, and the two checkboxes after them in the same row, each group on a Control backdrop, so that the Player can narrow the Agents to equip without going back and the table keeps every row of height below the title row. They are the Agent table's own: a change in either table holds in the other.
+The [Equip table](#equip-table) shows the same five row filters in its title row after its title, and the two checkboxes after them in the same row, each group on a Control backdrop, so that the Player can narrow the Agents to equip without going back and the table keeps every row of height below the title row. They are the Agent table's own: a change in either table holds in the other.
 
 ## Assignment filters
 
