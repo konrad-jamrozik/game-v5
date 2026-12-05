@@ -325,6 +325,8 @@ Wherever a table shows an [Agent](../mechanics/domain-model.md#agency-and-agents
 
 An icon stands for a state, alone wherever words would widen a column and after the words where the room is spare, and the pointer resting on it shows its name.
 
+- **Damage icon, Armor icon, and Health icon:** a sword, a shield, and a heart, drawn as outlines in the colour of the text they mark, standing before a damage outcome, a [current armor](../mechanics/agents-spec.md#combatant-attributes), and a current health, e.g. in the [Combat log](screens/turn-report-view.md#combat-report), and the sword and the shield also after a weapon damage and an armor, e.g. in the [Equip table](screens/agents-view.md#weapon-and-armor-cells).
+- **Out of [Ammo](../mechanics/combat.md#ammo) icon:** an empty cartridge struck through, in Warning, marking an Agent that attacks with the [Fallback Weapon](../mechanics/combat.md#ammo) because its [Ammo](../mechanics/combat.md#ammo) has run out; its tooltip names the Fallback Weapon and the AmmoType that ran out.
 - **In transit icon:** a flying airplane, "✈", in the colour of the text it follows, marking an Agent [In transit](../mechanics/domain-model.md#agency-and-agents). In an [Assignment](../mechanics/domain-model.md#agency-and-agents) column it follows the [Assignment](../mechanics/domain-model.md#agency-and-agents) without the words "In transit".
 
 ## Consequences
