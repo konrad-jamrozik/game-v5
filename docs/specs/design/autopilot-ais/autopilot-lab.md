@@ -21,7 +21,7 @@ Two rules shape it. A run never takes more than three minutes, so the agent size
 | Autopilot Lab | The command-line tool `npm run autopilot:lab` of the specification repository, `tools/autopilot-lab/`, that makes Lab runs. |
 | Lab run | One invocation of the Autopilot Lab: one or more Lab variants, each playing the same [Campaigns](../foundation/core-concepts.md#campaign-and-session), and the summary of them. |
 | Lab variant | What plays the Campaigns of a Lab run: an Implementation clone, the [Autopilot AI](../foundation/engine-contract.md#principals-and-access) it offers, and the [Tuning parameters](basic-autopilot-ai.md#glossary) that differ from that Autopilot AI's Game designer values. |
-| Ready rating | Of a [Response Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) when it appears: the [Combat rating](../mechanics/combat.md#combat-rating) of the strongest [Deployable Agents](../mechanics/missions.md#glossary) within the free [Transport cap](../mechanics/economy-and-upgrades.md#glossary), as a share of the [Combat rating](../mechanics/combat.md#combatant-condition-in-a-combat) of its Enemies. |
+| Ready rating | Of a [Response Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) when it appears: the [Combat rating](../mechanics/combat.md#combat-rating) of the strongest [Deployable Agents](../mechanics/missions.md#glossary) within the free [Transport cap](../mechanics/domain-model.md#agency-and-agents), as a share of the [Combat rating](../mechanics/combat.md#combatant-condition-in-a-combat) of its Enemies. |
 | Run time limit | The most wall-clock time a Lab run may take: three minutes from its start. |
 
 # What a Lab run plays

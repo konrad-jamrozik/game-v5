@@ -195,7 +195,7 @@ The Data sheet of an Upgrade shows what one acquisition costs and [adds](../../m
 | `effect` | Wording, e.g. |
 | --- | --- |
 | `agent_cap` | "+20 to the [Agent cap](../../mechanics/domain-model.md#agency-and-agents)" |
-| `transport_cap` | "+8 to the [Transport cap](../../mechanics/economy-and-upgrades.md#glossary)" |
+| `transport_cap` | "+8 to the [Transport cap](../../mechanics/domain-model.md#agency-and-agents)" |
 | `training_cap` | "+10 to the [Training cap](../../mechanics/economy-and-upgrades.md#glossary)" |
 | `agent_max_health` | "+1 max health for every Agent" |
 | `training_skill_gain` | "+0.50 skill for each turn of [Training](../../mechanics/agents-spec.md#assignments)" |

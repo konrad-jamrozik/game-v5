@@ -33,6 +33,7 @@ The player-controlled organization, its Agents, what each Agent is doing, and wh
 | Participation history | The permanent record of which Agents took part in which past Investigations and Missions. | Participation; agent history; past participation |
 | Upgrade | A permanent improvement the Agency buys with money, any number of times. |  |
 | Agent cap | The most Agents the Agency can employ when it hires another one. |  |
+| Transport cap | The most Agents the Agency can send to Missions at the same time. |  |
 
 ## Leads, Investigations, Mission sites, and Missions
 

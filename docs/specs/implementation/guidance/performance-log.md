@@ -76,7 +76,7 @@ After Performance Tier 2, a late Turn still grows faster than the Agency. At Tur
 | Batch [Upgrade](../../design/mechanics/domain-model.md#agency-and-agents) purchases, e.g. `purchaseUpgrades(upgrade, count)` | Engine actions | Proposed | About 15 Upgrade purchases per late Turn, each a Player action that multiplies every Per-action cost; needs a specification change like Batch hiring | Not estimated; the largest, as it cuts the number of Player actions |
 | Action results only for the Agents an action touched, and an Upgrade purchase returning the new Upgrade bonus once instead of every Agent | Engine commit | Proposed | Action results grow as about n^2.1 with the Agents; the Upgrade bonus part needs a change to Action results | Most of 44% of a late Turn |
 | Invariant checks only of the instances a commit created or changed, with the full check kept for a loaded Campaign save and for tests | Engine commit | Proposed | Every commit loops over every [Campaign instance](../../design/foundation/core-concepts.md#campaign-instances) the Campaign ever had | Most of 18% of a late Turn |
-| Counting Agents without draft proxies for the [Training](../../design/mechanics/agents-spec.md#assignments) and [Transport cap](../../design/mechanics/economy-and-upgrades.md#glossary) checks | Engine actions | Proposed | Hiring already counts this way | Part of 14% of a late Turn |
+| Counting Agents without draft proxies for the [Training](../../design/mechanics/agents-spec.md#assignments) and [Transport cap](../../design/mechanics/domain-model.md#agency-and-agents) checks | Engine actions | Proposed | Hiring already counts this way | Part of 14% of a late Turn |
 
 ## Autopilot Bench change
 

@@ -23,10 +23,9 @@ Economy and Upgrades builds on [Domain Model](domain-model.md): Domain Model say
 | Acquisitions | For one [Upgrade](domain-model.md#agency-and-agents), the number of times the [Agency](domain-model.md#agency-and-agents) has purchased it. |  |
 | Increment | How much one acquisition of an Upgrade raises the value it improves: the Upgrade's `increment`. |  |
 | Upgrade bonus | For one effect identifier, what every Upgrade with that effect adds to the starting value of the value they improve: the sum of each such Upgrade's Increment × its Acquisitions. |  |
-| Cap Upgrade | An Upgrade that raises the [Agent cap](domain-model.md#agency-and-agents), the Transport cap, or the Training cap. | Cap effect |
+| Cap Upgrade | An Upgrade that raises the [Agent cap](domain-model.md#agency-and-agents), the [Transport cap](domain-model.md#agency-and-agents), or the Training cap. | Cap effect |
 | Max health Upgrade | An Upgrade that raises the [effective max health](agents-spec.md#combatant-attributes) of [Serving](agents-spec.md#agent-statuses) Agents. | Hit points upgrade |
 | Rate Upgrade | An Upgrade that raises one rate every [Agent](domain-model.md#agency-and-agents) shares: the [training skill gain](agents-spec.md#growth), the [exhaustion](agents-spec.md#combatant-attributes) recovery, or the health recovery percentage. |  |
-| Transport cap | The most Agents the Agency can have [Deployed](agents-spec.md#assignments) at the same time. |  |
 | Training cap | The most Agents the Agency can have assigned to [Training](agents-spec.md#assignments) at the same time. |  |
 | Contracting cap | The most Agents the Agency can have assigned to [Contracting](agents-spec.md#assignments) at the same time. | Contracting spots |
 | Contracting unlocked | Whether Contracting is open to the Agency at all; until it is, the [Contracting cap](#contracting-cap) is 0. |  |
@@ -138,7 +137,7 @@ cap = base + Upgrade bonus of the effect identifier that raises the cap
 | Cap | base | Count it limits | Applied by |
 | --- | --- | --- | --- |
 | Agent cap | `base_agent_cap` | The Serving Agents, whatever their [Assignment](domain-model.md#agency-and-agents) and [Agent status](domain-model.md#agency-and-agents). | [Hiring Agents](#hiring-agents) |
-| Transport cap | `base_transport_cap` | The Deployed Agents, over every [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) together. | [Deploying Agents](missions.md#deploying-agents) |
+| Transport cap | `base_transport_cap` | The [Deployed](agents-spec.md#assignments) Agents, over every [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) together. | [Deploying Agents](missions.md#deploying-agents) |
 | Training cap | `base_training_cap` | The Serving Agents whose Assignment is Training, whatever their Agent status. | [Caps on assigning Agents](#caps-on-assigning-agents) |
 
 ## Contracting cap

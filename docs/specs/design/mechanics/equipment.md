@@ -25,7 +25,7 @@ Equipment builds on [Combat](combat.md), which owns the Weapon, Armor, and AmmoT
 | Owned count | For one Item, its count in Storage plus its Equipped count; for one AmmoType, its count in Storage. |  |
 | Unlocked | Whether the Agency may buy an Item or an AmmoType. |  |
 | Sale value | The money selling Items brings: [a share of their `price`](#selling-items). |  |
-| Ammo short | Whether Storage holds fewer rounds of an AmmoType than the Serving Agents whose Weapons use it should have at hand. |  |
+| Ammo short | Whether Storage holds fewer rounds of an AmmoType than the Serving Agents whose Weapons use it, counting at most the [Transport cap](domain-model.md#agency-and-agents) of them, should have at hand. |  |
 | Recovered Item | An Item worn by an Agent [Killed](agents-spec.md#agent-statuses) in a Won [Mission](domain-model.md#leads-investigations-mission-sites-and-missions), which goes back into Storage. Spoils of war are never Recovered Items. | Returned item |
 | Spoils of war | The Weapons and [Ammo](combat.md#ammo) a Won [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) adds to Storage. | Loot |
 
@@ -119,7 +119,7 @@ The Agency should not send Agents into a Combat with too few rounds for their We
 count in Storage  <  ammo_short_rounds_per_agent × N
 ```
 
-where N is the number of Serving Agents whose Weapon's `ammo_type` is that AmmoType. Ammo short is a Derived value and changes no rule; it is for the Player to see, because [no Combat rating reads the rounds in Storage](combat.md#combat-rating). E.g., with an `ammo_short_rounds_per_agent` of 10, seven Agents whose Weapons use one AmmoType make it Ammo short at 69 rounds and not at 70.
+where N is the number of Serving Agents whose Weapon's `ammo_type` is that AmmoType, but at most the [Transport cap](domain-model.md#agency-and-agents), because no more Agents than the Transport cap can be [Deployed](agents-spec.md#assignments) at once, and only Deployed Agents fight a Combat. Ammo short is a Derived value and changes no rule; it is for the Player to see, because [no Combat rating reads the rounds in Storage](combat.md#combat-rating). E.g., with an `ammo_short_rounds_per_agent` of 10 and a Transport cap of 8, seven Agents whose Weapons use one AmmoType make it Ammo short at 69 rounds and not at 70, and twelve such Agents at 79 rounds and not at 80.
 
 # Mission equipment
 
