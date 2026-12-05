@@ -5,6 +5,9 @@ unseen_reaction_delay: 8 # and when the opponent that brought it stands outside 
 rethink_time: 20 # the longest a Combatant goes without deciding again, in Time Units
 reach_time: 60 # how long a Path to a Candidate Tile may take, in Time Units
 hold_radius: 3 # how far, in Tiles, a Combatant with the Stance Hold position goes from where it took the Stance
+bounding_distance: 25 # a side starts to bound once one of its Combatants is this near an opponent, in Tiles, or sees one
+bound_time: 32 # how far one Bound takes a Combatant, as the way from where it started, in Time Units: 8 straight Steps
+bound_pause: 10 # the least time from the start of one Bound of a side to the start of its next, in Time Units
 commitment_margin: 0.2 # by how much another Candidate Tile must beat the one a Combatant is on or going to
 fall_back_health_fraction: 0.35 # at or below this share of its effective max health a Combatant takes the Stance Fall back by itself
 caution: 1 # how much Exposure weighs against Offence for a Combatant at full health
@@ -15,5 +18,5 @@ fall_back_caution: 2.5
 travel_weight: 0.01 # what each Time Unit of getting to a Candidate Tile takes from its Tile score
 route_exposure_weight: 0.02 # and what each Time Unit under 1 of Exposure on the way takes, times Caution
 pull_weight: 0.02 # what each Time Unit nearer to what the Stance draws toward adds: 0.08 for a straight Step
-spacing_penalty: 0.15 # for each other Combatant of its side beside a Candidate Tile
+spacing_penalty: 0.5 # for each other Combatant of its side beside a Candidate Tile: more than 6 straight Steps of Pull
 focus_bonus: 15 # percent by which a target that another Combatant of its side has a Shoot at counts for more
