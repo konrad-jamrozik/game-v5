@@ -28,7 +28,7 @@ These rules apply in this repository and in every Implementation repo:
 
 ## Other sessions' work
 
-Several T3 Code threads may work in these clones at once. Whenever any request, not only a skill, meets work in its way that this session did not make, e.g. uncommitted files, unpushed commits, or a clone on another branch, follow [Session coordination](.claude/skills/session-coordination.md): find the thread that owns the work, wait for it to finish, and continue. Stop and ask the user only where that file says, e.g. when no thread owns the work.
+Several T3 Code threads may work in these clones at once. Whenever any request, not only a skill, meets work in its way that this session did not make, e.g. uncommitted files, unpushed commits, or a clone on another branch, follow [Session coordination](.claude/skills/session-coordination.md): find the thread that owns the work, and never sit idle waiting for it. Do as much of the work as possible in parallel in a Git worktree of the blocked clone, branched from `origin/main`, and merge it into `origin/main` at the end. Wait for the owner only for a step that a worktree cannot do, e.g. one that depends on the owner's unpublished result, and only after everything else is done. Stop and ask the user only where that file says, e.g. when such a step must wait and no thread owns the work.
 
 ## Implementing the game
 
