@@ -73,7 +73,7 @@ The following inputs play no Sound, because each only changes how something is s
 
 A Select click is the Player selecting or clearing an item, or choosing which items are shown, which chooses what they look at or what a later Main click acts on, without doing anything else. It is one of the following:
 
-- **Selection checkbox:** clicking, Shift-clicking, or dragging over the rows of a [table with selection checkboxes](visual-design.md#tables), e.g. checking the selection checkbox of an Agent in the [Agents View](screens/agents-view.md) or in the deployment pane of the [Missions View](screens/missions-view.md).
+- **Selection checkbox:** clicking, Shift-clicking, or dragging over the rows of a [table with selection checkboxes](visual-design.md#tables), e.g. checking the selection checkbox of an Agent in the [Agents View](screens/agents-view.md) or in the deployment part of the [Missions View](screens/missions-view.md).
 - **Select all:** checking or unchecking the Select all checkbox of such a table.
 - **List item:** selecting an item of a list in a pane of a [Detail view](gui.md#glossary), which shows that item in the pane beside it, e.g. a [Lead](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) in the [Leads View](screens/leads-view.md), a Mission site in the Missions View, or an article in the Compendium View.
 - **[Article link](../mechanics/compendium.md#glossary):** selecting an Article link in the [Compendium View](screens/compendium-view.md), which selects the article it links to.
