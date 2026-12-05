@@ -39,7 +39,7 @@ The Custom Combat maps are a [Global configuration](../../foundation/configurati
 
 # Opening the Map editor
 
-The Map editor is a way of using the Combat simulator V2, not a screen of its own, so one button of that screen's row of controls opens it: after the button that turns [cutting walls down](combat-simulator-v2.md#walls-cut-down) off and on stands a neutral button that the M key presses. It reads "Edit map" while the Map editor is closed and "Close editor" while it is open.
+The Map editor is a way of using the Combat simulator V2, not a screen of its own, so one button of that screen's row of controls opens it: after the button that turns [cutting walls down](combat-simulator-v2.md#walls-cut-down) off and on stands a neutral button that the M key presses. It reads "Edit map" while the Map editor is closed and "Close editor" while it is open. Opening the [Combat panel](combat-simulator-v2.md#glossary) closes the Map editor, and the button is disabled while the Combat panel is open, so that no Stroke changes the ground of a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) under way.
 
 While the Map editor is open, its panel stands at the right side of the Map view, and on a Custom Combat map the primary mouse button on the Map view makes [Strokes](#strokes). The camera is then turned with the middle mouse button or with the Q key and the E key. Closing the Map editor loses nothing.
 

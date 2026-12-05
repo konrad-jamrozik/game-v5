@@ -108,7 +108,7 @@ The GDRs are authored in YAML files under the `content/` directory at the reposi
 | `content/investigations/` | [Investigations](../mechanics/investigations.md) | `investigation_archetypes.yaml`, `investigation_parameters.yaml` |
 | `content/missions/` | [Missions](../mechanics/missions.md) | `mission_site_archetypes.yaml`, `mission_archetypes.yaml`, `scheduled_mission_sites.yaml` |
 | `content/combat/` | [Combat](../mechanics/combat.md) | `enemy_archetypes.yaml`, `weapons.yaml`, `armors.yaml`, `ammo_types.yaml`, `combat_parameters.yaml` |
-| `content/tactical-combat/` | [Tactical Combat](../mechanics/tactical-combat.md) | The directory `combat_maps/`, with one file for each CombatMap |
+| `content/tactical-combat/` | [Tactical Combat](../mechanics/tactical-combat.md) | `tactical_combat_parameters.yaml`, and the directory `combat_maps/`, with one file for each CombatMap |
 | `content/equipment/` | [Equipment](../mechanics/equipment.md) | `equipment_parameters.yaml` |
 | `content/agent-recovery/` | [Agent Recovery](../mechanics/agent-recovery.md) | `recovery_parameters.yaml` |
 | `content/factions/` | [Factions](../mechanics/factions.md) | `faction_archetypes.yaml`, `faction_activity_levels.yaml`, `faction_operation_levels.yaml` |
@@ -128,6 +128,12 @@ The [coverage of parameter GDRs](../mechanics/compendium.md#coverage-of-paramete
 | `configuration_parameters` | `default_preset` | It names the preset that campaign creation starts from, which the Player sees while creating a Campaign. |
 | `agent_parameters` | `female_name_percent` | It shapes only the [Agent names](../mechanics/agents-spec.md#agent-names), which no rule reads. |
 | `equipment` | `starting_ammo` | It is a mapping, which no Placeholder can show, and the Player sees the rounds it gives in [Storage](../mechanics/equipment.md#glossary) from the first Turn. |
+| `tactical_combat_parameters` | `time_units_base` | No Campaign has a [Tactical combat](../mechanics/tactical-combat.md#combat-map), which is fought only in a tool of the Game designer. |
+| `tactical_combat_parameters` | `time_units_per_speed` | As for `time_units_base`. |
+| `tactical_combat_parameters` | `step_cost` | As for `time_units_base`. |
+| `tactical_combat_parameters` | `diagonal_step_cost` | As for `time_units_base`. |
+| `tactical_combat_parameters` | `door_opening_cost` | As for `time_units_base`. |
+| `tactical_combat_parameters` | `rotation_cost` | As for `time_units_base`. |
 
 The repository check `npm run compendium:check` reads the exemptions from this table, so a property added to a parameter GDR fails the check until an article explains the property or the table exempts it.
 

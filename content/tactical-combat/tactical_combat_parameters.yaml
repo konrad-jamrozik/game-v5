@@ -1,0 +1,8 @@
+id: tactical_combat_parameters
+type: TacticalCombatParameters
+time_units_base: 40 # the Maximum Time Units of a Combatant with a Tactical speed of 0
+time_units_per_speed: 0.25 # a Tactical speed of 60 gives 40 + 15 = 55 Maximum Time Units
+step_cost: 4 # a straight Step
+diagonal_step_cost: 5.7 # a diagonal Step: 4 times the square root of 2, rounded up to a tenth
+door_opening_cost: 4 # added to the Step that opens a Door
+rotation_cost: 1 # each 45 degrees of a Rotation
