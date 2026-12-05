@@ -543,6 +543,15 @@ describe('specification linter', () => {
     },
   )
 
+  test('allows a Glossary to define the edge of something in the game', () => {
+    const files = withGlossary(
+      validCorpus(),
+      'docs/specs/design/foundation/alpha.md',
+      `# Glossary\n\n| Term | Definition |\n| --- | --- |\n| Edge | One side of a square, shared with the square beside it; an edge holds one piece. |`,
+    )
+    expect(lintSpecifications({ files })).toEqual([])
+  })
+
   test.each(['', ' A target artifact is also described.'])(
     'distinguishes Constants reference targets from artifact terminology: %s',
     (extra) => {

@@ -40,10 +40,10 @@ The Combat simulator V2 has a [close control](../visual-design.md#close-controls
 The Combat simulator V2 gives the screen to the Map view, under one row of controls. From left to right the row holds the title "Combat simulator V2", the controls below, and the close control:
 
 - **Combat map:** a select of every [CombatMap](../../mechanics/tactical-combat.md#combatmap) that `session.combatSimulator.getCombatMaps()` returns, in that order, each shown by its `name`. The screen opens with the first, and selecting another shows it in the [opening view](#camera).
-- **Cut walls:** a [checkbox](../visual-design.md#checkboxes) labelled "Cut walls", checked when the screen opens, which turns [cutting walls down](#walls-cut-down) on and off.
+- **Walls:** a neutral button that turns [cutting walls down](#walls-cut-down) off and on, and that the W key presses. It reads "Show all walls" while walls are cut down, as they are when the screen opens, and "Cut walls" while every wall stands at its full height.
 - **Reset view:** a neutral button that brings the Map view back to its opening view.
 
-Under the row, at the left edge of the Map view, a legend names each kind of [Piece](../../mechanics/tactical-combat.md#pieces) and each [Starting area](../../mechanics/tactical-combat.md#combat-map) beside its colour.
+Under the row, at the left side of the Map view, a legend names each kind of [Piece](../../mechanics/tactical-combat.md#pieces) and each [Starting area](../../mechanics/tactical-combat.md#combat-map) beside its colour.
 
 # Map view
 
@@ -55,11 +55,11 @@ A Piece is told from another by its shape and its colour alone, so the Map view 
 
 | What | Drawn as |
 | --- | --- |
-| Wall | A thin box 2.5 metres high along its [Boundary](../../mechanics/tactical-combat.md#combat-map). |
+| Wall | A thin box 2.5 metres high along its [Edge](../../mechanics/tactical-combat.md#combat-map). |
 | [Wall with window](../../mechanics/tactical-combat.md#pieces) | A [Wall](../../mechanics/tactical-combat.md#pieces) with an opening through it from 1 metre to 2 metres above the floor. |
 | Door | A panel 2 metres high in Accent, between two posts and under a lintel that reach the height of a Wall. |
 | Doorway | The posts and the lintel of a [Door](../../mechanics/tactical-combat.md#pieces), with nothing between them. |
-| Half-wall | A thin box 1 metre high along its Boundary. |
+| Half-wall | A thin box 1 metre high along its Edge. |
 | Sandbags | A block 1 metre high that fills its Tile. |
 | Starting area | A tint on the floor of its Tiles: one colour for the Agents' side and another for the [Enemies' side](../../mechanics/combat.md#combatant-condition-in-a-combat). |
 
@@ -73,7 +73,7 @@ The camera never distorts the ground: it draws without perspective, so that a Ti
 
 ## Walls cut down
 
-A wall of a building hides the floor behind it from a camera that looks down at a slant, and the floor inside a building is what the Game designer needs to read. A Tile is indoors when every way from it to the rim of the Combat map crosses a Wall, a Wall with window, a Door, or a [Doorway](../../mechanics/tactical-combat.md#pieces). While "Cut walls" is checked, each of those four is drawn cut down to a stub 0.3 metres high while the Tile on its side away from the camera is indoors, and follows the camera as it turns. A [Half-wall](../../mechanics/tactical-combat.md#pieces) and [Sandbags](../../mechanics/tactical-combat.md#pieces) are never cut down.
+A wall of a building hides the floor behind it from a camera that looks down at a slant, and the floor inside a building is what the Game designer needs to read. A Tile is indoors when every way from it to the rim of the Combat map crosses a Wall, a Wall with window, a Door, or a [Doorway](../../mechanics/tactical-combat.md#pieces). While walls are cut down, each of those four is drawn cut down to a stub 0.3 metres high while the Tile on its side away from the camera is indoors, and follows the camera as it turns. A [Half-wall](../../mechanics/tactical-combat.md#pieces) and [Sandbags](../../mechanics/tactical-combat.md#pieces) are never cut down.
 
 # TODOs
 

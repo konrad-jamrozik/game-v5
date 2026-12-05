@@ -120,7 +120,8 @@ const DOCUMENT_DESCRIBING_PHRASES =
 const GENERIC_TOPIC_HEADINGS = /^(?:Concepts and contract|Concepts|Contract|Requirements|Details|Specification)$/i
 const REMOVED_HEADINGS =
   /^(?:Terms|Terminology|Vocabulary|Background references?|Downstream ownership(?: \(informative\))?|Source basis)(?: \(informative\))?$/i
-const PROHIBITED_RELATIONSHIP_TERMS = /\b(?:source|target|upstream|downstream|dependee|inbound|outbound|edge|node)\b/i
+// "edge" is left out: a Glossary of the game defines the Edge of a Tile, and no specification names a Reference so.
+const PROHIBITED_RELATIONSHIP_TERMS = /\b(?:source|target|upstream|downstream|dependee|inbound|outbound|node)\b/i
 
 interface Metadata {
   readonly values: ReadonlyMap<string, string>
