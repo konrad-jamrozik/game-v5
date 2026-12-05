@@ -186,7 +186,7 @@ The Combat replay as the game draws it:
 
 ![Combat replay Screenshot](../../../../images/screens/combat-replay.png)
 
-_Captured on 2026-12-05 06:34 UTC._
+_Captured on 2026-12-05 13:18 UTC._
 
 # TODOs
 
