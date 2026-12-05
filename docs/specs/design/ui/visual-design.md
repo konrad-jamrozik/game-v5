@@ -265,6 +265,8 @@ Tables carry most of the game's data, so they are dense but aligned.
 
 A header row uses the Label style over a Border rule; body rows are separated by Raised dividers. Columns that hold numbers use the Figure style and are right-aligned, their header included. Row actions are [buttons](#buttons) in the last column. Text that encodes a state uses the colour of that state, e.g. Positive for a won Mission, and Text muted for an idle Agent.
 
+A right-click on a table never opens the browser's menu, which offers nothing for the game's data: it does what the table gives it, e.g. equipping the Item last chosen from a [Weapon or Armor cell](screens/agents-view.md#equipment-picker), and otherwise nothing.
+
 Every table keeps its header row in view: while its rows scroll, whether the table scrolls on its own or with its view, the header row stays at the top of what is shown, so that the Player always reads which column is which.
 
 A table keeps its columns still, so that the Player's eye finds a value where it was a moment ago: each column has a fixed width set by the table's design, and neither what the rows hold nor the width of the screen changes it, e.g. an Assignment that gains the [In transit icon](#icons) or a filter that hides rows moves and resizes no column. The columns sit side by side from the table's left edge and none stretches, so that every value stays close to the rest of its row and the spare width of a wide table lies to the right of its last column, unless its view centres it, e.g. the [Agent table](screens/agents-view.md#agent-table).
