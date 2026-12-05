@@ -58,19 +58,3 @@ Open questions for the specification:
 - How it interacts with the Basic Autopilot AI, which already farms Won rungs to lower Panic, and with Operation level spacing, which already keeps level 5 operations 20 Turns apart.
 
 Finished when Factions specifies the mechanic with its GDR values, the Implementation follows it, and an Autopilot Lab run shows whether existential defeats near Turn 150 fall.
-
-# Build the rest of Combat simulator V2
-
-- Added: 2026-12-04 21:21 PST
-- T3 thread: Tactical Grid Combat Simulator V2
-- T3 thread ID: `b599fb59-dc4a-4954-86a9-b1a6c5f4b3c7`
-
-Build the remaining phases of the "Combat Simulator V2 Plan", <https://claude.ai/artifact/RGRbJdKXSGMRcaBJKKToBd>. Its first four phases are done: Tactical Combat specifies the Combat map, how Combatants move, turn, see, and shoot on it, and how a Tactical combat ends, the Combat simulator V2 shows a Combat map in three dimensions, plays a Tactical combat on it by hand, and plays it back, and the Combat Map Editor draws one. The plan calls Tactical combat "Combat V2" and an Edge an "edge".
-
-The remaining phase of the plan's first part is one run of the `apply` skill: the AI that plays either side, previews a plan for one Agent, or plays the whole Tactical combat.
-
-The plan's second part stays set aside until the Game designer asks for it, e.g. crouching, reaction fire, and hidden positions.
-
-Before the phase, the Game designer reviews the plan's "Decisions to review for the first version" that the phase relies on, e.g. that a step turns the Combatant at no cost, and each new term is defined in a Glossary before it is used.
-
-Finished when the phase is specified and built, or the Game designer drops it.
