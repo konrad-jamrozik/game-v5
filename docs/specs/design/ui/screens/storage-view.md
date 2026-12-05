@@ -14,6 +14,10 @@ The Storage View is where the Player manages the agency's gear in one place: wha
 
 Finding new gear is part of what the Player discovers, as finding new [Compendium](../../mechanics/compendium.md) articles is, so the Storage View shows an Item only once it is [Unlocked](../../mechanics/equipment.md#unlocked-items) or owned, and nothing says which interrogation would unlock one.
 
+# Equip button
+
+Trading and equipping go hand in hand, so a neutral Equip button at the right end of the title row, before the [Back control](../gui.md#glossary), opens the [Equip table](agents-view.md#equip-table) of the [Agents View](agents-view.md) as a [Follow](campaign-screen.md#view-trail). The Player puts what was just bought on the Agents and returns with the Back control, "‹ [Storage](../../mechanics/equipment.md#glossary)"; the Equip table's Storage button leads back the same way.
+
 # Totals
 
 The header ends with what all the gear is worth, so that the totals cost the table below no height: the [Sale value](../../mechanics/equipment.md#glossary) of everything the agency owns, and of what is in [Storage](../../mechanics/equipment.md#storage), i.e. what selling all of it without taking anything off an [Agent](../../mechanics/domain-model.md#agency-and-agents) would bring, e.g. "Owned worth 157.50 · Available worth 102.50", each with two decimals when it is not whole.
