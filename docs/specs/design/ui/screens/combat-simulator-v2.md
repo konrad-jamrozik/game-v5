@@ -45,6 +45,8 @@ The Combat simulator V2 gives the screen to the Map view, under one row of contr
 
 Under the row, at the left side of the Map view, a legend names each kind of [Piece](../../mechanics/tactical-combat.md#pieces) and each [Starting area](../../mechanics/tactical-combat.md#combat-map) beside its colour.
 
+[Combat Map Editor](combat-map-editor.md) states what drawing a Combat map adds to the row and to the select.
+
 # Map view
 
 The Map view shows the whole Combat map as a model seen from outside, so that the Game designer reads its rooms, its openings, and its cover at a glance. It is drawn by the graphics hardware. Where the browser offers no WebGL 2, the message "The Map view needs WebGL 2, which this browser does not offer." stands in its place, and the rest of the screen works.
@@ -67,7 +69,7 @@ A Piece is told from another by its shape and its colour alone, so the Map view 
 
 The camera never distorts the ground: it draws without perspective, so that a Tile has the same size wherever it lies and distances compare across the Combat map. In the opening view it looks at the centre of the Combat map from the south-east, down along the diagonal of a cube, i.e. the isometric angle, zoomed so that the whole Combat map is in view.
 
-- **Turn:** dragging with the primary mouse button turns the camera around the vertical line through the point it looks at, and never changes how steeply it looks down. The Q key and the E key turn it by 45° to the left and to the right.
+- **Turn:** dragging with the primary mouse button, or with the middle one, turns the camera around the vertical line through the point it looks at, and never changes how steeply it looks down. The Q key and the E key turn it by 45° to the left and to the right.
 - **Zoom:** the mouse wheel zooms in and out, between the whole Combat map in view and 6 Tiles across the height of the Map view.
 - **Move:** dragging with the secondary mouse button moves the point the camera looks at over the floor, and never past the rim of the Combat map.
 
@@ -77,6 +79,5 @@ A wall of a building hides the floor behind it from a camera that looks down at 
 
 # TODOs
 
-- TODO (later): The map editor.
 - TODO (later): Combatants on the Map view, and the controls that act for them.
 - TODO (later): A [Screenshot](../visual-design.md#glossary) of the Combat simulator V2.

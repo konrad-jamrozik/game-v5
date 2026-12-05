@@ -65,14 +65,13 @@ Finished when Factions specifies the mechanic with its GDR values, the Implement
 - T3 thread: Tactical Grid Combat Simulator V2
 - T3 thread ID: `b599fb59-dc4a-4954-86a9-b1a6c5f4b3c7`
 
-Build the remaining phases of the "Combat Simulator V2 Plan", <https://claude.ai/artifact/RGRbJdKXSGMRcaBJKKToBd>. Its first phase is done: Tactical Combat specifies the Combat map, and the Combat simulator V2 shows one in three dimensions. The plan calls Tactical combat "Combat V2" and an Edge an "edge".
+Build the remaining phases of the "Combat Simulator V2 Plan", <https://claude.ai/artifact/RGRbJdKXSGMRcaBJKKToBd>. Its first two phases are done: Tactical Combat specifies the Combat map, the Combat simulator V2 shows one in three dimensions, and the Combat Map Editor draws one. The plan calls Tactical combat "Combat V2" and an Edge an "edge".
 
 Each remaining phase of the plan's first part is one run of the `apply` skill, in this order:
 
-1. The map editor: brushes for Edge pieces, Tile objects, and Starting areas, a room tool, undo, the checks of a valid Combat map shown on the map, saving in the browser, and export and import as text.
-2. Time Units, moving, and turning: Combatants on the Combat map; a Move costs 4 Time Units for a Tile and 5.7 for a diagonal step, a Turn costs 1 for each 45°, and Time Units are tracked to one decimal; lines of sight, cover by the side of a Tile, and the cone a Combatant looks into.
-3. Shots, with both sides played by hand: the Standard shot and the Aimed shot, each costing a share of the Combatant's maximum Time Units, the Hit chance, damage, how a Tactical combat ends, and its replay.
-4. The AI that plays either side, previews a plan for one Agent, or plays the whole Tactical combat.
+1. Time Units, moving, and turning: Combatants on the Combat map; a Move costs 4 Time Units for a Tile and 5.7 for a diagonal step, a Turn costs 1 for each 45°, and Time Units are tracked to one decimal; lines of sight, cover by the side of a Tile, and the cone a Combatant looks into.
+2. Shots, with both sides played by hand: the Standard shot and the Aimed shot, each costing a share of the Combatant's maximum Time Units, the Hit chance, damage, how a Tactical combat ends, and its replay.
+3. The AI that plays either side, previews a plan for one Agent, or plays the whole Tactical combat.
 
 The plan's second part stays set aside until the Game designer asks for it, e.g. crouching, reaction fire, and hidden positions.
 

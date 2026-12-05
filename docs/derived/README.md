@@ -17,7 +17,7 @@ These informative views are derived from the registered Markdown specifications.
 | Design             | Foundation        | 17             |
 | Design             | Mechanics         | 14             |
 | Design             | Content           | 1              |
-| Design             | UI                | 22             |
+| Design             | UI                | 23             |
 | Design             | Autopilot AIs     | 3              |
 | Implementation     | Mandatory         | 5              |
 | Implementation     | Guidance          | 6              |
@@ -107,6 +107,7 @@ These informative views are derived from the registered Markdown specifications.
 | GUI | [Graphical User Interface](../specs/design/ui/gui.md) | Which screens the graphical user interface has, the progress indicators that several of them show, the warnings it gives, its developer tools, how it names an Agent, an Enemy, and a Mission site, and the Ranks of Agents. |
 | HVIEW | [History View](../specs/design/ui/screens/history-view.md) | What the History View of the Campaign screen shows and in which order: its columns, the events of each Turn with the links from its Missions to their Mission sites, and the list of each Turn's Player actions. |
 | LVIEW | [Leads View](../specs/design/ui/screens/leads-view.md) | What the Leads View of the Campaign screen shows, how its panes are arranged, and how it starts and staffs Investigations. |
+| MAPED | [Combat Map Editor](../specs/design/ui/screens/combat-map-editor.md) | The Map editor of the Combat simulator V2: its Brushes and Strokes, undo, the checks it shows, and the Custom Combat maps it makes, with the setting that keeps them and their export and import as text. |
 | MENU | [Main Menu](../specs/design/ui/screens/main-menu.md) | What the Main menu screen of the graphical user interface shows and how it is laid out. |
 | MUSIC | [Music](../specs/design/ui/music.md) | The music of the graphical user interface: the Soundtrack, how it is played, its settings, and the Music control. |
 | MVIEW | [Missions View](../specs/design/ui/screens/missions-view.md) | What the Missions View of the Campaign screen shows, how its panes are arranged, and how it deploys Agents. |
