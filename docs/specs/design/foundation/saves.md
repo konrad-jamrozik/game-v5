@@ -12,7 +12,7 @@
 
 A [Campaign](core-concepts.md#campaign-and-session) outlives the [Session](core-concepts.md#campaign-and-session) it is played in only through its [Campaign saves](engine-contract.md#persisted-data). A Campaign save is a persisted copy of one Campaign's [Campaign state](core-concepts.md#campaign-and-session), with its [Timeline](engine-contract.md#persisted-data) and its [Current world state](engine-contract.md#player-actions-and-turns), as the [Engine Contract](engine-contract.md) defines it. Loading it lets play continue exactly as if it had never stopped.
 
-Campaign saves come from two sources. The [Session controller](engine-contract.md#principals-and-access) saves on request; saving at a World state that one of its Campaign saves of that Campaign already holds replaces that Campaign save instead of adding another. The engine writes Autosaves by itself, so that play can resume even after the game stops unexpectedly, and so that undo can reach back across recent [Turns](engine-contract.md#player-actions-and-turns). Every Campaign save is bounded by the Save size limit, and a [Game build](core-concepts.md#game-build-and-content) may reject a Campaign save written by a different Game build. The Session controller deletes the Campaign saves it no longer wants, one at a time or a whole Campaign at once, e.g. those that a different Game build wrote and that can no longer be loaded.
+Campaign saves come from two sources. The [Session controller](engine-contract.md#principals-and-access) saves on request; saving at a World state that one of its Campaign saves of that Campaign already holds replaces that Campaign save instead of adding another. The engine writes Autosaves by itself, so that play can resume even after the game stops unexpectedly, and so that undo can reach back across recent [Turns](engine-contract.md#player-actions-and-turns). Every Campaign save is bounded by the Save size limit, and a [Game build](core-concepts.md#game-build-and-content) loads a Campaign save written by a different Game build only when both have the same Save format, so that a change to the game that leaves Campaign saves readable keeps a Campaign playable. The Session controller deletes the Campaign saves it no longer wants, one at a time or a whole Campaign at once, e.g. those of another Save format, which can no longer be loaded.
 
 # Glossary
 
@@ -48,6 +48,7 @@ The bounds on Campaign saves.
 | Save size limit | The maximum size of one Campaign save, fixed by the [Game build](core-concepts.md#game-build-and-content). |
 | Autosave limit | The number of Turns whose Turn-end Autosave is kept for one Campaign. It is a setting in [Global configuration](engine-contract.md#persisted-data). |
 | Autopilot Autosave limit | The number of Turns whose Autopilot Autosave is kept for one Campaign. It is a setting in Global configuration. |
+| Save format | A whole number, fixed by the Game build, that names how the Game build writes and reads Campaign saves and so bounds which Game builds [load](#game-build-compatibility) a Campaign save. Every Campaign save records the Save format of the Game build that wrote it. |
 
 # Campaign save contents
 
@@ -108,7 +109,7 @@ One further Autosave, and the removal of the Autosaves of abandoned play, belong
 - the Turn its saved World state belongs to;
 - the number of Player actions that lead from the start of that Turn to its saved World state, not counting Advance turn or any action that was undone; e.g., 0 when no Player action has been committed in that Turn yet;
 - the time it was last written, so that a user interface can tell which Campaign save is the most recent;
-- whether the Game build [rejects](#game-build-compatibility) it as written by a different Game build, judged from the Game build that wrote it without reading its saved World state.
+- whether the Game build [rejects](#game-build-compatibility) it, judged from its Save format without reading its saved World state.
 
 Listing does not otherwise verify that a Campaign save can be loaded: a listed Campaign save that the Game build does not reject may still fail to load.
 
@@ -134,4 +135,6 @@ Writing a Campaign save that would exceed the Save size limit fails. No part of 
 
 # Game build compatibility
 
-Backward compatibility and migration of Campaign saves across Game builds are not required. A Game build may reject a Campaign save written by a different Game build, and a load of a rejected Campaign save fails.
+A Game build loads a Campaign save whose Save format is its own, whichever Game build wrote it, so that the player keeps playing a Campaign across Game builds that change the game without changing how Campaign saves are read, e.g. one that changes only a screen. A Game build rejects a Campaign save of any other Save format, and a load of a rejected Campaign save fails; migration of Campaign saves between Save formats is not required.
+
+A Game build has a new Save format whenever loading a Campaign save of the previous one would not give the World state that was saved, e.g. because the Campaign state gains a Property or a Player action that the saved [Timeline](engine-contract.md#persisted-data) holds would change a World state differently. A check of the Implementation enforces this: it loads a Campaign save that a Game build of the current Save format wrote and fails when the World state it gives differs from the saved one, so that no Game build that would mis-load a Campaign save of its Save format is published. A change of a rule that only later Player actions and Turns apply needs no new Save format: the loaded Campaign continues under the changed rule.
