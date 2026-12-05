@@ -55,7 +55,7 @@ Five row filters, each with its count, need no Label, because their names say wh
 
 At the top of the column of controls, two checkboxes, one above the other, hide more Agents from the table that the row filter shows, so that the Player can keep in view only the Agents ready for work:
 
-- **Hide exhausted:** hides every Agent too exhausted to start work, i.e. every Agent whose [exhaustion](../../mechanics/agents-spec.md#combatant-attributes) is above `exhaustion_work_start_max` of [AgentParameters](../../mechanics/agents-spec.md#agentparameters), so that it is not [Fit to start work](../../mechanics/agents-spec.md#start-work-gate) whatever its health.
+- **Hide exhausted:** hides every Agent too exhausted to start work, i.e. every Agent whose [exhaustion](../../mechanics/agents-spec.md#combatant-attributes) is above `exhaustion_work_start_max` of [AgentParameters](../../mechanics/agents-spec.md#agentparameters), so that it is not [Fit to start work](../../mechanics/agents-spec.md#start-work-gate) whatever its health. Its short label leaves that rule unsaid, so its tooltip states it with the value, e.g. "Hides every Agent whose exhaustion is above 30, i.e. too exhausted to start work".
 - **Hide recovering:** hides every Agent whose Assignment is [Recovery](../../mechanics/agents-spec.md#assignments), whether it is [Recovering](../../mechanics/agents-spec.md#agent-statuses) or [In transit](../../mechanics/domain-model.md#agency-and-agents).
 
 Both are unchecked whenever the Agents View opens. They change no count of the row filters.
