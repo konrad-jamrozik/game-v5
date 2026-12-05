@@ -23,9 +23,9 @@ The Agents View is where the Player manages the roster: who serves, what each [A
 
 The header shows how many places are still free under the caps, so that the Player sees how much room is left to hire, to train, and to contract:
 
-1. **Agent places free:** the [Agent cap](../../mechanics/domain-model.md#agency-and-agents) minus the number of [Serving](../../mechanics/agents-spec.md#agent-statuses) Agents, against the Agent cap.
-2. **Training places free:** the [Training cap](../../mechanics/economy-and-upgrades.md#glossary) minus the number of Agents counted against it, against the Training cap.
-3. **Contracting places free:** the [Contracting cap](../../mechanics/economy-and-upgrades.md#glossary) minus the number of Agents counted against it, against the Contracting cap. It is shown only while the Contracting cap is at least 1.
+1. **Agent spots:** the [Agent cap](../../mechanics/domain-model.md#agency-and-agents) minus the number of [Serving](../../mechanics/agents-spec.md#agent-statuses) Agents, against the Agent cap.
+2. **Training spots:** the [Training cap](../../mechanics/economy-and-upgrades.md#glossary) minus the number of Agents counted against it, against the Training cap.
+3. **Contracting spots:** the [Contracting cap](../../mechanics/economy-and-upgrades.md#glossary) minus the number of Agents counted against it, against the Contracting cap. It is shown only while the Contracting cap is at least 1.
 
 Each has its [cap bar](../visual-design.md#cap-bars). A free count is never shown below 0, and the cap bar of a cap of 0 is an empty track.
 
@@ -45,11 +45,10 @@ The Agents View has two kinds of filter: one decides which Agents the table show
 
 ## Row filters
 
-Five row filters, each with its count, need no Label, because their names say what they filter: All, Fit, [Fully rested](../../mechanics/agents-spec.md#combatant-attributes), [In base](../../mechanics/agents-spec.md#agent-statuses), and [Away](../../mechanics/agents-spec.md#agent-statuses) stand in the title row after the places free. The Equip button and the Memorial button, which open the [Equip table](#equip-table) and the [Memorial](#memorial), stand in the [column of controls](#agent-table) at the right of the table, under the checkboxes. Each of the three groups, the row filters, Equip with Memorial, and the [checkboxes](#row-filters), stands on a [Control backdrop](../visual-design.md#colours), so that the [Background artwork](../visual-design.md#glossary) does not blur them. Exactly one row filter is on at a time, and All is on whenever the Agents View opens.
+Four row filters, each with its count, need no Label, because their names say what they filter: All, [Rested](../../mechanics/agents-spec.md#combatant-attributes), [In base](../../mechanics/agents-spec.md#agent-statuses), and [Away](../../mechanics/agents-spec.md#agent-statuses) stand in the title row after the spots. The Equip button and the Memorial button, which open the [Equip table](#equip-table) and the [Memorial](#memorial), stand in the [column of controls](#agent-table) at the right of the table, under the checkboxes. Each of the three groups, the row filters, Equip with Memorial, and the [checkboxes](#row-filters), stands on a [Control backdrop](../visual-design.md#colours), so that the [Background artwork](../visual-design.md#glossary) does not blur them. Exactly one row filter is on at a time, and All is on whenever the Agents View opens.
 
 - **All:** every Serving [Agent](../../mechanics/domain-model.md#agency-and-agents).
-- **Fit:** every Agent that [can take orders](../../mechanics/agents-spec.md#agents-that-can-take-orders) and is [Fit to start work](../../mechanics/agents-spec.md#assignments), i.e. every Agent the Player can give new work now.
-- **Fully rested:** every Agent Fully rested, i.e. whose [exhaustion](../../mechanics/agents-spec.md#combatant-attributes) is 0, so that the Player finds the Agents ready for the hardest work.
+- **Rested:** every Agent Rested, i.e. whose [exhaustion](../../mechanics/agents-spec.md#combatant-attributes) is 0, so that the Player finds the Agents ready for the hardest work.
 - **[In base](../../mechanics/agents-spec.md#agent-statuses):** every Agent In base.
 - **[Away](../../mechanics/agents-spec.md#agent-statuses):** every Agent Away.
 

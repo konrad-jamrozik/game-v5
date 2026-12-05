@@ -64,7 +64,7 @@ Whether a Combatant still takes part in a Combat, and how strong it and its side
 | Skill evenness factor | How much uneven skill lowers the Combat rating of an Agents' side: one less `rating_agent_skill_gini_penalty` times the [Gini coefficient](#combat-rating) of the effective skill of its Agents able to fight, from 0 to 1, and 1 for a side of one Agent. |  |
 | Team Combat rating adjustment | What the Combat rating of a side multiplies the sum of what its Combatants add by: the team size factor for an Enemies' side, and the team size factor times the skill evenness factor for an Agents' side. | Team CR adjustment |
 | Combat rating | How strong a Combatant or a side is in a Combat: the sum, over the Combatants of the side able to fight, of the effective skill of each times its rating factor and its exhaustion factor, times the Team Combat rating adjustment of the side, and [rounded down](#combat-rating). | Combat strength; combat power; effective Combat rating |
-| Rested Combat rating | The Combat rating a [Serving](agents-spec.md#agent-statuses) Agent [would have fully rested and unhurt](#rested-and-equipment-combat-ratings). | Max Combat rating |
+| Rested Combat rating | The Combat rating a [Serving](agents-spec.md#agent-statuses) Agent [would have if Rested and unhurt](#rested-and-equipment-combat-ratings). | Max Combat rating |
 | Equipment Combat rating | How much a Serving Agent's equipment [adds to its Combat rating](#rested-and-equipment-combat-ratings) above the issued kit; below 0 when it wears less. | Gear rating |
 
 ## Ammo
