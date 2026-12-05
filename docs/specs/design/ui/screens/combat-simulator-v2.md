@@ -99,7 +99,7 @@ While the Combat panel shows Placement or the Tactical rounds, the primary mouse
 
 ## Placement
 
-Placement is done by hand on the Map view, where the Starting areas are seen.
+Placement is done by hand on the Map view, where the Starting areas are seen. The Combat panel lists the Combatants and shows the selected one as it does in the Tactical rounds, and during Placement pressing the row of any Combatant selects it.
 
 - **Drag:** pressing the primary mouse button on a Combatant selects it, and dragging it to a Tile of the Starting area of its side on which no other Combatant stands makes the Place action there, with the Facing it has. Released anywhere else, it stays where it was.
 - **Rotate left, Rotate right:** two neutral buttons, which the Left arrow key and the Right arrow key press. Each makes the Place action for the selected Combatant where it stands, with the Facing 45° to the left or to the right of the one it has.
