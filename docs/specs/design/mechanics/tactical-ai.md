@@ -42,8 +42,8 @@ What makes the Combatants of one side fight together.
 | Tactician | What settles, for one side of a Tactical combat, how its Combatants go forward together: who goes, who stands ready meanwhile, and by which way. | Commander, naming the Tactician; squad leader |
 | Fire team | One of the two groups into which a Tactician divides the Combatants of its side. | Element; squad, naming a Fire team |
 | Bound | One move of a Fire team, in which each of its Combatants goes to a Tile and then keeps it. | Rush; leap; advance, naming a Bound |
-| Bounding | What a Fire team is, and each Combatant of it, from the start of its Bound until the other Fire team starts one. | Advancing; moving, naming Bounding |
-| Covering | What the other Fire team is meanwhile, and each Combatant of it: it keeps its Tile, with its weapon raised. | Overwatch, naming Covering; supporting |
+| Bounding | What a Fire team is from the start of its Bound until the other Fire team starts one, and each Combatant of it whose Stance is not Fall back. | Advancing; moving, naming Bounding |
+| Covering | What the other Fire team is meanwhile, and each Combatant of it whose Stance is not Fall back: it keeps its Tile, with its weapon raised. | Overwatch, naming Covering; supporting |
 | Pathfinder | The Combatant of a side by whose way forward Push forward draws every Combatant of that side. | Lead, naming the Pathfinder; leader; point man |
 | Sheltered Tile | A Tile on which a Combatant has cover against every opponent that would see it there, and against the nearest one. | Safe Tile; covered Tile |
 
@@ -109,16 +109,16 @@ A side that takes one way stays together, so one Combatant finds the way for all
 
 ## Bounds
 
-Far from the other side nobody needs to stand ready, so a side first goes forward together, each Combatant by its own decisions. A side starts to bound once one of its Combatants Able to fight stands at a distance of at most `bounding_distance` from an opponent, or on a Tile that has [Line of sight](tactical-combat.md#position-and-sight) to the Tile of an opponent, and it bounds from then until the Tactical combat ends.
+Far from the other side nobody needs to stand ready, so a side first goes forward together, each Combatant by its own decisions. A side starts to bound once one of its Combatants Able to fight stands at a distance of at most `bounding_distance` from an opponent, whether or not it sees it, and it bounds from then until the Tactical combat ends.
 
-While a side bounds, one of its Fire teams is Bounding and the other is Covering, and the two change places with every Bound:
+While a side bounds, one of its Fire teams is Bounding and the other is Covering, and the two change places with every Bound. A Combatant with the Stance Fall back takes no part in the Bounds: it has no Bound to make, it does not keep its Tile, and no Bound waits for it, so that it goes back at once and without a halt. For every other Combatant of the side:
 
-- **Start of a Bound:** each Combatant of the Fire team that starts it has its Bound to make, from the Tile on which it then stands, and a decision falls due for it at once. At the first Bound of a side a decision falls due at once for every Combatant of the side, so that those of the other Fire team stop where they are. The first Bound is that of the first Fire team, or of the second while no Combatant of the first is Able to fight.
-- **Bound to make:** a Combatant has its Bound to make until a decision has it keep the Tile it stands on, until a [Go to](tactical-combat.md#play) that a decision gave it ends on the Tile it names, or until an Order input gives it a Tactical order.
-- **Keeping its Tile:** a Combatant of a side that bounds, which has no Bound to make, has the Tile it stands on as its only Candidate Tile. So each Covering Combatant, and each Bounding one that has made its Bound, shoots from where it stands, or stands there with its weapon raised.
+- **Start of a Bound:** each such Combatant of the Fire team that starts it has its Bound to make, from the Tile on which it then stands, and a decision falls due for it at once. At the first Bound of a side a decision falls due at once for each such Combatant of the side, so that those of the other Fire team stop where they are. The first Bound is that of the first Fire team, or of the second while no Combatant of the first is Able to fight.
+- **Bound to make:** a Combatant has its Bound to make until a decision has it keep the Tile it stands on, until a [Go to](tactical-combat.md#play) that a decision gave it ends on the Tile it names, until an Order input gives it a Tactical order, or until it comes to have the Stance Fall back.
+- **Keeping its Tile:** such a Combatant of a side that bounds, which has no Bound to make, has the Tile it stands on as its only Candidate Tile. So each Covering Combatant, and each Bounding one that has made its Bound, shoots from where it stands, or stands there with its weapon raised.
 - **End of a Bound:** the other Fire team starts its Bound after the first Tick after which both of these hold: `bound_pause` has passed since the Bound started, and, of the Bounding Combatants for which the Tactical AI decides, none has its Bound to make and each has its weapon raised. While no Combatant of the other Fire team is Able to fight, the Bounding Fire team starts its next Bound instead.
 
-A Bound takes each Combatant where its Stance draws it: one with Push forward toward the other side, one with Fall back toward the Starting area of its side, and one with Hold position no further than its Stance lets it go.
+A Bound takes each Combatant where its Stance draws it: one with Push forward toward the other side, and one with Hold position no further than its Stance lets it go.
 
 E.g., with a `bound_pause` of 10, the first Fire team of a side starts a Bound at 40.0 Time Units. Its two Combatants reach their Tiles at 52.3 and at 61.0 and have their weapons raised at 55.1 and at 64.2, so the second Fire team starts its Bound at 64.2, and its Combatants go while the first two stand ready.
 
@@ -126,7 +126,7 @@ E.g., with a `bound_pause` of 10, the first Fire team of a side starts a Bound a
 
 A Bound ends in cover, and cover counts against those who shoot now and against the direction from which the other side comes. A Tile is a Sheltered Tile for a Combatant when it has [Half cover](tactical-combat.md#pieces) or [Full cover](tactical-combat.md#pieces) [against the Tile](tactical-combat.md#cover) of each of these opponents:
 
-- **Those that would see it:** each opponent whose Tile has Line of sight to the Tile.
+- **Those that would see it:** each opponent whose Tile has [Line of sight](tactical-combat.md#position-and-sight) to the Tile.
 - **The nearest:** each opponent at the least distance from the Tile, whether or not its Tile has Line of sight to it, so that a Tile which nobody sees yet still shields the Combatant from where an opponent is likeliest to appear.
 
 E.g., a Tile with [Sandbags](tactical-combat.md#pieces) on the Tile east of it and no other Piece beside it is a Sheltered Tile for a Combatant whose only opponent stands 10 columns further east. It is none once a second opponent has Line of sight to it from 3 Tiles straight south of it, against whose Tile it has no cover.
@@ -167,9 +167,12 @@ A Combatant weighs the Tile it stands on against the Tiles it could soon stand o
 - when its Stance is Fall back, the Tile belongs to the Starting area of its side where the Combatant stands on a Tile of that Starting area, and otherwise the [way left](#pull) from the Tile is less than the way left from the Tile the Combatant stands on;
 - when it has its [Bound to make](#bounds), the [way](#pull) to the Tile from the Tile on which the Combatant stood when that Bound started is at most `bound_time`, and, when its Stance is Push forward and the way left from the Tile it stands on is more than 0, the way left from the Tile is less than that.
 
-A Combatant that has its Bound to make goes from cover to cover: when at least one of those other Tiles is a [Sheltered Tile](#sheltered-tiles) for it, only the Sheltered Tiles among them are Candidate Tiles. A Combatant that [keeps its Tile](#bounds) has no Candidate Tile but the one it stands on. E.g., a Combatant with its Bound to make that reaches 30 Tiles nearer to where its Stance draws it, 4 of them Sheltered Tiles, weighs those 4 and the Tile it stands on. Where none of the 30 is a Sheltered Tile, it weighs all 30, so that open ground stops no side for good.
+A Combatant that has its Bound to make goes from cover to cover: when at least one of those other Tiles is a [Sheltered Tile](#sheltered-tiles) for it, only the Sheltered Tiles among them are Candidate Tiles. A Combatant that [keeps its Tile](#bounds) has no Candidate Tile but the one it stands on. E.g., a Combatant with the Stance Hold position and its Bound to make, for which these rules leave 20 other Tiles, 4 of them Sheltered Tiles, weighs those 4 and the Tile it stands on. Where none of the 20 is a Sheltered Tile, it weighs all 20, so that open ground stops no side for good.
 
-A Combatant with the Stance Fall back that stands outside the Starting area of its side has the Tile it stands on as a Candidate Tile only when it has no other, so that it goes back whatever lies on the way, and stays once it is there. E.g., such a Combatant with a way left of 40 Time Units weighs a Tile with a way left of 36 and not one with a way left of 44, however little Exposure that one has.
+Two kinds of Combatant go rather than weigh whether to: each has the Tile it stands on as a Candidate Tile only when it has no other.
+
+- **With Fall back:** a Combatant with the Stance Fall back that stands outside the Starting area of its side, so that it goes back whatever lies on the way, and stays once it is there. E.g., such a Combatant with a way left of 40 Time Units weighs a Tile with a way left of 36 and not one with a way left of 44, however little Exposure that one has.
+- **With Push forward:** a Combatant with the Stance Push forward that has its Bound to make and stands on a Tile from which the way left is more than 0, so that each of its Bounds takes it nearer until it would see an opponent in range. Without this a Bound, which is short, would seldom be worth its Travel, and a side would stop short of the other for good.
 
 The Tactical AI sends no Combatant straight back to where it came from. For each Combatant, no Path of these rules enters the Tile that its last Step left, from when that Step took effect until `rethink_time` later, or until its Stance changes if that is sooner. That holds for the Path to a Candidate Tile, so the Tile it left is no Candidate Tile, and for the Path of a Go to that a decision gave, which fails when no other Path leads to its Tile. This keeps two Combatants that come to see each other from both going back and out again without end. E.g., with a `rethink_time` of 20, a Combatant whose last Step took effect at 31.5 Time Units is sent over the Tile it left no sooner than at 51.5, unless its Stance changes before.
 
