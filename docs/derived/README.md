@@ -15,9 +15,9 @@ These informative views are derived from the registered Markdown specifications.
 | Governance         | Conventions       | 8              |
 | Governance         | Process           | 3              |
 | Design             | Foundation        | 17             |
-| Design             | Mechanics         | 13             |
+| Design             | Mechanics         | 14             |
 | Design             | Content           | 1              |
-| Design             | UI                | 21             |
+| Design             | UI                | 22             |
 | Design             | Autopilot AIs     | 3              |
 | Implementation     | Mandatory         | 5              |
 | Implementation     | Guidance          | 6              |
@@ -83,6 +83,7 @@ These informative views are derived from the registered Markdown specifications.
 | LEAD | [Leads and Progression](../specs/design/mechanics/leads-and-progression.md) | What a Lead GDR describes, Lead discovery, Lead availability, Lead status, the effect of completing a Lead, the Initiative operation level, and the Contracting cap growth that Initiative wins bring. |
 | MISSION | [Missions](../specs/design/mechanics/missions.md) | What a Mission site and a Mission have, Mission site creation, the Mission site and Mission lifecycles, the deployAgents action, Mission resolution, expiration, and the Consequences for the Campaign. |
 | RECOVER | [Agent Recovery](../specs/design/mechanics/agent-recovery.md) | Health recovery and exhaustion recovery of Agents, and the RecoveryParameters GDR. |
+| TCOMBAT | [Tactical Combat](../specs/design/mechanics/tactical-combat.md) | Tactical combat: the Combat map it is fought on, with its Tiles, Boundaries, Pieces, and Starting areas, and the CombatMap GDRs. |
 | TURN | [Turn Advancement](../specs/design/mechanics/turn-advancement.md) | The canonical order of Turn advancement steps, which values each step uses, and the Prologue. |
 
 ## Content
@@ -101,6 +102,7 @@ These informative views are derived from the registered Markdown specifications.
 | CRPLAY | [Combat Replay](../specs/design/ui/screens/combat-replay.md) | How the Combat replay opens from the Turn Report View and covers its screen, how it draws the Combatants and their attacks on the Battlefield, and how the Player steps and plays it. |
 | CSCR | [Campaign Screen](../specs/design/ui/screens/campaign-screen.md) | The regions of the Campaign screen of the graphical user interface, its Side panel, its Detail views and the View trail through them, its status bar values and controls, its Autopilot controls, the devastation its globe shows and its Globe devastation controls, and its keyboard shortcuts view. |
 | CSIM | [Combat Simulator](../specs/design/ui/screens/combat-simulator.md) | The Combat simulator screen of the graphical user interface: how it opens, how the Game designer sets up the two teams, and how the Combat it fights is shown. |
+| CSIM2 | [Combat Simulator V2](../specs/design/ui/screens/combat-simulator-v2.md) | The Combat simulator V2 screen of the graphical user interface: how it opens, and how its Map view draws a Combat map and is turned, zoomed, and moved. |
 | CVIEW | [Charts View](../specs/design/ui/screens/charts-view.md) | Which charts the Charts View of the Campaign screen shows, what each Agency chart and Faction chart counts, and in which order. |
 | GUI | [Graphical User Interface](../specs/design/ui/gui.md) | Which screens the graphical user interface has, the progress indicators that several of them show, the warnings it gives, its developer tools, how it names an Agent, an Enemy, and a Mission site, and the Ranks of Agents. |
 | HVIEW | [History View](../specs/design/ui/screens/history-view.md) | What the History View of the Campaign screen shows and in which order: its columns, the events of each Turn with the links from its Missions to their Mission sites, and the list of each Turn's Player actions. |

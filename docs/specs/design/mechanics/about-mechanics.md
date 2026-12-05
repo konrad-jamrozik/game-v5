@@ -44,6 +44,10 @@ Mechanics specifications own the player-facing game systems: their rules, transi
 
 [Combat](combat.md) answers _how does a Combat play out?_ A Combat is fully automatic, and its result is reproducible.
 
+## Tactical Combat
+
+[Tactical Combat](tactical-combat.md) answers _what ground is a clash fought on when position matters?_ It stands beside Combat, and no Mission is decided by it.
+
 ## Missions
 
 [Missions](missions.md) answers _what happens at a place where Enemies are present, and what follows from its result?_ Its subjects are the Mission site and the Mission that deploying Agents to it creates.

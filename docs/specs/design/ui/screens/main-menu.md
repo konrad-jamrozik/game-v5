@@ -42,6 +42,7 @@ The Main menu keeps in view only what the Player comes for: starting a Campaign,
 - Each Campaign save [listed](../../foundation/saves.md#listing-campaign-saves) for the Campaign is one row of the card: its name, its Turn and its number of [Player actions](../../foundation/engine-contract.md#player-actions-and-turns) in that Turn, e.g. T13 A5, and Load and Delete. Both are disabled on the row of a Campaign save that the Game build rejects, with "A different Game build wrote this Campaign save." as their tooltip, so that only Delete Campaign removes it.
 - The rows of a card are ordered by Turn, earliest first, and rows of one Turn by their number of Player actions, fewest first, so that the card reads in the order play reached each Campaign save. Rows equal in both are ordered by the time each was last written, earliest first, except that the Current Autosave comes after every other [Autosave](../../foundation/saves.md#autosave-kinds) equal to it in both, because it stands for where play is now, e.g. after a [Disengagement Autosave](../../foundation/saves.md#autosave-kinds) of that World state.
 - While the [Combat simulator](combat-simulator.md#glossary) shown setting is on, a neutral Combat simulator button stands in the Main menu's header and [opens the Combat simulator](combat-simulator.md#opening-the-combat-simulator).
+- After it stands a neutral [Combat simulator V2](combat-simulator-v2.md#glossary) button, [while it is shown](combat-simulator-v2.md#opening-the-combat-simulator-v2).
 
 # Screenshot
 

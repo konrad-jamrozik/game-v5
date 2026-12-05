@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1092" viewBox="0 0 1000 1092" role="img" aria-label="Specification layers from top to bottom. Mechanics, from its top layer to its bottom layer: Turn Advancement; Investigations; Leads and Progression; Missions; Compendium, Economy and Upgrades; Equipment; Agent Recovery, Combat; Agents, Factions, Panic and Endings; Domain Model. Foundation, from its top layer to its bottom layer: Configuration; Developer Access, History and Turn Report; Campaign Lifecycle, Timeline; Autopilot, Campaign Instances, Saves; Determinism and Randomness, Game Data Records, Player API; Campaign State, Conditions, Effect Lists, Numbers; Engine Contract; Core Concepts.">
-  <title>Specification layers from top to bottom. Mechanics, from its top layer to its bottom layer: Turn Advancement; Investigations; Leads and Progression; Missions; Compendium, Economy and Upgrades; Equipment; Agent Recovery, Combat; Agents, Factions, Panic and Endings; Domain Model. Foundation, from its top layer to its bottom layer: Configuration; Developer Access, History and Turn Report; Campaign Lifecycle, Timeline; Autopilot, Campaign Instances, Saves; Determinism and Randomness, Game Data Records, Player API; Campaign State, Conditions, Effect Lists, Numbers; Engine Contract; Core Concepts.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1092" viewBox="0 0 1000 1092" role="img" aria-label="Specification layers from top to bottom. Mechanics, from its top layer to its bottom layer: Turn Advancement; Investigations; Leads and Progression; Missions; Compendium, Economy and Upgrades; Equipment, Tactical Combat; Agent Recovery, Combat; Agents, Factions, Panic and Endings; Domain Model. Foundation, from its top layer to its bottom layer: Configuration; Developer Access, History and Turn Report; Campaign Lifecycle, Timeline; Autopilot, Campaign Instances, Saves; Determinism and Randomness, Game Data Records, Player API; Campaign State, Conditions, Effect Lists, Numbers; Engine Contract; Core Concepts.">
+  <title>Specification layers from top to bottom. Mechanics, from its top layer to its bottom layer: Turn Advancement; Investigations; Leads and Progression; Missions; Compendium, Economy and Upgrades; Equipment, Tactical Combat; Agent Recovery, Combat; Agents, Factions, Panic and Endings; Domain Model. Foundation, from its top layer to its bottom layer: Configuration; Developer Access, History and Turn Report; Campaign Lifecycle, Timeline; Autopilot, Campaign Instances, Saves; Determinism and Randomness, Game Data Records, Player API; Campaign State, Conditions, Effect Lists, Numbers; Engine Contract; Core Concepts.</title>
   <style>
     :root { --bg: #ffffff; --muted: #5b6676; --frame: #c3c9d4; --frame-fill: #f8f9fb;
       --r0-bg: #e9ebef; --r0-fg: #3d4452;
@@ -94,8 +94,10 @@
   <text class="chip-text ink-r12" x="555" y="309">Economy and Upgrades</text>
   <rect class="fill-r11" x="106.6" y="331" width="786.7" height="42" rx="7"/>
   <text class="row-label ink-r11" x="116.6" y="356">LAYER 4</text>
-  <rect class="chip stroke-r11" x="452.8" y="338" width="94.4" height="28" rx="14"/>
-  <text class="chip-text ink-r11" x="500" y="357">Equipment</text>
+  <rect class="chip stroke-r11" x="378.8" y="338" width="94.4" height="28" rx="14"/>
+  <text class="chip-text ink-r11" x="426" y="357">Equipment</text>
+  <rect class="chip stroke-r11" x="481.2" y="338" width="140" height="28" rx="14"/>
+  <text class="chip-text ink-r11" x="551.2" y="357">Tactical Combat</text>
   <rect class="fill-r10" x="106.6" y="379" width="786.7" height="42" rx="7"/>
   <text class="row-label ink-r10" x="116.6" y="404">LAYER 3</text>
   <rect class="chip stroke-r10" x="394" y="386" width="132.4" height="28" rx="14"/>

@@ -50,6 +50,7 @@ A Game build has the following Global configuration settings. The specification 
 | [Dev mode](engine-contract.md#principals-and-access) on, Reveal hidden content on | [Developer tools](../ui/gui.md#developer-tools) in Graphical User Interface |
 | [Combat simulator](../ui/screens/combat-simulator.md#glossary) shown | [Opening the Combat simulator](../ui/screens/combat-simulator.md#opening-the-combat-simulator) in Combat Simulator |
 | Combat simulator setup | [Teams](../ui/screens/combat-simulator.md#teams) in Combat Simulator |
+| [Combat simulator V2](../ui/screens/combat-simulator-v2.md#glossary) shown | [Opening the Combat simulator V2](../ui/screens/combat-simulator-v2.md#opening-the-combat-simulator-v2) in Combat Simulator V2 |
 | [Screen limit](../ui/visual-design.md#glossary) | [Screen limit](../ui/visual-design.md#screen-limit) in Visual Design |
 | [Side panel](../ui/gui.md#glossary) hidden | [Hiding the Side panel](../ui/screens/campaign-screen.md#hiding-the-side-panel) in Campaign Screen |
 | Globe devastation controls shown | [Globe devastation controls](../ui/screens/campaign-screen.md#globe-devastation-controls) in Campaign Screen |

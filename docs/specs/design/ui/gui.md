@@ -36,11 +36,12 @@ Its screens follow the life of a [Session](../foundation/core-concepts.md#campai
 
 # Screens
 
-The GUI has three screens, and each has its own specification in the `screens/` directory, which owns what the screen shows, how it is laid out, and how it is illustrated:
+The GUI has four screens, and each has its own specification in the `screens/` directory, which owns what the screen shows, how it is laid out, and how it is illustrated:
 
 - [Main Menu](screens/main-menu.md): the screen the GUI opens at, where no [Campaign](../foundation/core-concepts.md#campaign-and-session) is current yet.
 - [Campaign Screen](screens/campaign-screen.md): the screen for playing the current Campaign. Its parts with a specification of their own are the [Situation Panel](screens/situation-panel.md), the [Turn Summary](screens/turn-summary.md) dialog, and one specification for each Detail view: the [Missions View](screens/missions-view.md), [Leads View](screens/leads-view.md), [Agents View](screens/agents-view.md), [Storage View](screens/storage-view.md), [Upgrades View](screens/upgrades-view.md), [Turn Report View](screens/turn-report-view.md), [History View](screens/history-view.md), [Charts View](screens/charts-view.md), and [Compendium View](screens/compendium-view.md), and the [Combat Replay](screens/combat-replay.md) of the Turn Report View.
 - [Combat Simulator](screens/combat-simulator.md): the screen, hidden until the Game designer asks for it, on which two teams of the Game designer's choosing fight a [Combat](../mechanics/domain-model.md#combat) that the Combat Replay shows.
+- [Combat Simulator V2](screens/combat-simulator-v2.md): the screen, hidden until the Game designer asks for it in the developer tools, that shows a [Combat map](../mechanics/tactical-combat.md#combat-map) in three dimensions.
 
 # Settings panel
 
@@ -66,7 +67,7 @@ So that the Player can see the game as on opening it for the first time, the exp
 
 # Developer tools
 
-The developer tools are for the Game designer and for testing, not for playing the game, so [Dev mode](../foundation/engine-contract.md#principals-and-access) gates all of them, and the Game designer who uses them sets them up once rather than in every [Session](../foundation/core-concepts.md#campaign-and-session) or [Campaign](../foundation/core-concepts.md#campaign-and-session). They hold what acts on the [Current campaign](../foundation/core-concepts.md#campaign-and-session) or on what the Campaign screen shows of it, e.g. Reveal hidden content, the [Player cheat actions](../foundation/developer-access.md#player-cheat-actions), and the "Show Globe devastation controls" checkbox. Two [Global configuration](../foundation/configuration.md#global-configuration) settings keep Dev mode and Reveal hidden content:
+The developer tools are for the Game designer and for testing, not for playing the game, so [Dev mode](../foundation/engine-contract.md#principals-and-access) gates all of them, and the Game designer who uses them sets them up once rather than in every [Session](../foundation/core-concepts.md#campaign-and-session) or [Campaign](../foundation/core-concepts.md#campaign-and-session). They hold what acts on the [Current campaign](../foundation/core-concepts.md#campaign-and-session) or on what the Campaign screen shows of it, e.g. Reveal hidden content, the [Player cheat actions](../foundation/developer-access.md#player-cheat-actions), and the "Show Globe devastation controls" checkbox, and the one checkbox that shows an unfinished screen, ["Show Combat simulator V2 on the Main menu"](screens/combat-simulator-v2.md#opening-the-combat-simulator-v2). Two [Global configuration](../foundation/configuration.md#global-configuration) settings keep Dev mode and Reveal hidden content:
 
 | Setting | Permitted values | Game build default | Set by |
 | --- | --- | --- | --- |
