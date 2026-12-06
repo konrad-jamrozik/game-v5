@@ -66,7 +66,8 @@ The number that compares Candidate Tiles, and what it is made of.
 | Risk | What the Exposure of a Candidate Tile takes from its Tile score: Caution × Exposure. | Weighted Exposure; felt Exposure |
 | Travel | What getting to a Candidate Tile takes from its Tile score. | Path cost |
 | Pull | What a Candidate Tile gains for lying nearer to what the Task of the Combatant draws it toward. | Attraction |
-| Spacing | What a Candidate Tile loses for each Combatant of the same side beside it. | Crowding |
+| Spacing | What a Candidate Tile loses for each Combatant of the same side near it. | Crowding |
+| Shelter | What a Candidate Tile gains for the cover it has against the opponents. | Cover bonus |
 
 # Combatants the Tactical AI decides for
 
@@ -106,8 +107,8 @@ The Task of a Combatant decides three things:
 | Task | [Candidate Tiles](#candidate-tiles) | [Pull](#pull) | Task factor of [Caution](#caution) |
 | --- | --- | --- | --- |
 | Advancing | Every Tile it reaches | Toward where it would see an opponent in range | `advance_caution` |
-| Bounding | Those of its move of the Bound, and once it has made that move the Tile it stands on | Toward where it would see an opponent in range | `advance_caution` |
-| Overwatching | The Tile it stands on | Toward where it would see an opponent in range | `advance_caution` |
+| Bounding | Those of its move of the Bound, and once it has made that move the Tile it stands on and cover within reach | Toward where it would see an opponent in range | `advance_caution` |
+| Overwatching | The Tile it stands on and cover within reach | Toward where it would see an opponent in range | `advance_caution` |
 | Holding | Those near where it came to have the Task | None | `hold_position_caution` |
 | Falling back | Those that take it nearer to the Starting area of its side | Toward the Starting area of its side | `fall_back_caution` |
 
@@ -131,7 +132,7 @@ While a side is in Bounding overwatch, one of its Fire teams makes a Bound while
 
 - **Start of a Bound:** when a Fire team starts its Bound, each Bounding Combatant of it has not made its move of the Bound, which starts from the Tile on which it then stands, and a decision falls due for it at once. A Combatant that comes to be Bounding while the Bound runs has made its move of that Bound. When a side starts Bounding overwatch, a decision falls due at once for each Overwatching Combatant of it too, so that it stops where it is. The first Fire team makes the first Bound, or the second while no Combatant of the first is Able to fight.
 - **Move of the Bound:** a Bounding Combatant has made its move of the Bound once a decision has it keep the Tile it stands on, once a [Go to](tactical-combat.md#play) that a decision gave it ends on the Tile it names, or once an Order input gives it a Tactical order.
-- **Keeping its Tile:** an Overwatching Combatant, and a Bounding one that has made its move of the Bound, has the Tile it stands on as its only Candidate Tile, until the Bound ends. So it shoots from where it stands, or stands there with its weapon raised.
+- **Keeping its Tile:** an Overwatching Combatant, and a Bounding one that has made its move of the Bound, keeps the Tile it stands on until the Bound ends, so it shoots from where it stands, or stands there with its weapon raised. It has no other Candidate Tile, with one exception, so that nobody waits out a Bound in the open beside cover: while the Tile it stands on is no [Sheltered Tile](#sheltered-tiles) for it, the Sheltered Tiles to which a [Path](tactical-combat.md#position-and-sight) of a time of at most `shelter_reach` leads are Candidate Tiles too, and it goes to one only where the Tile score says so.
 - **End of a Bound:** the Bound ends, and the other Fire team starts its Bound, so that the Fire teams swap Tasks, after the first Tick after which both of these hold: `bound_pause` has passed since the Bound started, and, of the Bounding Combatants for which the Tactical AI decides, each has made its move of the Bound and has its weapon raised. While no Combatant of the other Fire team is Able to fight, the same Fire team starts its next Bound instead.
 
 E.g., with a `bound_pause` of 10, the first Fire team of a side starts its Bound at 40.0 Time Units. Its two Combatants reach their Tiles at 52.3 and at 61.0 and have their weapons raised at 55.1 and at 64.2, so the Bound ends at 64.2 and the second Fire team starts its Bound: its Combatants are now Bounding, and the first two are Overwatching.
@@ -143,7 +144,7 @@ A Bounding Combatant stops in cover, and cover counts against those who shoot no
 - **Those that would see it:** each opponent whose Tile has [Line of sight](tactical-combat.md#position-and-sight) to the Tile.
 - **The nearest:** each opponent at the least distance from the Tile, whether or not its Tile has Line of sight to it, so that a Tile which nobody sees yet still shields the Combatant from where an opponent is likeliest to appear.
 
-E.g., a Tile with [Sandbags](tactical-combat.md#pieces) on the Tile east of it and no other Piece beside it is a Sheltered Tile for a Combatant whose only opponent stands 10 columns further east. It is none once a second opponent has Line of sight to it from 3 Tiles straight south of it, against whose Tile it has no cover.
+Cover is counted for a Tile by its own sides, so only a [Piece](tactical-combat.md#pieces) beside a Tile shelters it, and a Combatant must stand next to cover to have it. E.g., a Tile with [Sandbags](tactical-combat.md#pieces) on the Tile east of it and no other Piece beside it is a Sheltered Tile for a Combatant whose only opponent stands 10 columns further east. It is none once a second opponent has Line of sight to it from 3 Tiles straight south of it, against whose Tile it has no cover.
 
 # Decisions
 
@@ -166,10 +167,10 @@ Two Combatants of a side that decided by the same state would set off for the sa
 Where a Combatant should stand has many sides: what it could hit from there, what could hit it, how long it takes to get there, and where its Task sends it. The Tile score puts them into one number, so that they are weighed against each other. It is formed for a Combatant and one of its Candidate Tiles, from terms that are each a [Decimal quantity](../foundation/numbers.md#glossary), and it is [evaluated exactly](../foundation/numbers.md#exact-evaluation) and rounded once:
 
 ```text
-Tile score = Round down to hundredths(Offence − Caution × Exposure − Travel + Pull − Spacing)
+Tile score = Round down to hundredths(Offence − Caution × Exposure − Travel + Pull − Spacing + Shelter)
 ```
 
-E.g., an Offence of 1.10, a Caution of 1.2, an Exposure of 0.33, a Travel of 0.12, a Pull of 0.30, and a Spacing of 0.06 give Round down to hundredths(1.10 − 0.396 − 0.12 + 0.30 − 0.06) = 0.82.
+E.g., an Offence of 1.10, a Caution of 1.2, an Exposure of 0.33, a Travel of 0.12, a Pull of 0.30, a Spacing of 0.06, and a Shelter of 0 give Round down to hundredths(1.10 − 0.396 − 0.12 + 0.30 − 0.06 + 0) = 0.82.
 
 ## Candidate Tiles
 
@@ -264,7 +265,25 @@ E.g., the Pathfinder of a side, whose Standard shot has a `range` of 20, stands 
 
 ## Spacing
 
-A side that crowds together blocks its own way, so each Combatant keeps some room. The Spacing of a Candidate Tile is `spacing_penalty` for each of the others of its side that stands on one of the eight Tiles around the Candidate Tile, or has a Go to that names one of them.
+A side that crowds together blocks its own way and is shot at together, so each Combatant keeps room to the others, and a side spreads out to its sides as it goes. Each of the others of its side that is Able to fight takes from a Candidate Tile the more the nearer it is:
+
+```text
+Spacing = Round down to hundredths(Σ over each of the others of (spacing_penalty × max(0, 1 − (distance − 1) / spacing_distance)))
+```
+
+The distance is the [distance](tactical-combat.md#hit-chance-of-a-shot) from the Candidate Tile to the Tile on which that Combatant stands, or to the Tile that its Go to names when that is less, and it counts as 1 where it is 0.
+
+E.g., with a `spacing_penalty` of 0.3 and a `spacing_distance` of 4, one of the others on a Tile beside the Candidate Tile takes 0.3 from it, a second one 3 Tiles away takes 0.3 × (1 − 2 / 4) = 0.15, and a third one 5 Tiles away takes nothing, so its Spacing is 0.45.
+
+## Shelter
+
+A Combatant that shoots from the open is shot more easily than it shoots, and what Exposure tells of cover is small at a long distance, where every shot is unlikely. So cover counts by itself, and a Combatant goes to stand next to cover before it stands and shoots. The Shelter of a Candidate Tile is the share of the opponents that count for a [Sheltered Tile](#sheltered-tiles), i.e. those that would see it and the nearest, against whose Tile it has Half cover or Full cover:
+
+```text
+Shelter = Round down to hundredths(shelter_bonus × opponents it has cover against / opponents that count)
+```
+
+So a Sheltered Tile has a Shelter of `shelter_bonus`. E.g., with a `shelter_bonus` of 0.5, a Tile that three opponents would see, with Half cover against the Tiles of two of them, has a Shelter of 0.5 × 2 / 3 = 0.33.
 
 # Tactical order of a decision
 
@@ -304,7 +323,10 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 | `travel_weight` | What each Time Unit of getting to a Candidate Tile takes from its Tile score, at least 0. | [Travel](#travel) |
 | `route_exposure_weight` | What each Time Unit of a Path under an Exposure of 1 takes from it at a Caution of 1, at least 0. | [Travel](#travel) |
 | `pull_weight` | What each Time Unit by which a Candidate Tile lies nearer adds to its Tile score, at least 0. | [Pull](#pull) |
-| `spacing_penalty` | What each of the others of its side beside a Candidate Tile takes from its Tile score, at least 0. | [Spacing](#spacing) |
+| `spacing_penalty` | What one of the others of its side beside a Candidate Tile takes from its Tile score, at least 0. | [Spacing](#spacing) |
+| `spacing_distance` | The distance, in Tiles, beyond which one of the others of its side takes nothing from a Candidate Tile: a whole number of at least 1. | [Spacing](#spacing) |
+| `shelter_bonus` | What a Sheltered Tile gains, at least 0. | [Shelter](#shelter) |
+| `shelter_reach` | The longest time of a Path to a Sheltered Tile that a Combatant which keeps its Tile may take, at least 0.1. | [Bounding overwatch](#bounding-overwatch) |
 | `focus_bonus` | The percent by which a target counts for more when one of the others of its side has a Shoot at it: a whole number of at least 0. | [Tactical order of a decision](#tactical-order-of-a-decision) |
 
 # Tactical AI in the Session API
@@ -312,7 +334,7 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 The Tactical AI needs no operation of its own to act: it decides as the Ticks of `advanceTacticalCombat` pass. Three operations of `session.combatSimulator` let whoever plays a Tactical combat steer it and see why it decides as it does:
 
 - **`applyTacticalInput(state, input)`** also takes the Set Stance input and the Set Tactical AI input.
-- **`getTileScores(state, combatant)`** returns, for a Combatant Able to fight in the fight, its Caution, whether it has not made its move of the Bound, keeps its Tile, or neither, each of its Candidate Tiles with its Tile score, Offence, Exposure, Travel, Pull, and Spacing, and the Tile that a decision made on that state would have the Combatant keep or take.
+- **`getTileScores(state, combatant)`** returns, for a Combatant Able to fight in the fight, its Caution, whether it has not made its move of the Bound, keeps its Tile, or neither, each of its Candidate Tiles with its Tile score, Offence, Exposure, Travel, Pull, Spacing, and Shelter, and the Tile that a decision made on that state would have the Combatant keep or take.
 - **`getExposures(state)`** returns, for each Combatant Able to fight in the fight, its Exposure on the Tile it stands on.
 
 # TODOs

@@ -160,6 +160,9 @@ The [coverage of parameter GDRs](../mechanics/compendium.md#coverage-of-paramete
 | `tactical_ai_parameters` | `route_exposure_weight` | As for `step_time`. |
 | `tactical_ai_parameters` | `pull_weight` | As for `step_time`. |
 | `tactical_ai_parameters` | `spacing_penalty` | As for `step_time`. |
+| `tactical_ai_parameters` | `spacing_distance` | As for `step_time`. |
+| `tactical_ai_parameters` | `shelter_bonus` | As for `step_time`. |
+| `tactical_ai_parameters` | `shelter_reach` | As for `step_time`. |
 | `tactical_ai_parameters` | `focus_bonus` | As for `step_time`. |
 
 The repository check `npm run compendium:check` reads the exemptions from this table, so a property added to a parameter GDR fails the check until an article explains the property or the table exempts it.
