@@ -145,9 +145,8 @@ A line under the title row names what the pointer rests on, so that no Agent bad
 
 Only the Agent badge of an Agent that can take orders can be selected or dragged; the line under the title row says why another cannot, e.g. "In transit".
 
-- **Click:** selects that Agent alone, or clears the selection when it was the one selected Agent.
-- **Shift-click or [Ctrl](../gui.md#glossary)-click:** adds the Agent to the selection or removes it.
-- **Shift-drag:** draws a rectangle that adds every Agent badge it touches.
+- **Click:** adds the Agent to the selection, or removes it when it is selected, so that the Player picks many Agents without holding a key.
+- **Drag from the empty Agent grid:** draws a rectangle that adds every Agent badge it touches.
 - **Assignment group name:** pressing it selects every Agent of that Assignment group that can take orders.
 - **Escape, or a click on the empty Agent grid:** clears the selection.
 
