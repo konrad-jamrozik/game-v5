@@ -56,7 +56,7 @@ The Combat simulator V2 gives the screen to the Map view, under one row of contr
 - **Panel:** at the right end of the second line, just above the right side of the Combat panel, a neutral button that steps the Combat panel through wide, narrow, and hidden, and that the P key presses. It reads "Panel" and an arrow for what a press does: "›" where it makes the Combat panel narrow, "»" where it hides it, and "«" where it shows it wide again. The Combat panel opens wide.
 - **Help:** at the right end of the row, beside the close control and never on a line of its own, a "?" that looks like a [Tutorial bubble](../tutorials.md#glossary) and opens a note as one does. The note tells how a [Combatant](../../mechanics/domain-model.md#combat) is placed and told what to do with the pointer, and lists the keys of the screen, so that no part of the Combat panel spends a line on them. In a second column beside these, never under them, it explains every symbol of the [Symbols part](#symbols): each [Task](../../mechanics/tactical-ai.md#deciding) symbol with what its Task is, the [Exposure](../../mechanics/tactical-ai.md#tile-score) symbol, the [Go to](../../mechanics/tactical-combat.md#play) marks, and what the line above the Map view tells. Wherever a symbol changes its colour with a value, the note shows it at 5 values evenly spaced from the least to the greatest, each with the value at which it looks so, e.g. the Exposure symbol at the severities 0%, 25%, 50%, 75%, and 100%.
 
-Under the row, at the left side of the Map view, stands a legend. Its heading "Legend" is a button with an arrow, which the L key presses: it collapses the legend to its heading and expands it again, and the legend opens expanded. Expanded, it names each kind of [Piece](../../mechanics/tactical-combat.md#pieces) and each [Starting area](../../mechanics/tactical-combat.md#combat-map) beside its colour. While the [Sight part](#sight) tints the [Watched Tiles](../../mechanics/tactical-combat.md#position-and-sight) of a side, the legend also shows the four steps of that tint, and while it draws [Sight lines](../../mechanics/tactical-combat.md#position-and-sight), their three looks. While the [Symbols part](#symbols) shows the symbols of the [Tasks](../../mechanics/tactical-ai.md#deciding), the legend names each, and while it shows the [Exposure](../../mechanics/tactical-ai.md#tile-score) symbols, the legend shows that symbol at the severities 0%, 50%, and 100%.
+Under the row, at the left side of the Map view, stands a legend. Its heading "Legend" is a button with an arrow, which the L key presses: it collapses the legend to its heading and expands it again, and the legend opens expanded. Expanded, it names each kind of [Piece](../../mechanics/tactical-combat.md#pieces) and each [Starting area](../../mechanics/tactical-combat.md#combat-map) beside its colour. While the [Sight part](#sight) hatches the [Watched Tiles](../../mechanics/tactical-combat.md#position-and-sight) of a side, the legend also shows the four steps of that hatch, and while it draws [Sight lines](../../mechanics/tactical-combat.md#position-and-sight), their three looks. While the [Symbols part](#symbols) shows the symbols of the [Tasks](../../mechanics/tactical-ai.md#deciding), the legend names each, and while it shows the [Exposure](../../mechanics/tactical-ai.md#tile-score) symbols, the legend shows that symbol at the severities 0%, 50%, and 100%.
 
 [Combat Map Editor](combat-map-editor.md) states what drawing a Combat map adds to the row and to the select.
 
@@ -93,7 +93,7 @@ A Piece is told from another by its shape and its colour alone, so the Map view 
 | Doorway | The posts and the lintel of a [Door](../../mechanics/tactical-combat.md#pieces), with nothing between them. |
 | Half-wall | A thin box 1 metre high along its Edge. |
 | Sandbags | A block 1 metre high that fills its Tile. |
-| Starting area | Diagonal stripes on the floor of its Tiles, in a grey slightly tinted with the Side colour of its side, so that it is taken for no tint of [Tile scores](#tile-scores) or of Watched Tiles: one for the Agents' side and another for the [Enemies' side](../../mechanics/combat.md#combatant-condition-in-a-combat). |
+| Starting area | Diagonal stripes on the floor of its Tiles, in a grey slightly tinted with the Side colour of its side, so that it is taken for no tint of [Tile scores](#tile-scores): one for the Agents' side and another for the [Enemies' side](../../mechanics/combat.md#combatant-condition-in-a-combat). |
 
 ## Camera
 
@@ -221,15 +221,13 @@ While the checkbox is on and the selected Combatant is Able to fight, the Map vi
 
 Whom a Combatant can aim at, and who can aim at it, starts with who watches whom, so the Sight part shows it on the ground. It holds a "Watched Tiles" select, which opens at Selected Combatant and whose options the V key steps through, a "Sight lines" checkbox, which the G key presses and which opens on, and an "Aim lines" checkbox, which the A key presses and which opens on. All three follow the fight as it runs.
 
-The select says whose Watched Tiles, from `getWatchedTiles`, the Map view tints:
+The select says whose Watched Tiles, from `getWatchedTiles`, the Map view hatches. A Watched Tile is never tinted: it carries thin lines in Text across the diagonal of the Tile that the stripes of a Starting area do not run along, and they look the same whatever else the Map view shows, so that the tint of the Tile scores is read between them.
 
-| Option | Tiles tinted |
+| Option | Tiles hatched |
 | --- | --- |
 | Off | None. |
-| Selected Combatant | Each Watched Tile of the selected Combatant, in the Side colour of its side, so that what a Piece hides from it has no tint. While the pointer is over the Tile of another Combatant, the Watched Tiles of that Combatant are tinted in place of them. |
-| Agents' side, Enemies' side | Each Tile that a Combatant of that side watches, in the Side colour of the side, the stronger the more of them watch it: one step for each Combatant up to 4, and the fourth step for more. |
-
-While the Map view tints the [Tile scores](#tile-scores) of a Combatant, it tints no Watched Tile and marks each one instead by a round dot in Text in the middle of the Tile, the more opaque the more Combatants watch it, so that the Tile scores and the Watched Tiles are read at once.
+| Selected Combatant | Each Watched Tile of the selected Combatant, with one line, so that what a Piece hides from it has none. While the pointer is over the Tile of another Combatant, the Watched Tiles of that Combatant are hatched in place of them. |
+| Agents' side, Enemies' side | Each Tile that a Combatant of that side watches, with the more lines the more of them watch it: one line for each Combatant up to 4, and 4 lines for more. |
 
 While the Sight lines checkbox is on, each Sight line of the selected Combatant, from `getSightLines`, is drawn as a line at the height of the shoulders between the two Combatants, in one of three looks that tell who watches:
 
