@@ -107,6 +107,7 @@ Each colour has one role, so that the same colour always means the same thing ac
 | Tracer | `#FFE9A8` | The sparks of a hit by a blade or a [kinetic shot](screens/combat-replay.md#kinetic-shots) of the Combat replay, and the core of a muzzle flash. |
 | Muzzle | `#FFFAF0` | The muzzle flash and the round of a kinetic shot, the slash of a blade, and the core of a beam. |
 | Tracer red | `#FF5236` | The round of a kinetic shot that fires a tracer round, and the brackets that close on the defender of a `sighted_rifle`. |
+| Health flash | `#FF0D00` | The flash of a figure in the [Combat simulator V2](screens/combat-simulator-v2.md) whose hit took health. |
 | Brass | `#C9A24A` | The casing a kinetic shot throws. |
 | Beam | `#7FD8F0` | The beam of an [energy shot](screens/combat-replay.md#energy-shots) of the Combat replay, the light that gathers at its muzzle, and the glow and embers of its hit. |
 | Beam fringe | `#B99CFF` | The halo, the filaments, and the closing ring of a `focused_laser_rifle`. |
