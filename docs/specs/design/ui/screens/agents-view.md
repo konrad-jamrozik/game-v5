@@ -10,12 +10,16 @@
 
 # Overview
 
-The Agents View is where the Player manages the roster: who serves, what each [Agent](../../mechanics/domain-model.md#agency-and-agents) is doing, and how fit each is for the next task. It is the third of the Operations [Detail views](../gui.md#glossary) of the [Campaign Screen](campaign-screen.md). Unlike the [Missions View](missions-view.md) and the [Leads View](leads-view.md), it is one table, because the Player compares Agents with one another and acts on several at once. It is also where the Player equips Agents, in its [Equip table](#equip-table), so that what an Agent wears is weighed beside how well it fights.
+The Agents View is where the Player manages the roster: who serves, what each [Agent](../../mechanics/domain-model.md#agency-and-agents) is doing, and how fit each is for the next task. It is the third of the Operations [Detail views](../gui.md#glossary) of the [Campaign Screen](campaign-screen.md). Unlike the [Missions View](missions-view.md) and the [Leads View](leads-view.md), it is one table, because the Player compares Agents with one another and acts on several at once, or, at the Player's choice, the Agent grid, which shows a hundred Agents at once and moves them by dragging. It is also where the Player equips Agents, in its [Equip table](#equip-table), so that what an Agent wears is weighed beside how well it fights.
 
 # Glossary
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
+| Agent badge | The square of the Agent grid that stands for one [Serving](../../mechanics/agents-spec.md#agent-statuses) [Agent](../../mechanics/domain-model.md#agency-and-agents) and shows, without text, its [effective skill](../../mechanics/agents-spec.md#combatant-attributes), [exhaustion](../../mechanics/agents-spec.md#combatant-attributes), [Rank](../gui.md#glossary), and whether it is [In transit](../../mechanics/domain-model.md#agency-and-agents) or on [Recovery](../../mechanics/agents-spec.md#assignments). |  |
+| Agent grid | The arrangement of the Agents View that, in place of the Agent table, shows each Serving Agent as an Agent badge in an Assignment group, so that the Player moves Agents between [Assignments](../../mechanics/domain-model.md#agency-and-agents) by dragging them. |  |
+| Assignment group | A panel of the Agent grid that holds the Agent badges of every Agent on one kind of Assignment, and the Free slots of its cap. |  |
+| Free slot | An empty square of an Assignment group that stands for one place still free under its cap. |  |
 | Assignment filter | The toggle after each button of Assign to that, while on, [lets the Player select only the Agents that button can assign](#assignment-filters) and orders the table so that they come first. | selection filter |
 | Missing Ammo | Of each [AmmoType](../../mechanics/combat.md#ammotype) that is [Ammo short](../../mechanics/equipment.md#ammo-short) and [Unlocked](../../mechanics/equipment.md#glossary), the fewest rounds whose purchase ends its [Ammo short](../../mechanics/equipment.md#glossary), i.e. `ammo_short_rounds_per_agent × N` less its count in [Storage](../../mechanics/equipment.md#storage), with N as Ammo short counts it. |  |
 
@@ -99,6 +103,59 @@ A row whose Agent cannot be selected has its checkbox disabled and its text in T
 7. **Training full:** the Training Assignment filter is on and the Training cap has no place left.
 8. **Contracting full:** the Contracting Assignment filter is on and the Contracting cap has no place left.
 9. **Otherwise:** the message of the rejection that Action preview reports.
+
+# Agent grid
+
+A table shows a dozen Agents at a time, so the Agent grid shows the whole roster as Agent badges and moves Agents by dragging them between Assignment groups. A Table and Grid switch in the title row, after the row filters, chooses which of the two stands under the title row; the choice is the [Global configuration](../../foundation/engine-contract.md#persisted-data) setting Agents View layout, Table or Grid, Table by default. The column of controls stays at the right of the Agent grid, without the Assignment filters, because the Agent grid shows by its Assignment groups where each Agent can go, and its buttons act on the Agents selected in the Agent grid. The row filters and both checkboxes apply as they do to the Agent table: an Agent they hide has no Agent badge.
+
+## Assignment groups
+
+The Assignment groups stand in two columns, In base on the left and Away on the right, each a panel headed by its name, its count against its cap where it has one, e.g. "3 / 8", and its sort control:
+
+| Assignment group | Column | Its Agents | Its Free slots |
+| --- | --- | --- | --- |
+| Standby | In base | On Standby | One per free Agent spot, i.e. the Agent cap minus the number of Serving Agents |
+| Training | In base | On Training | One per place free under the Training cap |
+| Recovery | In base | On Recovery | None |
+| Contracting | Away | On Contracting; shown only while the Contracting cap is at least 1 | One per place free under the Contracting cap |
+| Investigating | Away | On an Investigation | None |
+| Deployed | Away | Deployed | One per place free under the [Transport cap](../../mechanics/domain-model.md#agency-and-agents) |
+
+Investigating holds one bordered cluster of Agent badges per Active Investigation, and Deployed one per Deployed Mission, followed by its Free slots, by Instance ID and without the name of the Lead or Mission site, so that the Agent grid stays compact. The headers of Investigating and Deployed end with a New target, onto which the Player drops Agents to start an Investigation or to deploy a team.
+
+The sort control orders the Agent badges of its Assignment group, or of each cluster, by effective skill, highest first, by default; by exhaustion, lowest first; or, in Recovery only, by Recovery turns remaining, fewest first. Pressing the chosen order again reverses it, ties go by Instance ID, and each Assignment group keeps its order for the Session.
+
+## Agent badges
+
+An Agent badge is a 36 px square without text, so that a hundred fit the Reference window:
+
+- **Tint:** Positive mixed into Raised, from 0% at effective skill 0 up to 82% at effective skill 500 and above, so that a stronger Agent stands out brighter.
+- **Rank insignia:** centred near the top, in light ink with a dark outline, so that it reads on every tint; an Agent without a Rank shows none.
+- **Exhaustion bar:** a 5 px bar along the bottom edge whose length is the exhaustion as a share of 100, in the colour of its [Agent condition](../visual-design.md#agent-condition). Above 100, a second layer of Danger mixed 55% into Danger deep grows over it from the left and fills it at 200.
+- **In transit:** dark diagonal hatching over the whole square.
+- **Recovery:** in place of the tint, the colour of its current health under Agent condition at 30% over Raised, with one to four dots in Accent text for its Recovery turns remaining: one up to 3, two up to 10, three up to 25, and four above.
+- **Selected:** a 2 px Accent outline.
+
+A line under the title row names what the pointer rests on, so that no Agent badge needs text: the Agent badge's Agent name, Rank, effective skill against [base skill](../../mechanics/agents-spec.md#combatant-attributes), exhaustion, current health against effective max health while on Recovery, and Assignment as the Assignment cell reads it. A "?" at the right end of the title row, like the Help of the [Combat simulator V2](combat-simulator-v2.md#glossary), opens a note that shows each look of an Agent badge beside what it stands for, e.g. the tint at effective skill 0, 125, 250, 375, and 500.
+
+## Selecting and dragging
+
+Only the Agent badge of an Agent that can take orders can be selected or dragged; the line under the title row says why another cannot, e.g. "In transit".
+
+- **Click:** selects that Agent alone, or clears the selection when it was the one selected Agent.
+- **Shift-click or [Ctrl](../gui.md#glossary)-click:** adds the Agent to the selection or removes it.
+- **Shift-drag:** draws a rectangle that adds every Agent badge it touches.
+- **Assignment group name:** pressing it selects every Agent of that Assignment group that can take orders.
+- **Escape, or a click on the empty Agent grid:** clears the selection.
+
+Dragging a selected Agent badge drags the whole selection, and dragging another drags its Agent alone, with the pointer or by touch. While it lasts, each drop target that would accept the Agents, as Action preview reports, has a dashed Accent border, and every other one fades and shows the reason Action preview reports. Dropping on one makes its Player action, at once and without a confirmation, because Undo Action takes it back, and then no Agent is selected:
+
+| Drop target | Player action |
+| --- | --- |
+| Standby, Training, or Contracting | Assigning them to that Assignment |
+| An Investigation's cluster | Assigning them to that Investigation |
+| The New target of Investigating | Starting an Investigation of the Lead chosen from a picker of the Leads that Action preview accepts |
+| The New target or a Free slot of Deployed | Deploying them as the team of the Mission site chosen from a picker of the Active Mission sites that Action preview accepts |
 
 # Equip table
 

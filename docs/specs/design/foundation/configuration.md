@@ -61,6 +61,7 @@ A Game build has the following Global configuration settings. The specification 
 | [Combat replay](../ui/screens/combat-replay.md#glossary) Options shown | [Options](../ui/screens/combat-replay.md#options) in Combat Replay |
 | [Combat replay](../ui/screens/combat-replay.md#glossary) Attacker mark | [Options](../ui/screens/combat-replay.md#options) in Combat Replay |
 | Agents View Hide exhausted, Agents View Hide recovering | [Row filters](../ui/screens/agents-view.md#row-filters) in Agents View |
+| Agents View layout | [Agent grid](../ui/screens/agents-view.md#agent-grid) in Agents View |
 | Deploy table Hide exhausted, Deploy table Hide recovering | [Deploy table](../ui/screens/missions-view.md#deploy-table) in Missions View |
 
 Global configuration stores only values the player has set. A setting the player has not set follows the current Game build default, so a changed Game build default in a later Game build reaches it. Resetting a setting removes its stored value.
