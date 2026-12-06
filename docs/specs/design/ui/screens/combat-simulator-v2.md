@@ -150,7 +150,7 @@ What a Combatant does is seen on its figure, so that the fight is read off the M
 
 What a shot sounds like is said by the [Tactical combat Sounds](../sounds.md#tactical-combat-sounds).
 
-While the Combat panel shows Placement or the fight, a click on the Map view acts, as [Placement](#placement) and [Orders by pointer](#orders-by-pointer) say, and a drag moves the [camera](#camera) as ever. The pointer is read on the floor: the Tile under the pointer is the one whose floor the pointer is over. While a Combatant is selected, the Escape key deselects it and leaves the screen open.
+While the Combat panel shows Placement or the fight, a click on the Map view acts, as [Placement](#placement) and [Orders by pointer](#orders-by-pointer) say, and a drag moves the [camera](#camera) as ever. The pointer is read on the floor: the Tile under the pointer is the one whose floor the pointer is over. The figure of a Combatant counts as its Tile: while the pointer is over the figure of a Combatant Able to fight, the Tile under the pointer is the Tile of that Combatant, also where the figure is seen over the floor of another Tile, and where figures stand behind each other, it is the Tile of the one nearest to the camera. While a Combatant is selected, the Escape key deselects it and leaves the screen open.
 
 ## Placement
 
@@ -228,7 +228,7 @@ The select says whose Watched Tiles, from `getWatchedTiles`, the Map view tints:
 | Selected Combatant | Each Watched Tile of the selected Combatant, in the Side colour of its side, so that what a Piece hides from it has no tint. While the pointer is over the Tile of another Combatant, the Watched Tiles of that Combatant are tinted in place of them. |
 | Agents' side, Enemies' side | Each Tile that a Combatant of that side watches, in the Side colour of the side, the stronger the more of them watch it: one step for each Combatant up to 4, and the fourth step for more. |
 
-While the Map view tints the [Tile scores](#tile-scores) of a Combatant, it tints no Watched Tile, so that the floor carries one tint at a time.
+While the Map view tints the [Tile scores](#tile-scores) of a Combatant, it tints no Watched Tile and marks each one instead by a round dot in Text in the middle of the Tile, the more opaque the more Combatants watch it, so that the Tile scores and the Watched Tiles are read at once.
 
 While the Sight lines checkbox is on, each Sight line of the selected Combatant, from `getSightLines`, is drawn as a line at the height of the shoulders between the two Combatants, in one of three looks that tell who watches:
 
