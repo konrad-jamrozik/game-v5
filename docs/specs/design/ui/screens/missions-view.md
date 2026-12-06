@@ -10,7 +10,7 @@
 
 # Overview
 
-The Missions View is where the Player answers [Mission sites](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions): it shows what waits at each one, what winning or losing it would change, and lets the Player send a team. It is the first of the Operations [Detail views](../gui.md#glossary) of the [Campaign Screen](campaign-screen.md). Its two panes follow the order in which the Player decides: which Mission site, and then what is there and, under it, who goes, so that the selected Mission site has the width its details need.
+The Missions View is where the Player answers [Mission sites](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions): it shows what waits at each one, what winning or losing it would change, and lets the Player send a team. It is the first of the Operations [Detail views](../gui.md#glossary) of the [Campaign Screen](campaign-screen.md). Its two panes follow the order in which the Player decides: which Mission site, and then what is there and, under it, who goes, so that the selected Mission site has the width its details need. Its pane is no wider than what it shows, so that on a screen wider than the [Reference window](../visual-design.md#reference-window) the [Background artwork](../visual-design.md#glossary) shows beside it rather than under an empty panel.
 
 # Mission site list
 
