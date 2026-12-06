@@ -54,7 +54,7 @@ A screen drawn in a window smaller than the Reference window cuts off or overlap
 
 ## Screen limit
 
-A Player whose window is larger than the Reference window, e.g. the Game designer at a wide monitor, can still play the game exactly as the Reference window shows it. The Screen limit is a [Global configuration](../foundation/configuration.md#global-configuration) setting, set by the "Limit the screen to 1408 × 784" checkbox of the [Settings panel](gui.md#settings-panel) and of the [Combat simulator V2](screens/combat-simulator-v2.md#layout).
+A Player whose window is larger than the Reference window, e.g. the Game designer at a wide monitor, can still play the game exactly as the Reference window shows it. The Screen limit is a [Global configuration](../foundation/configuration.md#global-configuration) setting, set by the "Limit the screen to 1408 × 784" checkbox of the [Settings panel](gui.md#settings-panel) and of the [Combat simulator V2](screens/combat-simulator-v2.md#layout), and turned on and off on every screen by [Ctrl](gui.md#glossary)+X, so that the Game designer checks a screen at the Reference window in one keystroke, except while a text field has the focus, where Ctrl+X cuts its text.
 
 | Setting      | Permitted values | Game build default |
 | ------------ | ---------------- | ------------------ |
@@ -366,7 +366,7 @@ Which Detail view shows which image, and how faintly, is content rather than des
 A Detail view draws its Background artwork at the `opacity_pct` of its GDR, whatever the Detail view holds, e.g. the Agents View showing its Memorial:
 
 - **Place:** between its Surface fill and its content, filling the whole Detail view. The image is scaled to cover that area with its proportions kept, centred, and cropped where the proportions differ. It stays in place while the content scrolls over it.
-- **Panels inside it:** a panel inside the Detail view, e.g. a pane of the Missions View, draws its Background fill at 35% opacity, so that the image shows through it too while the panel still reads as an area of its own. A selected row and a button keep their fills opaque.
+- **Panels inside it:** a panel inside the Detail view, e.g. a pane of the Missions View, draws its Background fill at 15% opacity, so that the image shows through it nearly undimmed while the panel still reads as an area of its own. A selected row and a button keep their fills opaque.
 
 When the image cannot be loaded, the Detail view looks as it would without it.
 
