@@ -1,14 +1,14 @@
 id: tactical_combat_parameters
 type: TacticalCombatParameters
-step_time: 4 # a straight Step, in Time Units
-diagonal_step_time: 5.7 # a diagonal Step: 4 times the square root of 2, rounded up to a tenth
-door_opening_time: 4 # added to the Step that opens a Door
-rotation_time: 1 # each 45 degrees of a Rotation
-settle_time: 8 # how long after a Step a Combatant is still Moving
+step_time: 40 # a straight Step; every time is in Ticks, of which a Time Unit has 10
+diagonal_step_time: 57 # a diagonal Step: 40 times the square root of 2, rounded up
+door_opening_time: 40 # added to the Step that opens a Door
+rotation_time: 10 # each 45 degrees of a Rotation
+settle_time: 80 # how long after a Step a Combatant is still Moving
 distance_penalty: 2 # percentage points a shot loses for each Tile beyond its range
 half_cover_factor: 0.6 # what a shot keeps of its Hit chance against a target in Half cover
 full_cover_factor: 0.3 # and against a target in Full cover
 unseen_attacker_factor: 1.2 # what the shot of an Unseen attacker gains
 moving_shooter_factor: 0.7 # what a shot keeps of its Hit chance when its shooter is Moving
 moving_target_factor: 0.7 # and when its target is Moving
-time_limit: 6000 # the time at which a Tactical combat ends as Retreated, whatever its state
+time_limit: 60000 # the time at which a Tactical combat ends as Retreated, whatever its state

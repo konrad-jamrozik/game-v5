@@ -1,70 +1,70 @@
 id: basic_pistol_handling
 type: WeaponHandling
 weapon: basic_pistol
-raise: 2 # every time is in Time Units
-lower: 1.5
-recover: 1.5
-standard_shot: { aim: 3, aim_again: 1.5, accuracy: 80, range: 12 }
-aimed_shot: { aim: 9, aim_again: 6, accuracy: 100, range: 12 }
+raise: 20 # every time is in Ticks, of which a Time Unit has 10
+lower: 15
+recover: 15
+standard_shot: { aim: 30, aim_again: 15, accuracy: 80, range: 12 }
+aimed_shot: { aim: 90, aim_again: 60, accuracy: 100, range: 12 }
 ---
 id: combat_pistol_handling
 type: WeaponHandling
 weapon: combat_pistol
-raise: 2
-lower: 1.5
-recover: 2 # it kicks harder than the Basic pistol
-standard_shot: { aim: 3, aim_again: 1.5, accuracy: 85, range: 14 }
-aimed_shot: { aim: 9, aim_again: 6, accuracy: 105, range: 14 }
+raise: 20
+lower: 15
+recover: 20 # it kicks harder than the Basic pistol
+standard_shot: { aim: 30, aim_again: 15, accuracy: 85, range: 14 }
+aimed_shot: { aim: 90, aim_again: 60, accuracy: 105, range: 14 }
 ---
 id: rifle_handling
 type: WeaponHandling
 weapon: rifle
-raise: 3 # a long weapon comes up and goes down slower than a pistol
-lower: 2
-recover: 2
-standard_shot: { aim: 4, aim_again: 2, accuracy: 90, range: 22 }
-aimed_shot: { aim: 13, aim_again: 8, accuracy: 125, range: 26 }
+raise: 30 # a long weapon comes up and goes down slower than a pistol
+lower: 20
+recover: 20
+standard_shot: { aim: 40, aim_again: 20, accuracy: 90, range: 22 }
+aimed_shot: { aim: 130, aim_again: 80, accuracy: 125, range: 26 }
 ---
 id: augmented_rifle_handling
 type: WeaponHandling
 weapon: augmented_rifle
-raise: 3
-lower: 2
-recover: 2
-standard_shot: { aim: 3.5, aim_again: 2, accuracy: 95, range: 24 } # its sight finds the target sooner
-aimed_shot: { aim: 11, aim_again: 7, accuracy: 135, range: 30 }
+raise: 30
+lower: 20
+recover: 20
+standard_shot: { aim: 35, aim_again: 20, accuracy: 95, range: 24 } # its sight finds the target sooner
+aimed_shot: { aim: 110, aim_again: 70, accuracy: 135, range: 30 }
 ---
 id: machine_gun_handling
 type: WeaponHandling
 weapon: machine_gun
-raise: 5 # the slowest to bring to bear, and the quickest to make shot after shot
-lower: 3
-recover: 1
-standard_shot: { aim: 5, aim_again: 0.8, accuracy: 70, range: 20 } # it has no Aimed shot
+raise: 50 # the slowest to bring to bear, and the quickest to make shot after shot
+lower: 30
+recover: 10
+standard_shot: { aim: 50, aim_again: 8, accuracy: 70, range: 20 } # it has no Aimed shot
 ---
 id: laser_pistol_handling
 type: WeaponHandling
 weapon: laser_pistol
-raise: 2
-lower: 1.5
-recover: 1 # an energy weapon has little recoil
-standard_shot: { aim: 3, aim_again: 1.5, accuracy: 95, range: 16 }
-aimed_shot: { aim: 8, aim_again: 5, accuracy: 115, range: 16 }
+raise: 20
+lower: 15
+recover: 10 # an energy weapon has little recoil
+standard_shot: { aim: 30, aim_again: 15, accuracy: 95, range: 16 }
+aimed_shot: { aim: 80, aim_again: 50, accuracy: 115, range: 16 }
 ---
 id: laser_rifle_handling
 type: WeaponHandling
 weapon: laser_rifle
-raise: 3
-lower: 2
-recover: 1.5
-standard_shot: { aim: 4, aim_again: 2, accuracy: 100, range: 26 }
-aimed_shot: { aim: 12, aim_again: 7, accuracy: 135, range: 30 }
+raise: 30
+lower: 20
+recover: 15
+standard_shot: { aim: 40, aim_again: 20, accuracy: 100, range: 26 }
+aimed_shot: { aim: 120, aim_again: 70, accuracy: 135, range: 30 }
 ---
 id: augmented_laser_rifle_handling
 type: WeaponHandling
 weapon: augmented_laser_rifle
-raise: 3
-lower: 2
-recover: 1.5
-standard_shot: { aim: 3.5, aim_again: 2, accuracy: 105, range: 28 }
-aimed_shot: { aim: 10, aim_again: 6, accuracy: 145, range: 32 }
+raise: 30
+lower: 20
+recover: 15
+standard_shot: { aim: 35, aim_again: 20, accuracy: 105, range: 28 }
+aimed_shot: { aim: 100, aim_again: 60, accuracy: 145, range: 32 }

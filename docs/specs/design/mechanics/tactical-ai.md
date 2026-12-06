@@ -135,7 +135,7 @@ While a side is in Bounding overwatch, one of its Fire teams makes a Bound while
 - **Keeping its Tile:** an Overwatching Combatant, and a Bounding one that has made its move of the Bound, keeps the Tile it stands on until the Bound ends, so it shoots from where it stands, or stands there with its weapon raised. It has no other Candidate Tile, with one exception, so that nobody waits out a Bound in the open beside cover: while the Tile it stands on is no [Sheltered Tile](#sheltered-tiles) for it, the Sheltered Tiles to which a [Path](tactical-combat.md#position-and-sight) of a time of at most `shelter_reach` leads are Candidate Tiles too, and it goes to one only where the Tile score says so.
 - **End of a Bound:** the Bound ends, and the other Fire team starts its Bound, so that the Fire teams swap Tasks, after the first Tick after which both of these hold: `bound_pause` has passed since the Bound started, and, of the Bounding Combatants for which the Tactical AI decides, each has made its move of the Bound and has its weapon raised. While no Combatant of the other Fire team is Able to fight, the same Fire team starts its next Bound instead.
 
-E.g., with a `bound_pause` of 10, the first Fire team of a side starts its Bound at 40.0 Time Units. Its two Combatants reach their Tiles at 52.3 and at 61.0 and have their weapons raised at 55.1 and at 64.2, so the Bound ends at 64.2 and the second Fire team starts its Bound: its Combatants are now Bounding, and the first two are Overwatching.
+E.g., with a `bound_pause` of 100, the first Fire team of a side starts its Bound at the time 400. Its two Combatants reach their Tiles at 523 and at 610 and have their weapons raised at 551 and at 642, so the Bound ends at 642 and the second Fire team starts its Bound: its Combatants are now Bounding, and the first two are Overwatching.
 
 ## Sheltered Tiles
 
@@ -186,26 +186,26 @@ A Bounding Combatant that has not made its move of the Bound goes from cover to 
 
 Two kinds of Combatant go rather than weigh whether to: each has the Tile it stands on as a Candidate Tile only when it has no other.
 
-- **Falling back:** a Falling back Combatant that stands outside the Starting area of its side, so that it goes back whatever lies on the way, and stays once it is there. E.g., such a Combatant with a way left of 40 Time Units weighs a Tile with a way left of 36 and not one with a way left of 44, however little Exposure that one has.
+- **Falling back:** a Falling back Combatant that stands outside the Starting area of its side, so that it goes back whatever lies on the way, and stays once it is there. E.g., such a Combatant with a way left of 400 Ticks weighs a Tile with a way left of 360 and not one with a way left of 440, however little Exposure that one has.
 - **Move of the Bound:** a Bounding Combatant that has not made its move of the Bound and stands on a Tile from which the way left is more than 0, so that with each Bound of its Fire team it comes nearer, until it would see an opponent in range. Without this so short a way would seldom be worth its Travel, and a side would stop short of the other for good.
 
-The Tactical AI sends no Combatant straight back to where it came from. For each Combatant, no Path of these rules enters the Tile that its last Step left, from when that Step took effect until `rethink_time` later, or until its Task changes, other than among Advancing, Bounding, and Overwatching, if that is sooner. That holds for the Path to a Candidate Tile, so the Tile it left is no Candidate Tile, and for the Path of a Go to that a decision gave, which fails when no other Path leads to its Tile. This keeps two Combatants that come to see each other from both going back and out again without end. E.g., with a `rethink_time` of 20, a Combatant whose last Step took effect at 31.5 Time Units is sent over the Tile it left no sooner than at 51.5, unless its Task so changes before.
+The Tactical AI sends no Combatant straight back to where it came from. For each Combatant, no Path of these rules enters the Tile that its last Step left, from when that Step took effect until `rethink_time` later, or until its Task changes, other than among Advancing, Bounding, and Overwatching, if that is sooner. That holds for the Path to a Candidate Tile, so the Tile it left is no Candidate Tile, and for the Path of a Go to that a decision gave, which fails when no other Path leads to its Tile. This keeps two Combatants that come to see each other from both going back and out again without end. E.g., with a `rethink_time` of 200, a Combatant whose last Step took effect at the time 315 is sent over the Tile it left no sooner than at 515, unless its Task so changes before.
 
 ## Damage rate
 
 What a Combatant deals and what it takes are counted in one measure, so that one is weighed against the other. The Damage rate of one Combatant, the shooter, against another, the target, with each on a given Tile, is the greatest that a [Shot type](tactical-combat.md#shots) of the [Weapon handling](tactical-combat.md#shots) of the shooter gives:
 
 ```text
-Damage rate = Round down to hundredths(hit chance / 1000 × effective weapon damage / (aim_again + recover + 0.1))
+Damage rate = Round down to hundredths(hit chance / 1000 × effective weapon damage × 10 / (aim_again + recover + 1))
 ```
 
 - **[Hit chance](combat.md#combat-rounds-and-results):** the [Hit chance of a shot](tactical-combat.md#hit-chance-of-a-shot) of the Shot type from the Tile of the shooter at the target on its Tile, with the unseen factor, the shooter factor, and the target factor each taken as 1, so that a Tile scores the same whichever way a Combatant happens to look or go.
 - **[Effective weapon damage](agents-spec.md#combatant-attributes):** that of the shooter.
-- **Time:** the `aim_again` of the Shot type, the `recover` of the Weapon handling, and 0.1 for the Tick of the Fire, i.e. the time from one shot at a target to the next.
+- **Time:** the `aim_again` of the Shot type, the `recover` of the Weapon handling, and 1 for the Tick of the Fire, i.e. the time from one shot at a target to the next, in Ticks. The 10 are the Ticks of a Time Unit, so that the Damage rate is in health per Time Unit.
 
 The Damage rate is 0 where the two Tiles have no Line of sight.
 
-E.g., a Hit chance of 450, an effective weapon damage of 14, an `aim_again` of 2, and a `recover` of 2 give Round down to hundredths(0.45 × 14 / 4.1) = Round down to hundredths(1.536…) = 1.53.
+E.g., a Hit chance of 450, an effective weapon damage of 14, an `aim_again` of 20, and a `recover` of 20 give Round down to hundredths(0.45 × 14 × 10 / 41) = Round down to hundredths(1.536…) = 1.53.
 
 ## Offence and Exposure
 
@@ -237,31 +237,31 @@ The Task factor is the one that the [Task](#stance-and-task) of the Combatant ha
 A Tile further away is worth less, the more so when the way to it lies under the weapons of the other side. For a Candidate Tile other than the Tile the Combatant stands on, with the Path of the least time to it:
 
 ```text
-Travel = Round down to hundredths(travel_weight × time + route_exposure_weight × Caution × Σ over each Step of the Path of (Exposure × time of the Step))
+Travel = Round down to hundredths((travel_weight × time + route_exposure_weight × Caution × Σ over each Step of the Path of (Exposure × time of the Step)) / 10)
 ```
 
-- **Time:** the time of the Path, plus the `raise` of the Weapon handling of the Combatant, plus its `lower` when the weapon of the Combatant is raised.
+- **Time:** the time of the Path, plus the `raise` of the Weapon handling of the Combatant, plus its `lower` when the weapon of the Combatant is raised. Each time is in Ticks, and each weight is for a Time Unit, hence the 10.
 - **Exposure of a Step:** the Exposure, for the Combatant, of the Tile to which the Step goes.
 
 The Travel of the Tile the Combatant stands on is 0.
 
-E.g., with a `travel_weight` of 0.01 and a `route_exposure_weight` of 0.02, a Combatant with a lowered weapon, a `raise` of 3, and a Caution of 1, whose Path is three Steps of 4 Time Units to Tiles with an Exposure of 0, of 0.50, and of 0.50, has a Travel of 0.01 × 15 + 0.02 × 1 × (0 + 2 + 2) = 0.23.
+E.g., with a `travel_weight` of 0.01 and a `route_exposure_weight` of 0.02, a Combatant with a lowered weapon, a `raise` of 30, and a Caution of 1, whose Path is three Steps of 40 Ticks to Tiles with an Exposure of 0, of 0.50, and of 0.50, has a Travel of (0.01 × 150 + 0.02 × 1 × (0 + 20 + 20)) / 10 = 0.23.
 
 ## Pull
 
 A Task draws a Combatant somewhere, and Pull is what a Candidate Tile gains for lying nearer to it than the Tile the Combatant stands on:
 
 ```text
-Pull = Round down to hundredths(pull_weight × (way left from the Tile it stands on − way left from the Candidate Tile))
+Pull = Round down to hundredths(pull_weight × (way left from the Tile it stands on − way left from the Candidate Tile) / 10)
 ```
 
-The way between two Tiles is the least time of a sequence of Steps from one to the other that would be allowed if no Combatant stood on the [Combat map](tactical-combat.md#combat-map), so that a Combatant in the way changes no Pull, and the way from a Tile to itself is 0. The way left from a Tile follows from the Task:
+The way between two Tiles is the least time of a sequence of Steps from one to the other that would be allowed if no Combatant stood on the [Combat map](tactical-combat.md#combat-map), so that a Combatant in the way changes no Pull, and the way from a Tile to itself is 0. A way is in Ticks, and `pull_weight` is for a Time Unit, hence the 10. The way left from a Tile follows from the Task:
 
 - **Advancing, Bounding, and Overwatching:** 0 from a Tile from which the Combatant would see an opponent in range, i.e. one that has Line of sight to the Tile of an opponent and lies at a distance of at most the `range` of the [Standard shot](tactical-combat.md#shots) of the Combatant from it. From every other Tile it is the way from that Tile to one such Tile, the same for all of them: the one at the least way from the Tile on which the [Pathfinder](#pathfinder) of its side stands, and of several at that way the northernmost, and of those the westernmost. So every Combatant of a side is drawn the way its Pathfinder would go, round a [Wall](tactical-combat.md#pieces) that hides an opponent, and no closer than it must come. A Combatant whose side has no Pathfinder takes the Tile it stands on in place of that of the Pathfinder.
 - **Falling back:** the least way from the Tile to a Tile of the Starting area of its side.
 - **Holding:** 0.
 
-E.g., the Pathfinder of a side, whose Standard shot has a `range` of 20, stands 3 Tiles from an opponent behind a Wall, and the nearest Tile that has Line of sight to the Tile of that opponent lies round the corner, at a way of 28 Time Units. With a `pull_weight` of 0.02, a Candidate Tile from which the way to that Tile is 12 Time Units has a Pull of 0.02 × (28 − 12) = 0.32 for the Pathfinder, and a Candidate Tile from which it would itself see an opponent in range has a Pull of 0.02 × (28 − 0) = 0.56.
+E.g., the Pathfinder of a side, whose Standard shot has a `range` of 20, stands 3 Tiles from an opponent behind a Wall, and the nearest Tile that has Line of sight to the Tile of that opponent lies round the corner, at a way of 280 Ticks. With a `pull_weight` of 0.02, a Candidate Tile from which the way to that Tile is 120 Ticks has a Pull of 0.02 × (280 − 120) / 10 = 0.32 for the Pathfinder, and a Candidate Tile from which it would itself see an opponent in range has a Pull of 0.02 × (280 − 0) / 10 = 0.56.
 
 ## Spacing
 
@@ -301,18 +301,18 @@ Agents that are losing leave the fight by themselves, on the terms on which they
 
 # TacticalAiParameters
 
-How the Tactical AI weighs things is content, so that its behaviour is tuned without a change of rule. One [GDR](../foundation/core-concepts.md#game-build-and-content) of [Type](../foundation/core-concepts.md#data-modeling) TacticalAiParameters, in `tactical_ai_parameters.yaml`, bundles its numbers. It serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. Each property that is a time is a number of Time Units that is a whole multiple of 0.1, and each other property has at most two digits after the decimal point.
+How the Tactical AI weighs things is content, so that its behaviour is tuned without a change of rule. One [GDR](../foundation/core-concepts.md#game-build-and-content) of [Type](../foundation/core-concepts.md#data-modeling) TacticalAiParameters, in `tactical_ai_parameters.yaml`, bundles its numbers. It serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. Each property that is a time is a whole number of [Ticks](tactical-combat.md#play), and each other property has at most two digits after the decimal point.
 
 | Property | Meaning | Read by |
 | --- | --- | --- |
-| `reaction_delay` | The time from something happening to the decision it brings, at least 0.1. | [Decisions](#decisions) |
+| `reaction_delay` | The time from something happening to the decision it brings, at least 1. | [Decisions](#decisions) |
 | `unseen_reaction_delay` | That time when the opponent that brought it stands outside the Cone of the Combatant, at least `reaction_delay`. | [Decisions](#decisions) |
-| `rethink_time` | The longest time from one decision of a Combatant to the next, and the time for which a Combatant is not sent back to the Tile it left, at least 0.1. | [Decisions](#decisions), [Candidate Tiles](#candidate-tiles) |
-| `reach_time` | The longest time of a Path to a Candidate Tile, at least 0.1. | [Candidate Tiles](#candidate-tiles) |
+| `rethink_time` | The longest time from one decision of a Combatant to the next, and the time for which a Combatant is not sent back to the Tile it left, at least 1. | [Decisions](#decisions), [Candidate Tiles](#candidate-tiles) |
+| `reach_time` | The longest time of a Path to a Candidate Tile, at least 1. | [Candidate Tiles](#candidate-tiles) |
 | `hold_radius` | The greatest distance, in Tiles, of a Candidate Tile from where a Combatant came to have the Task Holding: a whole number of at least 0. | [Candidate Tiles](#candidate-tiles) |
 | `bounding_overwatch_distance` | The distance, in Tiles, from an opponent at or within which a side starts Bounding overwatch: a whole number of at least 0. | [Bounding overwatch](#bounding-overwatch) |
-| `bound_reach` | The greatest way to a Candidate Tile of a Bounding Combatant that has not made its move of the Bound, from the Tile on which it stood when the Bound started, at least 0.1. | [Candidate Tiles](#candidate-tiles) |
-| `bound_pause` | The least time from when one Bound of a side starts to when the next does, at least 0.1. | [Bounding overwatch](#bounding-overwatch) |
+| `bound_reach` | The greatest way to a Candidate Tile of a Bounding Combatant that has not made its move of the Bound, from the Tile on which it stood when the Bound started, at least 1. | [Candidate Tiles](#candidate-tiles) |
+| `bound_pause` | The least time from when one Bound of a side starts to when the next does, at least 1. | [Bounding overwatch](#bounding-overwatch) |
 | `commitment_margin` | By how much the Tile score of another Candidate Tile must exceed that of the present Tile, at least 0. | [Tactical order of a decision](#tactical-order-of-a-decision) |
 | `fall_back_health_fraction` | The share of its effective max health at or below which a Combatant whose Stance no Set Stance input gave is Falling back, from 0 to 1. | [Stance and Task](#stance-and-task) |
 | `caution` | The Caution of a Combatant at full health whose Task factor is 1, at least 0. | [Caution](#caution) |
@@ -326,7 +326,7 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 | `spacing_penalty` | What one of the others of its side beside a Candidate Tile takes from its Tile score, at least 0. | [Spacing](#spacing) |
 | `spacing_distance` | The distance, in Tiles, beyond which one of the others of its side takes nothing from a Candidate Tile: a whole number of at least 1. | [Spacing](#spacing) |
 | `shelter_bonus` | What a Sheltered Tile gains, at least 0. | [Shelter](#shelter) |
-| `shelter_reach` | The longest time of a Path to a Sheltered Tile that a Combatant which keeps its Tile may take, at least 0.1. | [Bounding overwatch](#bounding-overwatch) |
+| `shelter_reach` | The longest time of a Path to a Sheltered Tile that a Combatant which keeps its Tile may take, at least 1. | [Bounding overwatch](#bounding-overwatch) |
 | `focus_bonus` | The percent by which a target counts for more when one of the others of its side has a Shoot at it: a whole number of at least 0. | [Tactical order of a decision](#tactical-order-of-a-decision) |
 
 # Tactical AI in the Session API

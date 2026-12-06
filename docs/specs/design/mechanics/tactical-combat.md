@@ -5,14 +5,14 @@
 | Spec ID | TCOMBAT |
 | Family | Mechanics |
 | Audience | Engine designer, Content designer, Implementer |
-| Owns | Tactical combat: the Combat map it is fought on, with its Tiles, Edges, Pieces, and Starting areas; Placement; its time in Time Units and Ticks; the Tactical actions that take time, the Tactical orders that string them together, and the Tactical inputs that steer it; Line of sight, cover against a Tile, the Cone, and what a Combatant watches; the parts of a shot, the Hit chance of a shot, and what a shot does; how a Tactical combat ends; the Tactical log; and the CombatMap GDRs, the WeaponHandling GDRs, and the TacticalCombatParameters GDR. |
+| Owns | Tactical combat: the Combat map it is fought on, with its Tiles, Edges, Pieces, and Starting areas; Placement; its time in Ticks and Time Units; the Tactical actions that take time, the Tactical orders that string them together, and the Tactical inputs that steer it; Line of sight, cover against a Tile, the Cone, and what a Combatant watches; the parts of a shot, the Hit chance of a shot, and what a shot does; how a Tactical combat ends; the Tactical log; and the CombatMap GDRs, the WeaponHandling GDRs, and the TacticalCombatParameters GDR. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
 
 In a [Combat](domain-model.md#combat), where a Combatant stands means nothing: every Combatant can attack every opponent. A Tactical combat gives the clash a place. It is fought on a Combat map, where the ground decides whom a Combatant can reach, what it sees, and what shields it.
 
-A Combat map is a grid of square Tiles, and everything that shapes the ground is a Piece, which stands on the Edge between two Tiles, as a Wall does, or on a Tile, as Sandbags do. On that ground both sides act at the same time. Everything a Combatant does is a Tactical action that takes time, counted in Time Units, so that going somewhere, looking another way, and bringing a weapon to bear compete for the same moments, and the Combatant whose weapon is ready first makes the first shot.
+A Combat map is a grid of square Tiles, and everything that shapes the ground is a Piece, which stands on the Edge between two Tiles, as a Wall does, or on a Tile, as Sandbags do. On that ground both sides act at the same time. Everything a Combatant does is a Tactical action that takes time, counted in Ticks, so that going somewhere, looking another way, and bringing a weapon to bear compete for the same moments, and the Combatant whose weapon is ready first makes the first shot.
 
 Tactical combat stands beside Combat: its Combatants have the values of a Combat, and a hit means the same in both, but no [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) is decided by one. It is being built in a tool of the Game designer.
 
@@ -56,8 +56,8 @@ How a Tactical combat goes from its start, as its time passes.
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
 | Placement | The opening part of a Tactical combat, before its time starts, in which the Combatants of each side are put on Tiles of the Starting area of their side. | Deployment, naming Placement |
-| Time Unit | The unit in which the time of a Tactical combat is counted; its abbreviation is TU. | Action point; AP |
-| Tick | The smallest span of time of a Tactical combat, a tenth of a Time Unit. | Frame; turn, naming a Tick |
+| Time Unit | Ten Ticks: the unit in which a time of a Tactical combat is shown where whole Time Units tell enough; its abbreviation is TU. | Action point; AP |
+| Tick | The unit in which the time of a Tactical combat is counted, and its smallest span. | Frame; turn, naming a Tick |
 | Tactical action | One thing a Combatant does in a Tactical combat, which takes time, e.g. a Step. |  |
 | Tactical order | What a Combatant has set out to do, which it carries out as one Tactical action after another: a Go to, a Shoot, or a Face. | Command; task |
 | Go to | The Tactical order to reach one Tile. | Move, naming a Tactical order |
@@ -182,7 +182,7 @@ Where a side starts is its first decision, so a Tactical combat starts with Plac
 
 # Time
 
-Both sides act at once, so time is cut into spans too short for either side to gain by going first. The time of a Tactical combat is counted in Time Units from the Begin input, as a [Decimal quantity](../foundation/numbers.md#glossary) that is always a whole multiple of 0.1, so it is shown with one decimal place, e.g. 55.2. A Tick is 0.1 Time Units, time passes one Tick at a time, and every duration of these rules is a whole number of Ticks.
+Both sides act at once, so time is cut into spans too short for either side to gain by going first. The time of a Tactical combat is counted in Ticks from the Begin input, as a whole number, e.g. 552. Time passes one Tick at a time, and every duration of these rules and of the content is a whole number of Ticks, so no time has a fraction. A Time Unit is 10 Ticks: a time is shown in whole Time Units, rounded down, where that tells enough, e.g. 552 Ticks as 55 TU, and in Ticks where it does not.
 
 - **One state for all:** whatever starts in a Tick starts by the state the Tick found, e.g. a Combatant starts an Aim at a target whose Tile it sees as the Tick begins, though a Step of the target takes effect in that Tick and takes it out of sight.
 - **Effects together:** everything that takes effect in a Tick takes effect together, e.g. two Combatants whose Fires fall in one Tick both make their shot, though each shot leaves the other shooter dead.
@@ -217,11 +217,11 @@ A Step takes a Combatant to a Tile beside its own, and the ground and the other 
 - **Time:** `step_time` for a straight Step and `diagonal_step_time` for a diagonal Step, plus `door_opening_time` when the Step opens a Door.
 - **Moving:** a Combatant is Moving from the Tick in which it starts a Step until `settle_time` after the Step takes effect.
 
-A Path has at least one Step, each of which these rules allow as the Combatants stand, and its time is the sum of the times of its Steps. A Path may also enter a Tile that a Combatant is leaving by a Step, and a Combatant whose next Step goes to such a Tile waits until that Step has taken effect, so that one Combatant follows another through a passage one Tile wide. E.g., with a `step_time` of 4 and a `diagonal_step_time` of 5.7, a Path of 3 straight Steps and 2 diagonal Steps takes 3 × 4 + 2 × 5.7 = 23.4 Time Units, and 27.4 when one of its straight Steps opens a Door at a `door_opening_time` of 4.
+A Path has at least one Step, each of which these rules allow as the Combatants stand, and its time is the sum of the times of its Steps. A Path may also enter a Tile that a Combatant is leaving by a Step, and a Combatant whose next Step goes to such a Tile waits until that Step has taken effect, so that one Combatant follows another through a passage one Tile wide. E.g., with a `step_time` of 40 and a `diagonal_step_time` of 57, a Path of 3 straight Steps and 2 diagonal Steps takes 3 × 40 + 2 × 57 = 234 Ticks, and 274 when one of its straight Steps opens a Door at a `door_opening_time` of 40.
 
 ## Rotation
 
-A Combatant looks one way, and looking another way takes time. A Rotation gives a Combatant the Facing 45° to the left or to the right of the one it has, so turning further takes one Rotation after another, e.g. with a `rotation_time` of 1, 4 Time Units from north to south.
+A Combatant looks one way, and looking another way takes time. A Rotation gives a Combatant the Facing 45° to the left or to the right of the one it has, so turning further takes one Rotation after another, e.g. with a `rotation_time` of 10, 40 Ticks from north to south.
 
 # Line of sight
 
@@ -261,7 +261,7 @@ A shot is how one Combatant harms another, and it is made in parts, so that a Co
 - **Recover:** follows every Fire, and lasts the `recover` of the Weapon handling.
 - **Lower:** brings the weapon down. It lasts the `lower` of the Weapon handling.
 
-E.g., with a `raise` of 3, an `aim` of 4, an `aim_again` of 2, and a `recover` of 2, a Combatant that starts with its weapon lowered makes its first Standard shot in the Tick that ends at 7.1 Time Units, and each further one at the same target 4.1 Time Units after the last.
+E.g., with a `raise` of 30, an `aim` of 40, an `aim_again` of 20, and a `recover` of 20, a Combatant that starts with its weapon lowered makes its first Standard shot in the Tick that ends at the time 71, and each further one at the same target 41 Ticks after the last.
 
 ## Hit chance of a shot
 
@@ -351,7 +351,7 @@ A Tactical combat is also played again from its state:
 
 # WeaponHandling
 
-How a Weapon handles in a Tactical combat is content of its own, apart from what a Combat reads of the Weapon, so that either is tuned without the other. Each Weapon handling is one GDR of Type WeaponHandling, in `weapon_handlings.yaml`, which serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. No two name the same Weapon. Each time is a number of Time Units that is a whole multiple of 0.1, at least 0.1, and at most 1,000.
+How a Weapon handles in a Tactical combat is content of its own, apart from what a Combat reads of the Weapon, so that either is tuned without the other. Each Weapon handling is one GDR of Type WeaponHandling, in `weapon_handlings.yaml`, which serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. No two name the same Weapon. Each time is a whole number of Ticks, at least 1 and at most 10,000.
 
 | Property | Meaning | Read by |
 | --- | --- | --- |
@@ -373,14 +373,14 @@ Each of `standard_shot` and `aimed_shot` has these properties:
 
 # TacticalCombatParameters
 
-How long a Tactical action lasts, and how much distance, cover, and movement take from a shot, is content, so that the pace of a Tactical combat is tuned without a change of rule. One GDR of Type TacticalCombatParameters, in `tactical_combat_parameters.yaml`, bundles these numbers. It serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. Each property that is a time is a number of Time Units, so a whole multiple of 0.1, and each of them but `time_limit` is at most 1,000; each other property has at most two digits after the decimal point.
+How long a Tactical action lasts, and how much distance, cover, and movement take from a shot, is content, so that the pace of a Tactical combat is tuned without a change of rule. One GDR of Type TacticalCombatParameters, in `tactical_combat_parameters.yaml`, bundles these numbers. It serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. Each property that is a time is a whole number of Ticks, and each of them but `time_limit` is at most 10,000; each other property has at most two digits after the decimal point.
 
 | Property | Meaning | Read by |
 | --- | --- | --- |
-| `step_time` | The time of a straight Step, at least 0.1. | [Step](#step) |
+| `step_time` | The time of a straight Step, at least 1. | [Step](#step) |
 | `diagonal_step_time` | The time of a diagonal Step, at least `step_time`. | [Step](#step) |
 | `door_opening_time` | What opening a Door adds to the time of its Step, at least 0. | [Step](#step) |
-| `rotation_time` | The time of a Rotation, at least 0.1. | [Tactical actions](#tactical-actions) |
+| `rotation_time` | The time of a Rotation, at least 1. | [Tactical actions](#tactical-actions) |
 | `settle_time` | How long after a Step a Combatant is still Moving, at least 0. | [Step](#step) |
 | `distance_penalty` | The percentage points a shot loses for each Tile of distance beyond its `range`, at least 0. | [Hit chance of a shot](#hit-chance-of-a-shot) |
 | `half_cover_factor` | What a shot keeps of its Hit chance against a target in Half cover, from 0 to 1. | [Hit chance of a shot](#hit-chance-of-a-shot) |
@@ -388,7 +388,7 @@ How long a Tactical action lasts, and how much distance, cover, and movement tak
 | `unseen_attacker_factor` | What the shot of an Unseen attacker gains, at least 1. | [Hit chance of a shot](#hit-chance-of-a-shot) |
 | `moving_shooter_factor` | What a shot keeps of its Hit chance when its shooter is Moving, from 0 to 1. | [Hit chance of a shot](#hit-chance-of-a-shot) |
 | `moving_target_factor` | What a shot keeps of its Hit chance when its target is Moving, from 0 to 1. | [Hit chance of a shot](#hit-chance-of-a-shot) |
-| `time_limit` | The time at which a Tactical combat ends whatever its state, at least 0.1. | [End of a Tactical combat](#end-of-a-tactical-combat) |
+| `time_limit` | The time at which a Tactical combat ends whatever its state, at least 1. | [End of a Tactical combat](#end-of-a-tactical-combat) |
 
 # Tactical combat in the Session API
 
@@ -405,7 +405,7 @@ A Tactical combat reads no Campaign and changes none, so operations of `session.
 - **`getSightLines(state, combatant)`** returns the Sight lines of the Combatant: each Combatant of the other side that one joins it to, with whether the Combatant alone watches, that one alone watches, or each watches the other.
 - **`getTacticalStateAt(state, time)`** returns the state the Tactical combat had at `time`, a time from 0 to the time of `state`, [played again](#tactical-log) from its start.
 
-Each Time Units value of these operations is held in hundredths, as every Decimal quantity is.
+Each time of these operations is a whole number of Ticks.
 
 # TODOs
 

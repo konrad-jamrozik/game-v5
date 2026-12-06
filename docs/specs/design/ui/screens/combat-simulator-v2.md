@@ -186,7 +186,7 @@ When the rules reject a Tactical input, e.g. an Aimed shot with a Weapon that ha
 
 What an order would bring is shown before it is given, on the Map view and in the readouts:
 
-- **Path:** while the pointer is over a Tile to which `getTacticalPath` returns a Path for the selected Combatant, that Path is drawn as a line on the floor, and a readout gives its time, e.g. "Go to: 13.7 TU".
+- **Path:** while the pointer is over a Tile to which `getTacticalPath` returns a Path for the selected Combatant, that Path is drawn as a line on the floor, and a readout gives its time in [Ticks](../../mechanics/tactical-combat.md#play), e.g. "Go to: 137 Ticks".
 - **Order:** the Tile that the Go to of the selected Combatant names is marked on the floor in Accent.
 - **Outlook:** the outlook, from `getTacticalOutlook`, is that of the Tile under the pointer, and that of the Tile the selected Combatant stands on while the pointer is over none. Each side of the Tile that has cover is marked by a bar along its Edge, low for [Half cover](../../mechanics/tactical-combat.md#pieces) and high for [Full cover](../../mechanics/tactical-combat.md#pieces). While the selected Combatant is Able to fight, a readout names each Combatant of the other side in [Line of sight](../../mechanics/tactical-combat.md#position-and-sight) of the Tile with the cover the Tile has against it, says where the Tile lies outside its [Cone](../../mechanics/tactical-combat.md#position-and-sight), and gives the [Hit chance](../../mechanics/combat.md#combat-rounds-and-results) of each shot the selected Combatant would have at it from the Tile, from `getTacticalShots`, e.g. "Soldier 2: Half cover, outside its Cone · Standard 26.6% · Aimed 41.0%". A heading over the readout names that side and the Tile, e.g. "Enemies' side in Line of sight of Tile (12, 30)", and its tooltip says what a line holds.
 
@@ -279,7 +279,7 @@ A side with no Combatant Able to fight reads its name alone.
 
 ### Log lines
 
-What happened stays readable while the fight goes on. The Tactical log part lists the Tactical log from the Begin input on, one line for each entry, the latest last and in view. Each line opens with its time, e.g. "55.2 ·", and goes on:
+What happened stays readable while the fight goes on. The Tactical log part lists the Tactical log from the Begin input on, one line for each entry, the latest last and in view. Each line opens with its time in Ticks, e.g. "552 ·", and goes on:
 
 | Entry | Line, e.g. |
 | --- | --- |
@@ -299,7 +299,7 @@ The margin after "by" is the difference between the Hit chance and the [Hit roll
 
 A Tactical combat that has ended is worth watching again: why a side lost shows in how the fight went. When the Tactical combat has ended, the Combat panel shows its end, and no click on the Map view gives a Tactical order. The end does not cut the fight off: when the Tactical combat ends while it runs, and when the replay comes to the end, the Map view plays on for 10 Time Units at the Speed, so that what the last Fire brought is seen, e.g. a Combatant collapsing, and then stops. From top to bottom the Combat panel holds:
 
-1. **Outcome line:** the [Combat outcome](../../mechanics/combat.md#combat-rounds-and-results) and the time at which it came, e.g. "Won after 412.5 TU". Under it, one line for each side gives the shots it made and the shots that hit, e.g. "Agents' side: 14 shots, 6 hits".
+1. **Outcome line:** the [Combat outcome](../../mechanics/combat.md#combat-rounds-and-results) and the time at which it came, in whole Time Units, rounded down, e.g. "Won after 412 TU". Under it, one line for each side gives the shots it made and the shots that hit, e.g. "Agents' side: 14 shots, 6 hits".
 2. **Replay:** a slider over the time from 0 to the end, whose time the Time line of the Run controls reads. The Map view and the Combatants below show the Tactical combat as it stood at the time of the slider, from the state that `getTacticalStateAt` returns. Play moves the slider on as the time of the fight passed, with all that is [seen on the figures](#combatants-on-the-map-view), and stops at the end. The replay opens at the end, and the Left arrow key and the Right arrow key move the slider by 1 Time Unit.
 3. **Combatants:** as in the fight. Selecting one shows its outlook at the time of the slider.
 4. **Tile scores, Sight, and Symbols:** the [Tile scores](#tile-scores) part, the [Sight part](#sight), and the [Symbols part](#symbols) of the fight, which show the Combatants and the two sides at the time of the slider.
