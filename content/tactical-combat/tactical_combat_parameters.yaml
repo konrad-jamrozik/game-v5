@@ -24,4 +24,7 @@ kneeling_aim_factor: 1.5 # a Kneeling shooter settles its weapon half again as f
 kneeling_kick_factor: 0.7 # and a Fire widens its Spread less
 unseen_attacker_spread: 0.85 # what the Spread of the shot of an Unseen attacker is multiplied by
 unsteadiness_half_time: 30 # in which the part of an Unsteadiness above 1 halves
+burn_interval: 50 # a Combatant on a Burning Tile takes a burn each time this many Ticks have passed
+burn_damage: 4 # the damage outcome of a burn
+door_burn_time: 220 # how long a Tile burns before a Door on one of its Edges burns through
 time_limit: 60000 # the time at which a Tactical combat ends as Retreated, whatever its state

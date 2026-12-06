@@ -1,0 +1,51 @@
+id: frag_grenade
+type: Explosive
+name: Frag grenade
+delivery: thrown
+range: 10 # the greatest distance, in Tiles, of the Tile it is thrown to
+release_time: 50 # every time is in Ticks, of which a Time Unit has 10
+flight_time: 8 # for each Tile of the distance it flies
+fuse: 60 # it lands, hops once, and bursts
+breach_radius: 1.15 # every radius is in Tiles: within this one its Blast breaks the Voxel columns of Pieces
+blast_radius: 3.5 # and within this one it harms Combatants, the more the nearer they are
+damage: 40 # the damage outcome of a Combatant at the Blast point that the Blast reaches whole
+blast: frag # how its flight and its Blast look and sound
+---
+id: incendiary_grenade
+type: Explosive
+name: Incendiary grenade
+delivery: thrown
+range: 10
+release_time: 50
+flight_time: 8
+fuse: 0 # it bursts as it lands
+breach_radius: 0.75 # it breaks little
+blast_radius: 1.5
+damage: 12 # and its Blast harms little: its flames do the harm
+burn_radius: 2.4 # its Blast leaves flames on the Tiles within this radius that they reach
+burn_time: 700 # for this long
+blast: incendiary
+---
+id: rocket
+type: Explosive
+name: Rocket
+delivery: launched
+range: 30
+release_time: 80 # the launcher comes up to the shoulder first
+flight_time: 2 # it flies fast and straight, and bursts on the first thing in its way
+fuse: 0
+breach_radius: 1.9 # it opens a wall three Tiles wide
+blast_radius: 3.5
+damage: 60
+blast: rocket
+---
+id: c4_charge
+type: Explosive
+name: C4 charge
+delivery: set
+release_time: 150 # setting it down takes long
+fuse: 400 # and leaves the Combatant the time of about 15 Sprint steps to get away
+breach_radius: 3.1 # it levels a small building
+blast_radius: 5.5
+damage: 120
+blast: charge

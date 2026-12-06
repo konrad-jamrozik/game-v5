@@ -5,14 +5,14 @@
 | Spec ID | SOUNDS |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | The short sounds the graphical user interface plays in answer to the Player, for the attacks of the Combat replay, and for the shots of a Tactical combat: the Sound set, when each Sound plays, and its settings. |
+| Owns | The short sounds the graphical user interface plays in answer to the Player, for the attacks of the Combat replay, and for the shots and the Blasts of a Tactical combat: the Sound set, when each Sound plays, and its settings. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
 
 The GUI answers the Player's clicks with short sounds, so that the command console feels like a responsive instrument and the Player hears that an order was taken without looking for its effect. Each Sound has one meaning: one Sound answers a Main click, which does something, another answers a Select click, which only chooses what to look at or act on, a third answers a Go back, which leaves or cancels something, and a fourth announces that an Advance turn brought news worth a Turn summary.
 
-The Combat replay and the Combat simulator V2 are where the GUI plays Sounds for what it shows rather than for a click: a fight is watched there, so each shot is heard as it is seen, with a Sound for its Weapon and another for its hit.
+The Combat replay and the Combat simulator V2 are where the GUI plays Sounds for what it shows rather than for a click: a fight is watched there, so each shot and Blast is heard as it is seen, with a Sound for its Weapon and another for its hit.
 
 Sounds belong to the [Graphical User Interface](gui.md) alone, like the [Music](music.md) they play over. They read no game state beyond what the GUI already shows, change no [Campaign state](../foundation/core-concepts.md#campaign-and-session), and draw no random outcome of a [Campaign](../foundation/core-concepts.md#campaign-and-session); the [Command-Line Interface](cli.md) plays no sounds. Their two settings are part of [Global configuration](../foundation/engine-contract.md#persisted-data), so a choice the Player makes once applies in every later [Session](../foundation/core-concepts.md#campaign-and-session).
 
@@ -20,9 +20,9 @@ Sounds belong to the [Graphical User Interface](gui.md) alone, like the [Music](
 
 | Term | Definition |
 | --- | --- |
-| Sound | One short sound that the GUI plays in answer to the Player, for an attack of the [Combat replay](screens/combat-replay.md#glossary), or for a shot of a [Tactical combat](../mechanics/tactical-combat.md#combat-map), [supplied as one audio file](#sound-set) and named by its Sound name. |
+| Sound | One short sound that the GUI plays in answer to the Player, for an attack of the [Combat replay](screens/combat-replay.md#glossary), or for a shot or a [Blast](../mechanics/tactical-combat.md#blasts) of a [Tactical combat](../mechanics/tactical-combat.md#combat-map), [supplied as one audio file](#sound-set) and named by its Sound name. |
 | Combat replay Sound | A Sound that the GUI plays [for an attack that the Combat replay plays](#combat-replay-sounds), e.g. `shot-rifle`. |
-| Tactical combat Sound | A Sound that the GUI plays [for a shot of a Tactical combat that the Map view shows](#tactical-combat-sounds), e.g. `hit-energy`. |
+| Tactical combat Sound | A Sound that the GUI plays [for a shot or a Blast of a Tactical combat that the Map view shows](#tactical-combat-sounds), e.g. `hit-energy`. |
 | Sound name | The name of a Sound, which is the name of its file without the extension, e.g. `main-click`. |
 | Sound set | The [Sounds](#sound-set) that the [Game build](../foundation/core-concepts.md#game-build-and-content) supplies for the GUI to play. |
 | Main click | A Player input that [does something](#main-click), e.g. opens a Detail view, advances the Turn, or hires Agents. |
@@ -52,6 +52,10 @@ The GUI plays the following Sounds. A file of the directory whose Sound name is 
 | `shot-` followed by a [shot](screens/combat-replay.md#shots) with a hyphen for each underscore, e.g. `shot-light-pistol` | When a Weapon with that shot [fires in the Combat replay](#combat-replay-sounds) or [in a Tactical combat](#tactical-combat-sounds). |
 | `hit-blade`, `hit-kinetic`, `hit-energy` | When a shot of that kind [hits its defender in the Combat replay](#combat-replay-sounds) or [a Combatant in a Tactical combat](#tactical-combat-sounds). |
 | `miss-kinetic-1`, `miss-kinetic-2`, `miss-kinetic-3` | One of the three when a kinetic shot [passes its defender in the Combat replay](#combat-replay-sounds) or [hits no Combatant in a Tactical combat](#tactical-combat-sounds). |
+| `release-thrown`, `release-launched`, `release-set` | When the [Release](../mechanics/tactical-combat.md#blasts) of an [Explosive](../mechanics/tactical-combat.md#blasts) with that `delivery` [takes effect in a Tactical combat](#tactical-combat-sounds). |
+| `blast-` followed by a `blast` of an Explosive, e.g. `blast-frag` | When an Explosive with that `blast` [bursts in a Tactical combat](#tactical-combat-sounds). |
+| `rubble` | When a Blast [makes a Piece fall](#tactical-combat-sounds). |
+| `flames` | While [Tiles](../mechanics/tactical-combat.md#combat-map) [burn after a Blast](#tactical-combat-sounds). |
 
 # When Sounds play
 
@@ -118,7 +122,14 @@ A Tactical combat is watched on the [Map view](screens/combat-simulator-v2.md#gl
 2. **Hit:** when the shot hits a [Combatant](../mechanics/domain-model.md#combat), one Sound as it lands on it: `hit-kinetic` for a kinetic shot, and `hit-energy` for an energy shot.
 3. **Miss:** when a kinetic shot hits no Combatant, one of `miss-kinetic-1`, `miss-kinetic-2`, and `miss-kinetic-3` once, as it ends. Which one follows from the place of the Fire in the [Tactical log](../mechanics/tactical-combat.md#play).
 
-A Fire that is shown without being played plays no Sound, e.g. while the Tactical combat is paused or while the slider of its replay is dragged. The [limits on Combat replay Sounds](#combat-replay-sounds) hold for the Tactical combat Sounds as well, i.e. one Sound of a Sound name at one moment, at most 6 at the same time, and the shift in pitch, which follows from the place of the Fire in the Tactical log.
+An Explosive is heard as it is seen too. For each that the Map view shows as the Tactical combat runs, or as its replay plays, the GUI plays:
+
+1. **Release:** the `release-` Sound of its `delivery`, as its Release takes effect.
+2. **Blast:** the `blast-` Sound of its `blast`, as it bursts.
+3. **Rubble:** `rubble` once, 2 [Time Units](../mechanics/tactical-combat.md#play) after a Blast that made at least one [Piece](../mechanics/tactical-combat.md#pieces) fall.
+4. **Flames:** `flames` once as a Blast leaves [Burning Tiles](../mechanics/tactical-combat.md#blasts), and again every 15 Time Units while one of them burns.
+
+A Fire or an Explosive that is shown without being played plays no Sound, e.g. while the Tactical combat is paused or while the slider of its replay is dragged. The shift in pitch of the Sounds of an Explosive follows from the place of its Release in the Tactical log. The [limits on Combat replay Sounds](#combat-replay-sounds) hold for the Tactical combat Sounds as well, i.e. one Sound of a Sound name at one moment, at most 6 at the same time, and the shift in pitch, which follows from the place of the Fire in the Tactical log.
 
 # Sound settings
 

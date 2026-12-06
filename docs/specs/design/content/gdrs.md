@@ -108,7 +108,7 @@ The GDRs are authored in YAML files under the `content/` directory at the reposi
 | `content/investigations/` | [Investigations](../mechanics/investigations.md) | `investigation_archetypes.yaml`, `investigation_parameters.yaml` |
 | `content/missions/` | [Missions](../mechanics/missions.md) | `mission_site_archetypes.yaml`, `mission_archetypes.yaml`, `scheduled_mission_sites.yaml` |
 | `content/combat/` | [Combat](../mechanics/combat.md) | `enemy_archetypes.yaml`, `weapons.yaml`, `armors.yaml`, `ammo_types.yaml`, `combat_parameters.yaml` |
-| `content/tactical-combat/` | [Tactical Combat](../mechanics/tactical-combat.md) | `tactical_combat_parameters.yaml`, `weapon_handlings.yaml`, and the directory `combat_maps/`, with one file for each CombatMap |
+| `content/tactical-combat/` | [Tactical Combat](../mechanics/tactical-combat.md) | `tactical_combat_parameters.yaml`, `weapon_handlings.yaml`, `explosives.yaml`, and the directory `combat_maps/`, with one file for each CombatMap |
 | `content/tactical-ai/` | [Tactical AI](../mechanics/tactical-ai.md) | `tactical_ai_parameters.yaml` |
 | `content/equipment/` | [Equipment](../mechanics/equipment.md) | `equipment_parameters.yaml` |
 | `content/agent-recovery/` | [Agent Recovery](../mechanics/agent-recovery.md) | `recovery_parameters.yaml` |
@@ -150,6 +150,9 @@ The [coverage of parameter GDRs](../mechanics/compendium.md#coverage-of-paramete
 | `tactical_combat_parameters` | `kneeling_kick_factor` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `unseen_attacker_spread` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `unsteadiness_half_time` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `burn_interval` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `burn_damage` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `door_burn_time` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `time_limit` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `reaction_delay` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `unseen_reaction_delay` | As for `cautious_step`. |

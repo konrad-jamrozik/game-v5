@@ -132,7 +132,7 @@ While a side is in Bounding overwatch, one of its Fire teams makes a Bound while
 
 - **Start of a Bound:** when a Fire team starts its Bound, each Bounding Combatant of it has not made its move of the Bound, which starts from the Tile on which it then stands, and a decision falls due for it at once. A Combatant that comes to be Bounding while the Bound runs has made its move of that Bound. When a side starts Bounding overwatch, a decision falls due at once for each Overwatching Combatant of it too, so that it stops where it is. The first Fire team makes the first Bound, or the second while no Combatant of the first is Able to fight.
 - **Move of the Bound:** a Bounding Combatant has made its move of the Bound once a decision has it keep the Tile it stands on, once a [Go to](tactical-combat.md#play) that a decision gave it ends on the Tile it names, or once an Order input gives it a Tactical order.
-- **Keeping its Tile:** an Overwatching Combatant, and a Bounding one that has made its move of the Bound, keeps the Tile it stands on until the Bound ends, so it [shoots](tactical-combat.md#play) from where it stands, or stands there with its weapon raised. It has no other Candidate Tile, with one exception, so that nobody waits out a Bound in the open beside cover: while the Tile it stands on is no [Sheltered Tile](#sheltered-tiles) for it, the Sheltered Tiles to which a [Path](tactical-combat.md#position-and-sight) of a time of at most `shelter_reach` leads are Candidate Tiles too, and it goes to one only where the Tile score says so.
+- **Keeping its Tile:** an Overwatching Combatant, and a Bounding one that has made its move of the Bound, keeps the Tile it stands on until the Bound ends, so it [shoots](tactical-combat.md#play) from where it stands, or stands there with its weapon raised. It has no other Candidate Tile, with one exception, so that nobody waits out a Bound in the open beside cover: while the Tile it stands on is no [Sheltered Tile](#sheltered-tiles) for it, the Sheltered Tiles to which a [Path](tactical-combat.md#position-and-sight) of a time of at most `shelter_reach` leads are Candidate Tiles too, and it goes to one only where the Tile score says so. No Combatant keeps a [Burning Tile](tactical-combat.md#burning-tiles): one that stands on it has the Candidate Tiles of a Combatant that keeps no Tile.
 - **End of a Bound:** the Bound ends, and the other Fire team starts its Bound, so that the Fire teams swap Tasks, after the first Tick after which both of these hold: `bound_pause` has passed since the Bound started, and, of the Bounding Combatants for which the Tactical AI decides, each has made its move of the Bound and has its weapon raised. While no Combatant of the other Fire team is Able to fight, the same Fire team starts its next Bound instead.
 
 E.g., with a `bound_pause` of 100, the first Fire team of a side starts its Bound at the time 400. Its two Combatants reach their Tiles at 523 and at 610 and have their weapons raised at 551 and at 642, so the Bound ends at 642 and the second Fire team starts its Bound: its Combatants are now Bounding, and the first two are Overwatching.
@@ -155,10 +155,11 @@ A Combatant does not think in every [Tick](tactical-combat.md#play): it decides 
   - The Tile of the Combatant and the Tile of an opponent come to have [Line of sight](tactical-combat.md#position-and-sight), or cease to have it, or an opponent on a Tile that has it ceases to be Able to fight.
   - The Combatant is the target of the [Fire](tactical-combat.md#shots) of an opponent.
   - One of the others of its side ceases to be Able to fight.
+  - The Tile on which the Combatant stands comes to be a [Burning Tile](tactical-combat.md#blasts).
   - Its Task changes, other than among Advancing, Bounding, and Overwatching.
 - **In any case:** `rethink_time` after its last decision.
 
-A decision that falls due while the Combatant makes a Step, a [Rotation](tactical-combat.md#position-and-sight), a Fire, or a [Recover](tactical-combat.md#shots) waits until that [Tactical action](tactical-combat.md#play) has taken effect, and after a Fire until the Recover that follows has. Once a decision is made, every delay that was running ends.
+A decision that falls due while the Combatant makes a Step, a [Rotation](tactical-combat.md#position-and-sight), a [Release](tactical-combat.md#blasts), a Fire, or a [Recover](tactical-combat.md#shots) waits until that [Tactical action](tactical-combat.md#play) has taken effect, and after a Fire until the Recover that follows has. Once a decision is made, every delay that was running ends.
 
 Two Combatants of a side that decided by the same state would set off for the same Tile. So the decisions of one Tick are made one after another, in the order of the Combatants, and each counts every Tactical order that an earlier decision of that Tick gave one of the others of its side as the Tactical order which that Combatant has. E.g., the second Combatant of a side to decide in a Tick has no Candidate Tile that the Go to which the first was just given names.
 
@@ -184,8 +185,11 @@ A Combatant weighs the Tile it stands on against the Tiles it could soon stand o
 
 A Bounding Combatant that has not made its move of the Bound goes from cover to cover: when at least one of those other Tiles is a [Sheltered Tile](#sheltered-tiles) for it, only the Sheltered Tiles among them are Candidate Tiles. A Combatant that [keeps its Tile](#bounding-overwatch) has no Candidate Tile but the one it stands on. E.g., a Bounding Combatant that has not made its move of the Bound, for which these rules leave 20 other Tiles, 4 of them Sheltered Tiles, weighs those 4 and the Tile it stands on. Where none of the 20 is a Sheltered Tile, it weighs all 20, so that open ground stops no side for good.
 
-Two kinds of Combatant go rather than weigh whether to: each has the Tile it stands on as a Candidate Tile only when it has no other.
+No Burning Tile is a Candidate Tile but the one the Combatant stands on.
 
+Three kinds of Combatant go rather than weigh whether to: each has the Tile it stands on as a Candidate Tile only when it has no other.
+
+- **In flames:** a Combatant that stands on a Burning Tile, so that it gets out whatever the ground around it is worth.
 - **Falling back:** a Falling back Combatant that stands outside the Starting area of its side, so that it goes back whatever lies on the way, and stays once it is there. E.g., such a Combatant with a way left of 400 Ticks weighs a Tile with a way left of 360 and not one with a way left of 440, however little Exposure that one has.
 - **Move of the Bound:** a Bounding Combatant that has not made its move of the Bound and stands on a Tile from which the way left is more than 0, so that with each Bound of its Fire team it comes nearer, until it would see an opponent in range. Without this so short a way would seldom be worth its Travel, and a side would stop short of the other for good.
 
@@ -302,7 +306,7 @@ A decision first settles where the Combatant should be, and then what it does th
 
 - **Another Tile than it stands on:** the decision gives a Go to that Tile, with the [Step type](#step-type-of-a-go-to) that suits it.
 - **The Tile it stands on, with another body:** where the Offence of the Tile is above 0 and the Combatant is not Kneeling as the [body of the Tile](#body-on-a-tile) is, or has not its Lean, the decision gives a [Face](tactical-combat.md#play) that names that body, with the [Facing](tactical-combat.md#position-and-sight) nearest to the direction from its Tile to the Tile of the opponent against which its Damage rate is greatest.
-- **The Tile it stands on, with a target:** otherwise a target is an opponent to which the Combatant has a Line of fire. Among every target and every Shot type that its Weapon handling offers, the decision gives the [Shoot](tactical-combat.md#play) with the greatest shot value, where that is above 0:
+- **The Tile it stands on, with a target:** otherwise a target is an opponent to which the Combatant has a Line of fire. Among every target and every Shot type that its Weapon handling offers, the decision gives the [Shoot](tactical-combat.md#play) with the greatest shot value, where that is above 0 and no [Blast](tactical-combat.md#blasts) value is greater:
 
   ```text
   shot value = Σ over each Fire of (hit chance − friendly_fire_weight × own side chance) / 1000 × effective weapon damage × 10 / time
@@ -310,9 +314,18 @@ A decision first settles where the Combatant should be, and then what it does th
 
   The time is that of the [Damage rate](#damage-rate) of the Shot type. The hit chance is the Hit chance of the Fire, were its Aim to start in this Tick at a target that makes no Step, with every Combatant as it is: the weapon settled as it is, the Unsteadiness the Combatant has, and the bodies of the other Combatants in the way. The own side chance is the [Probability](../foundation/numbers.md#glossary) that the shot hits one of the others of its side, in thousandths as a Hit chance is, so that a Combatant shoots past the others of its side only where the target is worth it. The shot value of a target that the Shoot of one of the others of its side names counts `focus_bonus` percent more, so that a side brings its opponents down one at a time.
 
-- **The Tile it stands on, without a target:** where no shot value is above 0, the decision gives a Face that names Kneeling, the Facing nearest to the direction from its Tile to the Tile of the opponent at the least distance, and the Lean with which it watches round a corner: the Lean toward the Tile to which the first Step of the [way](#pull) from its Tile to the Tile of that opponent goes, where the Tile has that [Lean past a corner](#body-on-a-tile), and none otherwise. A Combatant that is so already, with a raised weapon, is given no Tactical order, and waits.
+- **The Tile it stands on, with an [Explosive](tactical-combat.md#blasts):** a Combatant that carries an Explosive also weighs sending it, as one more way to deal damage, in the measure of a shot value. It weighs each Explosive it carries whose `delivery` is not `set`, at the Tile of each opponent for which the rules would let the Release start once the Combatant has turned toward that Tile and lowered its weapon. The decision gives the [Bomb](tactical-combat.md#play) with the greatest Blast value, where that is above 0 and greater than every shot value:
 
-A decision that gives the Tactical order the Combatant already has, i.e. a Go to that names the same Tile, a Shoot at the same target by the same Shot type, or a Face that names the same, changes nothing, so the Combatant goes on with the Tactical action it is making.
+  ```text
+  Blast value = Σ over each opponent of (damage outcome) × 10 / time
+  time        = lower + release_time + time from the Release to the Blast + raise
+  ```
+
+  The damage outcomes are those of the Blast, were the Release to take effect in this Tick and the Explosive to burst in it, with every Combatant as it stands. The `lower` and the `raise` are those of the Weapon handling of the Combatant, so the time is what the Bomb takes from its shooting. Two things keep a side from wasting Explosives and from harming itself. An opponent the middle of whose body lies within the `blast_radius` of an Explosive under way, from its [Blast point](tactical-combat.md#blasts), counts for nothing. And a Bomb whose Blast would harm the Combatant or one of the others of its side is not weighed.
+
+- **The Tile it stands on, without a target:** where no shot value and no Blast value is above 0, the decision gives a Face that names Kneeling, the Facing nearest to the direction from its Tile to the Tile of the opponent at the least distance, and the Lean with which it watches round a corner: the Lean toward the Tile to which the first Step of the [way](#pull) from its Tile to the Tile of that opponent goes, where the Tile has that [Lean past a corner](#body-on-a-tile), and none otherwise. A Combatant that is so already, with a raised weapon, is given no Tactical order, and waits.
+
+A decision that gives the Tactical order the Combatant already has, i.e. a Go to that names the same Tile, a Shoot at the same target by the same Shot type, a Face that names the same, or a Bomb with the same Explosive at the same Tile, changes nothing, so the Combatant goes on with the Tactical action it is making.
 
 ## Step type of a Go to
 
@@ -377,3 +390,4 @@ The Tactical AI needs no operation of its own to act: it decides as the Ticks of
 - TODO (later): Stances that engage from long range and that flank.
 - TODO (later): How well and how fast a Combatant decides, as a value of the Combatant.
 - TODO (later): The least Hit chance at which a decision gives the Shoot. A decision gives it at any Hit chance, e.g. at one under 1%.
+- TODO (later): A Combatant that gets away from an Explosive under way, one that breaks a Piece to open a way or a Line of fire, and one that sets an Explosive.

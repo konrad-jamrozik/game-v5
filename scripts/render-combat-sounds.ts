@@ -1,5 +1,6 @@
 /**
- * Renders the synthesised Combat replay Sounds of `assets/sounds/` as WAV files: `node scripts/render-combat-sounds.ts`.
+ * Renders the synthesised Combat replay Sounds and Tactical combat Sounds of `assets/sounds/` as WAV files:
+ * `node scripts/render-combat-sounds.ts`.
  * Each Sound is a recipe of filtered noise bursts and swept tones, and the noise comes from a seeded generator, so the
  * same recipe always renders the same file.
  */
@@ -195,6 +196,109 @@ const RECIPES: readonly Recipe[] = [
       noise({ dur: 0.28, peak: 0.95, f0: 2600, f1: 260 }),
       tone({ dur: 0.2, peak: 0.95, f0: 95, f1: 32 }),
       noise({ at: 0.03, dur: 0.7, peak: 0.2, f0: 800, f1: 180 }),
+    ],
+  },
+  // The Blasts of a Tactical combat, by the `blast` of the Explosive: a crack, a body of noise that sweeps down, a low
+  // thump, and a tail. The greater the Blast, the longer and the lower each of them.
+  {
+    name: 'blast-frag',
+    level: 0.8,
+    seed: 63,
+    parts: [
+      noise({ dur: 0.07, peak: 0.9, filter: 'highpass', f0: 1800 }),
+      noise({ dur: 0.45, peak: 0.9, f0: 5000, f1: 200 }),
+      tone({ dur: 0.3, peak: 0.8, f0: 130, f1: 48 }),
+      noise({ at: 0.05, dur: 1.0, peak: 0.3, f0: 700, f1: 120 }),
+    ],
+  },
+  // An incendiary bursts with a soft whoomp and hardly a crack.
+  {
+    name: 'blast-incendiary',
+    level: 0.6,
+    seed: 64,
+    parts: [
+      noise({ dur: 0.05, peak: 0.2, filter: 'highpass', f0: 1200 }),
+      noise({ attack: 0.04, dur: 0.9, peak: 0.7, f0: 1400, f1: 150 }),
+      tone({ attack: 0.02, dur: 0.6, peak: 0.6, f0: 85, f1: 38 }),
+      noise({ at: 0.1, dur: 1.6, peak: 0.35, filter: 'bandpass', q: 0.8, f0: 900, f1: 300 }),
+    ],
+  },
+  {
+    name: 'blast-rocket',
+    level: 0.9,
+    seed: 65,
+    parts: [
+      noise({ dur: 0.09, peak: 1, filter: 'highpass', f0: 1500 }),
+      noise({ dur: 0.8, peak: 1, f0: 6000, f1: 120 }),
+      tone({ dur: 0.6, peak: 1, f0: 120, f1: 36 }),
+      noise({ at: 0.06, dur: 1.8, peak: 0.45, f0: 600, f1: 90 }),
+    ],
+  },
+  {
+    name: 'blast-charge',
+    level: 1,
+    seed: 66,
+    parts: [
+      noise({ dur: 0.12, peak: 1, filter: 'highpass', f0: 1000 }),
+      noise({ dur: 1.4, peak: 1, f0: 7000, f1: 70 }),
+      tone({ dur: 1.3, peak: 1, f0: 95, f1: 26 }),
+      tone({ at: 0.02, dur: 0.9, peak: 0.6, f0: 55, f1: 22 }),
+      noise({ at: 0.1, dur: 3.2, peak: 0.6, f0: 500, f1: 60 }),
+    ],
+  },
+  // The Releases, by the `delivery` of the Explosive: the swish of a throw, the thump and hiss of a launch, and the
+  // click and two beeps of a charge that is set.
+  {
+    name: 'release-thrown',
+    level: 0.25,
+    seed: 67,
+    parts: [noise({ attack: 0.06, dur: 0.16, peak: 0.5, filter: 'bandpass', q: 1.5, f0: 500, f1: 1900 })],
+  },
+  {
+    name: 'release-launched',
+    level: 0.7,
+    seed: 68,
+    parts: [
+      noise({ dur: 0.05, peak: 0.9, filter: 'highpass', f0: 2000 }),
+      tone({ dur: 0.18, peak: 0.8, f0: 150, f1: 50 }),
+      noise({ attack: 0.03, dur: 0.7, peak: 0.7, filter: 'bandpass', q: 0.9, f0: 2600, f1: 700 }),
+    ],
+  },
+  {
+    name: 'release-set',
+    level: 0.35,
+    seed: 69,
+    parts: [
+      noise({ dur: 0.03, peak: 0.6, filter: 'highpass', f0: 2500 }),
+      tone({ at: 0.12, attack: 0.005, dur: 0.07, peak: 0.6, wave: 'square', f0: 1760 }),
+      tone({ at: 0.3, attack: 0.005, dur: 0.07, peak: 0.6, wave: 'square', f0: 1760 }),
+    ],
+  },
+  // A Piece that falls: a few low bursts, one after another.
+  {
+    name: 'rubble',
+    level: 0.5,
+    seed: 70,
+    parts: [
+      noise({ dur: 0.25, peak: 0.8, f0: 900, f1: 200 }),
+      noise({ at: 0.12, dur: 0.3, peak: 0.6, f0: 700, f1: 160 }),
+      noise({ at: 0.3, dur: 0.35, peak: 0.5, f0: 1100, f1: 180 }),
+      noise({ at: 0.5, dur: 0.4, peak: 0.35, f0: 600, f1: 140 }),
+      tone({ at: 0.05, dur: 0.2, peak: 0.4, f0: 70, f1: 40 }),
+    ],
+  },
+  // Flames: a soft roar with a few crackles over it.
+  {
+    name: 'flames',
+    level: 0.35,
+    seed: 71,
+    parts: [
+      noise({ attack: 0.25, dur: 1.3, peak: 0.6, filter: 'bandpass', q: 0.6, f0: 500, f1: 350 }),
+      noise({ at: 0.2, dur: 0.02, peak: 0.5, filter: 'highpass', f0: 3000 }),
+      noise({ at: 0.47, dur: 0.015, peak: 0.4, filter: 'highpass', f0: 3500 }),
+      noise({ at: 0.71, dur: 0.02, peak: 0.5, filter: 'highpass', f0: 2800 }),
+      noise({ at: 0.98, dur: 0.015, peak: 0.35, filter: 'highpass', f0: 3200 }),
+      noise({ at: 1.2, dur: 0.02, peak: 0.4, filter: 'highpass', f0: 3000 }),
     ],
   },
 ]

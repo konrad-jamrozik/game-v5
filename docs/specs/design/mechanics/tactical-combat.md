@@ -5,14 +5,14 @@
 | Spec ID | TCOMBAT |
 | Family | Mechanics |
 | Audience | Engine designer, Content designer, Implementer |
-| Owns | Tactical combat: the Combat map it is fought on, with its Tiles, Edges, Pieces, and Starting areas; Placement; its time in Ticks and Time Units; the Tactical actions that take time, the Tactical orders that string them together, and the Tactical inputs that steer it; Voxels, the body of a Combatant, Kneeling, and the Lean; Line of sight, the Field of view, and what a Combatant watches; Line of fire; the parts of a shot, the Shot types, the Spread, Unsteadiness, the Aim point, what a shot hits, its Hit chance, and what it does; how a Tactical combat ends; the Tactical log; and the CombatMap GDRs, the WeaponHandling GDRs, and the TacticalCombatParameters GDR. |
+| Owns | Tactical combat: the Combat map it is fought on, with its Tiles, Edges, Pieces, and Starting areas; Placement; its time in Ticks and Time Units; the Tactical actions that take time, the Tactical orders that string them together, and the Tactical inputs that steer it; Voxels, the body of a Combatant, Kneeling, and the Lean; Line of sight, the Field of view, and what a Combatant watches; Line of fire; the parts of a shot, the Shot types, the Spread, Unsteadiness, the Aim point, what a shot hits, its Hit chance, and what it does; Explosives, the Release, the Blast, the Voxel columns it breaks, the harm it does, and Burning Tiles; how a Tactical combat ends; the Tactical log; and the CombatMap GDRs, the WeaponHandling GDRs, the Explosive GDRs, and the TacticalCombatParameters GDR. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
 
 In a [Combat](domain-model.md#combat), where a Combatant stands means nothing: every Combatant can attack every opponent. A Tactical combat gives the clash a place. It is fought on a Combat map, where the ground decides whom a Combatant can reach, what it sees, and what shields it.
 
-A Combat map is a grid of square Tiles, and everything that shapes the ground is a Piece, which stands on the Edge between two Tiles, as a Wall does, or on a Tile, as Sandbags do. On that ground both sides act at the same time. Everything a Combatant does is a Tactical action that takes time, counted in Ticks, so that going somewhere, looking another way, and bringing a weapon to bear compete for the same moments, and the Combatant whose weapon is ready first makes the first shot. A shot is a straight line that strays while the weapon is unsettled and hits the first thing in its way.
+A Combat map is a grid of square Tiles, and everything that shapes the ground is a Piece, which stands on the Edge between two Tiles, as a Wall does, or on a Tile, as Sandbags do. On it both sides act at the same time. Everything a Combatant does is a Tactical action that takes time, so that going somewhere and bringing a weapon to bear compete for the same moments, and whoever is ready first shoots first. A shot is a straight line that strays while the weapon is unsettled and hits the first thing in its way. The Blast of an Explosive harms whom no shot reaches and breaks what shields them.
 
 Tactical combat stands beside Combat: its Combatants have the values of a Combat, and a hit means the same in both, but no [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) is decided by one. It is being built in a tool of the Game designer.
 
@@ -31,6 +31,7 @@ The ground of a Tactical combat and its parts.
 | Starting area | The Tiles of a Combat map on which the Combatants of one side stand when a Tactical combat starts. | Spawn area; deployment zone |
 | Starting location | The Tiles of a Starting area near one Tile of it, on which the Combatants of a side start together. | Spawn point; start zone |
 | Voxel | A cube whose side is one seventh of the side of a Tile: the unit in which a height and the body of a Combatant are measured. | Block; cell, naming a Voxel |
+| Voxel column | An upright stack of Voxels of one Piece, one Voxel across and as high as the Piece: the part of a Piece that breaks as a whole. | Segment; chunk, naming a Voxel column |
 
 ## Pieces
 
@@ -58,10 +59,11 @@ How a Tactical combat goes from its start, as its time passes.
 | Time Unit | Ten Ticks: the unit in which a time of a Tactical combat is shown where whole Time Units tell enough; its abbreviation is TU. | Action point; AP |
 | Tick | The unit in which the time of a Tactical combat is counted, and its smallest span. | Frame; turn, naming a Tick |
 | Tactical action | One thing a Combatant does in a Tactical combat, which takes time, e.g. a Step. |  |
-| Tactical order | What a Combatant has set out to do, which it carries out as one Tactical action after another: a Go to, a Shoot, or a Face. | Command; task |
+| Tactical order | What a Combatant has set out to do, which it carries out as one Tactical action after another: a Go to, a Shoot, a Face, or a Bomb. | Command; task |
 | Go to | The Tactical order to reach one Tile. | Move, naming a Tactical order |
 | Shoot | The Tactical order to shoot at one Combatant of the other side by one Shot type. | Attack, naming a Tactical order |
 | Face | The Tactical order to take one Facing, to be Kneeling or not, and to have one Lean or none, with the weapon raised. | Overwatch; guard |
+| Bomb | The Tactical order to send one Explosive to one Tile. | Throw, naming a Tactical order; grenade, naming a Tactical order |
 | Tactical input | One thing that whoever plays a Tactical combat does to it from outside, e.g. giving a Combatant a Tactical order. | Player action, naming a Tactical input |
 | Tactical log | The list of what happened in one Tactical combat that is worth reading back, each with the time at which it happened. | Combat log, naming a Tactical log |
 
@@ -112,6 +114,18 @@ The weapon a shot is made with, the ways it is made, its parts, and where it goe
 | Unsteadiness | What a Step leaves a Combatant with: a factor on the Spread of its shots, which falls back to 1 by itself. | Aim debt; movement penalty |
 | Unseen attacker | A Combatant that makes a shot from a Tile outside the Field of view of the Combatant the shot is made at. | Flanker; backstabber |
 
+## Blasts
+
+What bursts on a Combat map, and what it leaves behind.
+
+| Term | Definition | Prohibited synonyms |
+| --- | --- | --- |
+| Explosive | Something a Combatant carries besides its Weapon and sends to one Tile, where it bursts, e.g. a grenade: one Explosive GDR. | Bomb, naming an Explosive; ordnance; munition |
+| Release | The Tactical action by which an Explosive leaves a Combatant: it is thrown, launched, or set down. | Throw, naming every Release; toss |
+| Blast | The burst of an Explosive, which breaks the Voxel columns of the Pieces around it and harms the Combatants it reaches. | Explosion; detonation |
+| Blast point | The point at which an Explosive bursts. | Impact point; ground zero |
+| Burning Tile | A Tile on which flames burn for a time: they harm a Combatant that stands on it, and no Combatant steps onto it from a Tile that does not burn. | Fire, naming flames; burning ground |
+
 # Tiles and Edges
 
 A Combat map measures the ground in Tiles, so that every distance, reach, and line on it is counted the same way. It is a rectangle `width` Tiles from west to east and `height` Tiles from north to south. A Tile is 1 metre on a side, the room one standing Combatant takes, so a distance in Tiles is a distance in metres. The distance between two Tiles is the distance between their centres, in Tiles, rounded down: the greatest whole number whose square is at most Δx² + Δy², where the two Tiles lie Δx columns and Δy rows apart. E.g., Tiles 3 columns and 4 rows apart are at a distance of 5, and Tiles 1 column and 1 row apart at a distance of 1.
@@ -140,6 +154,8 @@ A Piece is beside a Tile when it stands at it: an Edge piece is beside the two T
 | Sandbags         | Tile      | Blocked  | Open    | 7      | `S`    |
 
 The Letter is the character that stands for the Piece in a [CombatMap](#combatmap). A Door stands closed on a Combat map, and its row describes it closed.
+
+A Piece is made of Voxel columns, so that a [Blast](#blast) breaks part of it and leaves the rest standing. An Edge piece is 7 Voxel columns side by side along its Edge, and a Tile object 49 of them, 7 rows of 7 on its Tile. A Piece whose Height is None has none. While any of its Voxel columns stands, a Piece has the Movement, the Sight, and the Height of its kind, so a gap in a Wall lets a shot through and nothing else.
 
 # Starting areas
 
@@ -176,7 +192,7 @@ E.g., on a Combat map 3 Tiles wide and 2 high, `north_edges` of `WDW`, `...`, an
 
 A Tactical combat runs by itself: once it has begun, its time passes, each Combatant carries out the Tactical order it has, and nothing waits for a decision. Whoever plays it steers it from outside, by [Tactical inputs](#tactical-inputs), so that the same rules serve a hand that plays it and a replay.
 
-At every moment it has one state: its Combat map, its Open Doors, its [time](#time), each Combatant with its Tile, its Facing, whether it is Kneeling, its Lean, whether its weapon is raised, the target on which its weapon is [settled](#spread) with its Spread, the Step type of its last Step with the time at which that Step took effect, its Tactical order, the Tactical action it is making with the time that has passed of it, and [what a shot can take from it](#combatants), its seed, each Tactical input made after Placement with its time, its Tactical log, and how far it has come, i.e. Placement, the fight, or [its end](#end-of-a-tactical-combat). Nothing of the state is hidden from either side.
+At every moment it has one state: its Combat map, its Open Doors, the broken Voxel columns of its Pieces, its [Burning Tiles](#burning-tiles) with the time at which each started to burn and the time until which it burns, each [Explosive under way](#release) with the Combatant that sent it, its Blast point, and the time at which it bursts, its [time](#time), each Combatant with its Tile, its Facing, whether it is Kneeling, its Lean, whether its weapon is raised, the target on which its weapon is [settled](#spread) with its Spread, the Step type of its last Step with the time at which that Step took effect, its Tactical order, the Tactical action it is making with the time that has passed of it, the Explosives it carries, and [what a shot can take from it](#combatants), its seed, each Tactical input made after Placement with its time, its Tactical log, and how far it has come, i.e. Placement, the fight, or [its end](#end-of-a-tactical-combat). Nothing of the state is hidden from either side.
 
 ## Combatants
 
@@ -185,6 +201,7 @@ A Tactical combat is fought by Combatants that whoever starts it supplies as val
 - **A name and a side:** the side is the Agents' side or the Enemies' side.
 - **The values of a Combat:** those of an [explicit entry of a Detached Combat](combat.md#detached-combat). Its [current armor](agents-spec.md#combatant-attributes) at the start is its [effective armor](agents-spec.md#combatant-attributes).
 - **A Weapon:** by its identifier, and only one that a [Weapon handling](#weaponhandling) names, e.g. not a knife that none names.
+- **Explosives:** how many of each [Explosive](#explosive) it carries, a whole number from 0 to 9 for each, and none of one that is not named.
 
 The [effective skill](agents-spec.md#effective-skill) of a Combatant is formed from its values as they stand in the Tick that reads it.
 
@@ -222,13 +239,14 @@ The weapon of a Combatant is raised or lowered, and which it is decides what the
 | Fire | The [time of the Fire](#shot-types) | Raised | Never |
 | Recover | The `recover` of its Weapon handling | Raised | Never |
 | Lower | The `lower` of its Weapon handling | Raised, and lowered when it takes effect | In any Tick |
+| Release | The `release_time` of its [Explosive](#release) | Lowered | In any Tick |
 
 ## Step
 
 A Step takes a Combatant to a Tile beside its own, and the ground and the other Combatants decide whether it can be made. How fast it goes is a choice: a Combatant that hurries is across open ground sooner, and one that goes slowly keeps its weapon up.
 
 - **Step type:** a Step is made by one of the three Step types, which sets its time and how the Combatant holds its weapon throughout it: raised for a Cautious step, and lowered for a Standard step and a Sprint step.
-- **Where a Step goes:** to a Tile of the Combat map that holds no Tile object, on which no Combatant Able to fight stands, and to which no other Combatant is making a Step.
+- **Where a Step goes:** to a Tile of the Combat map that holds no Tile object, on which no Combatant Able to fight stands, to which no other Combatant is making a Step, and that [flames do not close](#burning-tiles) to it.
 - **Straight Step:** it crosses the Edge between the two Tiles, which holds no Edge piece or one whose Movement is Open.
 - **Diagonal Step:** it passes the corner that the two Tiles share. None of the Edges that meet at that corner holds an Edge piece, and neither of the two other Tiles at that corner holds a Tile object, so that no Combatant cuts the corner of a wall or slips between two Pieces.
 - **Facing:** from the start of the Step the Combatant has the Facing of the direction it goes.
@@ -286,7 +304,7 @@ E.g., two Combatants that stand in Line of sight, each in the Field of view of t
 
 Whether a shot can reach a Combatant is a question about bodies and not about Tiles: a shooter that leans past a corner reaches what the Tile it stands on does not see, and a target that kneels behind Sandbags shows half of itself. A Combatant has a Line of fire to another Combatant when some straight line from the middle of its Weapon voxel reaches the body of the other before anything stops it. What stops such a line stops a shot:
 
-- **Pieces:** an Edge piece stands on the whole of its Edge, with no thickness, and a Tile object fills its Tile. Either stops a line that meets it lower than its Height, at any height where its Height is Full, and nowhere where it is None.
+- **Pieces:** an Edge piece stands on its Edge, with no thickness, and a Tile object fills its Tile, each where its Voxel columns stand and nowhere else. A Voxel column stops a line that meets it lower than the Height of its Piece, and at any height where that Height is Full.
 - **Bodies:** the body of every other Combatant Able to fight, of either side. The body of the Combatant itself stops none of its lines.
 - **Ground:** the ground.
 
@@ -382,6 +400,53 @@ E.g., a Combatant with current health 12 and current armor 4 that is hit with th
 
 A Combatant that is dead or Incapacitated is not Able to fight, and stays so until the Tactical combat ends. The Tactical action it was making ends without taking effect, it has no Tactical order, it is the target of no shot, and it has no body, so that no shot hits it and none is stopped by it. It stays on the Tile it stood on and holds it no longer: every rule treats that Tile as one on which no Combatant stands, so that no fallen Combatant closes a Doorway.
 
+# Blasts
+
+A shot reaches only what a straight line reaches, and it leaves the ground as it was. An Explosive does neither: it harms a Combatant behind what shields it, and it takes that shield away. A Combatant sends an Explosive to a Tile by a Release, the Explosive bursts there in a Blast, and the Blast breaks Voxel columns, harms Combatants, and may leave flames. Nothing of a Blast is a random outcome.
+
+## Release
+
+How an Explosive gets to where it bursts is its `delivery`, and each of the three asks something else of the ground. A Release starts only while the Combatant carries the Explosive, its weapon is lowered, the Tile it sends the Explosive to lies in its Field of view, and that Tile is as the `delivery` asks:
+
+| `delivery` | The Tile | The Blast point |
+| --- | --- | --- |
+| `thrown` | A Tile of the Combat map that holds no Tile object, at a distance of at most `range` from the Tile of the Combatant, with Line of sight to a Tile the Combatant [looks from](#field-of-view). So an Explosive is thrown over a Half-wall and through a window, and not over a Wall. | The middle of the Tile, on the ground. |
+| `launched` | Another Tile of the Combat map, at a distance of at most `range` from the Tile of the Combatant. | Where the first thing stops the straight line from the middle of the Weapon voxel of the Combatant to the middle of the Tile on the ground: a Voxel column or the body of another Combatant, as either [stops a shot](#line-of-fire), and otherwise the ground at the end of that line. |
+| `set` | The Tile the Combatant stands on. | The middle of the Tile, on the ground. |
+
+A Release lasts the `release_time` of the Explosive. When it takes effect, the Combatant carries one fewer of the Explosive, and the Explosive is under way: its Blast point is settled, by the state that Tick found, and nothing moves it, stops it, or sets it off sooner, whatever becomes of the Combatant that sent it. It bursts once its flight and its `fuse` have passed:
+
+```text
+time from the Release to the Blast = Round down(flight_time × distance flown) + fuse
+```
+
+The distance flown is the distance along the ground, in Tiles and not rounded, from the middle of the Weapon voxel of the Combatant to the Blast point, and a `set` Explosive flies no time. E.g., a Combatant throws an Explosive with a `flight_time` of 8 and a `fuse` of 60 at the Tile 5 columns east of its own: the Explosive lands 40 Ticks after the Release took effect, and bursts 100 Ticks after it.
+
+## Blast
+
+A Blast acts on everything near its Blast point, and near is measured along the ground: a distance of a Blast is the distance between two points as seen from above, in Tiles and not rounded, whatever their heights. So a Blast breaks a Wall from the ground to its top. It takes effect in the Tick in which its Explosive bursts, after the Fires of that Tick, in these steps, and where several Explosives burst in one Tick, each step is made for all of them before the next:
+
+1. **Breaking:** every Voxel column whose middle lies at most `breach_radius` from the Blast point breaks. Then each Piece of which more than half of the Voxel columns are broken, by this Blast or by earlier ones, falls: its other Voxel columns break too. A Piece of which no Voxel column stands is on the Combat map no more, so its Edge holds no Edge piece, or its Tile no Tile object.
+2. **Harm:** each Combatant Able to fight, of either side, the middle of whose body lies less than `blast_radius` from the Blast point is harmed, the more the nearer it is and the more of it the Blast reaches:
+
+   ```text
+   damage outcome = Round down(damage × (1 − distance / blast_radius) × Voxels reached / Voxels of its body)
+   ```
+
+   A Voxel of its body is reached when no Voxel column stands in the straight line from the Blast point to the middle of that Voxel, with the Pieces as the first step left them. No body stops such a line, and a Blast point inside a body reaches all of it. A damage outcome above 0 has the Armor and health and the Evaluation of the [effects of a shot](#effects-of-a-shot).
+
+3. **Flames:** the Blast of an Explosive with a `burn_radius` leaves [Burning Tiles](#burning-tiles).
+
+E.g., an Explosive with a `breach_radius` of 1.15 that bursts in the middle of a Tile breaks every Voxel column of the four Edge pieces of that Tile, the farthest of which is 0.66 away. It also breaks 4 of the 7 Voxel columns of each Edge piece that runs out from a corner of that Tile, which therefore falls. With a `damage` of 40 and a `blast_radius` of 3.5, a Combatant that stands 2 Tiles to the east in the open takes Round down(40 × (1 − 2 / 3.5)) = 17. Behind a Half-wall on the west Edge of its Tile it takes 5: the Blast point lies so low that the Half-wall hides 555 of its 814 Voxels, and Round down(40 × (1 − 2 / 3.5) × 259 / 814) = 5.
+
+## Burning Tiles
+
+Flames close ground for a time, which neither a shot nor a Blast does. A Tile burns when its centre lies at most `burn_radius` from the Blast point and the flames reach it. They start on the Tile of the Blast point, i.e. the Tile over which that point lies, or, for a point on an Edge or on a Tile object, the Tile over which the Explosive came to it. From there they go from one such Tile to the next that shares an Edge with it, and stop where a wall would: they cross only an Edge that holds no Edge piece or one whose Sight is Open, and they enter no Tile that holds a Tile object, with the Pieces as the first step of the Blast left them. Each Tile so reached is a Burning Tile from that Tick until `burn_time` later, and one that burns already burns until the later of its two ends.
+
+- **Burns:** in each Tick whose time is a multiple of `burn_interval`, after the Blasts of that Tick, each Combatant Able to fight that stands on a Burning Tile takes a damage outcome of `burn_damage`, with the Armor and health and the Evaluation of the effects of a shot.
+- **Steps:** a Step goes to a Burning Tile only from a Burning Tile, so that a Combatant caught in flames gets out through them, and none walks in.
+- **Doors:** a Door that is no Open Door, on an Edge of a Tile that has burned for `door_burn_time`, burns through: all its Voxel columns break.
+
 # Tactical orders
 
 A Combatant is told what to achieve and not each thing to do: a Tactical order names an end, and the Combatant makes the Tactical actions that lead there, one after another. A Combatant has at most one Tactical order, and one that has none waits. A Tactical order ends when it is carried out or when it fails.
@@ -391,6 +456,7 @@ A Combatant is told what to achieve and not each thing to do: a Tactical order n
 | Go to | A Tile and a Step type | A Lean back when it has a Lean, a Stand up when it is Kneeling, a Raise when its weapon is lowered and the Step type is the Cautious step, or a Lower when its weapon is raised and the Step type is another, then the Steps of a Path of that Step type and of the least time from its Tile to that Tile, which is found again before each Step. | When it stands on the Tile. | When no Path leads to the Tile. |
 | Shoot | A target and a Shot type that its Weapon handling offers | Rotations the shorter way round until the Tile of the target lies in its Field of view, a Raise when its weapon is lowered, then the Aim, the Fires, and the Recover. Its body stays as it is. | After the Recover. | When the Aim cannot start, or is broken off. |
 | Face | A Facing, whether to be Kneeling, and a Lean or none | A Lean back when it has a Lean other than the one named, a Kneel or a Stand up when it is not as named, Rotations the shorter way round until it has the Facing, a Raise when its weapon is lowered, then a Lean out when a Lean is named that it has not. | When it is as named and its weapon is raised. | When the rules do not allow the Lean out. |
+| Bomb | An Explosive it carries and a Tile | Rotations the shorter way round until the Tile lies in its Field of view, a Lower when its weapon is raised, then the [Release](#release). Its body stays as it is. | When the Release has taken effect. | When the Release cannot start. |
 
 A Combatant that is given a Tactical order drops the one it has. The Tactical action it is making goes on where the new Tactical order would have it start that same Tactical action, e.g. a Raise under way when it is given a Shoot. Otherwise it is broken off where that is allowed, and takes effect first where it is not; a Fire is still followed by its Recover.
 
@@ -420,6 +486,9 @@ The Agents' side is retreating from the Tick in which its retreat starts until a
 What happened is kept with the state, so that a Tactical combat is read back from its state alone. The Tactical log holds these, each with its time and in the order in which they happened:
 
 - **Fires:** every Fire, with its shooter, its target, and its Shot type. One that made a shot also has the Spread and the Hit chance of the shot and, for each shot it made, the point at which that shot ended and what it hit there: its target, another Combatant, a Piece, the ground, or nothing. Where a shot hit a Combatant, it has the damage outcome, the Armor removed, the Health removed, and whether it left that Combatant dead or Incapacitated.
+- **Releases:** every Release that took effect, with its Combatant, its Explosive, and the Tile the Explosive was sent to.
+- **Blasts:** every Blast, with its Explosive, the Combatant that sent it, its Blast point, each Piece of which it broke a Voxel column, with whether that Piece fell, each Combatant it harmed, with what a Fire has for a Combatant that its shot hit, and how many Tiles it set burning.
+- **Burns:** every burn of a Combatant on a Burning Tile, with the Armor removed, the Health removed, and whether it left that Combatant dead or Incapacitated.
 - **Tactical inputs:** every Tactical input from Begin on.
 - **The end:** the Combat outcome.
 
@@ -448,9 +517,28 @@ How a Weapon handles in a Tactical combat is content of its own, apart from what
 | `pellets` | Optional: how many shots one Fire of the Weapon makes: a whole number from 2 to 30. A Weapon whose Weapon handling has none makes one. | [What a shot hits](#what-a-shot-hits) |
 | `pellet_spread` | Present exactly when `pellets` is: the least Spread, in degrees, of each of those shots, more than 0 and at most 90. | [Spread](#spread) |
 
+# Explosive
+
+Which Explosives a Game build has, and how far each reaches, is content, so that one is tuned or added without a change of rule. Each Explosive is one GDR of Type Explosive, in `explosives.yaml`, which serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. Each time is a whole number of Ticks, at least 0 and at most 10,000, and each other number has at most two digits after the decimal point.
+
+| Property | Meaning | Read by |
+| --- | --- | --- |
+| `name` | The display name of the Explosive, e.g. "Frag grenade". It is non-empty text. | No rule |
+| `delivery` | How it gets to its Blast point: `thrown`, `launched`, or `set`. | [Release](#release) |
+| `range` | Present exactly when `delivery` is not `set`: the greatest distance, in Tiles, of the Tile it is sent to, a whole number from 1 to 100. | [Release](#release) |
+| `release_time` | How long its Release lasts, at least 1. | [Release](#release) |
+| `flight_time` | Present exactly when `delivery` is not `set`: the time it flies for each Tile of the distance flown. | [Release](#release) |
+| `fuse` | The time from the end of its flight to its Blast. | [Release](#release) |
+| `breach_radius` | The distance, in Tiles, within which its Blast breaks Voxel columns, from 0 to 20. | [Blast](#blast) |
+| `blast_radius` | The distance, in Tiles, within which its Blast harms Combatants: more than 0 and at most 20. | [Blast](#blast) |
+| `damage` | The damage outcome of its Blast for a Combatant at the Blast point that it reaches whole: a whole number from 0 to 1,000. | [Blast](#blast) |
+| `burn_radius` | Optional: the distance, in Tiles, within which its Blast leaves flames, more than 0 and at most 20. | [Burning Tiles](#burning-tiles) |
+| `burn_time` | Present exactly when `burn_radius` is: how long those Tiles burn, at least 1. | [Burning Tiles](#burning-tiles) |
+| `blast` | How its flight and its Blast look and sound to whoever watches the Tactical combat: `frag`, `incendiary`, `rocket`, or `charge`. | No rule |
+
 # TacticalCombatParameters
 
-How long a Tactical action lasts, and what widens and narrows a Spread whatever the Weapon, is content, so that the pace of a Tactical combat is tuned without a change of rule. One GDR of Type TacticalCombatParameters, in `tactical_combat_parameters.yaml`, bundles these numbers. It serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. Each property that is a time is a whole number of Ticks, and each of them but `time_limit` is at most 10,000; each other property has at most two digits after the decimal point.
+How long a Tactical action lasts, what widens and narrows a Spread whatever the Weapon, and what flames do is content, so that the pace of a Tactical combat is tuned without a change of rule. One GDR of Type TacticalCombatParameters, in `tactical_combat_parameters.yaml`, bundles these numbers. It serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. Each property that is a time is a whole number of Ticks, and each of them but `time_limit` is at most 10,000; each other property has at most two digits after the decimal point.
 
 | Property | Meaning | Read by |
 | --- | --- | --- |
@@ -475,6 +563,9 @@ How long a Tactical action lasts, and what widens and narrows a Spread whatever 
 | `kneeling_kick_factor` | What the `kick` of the Fire of a Kneeling shooter is multiplied by, from 0 to 1. | [Spread](#spread) |
 | `unseen_attacker_spread` | What the Spread of the shot of an Unseen attacker is multiplied by: more than 0 and at most 1. | [Spread](#spread) |
 | `unsteadiness_half_time` | The time in which the part of an Unsteadiness above 1 halves, at least 1. | [Unsteadiness](#unsteadiness) |
+| `burn_interval` | The time from one burn of a Combatant on a Burning Tile to the next, at least 1. | [Burning Tiles](#burning-tiles) |
+| `burn_damage` | The damage outcome of a burn: a whole number of at least 0. | [Burning Tiles](#burning-tiles) |
+| `door_burn_time` | How long a Tile burns before a Door on one of its Edges burns through, at least 1. | [Burning Tiles](#burning-tiles) |
 | `time_limit` | The time at which a Tactical combat ends whatever its state, at least 1. | [End of a Tactical combat](#end-of-a-tactical-combat) |
 
 Each of `cautious_step`, `standard_step`, and `sprint_step` has these properties:
@@ -499,12 +590,14 @@ Each of `hip_shot`, `snap_shot`, `aimed_shot`, `scoped_shot`, `burst`, and `full
 A Tactical combat reads no Campaign and changes none, so operations of `session.combatSimulator` serve it, on the terms of a [Detached Combat without a Current campaign](combat.md#detached-combat-without-a-current-campaign). None of them keeps anything: the caller holds the state and hands it back.
 
 - **`getWeaponHandlings()`** returns every [WeaponHandling](#weaponhandling) of the Game build with all its properties, in their authored order.
+- **`getExplosives()`** returns every [Explosive](#explosive) of the Game build with all its properties, in their authored order.
 - **`startTacticalCombat(setup)`** returns the state of a new Tactical combat at the start of Placement. `setup` holds a Combat map as a value with the properties of a [CombatMap](#combatmap), so that a Combat map that is not content can be fought on, the [Combatants](#combatants) of each side in their order, and the [seed](#tactical-log). It rejects a Combat map that is not valid, Combatants that the rules for them do not allow, and a seed that is not permitted.
 - **`applyTacticalInput(state, input)`** returns the state that the Tactical input leaves, or rejects it and says why.
 - **`advanceTacticalCombat(state, ticks)`** returns the state after that many Ticks have passed, or the state at the end of the Tactical combat when it ends first. The same state and number of Ticks give the same state, whatever happened in between.
 - **`getTacticalPath(state, combatant, tile, stepType)`** returns the Path of the least time that a Go to of the Combatant to `tile` with the Step type would start along, with its time, or that none leads there.
 - **`getTacticalShots(state, combatant, tile)`** returns each shot the Combatant would have from `tile`, with both Combatants as they are but the shooter on `tile`: for each Combatant of the other side that is Able to fight and to which it would have a Line of fire, and each Shot type its Weapon handling offers, the time of its Aim, the Spread and the Hit chance of each of its Fires, the distance, whether the shooter would be an Unseen attacker, and the least and the greatest damage outcome of a hit. The Spreads are those of an Aim that starts in this Tick at a target that makes no Step, with the weapon settled as it is where `tile` is the Tile of the Combatant, and settled on no target with an Unsteadiness of 1 elsewhere.
 - **`getTacticalOutlook(state, combatant, tile)`** returns what would hold for the Combatant on `tile`, with its body as it is: for each of the four sides of the Tile, the greater of the Height of the Edge piece on its Edge and the Height of the Tile object on the Tile beyond it, and whether the rules allow a Lean out across it; and each Combatant of the other side that is Able to fight and would have a Line of fire to it, with the share of its body that one would see and whether the Tile lies in the Field of view of that one.
+- **`getTacticalBlast(state, combatant, explosive, tile)`** returns what a Bomb of the Combatant with the Explosive at `tile` would bring, were its Release to take effect in this Tick and the Explosive to burst in it. It says whether the rules would let that Release start once the Combatant has turned toward `tile` and lowered its weapon, and why not where they would not. Where they would, it returns the Blast point, each Piece of which Voxel columns would break, with those Voxel columns and whether the Piece would fall, each Combatant Able to fight that would be harmed, with its damage outcome, and the Tiles that would burn.
 - **`getWatchedTiles(state, who)`** returns the Watched Tiles of `who`, which is one Combatant or one side: every Tile that the Combatant watches, or that at least one Combatant of the side watches, each with the number of them that watch it.
 - **`getSightLines(state, combatant)`** returns the Sight lines of the Combatant: each Combatant of the other side that one joins it to, with whether the Combatant alone watches, that one alone watches, or each watches the other.
 - **`getTacticalStateAt(state, time)`** returns the state the Tactical combat had at `time`, a time from 0 to the time of `state`, [played again](#tactical-log) from its start.
@@ -517,5 +610,5 @@ Each time of these operations is a whole number of Ticks.
 - TODO (later): An attack with a Weapon that has no Weapon handling, on a Combatant that stands on a Tile beside the attacker.
 - TODO (later): Exhaustion that a Tactical combat adds, and Ammo that its shots spend.
 - TODO (later): A Combatant that lies prone.
-- TODO (later): A shot that goes through a Piece or a body, and a Piece that a shot breaks.
+- TODO (later): A shot that goes through a Piece or a body, and a Voxel column that a shot breaks, e.g. the shot of a rail gun.
 - TODO (later): Tactical combat in a Campaign.
