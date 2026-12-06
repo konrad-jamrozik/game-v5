@@ -41,7 +41,7 @@ The Combat simulator V2 has a [close control](../visual-design.md#close-controls
 
 The Combat simulator V2 gives the screen to the Map view, under one row of controls. The row is two lines high, and its controls stand in stacks of two, so that it takes little of the height. From left to right the row holds the title "Combat simulator V2", the controls below, and the close control:
 
-- **Combat map:** a select of every [CombatMap](../../mechanics/tactical-combat.md#combatmap) that `session.combatSimulator.getCombatMaps()` returns, in that order, each shown by its `name`. The screen opens with the first, and selecting another shows it in the [opening view](#camera).
+- **Combat map:** a select of every [CombatMap](../../mechanics/tactical-combat.md#combatmap) that `session.combatSimulator.getCombatMaps()` returns, in that order, each shown by its `name`. The screen opens with the Combat map it showed last, or with the first where it has shown none or that one is no longer offered, and selecting another shows it in the [opening view](#camera).
 - **Walls:** a neutral button that turns [cutting walls down](#walls-cut-down) off and on, and that the W key presses. It reads "Show all walls" while walls are cut down, as they are when the screen opens, and "Cut walls" while every wall stands at its full height.
 - **[Screen limit](../visual-design.md#glossary):** the "Min res" checkbox, whose tooltip reads "Limit the screen to the minimal resolution, 1,408 × 784", and which sets the [Screen limit](../visual-design.md#screen-limit), so that the Game designer tries the screen at the size of the [Reference window](../visual-design.md#reference-window) without leaving it.
 - **Reset view:** a neutral button that brings the Map view back to its opening view.
@@ -64,11 +64,16 @@ Under the row, at the left side of the Map view, stands a legend. Its heading "L
 
 How the Game designer looks at a fight seldom changes, so the screen opens as it was last left, in every later [Session](../../foundation/core-concepts.md#campaign-and-session). The [Global configuration](../../foundation/configuration.md#global-configuration) setting Combat simulator V2 view options holds what each of these controls was last set to:
 
+- the Combat map shown;
 - whether [walls are cut down](#walls-cut-down), and whether the legend is expanded;
 - what the Panel button was last set to, and the Speed;
 - the checkbox and the select of the [Tile scores](#tile-scores), and the Orders by pointer checkbox;
 - the Watched Tiles select, the Sight lines checkbox, and the [Aim lines](combat-replay.md#glossary) checkbox of the [Sight part](#sight);
-- the checkboxes and the select of the [Symbols part](#symbols).
+- the checkboxes and the select of the [Symbols part](#symbols);
+- the two teams of the [setup](#setup), from the first change to a row on, and what the Seed field holds;
+- whether the [Tactical log part](#log-lines) is expanded.
+
+No control of the screen that says how a fight is set up or looked at is left out of it. Teams that name a Weapon or an EnemyArchetype the [Game build](../../foundation/core-concepts.md#game-build-and-content) no longer has are dropped for the teams the setup opens with.
 
 Its [Game build default](../../foundation/engine-contract.md#persisted-data) is what each control is said to open at, e.g. the Speed 1×.
 
