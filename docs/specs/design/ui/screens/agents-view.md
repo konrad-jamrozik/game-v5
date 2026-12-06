@@ -136,7 +136,7 @@ An Agent badge is a 36 px square without text, so that a hundred fit the Referen
 - **Recovery:** in place of the tint, the colour of its current health under Agent condition at 30% over Raised, with one to four dots in Accent text for its Recovery turns remaining: one up to 3, two up to 10, three up to 25, and four above.
 - **Selected:** a 2 px Accent outline.
 
-A line under the title row names what the pointer rests on, so that no Agent badge needs text: the Agent badge's Agent name, Rank, effective skill against [base skill](../../mechanics/agents-spec.md#combatant-attributes), exhaustion, current health against effective max health while on Recovery, and Assignment as the Assignment cell reads it. A "?" at the right end of the title row, like the Help of the [Combat simulator V2](combat-simulator-v2.md#glossary), opens a note that shows each look of an Agent badge beside what it stands for, e.g. the tint at effective skill 0, 125, 250, 375, and 500.
+A line under the title row names what the pointer rests on, so that no Agent badge needs text: the Agent badge's Agent name, Rank, effective skill against [base skill](../../mechanics/agents-spec.md#combatant-attributes), exhaustion, current health against effective max health while on Recovery, and Assignment as the Assignment cell reads it. A "?" in the bottom right corner of the Agents View, clear of the title row, which a wide screen fills with row filters and cap figures, like the Help of the [Combat simulator V2](combat-simulator-v2.md#glossary), opens a note that shows each look of an Agent badge beside what it stands for, e.g. the tint at effective skill 0, 125, 250, 375, and 500.
 
 ## Selecting and dragging
 
