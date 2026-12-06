@@ -139,7 +139,7 @@ An Agent badge is a 36 px square without text, so that a hundred fit the Referen
 - **Recovery:** in place of the tint, the colour of its current health under Agent condition at 30% over Raised, with one to four dots in Accent text for its Recovery turns remaining: one up to 3, two up to 10, three up to 25, and four above.
 - **Selected:** a 2 px Accent outline.
 
-A line under the title row names what the pointer rests on, so that no Agent badge needs text: the Agent badge's Agent name, Rank, effective skill against [base skill](../../mechanics/agents-spec.md#combatant-attributes), exhaustion, current health against effective max health while on Recovery, and Assignment as the Assignment cell reads it. A "?" in the bottom right corner of the Agents View, clear of the title row, which a wide screen fills with row filters and cap figures, like the Help of the [Combat simulator V2](combat-simulator-v2.md#glossary), opens a note that shows each look of an Agent badge beside what it stands for, e.g. the tint at effective skill 0, 125, 250, 375, and 500.
+A line under the title row names what the pointer rests on, so that no Agent badge needs text: the Agent badge's Agent name, Rank, effective skill and [base skill](../../mechanics/agents-spec.md#combatant-attributes), each named in full, exhaustion, current health against effective max health while on Recovery, and Assignment as the Assignment cell reads it. A "?" in the bottom right corner of the Agents View, clear of the title row, which a wide screen fills with row filters and cap figures, like the Help of the [Combat simulator V2](combat-simulator-v2.md#glossary), opens a note that shows each look of an Agent badge beside what it stands for, e.g. the tint at effective skill 0, 125, 250, 375, and 500.
 
 ## Selecting and dragging
 
@@ -189,7 +189,7 @@ Selecting Equip badges works as selecting Agent badges does, except that every A
 
 Dragging Equip badges moves their Agents as dragging Agent badges does, so that the Player reassigns Agents without leaving the Equip grid: onto Standby, Training, or Contracting, or onto an Investigation's cluster, each drop target marked and its Player action made as in the Agent grid. A dragged Agent that cannot take orders makes Action preview reject every drop target, with its reason.
 
-The line under the title row names what the pointer rests on, i.e. the Agent name, Rank, CR with the Equipment Combat rating, effective skill, exhaustion, Weapon, Armor, and Assignment. A "?" in the bottom right corner, as in the Agent grid, opens a note whose first column says how to select, equip one Agent, equip many at once, and move Agents, and whose second column shows each look of an Equip badge beside what it stands for.
+The line under the title row names what the pointer rests on, i.e. the Agent name, Rank, CR with the Equipment Combat rating, effective skill and base skill, each named in full, exhaustion, Weapon, Armor, and Assignment. A "?" in the bottom right corner, as in the Agent grid, opens a note whose first column says how to select, equip one Agent, equip many at once, and move Agents, and whose second column shows each look of an Equip badge beside what it stands for.
 
 ## Buy missing Ammo
 
