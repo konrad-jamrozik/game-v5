@@ -39,14 +39,14 @@ The Combat simulator V2 has a [close control](../visual-design.md#close-controls
 
 # Layout
 
-The Combat simulator V2 gives the screen to the Map view, under one row of controls. From left to right the row holds the title "Combat simulator V2", the controls below, and the close control:
+The Combat simulator V2 gives the screen to the Map view, under one row of controls. The row is two lines high, and its controls stand in stacks of two, so that it takes little of the height. From left to right the row holds the title "Combat simulator V2", the controls below, and the close control:
 
 - **Combat map:** a select of every [CombatMap](../../mechanics/tactical-combat.md#combatmap) that `session.combatSimulator.getCombatMaps()` returns, in that order, each shown by its `name`. The screen opens with the first, and selecting another shows it in the [opening view](#camera).
 - **Walls:** a neutral button that turns [cutting walls down](#walls-cut-down) off and on, and that the W key presses. It reads "Show all walls" while walls are cut down, as they are when the screen opens, and "Cut walls" while every wall stands at its full height.
-- **[Screen limit](../visual-design.md#glossary):** the "Limit the screen to 1408 × 784" checkbox, which sets the [Screen limit](../visual-design.md#screen-limit), so that the Game designer tries the screen at the size of the [Reference window](../visual-design.md#reference-window) without leaving it.
+- **[Screen limit](../visual-design.md#glossary):** the "Min res" checkbox, whose tooltip reads "Limit the screen to the minimal resolution, 1,408 × 784", and which sets the [Screen limit](../visual-design.md#screen-limit), so that the Game designer tries the screen at the size of the [Reference window](../visual-design.md#reference-window) without leaving it.
 - **Reset view:** a neutral button that brings the Map view back to its opening view.
-- **Run controls:** at the left end of a second line of the row, shown while the [Combat panel](#combat-panel) shows the fight or its end, so that a fight is run whatever the Combat panel shows:
-  - the Time line, i.e. the time of the Tactical combat, e.g. "Time 123.4 TU", followed by "Retreating" while the Agents' side is retreating, and at the end the time of the replay, e.g. "Time 123.4 of 412.5 TU";
+- **Run controls:** beside the title, shown while the [Combat panel](#combat-panel) shows the fight or its end, so that a fight is run whatever the Combat panel shows:
+  - the Time line, under the title: the time of the Tactical combat in whole [Time Units](../../mechanics/tactical-combat.md#play), rounded down, e.g. "123 TU", followed by "Retreating" while the Agents' side is retreating, and at the end the time of the replay over the time of the end, e.g. "123/412 TU";
   - Play, the primary button, which reads Pause while the Tactical combat runs or its replay plays, and which the Space key presses;
   - a Speed select of 0.1×, 0.25×, 0.5×, 1×, 2×, and 4×, which opens at 1×. The keys 1 to 6 select these Speeds in that order and let a paused Tactical combat or replay run, and the Backquote key pauses it;
   - in the fight, "+1 TU", a neutral button that the Period key presses and that lets 1 [Time Unit](../../mechanics/tactical-combat.md#play) pass in a paused Tactical combat;
