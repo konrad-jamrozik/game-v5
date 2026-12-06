@@ -147,6 +147,7 @@ Only the Agent badge of an Agent that can take orders can be selected or dragged
 
 - **Click:** adds the Agent to the selection, or removes it when it is selected, so that the Player picks many Agents without holding a key.
 - **Drag from the empty Agent grid:** draws a rectangle that adds every Agent badge it touches.
+- **[Ctrl](../gui.md#glossary)-click:** opens the [Agent details](#agent-details) of that Agent as a Follow, whether or not it can take orders, without changing the selection.
 - **Assignment group name:** pressing it selects every Agent of that Assignment group that can take orders.
 - **Escape, or a click on the empty Agent grid:** clears the selection.
 
