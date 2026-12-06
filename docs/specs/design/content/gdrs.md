@@ -129,42 +129,43 @@ The [coverage of parameter GDRs](../mechanics/compendium.md#coverage-of-paramete
 | `configuration_parameters` | `default_preset` | It names the preset that campaign creation starts from, which the Player sees while creating a Campaign. |
 | `agent_parameters` | `female_name_percent` | It shapes only the [Agent names](../mechanics/agents-spec.md#agent-names), which no rule reads. |
 | `equipment` | `starting_ammo` | It is a mapping, which no Placeholder can show, and the Player sees the rounds it gives in [Storage](../mechanics/equipment.md#glossary) from the first Turn. |
-| `tactical_combat_parameters` | `step_time` | No Campaign has a [Tactical combat](../mechanics/tactical-combat.md#combat-map), which is fought only in a tool of the Game designer. |
-| `tactical_combat_parameters` | `diagonal_step_time` | As for `step_time`. |
-| `tactical_combat_parameters` | `door_opening_time` | As for `step_time`. |
-| `tactical_combat_parameters` | `rotation_time` | As for `step_time`. |
-| `tactical_combat_parameters` | `settle_time` | As for `step_time`. |
-| `tactical_combat_parameters` | `distance_penalty` | As for `step_time`. |
-| `tactical_combat_parameters` | `half_cover` | As for `step_time`. |
-| `tactical_combat_parameters` | `full_cover` | As for `step_time`. |
-| `tactical_combat_parameters` | `adjacent_cover_factor` | As for `step_time`. |
-| `tactical_combat_parameters` | `unseen_attacker_factor` | As for `step_time`. |
-| `tactical_combat_parameters` | `moving_shooter_factor` | As for `step_time`. |
-| `tactical_combat_parameters` | `moving_target_factor` | As for `step_time`. |
-| `tactical_combat_parameters` | `time_limit` | As for `step_time`. |
-| `tactical_ai_parameters` | `reaction_delay` | As for `step_time`. |
-| `tactical_ai_parameters` | `unseen_reaction_delay` | As for `step_time`. |
-| `tactical_ai_parameters` | `rethink_time` | As for `step_time`. |
-| `tactical_ai_parameters` | `reach_time` | As for `step_time`. |
-| `tactical_ai_parameters` | `hold_radius` | As for `step_time`. |
-| `tactical_ai_parameters` | `bounding_overwatch_distance` | As for `step_time`. |
-| `tactical_ai_parameters` | `bound_reach` | As for `step_time`. |
-| `tactical_ai_parameters` | `bound_pause` | As for `step_time`. |
-| `tactical_ai_parameters` | `commitment_margin` | As for `step_time`. |
-| `tactical_ai_parameters` | `fall_back_health_fraction` | As for `step_time`. |
-| `tactical_ai_parameters` | `caution` | As for `step_time`. |
-| `tactical_ai_parameters` | `wounded_caution` | As for `step_time`. |
-| `tactical_ai_parameters` | `advance_caution` | As for `step_time`. |
-| `tactical_ai_parameters` | `hold_position_caution` | As for `step_time`. |
-| `tactical_ai_parameters` | `fall_back_caution` | As for `step_time`. |
-| `tactical_ai_parameters` | `travel_weight` | As for `step_time`. |
-| `tactical_ai_parameters` | `route_exposure_weight` | As for `step_time`. |
-| `tactical_ai_parameters` | `pull_weight` | As for `step_time`. |
-| `tactical_ai_parameters` | `spacing_penalty` | As for `step_time`. |
-| `tactical_ai_parameters` | `spacing_distance` | As for `step_time`. |
-| `tactical_ai_parameters` | `shelter_bonus` | As for `step_time`. |
-| `tactical_ai_parameters` | `shelter_reach` | As for `step_time`. |
-| `tactical_ai_parameters` | `focus_bonus` | As for `step_time`. |
+| `tactical_combat_parameters` | `cautious_step` | No Campaign has a [Tactical combat](../mechanics/tactical-combat.md#combat-map), which is fought only in a tool of the Game designer. |
+| `tactical_combat_parameters` | `standard_step` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `sprint_step` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `door_opening_time` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `rotation_time` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `settle_time` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `distance_penalty` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `half_cover` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `full_cover` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `adjacent_cover_factor` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `unseen_attacker_factor` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `moving_shooter_factor` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `moving_target_factor` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `time_limit` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `reaction_delay` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `unseen_reaction_delay` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `rethink_time` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `reach_time` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `hold_radius` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `bounding_overwatch_distance` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `bound_reach` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `bound_pause` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `commitment_margin` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `fall_back_health_fraction` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `caution` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `wounded_caution` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `advance_caution` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `hold_position_caution` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `fall_back_caution` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `travel_weight` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `route_exposure_weight` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `pull_weight` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `spacing_penalty` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `spacing_distance` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `shelter_bonus` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `shelter_reach` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `focus_bonus` | As for `cautious_step`. |
 
 The repository check `npm run compendium:check` reads the exemptions from this table, so a property added to a parameter GDR fails the check until an article explains the property or the table exempts it.
 

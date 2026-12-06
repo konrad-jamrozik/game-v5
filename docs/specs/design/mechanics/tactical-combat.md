@@ -74,7 +74,11 @@ Where a Combatant stands, where it goes, and what it sees.
 | --- | --- | --- |
 | Facing | The direction a Combatant looks toward: north, north-east, east, south-east, south, south-west, west, or north-west. | Heading; orientation |
 | Step | The Tactical action by which a Combatant goes from its Tile to one of the eight Tiles around it: a straight Step to a Tile that shares an Edge with it, or a diagonal Step to a Tile that shares only a corner with it. |  |
-| Path | A sequence of Steps, each from the Tile that the Step before it reached. | Route |
+| Step type | One of the three ways a Step is made: the Cautious step, the Standard step, or the Sprint step. | Move mode; movement mode |
+| Cautious step | The slowest Step type, which a Combatant makes with its weapon raised. | Careful step; slow step |
+| Standard step | The Step type of middling speed, which a Combatant makes with its weapon lowered. | Normal step; default step |
+| Sprint step | The fastest Step type, which a Combatant makes with its weapon lowered. | Dash; charge |
+| Path | A sequence of Steps of one Step type, each from the Tile that the Step before it reached. | Route |
 | Rotation | The Tactical action by which a Combatant takes the Facing 45° to the left or to the right of the one it has. | Turn, naming a Rotation |
 | Moving | What a Combatant is while it makes a Step and for a short time after: its shots hit less often, and it is harder to hit. | Running; in motion |
 | Open Door | A Door that a Combatant has stepped through in the Tactical combat. |  |
@@ -93,11 +97,11 @@ The weapon a shot is made with, the two ways it is made, and its parts.
 | Shot type | One of the two ways a shot is made: the Standard shot or the Aimed shot. | Fire mode |
 | Standard shot | The Shot type whose Aim takes less time and that hits less often. | Snap shot; quick shot |
 | Aimed shot | The Shot type whose Aim takes more time and that hits more often. | Careful shot |
-| Raise | The Tactical action by which a Combatant brings its lowered weapon up, as an Aim needs it. | Presentation; mount; ready position, naming a raised or a lowered weapon |
+| Raise | The Tactical action by which a Combatant brings its lowered weapon up, as an Aim and a Cautious step need it. | Presentation; mount; ready position, naming a raised or a lowered weapon |
 | Aim | The Tactical action by which a Combatant settles its raised weapon on the Combatant it is to hit, and which a Fire follows. | Sight picture; sight alignment |
 | Fire | The Tactical action in which a shot is made: it lasts one Tick, and the shot hits or misses in it. | Shot break; discharge |
 | Recover | The Tactical action that follows every Fire, by which a Combatant brings its weapon back from the recoil. | Follow-through; recoil management; recoil recovery |
-| Lower | The Tactical action by which a Combatant brings its raised weapon down, so that it can make a Step. | Return to ready |
+| Lower | The Tactical action by which a Combatant brings its raised weapon down, as a Standard step and a Sprint step need it. | Return to ready |
 | Unseen attacker | A Combatant that makes a shot from a Tile outside the Cone of the Combatant the shot is made at. | Flanker; backstabber |
 
 # Tiles and Edges
@@ -194,30 +198,31 @@ Everything a Combatant does takes time, so that who is ready first matters. A Co
 
 The weapon of a Combatant is raised or lowered, and which it is decides what the Combatant can start. A Tactical action that is broken off ends at once and takes no effect, and the time spent on it is lost.
 
-| Tactical action | Lasts                                | Its weapon                               | Broken off  |
-| --------------- | ------------------------------------ | ---------------------------------------- | ----------- |
-| Step            | The [time of the Step](#step)        | Lowered                                  | Never       |
-| Rotation        | `rotation_time`                      | Raised or lowered                        | Never       |
-| Raise           | The `raise` of its Weapon handling   | Lowered, and raised when it takes effect | In any Tick |
-| Aim             | The [time of the Aim](#shots)        | Raised                                   | In any Tick |
-| Fire            | One Tick                             | Raised                                   | Never       |
-| Recover         | The `recover` of its Weapon handling | Raised                                   | Never       |
-| Lower           | The `lower` of its Weapon handling   | Raised, and lowered when it takes effect | In any Tick |
+| Tactical action | Lasts | Its weapon | Broken off |
+| --- | --- | --- | --- |
+| Step | The [time of the Step](#step) | Raised for a Cautious step, and lowered for any other | Never |
+| Rotation | `rotation_time` | Raised or lowered | Never |
+| Raise | The `raise` of its Weapon handling | Lowered, and raised when it takes effect | In any Tick |
+| Aim | The [time of the Aim](#shots) | Raised | In any Tick |
+| Fire | One Tick | Raised | Never |
+| Recover | The `recover` of its Weapon handling | Raised | Never |
+| Lower | The `lower` of its Weapon handling | Raised, and lowered when it takes effect | In any Tick |
 
 ## Step
 
-A Step takes a Combatant to a Tile beside its own, and the ground and the other Combatants decide whether it can be made.
+A Step takes a Combatant to a Tile beside its own, and the ground and the other Combatants decide whether it can be made. How fast it goes is a choice: a Combatant that hurries is across open ground sooner, and one that goes slowly keeps its weapon up.
 
+- **Step type:** a Step is made by one of the three Step types, which sets its time and how the Combatant holds its weapon throughout it: raised for a Cautious step, and lowered for a Standard step and a Sprint step.
 - **Where a Step goes:** to a Tile of the Combat map that holds no Tile object, on which no Combatant Able to fight stands, and to which no other Combatant is making a Step.
 - **Straight Step:** it crosses the Edge between the two Tiles, which holds no Edge piece or one whose Movement is Open.
 - **Diagonal Step:** it passes the corner that the two Tiles share. None of the Edges that meet at that corner holds an Edge piece, and neither of the two other Tiles at that corner holds a Tile object, so that no Combatant cuts the corner of a wall or slips between two Pieces.
 - **Facing:** from the start of the Step the Combatant has the Facing of the direction it goes.
 - **Where it stands:** until the Step takes effect the Combatant stands on the Tile it leaves, in every rule, e.g. for Line of sight. From then on it stands on the Tile it went to.
 - **Doors:** a straight Step across an Edge whose Door is not an Open Door opens it. The Door is an Open Door once `door_opening_time` of the Step has passed, until the Tactical combat ends, and an Open Door acts as a [Doorway](#pieces) in every rule: its Movement and its Sight are Open and its Cover is None.
-- **Time:** `step_time` for a straight Step and `diagonal_step_time` for a diagonal Step, plus `door_opening_time` when the Step opens a Door.
+- **Time:** the `step_time` of its Step type for a straight Step and its `diagonal_step_time` for a diagonal Step, plus `door_opening_time` when the Step opens a Door.
 - **Moving:** a Combatant is Moving from the Tick in which it starts a Step until `settle_time` after the Step takes effect.
 
-A Path has at least one Step, each of which these rules allow as the Combatants stand, and its time is the sum of the times of its Steps. A Path may also enter a Tile that a Combatant is leaving by a Step, and a Combatant whose next Step goes to such a Tile waits until that Step has taken effect, so that one Combatant follows another through a passage one Tile wide. E.g., with a `step_time` of 40 and a `diagonal_step_time` of 57, a Path of 3 straight Steps and 2 diagonal Steps takes 3 × 40 + 2 × 57 = 234 Ticks, and 274 when one of its straight Steps opens a Door at a `door_opening_time` of 40.
+A Path has at least one Step, all of one Step type, each of which these rules allow as the Combatants stand, and its time is the sum of the times of its Steps. A Path may also enter a Tile that a Combatant is leaving by a Step, and a Combatant whose next Step goes to such a Tile waits until that Step has taken effect, so that one Combatant follows another through a passage one Tile wide. E.g., with a `step_time` of 40 and a `diagonal_step_time` of 57 for the Standard step, a Path of 3 straight and 2 diagonal Standard steps takes 3 × 40 + 2 × 57 = 234 Ticks, and 274 when one of its straight Steps opens a Door at a `door_opening_time` of 40.
 
 ## Rotation
 
@@ -316,13 +321,13 @@ A Combatant is told what to achieve and not each thing to do: a Tactical order n
 
 | Tactical order | Names | The Combatant makes | Ends | Fails |
 | --- | --- | --- | --- | --- |
-| Go to | A Tile | A Lower when its weapon is raised, then the Steps of a Path of the least time from its Tile to that Tile, which is found again before each Step. | When it stands on the Tile. | When no Path leads to the Tile. |
+| Go to | A Tile and a Step type | A Raise when its weapon is lowered and the Step type is the Cautious step, or a Lower when its weapon is raised and the Step type is another, then the Steps of a Path of that Step type and of the least time from its Tile to that Tile, which is found again before each Step. | When it stands on the Tile. | When no Path leads to the Tile. |
 | Shoot | A target and a Shot type that its Weapon handling offers | Rotations the shorter way round until the Tile of the target lies in its Cone, a Raise when its weapon is lowered, then the Aim, the Fire, and the Recover. | After the Recover. | When the Aim cannot start, or is broken off. |
 | Face | A Facing | Rotations the shorter way round until it has the Facing, then a Raise when its weapon is lowered. | When it has the Facing and its weapon is raised. | Never. |
 
 A Combatant that is given a Tactical order drops the one it has. The Tactical action it is making goes on where the new Tactical order would have it start that same Tactical action, e.g. a Raise under way when it is given a Shoot. Otherwise it is broken off where that is allowed, and takes effect first where it is not; a Fire is still followed by its Recover.
 
-E.g., a Combatant that stands with its weapon raised and has a Doorway in its Cone needs only the Aim for a shot at a Combatant that steps into the Doorway, while that Combatant, which made a Step, needs a Raise and an Aim.
+E.g., a Combatant that stands with its weapon raised and has a Doorway in its Cone needs only the Aim for a shot at a Combatant that steps into the Doorway, while that Combatant needs a Raise and an Aim after a Standard step, and only the Aim after a Cautious step.
 
 # Tactical inputs
 
@@ -384,8 +389,9 @@ How long a Tactical action lasts, and how much distance, cover, and movement tak
 
 | Property | Meaning | Read by |
 | --- | --- | --- |
-| `step_time` | The time of a straight Step, at least 1. | [Step](#step) |
-| `diagonal_step_time` | The time of a diagonal Step, at least `step_time`. | [Step](#step) |
+| `cautious_step` | The Cautious step. | [Step](#step) |
+| `standard_step` | The Standard step. | [Step](#step) |
+| `sprint_step` | The Sprint step. | [Step](#step) |
 | `door_opening_time` | What opening a Door adds to the time of its Step, at least 0. | [Step](#step) |
 | `rotation_time` | The time of a Rotation, at least 1. | [Tactical actions](#tactical-actions) |
 | `settle_time` | How long after a Step a Combatant is still Moving, at least 0. | [Step](#step) |
@@ -398,6 +404,15 @@ How long a Tactical action lasts, and how much distance, cover, and movement tak
 | `moving_target_factor` | What a shot keeps of its Hit chance when its target is Moving, from 0 to 1. | [Hit chance of a shot](#hit-chance-of-a-shot) |
 | `time_limit` | The time at which a Tactical combat ends whatever its state, at least 1. | [End of a Tactical combat](#end-of-a-tactical-combat) |
 
+Each of `cautious_step`, `standard_step`, and `sprint_step` has these properties:
+
+| Property             | Meaning                                                                 |
+| -------------------- | ----------------------------------------------------------------------- |
+| `step_time`          | The time of a straight Step of the Step type, at least 1.               |
+| `diagonal_step_time` | The time of a diagonal Step of the Step type, at least its `step_time`. |
+
+Each time of the Standard step is at most that of the Cautious step and at least that of the Sprint step.
+
 # Tactical combat in the Session API
 
 A Tactical combat reads no Campaign and changes none, so operations of `session.combatSimulator` serve it, on the terms of a [Detached Combat without a Current campaign](combat.md#detached-combat-without-a-current-campaign). None of them keeps anything: the caller holds the state and hands it back.
@@ -406,7 +421,7 @@ A Tactical combat reads no Campaign and changes none, so operations of `session.
 - **`startTacticalCombat(setup)`** returns the state of a new Tactical combat at the start of Placement. `setup` holds a Combat map as a value with the properties of a [CombatMap](#combatmap), so that a Combat map that is not content can be fought on, the [Combatants](#combatants) of each side in their order, and the [seed](#tactical-log). It rejects a Combat map that is not valid, Combatants that the rules for them do not allow, and a seed that is not permitted.
 - **`applyTacticalInput(state, input)`** returns the state that the Tactical input leaves, or rejects it and says why.
 - **`advanceTacticalCombat(state, ticks)`** returns the state after that many Ticks have passed, or the state at the end of the Tactical combat when it ends first. The same state and number of Ticks give the same state, whatever happened in between.
-- **`getTacticalPath(state, combatant, tile)`** returns the Path of the least time that a Go to of the Combatant to `tile` would start along, with its time, or that none leads there.
+- **`getTacticalPath(state, combatant, tile, stepType)`** returns the Path of the least time that a Go to of the Combatant to `tile` with the Step type would start along, with its time, or that none leads there.
 - **`getTacticalShots(state, combatant, tile)`** returns each shot the Combatant would have from `tile`: for each Combatant of the other side that is Able to fight and whose Tile has Line of sight to `tile`, and each Shot type its Weapon handling offers, the time of its Aim, its Hit chance with both Combatants as they stand but the shooter on `tile`, the distance, the cover of the target against `tile`, whether the shooter would be an Unseen attacker, and the least and the greatest damage outcome of a hit.
 - **`getTacticalOutlook(state, side, tile)`** returns what would hold for a Combatant of `side` standing on `tile`: the cover of each of the four sides of the Tile, and each Combatant of the other side that is Able to fight and whose Tile has Line of sight to the Tile, with the cover the Tile has against the Tile of that Combatant and whether the Tile lies in the Cone of that Combatant.
 - **`getWatchedTiles(state, who)`** returns the Watched Tiles of `who`, which is one Combatant or one side: every Tile that the Combatant watches, or that at least one Combatant of the side watches, each with the number of them that watch it.
@@ -420,5 +435,5 @@ Each time of these operations is a whole number of Ticks.
 - TODO (later): What becomes of an Incapacitated Agent when the Agents retreat.
 - TODO (later): An attack with a Weapon that has no Weapon handling, on a Combatant that stands on a Tile beside the attacker.
 - TODO (later): Exhaustion that a Tactical combat adds, and Ammo that its shots spend.
-- TODO (later): A Combatant that crouches, and a Step with the weapon raised.
+- TODO (later): A Combatant that crouches.
 - TODO (later): Tactical combat in a Campaign.

@@ -1,7 +1,9 @@
 id: tactical_combat_parameters
 type: TacticalCombatParameters
-step_time: 40 # a straight Step; every time is in Ticks, of which a Time Unit has 10
-diagonal_step_time: 57 # a diagonal Step: 40 times the square root of 2, rounded up
+# The three Step types. Every time is in Ticks, of which a Time Unit has 10, and a diagonal Step takes the straight one times the square root of 2, rounded up.
+cautious_step: { step_time: 60, diagonal_step_time: 85 } # slow, with the weapon raised
+standard_step: { step_time: 40, diagonal_step_time: 57 }
+sprint_step: { step_time: 26, diagonal_step_time: 37 }
 door_opening_time: 40 # added to the Step that opens a Door
 rotation_time: 10 # each 45 degrees of a Rotation
 settle_time: 80 # how long after a Step a Combatant is still Moving
