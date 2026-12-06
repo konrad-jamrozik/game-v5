@@ -199,7 +199,7 @@ What an order would bring is shown before it is given, on the Map view and in th
 
 ### Tile scores
 
-Why a Combatant goes where it goes is read off the ground: the Tile score of each Tile in its reach is shown as a tint, the whole of it or one of its terms, also on the Tiles it does not weigh. The Tile scores part holds a "Tile scores" checkbox, which the H key presses and which opens off, and a select of what is shown: Tile score, [Offence](../../mechanics/tactical-ai.md#tile-score), [Exposure](../../mechanics/tactical-ai.md#tile-score), [Travel](../../mechanics/tactical-ai.md#tile-score), [Pull](../../mechanics/tactical-ai.md#tile-score), [Spacing](../../mechanics/tactical-ai.md#tile-score), or [Shelter](../../mechanics/tactical-ai.md#tile-score).
+Why a Combatant goes where it goes is read off the ground: the Tile score of each Tile in its reach is shown as a tint, the whole of it or one of its terms, also on the Tiles it does not weigh. The Tile scores part holds a "Tile scores" checkbox, which the H key presses and which opens off, a "Whole Combat map" checkbox, which opens off and has `getTileScores` return every Tile to which a Path of the Combatant leads rather than only the Tiles in its reach, and a select of what is shown: Tile score, [Offence](../../mechanics/tactical-ai.md#tile-score), [Exposure](../../mechanics/tactical-ai.md#tile-score), [Travel](../../mechanics/tactical-ai.md#tile-score), [Pull](../../mechanics/tactical-ai.md#tile-score), [Spacing](../../mechanics/tactical-ai.md#tile-score), or [Shelter](../../mechanics/tactical-ai.md#tile-score).
 
 While the checkbox is on and the selected Combatant is Able to fight, the Map view shows what `getTileScores` returns for it, and follows the fight as it runs:
 
