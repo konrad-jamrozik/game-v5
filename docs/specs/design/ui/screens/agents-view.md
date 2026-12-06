@@ -155,7 +155,7 @@ Dragging a selected Agent badge drags the whole selection, and dragging another 
 | Standby, Training, or Contracting | Assigning them to that Assignment |
 | An Investigation's cluster | Assigning them to that Investigation |
 | The New target of Investigating | Starting an Investigation of the Lead chosen from a picker of the Leads that Action preview accepts |
-| The New target or a Free slot of Deployed | Deploying them as the team of the Mission site chosen from a picker of the Active Mission sites that Action preview accepts |
+| The New target or a Free slot of Deployed | None yet: the [Deploy table](missions-view.md#deploy-table) of the Mission site chosen from a picker of the Active Mission sites that Action preview accepts opens as a Follow with them checked, so that the Player equips the team before its Deploy button deploys it |
 
 # Equip table
 
