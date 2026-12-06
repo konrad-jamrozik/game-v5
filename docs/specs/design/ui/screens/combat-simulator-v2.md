@@ -22,6 +22,7 @@ It is a tool for the Game designer and it is unfinished, so it is hidden twice: 
 | --- | --- |
 | Combat simulator V2 | The screen of the GUI that shows a [Combat map](../../mechanics/tactical-combat.md#combat-map) in the Map view, and on which the Game designer builds and tries [Tactical combat](../../mechanics/tactical-combat.md#combat-map). |
 | Map view | The drawing of one Combat map in three dimensions, which the Game designer turns, zooms, and moves. |
+| Side colour | The colour by which the Map view and the Combat panel tell what belongs to one side, e.g. the clothes of its Combatants: one for the Agents' side and another for the Enemies' side. |
 | Combat panel | The part of the Combat simulator V2 in which the Game designer sets up a Tactical combat, lets it run, and steers it by [Tactical inputs](../../mechanics/tactical-combat.md#play). |
 
 # Opening the Combat simulator V2
@@ -50,7 +51,7 @@ The Combat simulator V2 gives the screen to the Map view, under one row of contr
   - a Speed select of 0.1×, 0.25×, 0.5×, 1×, 2×, and 4×, which opens at 1×. The keys 1 to 6 select these Speeds in that order and let a paused Tactical combat or replay run, and the Backquote key pauses it;
   - in the fight, "+1 TU", a neutral button that the Period key presses and that lets 1 [Time Unit](../../mechanics/tactical-combat.md#play) pass in a paused Tactical combat.
 - **Panel:** a neutral button that steps the Combat panel through wide, narrow, and hidden, and that the P key presses. It reads what the Combat panel is, e.g. "Panel: narrow", and the Combat panel opens wide.
-- **Help:** a "?" that looks like a [Tutorial bubble](../tutorials.md#glossary) and opens a note as one does. The note tells how a [Combatant](../../mechanics/domain-model.md#combat) is placed and told what to do with the pointer, and lists the keys of the screen, so that no part of the Combat panel spends a line on them. In a second column beside these, never under them, it explains every symbol of the [Symbols part](#symbols): each [Task](../../mechanics/tactical-ai.md#deciding) symbol with what its Task is, the [Exposure](../../mechanics/tactical-ai.md#tile-score) symbol, the [Go to](../../mechanics/tactical-combat.md#play) marks, and what the line above the Map view tells.
+- **Help:** at the right end of the row, beside the close control and never on a line of its own, a "?" that looks like a [Tutorial bubble](../tutorials.md#glossary) and opens a note as one does. The note tells how a [Combatant](../../mechanics/domain-model.md#combat) is placed and told what to do with the pointer, and lists the keys of the screen, so that no part of the Combat panel spends a line on them. In a second column beside these, never under them, it explains every symbol of the [Symbols part](#symbols): each [Task](../../mechanics/tactical-ai.md#deciding) symbol with what its Task is, the [Exposure](../../mechanics/tactical-ai.md#tile-score) symbol, the [Go to](../../mechanics/tactical-combat.md#play) marks, and what the line above the Map view tells. Wherever a symbol changes its colour with a value, the note shows it at 5 values evenly spaced from the least to the greatest, each with the value at which it looks so, e.g. the Exposure symbol at the severities 0%, 25%, 50%, 75%, and 100%.
 
 Under the row, at the left side of the Map view, stands a legend. Its heading "Legend" is a button with an arrow, which the L key presses: it collapses the legend to its heading and expands it again, and the legend opens expanded. Expanded, it names each kind of [Piece](../../mechanics/tactical-combat.md#pieces) and each [Starting area](../../mechanics/tactical-combat.md#combat-map) beside its colour. While the [Sight part](#sight) tints the [Watched Tiles](../../mechanics/tactical-combat.md#position-and-sight) of a side, the legend also shows the four steps of that tint, and while it draws [Sight lines](../../mechanics/tactical-combat.md#position-and-sight), their three looks. While the [Symbols part](#symbols) shows the symbols of the [Tasks](../../mechanics/tactical-ai.md#deciding), the legend names each, and while it shows the [Exposure](../../mechanics/tactical-ai.md#tile-score) symbols, the legend shows that symbol at the severities 0%, 50%, and 100%.
 
@@ -62,7 +63,7 @@ How the Game designer looks at a fight seldom changes, so the screen opens as it
 
 - whether [walls are cut down](#walls-cut-down), and whether the legend is expanded;
 - what the Panel button was last set to, and the Speed;
-- the checkbox and the select of the [Tile scores](#tile-scores);
+- the checkbox and the select of the [Tile scores](#tile-scores), and the Orders by pointer checkbox;
 - the Watched Tiles select, the Sight lines checkbox, and the [Aim lines](combat-replay.md#glossary) checkbox of the [Sight part](#sight);
 - the two checkboxes and the select of the [Symbols part](#symbols).
 
@@ -74,7 +75,7 @@ The Map view shows the whole Combat map as a model seen from outside, so that th
 
 ## Drawing of the Pieces
 
-A Piece is told from another by its shape and its colour alone, so the Map view uses no texture: every surface has the one flat colour of its kind, lit by one sun and by the sky, and the sun casts soft shadows on the floor. The floor shows the grid of [Tiles](../../mechanics/tactical-combat.md#combat-map) as thin lines, and buildings have no roof.
+A Piece is told from another by its shape and its colour alone, so the Map view uses no texture but the stripes of a Starting area: every other surface has the one flat colour of its kind, lit by one sun and by the sky, and the sun casts soft shadows on the floor. The floor shows the grid of [Tiles](../../mechanics/tactical-combat.md#combat-map) as thin lines, and buildings have no roof.
 
 | What | Drawn as |
 | --- | --- |
@@ -84,7 +85,7 @@ A Piece is told from another by its shape and its colour alone, so the Map view 
 | Doorway | The posts and the lintel of a [Door](../../mechanics/tactical-combat.md#pieces), with nothing between them. |
 | Half-wall | A thin box 1 metre high along its Edge. |
 | Sandbags | A block 1 metre high that fills its Tile. |
-| Starting area | A tint on the floor of its Tiles: one colour for the Agents' side and another for the [Enemies' side](../../mechanics/combat.md#combatant-condition-in-a-combat). |
+| Starting area | Diagonal stripes on the floor of its Tiles, in a grey slightly tinted with the Side colour of its side, so that it is taken for no tint of [Tile scores](#tile-scores) or of Watched Tiles: one for the Agents' side and another for the [Enemies' side](../../mechanics/combat.md#combatant-condition-in-a-combat). |
 
 ## Camera
 
@@ -123,7 +124,7 @@ Place is the primary button. It has `session.combatSimulator.startTacticalCombat
 
 ## Combatants on the Map view
 
-A Combatant must be told from the ground and from the other side at a glance, and its [Facing](../../mechanics/tactical-combat.md#position-and-sight) must read from wherever the camera stands. Each is the figure of a person on its Tile, with a head, a torso, arms, legs, and boots, clothed in the colour of the Starting area of its side, and it holds its weapon in its hands. What it wears and holds is read off the figure:
+A Combatant must be told from the ground and from the other side at a glance, and its [Facing](../../mechanics/tactical-combat.md#position-and-sight) must read from wherever the camera stands. Each is the figure of a person on its Tile, with a head, a torso, arms, legs, and boots, clothed in the Side colour of its side, and it holds its weapon in its hands. What it wears and holds is read off the figure:
 
 - **Armor:** the more [effective armor](../../mechanics/agents-spec.md#combatant-attributes) a Combatant has, the more the figure wears: plain clothes and a bare head, then a vest and a helmet, then plates on its limbs, and at the most a closed helmet.
 - **Weapon shape:** the weapon has the shape of its kind, by the `shot` of its Weapon, e.g. a pistol, a rifle with a sight, a machine gun, or a laser rifle, whose lens glows in the colour of its beam.
@@ -172,7 +173,7 @@ A Tile is named by its column and its row, counted from 1 from the west and from
 
 ### Orders by pointer
 
-A Combatant of either side is told what to do where the Game designer points, whether the Tactical combat runs or is paused. A click on the Map view acts after its button and what stands on the Tile under the pointer:
+A Combatant of either side is told what to do where the Game designer points, whether the Tactical combat runs or is paused. Whoever only watches a fight must not take a Combatant over by a stray click, so the Selected Combatant part holds an "Orders by pointer" checkbox, which opens off. While it is off, a click on the Map view only selects, and no Path is shown for the Tile under the pointer. While it is on, a click on the Map view acts after its button and what stands on the Tile under the pointer:
 
 - **Select:** a click of the primary mouse button on the figure of a Combatant selects it.
 - **[Go to](../../mechanics/tactical-combat.md#play):** a click of the primary mouse button on any other Tile makes the Order input that gives the selected Combatant the Go to that Tile.
@@ -196,7 +197,17 @@ While the checkbox is on and the selected Combatant is Able to fight, the Map vi
 - **Tint:** each [Candidate Tile](../../mechanics/tactical-ai.md#deciding) is tinted by the value selected, in Positive where the value adds to the Tile score and in Danger where it takes from it, the stronger the greater the value is beside the greatest among the Candidate Tiles. A value of 0 has no tint.
 - **Choice:** the Tile that a decision would have the Combatant keep or take is outlined on the floor in Text.
 - **Bounding:** a line says why the Combatant weighs the Tiles it does, with their number: "Bounding: 4 Candidate Tiles" for one that has not made its move of the Bound, whose tint therefore shows where it may stop, and "Keeps its Tile until the Bound ends" for one that keeps its Tile, which has no other Candidate Tile to tint. For any other Combatant it reads e.g. "86 Candidate Tiles".
-- **Readout:** a line gives the Tile score of the Candidate Tile under the pointer with every term, e.g. "Tile score 0.82 = Offence 1.10 − Caution 1.20 × Exposure 0.33 − Travel 0.12 + Pull 0.30 − Spacing 0.06".
+- **Readout:** a line gives the Tile score of one Candidate Tile with every term, e.g. "Tile score 0.82 = Offence 1.10 − Caution 1.20 × Exposure 0.33 − Travel 0.12 + Pull 0.30 − Spacing 0.06". It is the Candidate Tile under the pointer, and the Tile of the Choice while the pointer is over none.
+- **Bars:** under the readout, one row each for the Tile score, Offence, Exposure, [Caution](../../mechanics/tactical-ai.md#tile-score), [Risk](../../mechanics/tactical-ai.md#tile-score), Travel, Pull, and Spacing of the same Candidate Tile, in that order. A row holds the name, the value, e.g. "Risk 0.39", and a horizontal bar that shows how great the value is:
+
+  | Row | How full the bar is | Colour |
+  | --- | --- | --- |
+  | Tile score | It starts in the middle and runs to the right for a value above 0 and to the left for one below 0, by the share below. | Positive to the right, Danger to the left. |
+  | Offence, Pull | The share that the value is of the greatest magnitude that the Tile score, Offence, Exposure, Risk, Travel, Pull, or Spacing has on any Candidate Tile of the Combatant, so that these bars are compared with one another. | Positive, since they add to the Tile score. |
+  | Exposure, Risk, Travel, Spacing | The same share. | The [Danger scale](../visual-design.md#danger-scale), with the share as its severity, since they take from the Tile score: the fuller, the redder. |
+  | Caution | The share that the Caution is of the greatest Caution that the [TacticalAiParameters](../../mechanics/tactical-ai.md#tacticalaiparameters) allow, i.e. `caution` × (1 + `wounded_caution`) × the greatest Task factor. | The [Danger scale](../visual-design.md#glossary), with the share as its severity. |
+
+  E.g., where the greatest magnitude on any Candidate Tile is an Offence of 1.10, a Tile score of −0.55 fills half of the left half of its bar in Danger, and a Risk of 0.39 fills 35% of its bar.
 
 ### Sight
 
@@ -207,8 +218,8 @@ The select says whose Watched Tiles, from `getWatchedTiles`, the Map view tints:
 | Option | Tiles tinted |
 | --- | --- |
 | Off | None. |
-| Selected Combatant | Each Watched Tile of the selected Combatant, in the colour of the Starting area of its side, so that what a Piece hides from it has no tint. While the pointer is over the Tile of another Combatant, the Watched Tiles of that Combatant are tinted in place of them. |
-| Agents' side, Enemies' side | Each Tile that a Combatant of that side watches, in the colour of the Starting area of the side, the stronger the more of them watch it: one step for each Combatant up to 4, and the fourth step for more. |
+| Selected Combatant | Each Watched Tile of the selected Combatant, in the Side colour of its side, so that what a Piece hides from it has no tint. While the pointer is over the Tile of another Combatant, the Watched Tiles of that Combatant are tinted in place of them. |
+| Agents' side, Enemies' side | Each Tile that a Combatant of that side watches, in the Side colour of the side, the stronger the more of them watch it: one step for each Combatant up to 4, and the fourth step for more. |
 
 While the Map view tints the [Tile scores](#tile-scores) of a Combatant, it tints no Watched Tile, so that the floor carries one tint at a time.
 
@@ -249,14 +260,14 @@ The Go to marks select says what of the [Go to](../../mechanics/tactical-combat.
 | Option | Shown |
 | --- | --- |
 | Off | Nothing. |
-| Tiles | The Tile that the Go to of each Combatant names is marked on the floor in the colour of the Starting area of its side. |
+| Tiles | The Tile that the Go to of each Combatant names is marked on the floor in the Side colour of its side. |
 | Tiles and Paths | Also the Path from each such Combatant to that Tile, from `getTacticalPath`, as a thin line on the floor in the same colour. |
 
 The mark of the Go to of the selected Combatant stays in Accent, as [Orders by pointer](#orders-by-pointer) says.
 
 What a side as a whole is commanded to do stands in one line above the Map view, in the fight and at its end, the Agents' side at the left and the Enemies' side at the right. For each side it holds, from left to right:
 
-- **Side:** the name of the side, in the colour of its Starting area.
+- **Side:** the name of the side, in its Side colour.
 - **Stance:** the symbol and the name of the [Stance](../../mechanics/tactical-ai.md#deciding) that every Combatant of the side Able to fight has, e.g. the arrow and "Advance", followed by "AI" while the Stance of each of them is left to the Tactical AI. The symbol of Advance is that of [Advancing](../../mechanics/tactical-ai.md#deciding), the symbol of Hold position that of [Holding](../../mechanics/tactical-ai.md#deciding), and the symbol of Fall back that of Falling back. Where their Stances differ it reads "Mixed Stances", without a symbol.
 - **[Bounding overwatch](../../mechanics/tactical-ai.md#bounding-overwatch):** once the side is in [Bounding overwatch](../../mechanics/tactical-ai.md#tactician), the symbol of Bounding and the [Fire team](../../mechanics/tactical-ai.md#tactician) that makes the Bound, "Fire team 1" for the first and "Fire team 2" for the second.
 - **Retreating:** for the Agents' side, "Retreating" in Warning while it is retreating.

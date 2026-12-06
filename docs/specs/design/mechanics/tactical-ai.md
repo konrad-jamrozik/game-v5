@@ -63,6 +63,7 @@ The number that compares Candidate Tiles, and what it is made of.
 | Offence | What a Combatant would deal from a Tile: its greatest Damage rate there. | Attack value |
 | Exposure | What a Combatant would take on a Tile: the Damage rates against it there. | Danger, naming Exposure; threat |
 | Caution | How much Exposure weighs against Offence for one Combatant. | Fear; aggression, naming Caution |
+| Risk | What the Exposure of a Candidate Tile takes from its Tile score: Caution × Exposure. | Weighted Exposure; felt Exposure |
 | Travel | What getting to a Candidate Tile takes from its Tile score. | Path cost |
 | Pull | What a Candidate Tile gains for lying nearer to what the Task of the Combatant draws it toward. | Attraction |
 | Spacing | What a Candidate Tile loses for each Combatant of the same side beside it. | Crowding |
@@ -222,7 +223,7 @@ E.g., a Tile on which one opponent that sees one of the others has a Damage rate
 
 ## Caution
 
-How much a Combatant minds what it would take is what makes it bold or careful, and it minds more the less health it has left:
+How much a Combatant minds what it would take is what makes it bold or careful, and it minds more the less health it has left. Caution × Exposure, the term that the Tile score takes off, is the Risk of the Candidate Tile:
 
 ```text
 Caution = Round down to hundredths(caution × (1 + wounded_caution × (1 − current health / effective max health)) × Task factor)
