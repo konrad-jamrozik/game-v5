@@ -18,8 +18,8 @@ fall_back_caution: 2.5
 travel_weight: 0.01 # what each Time Unit of getting to a Candidate Tile takes from its Tile score
 route_exposure_weight: 0.02 # and what each Time Unit under 1 of Exposure on the way takes, times Caution
 pull_weight: 0.02 # what each Time Unit nearer to what the Task draws toward adds: 0.08 for a straight Step
-spacing_penalty: 0.3 # for another Combatant of its side beside a Candidate Tile: nearly 4 straight Steps of Pull
-spacing_distance: 4 # beyond this distance, in Tiles, another Combatant of its side takes nothing
-shelter_bonus: 0.5 # what a Sheltered Tile gains: more than the commitment_margin and the Travel of a few Steps
-shelter_reach: 12 # how long a Path to cover a Combatant that keeps its Tile may take, in Time Units: 3 straight Steps
+spacing_penalty: 0.4 # for another Combatant of its side beside a Candidate Tile: 5 straight Steps of Pull
+spacing_distance: 6 # beyond this distance, in Tiles, another Combatant of its side takes nothing
+shelter_bonus: 1 # what a Sheltered Tile gains: far more than the commitment_margin and the Travel of a few Steps
+shelter_reach: 20 # how long a Path to cover a Combatant that keeps its Tile may take, in Time Units: 5 straight Steps
 focus_bonus: 15 # percent by which a target that another Combatant of its side has a Shoot at counts for more
