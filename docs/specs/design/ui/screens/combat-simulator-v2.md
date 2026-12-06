@@ -68,7 +68,7 @@ How the Game designer looks at a fight seldom changes, so the screen opens as it
 - what the Panel button was last set to, and the Speed;
 - the checkbox and the select of the [Tile scores](#tile-scores), and the Orders by pointer checkbox;
 - the Watched Tiles select, the Sight lines checkbox, and the [Aim lines](combat-replay.md#glossary) checkbox of the [Sight part](#sight);
-- the two checkboxes and the select of the [Symbols part](#symbols).
+- the checkboxes and the select of the [Symbols part](#symbols).
 
 Its [Game build default](../../foundation/engine-contract.md#persisted-data) is what each control is said to open at, e.g. the Speed 1×.
 
