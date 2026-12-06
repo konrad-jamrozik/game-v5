@@ -87,7 +87,7 @@ An [Item](../../mechanics/equipment.md#glossary) that an Agent the Deploy table 
 
 ## Deploy grid
 
-While the [Agents View layout](agents-view.md#agent-grid) is Grid, the Deploy table stands as the Deploy grid: the [Equip grid](agents-view.md#equip-grid) of the Agents it can send. Its title row is the Deploy table's, with the order control of the [Equip grid](agents-view.md#glossary) and, before the Deploy button, the Best kit button. Its [Equip badges](agents-view.md#glossary) stand in two groups in place of the [Assignment groups](agents-view.md#glossary), because only Deployable Agents matter here:
+While the [Agents View layout](agents-view.md#agent-grid) is Grid, the Deploy table stands as the Deploy grid: the [Equip grid](agents-view.md#equip-grid) of the Agents it can send. Its title row is the Deploy table's, with the order control of the [Equip grid](agents-view.md#glossary) and, before the Deploy button, the Best kit button. The title rows of the Deploy table and of the Deploy grid both show the Table and Grid switch of the Agents View, as the Equip table's does. Its [Equip badges](agents-view.md#glossary) stand in two groups in place of the [Assignment groups](agents-view.md#glossary), because only Deployable Agents matter here:
 
 - **Team:** the checked Agents, in the order they were checked, then one [Free slot](agents-view.md#glossary) per place left under the Transport cap.
 - **Deployable:** every other Deployable Agent that the Hide checkboxes leave; an Agent that is not Deployable has no Equip badge.
