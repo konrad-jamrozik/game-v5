@@ -1,7 +1,7 @@
 id: tactical_ai_parameters
 type: TacticalAiParameters
 reaction_delay: 20 # from something happening to the decision it brings; every time is in Ticks, of which a Time Unit has 10
-unseen_reaction_delay: 80 # and when the opponent that brought it stands outside the Cone of the Combatant
+unseen_reaction_delay: 80 # and when the opponent that brought it stands outside the Field of view of the Combatant
 rethink_time: 200 # the longest a Combatant goes without deciding again
 reach_time: 600 # how long a Path to a Candidate Tile may take
 hold_radius: 3 # how far, in Tiles, a Holding Combatant goes from where it came to have that Task
@@ -23,3 +23,4 @@ spacing_distance: 6 # beyond this distance, in Tiles, another Combatant of its s
 shelter_bonus: 1 # what a Sheltered Tile gains: far more than the commitment_margin and the Travel of a few Steps
 shelter_reach: 200 # how long a Path to cover a Combatant that keeps its Tile may take: 5 straight Steps
 focus_bonus: 15 # percent by which a target that another Combatant of its side has a Shoot at counts for more
+friendly_fire_weight: 1 # how much the chance of a shot to hit one of its own side weighs against its Hit chance

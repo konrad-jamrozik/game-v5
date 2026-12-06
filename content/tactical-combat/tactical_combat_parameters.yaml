@@ -1,17 +1,27 @@
 id: tactical_combat_parameters
 type: TacticalCombatParameters
 # The three Step types. Every time is in Ticks, of which a Time Unit has 10, and a diagonal Step takes the straight one times the square root of 2, rounded up.
-cautious_step: { step_time: 60, diagonal_step_time: 85 } # slow, with the weapon raised
-standard_step: { step_time: 40, diagonal_step_time: 57 }
-sprint_step: { step_time: 26, diagonal_step_time: 37 }
+# The unsteadiness is the factor on the Spread of a shot that a Step of the Step type leaves.
+cautious_step: { step_time: 60, diagonal_step_time: 85, unsteadiness: 1 } # slow, with the weapon raised
+standard_step: { step_time: 40, diagonal_step_time: 57, unsteadiness: 1.5 }
+sprint_step: { step_time: 26, diagonal_step_time: 37, unsteadiness: 2 }
 door_opening_time: 40 # added to the Step that opens a Door
 rotation_time: 10 # each 45 degrees of a Rotation
-settle_time: 80 # how long after a Step a Combatant is still Moving
-distance_penalty: 2 # percentage points a shot loses for each Tile beyond its range
-half_cover: 0.3 # the share of its Hit chance a shot loses for a Piece with Half cover on its line
-full_cover: 0.5 # and for a Piece with Full cover
-adjacent_cover_factor: 1.5 # what the cover value of a Piece beside the target is multiplied by
-unseen_attacker_factor: 1.2 # what the shot of an Unseen attacker gains
-moving_shooter_factor: 0.7 # what a shot keeps of its Hit chance when its shooter is Moving
-moving_target_factor: 0.7 # and when its target is Moving
+kneel_time: 15 # a Kneel
+stand_up_time: 20 # a Stand up
+lean_time: 12 # a Lean out, and a Lean back
+# The six Shot types: the Aim, in aim_half_times of the Weapon handling, and the Fires that follow it.
+hip_shot: { aim: 0, fires: 1 }
+snap_shot: { aim: 1, fires: 1 }
+aimed_shot: { aim: 3, fires: 1 }
+scoped_shot: { aim: 6, fires: 1 }
+burst: { aim: 1, fires: 3 }
+full_auto: { aim: 1, fires: 10 }
+burst_interval: 3 # each Fire of a Shot type after its first
+scoped_field_of_view: 15 # degrees to either side of the target that a shooter sees during the Aim of a Scoped shot
+reference_skill: 100 # the effective skill at which a Weapon handling has its Spreads and its pace as authored
+kneeling_aim_factor: 1.5 # a Kneeling shooter settles its weapon half again as fast
+kneeling_kick_factor: 0.7 # and a Fire widens its Spread less
+unseen_attacker_spread: 0.85 # what the Spread of the shot of an Unseen attacker is multiplied by
+unsteadiness_half_time: 30 # in which the part of an Unsteadiness above 1 halves
 time_limit: 60000 # the time at which a Tactical combat ends as Retreated, whatever its state

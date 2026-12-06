@@ -4,8 +4,13 @@ weapon: basic_pistol
 raise: 20 # every time is in Ticks, of which a Time Unit has 10
 lower: 15
 recover: 15
-standard_shot: { aim: 30, aim_again: 15, accuracy: 80, range: 12 }
-aimed_shot: { aim: 90, aim_again: 60, accuracy: 100, range: 12 }
+start_spread: 10 # every Spread is in degrees, for a shooter with the reference_skill
+best_spread: 3.2 # a short weapon starts steady and never gets precise
+aim_half_time: 15 # and it settles fast
+kick: 3 # what each Fire widens the Spread by
+tracking: 6 # a target that crosses the view at this many degrees a Time Unit halves the pace of the Aim
+range: 12 # the distance, in Tiles, within which the Tactical AI brings the Weapon to bear
+shot_types: [hip_shot, snap_shot, aimed_shot]
 ---
 id: combat_pistol_handling
 type: WeaponHandling
@@ -13,8 +18,13 @@ weapon: combat_pistol
 raise: 20
 lower: 15
 recover: 20 # it kicks harder than the Basic pistol
-standard_shot: { aim: 30, aim_again: 15, accuracy: 85, range: 14 }
-aimed_shot: { aim: 90, aim_again: 60, accuracy: 105, range: 14 }
+start_spread: 10
+best_spread: 3
+aim_half_time: 15
+kick: 3.5
+tracking: 6
+range: 14
+shot_types: [hip_shot, snap_shot, aimed_shot]
 ---
 id: rifle_handling
 type: WeaponHandling
@@ -22,8 +32,13 @@ weapon: rifle
 raise: 30 # a long weapon comes up and goes down slower than a pistol
 lower: 20
 recover: 20
-standard_shot: { aim: 40, aim_again: 20, accuracy: 90, range: 22 }
-aimed_shot: { aim: 130, aim_again: 80, accuracy: 125, range: 26 }
+start_spread: 14 # it starts wider than a pistol, settles slower, and gets far more precise
+best_spread: 1.5
+aim_half_time: 30
+kick: 3
+tracking: 3 # and it follows a crossing target worse
+range: 22
+shot_types: [hip_shot, snap_shot, aimed_shot, burst]
 ---
 id: augmented_rifle_handling
 type: WeaponHandling
@@ -31,8 +46,13 @@ weapon: augmented_rifle
 raise: 30
 lower: 20
 recover: 20
-standard_shot: { aim: 35, aim_again: 20, accuracy: 95, range: 24 } # its sight finds the target sooner
-aimed_shot: { aim: 110, aim_again: 70, accuracy: 135, range: 30 }
+start_spread: 13
+best_spread: 1.2
+aim_half_time: 26 # its sight finds the target sooner
+kick: 3
+tracking: 3
+range: 24
+shot_types: [hip_shot, snap_shot, aimed_shot, scoped_shot, burst]
 ---
 id: machine_gun_handling
 type: WeaponHandling
@@ -40,7 +60,13 @@ weapon: machine_gun
 raise: 50 # the slowest to bring to bear, and the quickest to make shot after shot
 lower: 30
 recover: 10
-standard_shot: { aim: 50, aim_again: 8, accuracy: 70, range: 20 } # it has no Aimed shot
+start_spread: 16
+best_spread: 2.5
+aim_half_time: 35
+kick: 1.2 # its weight takes the recoil, so a long row of Fires stays together
+tracking: 2
+range: 20
+shot_types: [hip_shot, snap_shot, burst, full_auto] # it has no Aimed shot
 ---
 id: laser_pistol_handling
 type: WeaponHandling
@@ -48,8 +74,13 @@ weapon: laser_pistol
 raise: 20
 lower: 15
 recover: 10 # an energy weapon has little recoil
-standard_shot: { aim: 30, aim_again: 15, accuracy: 95, range: 16 }
-aimed_shot: { aim: 80, aim_again: 50, accuracy: 115, range: 16 }
+start_spread: 9
+best_spread: 2.6
+aim_half_time: 14
+kick: 1
+tracking: 6
+range: 16
+shot_types: [hip_shot, snap_shot, aimed_shot]
 ---
 id: laser_rifle_handling
 type: WeaponHandling
@@ -57,8 +88,13 @@ weapon: laser_rifle
 raise: 30
 lower: 20
 recover: 15
-standard_shot: { aim: 40, aim_again: 20, accuracy: 100, range: 26 }
-aimed_shot: { aim: 120, aim_again: 70, accuracy: 135, range: 30 }
+start_spread: 13
+best_spread: 1.2
+aim_half_time: 28
+kick: 1
+tracking: 3
+range: 26
+shot_types: [hip_shot, snap_shot, aimed_shot]
 ---
 id: augmented_laser_rifle_handling
 type: WeaponHandling
@@ -66,5 +102,10 @@ weapon: augmented_laser_rifle
 raise: 30
 lower: 20
 recover: 15
-standard_shot: { aim: 35, aim_again: 20, accuracy: 105, range: 28 }
-aimed_shot: { aim: 100, aim_again: 60, accuracy: 145, range: 32 }
+start_spread: 12
+best_spread: 1
+aim_half_time: 24
+kick: 1
+tracking: 3
+range: 28
+shot_types: [hip_shot, snap_shot, aimed_shot, scoped_shot]

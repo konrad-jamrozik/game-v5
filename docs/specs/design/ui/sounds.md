@@ -50,8 +50,8 @@ The GUI plays the following Sounds. A file of the directory whose Sound name is 
 | `go-back-click` | On every [Go back](#go-back). |
 | `interesting-turn-summary` | When the [Turn summary](screens/turn-summary.md#glossary) [appears after an Advance turn](#turn-summary). |
 | `shot-` followed by a [shot](screens/combat-replay.md#shots) with a hyphen for each underscore, e.g. `shot-light-pistol` | When a Weapon with that shot [fires in the Combat replay](#combat-replay-sounds) or [in a Tactical combat](#tactical-combat-sounds). |
-| `hit-blade`, `hit-kinetic`, `hit-energy` | When a shot of that kind [hits its defender in the Combat replay](#combat-replay-sounds) or [its target in a Tactical combat](#tactical-combat-sounds). |
-| `miss-kinetic-1`, `miss-kinetic-2`, `miss-kinetic-3` | One of the three when a kinetic shot [passes its defender in the Combat replay](#combat-replay-sounds) or [its target in a Tactical combat](#tactical-combat-sounds). |
+| `hit-blade`, `hit-kinetic`, `hit-energy` | When a shot of that kind [hits its defender in the Combat replay](#combat-replay-sounds) or [a Combatant in a Tactical combat](#tactical-combat-sounds). |
+| `miss-kinetic-1`, `miss-kinetic-2`, `miss-kinetic-3` | One of the three when a kinetic shot [passes its defender in the Combat replay](#combat-replay-sounds) or [hits no Combatant in a Tactical combat](#tactical-combat-sounds). |
 
 # When Sounds play
 
@@ -115,8 +115,8 @@ With Overlap or Instant on, many attacks play at once, and a wall of Sounds woul
 A Tactical combat is watched on the [Map view](screens/combat-simulator-v2.md#glossary) of the [Combat simulator V2](screens/combat-simulator-v2.md#glossary) as a [Combat](../mechanics/domain-model.md#combat) is in the Combat replay, so its shots are heard in the same Sounds. For each [Fire](../mechanics/tactical-combat.md#shots) that the Map view shows as the Tactical combat runs, or as its replay plays, the GUI plays:
 
 1. **Shot:** the `shot-` Sound of the `shot` of the Weapon of the shooter, once, at the Fire.
-2. **Hit:** when the shot hits, one Sound as it lands on the target: `hit-kinetic` for a kinetic shot, and `hit-energy` for an energy shot.
-3. **Miss:** when a kinetic shot misses, one of `miss-kinetic-1`, `miss-kinetic-2`, and `miss-kinetic-3` once, as it passes the target. Which one follows from the place of the Fire in the [Tactical log](../mechanics/tactical-combat.md#play).
+2. **Hit:** when the shot hits a [Combatant](../mechanics/domain-model.md#combat), one Sound as it lands on it: `hit-kinetic` for a kinetic shot, and `hit-energy` for an energy shot.
+3. **Miss:** when a kinetic shot hits no Combatant, one of `miss-kinetic-1`, `miss-kinetic-2`, and `miss-kinetic-3` once, as it ends. Which one follows from the place of the Fire in the [Tactical log](../mechanics/tactical-combat.md#play).
 
 A Fire that is shown without being played plays no Sound, e.g. while the Tactical combat is paused or while the slider of its replay is dragged. The [limits on Combat replay Sounds](#combat-replay-sounds) hold for the Tactical combat Sounds as well, i.e. one Sound of a Sound name at one moment, at most 6 at the same time, and the shift in pitch, which follows from the place of the Fire in the Tactical log.
 
