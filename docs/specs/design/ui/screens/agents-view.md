@@ -121,7 +121,7 @@ The Assignment groups stand in two columns, In base on the left and Away on the 
 | Investigating | Away | On an Investigation | None |
 | Deployed | Away | Deployed | One per place free under the [Transport cap](../../mechanics/domain-model.md#agency-and-agents) |
 
-Investigating holds one bordered cluster of Agent badges per Active Investigation, and Deployed one per Deployed Mission, followed by its Free slots, by Instance ID and without the name of the Lead or Mission site, so that the Agent grid stays compact. The headers of Investigating and Deployed end with a New target, onto which the Player drops Agents to start an Investigation or to deploy a team.
+Investigating holds one bordered cluster of Agent badges per Active Investigation, and Deployed one per Deployed Mission, followed by its Free slots, by Instance ID and without the name of the Lead or Mission site, so that the Agent grid stays compact. The headers of Investigating and Deployed end with a New target, onto which the Player drops Agents to start an Investigation or to deploy a team. While no Mission site is Active, no drop can deploy a team, so Deployed shows no Free slots and its header ends with "No Mission sites" in Text muted in place of the New target; its clusters and its count against the Transport cap stay.
 
 The sort control orders the Agent badges of its Assignment group, or of each cluster, by effective skill, highest first, by default; by exhaustion, lowest first; or, in Recovery only, by Recovery turns remaining, fewest first. Pressing the chosen order again reverses it, ties go by Instance ID, and each Assignment group keeps its order for the Session.
 
