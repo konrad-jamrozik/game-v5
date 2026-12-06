@@ -87,12 +87,12 @@ An [Item](../../mechanics/equipment.md#glossary) that an Agent the Deploy table 
 
 ## Deploy grid
 
-While the [Agents View layout](agents-view.md#agent-grid) is Grid, the Deploy table stands as the Deploy grid: the [Equip grid](agents-view.md#equip-grid) of the Agents it can send. Its title row is the Deploy table's, with the order control of the [Equip grid](agents-view.md#glossary) and, before the Deploy button, the Best kit button. The title rows of the Deploy table and of the Deploy grid both show the Table and Grid switch of the Agents View, as the Equip table's does. Its [Equip badges](agents-view.md#glossary) stand in two groups in place of the [Assignment groups](agents-view.md#glossary), because only Deployable Agents matter here:
+While the [Agents View layout](agents-view.md#agent-grid) is Grid, the Deploy table stands as the Deploy grid: the [Equip grid](agents-view.md#equip-grid) of the Agents it can send. Its title row is the Deploy table's, with the Best kit button before the Deploy button. The title rows of the Deploy table and of the Deploy grid both show the Table and Grid switch of the Agents View, as the Equip table's does. Its [Equip badges](agents-view.md#glossary) stand in two groups in place of the [Assignment groups](agents-view.md#glossary), because only Deployable Agents matter here:
 
-- **Team:** the checked Agents, in the order they were checked, then one [Free slot](agents-view.md#glossary) per place left under the Transport cap.
+- **Team:** the checked Agents, then one [Free slot](agents-view.md#glossary) per place left under the Transport cap.
 - **Deployable:** every other Deployable Agent that the Hide checkboxes leave; an Agent that is not Deployable has no Equip badge.
 
-Dragging Equip badges from one group to the other checks or unchecks their Agents, as the selection checkboxes do. Selecting Equip badges and dragging [Item racks](agents-view.md#glossary) onto them work as in the Equip grid.
+Each group has the sort control of an Assignment group of the [Equip grid](agents-view.md#glossary). Dragging Equip badges from one group to the other checks or unchecks their Agents, as the selection checkboxes do, in place of moving them to another [Assignment](../../mechanics/domain-model.md#agency-and-agents). Selecting Equip badges and dragging [Item racks](agents-view.md#glossary) onto them work as in the Equip grid.
 
 The team comes first: an Item that any Agent outside the team wears, Deployable ones included, counts as available to the team, so that the Player who picks a team need not first strip the others. The Item rack shows both counts, e.g. "2 + 5" over "store + others". An Item put on a team member that Storage does not hold is taken off one of those Agents as the Equipment picker takes it, Agents the Deploy grid does not show before the Deployable ones, each In base before Away and then by Instance ID. For an Agent outside the team, only Storage counts.
 
