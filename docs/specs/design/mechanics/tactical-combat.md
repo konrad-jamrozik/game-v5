@@ -129,7 +129,7 @@ The Letter is the character that stands for the Piece in a [CombatMap](#combatma
 
 Each side needs ground of its own to stand on before the first attack. A Combat map has two Starting areas, one for the [Agents' side](combat.md#combatant-condition-in-a-combat) and one for the [Enemies' side](combat.md#combatant-condition-in-a-combat). A Tile belongs to at most one Starting area, and a Tile that holds a Tile object to neither.
 
-A Starting area may be far larger than a side needs, e.g. 3 Tiles deep along a whole side of the Combat map, and a side starts together, so it starts in a Starting location. The Starting location around a Tile of a Starting area is every Tile of that Starting area at most 6 columns and at most 6 rows away from it. Where those are fewer Tiles than the side has Combatants, it reaches further, by the least whole number of columns and rows at which they are not.
+A Starting area may be far larger than a side needs, e.g. 4 Tiles deep along a whole side of the Combat map, and a side starts together, so it starts in a Starting location. The Starting location around a Tile of a Starting area is every Tile of that Starting area at most 6 columns and at most 6 rows away from it. A side needs room to spread out, so where those are fewer than 4 Tiles for each Combatant of the side, it reaches further, by the least whole number of columns and rows at which they are not, and no further than the whole Starting area. E.g., a side of 20 Combatants in a Starting area 4 Tiles deep starts along at least 20 Tiles of its length.
 
 # Valid Combat maps
 
