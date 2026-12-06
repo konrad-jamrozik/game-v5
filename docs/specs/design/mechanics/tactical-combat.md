@@ -298,7 +298,7 @@ A shot is how one Combatant harms another, and it is made in parts, so that a Co
 
 - **Raise:** brings the weapon up. It lasts the `raise` of the Weapon handling.
 - **Aim:** settles the weapon on the target, which [narrows its Spread](#spread). It starts only while the target is Able to fight, the Tile of the target lies in the [Field of view](#field-of-view) of the shooter, and the shooter has a [Line of fire](#line-of-fire) to the target. It lasts the time its Shot type gives it, and an Aim that lasts no time takes effect in the Tick in which it starts. In every Tick of it, and of the Fires that follow it, the shooter has the Facing nearest to the direction from its Tile to the Tile of the target. It is broken off in the Tick in which the target is not Able to fight or the shooter has no Line of fire to it.
-- **Fire:** the first Fire follows a completed Aim at once, and each further Fire of the Shot type follows the one before it. Each makes [one shot](#what-a-shot-hits).
+- **Fire:** the first Fire follows a completed Aim at once, and each further Fire of the Shot type follows the one before it. Each makes [one shot](#what-a-shot-hits), or several with a Weapon handling that has `pellets`.
 - **Recover:** follows the last Fire, and lasts the `recover` of the Weapon handling.
 - **Lower:** brings the weapon down. It lasts the `lower` of the Weapon handling.
 
@@ -333,7 +333,7 @@ spread = best + (spread − best) × 0.5 ^ (pace / aim_half_time)
 - **Kneeling factor:** `kneeling_aim_factor` for a Kneeling shooter, and 1 otherwise.
 - **Crossing:** how fast the target crosses the view of the shooter, in degrees for each Time Unit: 0 while the target makes no Step, and otherwise the angle, seen from the centre of the Tile of the shooter, between the centres of the Tile that the target leaves and the Tile it goes to, divided by the time of the Step in Time Units. `tracking` is that of the Weapon handling, so a target that crosses at `tracking` halves the pace.
 - **Kick:** each Fire, once its shot is made, widens the Spread of the weapon by the `kick` of the Weapon handling, times `kneeling_kick_factor` for a Kneeling shooter, and at most to `start`.
-- **Spread of a shot:** the Spread of the weapon, times the Unsteadiness of the shooter, times `unseen_attacker_spread` where the shooter is an Unseen attacker.
+- **Spread of a shot:** the Spread of the weapon, times the Unsteadiness of the shooter, times `unseen_attacker_spread` where the shooter is an Unseen attacker, and at least the `pellet_spread` of a Weapon handling that has one.
 
 Nothing but an Aim narrows the Spread of a weapon, and nothing but a Fire widens it. So a second shot at the same target starts from where the first left the weapon, and a shot at another target starts anew.
 
@@ -361,6 +361,8 @@ A shot is a straight line, and it hits the first thing in its way, whoever that 
 4. **Effects:** a Combatant that is hit takes the [effects of a shot](#effects-of-a-shot).
 
 The [Hit chance](combat.md#combat-rounds-and-results) of a shot is the Probability that the shot hits its target, as [Round down](../foundation/numbers.md#glossary) to thousandths gives it, from 0 to 1000. Nothing is rolled against it: it follows from the Aim point, the Spread of the shot, and what stands in the way, and it tells whoever plays, and the [Tactical AI](tactical-ai.md), what a shot is worth.
+
+A Weapon that throws several shots at once, e.g. a shotgun, has a Weapon handling with `pellets`. Each of its Fires makes that many shots at the one Aim point, each a shot of its own with its own random direction, so that near its target most of them hit and far from it few do. No Aim brings them closer together than the weapon throws them, which is what the `pellet_spread` in the [Spread of a shot](#spread) says. They share the damage of the Weapon: each has the effects of a shot with the [effective weapon damage](agents-spec.md#combatant-attributes) of the shooter divided by `pellets`, and where that leaves no whole number from `lo` to `hi`, its [damage outcome](combat.md#damage-outcome) is `lo`.
 
 E.g., a shot at a target that kneels behind Sandbags is aimed at the middle of the half that shows over them. One that strays low ends in the Sandbags. One that strays high or wide flies on, and hits a Combatant that stands behind the target in its way.
 
@@ -417,7 +419,7 @@ The Agents' side is retreating from the Tick in which its retreat starts until a
 
 What happened is kept with the state, so that a Tactical combat is read back from its state alone. The Tactical log holds these, each with its time and in the order in which they happened:
 
-- **Fires:** every Fire, with its shooter, its target, and its Shot type. One that made a shot also has the Spread of the shot, its Hit chance, the point at which the shot ended, and what it hit there: its target, another Combatant, a Piece, the ground, or nothing. Where it hit a Combatant, it has the damage outcome, the Armor removed, the Health removed, and whether it left that Combatant dead or Incapacitated.
+- **Fires:** every Fire, with its shooter, its target, and its Shot type. One that made a shot also has the Spread and the Hit chance of the shot and, for each shot it made, the point at which that shot ended and what it hit there: its target, another Combatant, a Piece, the ground, or nothing. Where a shot hit a Combatant, it has the damage outcome, the Armor removed, the Health removed, and whether it left that Combatant dead or Incapacitated.
 - **Tactical inputs:** every Tactical input from Begin on.
 - **The end:** the Combat outcome.
 
@@ -443,6 +445,8 @@ How a Weapon handles in a Tactical combat is content of its own, apart from what
 | `tracking` | How well the Weapon follows a target that crosses the view: the crossing, in degrees for each Time Unit, at which an Aim narrows the Spread at half its pace. More than 0. | [Spread](#spread) |
 | `range` | The distance, in Tiles, within which the [Tactical AI](tactical-ai.md) brings the Weapon to bear: a whole number of at least 1. No rule of a shot reads it. | [Tactical AI](tactical-ai.md#pull) |
 | `shot_types` | The Shot types the Weapon offers: a list of at least one of `hip_shot`, `snap_shot`, `aimed_shot`, `scoped_shot`, `burst`, and `full_auto`, each at most once. | [Shot types](#shot-types) |
+| `pellets` | Optional: how many shots one Fire of the Weapon makes: a whole number from 2 to 30. A Weapon whose Weapon handling has none makes one. | [What a shot hits](#what-a-shot-hits) |
+| `pellet_spread` | Present exactly when `pellets` is: the least Spread, in degrees, of each of those shots, more than 0 and at most 90. | [Spread](#spread) |
 
 # TacticalCombatParameters
 

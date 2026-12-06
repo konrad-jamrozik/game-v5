@@ -68,6 +68,50 @@ tracking: 2
 range: 20
 shot_types: [hip_shot, snap_shot, burst, full_auto] # it has no Aimed shot
 ---
+id: submachine_gun_handling
+type: WeaponHandling
+weapon: submachine_gun
+raise: 20 # as handy as a pistol, and it makes shot after shot
+lower: 15
+recover: 10
+start_spread: 9
+best_spread: 3.5
+aim_half_time: 12
+kick: 1.5
+tracking: 6
+range: 12
+shot_types: [hip_shot, snap_shot, aimed_shot, burst, full_auto]
+---
+id: shotgun_handling
+type: WeaponHandling
+weapon: shotgun
+raise: 25
+lower: 20
+recover: 30 # it is pumped after each Fire
+start_spread: 8
+best_spread: 3
+aim_half_time: 12
+kick: 6
+tracking: 8 # the best there is at a target that runs past
+range: 8
+shot_types: [hip_shot, snap_shot]
+pellets: 8 # each Fire throws this many shots, which share the damage of the Weapon
+pellet_spread: 4 # and no Aim brings them closer together than this
+---
+id: sniper_rifle_handling
+type: WeaponHandling
+weapon: sniper_rifle
+raise: 45 # long and heavy: slow to bring to bear, wide at first, and the most precise of all once it has settled
+lower: 30
+recover: 40 # the bolt is worked after each Fire
+start_spread: 20
+best_spread: 0.4
+aim_half_time: 35
+kick: 8
+tracking: 1 # and nearly unable to follow a target that crosses the view
+range: 40
+shot_types: [hip_shot, snap_shot, aimed_shot, scoped_shot]
+---
 id: laser_pistol_handling
 type: WeaponHandling
 weapon: laser_pistol

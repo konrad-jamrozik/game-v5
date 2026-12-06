@@ -173,6 +173,30 @@ const RECIPES: readonly Recipe[] = [
     seed: 42,
     parts: [noise({ dur: 0.17, attack: 0.045, peak: 0.22, filter: 'bandpass', q: 2.2, f0: 900, f1: 300 })],
   },
+  // Added after the Sounds above, each with a seed of its own, so that no earlier Sound renders differently.
+  // A submachine gun: one round of it, shorter and lighter than a round of the machine gun.
+  {
+    name: 'shot-submachine-gun',
+    level: 0.45,
+    seed: 61,
+    parts: [
+      noise({ dur: 0.06, peak: 0.7, f0: 4600, f1: 900 }),
+      noise({ dur: 0.012, peak: 0.55, filter: 'highpass', f0: 3200 }),
+      tone({ dur: 0.045, peak: 0.55, f0: 210, f1: 80 }),
+    ],
+  },
+  // A shotgun: a broad, low boom with a long tail.
+  {
+    name: 'shot-shotgun',
+    level: 0.75,
+    seed: 62,
+    parts: [
+      noise({ dur: 0.03, peak: 0.9, filter: 'highpass', f0: 1800 }),
+      noise({ dur: 0.28, peak: 0.95, f0: 2600, f1: 260 }),
+      tone({ dur: 0.2, peak: 0.95, f0: 95, f1: 32 }),
+      noise({ at: 0.03, dur: 0.7, peak: 0.2, f0: 800, f1: 180 }),
+    ],
+  },
 ]
 
 /** A small seeded generator of white noise, from -1 to 1. */

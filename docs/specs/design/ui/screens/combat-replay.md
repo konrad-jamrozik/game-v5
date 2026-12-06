@@ -97,6 +97,8 @@ A bullet is too fast to see, so a kinetic shot shows that a gun fired more than 
 | `rifle` | A long flash and a casing, and the attacker recoils. | One round, faster, with a long streak. It leaves a line of smoke that lifts and fades. | Six sparks, and spall in Text thrown out behind the defender. |
 | `sighted_rifle` | Before it fires, four brackets in Tracer red close on the defender. Then as the `rifle`, with a ring that spreads from the muzzle. | As the `rifle`, in Tracer red. | Seven sparks and more spall. |
 | `machine_gun` | Five rounds one after another, each with a flash, a casing, and a recoil. | The rounds spread a little around the aim. The third is in Tracer red; the others are fainter streaks without a dot. | Three sparks and a little spall for each round. |
+| `submachine_gun` | Three rounds in quick succession, each with a small flash and a casing. | The rounds spread a little around the aim, each a short streak. | Two sparks for each round. |
+| `shotgun` | One wide flash, a ring that spreads from the muzzle, and a casing, and the attacker recoils far. | Eight small rounds that fan out around the aim, each a short streak without a dot. | A wide scatter of sparks, and spall. |
 
 ## Energy shots
 

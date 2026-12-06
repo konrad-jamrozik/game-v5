@@ -47,6 +47,24 @@ price: 140
 ammo_type: machine_gun_ammo
 unlocked_by: [interrogate_red_dawn_commander, interrogate_exalt_commander, interrogate_black_lotus_commander]
 ---
+id: submachine_gun
+type: Weapon
+name: Submachine gun
+base_weapon_damage: 9 # it has no price, so no Campaign offers it: it is fought with in a Tactical combat only
+shot: submachine_gun
+---
+id: shotgun
+type: Weapon
+name: Shotgun
+base_weapon_damage: 18 # of all the shots of one Fire together; no price, as for the Submachine gun
+shot: shotgun
+---
+id: sniper_rifle
+type: Weapon
+name: Sniper rifle
+base_weapon_damage: 26 # no price, as for the Submachine gun
+shot: sighted_rifle
+---
 id: laser_pistol
 type: Weapon
 name: Laser pistol

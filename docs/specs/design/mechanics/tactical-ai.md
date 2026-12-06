@@ -84,7 +84,7 @@ Two Tactical inputs steer the Tactical AI, and both are made only in the fight:
 
 The state of a Tactical combat also holds whether the Tactical AI of each side is on and whether the Tactical AI may still [start a retreat](#retreat-of-the-agents-side). For each side it also holds what its [Tactician](#tactician-of-a-side) has settled: its Pathfinder, and, once the side is in Bounding overwatch, which of its Fire teams makes the Bound and when that Bound started. For each Combatant it also holds its Stance, whether a Set Stance input gave it, its Task, the Tile on which it came to have that Task, its Fire team, whether it has not made its move of the Bound and the Tile on which it stood when that Bound started, the Tile that its last [Step](tactical-combat.md#position-and-sight) left and when that Step took effect, whether an Order input gave it its Tactical order, and when it next decides. Its [Tactical log](tactical-combat.md#play) also holds, each with its time, every change of the Task of a Combatant to or from Falling back that no Set Stance input made, and the retreat that the Tactical AI started.
 
-In these rules the opponents of a Combatant are the Combatants of the other side that are Able to fight, and the others of its side are the Combatants of its own side, apart from itself, that are Able to fight. Every [Path](tactical-combat.md#position-and-sight) and every way of these rules is made of [Standard steps](tactical-combat.md#position-and-sight), and every [Go to](tactical-combat.md#play) that a decision gives names the Standard step.
+In these rules the opponents of a Combatant are the Combatants of the other side that are Able to fight, and the others of its side are the Combatants of its own side, apart from itself, that are Able to fight. Every [Path](tactical-combat.md#position-and-sight) and every way of these rules is measured in [Standard steps](tactical-combat.md#position-and-sight), whichever [Step type](#step-type-of-a-go-to) a Combatant then goes by.
 
 # Stance and Task
 
@@ -300,7 +300,7 @@ So a Sheltered Tile has a Shelter of `shelter_bonus`. E.g., with a `shelter_bonu
 
 A decision first settles where the Combatant should be, and then what it does there. The Combatant keeps its present Tile, i.e. the Tile that its Go to names, or the Tile it stands on when it has no Go to, unless that Tile is no Candidate Tile or the greatest Tile score among its Candidate Tiles exceeds the Tile score of that Tile by at least `commitment_margin`. Then it takes a Candidate Tile with the greatest Tile score. The margin keeps a Combatant from going back and forth between two Tiles that are nearly as good.
 
-- **Another Tile than it stands on:** the decision gives a Go to that Tile.
+- **Another Tile than it stands on:** the decision gives a Go to that Tile, with the [Step type](#step-type-of-a-go-to) that suits it.
 - **The Tile it stands on, with another body:** where the Offence of the Tile is above 0 and the Combatant is not Kneeling as the [body of the Tile](#body-on-a-tile) is, or has not its Lean, the decision gives a [Face](tactical-combat.md#play) that names that body, with the [Facing](tactical-combat.md#position-and-sight) nearest to the direction from its Tile to the Tile of the opponent against which its Damage rate is greatest.
 - **The Tile it stands on, with a target:** otherwise a target is an opponent to which the Combatant has a Line of fire. Among every target and every Shot type that its Weapon handling offers, the decision gives the [Shoot](tactical-combat.md#play) with the greatest shot value, where that is above 0:
 
@@ -313,6 +313,16 @@ A decision first settles where the Combatant should be, and then what it does th
 - **The Tile it stands on, without a target:** where no shot value is above 0, the decision gives a Face that names Kneeling, the Facing nearest to the direction from its Tile to the Tile of the opponent at the least distance, and the Lean with which it watches round a corner: the Lean toward the Tile to which the first Step of the [way](#pull) from its Tile to the Tile of that opponent goes, where the Tile has that [Lean past a corner](#body-on-a-tile), and none otherwise. A Combatant that is so already, with a raised weapon, is given no Tactical order, and waits.
 
 A decision that gives the Tactical order the Combatant already has, i.e. a Go to that names the same Tile, a Shoot at the same target by the same Shot type, or a Face that names the same, changes nothing, so the Combatant goes on with the Tactical action it is making.
+
+## Step type of a Go to
+
+How a Combatant goes says how much it expects on the way: it creeps a Tile or two with its weapon up, runs where it is shot at or must get out, and otherwise jogs. The Go to of a decision names the first of these [Step types](tactical-combat.md#position-and-sight) whose condition holds:
+
+1. **[Cautious step](tactical-combat.md#position-and-sight):** the Path to the Tile has at most `cautious_reach` Steps, and the Task of the Combatant is not Falling back. So a Combatant that only shifts to the next cover keeps its weapon raised and steady.
+2. **[Sprint step](tactical-combat.md#position-and-sight):** its Task is Bounding or Falling back, or the Exposure of the Tile to which some Step of the Path goes is above 0. So a Bound is a rush from cover to cover, and nobody jogs under fire.
+3. **Standard step:** every other Go to.
+
+E.g., with a `cautious_reach` of 2, an Overwatching Combatant that goes to a Sheltered Tile 2 Steps away makes Cautious steps, a Bounding Combatant whose move of the Bound is 7 Steps long makes Sprint steps, and an Advancing Combatant far from every opponent makes Standard steps.
 
 # Retreat of the Agents' side
 
@@ -348,6 +358,7 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 | `shelter_reach` | The longest time of a Path to a Sheltered Tile that a Combatant which keeps its Tile may take, at least 1. | [Bounding overwatch](#bounding-overwatch) |
 | `focus_bonus` | The percent by which a target counts for more when one of the others of its side has a Shoot at it: a whole number of at least 0. | [Tactical order of a decision](#tactical-order-of-a-decision) |
 | `friendly_fire_weight` | How much the chance that a shot hits one of the others of its side weighs against its Hit chance, at least 0. | [Tactical order of a decision](#tactical-order-of-a-decision) |
+| `cautious_reach` | The most Steps of a Path that a Combatant makes as Cautious steps: a whole number of at least 0. | [Step type of a Go to](#step-type-of-a-go-to) |
 
 # Tactical AI in the Session API
 

@@ -102,7 +102,7 @@ The [Combat replay](screens/combat-replay.md) is watched rather than operated, s
 
 For each attack that the Combat replay plays, whether at a pace, as a step, or picked with the slider or a row of the [Combat log](../mechanics/combat.md#combat-rounds-and-results), the GUI plays:
 
-1. **Shot:** the `shot-` Sound of the attack's shot each time the Weapon fires, i.e. once for each round of a `machine_gun` and once for every other shot. A `blade` fires as its attacker reaches the defender.
+1. **Shot:** the `shot-` Sound of the attack's shot each time the Weapon fires, i.e. once for each round of a `machine_gun` or a `submachine_gun`, and once for every other shot. A `blade` fires as its attacker reaches the defender.
 2. **Hit:** when the attack hits, one Sound as the shot lands on the defender: `hit-blade` for a blade, `hit-kinetic` for a kinetic shot, and `hit-energy` for an energy shot.
 3. **Miss:** when a kinetic shot misses, one of `miss-kinetic-1`, `miss-kinetic-2`, and `miss-kinetic-3` once, as its first round passes the defender. The three differ in pitch, so that one miss after another does not repeat the same Sound, and each is chosen about as often as the others. Which one an attack plays follows from its place in the Combat log, so that the same attack always sounds the same. A blade or an energy shot that misses plays no further Sound.
 

@@ -24,3 +24,4 @@ shelter_bonus: 1 # what a Sheltered Tile gains: far more than the commitment_mar
 shelter_reach: 200 # how long a Path to cover a Combatant that keeps its Tile may take: 5 straight Steps
 focus_bonus: 15 # percent by which a target that another Combatant of its side has a Shoot at counts for more
 friendly_fire_weight: 1 # how much the chance of a shot to hit one of its own side weighs against its Hit chance
+cautious_reach: 2 # a Path of at most this many Steps is made in Cautious steps, with the weapon raised
