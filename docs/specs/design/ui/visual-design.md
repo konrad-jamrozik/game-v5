@@ -118,11 +118,11 @@ Each colour has one role, so that the same colour always means the same thing ac
 
 ## Danger scale
 
-Wherever a colour runs smoothly from neutral to red as a value grows worse, it follows the Danger scale, so that a shade means the same severity on every screen. Each use states its severity, from 0%, nothing wrong, to 100%, the worst, e.g. the share of a limit reached. The stops are Text at 0%, Warning at 25%, Accent text at 50%, Danger at 75%, and Danger deep at 100%; a severity between two stops takes the colour between them in proportion, mixed in sRGB, e.g. 12.5% is halfway between Text and Warning.
+Wherever a colour runs smoothly from neutral to red as a value grows worse, it follows the Danger scale, so that a shade means the same severity on every screen. Each use states its severity, from 0%, nothing wrong, to 100%, the worst, e.g. the share of a limit reached. The stops are Text at 0%, Warning at 25%, Accent text at 50%, Danger at 75%, and Danger deep at 100%; a severity between two stops takes the colour between them in proportion, mixed in sRGB, e.g. 12.5% is halfway between Text and Warning. A use that must stay strongly coloured at every severity, e.g. a thin bar, may replace the Text stop with the dark shade of the next stop, that colour mixed 45% with Background.
 
 ## Merit scale
 
-Wherever a colour runs smoothly from neutral to green as a value grows better, it follows the Merit scale, the counterpart of the Danger scale, so that good and bad read alike on every screen. Each use states its merit, from 0%, nothing to show, to 100%, the best. The stops are Text at 0%, Positive at 50%, and Positive bright at 100%, mixed in between as on the Danger scale.
+Wherever a colour runs smoothly from neutral to green as a value grows better, it follows the Merit scale, the counterpart of the Danger scale, so that good and bad read alike on every screen. Each use states its merit, from 0%, nothing to show, to 100%, the best. The stops are Text at 0%, Positive at 50%, and Positive bright at 100%, mixed in between; a use may replace the Text stop with the dark shade of Positive, as on the Danger scale.
 
 ## Chart series colours
 
