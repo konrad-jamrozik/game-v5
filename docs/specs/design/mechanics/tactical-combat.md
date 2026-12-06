@@ -46,8 +46,8 @@ What stands on a Combat map and shapes the ground.
 | Doorway | An opening in a line of Walls that is passed and seen through, e.g. where a Door was taken out. |  |
 | Half-wall | An Edge piece 1 metre high that a Combatant sees and attacks over but cannot pass, e.g. a concrete barrier. | Low wall; barrier, naming the Edge piece |
 | Sandbags | A Tile object 1 metre high that a Combatant sees and attacks over. |  |
-| Full cover | The greater of the two protections a Piece gives a Combatant beside it against an attack that crosses the Piece. | High cover; heavy cover |
-| Half cover | The lesser of the two protections a Piece gives a Combatant beside it against an attack that crosses the Piece. | Low cover; light cover; partial cover |
+| Full cover | The greater of the two protections a Piece gives against a shot that crosses the Piece. | High cover; heavy cover |
+| Half cover | The lesser of the two protections a Piece gives against a shot that crosses the Piece. | Low cover; light cover; partial cover |
 
 ## Play
 
@@ -112,7 +112,7 @@ A Piece is what makes one place on a Combat map differ from another. Each kind o
 
 - **Movement:** whether a Combatant passes it: across the Edge of an Edge piece, or onto the Tile of a Tile object.
 - **Sight:** whether a Combatant sees and attacks along a straight line that crosses it.
-- **Cover:** the protection it gives a Combatant on a Tile beside it against an attack that crosses it. An Edge piece is beside the two Tiles of its Edge, and a Tile object beside the four Tiles that share an Edge with its Tile.
+- **Cover:** the protection it gives against a shot that crosses it, which is greater for a target beside it and none against a shooter beside it. An Edge piece is beside the two Tiles of its Edge, and a Tile object beside the four Tiles that share an Edge with its Tile.
 
 | Piece            | Stands on | Movement | Sight   | Cover      | Letter |
 | ---------------- | --------- | -------- | ------- | ---------- | ------ |
@@ -235,13 +235,20 @@ A Combatant blocks no line. A Tile has Line of sight to itself.
 
 # Cover
 
-A Wall protects against what is beyond it and not against what stands beside it. So cover is counted for one Tile against another, the Tile an attack would come from, and it is counted side by side:
+A Piece protects against a shot that crosses it: more where the target stands at it, and not at all where the shooter does, who shoots over it. So cover is counted for one Tile against another, the Tile a shot would come from, along the straight line between their centres, which is the line of [Line of sight](#line-of-sight). The cover is a share of the [Hit chance](combat.md#combat-rounds-and-results) that the shot loses, from 0 to 1:
 
-- **Cover of a side:** each of the four sides of a Tile has a cover: the greater of the Cover of the Edge piece on its Edge and the Cover of the Tile object on the Tile beyond that Edge, where Full cover is greater than Half cover and Half cover greater than None. A side with neither has None.
-- **Beyond a side:** a Tile lies beyond the north side of another when it lies in a row further north, and likewise for the east, the south, and the west side. A Tile therefore lies beyond at most two sides of another.
-- **Cover against a Tile:** the cover a Tile has against another Tile is the greatest cover among its sides that the other Tile lies beyond.
+- **Cover value:** a Piece with Half cover has the cover value `half_cover`, one with Full cover `full_cover`, and one with None 0.
+- **Pieces on the line:** the Edge piece of each Edge that the line crosses, and the Tile object of each Tile that it passes over, other than the two Tiles it joins.
+- **Beside the shooter:** a Piece on the line that is beside the Tile the shot would come from counts 0.
+- **Beside the target:** any other Piece on the line that is beside the Tile itself counts [Round down](../foundation/numbers.md#glossary) to hundredths(its cover value × `adjacent_cover_factor`), and at most 1.
+- **Elsewhere:** every other Piece on the line counts its cover value.
+- **Corners:** where the line passes exactly through a corner of four Tiles, each of the two ways around the corner counts the greatest of what its Tile object and the Edge pieces on its two Edges count, and the corner counts the lesser of the two ways, because the shot takes the more open one.
+- **Cover against a Tile:** the cover a Tile has against another Tile is the greatest of what the Pieces and the corners on the line count, and 0 where there is none.
+- **Cover of a side:** each of the four sides of a Tile has a Cover: the greater of the Cover of the Edge piece on its Edge and the Cover of the Tile object on the Tile beyond that Edge, where Full cover is greater than Half cover and Half cover greater than None. It says which Pieces are beside the Tile, and no shot reads it.
 
-E.g., a Tile with a Half-wall on its north Edge and nothing on the others has Half cover against every Tile in a row further north, also one far to the east of it, and None against every Tile of its own row and of the rows further south.
+The line is the same both ways, and the cover is not: a Piece beside one of the two Tiles shields whoever stands there and not the other.
+
+E.g., with a `half_cover` of 0.3 and an `adjacent_cover_factor` of 1.5, take a shot along one row from a Tile to the Tile 10 columns east of it. [Sandbags](#pieces) on the Tile west of the target give it a cover of 0.45. Sandbags on the Tile east of the shooter give it 0. Sandbags halfway give it 0.3, and Sandbags both halfway and west of the target give it 0.45, the greater of the two.
 
 # Cone
 
@@ -277,14 +284,14 @@ hit chance = min(999, max(1, Round down(10 × ranged × cover factor × unseen f
 - **Skill:** A is the [effective skill](agents-spec.md#combatant-attributes) of the shooter and D that of the target, as in the [hit outcome](combat.md#hit-outcome) of an attack.
 - **Accuracy and range:** `accuracy` and `range` are those of the Shot type in the Weapon handling of the Weapon of the shooter.
 - **Distance:** the distance between the centres of the two Tiles, in Tiles, rounded down: the greatest whole number whose square is at most Δx² + Δy², where the two Tiles lie Δx columns and Δy rows apart. E.g., Tiles 3 columns and 4 rows apart are at a distance of 5, and Tiles 1 column and 1 row apart at a distance of 1.
-- **Cover factor:** `full_cover_factor` where the Tile of the target has Full cover [against the Tile](#cover) of the shooter, `half_cover_factor` where it has Half cover, and 1 where it has None.
+- **Cover factor:** 1 − the cover the Tile of the target has [against the Tile](#cover) of the shooter.
 - **Unseen factor:** `unseen_attacker_factor` where the shooter is an Unseen attacker, and 1 otherwise.
 - **Shooter factor:** `moving_shooter_factor` where the shooter is [Moving](#step), and 1 otherwise.
 - **Target factor:** `moving_target_factor` where the target is Moving, and 1 otherwise.
 
 No shot is refused for its distance: beyond its `range` a shot loses `distance_penalty` percentage points for each Tile, down to the least Hit chance.
 
-E.g., a shooter with an effective skill of 120 makes a shot with an `accuracy` of 75 and a `range` of 20 at a target with an effective skill of 80 that is 24 Tiles away, has Half cover against it, does not look its way, and is Moving. With a `distance_penalty` of 2, a `half_cover_factor` of 0.6, an `unseen_attacker_factor` of 1.2, and a `moving_target_factor` of 0.7, `skill` is 100 × 14400 / 20800 = 69.23…, `base` is 51.92…, `ranged` is 51.92… − 2 × 4 = 43.92…, and the Hit chance is Round down(10 × 43.92… × 0.6 × 1.2 × 0.7) = Round down(221.37…) = 221, i.e. 22.1%.
+E.g., a shooter with an effective skill of 120 makes a shot with an `accuracy` of 75 and a `range` of 20 at a target with an effective skill of 80 that is 24 Tiles away, has a cover of 0.3 against it, does not look its way, and is Moving. With a `distance_penalty` of 2, an `unseen_attacker_factor` of 1.2, and a `moving_target_factor` of 0.7, `skill` is 100 × 14400 / 20800 = 69.23…, `base` is 51.92…, `ranged` is 51.92… − 2 × 4 = 43.92…, and the Hit chance is Round down(10 × 43.92… × 0.7 × 1.2 × 0.7) = Round down(258.26…) = 258, i.e. 25.8%.
 
 ## Effects of a shot
 
@@ -383,8 +390,9 @@ How long a Tactical action lasts, and how much distance, cover, and movement tak
 | `rotation_time` | The time of a Rotation, at least 1. | [Tactical actions](#tactical-actions) |
 | `settle_time` | How long after a Step a Combatant is still Moving, at least 0. | [Step](#step) |
 | `distance_penalty` | The percentage points a shot loses for each Tile of distance beyond its `range`, at least 0. | [Hit chance of a shot](#hit-chance-of-a-shot) |
-| `half_cover_factor` | What a shot keeps of its Hit chance against a target in Half cover, from 0 to 1. | [Hit chance of a shot](#hit-chance-of-a-shot) |
-| `full_cover_factor` | What a shot keeps of its Hit chance against a target in Full cover, from 0 to `half_cover_factor`. | [Hit chance of a shot](#hit-chance-of-a-shot) |
+| `half_cover` | The cover value of a Piece with Half cover: the share of its Hit chance that a shot which crosses it loses, from 0 to 1. | [Cover](#cover) |
+| `full_cover` | The cover value of a Piece with Full cover, from `half_cover` to 1. | [Cover](#cover) |
+| `adjacent_cover_factor` | What the cover value of a Piece beside the target is multiplied by, at least 1. | [Cover](#cover) |
 | `unseen_attacker_factor` | What the shot of an Unseen attacker gains, at least 1. | [Hit chance of a shot](#hit-chance-of-a-shot) |
 | `moving_shooter_factor` | What a shot keeps of its Hit chance when its shooter is Moving, from 0 to 1. | [Hit chance of a shot](#hit-chance-of-a-shot) |
 | `moving_target_factor` | What a shot keeps of its Hit chance when its target is Moving, from 0 to 1. | [Hit chance of a shot](#hit-chance-of-a-shot) |

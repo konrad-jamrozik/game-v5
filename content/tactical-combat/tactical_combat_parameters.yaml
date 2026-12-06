@@ -6,8 +6,9 @@ door_opening_time: 40 # added to the Step that opens a Door
 rotation_time: 10 # each 45 degrees of a Rotation
 settle_time: 80 # how long after a Step a Combatant is still Moving
 distance_penalty: 2 # percentage points a shot loses for each Tile beyond its range
-half_cover_factor: 0.6 # what a shot keeps of its Hit chance against a target in Half cover
-full_cover_factor: 0.3 # and against a target in Full cover
+half_cover: 0.3 # the share of its Hit chance a shot loses for a Piece with Half cover on its line
+full_cover: 0.5 # and for a Piece with Full cover
+adjacent_cover_factor: 1.5 # what the cover value of a Piece beside the target is multiplied by
 unseen_attacker_factor: 1.2 # what the shot of an Unseen attacker gains
 moving_shooter_factor: 0.7 # what a shot keeps of its Hit chance when its shooter is Moving
 moving_target_factor: 0.7 # and when its target is Moving

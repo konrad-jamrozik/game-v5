@@ -139,12 +139,12 @@ E.g., with a `bound_pause` of 100, the first Fire team of a side starts its Boun
 
 ## Sheltered Tiles
 
-A Bounding Combatant stops in cover, and cover counts against those who shoot now and against the direction from which the other side comes. A Tile is a Sheltered Tile for a Combatant when it has [Half cover](tactical-combat.md#pieces) or [Full cover](tactical-combat.md#pieces) [against the Tile](tactical-combat.md#cover) of each of these opponents:
+A Bounding Combatant stops in cover, and cover counts against those who shoot now and against the direction from which the other side comes. A Tile shelters a Combatant against an opponent when a [Piece](tactical-combat.md#pieces) with [Half cover](tactical-combat.md#pieces) or [Full cover](tactical-combat.md#pieces) beside the Tile counts [against the Tile](tactical-combat.md#cover) of that opponent, i.e. it is on the line between the two Tiles and is not beside the Tile of the opponent. A Tile is a Sheltered Tile for a Combatant when it shelters it against each of these opponents:
 
 - **Those that would see it:** each opponent whose Tile has [Line of sight](tactical-combat.md#position-and-sight) to the Tile.
 - **The nearest:** each opponent at the least distance from the Tile, whether or not its Tile has Line of sight to it, so that a Tile which nobody sees yet still shields the Combatant from where an opponent is likeliest to appear.
 
-Cover is counted for a Tile by its own sides, so only a [Piece](tactical-combat.md#pieces) beside a Tile shelters it, and a Combatant must stand next to cover to have it. E.g., a Tile with [Sandbags](tactical-combat.md#pieces) on the Tile east of it and no other Piece beside it is a Sheltered Tile for a Combatant whose only opponent stands 10 columns further east. It is none once a second opponent has Line of sight to it from 3 Tiles straight south of it, against whose Tile it has no cover.
+A Piece further off on the line takes from a shot too, but it shelters nobody: it stops counting as soon as the opponent walks up to it, so a Combatant must stand next to cover to be sheltered. E.g., a Tile with [Sandbags](tactical-combat.md#pieces) on the Tile east of it and no other Piece beside it is a Sheltered Tile for a Combatant whose only opponent stands 10 columns further east. It is none once a second opponent has Line of sight to it from 3 Tiles straight south of it, against whose Tile no Piece beside it counts.
 
 # Decisions
 
@@ -277,13 +277,13 @@ E.g., with a `spacing_penalty` of 0.3 and a `spacing_distance` of 4, one of the 
 
 ## Shelter
 
-A Combatant that shoots from the open is shot more easily than it shoots, and what Exposure tells of cover is small at a long distance, where every shot is unlikely. So cover counts by itself, and a Combatant goes to stand next to cover before it stands and shoots. The Shelter of a Candidate Tile is the share of the opponents that count for a [Sheltered Tile](#sheltered-tiles), i.e. those that would see it and the nearest, against whose Tile it has Half cover or Full cover:
+A Combatant that shoots from the open is shot more easily than it shoots, and what Exposure tells of cover is small at a long distance, where every shot is unlikely. So cover counts by itself, and a Combatant goes to stand next to cover before it stands and shoots. The Shelter of a Candidate Tile is the share of the opponents that count for a [Sheltered Tile](#sheltered-tiles), i.e. those that would see it and the nearest, against whom the Tile shelters it:
 
 ```text
-Shelter = Round down to hundredths(shelter_bonus × opponents it has cover against / opponents that count)
+Shelter = Round down to hundredths(shelter_bonus × opponents it is sheltered against / opponents that count)
 ```
 
-So a Sheltered Tile has a Shelter of `shelter_bonus`. E.g., with a `shelter_bonus` of 0.5, a Tile that three opponents would see, with Half cover against the Tiles of two of them, has a Shelter of 0.5 × 2 / 3 = 0.33.
+So a Sheltered Tile has a Shelter of `shelter_bonus`. E.g., with a `shelter_bonus` of 0.5, a Tile that three opponents would see and that shelters the Combatant against two of them has a Shelter of 0.5 × 2 / 3 = 0.33.
 
 # Tactical order of a decision
 
