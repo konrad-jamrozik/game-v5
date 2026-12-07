@@ -69,18 +69,13 @@ Bring the look of the page "Combat Map Graphics Lab", <https://claude.ai/artifac
 
 The Game designer decided on 2026-12-06:
 
-- **Look:** the Combat simulator V2 draws the Combat map with the graphics of the Graphics lab: textures, roofs, and the effects and sounds of its Blasts. The textured look is the default. The flat colours of today are no longer needed.
+- **Look:** the Combat simulator V2 draws the Combat map with the graphics of the Graphics lab: textures, roofs, and the effects and sounds of its Blasts. The textured look is the default, and the flat colours of today stay as a View option.
 - **Roofs:** the Map view draws roofs, hides them while walls are cut down, and has a View option that turns them off.
 - **Voxels in the rules:** each Voxel of a Piece that stands stops a line, in place of the Height of its kind, e.g. a shot passes under a table and through a window between its sill and its lintel. This is done at once, not after a step that keeps the Height.
 - **Pieces on several Tiles:** one Piece may fill a rectangle of Tiles, e.g. a van, and no Combatant stands on any of them.
-- **Body:** the body of a Combatant becomes stored Voxels of its figure, in place of the round column.
-- **Review tool:** the tool that shows the catalogue may be separate from the game, as the bench tools are.
+- **Body:** the body of a Combatant becomes stored Voxels of its figure, in place of the round column, in the same change as the Voxels of Pieces in the rules, since both change Line of sight, Line of fire, what a shot hits, and the Tactical AI.
+- **Review tool:** the tool that shows the catalogue is part of the game, opened from the Combat simulator V2 as the Map editor is.
 - **3D models:** the Game designer imports them later from Tripo, <https://www.tripo3d.ai/>, whose subscription allows their use, as glTF files. None is needed before the round looks.
-
-Still open:
-
-- Whether the flat colours stay as a View option, because the tints of Tile scores read best on them, or are removed.
-- Whether the body as stored Voxels comes in the same change as the Voxels of Pieces in the rules, since both change Line of sight, Line of fire, what a shot hits, and the Tactical AI.
 
 The order of work the plan proposes: the kinds of Piece as content; the drawing of the Graphics lab in the Map view; the review tool; new kinds in batches; the Combat maps dressed with them; and round looks drawn over the Voxels.
 
