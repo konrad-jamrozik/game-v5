@@ -393,3 +393,4 @@ The Tactical AI needs no operation of its own to act: it decides as the Ticks of
 - TODO (later): How well and how fast a Combatant decides, as a value of the Combatant.
 - TODO (later): The least Hit chance at which a decision gives the Shoot. A decision gives it at any Hit chance, e.g. at one under 1%.
 - TODO (later): A Combatant that gets away from an Explosive under way, one that breaks a Piece to open a way or a Line of fire, and one that sets an Explosive.
+- TODO (later): A Bomb weighed by where the Combatants will stand when its Explosive bursts. A decision weighs it by where they stand, so its Blast may harm one of its own side that has moved since.
