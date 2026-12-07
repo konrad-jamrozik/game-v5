@@ -58,3 +58,24 @@ Open questions for the specification:
 - How it interacts with the Basic Autopilot AI, which already farms Won rungs to lower Panic, and with Operation level spacing, which already keeps level 5 operations 20 Turns apart.
 
 Finished when Factions specifies the mechanic with its GDR values, the Implementation follows it, and an Autopilot Lab run shows whether existential defeats near Turn 150 fall.
+
+# Bring a catalogue of Pieces, its Combat maps, and a review tool into the game
+
+- Added: 2026-12-06 21:06 PST
+- T3 thread: Textured Combat Map Art Prototype
+- T3 thread ID: `93413466-a574-4d12-a59a-1ba18c21e198`
+
+Bring the look of the page "Combat Map Graphics Lab", <https://claude.ai/artifact/KfZcbv3dfnb56ZNsYbSPdC>, into the game: more kinds of Piece than the six of Tactical Combat, each with textured Voxels, Combat maps dressed with them, and a tool in which the Game designer reviews each kind alone and on small Combat maps. The plan, with a recommendation for each decision, is on the page "Art Over Voxels", <https://claude.ai/artifact/TZPkXzdaq7S5M5qUzU5MNg>. Nothing of it is built.
+
+The Game designer decides first:
+
+- Whether the Map view draws textures and roofs, which Combat Simulator V2 rules out today, and whether the flat colours stay as a View option.
+- How far the Voxels of a Piece count in the rules: its Height as today, a height for each Voxel column, or each Voxel that stands.
+- Whether a Piece may stand on several Tiles, e.g. a van.
+- Whether the body of a Combatant becomes stored Voxels of its figure, in place of the round column.
+- Whether the review tool is part of the game, on the Map view, or a page of its own.
+- Where imported 3D models come from, and under which licence.
+
+The order of work the plan proposes: the kinds of Piece as content; the drawing of the Graphics lab in the Map view; the review tool; new kinds in batches; the Combat maps dressed with them; and round looks drawn over the Voxels.
+
+Finished when the kinds of Piece are content, the Map view draws each with its look, the Game designer can review each kind in the tool, and at least one CombatMap of the Game build uses the new kinds.
