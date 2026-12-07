@@ -58,25 +58,3 @@ Open questions for the specification:
 - How it interacts with the Basic Autopilot AI, which already farms Won rungs to lower Panic, and with Operation level spacing, which already keeps level 5 operations 20 Turns apart.
 
 Finished when Factions specifies the mechanic with its GDR values, the Implementation follows it, and an Autopilot Lab run shows whether existential defeats near Turn 150 fall.
-
-# Bring a catalogue of Pieces, its Combat maps, and a review tool into the game
-
-- Added: 2026-12-06 21:06 PST
-- T3 thread: Textured Combat Map Art Prototype
-- T3 thread ID: `93413466-a574-4d12-a59a-1ba18c21e198`
-
-Bring the look of the page "Combat Map Graphics Lab", <https://claude.ai/artifact/KfZcbv3dfnb56ZNsYbSPdC>, into the game: more kinds of Piece than the six of Tactical Combat, each with textured Voxels, Combat maps dressed with them, and a tool in which the Game designer reviews each kind alone and on small Combat maps. The plan, with a recommendation for each decision, is on the page "Art Over Voxels", <https://claude.ai/artifact/TZPkXzdaq7S5M5qUzU5MNg>. Nothing of it is built.
-
-The Game designer decided on 2026-12-06:
-
-- **Look:** the Combat simulator V2 draws the Combat map with the graphics of the Graphics lab: textures, roofs, and the effects and sounds of its Blasts. The textured look is the default, and the flat colours of today stay as a View option.
-- **Roofs:** the Map view draws roofs, hides them while walls are cut down, and has a View option that turns them off.
-- **Voxels in the rules:** each Voxel of a Piece that stands stops a line, in place of the Height of its kind, e.g. a shot passes under a table and through a window between its sill and its lintel. This is done at once, not after a step that keeps the Height.
-- **Pieces on several Tiles:** one Piece may fill a rectangle of Tiles, e.g. a van, and no Combatant stands on any of them.
-- **Body:** the body of a Combatant becomes stored Voxels of its figure, in place of the round column, in the same change as the Voxels of Pieces in the rules, since both change Line of sight, Line of fire, what a shot hits, and the Tactical AI.
-- **Review tool:** the tool that shows the catalogue is part of the game, opened from the Combat simulator V2 as the Map editor is.
-- **3D models:** the Game designer imports them later from Tripo, <https://www.tripo3d.ai/>, whose subscription allows their use, as glTF files. None is needed before the round looks.
-
-The order of work the plan proposes: the kinds of Piece as content; the drawing of the Graphics lab in the Map view; the review tool; new kinds in batches; the Combat maps dressed with them; and round looks drawn over the Voxels.
-
-Finished when the kinds of Piece are content, the Map view draws each with its look, the Game designer can review each kind in the tool, and at least one CombatMap of the Game build uses the new kinds.

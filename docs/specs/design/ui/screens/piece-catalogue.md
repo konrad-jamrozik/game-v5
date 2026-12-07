@@ -49,4 +49,4 @@ From top to bottom the panel holds:
 
 How a kind breaks is part of how it looks, so the catalogue breaks a Piece by the first step of a [Blast](../../mechanics/tactical-combat.md#blast) and by nothing else of one. A click with a Break other than "Nothing" bursts at the point under the pointer, on the floor or on a Piece: with an Explosive, by its `breach_radius` and its `blast`, and with "Small hole", by a `breach_radius` of 0.2 and the `blast` of `frag`. Voxel columns break and Pieces fall as that step says, and the Map view [shows](combat-simulator-v2.md#blasts-on-the-map-view) and [sounds](../sounds.md#tactical-combat-sounds) it as in a fight. Nobody is harmed, and no Tile burns.
 
-What is broken stays broken until Restore is pressed, another kind is selected in "One kind", or the Show select changes.
+What is broken stays broken until Restore is pressed or the Map view shows something else, e.g. another kind, another Variant of it, or another Combat map. Restore is disabled while nothing is broken.

@@ -666,4 +666,4 @@ Each time of these operations is a whole number of Ticks.
 - TODO (later): A Combatant that lies prone.
 - TODO (later): A shot that goes through a Piece or a body, and a Voxel column that a shot breaks, e.g. the shot of a rail gun.
 - TODO (later): Tactical combat in a Campaign.
-- TODO (later): The look of a kind of Piece as a 3D model that the Game designer imports, e.g. a glTF file, drawn over its Voxels.
+- TODO (later): The look of a kind of Piece as a 3D model that the Game designer imports from Tripo as a glTF file, drawn over its Voxels.
