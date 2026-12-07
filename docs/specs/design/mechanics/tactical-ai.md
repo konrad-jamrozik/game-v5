@@ -132,7 +132,7 @@ While a side is in Bounding overwatch, one of its Fire teams makes a Bound while
 
 - **Start of a Bound:** when a Fire team starts its Bound, each Bounding Combatant of it has not made its move of the Bound, which starts from the Tile on which it then stands, and a decision falls due for it at once. A Combatant that comes to be Bounding while the Bound runs has made its move of that Bound. When a side starts Bounding overwatch, a decision falls due at once for each Overwatching Combatant of it too, so that it stops where it is. The first Fire team makes the first Bound, or the second while no Combatant of the first is Able to fight.
 - **Move of the Bound:** a Bounding Combatant has made its move of the Bound once a decision has it keep the Tile it stands on, once a [Go to](tactical-combat.md#play) that a decision gave it ends on the Tile it names, or once an Order input gives it a Tactical order.
-- **Keeping its Tile:** an Overwatching Combatant, and a Bounding one that has made its move of the Bound, keeps the Tile it stands on until the Bound ends, so it shoots from where it stands, or stands there with its weapon raised. It has no other Candidate Tile, with one exception, so that nobody waits out a Bound in the open beside cover: while the Tile it stands on is no [Sheltered Tile](#sheltered-tiles) for it, the Sheltered Tiles to which a [Path](tactical-combat.md#position-and-sight) of a time of at most `shelter_reach` leads are Candidate Tiles too, and it goes to one only where the Tile score says so.
+- **Keeping its Tile:** an Overwatching Combatant, and a Bounding one that has made its move of the Bound, keeps the Tile it stands on until the Bound ends, so it [shoots](tactical-combat.md#play) from where it stands, or stands there with its weapon raised. It has no other Candidate Tile, with one exception, so that nobody waits out a Bound in the open beside cover: while the Tile it stands on is no [Sheltered Tile](#sheltered-tiles) for it, the Sheltered Tiles to which a [Path](tactical-combat.md#position-and-sight) of a time of at most `shelter_reach` leads are Candidate Tiles too, and it goes to one only where the Tile score says so.
 - **End of a Bound:** the Bound ends, and the other Fire team starts its Bound, so that the Fire teams swap Tasks, after the first Tick after which both of these hold: `bound_pause` has passed since the Bound started, and, of the Bounding Combatants for which the Tactical AI decides, each has made its move of the Bound and has its weapon raised. While no Combatant of the other Fire team is Able to fight, the same Fire team starts its next Bound instead.
 
 E.g., with a `bound_pause` of 100, the first Fire team of a side starts its Bound at the time 400. Its two Combatants reach their Tiles at 523 and at 610 and have their weapons raised at 551 and at 642, so the Bound ends at 642 and the second Fire team starts its Bound: its Combatants are now Bounding, and the first two are Overwatching.
@@ -193,13 +193,13 @@ The Tactical AI sends no Combatant straight back to where it came from. For each
 
 ## Body on a Tile
 
-What a Combatant deals and takes on a Tile depends on how it holds itself there. A Combatant that keeps a Tile kneels, stands up only where kneeling hides its targets, and leans out only where that alone lets it shoot. So the Tactical AI weighs a Tile with one of these bodies, the one that gives the greatest [Offence](#offence-and-exposure), and of several the first in this order:
+What a Combatant deals and takes on a Tile depends on how it holds itself there. A Combatant that keeps a Tile kneels, stands up only where kneeling hides its targets, and leans out only where that alone lets it shoot. So the Tactical AI weighs a Tile with one of these bodies: the first, in this order, whose [Offence](#offence-and-exposure) is at least `body_offence_share` of the greatest Offence that any of the three gives. A body further down the order is so taken only where it deals clearly more, e.g. no Lean is taken because it brings the weapon a few Voxels nearer to a target in plain view.
 
 1. [Kneeling](tactical-combat.md#position-and-sight), with no [Lean](tactical-combat.md#position-and-sight).
 2. Not Kneeling, with no Lean.
 3. Kneeling, with a Lean past a corner of the Tile.
 
-A Tile has a Lean past a corner toward a direction when the rules [allow a Lean out](tactical-combat.md#kneeling-and-lean) from it that way and, for one of the two directions square to that one, a Piece with Sight Blocked stands on that side of the Tile and none on that side of the Tile toward which the Lean goes. A Piece stands on a side of a Tile when it is the [Edge piece](tactical-combat.md#pieces) of that Edge or the [Tile object](tactical-combat.md#pieces) of the Tile beyond it. E.g., the Tile south of the east end of a [Wall](tactical-combat.md#pieces) has a Lean past a corner toward east: the Wall stands north of it, and nothing stands north of the Tile east of it.
+A Tile has a Lean past a corner toward a direction when the rules [allow a Lean out](tactical-combat.md#kneeling-and-lean) from it that way and, for one of the two directions square to that one, a Piece with Sight Blocked stands on that side of the Tile and no Piece with Sight Blocked stands on that side of the Tile toward which the Lean goes. A Piece stands on a side of a Tile when it is the [Edge piece](tactical-combat.md#pieces) of that Edge or the [Tile object](tactical-combat.md#pieces) of the Tile beyond it. E.g., the Tile south of the east end of a [Wall](tactical-combat.md#pieces) has a Lean past a corner toward east: the Wall stands north of it, and nothing stands north of the Tile east of it.
 
 ## Damage rate
 
@@ -214,7 +214,7 @@ time        = aim × aim_half_time + 1 + (fires − 1) × burst_interval + recov
 - **[Effective weapon damage](agents-spec.md#combatant-attributes):** that of the shooter.
 - **Time:** the time of the Aim, of the Fires, and of the [Recover](tactical-combat.md#shots), i.e. the time from one such shot to the next, in Ticks. The 10 are the Ticks of a Time Unit, so that the Damage rate is in health per Time Unit.
 
-The Damage rate is 0 where the shooter so has no [Line of fire](tactical-combat.md#shots) to the target.
+The Damage rate is 0 where the shooter so has no [Line of fire](tactical-combat.md#shots) to the target. Wherever these rules read a Hit chance, the Tactical AI may form it from a table of [Spreads](tactical-combat.md#shots), to within 50 thousandths of the Hit chance that the shot would have, so that weighing hundreds of Tiles stays fast.
 
 E.g., a Snap shot with a Hit chance of 450, an effective weapon damage of 14, an Aim of 30 Ticks, and a `recover` of 20 gives Round down to hundredths(0.45 × 14 × 10 / 51) = Round down to hundredths(1.235…) = 1.23. A Burst of three Fires with Hit chances of 450, 300, and 200, at a `burst_interval` of 3, gives Round down to hundredths(0.95 × 14 × 10 / 57) = 2.33.
 
@@ -359,6 +359,7 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 | `focus_bonus` | The percent by which a target counts for more when one of the others of its side has a Shoot at it: a whole number of at least 0. | [Tactical order of a decision](#tactical-order-of-a-decision) |
 | `friendly_fire_weight` | How much the chance that a shot hits one of the others of its side weighs against its Hit chance, at least 0. | [Tactical order of a decision](#tactical-order-of-a-decision) |
 | `cautious_reach` | The most Steps of a Path that a Combatant makes as Cautious steps: a whole number of at least 0. | [Step type of a Go to](#step-type-of-a-go-to) |
+| `body_offence_share` | The share of the greatest Offence among the bodies of a Tile that a body earlier in their order must reach to be taken, from 0 to 1. | [Body on a Tile](#body-on-a-tile) |
 
 # Tactical AI in the Session API
 

@@ -176,6 +176,7 @@ The [coverage of parameter GDRs](../mechanics/compendium.md#coverage-of-paramete
 | `tactical_ai_parameters` | `focus_bonus` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `friendly_fire_weight` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `cautious_reach` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `body_offence_share` | As for `cautious_step`. |
 
 The repository check `npm run compendium:check` reads the exemptions from this table, so a property added to a parameter GDR fails the check until an article explains the property or the table exempts it.
 

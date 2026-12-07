@@ -260,7 +260,7 @@ A shot is stopped by what stands in its way and hits what it reaches, so a Comba
 - **Weapon voxel:** the Voxel from which a Combatant sees its target and from which its shots leave: the one in the middle of its body, 4 Voxels below its top, e.g. the 18th Voxel from the ground, and the 10th for a Kneeling Combatant in the open.
 - **Lean:** a Lean moves the whole body 3 Voxels toward its direction, so that 3 of the 7 Voxels across stand over the next Tile. It moves the Weapon voxel 2 Voxels further that way, and 2 Voxels toward the front: of the two directions square to the Lean, the one nearer to the Facing, and neither when the Facing lies along the Lean or against it. E.g., the Weapon voxel of a Combatant that leans east and faces north-east stands over the Tile to the east, in the second column of its Voxels from the west, 2 Voxels north of the middle row.
 
-The bodies of two Combatants may share Voxels, e.g. where one leans over the Tile on which another stands.
+The bodies of two Combatants may share Voxels, e.g. where one leans over the Tile on which another stands. A body in which the Weapon voxel of another Combatant lies stops no line from that Weapon voxel, so that a Combatant that leans over another does not shoot into it.
 
 # Line of sight
 
