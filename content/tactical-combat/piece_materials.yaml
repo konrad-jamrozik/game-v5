@@ -1,0 +1,103 @@
+id: red_brick
+type: PieceMaterial
+name: Red brick
+stops_shots: true
+color: '#9c4a3a'
+pattern: brick
+breaks_as: masonry
+---
+id: tan_brick
+type: PieceMaterial
+name: Tan brick
+stops_shots: true
+color: '#b89b72'
+pattern: brick
+breaks_as: masonry
+---
+id: white_plaster
+type: PieceMaterial
+name: White plaster
+stops_shots: true
+color: '#f1ece0'
+pattern: plaster
+breaks_as: masonry
+---
+id: cream_plaster
+type: PieceMaterial
+name: Cream plaster
+stops_shots: true
+color: '#ecdcb4'
+pattern: plaster
+breaks_as: masonry
+---
+id: corrugated_blue
+type: PieceMaterial
+name: Blue corrugated steel
+stops_shots: true
+color: '#7d98ad'
+pattern: corrugated
+breaks_as: metal
+---
+id: concrete
+type: PieceMaterial
+name: Concrete
+stops_shots: true
+color: '#bdbab2'
+pattern: concrete
+breaks_as: masonry
+---
+id: cap_stone
+type: PieceMaterial
+name: Cap stone
+stops_shots: true
+color: '#d9d4c6'
+pattern: concrete
+breaks_as: masonry
+---
+id: window_glass
+type: PieceMaterial
+name: Window glass
+stops_shots: false # a shot passes a window between its sill and its lintel
+color: '#9fc4d4'
+pattern: window
+breaks_as: glass
+---
+id: door_green
+type: PieceMaterial
+name: Green door
+stops_shots: true
+color: '#3f6d54'
+pattern: door
+breaks_as: wood
+---
+id: door_wood
+type: PieceMaterial
+name: Wooden door
+stops_shots: true
+color: '#8a5f3c'
+pattern: door
+breaks_as: wood
+---
+id: door_grey
+type: PieceMaterial
+name: Grey door
+stops_shots: true
+color: '#7a7f84'
+pattern: door
+breaks_as: metal
+---
+id: door_red
+type: PieceMaterial
+name: Red door
+stops_shots: true
+color: '#9c3a30'
+pattern: door
+breaks_as: wood
+---
+id: sandbag
+type: PieceMaterial
+name: Sandbag
+stops_shots: true
+color: '#b5a27a'
+pattern: sandbag
+breaks_as: soft

@@ -5,7 +5,7 @@
 | Spec ID | TCOMBAT |
 | Family | Mechanics |
 | Audience | Engine designer, Content designer, Implementer |
-| Owns | Tactical combat: the Combat map it is fought on, with its Tiles, Edges, Pieces, and Starting areas; Placement; its time in Ticks and Time Units; the Tactical actions that take time, the Tactical orders that string them together, and the Tactical inputs that steer it; Voxels, the body of a Combatant, Kneeling, and the Lean; Line of sight, the Field of view, and what a Combatant watches; Line of fire; the parts of a shot, the Shot types, the Spread, Unsteadiness, the Aim point, what a shot hits, its Hit chance, and what it does; Explosives, the Release, the Blast, the Voxel columns it breaks, the harm it does, and Burning Tiles; how a Tactical combat ends; the Tactical log; and the CombatMap GDRs, the WeaponHandling GDRs, the Explosive GDRs, and the TacticalCombatParameters GDR. |
+| Owns | Tactical combat: the Combat map it is fought on, with its Tiles, Edges, Pieces, and Starting areas; Placement; its time in Ticks and Time Units; the Tactical actions that take time, the Tactical orders that string them together, and the Tactical inputs that steer it; Voxels, the body of a Combatant, Kneeling, and the Lean; Line of sight, the Field of view, and what a Combatant watches; Line of fire; the parts of a shot, the Shot types, the Spread, Unsteadiness, the Aim point, what a shot hits, its Hit chance, and what it does; Explosives, the Release, the Blast, the Voxel columns it breaks, the harm it does, and Burning Tiles; how a Tactical combat ends; the Tactical log; and the PieceKind GDRs, the PieceMaterial GDRs, the CombatMap GDRs, the WeaponHandling GDRs, the Explosive GDRs, and the TacticalCombatParameters GDR. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -30,8 +30,8 @@ The ground of a Tactical combat and its parts.
 | Edge | One side of a Tile: the line between two neighbouring Tiles, or between a Tile and the rim of the Combat map. | Boundary or border, naming an Edge |
 | Starting area | The Tiles of a Combat map on which the Combatants of one side stand when a Tactical combat starts. | Spawn area; deployment zone |
 | Starting location | The Tiles of a Starting area near one Tile of it, on which the Combatants of a side start together. | Spawn point; start zone |
-| Voxel | A cube whose side is one seventh of the side of a Tile: the unit in which a height and the body of a Combatant are measured. | Block; cell, naming a Voxel |
-| Voxel column | An upright stack of Voxels of one Piece, one Voxel across and as high as the Piece: the part of a Piece that breaks as a whole. | Segment; chunk, naming a Voxel column |
+| Voxel | A cube whose side is one fifteenth of the side of a Tile: the unit in which a height is measured, and of which a Piece and the body of a Combatant are made. | Block; cell, naming a Voxel |
+| Voxel column | All the Voxels of one Piece that stand over one another: the part of a Piece that breaks as a whole. | Segment; chunk, naming a Voxel column |
 
 ## Pieces
 
@@ -41,7 +41,7 @@ What stands on a Combat map and shapes the ground.
 | --- | --- | --- |
 | Piece | Something that stands on a Combat map and acts on movement, on sight, or on a shot: an Edge piece or a Tile object. |  |
 | Edge piece | A Piece that stands on an Edge and acts on what crosses that Edge. |  |
-| Tile object | A Piece that stands on a Tile and fills it, so that no Combatant stands there. | Obstacle |
+| Tile object | A Piece that stands on one Tile, or on a rectangle of several, and fills them, so that no Combatant stands there. | Obstacle |
 | Wall | An Edge piece of full height that nothing passes and nothing is seen through. |  |
 | Wall with window | A Wall with an opening that a Combatant sees and attacks through but cannot pass. | Window, naming the Edge piece |
 | Door | An Edge piece that a Combatant passes and that hides what is behind it. |  |
@@ -109,7 +109,7 @@ The weapon a shot is made with, the ways it is made, its parts, and where it goe
 | Recover | The Tactical action that follows the last Fire of a Shot type, by which a Combatant brings its weapon back from the recoil. | Follow-through; recoil management; recoil recovery |
 | Lower | The Tactical action by which a Combatant brings its raised weapon down, as a Standard step and a Sprint step need it. | Return to ready |
 | Line of fire | What a Combatant has to another Combatant when a straight line from its weapon reaches the body of the other with nothing in its way. | Clear shot; firing line |
-| Aim point | The point a shot is aimed at: the middle of what the shooter sees of the Combatant it is to hit. | Point of aim; crosshair |
+| Aim point | The point a shot is aimed at: in the body of the Combatant it is to hit, at the middle of what the shooter sees of it or as near to that as the body lies. | Point of aim; crosshair |
 | Spread | The angle, in degrees, by which a shot may stray to any side of the line from the weapon to the Aim point. | Dispersion; accuracy, naming a Spread; cone of fire |
 | Unsteadiness | What a Step leaves a Combatant with: a factor on the Spread of its shots, which falls back to 1 by itself. | Aim debt; movement penalty |
 | Unseen attacker | A Combatant that makes a shot from a Tile outside the Field of view of the Combatant the shot is made at. | Flanker; backstabber |
@@ -130,32 +130,76 @@ What bursts on a Combat map, and what it leaves behind.
 
 A Combat map measures the ground in Tiles, so that every distance, reach, and line on it is counted the same way. It is a rectangle `width` Tiles from west to east and `height` Tiles from north to south. A Tile is 1 metre on a side, the room one standing Combatant takes, so a distance in Tiles is a distance in metres. The distance between two Tiles is the distance between their centres, in Tiles, rounded down: the greatest whole number whose square is at most Δx² + Δy², where the two Tiles lie Δx columns and Δy rows apart. E.g., Tiles 3 columns and 4 rows apart are at a distance of 5, and Tiles 1 column and 1 row apart at a distance of 1.
 
-What stands on the ground has a height, and a shot passes over some of it, so the ground is also measured finer and upward, in Voxels. A Tile is 7 Voxels long and 7 wide, and a height is a number of Voxels from the ground.
+What stands on the ground has a shape, and a shot passes over, under, or through part of it, so the ground is also measured finer and upward, in Voxels. A Tile is 15 Voxels long and 15 wide, so a Voxel is a cube of 6⅔ centimetres, and a height is a number of Voxels from the ground, e.g. 27 for a person 1.8 metres tall.
 
-Each Tile has four Edges, toward north, east, south, and west. Two neighbouring Tiles share the Edge between them, and an Edge on the rim of the Combat map belongs to one Tile. An Edge holds at most one Edge piece, and a Tile at most one Tile object.
+Each Tile has four Edges, toward north, east, south, and west. Two neighbouring Tiles share the Edge between them, and an Edge on the rim of the Combat map belongs to one Tile. An Edge holds at most one Edge piece, and a Tile at most one Tile object: the one that fills it.
 
 # Pieces
 
-A Piece is what makes one place on a Combat map differ from another. Each kind of Piece answers three questions for itself, so that a new kind, e.g. a crate, adds a row to the table below and changes no rule:
+A Piece is what makes one place on a Combat map differ from another. Which kinds of Piece there are is content: each is one [PieceKind](#piecekind), so that a new kind, e.g. a crate, adds a GDR and changes no rule. A kind says where a Piece of it stands, which Voxels it fills, and how it acts on movement and on sight:
 
-- **Movement:** whether a Combatant passes it: across the Edge of an Edge piece, or onto the Tile of a Tile object.
-- **Sight:** whether a [Line of sight](#line-of-sight) crosses it.
-- **Height:** how high it stands, in Voxels, which is how high it [stops a shot](#line-of-fire): Full for a Piece that stops a shot at any height, and None for one that stops none.
+- **Stands on:** an Edge, for an Edge piece, or Tiles, for a Tile object, which fills one Tile or a rectangle of several, e.g. 2 by 5 for a van. A Tile holds the Tile object that fills it, and no Combatant stands on it.
+- **Movement:** whether a Combatant passes an Edge piece, across its Edge.
+- **Sight:** whether a [Line of sight](#line-of-sight) crosses the Piece.
+- **Voxels:** the Voxels that the Piece fills, each of one [PieceMaterial](#piecematerial), which says whether the Voxel [stops a shot](#line-of-fire). So the shape of a Piece is what shields: a shot passes under a table, through a window between its sill and its lintel, and through the leaves of a hedge.
 
-A Piece is beside a Tile when it stands at it: an Edge piece is beside the two Tiles of its Edge, and a Tile object beside the four Tiles that share an Edge with its Tile.
+A Piece is beside a Tile when it stands at it: an Edge piece is beside the two Tiles of its Edge, and a Tile object beside each Tile that shares an Edge with a Tile it fills. The top of a Piece is the height of its highest standing Voxel that stops a shot, and 0 where it has none.
 
-| Piece            | Stands on | Movement | Sight   | Height | Letter |
-| ---------------- | --------- | -------- | ------- | ------ | ------ |
-| Wall             | Edge      | Blocked  | Blocked | Full   | `W`    |
-| Wall with window | Edge      | Blocked  | Open    | 11     | `N`    |
-| Door             | Edge      | Open     | Blocked | Full   | `D`    |
-| Doorway          | Edge      | Open     | Open    | None   | `O`    |
-| Half-wall        | Edge      | Blocked  | Open    | 11     | `H`    |
-| Sandbags         | Tile      | Blocked  | Open    | 7      | `S`    |
+The [Glossary](#pieces) names the kinds of which these rules and their examples speak, e.g. the Half-wall, and a Game build has more. A Piece of a kind that names what it `opens_as` is a Door, whatever its kind is called, e.g. a roller door, and it stands closed on a Combat map.
 
-The Letter is the character that stands for the Piece in a [CombatMap](#combatmap). A Door stands closed on a Combat map, and its row describes it closed.
+Where the Voxels of a Piece stand follows from what it stands on:
 
-A Piece is made of Voxel columns, so that a [Blast](#blast) breaks part of it and leaves the rest standing. An Edge piece is 7 Voxel columns side by side along its Edge, and a Tile object 49 of them, 7 rows of 7 on its Tile. A Piece whose Height is None has none. While any of its Voxel columns stands, a Piece has the Movement, the Sight, and the Height of its kind, so a gap in a Wall lets a shot through and nothing else.
+- **Edge piece:** astride its Edge, in the two rows of Voxels along it, one in each Tile of the Edge, so it is 2 Voxels thick. It may reach 1 Voxel past each end of its Edge, so that Edge pieces that meet at a corner close it.
+- **Tile object:** over the Tiles it fills, turned by the quarter turns its [CombatMap](#combatmap) gives it. Its Voxels may reach out over the Tiles around them, e.g. the crown of a tree, and those Tiles stay free.
+
+A Piece breaks by Voxel columns, so that a [Blast](#blast) breaks part of it and leaves the rest standing: all the Voxels of a Piece that stand over one another break together. While any of its Voxel columns stands, a Piece has the Movement and the Sight of its kind and fills its Tiles, so a gap in a Wall lets a shot through and nothing else.
+
+# PieceKind
+
+Each kind of Piece is one [GDR](../foundation/core-concepts.md#game-build-and-content) of [Type](../foundation/core-concepts.md#data-modeling) PieceKind, in a [directory of one file per GDR](../foundation/game-data-records.md#gdr-file-layout), with the purpose of a [CombatMap](#combatmap).
+
+| Property | Meaning |
+| --- | --- |
+| `name` | The display name of the kind, e.g. "Half-wall". It is non-empty text. |
+| `stands_on` | `edge` for a kind of Edge piece, or `tiles` for a kind of Tile object. |
+| `size` | For a kind of Tile object: how many Tiles it fills from west to east and from north to south while it is not turned, as two whole numbers from 1 to 12, e.g. `[5, 2]`. Without it the kind fills one Tile. |
+| `movement` | For a kind of Edge piece: `open` where a Combatant passes it, or `blocked`. |
+| `sight` | `open` where a Line of sight crosses it, or `blocked`. |
+| `shelters` | Whether the [Tactical AI](tactical-ai.md#sheltered-tiles) takes a Piece of the kind for one that shelters: `true` or `false`. |
+| `opens_as` | For a kind of Edge piece, and only for a Door: the identifier of the kind that a Piece of this kind is [once it is opened](#step), which is a kind of Edge piece without `opens_as`. The opened Piece keeps its variant where that kind has one with the same `id`. |
+| `parts` | The parts that make up its Voxels, at least one. |
+| `variants` | The other looks the kind comes in, e.g. a Wall of white plaster. Each has an `id`, a `name`, and `materials`, which names for some PieceMaterials of the `parts` the PieceMaterial that takes its place. A variant changes how a Piece looks and nothing else: each PieceMaterial has the `stops_shots` of the one whose place it takes. |
+
+The Voxels of a kind are given as parts, each a simple solid of one PieceMaterial, so that the Content designer writes a shape as it is built, e.g. a table as a top and four legs, and so that what is round is known to be round. A place in a part is three numbers `[l, y, w]` in Voxels, which need not be whole, in the frame of the kind:
+
+- **Edge piece:** `l` runs along the Edge, from 0 at its west or north end to 15, `w` across it, from −1 on its north or west side to 1, and `y` up from the ground. A part lies within −1 to 16 along `l`.
+- **Tile object:** `l` runs from west to east, from 0 to 15 times its width, `w` from north to south, from 0 to 15 times its depth, and `y` up from the ground, while it is not turned. A part lies at most 30 Voxels outside its Tiles.
+
+| Property of a part | Meaning |
+| --- | --- |
+| `shape` | `box`, `cylinder`, or `ellipsoid`. |
+| `from`, `to` | Two opposite corners of the box that bounds the part, `from` with the lesser number along each of the three. A `box` fills it, and a `cylinder` and an `ellipsoid` are the largest that fit into it. No part reaches higher than 120 Voxels. |
+| `axis` | For a `cylinder`: `l`, `y`, or `w`, the direction along which it runs. |
+| `taper` | For a `box`, or a `cylinder` whose `axis` is `y`: two numbers from 0 to 1, the shares of its length along `l` and along `w` that it keeps at its top. It narrows evenly from its bottom to its top, toward its middle, e.g. `[1, 0]` makes a box a roof whose ridge runs along `l`, and `[0, 0]` a cylinder a cone. |
+| `material` | The identifier of the [PieceMaterial](#piecematerial) of which the part is. |
+
+A Voxel belongs to a part when its middle lies in the part, and where parts overlap, to the last of them in the list. Every kind has at least one Voxel.
+
+`session.combatSimulator.getPieceKinds()` returns every PieceKind of the [Game build](../foundation/core-concepts.md#game-build-and-content) with all its properties, in the order of their identifiers, and `getPieceVoxels(kind)` the Voxels of one, each with its place in the frame of the kind and its PieceMaterial, so that whoever draws a Piece forms no Voxel again.
+
+# PieceMaterial
+
+What a Voxel is made of says whether it stops a shot, and many kinds are made of the same, so each material is one GDR of Type PieceMaterial, all in one file, with the purpose of a CombatMap.
+
+| Property | Meaning |
+| --- | --- |
+| `name` | The display name of the material, e.g. "Red brick". It is non-empty text. |
+| `stops_shots` | Whether a Voxel of it [stops a shot](#line-of-fire): `true`, or `false` for what a shot passes, e.g. glass, leaves, and wire mesh. |
+| `color` | Its colour, as `#` and six hexadecimal digits. |
+| `pattern` | What its surface shows: `plain`, `brick`, `plaster`, `concrete`, `corrugated`, `metal`, `wood`, `planks`, `crate`, `sandbag`, `fabric`, `leaves`, `needles`, `flowers`, `bark`, `soil`, `glass`, `window`, `wire_mesh`, `door`, `roller_door`, `shelving`, `screen`, or `hazard_stripes`. |
+| `breaks_as` | What it breaks into, which is how its rubble looks and sounds: `masonry`, `wood`, `metal`, `glass`, `foliage`, or `soft`, e.g. for sandbags. |
+
+`session.combatSimulator.getPieceMaterials()` returns every PieceMaterial of the Game build with all its properties, in their authored order.
 
 # Starting areas
 
@@ -172,19 +216,21 @@ A Combat map that leaves a side nowhere to stand, or walls part of the ground of
 
 # CombatMap
 
-Which Combat maps a [Game build](../foundation/core-concepts.md#game-build-and-content) offers is content, so each is one [GDR](../foundation/core-concepts.md#game-build-and-content) of [Type](../foundation/core-concepts.md#data-modeling) CombatMap, in a [directory of one file per GDR](../foundation/game-data-records.md#gdr-file-layout). It serves the Display content purpose: no rule of a [Campaign](../foundation/core-concepts.md#campaign-and-session) reads it. The file draws the Combat map as text, one character for each Tile or Edge, so that the Content designer reads the layout off the file. Rows run from north to south, and the characters of a row from west to east.
+Which Combat maps a [Game build](../foundation/core-concepts.md#game-build-and-content) offers is content, so each is one [GDR](../foundation/core-concepts.md#game-build-and-content) of [Type](../foundation/core-concepts.md#data-modeling) CombatMap, in a [directory of one file per GDR](../foundation/game-data-records.md#gdr-file-layout). It serves the Display content purpose: no rule of a [Campaign](../foundation/core-concepts.md#campaign-and-session) reads it. The file draws the Edge pieces and the Starting areas as text, one character for each Edge or Tile, so that the Content designer reads the layout off the file, and it lists the Tile objects, each of which may fill several Tiles and be turned. Rows run from north to south, and the characters of a row from west to east. A Tile is named by its column `x`, counted from 0 at the west, and its row `y`, counted from 0 at the north.
 
 | Property | Meaning |
 | --- | --- |
 | `name` | The display name of the Combat map, e.g. "Compound". It is non-empty text. |
 | `width`, `height` | The [size of the Combat map](#tiles-and-edges) in Tiles, each a whole number from 1 to 100. |
-| `north_edges` | A list of `height` + 1 texts of `width` characters each. Each of the first `height` texts holds the north Edges of one row of Tiles, and the last text the south Edges of the last row. |
-| `west_edges` | A list of `height` texts of `width` + 1 characters each. Each text holds the west Edges of one row of Tiles, and as its last character the east Edge of the row's last Tile. |
-| `tiles` | A list of `height` texts of `width` characters each, one character for each Tile of a row. |
+| `edge_pieces` | What each character of `north_edges` and `west_edges` stands for in this file: for each character, a letter or a digit, the `kind`, the identifier of a [PieceKind](#piecekind) of Edge piece, and where the Edge piece has one, the `variant`, the `id` of a variant of that kind. |
+| `north_edges` | A list of `height` + 1 texts of `width` characters each. Each of the first `height` texts holds the north Edges of one row of Tiles, and the last text the south Edges of the last row. A character is `.` for an Edge with no Edge piece, or a character of `edge_pieces`. |
+| `west_edges` | A list of `height` texts of `width` + 1 characters each, with the characters of `north_edges`. Each text holds the west Edges of one row of Tiles, and as its last character the east Edge of the row's last Tile. |
+| `starting_areas` | A list of `height` texts of `width` characters each, one character for each Tile of a row: `A` for a Tile of the Starting area of the Agents' side, `E` for one of the Enemies' side, and `.` for any other. |
+| `objects` | The Tile objects, in any order. Each has its `kind`, the identifier of a PieceKind of Tile object, and the `x` and the `y` of the Tile at the north-west corner of the Tiles it fills. Where it is turned, it has `turns`, 1, 2, or 3: the quarter turns by which it is turned, clockwise as seen from above, so that a kind of 5 by 2 Tiles fills 2 by 5 after one. Where it has one, it has the `variant`. |
 
-A character of `north_edges` or `west_edges` is `.` for an Edge with no Edge piece, or the [Letter](#pieces) of its Edge piece. A character of `tiles` is `.` for a Tile that holds nothing, the Letter of its Tile object, `A` for a Tile of the Starting area of the Agents' side, or `E` for one of the Enemies' side. Every CombatMap of a Game build is a [valid Combat map](#valid-combat-maps).
+Every Tile object lies on the Combat map with every Tile it fills, and no two fill the same Tile. Every CombatMap of a Game build is a [valid Combat map](#valid-combat-maps).
 
-E.g., on a Combat map 3 Tiles wide and 2 high, `north_edges` of `WDW`, `...`, and `WWW` with `west_edges` of `W..W` and `W..H` draw one room with a Door in the middle of its north side and a Half-wall as the east side of its southern row.
+E.g., on a Combat map 3 Tiles wide and 2 high, with `edge_pieces` in which `W` stands for a Wall, `D` for a Door, and `H` for a Half-wall, `north_edges` of `WDW`, `...`, and `WWW` with `west_edges` of `W..W` and `W..H` draw one room with a Door in the middle of its north side and a Half-wall as the east side of its southern row. An `objects` entry with the `kind` of Sandbags, an `x` of 2, and a `y` of 1 puts Sandbags into its south-east corner.
 
 `session.combatSimulator.getCombatMaps()` returns every CombatMap of the Game build with all its properties, in the order of their identifiers.
 
@@ -251,7 +297,7 @@ A Step takes a Combatant to a Tile beside its own, and the ground and the other 
 - **Diagonal Step:** it passes the corner that the two Tiles share. None of the Edges that meet at that corner holds an Edge piece, and neither of the two other Tiles at that corner holds a Tile object, so that no Combatant cuts the corner of a wall or slips between two Pieces.
 - **Facing:** from the start of the Step the Combatant has the Facing of the direction it goes.
 - **Where it stands:** until the Step takes effect the Combatant stands on the Tile it leaves, in every rule, e.g. for Line of sight. From then on it stands on the Tile it went to.
-- **Doors:** a straight Step across an Edge whose Door is not an Open Door opens it. The Door is an Open Door once `door_opening_time` of the Step has passed, until the Tactical combat ends, and an Open Door acts as a [Doorway](#pieces) in every rule: its Movement and its Sight are Open and its Height is None.
+- **Doors:** a straight Step across an Edge whose Door is not an Open Door opens it. The Door is an Open Door once `door_opening_time` of the Step has passed, until the Tactical combat ends, and an Open Door is in every rule a Piece of the kind that its kind [`opens_as`](#piecekind), e.g. a [Doorway](#pieces): it has the Movement, the Sight, and the Voxels of that kind, less the Voxel columns that are broken.
 - **Time:** the `step_time` of its Step type for a straight Step and its `diagonal_step_time` for a diagonal Step, plus `door_opening_time` when the Step opens a Door.
 - **Afterwards:** a Step leaves the Combatant with an [Unsteadiness](#unsteadiness), the greater the faster its Step type, and its weapon [settled](#spread) on no target.
 
@@ -266,17 +312,18 @@ A Combatant looks one way, and looking another way takes time. A Rotation gives 
 A Combatant makes itself small, or reaches past what shields it, and both take time and hold it to its Tile. Either [changes its body](#bodies).
 
 - **Kneel and Stand up:** a Kneel leaves the Combatant Kneeling, and a Stand up ends that.
-- **Lean out and Lean back:** a Lean out gives the Combatant a Lean toward north, east, south, or west, i.e. across one Edge of its Tile and toward the Tile beyond it. That Edge holds no Edge piece or one whose Height is None, and that Tile is a Tile of the Combat map that holds no Tile object. A Lean back takes the Lean away. A Combatant has at most one Lean, and may be Kneeling with it.
+- **Lean out and Lean back:** a Lean out gives the Combatant a Lean toward north, east, south, or west, i.e. across one Edge of its Tile and toward the Tile beyond it. That Edge holds no Edge piece or one whose Movement and Sight are both Open, e.g. a Doorway, and that Tile is a Tile of the Combat map that holds no Tile object. A Lean back takes the Lean away. A Combatant has at most one Lean, and may be Kneeling with it.
 - **No Step:** a Combatant that is Kneeling or has a Lean starts no Step.
 
 # Bodies
 
-A shot is stopped by what stands in its way and hits what it reaches, so a Combatant has a body with a size, and a weapon at one place of it. Both are measured in Voxels, and a height is counted from the ground.
+A shot is stopped by what stands in its way and hits what it reaches, so a Combatant has a body with a shape, and a weapon at one place of it. The body is the Voxels that a person fills who stands on the middle of the Tile with the weapon raised, without the weapon itself, so that a shot passes between its legs and past its head as it would. A height is counted from the ground.
 
-- **Body:** an upright round column on the middle of its Tile, 7 Voxels across: seen from above, rows of 3, 5, 7, 7, 7, 5, and 3 Voxels. It is 22 Voxels high.
-- **Kneeling:** the body of a Kneeling Combatant is 14 Voxels high, so that Sandbags hide half of it. Beside a low Piece it kneels up, so that it sees and shoots over the Piece: its body is at least 5 Voxels higher than the highest Piece beside its Tile whose Height is a number, e.g. 16 Voxels high beside a Half-wall.
-- **Weapon voxel:** the Voxel from which a Combatant sees its target and from which its shots leave: the one in the middle of its body, 4 Voxels below its top, e.g. the 18th Voxel from the ground, and the 10th for a Kneeling Combatant in the open.
-- **Lean:** a Lean moves the whole body 3 Voxels toward its direction, so that 3 of the 7 Voxels across stand over the next Tile. It moves the Weapon voxel 2 Voxels further that way, and 2 Voxels toward the front: of the two directions square to the Lean, the one nearer to the Facing, and neither when the Facing lies along the Lean or against it. E.g., the Weapon voxel of a Combatant that leans east and faces north-east stands over the Tile to the east, in the second column of its Voxels from the west, 2 Voxels north of the middle row.
+- **Bodies of a Game build:** a Game build holds one body for each way a Combatant holds itself: for each of the 8 Facings, standing, Kneeling, or kneeling up, with no Lean or with one of the four. They are made from the figure by which a Combatant is drawn, so that what is seen of a Combatant is what a shot hits, and every Combatant has the same bodies, whatever it wears.
+- **Height:** a standing body is 27 Voxels high, a Kneeling one 17, so that Sandbags hide half of it, and one that kneels up 20.
+- **Kneeling up:** a Kneeling Combatant kneels up beside a Piece that it would otherwise not see over: while the [top](#pieces) of some Piece beside its Tile is at least 12 Voxels and less than 15, e.g. beside a Half-wall.
+- **Weapon voxel:** the Voxel from which a Combatant sees its target and from which its shots leave. It stands over the middle of its Tile and is the 22nd Voxel from the ground for a standing body, the 12th for a Kneeling one, and the 15th for one that kneels up.
+- **Lean:** a body with a Lean bends out across the Edge of its Lean, and its Weapon voxel stands 10 Voxels from the middle of its Tile toward the direction of the Lean, i.e. over the next Tile, and 4 Voxels toward the front: of the two directions square to the Lean, the one nearer to the Facing, and neither when the Facing lies along the Lean or against it. E.g., the Weapon voxel of a Combatant that leans east and faces north-east stands over the Tile to the east, in the third column of its Voxels from the west, 4 Voxels north of the middle row.
 
 The bodies of two Combatants may share Voxels, e.g. where one leans over the Tile on which another stands. A body in which the Weapon voxel of another Combatant lies stops no line from that Weapon voxel, and none of those lines reaches it, so that a Combatant that leans over another neither shoots into it nor has a Line of fire to it.
 
@@ -304,7 +351,7 @@ E.g., two Combatants that stand in Line of sight, each in the Field of view of t
 
 Whether a shot can reach a Combatant is a question about bodies and not about Tiles: a shooter that leans past a corner reaches what the Tile it stands on does not see, and a target that kneels behind Sandbags shows half of itself. A Combatant has a Line of fire to another Combatant when some straight line from the middle of its Weapon voxel reaches the body of the other before anything stops it. What stops such a line stops a shot:
 
-- **Pieces:** an Edge piece stands on its Edge, with no thickness, and a Tile object fills its Tile, each where its Voxel columns stand and nowhere else. A Voxel column stops a line that meets it lower than the Height of its Piece, and at any height where that Height is Full.
+- **Pieces:** each Voxel of a Piece that stands, i.e. whose Voxel column is not broken, and whose [PieceMaterial](#piecematerial) has `stops_shots`. A line that meets no such Voxel passes the Piece, e.g. under a table or through the glass of a window.
 - **Bodies:** the body of every other Combatant Able to fight, of either side. The body of the Combatant itself stops none of its lines.
 - **Ground:** the ground.
 
@@ -373,7 +420,7 @@ E.g., with an `unsteadiness` of 2 for the Sprint step and an `unsteadiness_half_
 
 A shot is a straight line, and it hits the first thing in its way, whoever that is. A Fire makes its shot by the state its Tick found:
 
-1. **Aim point:** the shot is aimed at the Aim point: the middle of [what the shooter sees of its target](#line-of-fire), as that part appears from its Weapon voxel.
+1. **Aim point:** the shot is aimed at the Aim point: the middle of [what the shooter sees of its target](#line-of-fire), as that part appears from its Weapon voxel. Where that middle lies on no Voxel of the target that the shooter sees, e.g. between an arm and the chest, the Aim point is the middle of the Voxel it sees that appears nearest to it.
 2. **Direction:** the shot leaves the middle of the Weapon voxel along the line to the Aim point, turned aside by a random outcome. With a [Probability](../foundation/numbers.md#glossary) of 1/2 it lies at most half the [Spread of the shot](#spread) away from that line, and otherwise more than half of it and at most the whole, and within either every direction is as likely as any other. So half of all shots go into the middle quarter of what the Spread allows.
 3. **What it hits:** the shot ends at the first thing that [stops its line](#line-of-fire): the body of a Combatant, which it hits, a Piece, or the ground. It hits any Combatant Able to fight but the shooter, of either side. A shot that nothing stops ends at the rim of the Combat map.
 4. **Effects:** a Combatant that is hit takes the [effects of a shot](#effects-of-a-shot).
@@ -411,7 +458,7 @@ How an Explosive gets to where it bursts is its `delivery`, and each of the thre
 | `delivery` | The Tile | The Blast point |
 | --- | --- | --- |
 | `thrown` | A Tile of the Combat map that holds no Tile object, at a distance of at most `range` from the Tile of the Combatant, with Line of sight to a Tile the Combatant [looks from](#field-of-view). So an Explosive is thrown over a Half-wall and through a window, and not over a Wall. | The middle of the Tile, on the ground. |
-| `launched` | Another Tile of the Combat map, at a distance of at most `range` from the Tile of the Combatant. | Where the first thing stops the straight line from the middle of the Weapon voxel of the Combatant to the middle of the Tile on the ground: a Voxel column or the body of another Combatant, as either [stops a shot](#line-of-fire), and otherwise the ground at the end of that line. |
+| `launched` | Another Tile of the Combat map, at a distance of at most `range` from the Tile of the Combatant. | Where the first thing stops the straight line from the middle of the Weapon voxel of the Combatant to the middle of the Tile on the ground: a Voxel of a Piece or the body of another Combatant, as either [stops a shot](#line-of-fire), and otherwise the ground at the end of that line. |
 | `set` | The Tile the Combatant stands on. | The middle of the Tile, on the ground. |
 
 A Release lasts the `release_time` of the Explosive. When it takes effect, the Combatant carries one fewer of the Explosive, and the Explosive is under way: its Blast point is settled, by the state that Tick found, and nothing moves it, stops it, or sets it off sooner, whatever becomes of the Combatant that sent it. It bursts once its flight and its `fuse` have passed:
@@ -433,11 +480,11 @@ A Blast acts on everything near its Blast point, and near is measured along the 
    damage outcome = Round down(damage × (1 − distance / blast_radius) × Voxels reached / Voxels of its body)
    ```
 
-   A Voxel of its body is reached when no Voxel column stands in the straight line from the Blast point to the middle of that Voxel, with the Pieces as the first step left them. No body stops such a line, and a Blast point inside a body reaches all of it. A damage outcome above 0 has the Armor and health and the Evaluation of the [effects of a shot](#effects-of-a-shot).
+   A Voxel of its body is reached when no Voxel of a Piece [stops](#line-of-fire) the straight line from the Blast point to the middle of that Voxel, with the Pieces as the first step left them. No body stops such a line, and a Blast point inside a body reaches all of it. A damage outcome above 0 has the Armor and health and the Evaluation of the [effects of a shot](#effects-of-a-shot).
 
 3. **Flames:** the Blast of an Explosive with a `burn_radius` leaves [Burning Tiles](#burning-tiles).
 
-E.g., an Explosive with a `breach_radius` of 1.15 that bursts in the middle of a Tile breaks every Voxel column of the four Edge pieces of that Tile, the farthest of which is 0.66 away. It also breaks 4 of the 7 Voxel columns of each Edge piece that runs out from a corner of that Tile, which therefore falls. With a `damage` of 40 and a `blast_radius` of 3.5, a Combatant that stands 2 Tiles to the east in the open takes Round down(40 × (1 − 2 / 3.5)) = 17. Behind a Half-wall on the west Edge of its Tile it takes 5: the Blast point lies so low that the Half-wall hides 555 of its 814 Voxels, and Round down(40 × (1 − 2 / 3.5) × 259 / 814) = 5.
+E.g., an Explosive with a `breach_radius` of 1.15 that bursts in the middle of a Tile breaks every Voxel column of the four Edge pieces of that Tile, the farthest of which is at most 0.76 away. It also breaks more than half of the Voxel columns of a Wall that runs out from a corner of that Tile, which therefore falls. With a `damage` of 40 and a `blast_radius` of 3.5, a Combatant that stands 2 Tiles to the east in the open takes Round down(40 × (1 − 2 / 3.5)) = 17. Behind a Half-wall on the west Edge of its Tile it takes less, since the Blast point lies low: where the Half-wall hides 250 of the 400 Voxels of its body, it takes Round down(40 × (1 − 2 / 3.5) × 150 / 400) = 6.
 
 ## Burning Tiles
 
@@ -596,8 +643,8 @@ A Tactical combat reads no Campaign and changes none, so operations of `session.
 - **`advanceTacticalCombat(state, ticks)`** returns the state after that many Ticks have passed, or the state at the end of the Tactical combat when it ends first. The same state and number of Ticks give the same state, whatever happened in between.
 - **`getTacticalPath(state, combatant, tile, stepType)`** returns the Path of the least time that a Go to of the Combatant to `tile` with the Step type would start along, with its time, or that none leads there.
 - **`getTacticalShots(state, combatant, tile)`** returns each shot the Combatant would have from `tile`, with both Combatants as they are but the shooter on `tile`: for each Combatant of the other side that is Able to fight and to which it would have a Line of fire, and each Shot type its Weapon handling offers, the time of its Aim, the Spread and the Hit chance of each of its Fires, the distance, whether the shooter would be an Unseen attacker, and the least and the greatest damage outcome of a hit. The Spreads are those of an Aim that starts in this Tick at a target that makes no Step, with the weapon settled as it is where `tile` is the Tile of the Combatant, and settled on no target with an Unsteadiness of 1 elsewhere.
-- **`getTacticalOutlook(state, combatant, tile)`** returns what would hold for the Combatant on `tile`, with its body as it is: for each of the four sides of the Tile, the greater of the Height of the Edge piece on its Edge and the Height of the Tile object on the Tile beyond it, and whether the rules allow a Lean out across it; and each Combatant of the other side that is Able to fight and would have a Line of fire to it, with the share of its body that one would see and whether the Tile lies in the Field of view of that one.
-- **`getTacticalBodies(state)`** returns, for each Combatant, what follows from its body by the rules and the state does not hold: how high its body is, how high it would be Kneeling on its Tile, its Unsteadiness in this Tick, and the Aim point of the Aim it is making, or that it makes none. So whoever shows a Tactical combat draws a body and an Aim by the rules and forms none of them again.
+- **`getTacticalOutlook(state, combatant, tile)`** returns what would hold for the Combatant on `tile`, with its body as it is: for each of the four sides of the Tile, the greater of the [top](#pieces) of the Edge piece on its Edge and the top of the Tile object on the Tile beyond it, and whether the rules allow a Lean out across it; and each Combatant of the other side that is Able to fight and would have a Line of fire to it, with the share of its body that one would see and whether the Tile lies in the Field of view of that one.
+- **`getTacticalBodies(state)`** returns, for each Combatant, what follows from its body by the rules and the state does not hold: whether it kneels up, or would while Kneeling on its Tile, how high its body is, its Unsteadiness in this Tick, and the Aim point of the Aim it is making, or that it makes none. So whoever shows a Tactical combat draws a body and an Aim by the rules and forms none of them again.
 - **`getTacticalBlast(state, combatant, explosive, tile)`** returns what a Bomb of the Combatant with the Explosive at `tile` would bring, were its Release to take effect in this Tick and the Explosive to burst in it. It says whether the rules would let that Release start once the Combatant has turned toward `tile` and lowered its weapon, and why not where they would not. Where they would, it returns the Blast point, the time from the Release to the Blast, each Piece of which Voxel columns would break, with those Voxel columns and whether the Piece would fall, each Combatant Able to fight that would be harmed, with its damage outcome, and the Tiles that would burn.
 - **`getWatchedTiles(state, who)`** returns the Watched Tiles of `who`, which is one Combatant or one side: every Tile that the Combatant watches, or that at least one Combatant of the side watches, each with the number of them that watch it.
 - **`getSightLines(state, combatant)`** returns the Sight lines of the Combatant: each Combatant of the other side that one joins it to, with whether the Combatant alone watches, that one alone watches, or each watches the other.

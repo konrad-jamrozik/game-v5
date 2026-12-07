@@ -35,7 +35,7 @@ The Custom Combat maps are a [Global configuration](../../foundation/configurati
 
 | Setting | Permitted values | Game build default | Set by |
 | --- | --- | --- | --- |
-| Custom Combat maps | A list of Combat maps, each with the size and the texts of a [CombatMap](../../mechanics/tactical-combat.md#combatmap), and each with a name no other has | An empty list | Every change the Map editor makes |
+| Custom Combat maps | A list of Combat maps, each with the properties of a [CombatMap](../../mechanics/tactical-combat.md#combatmap), and each with a name no other has | An empty list | Every change the Map editor makes |
 
 # Opening the Map editor
 
@@ -66,7 +66,7 @@ A Brush says what a Stroke puts and where, so one list of Brushes holds every wa
 | Wall, [Wall with window](../../mechanics/tactical-combat.md#pieces), [Door](../../mechanics/tactical-combat.md#pieces), [Doorway](../../mechanics/tactical-combat.md#pieces), [Half-wall](../../mechanics/tactical-combat.md#pieces) | Puts that [Edge piece](../../mechanics/tactical-combat.md#pieces) on each Edge it covers, in place of what the Edge held. |
 | Erase Edge | Removes the Edge piece of each Edge it covers. |
 | Room | Puts a Wall on each Edge of the outline of the rectangle of Tiles it covers. |
-| Sandbags | Puts [Sandbags](../../mechanics/tactical-combat.md#pieces) on each Tile it covers, in place of what the Tile held. |
+| Sandbags | Puts [Sandbags](../../mechanics/tactical-combat.md#pieces) on each Tile it covers, in place of what the Tile held. Where a [Tile object](../../mechanics/tactical-combat.md#pieces) of several Tiles filled the Tile, the whole of it goes. |
 | Starting area of the Agents' side, Starting area of the [Enemies' side](../../mechanics/combat.md#combatant-condition-in-a-combat) | Makes each Tile it covers a Tile of that Starting area, in place of what the Tile held. |
 | Erase Tile | Removes the [Tile object](../../mechanics/tactical-combat.md#pieces) of each Tile it covers, and takes the Tile out of its Starting area. |
 
@@ -110,7 +110,7 @@ The Map view marks with a cross in Warning each Tile a failed check is about: ev
 A Custom Combat map becomes content as a CombatMap [GDR](../../foundation/core-concepts.md#game-build-and-content) file, so the text that leaves and enters the Map editor is exactly that file.
 
 - **Export:** a neutral button that opens a dialog titled "Export Combat map". It holds the Combat map shown, of either kind, as the read-only text of one CombatMap GDR file, and a Copy button that copies the text. The identifier in the text is the name in lowercase, with each run of characters other than letters and digits replaced by `_`.
-- **Import:** a neutral button that opens a dialog titled "Import Combat map", with an empty text field and an Import button. Import makes a Custom Combat map from the text of one CombatMap GDR file, with the name the text gives, and shows it. The Custom Combat map made need not be valid. A text that is not one CombatMap with the size and the texts of a [CombatMap](../../mechanics/tactical-combat.md#combatmap) makes nothing, and the dialog says what is wrong with it.
+- **Import:** a neutral button that opens a dialog titled "Import Combat map", with an empty text field and an Import button. Import makes a Custom Combat map from the text of one CombatMap GDR file, with the name the text gives, and shows it. The Custom Combat map made need not be valid. A text that is not one CombatMap with the properties of a [CombatMap](../../mechanics/tactical-combat.md#combatmap) makes nothing, and the dialog says what is wrong with it.
 
 # Try it
 

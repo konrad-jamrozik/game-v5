@@ -1,0 +1,12 @@
+id: half_wall
+type: PieceKind
+name: Half-wall
+stands_on: edge
+movement: blocked
+sight: open
+shelters: true
+parts:
+  - { shape: box, from: [-1, 0, -1], to: [16, 12, 1], material: concrete }
+  - { shape: box, from: [-1, 12, -1], to: [16, 13, 1], material: cap_stone } # its top is 13 Voxels: a Kneeling Combatant kneels up to see over it
+variants:
+  - { id: red_brick, name: Red brick, materials: { concrete: red_brick } }

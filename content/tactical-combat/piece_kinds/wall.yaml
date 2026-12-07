@@ -1,0 +1,14 @@
+id: wall
+type: PieceKind
+name: Wall
+stands_on: edge
+movement: blocked
+sight: blocked
+shelters: true
+parts: # each place is [l, y, w] in Voxels: along the Edge, up, and across it
+  - { shape: box, from: [-1, 0, -1], to: [16, 38, 1], material: red_brick } # 2.5 metres high
+variants:
+  - { id: tan_brick, name: Tan brick, materials: { red_brick: tan_brick } }
+  - { id: white_plaster, name: White plaster, materials: { red_brick: white_plaster } }
+  - { id: cream_plaster, name: Cream plaster, materials: { red_brick: cream_plaster } }
+  - { id: corrugated, name: Corrugated steel, materials: { red_brick: corrugated_blue } }

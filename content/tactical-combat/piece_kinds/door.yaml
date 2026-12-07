@@ -1,0 +1,18 @@
+id: door
+type: PieceKind
+name: Door
+stands_on: edge
+movement: open
+sight: blocked
+shelters: true
+opens_as: doorway
+parts:
+  - { shape: box, from: [-1, 0, -1], to: [1, 30, 1], material: red_brick }
+  - { shape: box, from: [14, 0, -1], to: [16, 30, 1], material: red_brick }
+  - { shape: box, from: [1, 0, -1], to: [14, 30, 1], material: door_green } # the leaf, 2 metres high
+  - { shape: box, from: [-1, 30, -1], to: [16, 38, 1], material: red_brick }
+variants:
+  - { id: tan_brick, name: Tan brick, materials: { red_brick: tan_brick, door_green: door_grey } }
+  - { id: white_plaster, name: White plaster, materials: { red_brick: white_plaster, door_green: door_wood } }
+  - { id: cream_plaster, name: Cream plaster, materials: { red_brick: cream_plaster, door_green: door_red } }
+  - { id: corrugated, name: Corrugated steel, materials: { red_brick: corrugated_blue, door_green: door_grey } }

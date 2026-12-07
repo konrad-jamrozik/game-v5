@@ -116,6 +116,8 @@ Each game concept has the following modeling role and multiplicity.
 | Armor GDRs | GDRs | Not Campaign instances | [Armor](combat.md#armor) in Combat |
 | AmmoType GDRs | GDRs | Not Campaign instances | [AmmoType](combat.md#ammotype) in Combat |
 | DetachedCombatTeam GDRs | GDRs serving the Display content purpose | Not Campaign instances | [DetachedCombatTeam](combat.md#detachedcombatteam) in Combat |
+| PieceKind GDRs | GDRs serving the Display content purpose | Not Campaign instances | [PieceKind](tactical-combat.md#piecekind) in Tactical Combat |
+| PieceMaterial GDRs | GDRs serving the Display content purpose | Not Campaign instances | [PieceMaterial](tactical-combat.md#piecematerial) in Tactical Combat |
 | CombatMap GDRs | GDRs serving the Display content purpose | Not Campaign instances | [CombatMap](tactical-combat.md#combatmap) in Tactical Combat |
 | WeaponHandling GDRs | GDRs serving the Calculation parameter purpose | Not Campaign instances | [WeaponHandling](tactical-combat.md#weaponhandling) in Tactical Combat |
 | Explosive GDRs | GDRs serving the Calculation parameter purpose | Not Campaign instances | [Explosive](tactical-combat.md#explosive) in Tactical Combat |

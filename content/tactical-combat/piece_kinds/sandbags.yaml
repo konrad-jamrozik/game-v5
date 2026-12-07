@@ -1,0 +1,9 @@
+id: sandbags
+type: PieceKind
+name: Sandbags
+stands_on: tiles
+sight: open
+shelters: true
+parts: # each place is [l, y, w] in Voxels: from west to east, up, and from north to south
+  - { shape: box, from: [0, 0, 0], to: [15, 6, 15], material: sandbag }
+  - { shape: box, from: [1, 6, 1], to: [14, 8, 14], material: sandbag } # 8 Voxels high: they hide half of a Kneeling body
