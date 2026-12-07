@@ -101,3 +101,120 @@ stops_shots: true
 color: '#b5a27a'
 pattern: sandbag
 breaks_as: soft
+---
+id: grass
+type: PieceMaterial
+name: Grass
+covers: ground
+stops_shots: false
+color: '#527632'
+pattern: grass
+breaks_as: foliage
+---
+id: asphalt
+type: PieceMaterial
+name: Asphalt
+covers: ground
+stops_shots: false
+color: '#3e3f42'
+pattern: asphalt
+breaks_as: masonry
+---
+id: paving
+type: PieceMaterial
+name: Paving
+covers: ground
+stops_shots: false
+color: '#aeaba4'
+pattern: paving
+breaks_as: masonry
+---
+id: concrete_ground
+type: PieceMaterial
+name: Concrete ground
+covers: ground
+stops_shots: false
+color: '#989690'
+pattern: concrete
+breaks_as: masonry
+---
+id: dirt
+type: PieceMaterial
+name: Dirt
+covers: ground
+stops_shots: false
+color: '#866c4c'
+pattern: dirt
+breaks_as: soft
+---
+id: gravel
+type: PieceMaterial
+name: Gravel
+covers: ground
+stops_shots: false
+color: '#8c887e'
+pattern: gravel
+breaks_as: masonry
+---
+id: soil
+type: PieceMaterial
+name: Soil
+covers: ground
+stops_shots: false
+color: '#56402c'
+pattern: soil
+breaks_as: soft
+---
+id: floorboards
+type: PieceMaterial
+name: Wooden floor
+covers: ground
+stops_shots: false
+color: '#aa7a4c'
+pattern: floorboards
+breaks_as: wood
+---
+id: floor_tiles
+type: PieceMaterial
+name: Floor tiles
+covers: ground
+stops_shots: false
+color: '#d8d2c4'
+pattern: floor_tiles
+breaks_as: masonry
+---
+id: sealed_concrete
+type: PieceMaterial
+name: Sealed concrete
+covers: ground
+stops_shots: false
+color: '#808684'
+pattern: concrete
+breaks_as: masonry
+---
+id: roof_gravel
+type: PieceMaterial
+name: Gravel roof
+covers: roof
+stops_shots: false
+color: '#646467'
+pattern: gravel
+breaks_as: masonry
+---
+id: roof_tiles
+type: PieceMaterial
+name: Roof tiles
+covers: roof
+stops_shots: false
+color: '#b4583e'
+pattern: roof_tiles
+breaks_as: masonry
+---
+id: roof_corrugated
+type: PieceMaterial
+name: Corrugated roof
+covers: roof
+stops_shots: false
+color: '#b9c0c2'
+pattern: corrugated
+breaks_as: metal

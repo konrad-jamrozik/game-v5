@@ -125,3 +125,52 @@ objects:
   - { kind: sandbags, x: 21, y: 25 }
   - { kind: sandbags, x: 27, y: 28 }
   - { kind: sandbags, x: 27, y: 29 }
+ground_materials:
+  g: grass
+  a: asphalt
+  p: paving
+  c: concrete_ground
+  d: dirt
+  v: gravel
+  s: soil
+  b: floorboards
+  t: floor_tiles
+  k: sealed_concrete
+ground:
+  - 'gggggggggggggggggggggggggggggggggggggggg'
+  - 'gggggggggggggggggggggggggggggggggggggggg'
+  - 'ggggggggggggggggggdddggggggggggggggggggg'
+  - 'ggggggggggggggggggdddggsssssggbbbbbggggg'
+  - 'gggggggggggddddgggdddggsssssggbbbbbggggg'
+  - 'gggggggggggddddggggggggsssssggbbbbbggggg'
+  - 'gggggggggggddddgggggggggggggggbbbbbggggg'
+  - 'ggggggggggggggggggggggggggggggbbbbbggggg'
+  - 'ggggggggggppppppppppppppppppppggdggggggg'
+  - 'ggggggggggppppbbbbbbkkkkkkppppggdggggggg'
+  - 'ggggggggggppppbbbbbbkkkkkkppppdddggggggg'
+  - 'ggggggggggppppbbbbbbkkkkkkppppdddggggggg'
+  - 'ggggggggggppppbbbbbbkkkkkkppppgddddggggg'
+  - 'ggggggddddppppbbbbbbkkkkkkppppgddddggggg'
+  - 'ggggggddddppppbbbbbbkkkkkkppppgddddggggg'
+  - 'ggggggddddppppttttttttttttppppgddddggggg'
+  - 'ggggggddddppppttttttttttttppppgddddggggg'
+  - 'ggggggddddppppttttttttttttppppgddddggggg'
+  - 'ggggggddddppppttttttttttttppppgddddggggg'
+  - 'ggggggddddppppttttttttttttppppgggggggggg'
+  - 'ggggggddddppppttttttttttttppppgggggggggg'
+  - 'ggggggggggppppppppppppppppppppgggggggggg'
+  - 'ggggggggggppppppppppppppppppppgggggggggg'
+  - 'gggggtttttgggggggggpppgggccccckkkkgggggg'
+  - 'gggggtttttvvvvvvvvvpppgggccccckkkkgggggg'
+  - 'gggggtttttvvvvvvvvvpppgggccccckkkkgggggg'
+  - 'gggggtttttvvvvvvvvvpppgggccccckkkkgggggg'
+  - 'gggggtttttgggggggggpppgggcccccgggggggggg'
+  - 'pppppppppppppppppppppppppaaaaapppppppppp'
+  - 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+  - 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+  - 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+roofs:
+  - { shape: flat, x: 14, y: 9, width: 12, depth: 12, material: roof_gravel }
+  - { shape: gable, x: 30, y: 3, width: 5, depth: 5, material: roof_tiles }
+  - { shape: gable, x: 5, y: 23, width: 5, depth: 5, material: roof_tiles }
+  - { shape: gable, x: 30, y: 23, width: 4, depth: 4, material: roof_corrugated }

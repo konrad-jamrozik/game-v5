@@ -198,3 +198,71 @@ objects:
   - { kind: sandbags, x: 45, y: 43 }
   - { kind: sandbags, x: 38, y: 45 }
   - { kind: sandbags, x: 39, y: 45 }
+ground_materials:
+  g: grass
+  a: asphalt
+  p: paving
+  c: concrete_ground
+  d: dirt
+  v: gravel
+  s: soil
+  b: floorboards
+  t: floor_tiles
+  k: sealed_concrete
+ground:
+  - 'gggggggggggggggggaaaggggggggggggggggggggggggaaaggggggggggggggggg'
+  - 'gggggggggggggggggaaaggggggggggggggggggggggggaaaggggggggggggggggg'
+  - 'ggggvvvvvvvvvvvvvaaavvvvvvvvppppppppvvvvvvvvaaavvvvvvvvvvvvvgggg'
+  - 'ggggvvvvvvvvvvvvvaaavvvvvvvvpbbbbbbpvvvvvvvvaaavvvvvvvvvvvvvgggg'
+  - 'ggggvvvvvvvvvvvvvaaavvvvvvvvpbbbbbbpvvvvvvvvaaavvvvvvvvvvvvvgggg'
+  - 'ggggvvvppppppppppaaavvvvvvvvpbbbbbbpvvvvdddvaaappppppppppvvvgggg'
+  - 'ggggvvvpbbbbbbbbpaaavvvvvvvvpbbbbbbpvvvvdddvaaapttttttttpvvvgggg'
+  - 'ggggvvvpbbbbbbbbpaaavvvvvvvvpbbbbbbpvvvvdddvaaapttttttttpvvvgggg'
+  - 'ggggvvvpbbbbbbbbpaaavdddvvvvppppppppvvvvvvvvaaapttttttttpvvvgggg'
+  - 'ggggvvvpbbbbbbbbpaaavdddvvvvvvvppvvvvvvvvvvvaaapttttttttpvvvgggg'
+  - 'ggggvvvpbbbbbbbbpaaavdddvvvvvvvppvvvvvvvvvvvaaapttttttttpvvvgggg'
+  - 'ggggvvvpbbbbbbbbpaaavvvvvvvvvvvppvvvvvvvvvvvaaapttttttttpvvvgggg'
+  - 'ggggvvvppppppppppaaavvvvvvvvvvvppvvvvvvvvvvvaaappppppppppvvvgggg'
+  - 'ggggvvvvvvvvvvvvvaaaccccccccccccccccccccccccaaavvvvvvvvvvvvvgggg'
+  - 'ggggdddddvvvvvvvvaaaccccccccccccccccccccccccaaavvvvsssssvvvvgggg'
+  - 'ggggdddddvvvvvvvvaaaccccccccccccccccccccccccaaavvvvsssssvvvvgggg'
+  - 'ggggdddddvvvvvvvvaaaccccttttttttkkkkkkkkccccaaavvvvsssssvvvvgggg'
+  - 'ggggdddddvvvvvvvvaaaccccttttttttkkkkkkkkccccaaavvvvvvvvvvvvvgggg'
+  - 'ggggdddddvvvvvvvvaaaccccttttttttkkkkkkkkccccaaavvvvvvvvvvvvvgggg'
+  - 'ggggvvvvvddddvvvvaaaccccttttttttkkkkkkkkccccaaavvvvvvvvvvvvvgggg'
+  - 'ggggvvvvvddddvvvvaaaccccttttttttkkkkkkkkccccaaavvvvvvvvddddvgggg'
+  - 'ggggvvvvvddddvvvvaaaccccttttttttkkkkkkkkccccaaavvvvvvvvddddvgggg'
+  - 'ggggvvvvvddddvvvvaaaccccttttttttkkkkkkkkccccaaavvvvvvvvddddvgggg'
+  - 'ggggvvvvvvvvvvvvvaaaccccttttttttkkkkkkkkccccaaavvvvvvvvddddvgggg'
+  - 'ggggvssssvvvvvvvvaaaccccbbbbbbbbkkkkkkkkccccaaavvvvvvvvvvvvvgggg'
+  - 'ggggvssssvvvvvvvvaaaccccbbbbbbbbkkkkkkkkccccaaavvvvvvvvvvvvvgggg'
+  - 'ggggvssssvvvvvvvvaaaccccbbbbbbbbkkkkkkkkccccaaavvvvvvvvvvvvvgggg'
+  - 'ggggvssssvvvvvvvvaaaccccbbbbbbbbkkkkkkkkccccaaavvvvvvvvvvvvvgggg'
+  - 'ggggvvvvvvvvvvvvvaaaccccbbbbbbbbkkkkkkkkccccaaavvvvvvvvvvvvvgggg'
+  - 'ggggvvvvvvvvvvvvvaaaccccbbbbbbbbkkkkkkkkccccaaavvvvvvvvvvvvvgggg'
+  - 'ggggvvvvvvvvvvvvvaaaccccbbbbbbbbkkkkkkkkccccaaavvvvvvvvvddddgggg'
+  - 'ggggvdddddvvvvvvvaaaccccbbbbbbbbkkkkkkkkccccaaavvvvvvvvvddddgggg'
+  - 'ggggvdddddvvvvvvvaaaccccccccccccccccccccccccaaavvvvvvvvvddddgggg'
+  - 'ggggvdddddvvvvvvvaaaaaaaaaaaaaaaaaaaaaaaaaaaaaavvvvvvvvvddddgggg'
+  - 'ggggvdddddvvvvvvvaaaaaaaaaaaaaaaaaaaaaaaaaaaaaavvvvvvvvvvvvvgggg'
+  - 'ggggvvvvppppppppvaaaaaaaaaaaaaaaaaaaaaaaaaaaaaavppppppppvvvvgggg'
+  - 'ggggvvvvpkkkkkkpvaaavvvvvvvvvvvppvvvvvvvvvvvaaavpkkkkkkpvvvvgggg'
+  - 'ggggvvvvpkkkkkkpvaaavvvvvvvvvvvppvvvvvvvvvvvaaavpkkkkkkpvvvvgggg'
+  - 'ggggvvvvpkkkkkkpvaaavvvvvvvvvvvppvvvvvvvvvvvaaavpkkkkkkpvvvvgggg'
+  - 'ggggvvvvpkkkkkkpvaaavvvvvvvvppppppppvvvvvvvvaaavpkkkkkkpvvvvgggg'
+  - 'ggggvvvvpkkkkkkpvaaavvvvvvvvpbbbbbbpvvvvvvvvaaavpkkkkkkpvvvvgggg'
+  - 'ggggvvvvpkkkkkkpvaaavvvvvvvvpbbbbbbpvvvvvvvvaaavpkkkkkkpvvvvgggg'
+  - 'ggggvvvvppppppppvaaavvvvvvvvpbbbbbbpvvvvvvvvaaavppppppppvvvvgggg'
+  - 'ggggvvvvvvvvvvvvvaaavvvvvvvvpbbbbbbpvvvvvvvvaaavvvvvvvvvvvvvgggg'
+  - 'ggggvvvvvvvvvvvvvaaavvvvvvvvpbbbbbbpvvvvvvvvaaavvvvvvvvvvvvvgggg'
+  - 'ggggvvvvvvvvvvvvvaaavvvvvvvvppppppppvvvvvvvvaaavvvvvvvvvvvvvgggg'
+  - 'gggggggggggggggggaaaggggggggggggggggggggggggaaaggggggggggggggggg'
+  - 'gggggggggggggggggaaaggggggggggggggggggggggggaaaggggggggggggggggg'
+roofs:
+  - { shape: flat, x: 24, y: 16, width: 16, depth: 16, material: roof_gravel }
+  - { shape: gable, x: 8, y: 6, width: 8, depth: 6, material: roof_corrugated }
+  - { shape: gable, x: 48, y: 6, width: 8, depth: 6, material: roof_corrugated }
+  - { shape: flat, x: 9, y: 36, width: 6, depth: 6, material: roof_gravel }
+  - { shape: flat, x: 49, y: 36, width: 6, depth: 6, material: roof_gravel }
+  - { shape: gable, x: 29, y: 3, width: 6, depth: 5, material: roof_tiles }
+  - { shape: gable, x: 29, y: 40, width: 6, depth: 5, material: roof_tiles }
