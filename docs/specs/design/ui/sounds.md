@@ -54,6 +54,7 @@ The GUI plays the following Sounds. A file of the directory whose Sound name is 
 | `miss-kinetic-1`, `miss-kinetic-2`, `miss-kinetic-3` | One of the three when a kinetic shot [passes its defender in the Combat replay](#combat-replay-sounds) or [hits no Combatant in a Tactical combat](#tactical-combat-sounds). |
 | `release-thrown`, `release-launched`, `release-set` | When the [Release](../mechanics/tactical-combat.md#blasts) of an [Explosive](../mechanics/tactical-combat.md#blasts) with that `delivery` [takes effect in a Tactical combat](#tactical-combat-sounds). |
 | `blast-` followed by a `blast` of an Explosive, e.g. `blast-frag` | When an Explosive with that `blast` [bursts in a Tactical combat](#tactical-combat-sounds). |
+| `break-wood`, `break-metal`, `break-glass` | When a Blast [breaks what is made of wood, of metal, or of glass](#tactical-combat-sounds). |
 | `rubble` | When a Blast [makes a Piece fall](#tactical-combat-sounds). |
 | `flames` | While [Tiles](../mechanics/tactical-combat.md#combat-map) [burn after a Blast](#tactical-combat-sounds). |
 
@@ -126,8 +127,9 @@ An Explosive is heard as it is seen too. For each that the Map view shows as the
 
 1. **Release:** the `release-` Sound of its `delivery`, as its Release takes effect.
 2. **Blast:** the `blast-` Sound of its `blast`, as it bursts.
-3. **Rubble:** `rubble` once, 2 [Time Units](../mechanics/tactical-combat.md#play) after a Blast that made at least one [Piece](../mechanics/tactical-combat.md#pieces) fall.
-4. **Flames:** `flames` once as a Blast leaves [Burning Tiles](../mechanics/tactical-combat.md#blasts), and again every 15 Time Units while one of them burns.
+3. **Breaking:** one Sound for each of these that the [Voxels](../mechanics/tactical-combat.md#combat-map) a Blast broke are made of, by the `breaks_as` of their [PieceMaterial](../mechanics/tactical-combat.md#piecematerial): `break-glass` as it bursts, also where it only [shatters glass](screens/combat-simulator-v2.md#blasts-on-the-map-view), and `break-wood` for `wood` and `break-metal` for `metal` 1 [Time Unit](../mechanics/tactical-combat.md#play) after it.
+4. **Rubble:** `rubble` once, 2 Time Units after a Blast that made at least one [Piece](../mechanics/tactical-combat.md#pieces) fall.
+5. **Flames:** `flames` once as a Blast leaves [Burning Tiles](../mechanics/tactical-combat.md#blasts), and again every 15 Time Units while one of them burns.
 
 A Fire or an Explosive that is shown without being played plays no Sound, e.g. while the Tactical combat is paused or while the slider of its replay is dragged. The shift in pitch of the Sounds of an Explosive follows from the place of its Release in the Tactical log. The [limits on Combat replay Sounds](#combat-replay-sounds) hold for the Tactical combat Sounds as well, i.e. one Sound of a Sound name at one moment, at most 6 at the same time, and the shift in pitch, which follows from the place of the Fire in the Tactical log.
 

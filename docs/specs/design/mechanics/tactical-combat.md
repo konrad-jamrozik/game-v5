@@ -189,14 +189,15 @@ A Voxel belongs to a part when its middle lies in the part, and where parts over
 
 # PieceMaterial
 
-What a Voxel is made of says whether it stops a shot, and many kinds are made of the same, so each material is one GDR of Type PieceMaterial, all in one file, with the purpose of a CombatMap.
+What a Voxel is made of says whether it stops a shot, and many kinds are made of the same, so each material is one GDR of Type PieceMaterial, all in one file, with the purpose of a CombatMap. The ground and the roofs of a CombatMap are of PieceMaterials as well.
 
 | Property | Meaning |
 | --- | --- |
 | `name` | The display name of the material, e.g. "Red brick". It is non-empty text. |
-| `stops_shots` | Whether a Voxel of it [stops a shot](#line-of-fire): `true`, or `false` for what a shot passes, e.g. glass, leaves, and wire mesh. |
+| `covers` | What is made of it: `piece` for the parts of a PieceKind, `ground` for the ground of a Tile, or `roof` for a roof. Without it, `piece`. A part names only a PieceMaterial that covers `piece`, the `ground_materials` of a CombatMap only ones that cover `ground`, and a roof only one that covers `roof`. |
+| `stops_shots` | Whether a Voxel of it [stops a shot](#line-of-fire): `true`, or `false` for what a shot passes, e.g. glass, leaves, and wire mesh. It is `false` where the PieceMaterial covers `ground` or `roof`. |
 | `color` | Its colour, as `#` and six hexadecimal digits. |
-| `pattern` | What its surface shows: `plain`, `brick`, `plaster`, `concrete`, `corrugated`, `metal`, `wood`, `planks`, `crate`, `sandbag`, `fabric`, `leaves`, `needles`, `flowers`, `bark`, `soil`, `glass`, `window`, `wire_mesh`, `door`, `roller_door`, `shelving`, `screen`, or `hazard_stripes`. |
+| `pattern` | What its surface shows: `plain`, `brick`, `plaster`, `concrete`, `corrugated`, `metal`, `wood`, `planks`, `crate`, `sandbag`, `fabric`, `leaves`, `needles`, `flowers`, `bark`, `soil`, `glass`, `window`, `wire_mesh`, `door`, `roller_door`, `shelving`, `screen`, `hazard_stripes`, `grass`, `asphalt`, `paving`, `dirt`, `gravel`, `floorboards`, `floor_tiles`, or `roof_tiles`. |
 | `breaks_as` | What it breaks into, which is how its rubble looks and sounds: `masonry`, `wood`, `metal`, `glass`, `foliage`, or `soft`, e.g. for sandbags. |
 
 `session.combatSimulator.getPieceMaterials()` returns every PieceMaterial of the Game build with all its properties, in their authored order.
@@ -227,8 +228,11 @@ Which Combat maps a [Game build](../foundation/core-concepts.md#game-build-and-c
 | `west_edges` | A list of `height` texts of `width` + 1 characters each, with the characters of `north_edges`. Each text holds the west Edges of one row of Tiles, and as its last character the east Edge of the row's last Tile. |
 | `starting_areas` | A list of `height` texts of `width` characters each, one character for each Tile of a row: `A` for a Tile of the Starting area of the Agents' side, `E` for one of the Enemies' side, and `.` for any other. |
 | `objects` | The Tile objects, in any order. Each has its `kind`, the identifier of a PieceKind of Tile object, and the `x` and the `y` of the Tile at the north-west corner of the Tiles it fills. Where it is turned, it has `turns`, 1, 2, or 3: the quarter turns by which it is turned, clockwise as seen from above, so that a kind of 5 by 2 Tiles fills 2 by 5 after one. Where it has one, it has the `variant`. |
+| `ground_materials` | What each character of `ground` stands for in this file: for each character, a letter or a digit, the identifier of a [PieceMaterial](#piecematerial). |
+| `ground` | A list of `height` texts of `width` characters each, one character for each Tile of a row: a character of `ground_materials` for the PieceMaterial that covers the ground of the Tile, or `.` for bare ground. Without it, every Tile is bare. |
+| `roofs` | The roofs, in any order. Each has its `shape`, `flat` or `gable`, the `x` and the `y` of the Tile at its north-west corner, its `width` from west to east and its `depth` from north to south in Tiles, and its `material`, the identifier of a PieceMaterial. |
 
-Every Tile object lies on the Combat map with every Tile it fills, and no two fill the same Tile. Every CombatMap of a Game build is a [valid Combat map](#valid-combat-maps).
+Every Tile object lies on the Combat map with every Tile it fills, and no two fill the same Tile. Every roof lies on the Combat map with every Tile it covers, and no two cover the same Tile. The ground and the roofs say how a Combat map looks and nothing else: no rule of a Tactical combat reads them. Every CombatMap of a Game build is a [valid Combat map](#valid-combat-maps).
 
 E.g., on a Combat map 3 Tiles wide and 2 high, with `edge_pieces` in which `W` stands for a Wall, `D` for a Door, and `H` for a Half-wall, `north_edges` of `WDW`, `...`, and `WWW` with `west_edges` of `W..W` and `W..H` draw one room with a Door in the middle of its north side and a Half-wall as the east side of its southern row. An `objects` entry with the `kind` of Sandbags, an `x` of 2, and a `y` of 1 puts Sandbags into its south-east corner.
 

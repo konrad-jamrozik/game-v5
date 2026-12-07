@@ -12,7 +12,7 @@
 
 A [Tactical combat](../../mechanics/tactical-combat.md#combat-map) is decided by where things stand, so it cannot be judged from a table of numbers: the Game designer has to see the ground. The Combat simulator V2 is the screen that shows a [Combat map](../../mechanics/tactical-combat.md#combat-map) in three dimensions, from any side, as the place where Tactical combat is built and tried.
 
-What must be read off the screen is the layout: where a Combatant can pass, see, and take cover. So its Map view draws plainly, in one flat colour for each kind of Piece, looks down at a slant from outside the Combat map, and cuts down the walls that would hide a floor. A Tactical combat is set up, fought by both sides at once while the Game designer looks on and steers, and played back on that same view, which also shows what a Combatant sees and why it goes where it goes.
+What must be read off the screen is the layout: where a Combatant can pass, see, and take cover. So its Map view draws each Piece as what it is, e.g. a wall of brick, looks down at a slant from outside the Combat map, and cuts down the walls that would hide a floor. A Tactical combat is set up, fought by both sides at once while the Game designer looks on and steers, and played back on that same view, which also shows what a Combatant sees and why it goes where it goes.
 
 It is a tool for the Game designer and it is unfinished, so it is hidden twice: behind a setting that is off, and behind Dev mode. It stands beside the [Combat simulator](combat-simulator.md), which it leaves as it is.
 
@@ -43,6 +43,8 @@ The Combat simulator V2 gives the screen to the Map view, under one row of contr
 
 - **Combat map:** a select of every [CombatMap](../../mechanics/tactical-combat.md#combatmap) that `session.combatSimulator.getCombatMaps()` returns, in that order, each shown by its `name`. The screen opens with the Combat map it showed last, or with the first where it has shown none or that one is no longer offered, and selecting another shows it in the [opening view](#camera).
 - **Walls:** a neutral button that turns [cutting walls down](#walls-cut-down) off and on, and that the W key presses. It reads "Show all walls" while walls are cut down, as they are when the screen opens, and "Cut walls" while every wall stands at its full height.
+- **Look:** a neutral button that switches the Map view between its [two looks](#drawing-of-the-pieces), and that the F key presses. It reads "Flat colours" while the look is textured, as it is when the screen opens, and "Textures" while it is flat.
+- **Roofs:** a neutral button that hides and shows the [roofs](#drawing-of-the-pieces), and that the R key presses. It reads "Hide roofs" while roofs are shown, as they are when the screen opens, and "Show roofs" while they are hidden. It is disabled, with a tooltip that says why, while the Map view draws no roof either way: in the flat look, and while walls are cut down.
 - **[Screen limit](../visual-design.md#glossary):** the "Min res" checkbox, whose tooltip reads "Limit the screen to the minimal resolution, 1,408 × 784", and which sets the [Screen limit](../visual-design.md#screen-limit), so that the Game designer tries the screen at the size of the [Reference window](../visual-design.md#reference-window) without leaving it.
 - **Reset view:** a neutral button that brings the Map view back to its opening view.
 - **Run controls:** beside the title, shown while the [Combat panel](#combat-panel) shows the fight or its end, so that a fight is run whatever the Combat panel shows:
@@ -65,7 +67,7 @@ Under the row, at the left side of the Map view, stands a legend. Its heading "L
 How the Game designer looks at a fight seldom changes, so the screen opens as it was last left, in every later [Session](../../foundation/core-concepts.md#campaign-and-session). The [Global configuration](../../foundation/configuration.md#global-configuration) setting Combat simulator V2 view options holds what each of these controls was last set to:
 
 - the Combat map shown;
-- whether [walls are cut down](#walls-cut-down), and whether the legend is expanded;
+- whether [walls are cut down](#walls-cut-down), the look of the Map view, whether roofs are shown, and whether the legend is expanded;
 - what the Panel button was last set to, and the Speed;
 - the checkbox and the select of the [Tile scores](#tile-scores), and the Orders by pointer checkbox;
 - the Watched Tiles select, the Sight lines checkbox, and the [Aim lines](combat-replay.md#glossary) checkbox of the [Sight part](#sight);
@@ -83,17 +85,22 @@ The Map view shows the whole Combat map as a model seen from outside, so that th
 
 ## Drawing of the Pieces
 
-A Piece is told from another by its shape and its colour alone, so the Map view uses no texture but the stripes of a Starting area: every other surface is flat in colour, lit by one sun and by the sky, and the sun casts soft shadows on the floor. The floor shows the grid of [Tiles](../../mechanics/tactical-combat.md#combat-map) as thin lines, and buildings have no roof.
+The Game designer judges a fight by its ground, and reads the ground soonest where it looks like what it is, yet must also see exactly what the rules read. So the Map view has two looks, and the Look button switches between them:
+
+- **Textured:** each [Piece](../../mechanics/tactical-combat.md#pieces) is drawn in the shapes of the parts of its [PieceKind](../../mechanics/tactical-combat.md#piecekind), a `box` with flat sides and a `cylinder` and an `ellipsoid` round, so that nothing round is drawn in steps, e.g. the wheel of a car, a barrel, or the crown of a tree. Each part shows the `pattern` of its [PieceMaterial](../../mechanics/tactical-combat.md#piecematerial) in its `color`, e.g. courses of red brick. The ground of each [Tile](../../mechanics/tactical-combat.md#combat-map) shows the PieceMaterial that the `ground` of the [CombatMap](../../mechanics/tactical-combat.md#combatmap) gives it, which blends into the ground beside it, and buildings have roofs.
+- **Flat colours:** each Piece is drawn as the [Voxels](../../mechanics/tactical-combat.md#combat-map) that `getPieceVoxels` returns for its kind, each in the plain `color` of its PieceMaterial, and the ground of a Tile in the plain `color` of its own, with no pattern and no roof. So the Game designer compares what is drawn with what stops a shot.
+
+In both looks the variant of a Piece puts its PieceMaterials in place, a PieceMaterial whose `pattern` is `glass`, `window`, or `wire_mesh` is seen through, bare ground is a plain floor, one sun and the sky light the Combat map, the sun casts soft shadows on the floor, and the floor shows the grid of Tiles as thin lines.
 
 | What | Drawn as |
 | --- | --- |
-| [Piece](../../mechanics/tactical-combat.md#pieces) | The [Voxels](../../mechanics/tactical-combat.md#combat-map) that `getPieceVoxels` returns for its kind, each in the `color` of its [PieceMaterial](../../mechanics/tactical-combat.md#piecematerial), or of the one that the variant of the Piece puts in its place. A PieceMaterial whose `pattern` is `glass`, `window`, or `wire_mesh` is seen through. |
+| Roof | A `flat` roof is a slab over its Tiles with a low rim, and a `gable` roof two slopes that meet in a ridge along its longer side. Each lies on top of the walls under it, in the `pattern` and the `color` of its PieceMaterial. A roof is drawn in the textured look, while roofs are shown and [walls are not cut down](#walls-cut-down). |
 | [Open Door](../../mechanics/tactical-combat.md#position-and-sight) | The Voxels of the kind it is once opened, and its leaf swung open against the [Edge piece](../../mechanics/tactical-combat.md#pieces) beside it. |
 | Starting area | Diagonal stripes on the floor of its Tiles, in a grey slightly tinted with the Side colour of its side, so that it is taken for no tint of [Tile scores](#tile-scores): one for the Agents' side and another for the [Enemies' side](../../mechanics/combat.md#combatant-condition-in-a-combat). |
 
 The Map view draws the rules to scale: a Voxel is a cube of one fifteenth of a metre, a figure is as high as the 27 Voxels of a standing [body](../../mechanics/tactical-combat.md#bodies), and a shot ends at the point at which the rules end it. So a shot is seen to pass what it passes, e.g. under a table, and to end on what it hits.
 
-A Piece is drawn only where its [Voxel columns](../../mechanics/tactical-combat.md#combat-map) stand. Where some are broken it ends in a ragged edge darkened by soot, so that a gap is seen to be a gap, and a Piece that fell is gone. What a [Blast](../../mechanics/tactical-combat.md#blasts) broke lies on the floor as rubble, in the colour of its Piece, and the floor around the [Blast point](../../mechanics/tactical-combat.md#blasts) is scorched. Rubble and scorch stay until the Tactical combat is dropped, and act on nothing.
+A Piece is drawn only where its [Voxel columns](../../mechanics/tactical-combat.md#combat-map) stand. Where some are broken, its shape is cut along those that stand, in flat faces darkened by soot, so that a gap is seen to be a gap, and a Piece that fell is gone. A roof breaks with what is under it: what lies of it within the `breach_radius` of a [Blast](../../mechanics/tactical-combat.md#blasts) is drawn no more. What a Blast broke lies on the floor as rubble, which looks like the PieceMaterial it was, and the floor around the [Blast point](../../mechanics/tactical-combat.md#blasts) is scorched. Rubble and scorch stay until the Tactical combat is dropped, and act on nothing.
 
 ## Camera
 
@@ -107,7 +114,7 @@ One mouse button both moves the camera and acts on the Combat map, so a click is
 
 ## Walls cut down
 
-A wall of a building hides the floor behind it from a camera that looks down at a slant, and the floor inside a building is what the Game designer needs to read. A Tile is indoors when every way from it to the rim of the Combat map crosses an Edge piece whose [top](../../mechanics/tactical-combat.md#pieces) is higher than a standing body, e.g. a Wall, a Door, or a [Doorway](../../mechanics/tactical-combat.md#pieces) with its lintel. While walls are cut down, each such Edge piece is drawn cut down to a stub 0.3 metres high while the Tile on its side away from the camera is indoors, and follows the camera as it turns. No other Piece is ever cut down, e.g. a [Half-wall](../../mechanics/tactical-combat.md#pieces) or [Sandbags](../../mechanics/tactical-combat.md#pieces). What is indoors follows the Pieces as they stand, so a room that a Blast opens to the rim is indoors no more.
+A wall of a building hides the floor behind it from a camera that looks down at a slant, and the floor inside a building is what the Game designer needs to read. A Tile is indoors when every way from it to the rim of the Combat map crosses an Edge piece whose [top](../../mechanics/tactical-combat.md#pieces) is higher than a standing body, e.g. a Wall, a Door, or a [Doorway](../../mechanics/tactical-combat.md#pieces) with its lintel. While walls are cut down, each such Edge piece is drawn cut down to a stub 0.3 metres high while the Tile on its side away from the camera is indoors, and follows the camera as it turns. No other Piece is ever cut down, e.g. a [Half-wall](../../mechanics/tactical-combat.md#pieces) or [Sandbags](../../mechanics/tactical-combat.md#pieces). What is indoors follows the Pieces as they stand, so a room that a Blast opens to the rim is indoors no more. While walls are cut down, no roof is drawn.
 
 # Combat panel
 
@@ -170,7 +177,8 @@ A Blast changes the ground, so it must be seen to: where it burst, how far it re
 
 - **Size:** the fireball of a Blast is as wide as its `breach_radius`, and a ring runs out over the floor from the Blast point to its `blast_radius`, so that what it broke and whom it reached are read off its size.
 - **Light and shake:** a Blast lights the Pieces and the figures around it for a moment, and shakes the camera, the more the greater its `breach_radius`. The camera stays still while the system asks for reduced motion.
-- **Breaking:** the Voxel columns that a Blast breaks fly from the Blast point as chunks, fall, tumble, and come to lie as rubble.
+- **Breaking:** the Voxel columns that a Blast breaks, and what it breaks of a roof, fly from the Blast point as chunks that look like their PieceMaterial, fall, tumble, and come to lie as rubble. The Voxel columns that stand just beyond its `breach_radius` are darkened by soot, the more the nearer they are.
+- **Glass:** glass does not outlast a Blast near it. Every Voxel within the `blast_radius` whose PieceMaterial has the `breaks_as` of `glass` shatters into specks and is drawn no more, which changes nothing for the rules.
 - **Harm:** a Blast or a burn that takes armor or health makes the figure flash as a hit does.
 - **Flames:** flames stand over each [Burning Tile](../../mechanics/tactical-combat.md#blasts), with smoke and embers rising from them and a light that flickers on what is near. They die down over the last 15 Time Units for which the Tile burns, and the floor stays scorched.
 
