@@ -84,6 +84,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 22 | PERF Implementation Performance | AGENT, CORE, CSTATE, DOM, ENG, PLACE, SAVES |
 | 22 | REUSE Rule Reuse | COMBAT, CORE, DOM, ENG, PLACE |
 | 22 | TESTVAL Test Values | CORE, PLACE |
+| 22 | TSCOPE Test Scope | PLACE |
 | 23 | AIEXPECT Autopilot AI Expectations | ALAB, BASICAI, COMBAT, CONFIG, CORE, DOM, ENG |
 | 23 | AISTUDY1 Basic Autopilot AI Study, 2026-11-25 | AGENT, ALAB, BASICAI, COMBAT, CONFIG, CORE, DOM, ECON, ENG, EQUIP, FACTION, GDR |
 | 23 | GDRS GDRs | AGENT, COMBAT, COMP, CORE, DOM, ECON, EFFECT, ENG, EQUIP, FACTION, GDR, LEAD, LICENSE, MUSIC, TCOMBAT, TSUM, VIS |

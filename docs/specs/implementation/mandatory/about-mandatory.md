@@ -28,6 +28,10 @@ The Development loop needs a few things from the Implementation that no play of 
 
 [Test Values](test-values.md) answers _where does a test take the values it checks against?_ A test takes every retunable value from the Game build, so that a retune changes no test.
 
+## Test Scope
+
+[Test Scope](test-scope.md) answers _which tests does an implementation keep?_ Each test checks something that a specification states and that no other test checks, never how the game is drawn or worded, and a change deletes the tests it makes pointless instead of porting them.
+
 # How they relate
 
 Implementation Placement is the base: every other Mandatory specification constrains files or tests of the Implementation repo it defines. Each Mandatory specification otherwise draws on the Design specifications whose files or rules it concerns, e.g. Rule Reuse on Developer Access and Combat.

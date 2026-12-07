@@ -19,7 +19,7 @@ These informative views are derived from the registered Markdown specifications.
 | Design             | Content           | 1              |
 | Design             | UI                | 23             |
 | Design             | Autopilot AIs     | 3              |
-| Implementation     | Mandatory         | 5              |
+| Implementation     | Mandatory         | 6              |
 | Implementation     | Guidance          | 6              |
 | Implementation     | Recipes           | 2              |
 | Implementation     | Autopilot Studies | 2              |
@@ -138,6 +138,7 @@ These informative views are derived from the registered Markdown specifications.
 | PLACE | [Implementation Placement](../specs/implementation/mandatory/implementation-placement.md) | Where each implementation and everything it needs reside, relative to the Spec repo. |
 | REUSE | [Rule Reuse](../specs/implementation/mandatory/rule-reuse.md) | That each Developer tool runs the code that play runs, that a rule which another rule reads runs as one implementation, and the tests that show it. |
 | TESTVAL | [Test Values](../specs/implementation/mandatory/test-values.md) | Where an automated test of an Implementation takes the values it checks against. |
+| TSCOPE | [Test Scope](../specs/implementation/mandatory/test-scope.md) | Which automated tests an Implementation keeps, and what becomes of a test that a change makes fail. |
 
 ## Guidance
 
