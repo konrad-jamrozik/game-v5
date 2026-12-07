@@ -17,7 +17,7 @@ These informative views are derived from the registered Markdown specifications.
 | Design             | Foundation        | 17             |
 | Design             | Mechanics         | 15             |
 | Design             | Content           | 1              |
-| Design             | UI                | 23             |
+| Design             | UI                | 24             |
 | Design             | Autopilot AIs     | 3              |
 | Implementation     | Mandatory         | 6              |
 | Implementation     | Guidance          | 6              |
@@ -112,6 +112,7 @@ These informative views are derived from the registered Markdown specifications.
 | MENU | [Main Menu](../specs/design/ui/screens/main-menu.md) | What the Main menu screen of the graphical user interface shows and how it is laid out. |
 | MUSIC | [Music](../specs/design/ui/music.md) | The music of the graphical user interface: the Soundtrack, how it is played, its settings, and the Music control. |
 | MVIEW | [Missions View](../specs/design/ui/screens/missions-view.md) | What the Missions View of the Campaign screen shows, how its panes are arranged, and how it deploys Agents. |
+| PCAT | [Piece Catalogue](../specs/design/ui/screens/piece-catalogue.md) | The Piece catalogue of the Combat simulator V2: what it shows of each kind of Piece, how a Piece is broken in it, and what it keeps. |
 | SITP | [Situation Panel](../specs/design/ui/screens/situation-panel.md) | What the Situation panel of the Campaign screen shows. |
 | SOUNDS | [Sounds](../specs/design/ui/sounds.md) | The short sounds the graphical user interface plays in answer to the Player, for the attacks of the Combat replay, and for the shots and the Blasts of a Tactical combat: the Sound set, when each Sound plays, and its settings. |
 | STVIEW | [Storage View](../specs/design/ui/screens/storage-view.md) | What the Storage View of the Campaign screen shows of the Agency's Items and Ammo and of what it can buy, and how it sells and buys them. |

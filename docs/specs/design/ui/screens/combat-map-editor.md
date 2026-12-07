@@ -59,26 +59,32 @@ The map controls act on a Combat map as a whole.
 
 # Brushes
 
-A Brush says what a Stroke puts and where, so one list of Brushes holds every way to draw. Each Brush stands beside the colour its [Piece](../../mechanics/tactical-combat.md#pieces) or [Starting area](../../mechanics/tactical-combat.md#combat-map) has on the Map view. One Brush is selected at a time, and the Map editor opens with [Wall](../../mechanics/tactical-combat.md#pieces).
+A Brush says what a Stroke puts and where, and what there is to put is the content of the Game build, so the Brushes are made from it: a new kind of [Piece](../../mechanics/tactical-combat.md#pieces) is a new Brush, with no change to the Map editor. The Brushes stand in five groups, each under its heading, and only the group of the selected Brush shows its Brushes, each by its name beside a small picture of what it puts. One Brush is selected at a time, and the Map editor opens with the Brush of the [Wall](../../mechanics/tactical-combat.md#pieces).
 
-| Brush | What a Stroke does |
-| --- | --- |
-| Wall, [Wall with window](../../mechanics/tactical-combat.md#pieces), [Door](../../mechanics/tactical-combat.md#pieces), [Doorway](../../mechanics/tactical-combat.md#pieces), [Half-wall](../../mechanics/tactical-combat.md#pieces) | Puts that [Edge piece](../../mechanics/tactical-combat.md#pieces) on each Edge it covers, in place of what the Edge held. |
-| Erase Edge | Removes the Edge piece of each Edge it covers. |
-| Room | Puts a Wall on each Edge of the outline of the rectangle of Tiles it covers. |
-| Sandbags | Puts [Sandbags](../../mechanics/tactical-combat.md#pieces) on each Tile it covers, in place of what the Tile held. Where a [Tile object](../../mechanics/tactical-combat.md#pieces) of several Tiles filled the Tile, the whole of it goes. |
-| Starting area of the Agents' side, Starting area of the [Enemies' side](../../mechanics/combat.md#combatant-condition-in-a-combat) | Makes each Tile it covers a Tile of that Starting area, in place of what the Tile held. |
-| Erase Tile | Removes the [Tile object](../../mechanics/tactical-combat.md#pieces) of each Tile it covers, and takes the Tile out of its Starting area. |
+| Group | Brushes | What a Stroke does |
+| --- | --- | --- |
+| [Edge pieces](../../mechanics/tactical-combat.md#pieces) | One for each [PieceKind](../../mechanics/tactical-combat.md#piecekind) of [Edge piece](../../mechanics/tactical-combat.md#pieces), by its `name`; Room; Erase Edge | The Brush of a kind puts that Edge piece on each Edge it covers, in place of what the Edge held. Room puts the Edge piece of the Brush of a kind that was selected last, a Wall where none was, on each Edge of the outline of the rectangle of Tiles it covers. Erase Edge removes the Edge piece of each Edge it covers. |
+| [Tile objects](../../mechanics/tactical-combat.md#pieces) | One for each PieceKind of [Tile object](../../mechanics/tactical-combat.md#pieces), by its `name`; Erase Tile | The Brush of a kind puts Tile objects of that kind: one of a single Tile on each Tile the Stroke covers, and one of several Tiles once, on the Tiles the Stroke covers at its end. Each Tile object that filled a Tile it now fills goes whole, and no Tile it fills stays in a [Starting area](../../mechanics/tactical-combat.md#combat-map). A Tile object that would not lie on the Combat map with every Tile it fills is not put. Erase Tile removes each Tile object that fills a Tile it covers, and takes the Tile out of its Starting area. |
+| Ground | One for each [PieceMaterial](../../mechanics/tactical-combat.md#piecematerial) that covers `ground`, by its `name`; Bare ground | Gives the ground of each Tile it covers that PieceMaterial, or none. |
+| Roofs | Flat roof; Gable roof; Erase roof | Flat roof and Gable roof put a roof of that `shape` over the rectangle of Tiles the Stroke covers, in place of every roof that covered one of them. Erase roof removes each roof that covers a Tile it covers. |
+| Starting areas | Starting area of the Agents' side; Starting area of the [Enemies' side](../../mechanics/combat.md#combatant-condition-in-a-combat) | Makes each Tile it covers a Tile of that Starting area, in place of the Tile object that filled it and of the Starting area it was in. |
+
+Under the groups stand the controls that say which of several a Brush puts, each shown only while the selected Brush has a use for it:
+
+- **Variant:** a select of the variants of the kind of the selected Brush, by their `name`, after "Standard", the kind without a variant, at which it opens.
+- **Material:** for Flat roof and Gable roof, a select of the PieceMaterials that cover `roof`, by their `name`.
+- **Quarter turn:** for the Brush of a Tile object, a neutral button that turns what the Brush puts by a quarter turn clockwise, and that the Z key presses. It holds an arrow and nothing else, which points north while the Brush puts the kind unturned and turns with each press.
 
 ## Strokes
 
 The pointer is read on the floor, so that a wall in front never hides the place behind it: the Tile under the pointer is the one whose floor the pointer is over, and the Edge under the pointer is the Edge of that Tile nearest to it. What a Stroke covers follows from the Brush:
 
 - **Edges:** with a Brush for Edges, i.e. one of an Edge piece or Erase Edge, a Stroke covers the Edge under the pointer at the press and, after a drag, every Edge of the same straight line from that Edge to the pointer, so that one drag draws one straight wall.
-- **Room:** a Stroke covers the rectangle of Tiles between the Tile under the pointer at the press and the Tile under the pointer.
-- **Tiles:** with a Brush for Tiles, i.e. Sandbags, a Starting area, or Erase Tile, a Stroke covers every Tile the pointer passes over.
+- **Rectangles:** with Room, Flat roof, or Gable roof, a Stroke covers the rectangle of Tiles between the Tile under the pointer at the press and the Tile under the pointer.
+- **Several Tiles:** with the Brush of a Tile object of several Tiles, a Stroke covers the Tiles that the Tile object fills, as the Brush is turned, with the Tile under the pointer at its north-west corner.
+- **Tiles:** with every other Brush, e.g. that of a Tile object of a single Tile, of the ground, or of a Starting area, a Stroke covers every Tile the pointer passes over.
 
-The Map view highlights what the selected Brush would start on, the Edge or the Tile under the pointer, and during a Stroke everything the Stroke covers. A Stroke changes the Custom Combat map when the button is released, as one change. The Escape key during a Stroke drops the Stroke, changes nothing, and leaves the screen open. A pointer that leaves the Combat map during a Stroke counts as on the Tile of the rim nearest to it.
+The Map view highlights what the selected Brush would start on, the Edge or the Tiles under the pointer, and during a Stroke everything the Stroke covers, in Danger where a Tile object would not be put. A Stroke changes the Custom Combat map when the button is released, as one change. The Escape key during a Stroke drops the Stroke, changes nothing, and leaves the screen open. A pointer that leaves the Combat map during a Stroke counts as on the Tile of the rim nearest to it.
 
 ## Erasing by click
 
@@ -88,7 +94,7 @@ Taking one thing away needs no change of Brush. On a Custom Combat map, a click 
 2. **Tile:** what the Tile under the pointer holds, as the Erase Tile Brush removes it.
 3. **Edge:** the Edge piece of the Edge under the pointer.
 
-A drag with the secondary mouse button turns the camera, as it does without the Map editor.
+Such a click erases neither the ground nor a roof. A drag with the secondary mouse button turns the camera, as it does without the Map editor.
 
 # Undo and redo
 
