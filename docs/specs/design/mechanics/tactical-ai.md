@@ -161,7 +161,9 @@ A Combatant does not think in every [Tick](tactical-combat.md#play): it decides 
 
 A decision that falls due while the Combatant makes a Step, a [Rotation](tactical-combat.md#position-and-sight), a [Release](tactical-combat.md#blasts), a Fire, or a [Recover](tactical-combat.md#shots) waits until that [Tactical action](tactical-combat.md#play) has taken effect, and after a Fire until the Recover that follows has. Once a decision is made, every delay that was running ends.
 
-Two Combatants of a side that decided by the same state would set off for the same Tile. So the decisions of one Tick are made one after another, in the order of the Combatants, and each counts every Tactical order that an earlier decision of that Tick gave one of the others of its side as the Tactical order which that Combatant has. E.g., the second Combatant of a side to decide in a Tick has no Candidate Tile that the Go to which the first was just given names.
+A side thinks for one Combatant at a time, so that a fight never stalls on everyone deciding at once, e.g. when it begins or a Bound starts. A side makes at most one decision in a Tick, and none in a Tick less than `decision_interval` after the Tick of its last decision. When decisions of several of its Combatants may be made in a Tick, the one that fell due first is made, and among those that fell due in the same Tick, the one of the first Combatant in the order of the Combatants; the others stay due. E.g., with a `decision_interval` of 2, the 8 Combatants of a side decide at the times 0, 2, 4, and so on up to 14 when the fight begins.
+
+So each decision is made by a state that holds the Tactical orders which the earlier decisions of its side gave, and two Combatants of a side do not set off for the same Tile. E.g., the second Combatant of a side to decide has no Candidate Tile that the Go to which the first was given names.
 
 # Tile score
 
@@ -186,6 +188,8 @@ A Combatant weighs the Tile it stands on against the Tiles it could soon stand o
 A Bounding Combatant that has not made its move of the Bound goes from cover to cover: when at least one of those other Tiles is a [Sheltered Tile](#sheltered-tiles) for it, only the Sheltered Tiles among them are Candidate Tiles. A Combatant that [keeps its Tile](#bounding-overwatch) has no Candidate Tile but the one it stands on. E.g., a Bounding Combatant that has not made its move of the Bound, for which these rules leave 20 other Tiles, 4 of them Sheltered Tiles, weighs those 4 and the Tile it stands on. Where none of the 20 is a Sheltered Tile, it weighs all 20, so that open ground stops no side for good.
 
 No Burning Tile is a Candidate Tile but the one the Combatant stands on.
+
+Far Tiles are weighed more coarsely than near ones, since a Combatant that goes far decides again on the way. A Tile to which the Path takes more than `fine_reach_time` is a Candidate Tile only when its column and its row, each counted from 0 at the north-west corner of the [Combat map](tactical-combat.md#combat-map), are both even, or when it is a [Sheltered Tile](#sheltered-tiles) for the Combatant, or the Tile that its Go to names. E.g., with a `reach_time` of 600 and a `fine_reach_time` of 240, a Combatant in the open weighs every Tile within about 6 straight Steps and one Tile in four beyond.
 
 Three kinds of Combatant go rather than weigh whether to: each has the Tile it stands on as a Candidate Tile only when it has no other.
 
@@ -218,7 +222,7 @@ time        = aim × aim_half_time + 1 + (fires − 1) × burst_interval + recov
 - **[Effective weapon damage](agents-spec.md#combatant-attributes):** that of the shooter.
 - **Time:** the time of the Aim, of the Fires, and of the [Recover](tactical-combat.md#shots), i.e. the time from one such shot to the next, in Ticks. The 10 are the Ticks of a Time Unit, so that the Damage rate is in health per Time Unit.
 
-The Damage rate is 0 where the shooter so has no [Line of fire](tactical-combat.md#shots) to the target. Wherever these rules read a Hit chance, the Tactical AI may form it from a table of [Spreads](tactical-combat.md#shots), to within 50 thousandths of the Hit chance that the shot would have, so that weighing hundreds of Tiles stays fast.
+The Damage rate is 0 where the shooter so has no [Line of fire](tactical-combat.md#shots) to the target. Wherever these rules read a Hit chance, the Tactical AI may form it from a coarser view of the bodies and a table of [Spreads](tactical-combat.md#shots), to within 100 thousandths of the Hit chance that the shot would have, so that weighing hundreds of Tiles stays fast.
 
 E.g., a Snap shot with a Hit chance of 450, an effective weapon damage of 14, an Aim of 30 Ticks, and a `recover` of 20 gives Round down to hundredths(0.45 × 14 × 10 / 51) = Round down to hundredths(1.235…) = 1.23. A Burst of three Fires with Hit chances of 450, 300, and 200, at a `burst_interval` of 3, gives Round down to hundredths(0.95 × 14 × 10 / 57) = 2.33.
 
@@ -351,7 +355,9 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 | `reaction_delay` | The time from something happening to the decision it brings, at least 1. | [Decisions](#decisions) |
 | `unseen_reaction_delay` | That time when the opponent that brought it stands outside the Field of view of the Combatant, at least `reaction_delay`. | [Decisions](#decisions) |
 | `rethink_time` | The longest time from one decision of a Combatant to the next, and the time for which a Combatant is not sent back to the Tile it left, at least 1. | [Decisions](#decisions), [Candidate Tiles](#candidate-tiles) |
+| `decision_interval` | The least time from one decision of a side to its next, at least 1. | [Decisions](#decisions) |
 | `reach_time` | The longest time of a Path to a Candidate Tile, at least 1. | [Candidate Tiles](#candidate-tiles) |
+| `fine_reach_time` | The longest time of a Path to a Tile that is weighed wherever it lies, at least 0 and at most `reach_time`. | [Candidate Tiles](#candidate-tiles) |
 | `hold_radius` | The greatest distance, in Tiles, of a Candidate Tile from where a Combatant came to have the Task Holding: a whole number of at least 0. | [Candidate Tiles](#candidate-tiles) |
 | `bounding_overwatch_distance` | The distance, in Tiles, from an opponent at or within which a side starts Bounding overwatch: a whole number of at least 0. | [Bounding overwatch](#bounding-overwatch) |
 | `bound_reach` | The greatest way to a Candidate Tile of a Bounding Combatant that has not made its move of the Bound, from the Tile on which it stood when the Bound started, at least 1. | [Candidate Tiles](#candidate-tiles) |

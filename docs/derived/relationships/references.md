@@ -82,7 +82,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 22 | LICENSE Implementation License | PLACE |
 | 22 | LOOP Development Loop | CORE, ENG, PLACE, VIS |
 | 22 | MENU Main Menu | CONFIG, CORE, CSIM, CSIM2, CSTATE, DETERM, DOM, ENG, GDR, GUI, LIFE, SAVES |
-| 22 | PERF Implementation Performance | AGENT, CORE, CSTATE, DOM, ENG, PLACE, SAVES |
+| 22 | PERF Implementation Performance | AGENT, CORE, CSIM2, CSTATE, DOM, ENG, PLACE, SAVES, TAI, TCOMBAT |
 | 22 | REUSE Rule Reuse | COMBAT, CORE, DOM, ENG, PLACE |
 | 22 | TESTVAL Test Values | CORE, PLACE |
 | 22 | TSCOPE Test Scope | PLACE |

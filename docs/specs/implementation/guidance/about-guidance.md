@@ -26,7 +26,7 @@ The Design specifications leave technical matters open, e.g. how code is organiz
 
 ## Implementation Performance
 
-[Implementation Performance](implementation-performance.md) answers _why does play slow down as a Campaign grows, how fast should it be, and how is a speed-up measured and recorded?_
+[Implementation Performance](implementation-performance.md) answers _why does play slow down as a Campaign grows, how fast should it be, how is a speed-up measured and recorded, and how is a Tactical combat profiled?_
 
 ## Performance Log
 

@@ -5,7 +5,7 @@
 | Spec ID | PERF |
 | Family | Guidance |
 | Audience | Engine designer, Implementer |
-| Owns | Why play slows down as a Campaign grows, the responsiveness the Implementation is suggested to keep, and how a Performance change is measured and recorded. |
+| Owns | Why play slows down as a Campaign grows, the responsiveness the Implementation is suggested to keep, how a Performance change is measured and recorded, and the profiling of a Tactical combat. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Implementation Specification Conventions](../../governance/conventions/implementation-spec-conventions.md) |
 
 # Overview
@@ -36,13 +36,15 @@ A Per-action cost is suggested to be proportional to what the Player action chan
 
 # Responsiveness targets
 
-The targets say when slowness is a defect rather than a cost of a large Campaign. They are suggested for a late Campaign, about Turn 250 with about 150 [Serving](../../design/mechanics/agents-spec.md#agent-statuses) Agents, on the Game designer's machine:
+The targets say when slowness is a defect rather than a cost of a large Campaign or a large fight. They are suggested on the Game designer's machine, those of a Campaign for a late Campaign, about Turn 250 with about 150 [Serving](../../design/mechanics/agents-spec.md#agent-statuses) Agents:
 
 | Interaction | Suggested target |
 | --- | --- |
 | A Player action in the GUI, from the click to the updated screen | 100 ms |
 | A control that closes or opens without a Player action, e.g. the [Equipment picker](../../design/ui/screens/agents-view.md#equipment-picker) | One frame, before any Player action it starts |
 | One Turn played by the [Basic Autopilot AI](../../design/autopilot-ais/basic-autopilot-ai.md) | 100 ms |
+| One [Tick](../../design/mechanics/tactical-combat.md#play) of a [Tactical combat](../../design/mechanics/tactical-combat.md#combat-map) of the Tactical combat benchmark, so that a frame of the [Combat simulator V2](../../design/ui/screens/combat-simulator-v2.md#glossary) at the Speed 1× is never held up | 30 ms at the slowest |
+| One [Time Unit](../../design/mechanics/tactical-combat.md#play) of the same, so that the Speed 4× keeps its pace | 2.5 ms on average |
 
 # Measuring a Performance change
 
@@ -57,13 +59,23 @@ The benchmarks used so far:
 | Autopilot benchmark | The Basic Autopilot AI for 130 Turns from seed `1-1` with a Reserve share of 10%, about 1,000 Agents at the end | Wall-clock time of the whole run |
 | GUI action benchmark | The Basic Autopilot AI to about Turn 225, then `equipAgent` repeated on one [Agent](../../design/mechanics/domain-model.md#agency-and-agents), each followed by every query the GUI's Campaign screen reads, under a CPU profile | Time of one commit, of each query, and the functions that take it |
 
+| Tactical combat benchmark | Tactical combats that the [Tactical AI](../../design/mechanics/tactical-ai.md) plays on both sides to their end through the [Session API](../../design/foundation/engine-contract.md#api-surfaces), with [Explosives](../../design/mechanics/tactical-combat.md#blasts), over 6 seeds: 6 against 6 on the CombatMap `compound`, and 8 against 8 on `town_block` | Time of each Tick and each Time Unit: the mean, the 99th percentile, and the slowest; the [profile](#profiling-a-tactical-combat) of the slowest |
+
 A Node benchmark leaves out the browser: IndexedDB writes and React rendering are measured in the browser's performance profiler, and a Node figure is a lower bound of the browser's.
+
+# Profiling a Tactical combat
+
+A Tactical combat slows down in bursts, e.g. a Tick in which many Combatants decide, so a mean hides what is felt, and a profiler's flame graph shows functions but not why a Tick asked for so much of them. The Implementation is suggested to count, beside the time, the work the rules were asked for, so that a slow Tick reads at once as many decisions, many [Candidate Tiles](../../design/mechanics/tactical-ai.md#deciding), or many lines walked.
+
+- **Probes:** named spans and counters in the engine around each part of a Tick, e.g. the decisions of the Tactical AI, the Candidate Tiles it weighs, each Hit chance it forms, each line walked over the Pieces, a [Blast](../../design/mechanics/tactical-combat.md#blasts), and the check of the state. They are off unless turned on, cost no measurable time while off, and never change a result.
+- **Benchmark script:** one npm script plays the Tactical combat benchmark, or one CombatMap and seed of it, and prints its times, with the probes of its slowest Ticks while profiling is on. It also prints a hash of the state each Tactical combat ends in, so that a Performance change meant to change no rule is checked by equal hashes before and after.
+- **In the browser:** a parameter of the address turns the probes on in the Combat simulator V2 and writes each frame slower than 50 ms to the browser console, with its time in the engine, its time in drawing, and the probes of its Ticks. Nothing of it is shown on the screen.
 
 # Recording a Performance change
 
 The Performance Log keeps every Performance change considered, also those never applied, so that a later investigation does not repeat a rejected idea without its reasons. Each Performance investigation records its date in Pacific time, the T3 thread's name and ID, its Artifacts, the benchmark it used, and one row for each Performance change with:
 
-- **Subsystem:** Engine commit, Engine actions, Advance turn, Engine views, Campaign saves, Autopilot AI, GUI, or Tools.
+- **Subsystem:** Engine commit, Engine actions, Advance turn, Engine views, Campaign saves, Autopilot AI, Tactical combat, Tactical AI, GUI, or Tools.
 - **Performance change status**, and for every status other than Proposed, the reason and the date of the decision.
 - **Estimated gain** and **Observed gain**, each as a time or as a share of the benchmark; a gain that was not measured alone is recorded as measured together with the changes it was measured with.
 - **Commits:** the [Spec repo](../mandatory/implementation-placement.md#glossary) and [Implementation repo](../mandatory/implementation-placement.md#glossary) commits that applied or reverted it, and the specifications it changed.
