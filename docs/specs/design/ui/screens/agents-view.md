@@ -175,7 +175,7 @@ A table shows a dozen Agents at a time, so while the Agents View layout is Grid,
 An Equip badge is a 40 px square without text:
 
 - **Tint:** Positive mixed into Raised, from 0% at the lowest CR among the Agents the grid shows up to 82% at the highest, in proportion in between, so that the Player tells the strongest from the weakest at any stage of the Campaign; 82% for every Equip badge when all these CRs are equal.
-- **Weapon glyph:** in the upper part, the silhouette of its Weapon's kind, i.e. knife, pistol, rifle, or machine gun, in light ink with a dark outline; a laser Weapon adds a ring at the muzzle, and an augmented one a sight in Accent.
+- **Weapon glyph:** in the upper part, the silhouette of its Weapon's kind, i.e. knife, pistol, submachine gun, shotgun, rifle, or machine gun, in light ink with a dark outline; a laser Weapon adds a ring at the muzzle, and an augmented one a sight in Accent.
 - **Armor shield:** in the lower right, a shield outline filled from the bottom by its Armor's `base_armor` as a share of 50; the [Fallback Armor](../../mechanics/equipment.md#glossary)'s is dashed and empty.
 - **Rank insignia:** in the lower left, drawn as on an Agent badge.
 - **Exhaustion bar:** a 4 px bar along the bottom edge, drawn as on an Agent badge.
