@@ -43,8 +43,10 @@ The targets say when slowness is a defect rather than a cost of a large Campaign
 | A Player action in the GUI, from the click to the updated screen | 100 ms |
 | A control that closes or opens without a Player action, e.g. the [Equipment picker](../../design/ui/screens/agents-view.md#equipment-picker) | One frame, before any Player action it starts |
 | One Turn played by the [Basic Autopilot AI](../../design/autopilot-ais/basic-autopilot-ai.md) | 100 ms |
-| One [Tick](../../design/mechanics/tactical-combat.md#play) of a [Tactical combat](../../design/mechanics/tactical-combat.md#combat-map) of the Tactical combat benchmark, so that a frame of the [Combat simulator V2](../../design/ui/screens/combat-simulator-v2.md#glossary) at the Speed 1× is never held up | 30 ms at the slowest |
+| One [Tick](../../design/mechanics/tactical-combat.md#play) of a [Tactical combat](../../design/mechanics/tactical-combat.md#combat-map) of the Tactical combat benchmark on `compound` or `town_block`, so that a frame of the [Combat simulator V2](../../design/ui/screens/combat-simulator-v2.md#glossary) at the Speed 1× is never held up | 30 ms at the slowest |
 | One [Time Unit](../../design/mechanics/tactical-combat.md#play) of the same, so that the Speed 4× keeps its pace | 2.5 ms on average |
+| One Time Unit of the large fight of the Tactical combat benchmark, so that it keeps the Speed 1× | 50 ms on average, and 100 ms at the slowest |
+| A frame of the Combat simulator V2 while a Tactical combat runs, whatever its size | 50 ms at the slowest, since the rules are worked out apart from the drawing |
 
 # Measuring a Performance change
 
@@ -59,7 +61,7 @@ The benchmarks used so far:
 | Autopilot benchmark | The Basic Autopilot AI for 130 Turns from seed `1-1` with a Reserve share of 10%, about 1,000 Agents at the end | Wall-clock time of the whole run |
 | GUI action benchmark | The Basic Autopilot AI to about Turn 225, then `equipAgent` repeated on one [Agent](../../design/mechanics/domain-model.md#agency-and-agents), each followed by every query the GUI's Campaign screen reads, under a CPU profile | Time of one commit, of each query, and the functions that take it |
 
-| Tactical combat benchmark | Tactical combats that the [Tactical AI](../../design/mechanics/tactical-ai.md) plays on both sides to their end through the [Session API](../../design/foundation/engine-contract.md#api-surfaces), with [Explosives](../../design/mechanics/tactical-combat.md#blasts), over 6 seeds: 6 against 6 on the CombatMap `compound`, and 8 against 8 on `town_block` | Time of each Tick and each Time Unit: the mean, the 99th percentile, and the slowest; the [profile](#profiling-a-tactical-combat) of the slowest |
+| Tactical combat benchmark | Tactical combats that the [Tactical AI](../../design/mechanics/tactical-ai.md) plays on both sides to their end through the [Session API](../../design/foundation/engine-contract.md#api-surfaces), with [Explosives](../../design/mechanics/tactical-combat.md#blasts), over 6 seeds: 6 against 6 on the CombatMap `compound`, 8 against 8 on `town_block`, and, as a large fight, the DetachedCombatTeam `hq_team` against the Enemies of the MissionSiteArchetype `defend_against_hq_assault` on `depot`, 30 against 99 | Time of each Tick and each Time Unit: the mean, the 99th percentile, and the slowest; the [profile](#profiling-a-tactical-combat) of the slowest |
 
 A Node benchmark leaves out the browser: IndexedDB writes and React rendering are measured in the browser's performance profiler, and a Node figure is a lower bound of the browser's.
 

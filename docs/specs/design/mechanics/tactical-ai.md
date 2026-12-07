@@ -12,9 +12,11 @@
 
 In a [Tactical combat](tactical-combat.md#combat-map) every Combatant acts at the same time, so nobody can tell each of them what to do. The Tactical AI does, for both sides and by the same rules. Whoever plays the Tactical combat steers by the Stance of a Combatant, and overrides the Tactical AI wherever they give a Tactical order themselves.
 
-One number carries every decision. The Tile score says, for a Tile a Combatant could stand on, what it would deal from there, less what it would take there and what getting there costs. Its Task and a wound only change how much what it would take weighs, so a wounded Combatant draws back by the same sum that sends a fresh one forward.
+One number carries every decision. The Tile score says, for a Tile a Combatant could stand on, what it would deal from there, less what it would take there and what getting there costs.
 
-Combatants that each decide alone do not fight as one, so each side has a Tactician. It divides the side into two Fire teams, which go forward by Bounding overwatch: one makes a Bound from cover to cover while the other is Overwatching, weapons raised. It also picks the Pathfinder, whose way the whole side takes.
+Combatants that each decide alone do not fight as one, so each side has a Tactician. It divides the side into small Fire teams that keep around their Team leaders, and half of them make a Bound from cover to cover while the other half is Overwatching. It also picks the Pathfinder, whose way the whole side takes.
+
+A Combatant thinks seldom and reacts often: a decision, which takes much work, is made now and then, and between decisions Reflexes keep it shooting at the nearest opponent.
 
 The Tactical AI chooses only among what [Tactical Combat](tactical-combat.md) lets a Combatant do, and the state it reads hides nothing.
 
@@ -33,11 +35,12 @@ Who decides for a [Combatant](domain-model.md#combat), and what steers the decis
 | Fall back | The Stance that sends a Combatant toward the [Starting area](tactical-combat.md#combat-map) of its side. | Withdraw; retreat, naming a Stance |
 | Task | What a Combatant does right now to carry out its Stance: Advancing, Bounding, Overwatching, Holding, or Falling back. | Role, naming a Task; activity, naming a Task |
 | Advancing | The Task of a Combatant with the Stance Advance while its side is not yet in Bounding overwatch, when all such Combatants of the side move at once. | Moving, naming a Task |
-| Bounding | The Task of a Combatant with the Stance Advance whose Fire team makes the Bound. | Rushing; leapfrogging, naming a Task |
-| Overwatching | The Task of a Combatant with the Stance Advance that keeps its Tile, with its weapon raised, while the other Fire team of its side makes its Bound. | Covering, naming a Task; supporting |
+| Bounding | The Task of a Combatant with the Stance Advance whose Fire team is among those that make the Bound. | Rushing; leapfrogging, naming a Task |
+| Overwatching | The Task of a Combatant with the Stance Advance that keeps its Tile, with its weapon raised, while the other half of the Fire teams of its side makes its Bound. | Covering, naming a Task; supporting |
 | Holding | The Task of a Combatant that stays near the Tile on which it came to have that Task. | Defending; staying |
 | Falling back | The Task of a Combatant that goes toward the Starting area of its side. | Withdrawing; retreating, naming a Task |
 | Candidate Tile | A Tile that a Combatant weighs standing on when the Tactical AI decides for it. | Option, naming a Tile |
+| Reflex | What the Tactical AI gives a Combatant between its decisions, by few and quick checks: a [Shoot](tactical-combat.md#play) at or a [Face](tactical-combat.md#play) toward the nearest opponent. | Reaction; instinct |
 
 ## Tactician
 
@@ -46,10 +49,11 @@ What makes the Combatants of one side fight together.
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
 | Tactician | What settles, for one side of a Tactical combat, how its Combatants go forward together: who makes the Bound, who is Overwatching meanwhile, and by which way. | Commander, naming the Tactician; squad leader |
-| Fire team | One of the two groups into which a Tactician divides the Combatants of its side. | Element; squad, naming a Fire team |
-| Bounding overwatch | The way a side goes forward once it is near the other side: one of its Fire teams makes a Bound while the other is Overwatching, and the two swap after every Bound. | Leapfrogging, naming Bounding overwatch; fire and movement |
-| Bound | One turn of one Fire team in Bounding overwatch, in which each of its Bounding Combatants makes one move to a Tile, in cover where it can, and raises its weapon there. | Leap; rush, naming a Bound |
-| Pathfinder | The Combatant of a side by whose way forward every Advancing, Bounding, and Overwatching Combatant of that side is drawn. | Lead, naming the Pathfinder; leader; point man |
+| Fire team | One of the small groups, of at most `fire_team_size` Combatants, into which a Tactician divides the Combatants of its side. | Element; squad, naming a Fire team |
+| Team leader | The first Combatant of a Fire team, in the order of its side, that is [Able to fight](combat.md#combatant-condition-in-a-combat): the others of the Fire team stand near the Tile it takes. | Team lead; point, naming a Team leader |
+| Bounding overwatch | The way a side goes forward once it is near the other side: one half of its Fire teams makes a Bound while the other half is Overwatching, and the two halves swap after every Bound. | Leapfrogging, naming Bounding overwatch; fire and movement |
+| Bound | One turn of one half of the Fire teams of a side in Bounding overwatch, in which each of its Bounding Combatants makes one move to a Tile, in cover where it can, and raises its weapon there. | Leap; rush, naming a Bound |
+| Pathfinder | The Combatant of a side by whose way forward every Advancing, Bounding, and Overwatching Combatant of that side is drawn. | Lead, naming the Pathfinder; leader, naming the Pathfinder; point man |
 | Sheltered Tile | A Tile on which a Combatant has cover against every opponent that would see it there, and against the nearest one. | Safe Tile; covered Tile |
 
 ## Tile score
@@ -82,7 +86,7 @@ Two Tactical inputs steer the Tactical AI, and both are made only in the fight:
 - **Set Stance:** gives one Combatant, or every Combatant of one side, one of the three Stances, or leaves its Stance to the Tactical AI.
 - **Set Tactical AI:** turns the Tactical AI of one side off or on. Turning it off takes from each Combatant of the side the Tactical order that the Tactical AI gave it.
 
-The state of a Tactical combat also holds whether the Tactical AI of each side is on and whether the Tactical AI may still [start a retreat](#retreat-of-the-agents-side). For each side it also holds what its [Tactician](#tactician-of-a-side) has settled: its Pathfinder, and, once the side is in Bounding overwatch, which of its Fire teams makes the Bound and when that Bound started. For each Combatant it also holds its Stance, whether a Set Stance input gave it, its Task, the Tile on which it came to have that Task, its Fire team, whether it has not made its move of the Bound and the Tile on which it stood when that Bound started, the Tile that its last [Step](tactical-combat.md#position-and-sight) left and when that Step took effect, whether an Order input gave it its Tactical order, and when it next decides. Its [Tactical log](tactical-combat.md#play) also holds, each with its time, every change of the Task of a Combatant to or from Falling back that no Set Stance input made, and the retreat that the Tactical AI started.
+The state of a Tactical combat also holds whether the Tactical AI of each side is on and whether the Tactical AI may still [start a retreat](#retreat-of-the-agents-side). For each side it also holds what its [Tactician](#tactician-of-a-side) has settled: its Pathfinder, and, once the side is in Bounding overwatch, which half of its Fire teams makes the Bound and when that Bound started. For each Combatant it also holds its Stance, whether a Set Stance input gave it, its Task, the Tile on which it came to have that Task, its Fire team, whether it has not made its move of the Bound and the Tile on which it stood when that Bound started, the Tile that its last [Step](tactical-combat.md#position-and-sight) left and when that Step took effect, whether an Order input gave it its Tactical order, and when it next decides. Its [Tactical log](tactical-combat.md#play) also holds, each with its time, every change of the Task of a Combatant to or from Falling back that no Set Stance input made, and the retreat that the Tactical AI started.
 
 In these rules the opponents of a Combatant are the Combatants of the other side that are Able to fight, and the others of its side are the Combatants of its own side, apart from itself, that are Able to fight. Every [Path](tactical-combat.md#position-and-sight) and every way of these rules is measured in [Standard steps](tactical-combat.md#position-and-sight), whichever [Step type](#step-type-of-a-go-to) a Combatant then goes by.
 
@@ -98,7 +102,7 @@ Each Combatant also has one Task, by the first of these that holds:
 
 1. **Falling back:** its Stance is Fall back, or no Set Stance input gave it its Stance and its [current health](agents-spec.md#combatant-attributes) is at most `fall_back_health_fraction` × its [effective max health](agents-spec.md#combatant-attributes). So a wounded Combatant draws back by itself, and a Stance that was set keeps it in the fight.
 2. **Holding:** its Stance is Hold position.
-3. **Overwatching:** its side is in [Bounding overwatch](#bounding-overwatch) and its Fire team is not the one that makes the Bound.
+3. **Overwatching:** its side is in [Bounding overwatch](#bounding-overwatch) and its Fire team is not among those that make the Bound.
 4. **Bounding:** its side is in Bounding overwatch.
 5. **Advancing:** every other Combatant.
 
@@ -118,7 +122,9 @@ A side fights as one only when something settles who goes with whom, by which wa
 
 ## Fire teams
 
-Two groups that go in turn must be of like size and must both last. At Begin the Combatants of a side belong to its two Fire teams alternately, in the order of the side, the first of them to the first Fire team. When no Combatant of one Fire team is Able to fight and at least two of the other are, the Tactician divides those the same way anew.
+A few Combatants that keep together are led by one of them, and two groups that go in turn must be of like size and must both last. At Begin the Tactician divides a side into as many Fire teams as its Combatants divided by `fire_team_size` and rounded up, and at least 2. The Combatants belong to them in turn, in the order of the side, the first of them to the first Fire team. The odd Fire teams, i.e. the first, the third, and so on, make one half of the side, and the even ones the other half: the two halves go in turn in [Bounding overwatch](#bounding-overwatch). When no Combatant of one half is Able to fight and at least two of the other half are, the Tactician divides those the same way anew. E.g., with a `fire_team_size` of 4, a side of 8 has 2 Fire teams of 4, and a side of 99 has 25 Fire teams, 24 of 4 and one of 3.
+
+The others of a Fire team keep near its Team leader, as [Candidate Tiles](#candidate-tiles) says, so that the Team leader weighs the ground for its Fire team and the others weigh only a few Tiles around its choice.
 
 ## Pathfinder
 
@@ -128,14 +134,14 @@ A side that takes one way stays together, so one Combatant finds the way for all
 
 Far from the other side nobody needs to stand ready, so a side first goes forward together, each Combatant Advancing by its own decisions. A side starts Bounding overwatch once one of its Combatants Able to fight stands at a distance of at most `bounding_overwatch_distance` from an opponent, whether or not it sees it, and it is in Bounding overwatch from then until the Tactical combat ends.
 
-While a side is in Bounding overwatch, one of its Fire teams makes a Bound while the other is Overwatching, and the two swap after every Bound. Only its Bounding and its Overwatching Combatants take part. One that is Holding or Falling back makes no move of a Bound, does not keep its Tile, and no Bound waits for it, so that e.g. a Falling back Combatant goes back at once and without a halt. For those that take part:
+While a side is in Bounding overwatch, one half of its Fire teams makes a Bound while the other half is Overwatching, and the two halves swap after every Bound. Only its Bounding and its Overwatching Combatants take part. One that is Holding or Falling back makes no move of a Bound, does not keep its Tile, and no Bound waits for it, so that e.g. a Falling back Combatant goes back at once and without a halt. For those that take part:
 
-- **Start of a Bound:** when a Fire team starts its Bound, each Bounding Combatant of it has not made its move of the Bound, which starts from the Tile on which it then stands, and a decision falls due for it at once. A Combatant that comes to be Bounding while the Bound runs has made its move of that Bound. When a side starts Bounding overwatch, a decision falls due at once for each Overwatching Combatant of it too, so that it stops where it is. The first Fire team makes the first Bound, or the second while no Combatant of the first is Able to fight.
+- **Start of a Bound:** when a half starts its Bound, each Bounding Combatant of it has not made its move of the Bound, which starts from the Tile on which it then stands, and a decision falls due for it at once. A Combatant that comes to be Bounding while the Bound runs has made its move of that Bound. When a side starts Bounding overwatch, a decision falls due at once for each Overwatching Combatant of it too, so that it stops where it is. The odd Fire teams make the first Bound, or the even ones while no Combatant of the odd ones is Able to fight.
 - **Move of the Bound:** a Bounding Combatant has made its move of the Bound once a decision has it keep the Tile it stands on, once a [Go to](tactical-combat.md#play) that a decision gave it ends on the Tile it names, or once an Order input gives it a Tactical order.
 - **Keeping its Tile:** an Overwatching Combatant, and a Bounding one that has made its move of the Bound, keeps the Tile it stands on until the Bound ends, so it [shoots](tactical-combat.md#play) from where it stands, or stands there with its weapon raised. It has no other Candidate Tile, with one exception, so that nobody waits out a Bound in the open beside cover: while the Tile it stands on is no [Sheltered Tile](#sheltered-tiles) for it, the Sheltered Tiles to which a [Path](tactical-combat.md#position-and-sight) of a time of at most `shelter_reach` leads are Candidate Tiles too, and it goes to one only where the Tile score says so. No Combatant keeps a [Burning Tile](tactical-combat.md#burning-tiles): one that stands on it has the Candidate Tiles of a Combatant that keeps no Tile.
-- **End of a Bound:** the Bound ends, and the other Fire team starts its Bound, so that the Fire teams swap Tasks, after the first Tick after which both of these hold: `bound_pause` has passed since the Bound started, and, of the Bounding Combatants for which the Tactical AI decides, each has made its move of the Bound and has its weapon raised. While no Combatant of the other Fire team is Able to fight, the same Fire team starts its next Bound instead.
+- **End of a Bound:** the Bound ends, and the other half starts its Bound, so that the halves swap Tasks, after the first Tick after which both of these hold: `bound_pause` has passed since the Bound started, and, of the Bounding Combatants for which the Tactical AI decides, each has made its move of the Bound and has its weapon raised. While no Combatant of the other half is Able to fight, the same half starts its next Bound instead.
 
-E.g., with a `bound_pause` of 100, the first Fire team of a side starts its Bound at the time 400. Its two Combatants reach their Tiles at 523 and at 610 and have their weapons raised at 551 and at 642, so the Bound ends at 642 and the second Fire team starts its Bound: its Combatants are now Bounding, and the first two are Overwatching.
+E.g., with a `bound_pause` of 100, a side of 4 has 2 Fire teams of 2, and its odd Fire team starts its Bound at the time 400. Its two Combatants reach their Tiles at 523 and at 610 and have their weapons raised at 551 and at 642, so the Bound ends at 642 and the even Fire team starts its Bound: its Combatants are now Bounding, and the first two are Overwatching.
 
 ## Sheltered Tiles
 
@@ -148,16 +154,16 @@ A Piece further off on the line stops shots too, but it shelters nobody: it stop
 
 # Decisions
 
-A Combatant does not think in every [Tick](tactical-combat.md#play): it decides when it has nothing to do, a moment after something happens around it, and now and then besides. A decision is made at the start of a Tick, by the state the Tick found, for a Combatant that the Tactical AI then decides for. It falls due:
+A Combatant does not think in every [Tick](tactical-combat.md#play): it decides when the plan of its last decision no longer holds, and now and then besides, and between decisions its [Reflexes](#reflexes) answer what happens around it. A decision is made at the start of a Tick, by the state the Tick found, for a Combatant that the Tactical AI then decides for. It falls due:
 
-- **At once:** when the fight begins, when the Tactical AI of its side is turned on, when [Bounding overwatch](#bounding-overwatch) says so, and when the Combatant loses its Tactical order, because it ended, it failed, or an Order input took it.
-- **After a delay:** `reaction_delay` after each of the following happens. After one of the first two the delay is `unseen_reaction_delay` instead when that opponent then stands on a Tile outside the [Field of view](tactical-combat.md#position-and-sight) of the Combatant.
-  - The Tile of the Combatant and the Tile of an opponent come to have [Line of sight](tactical-combat.md#position-and-sight), or cease to have it, or an opponent on a Tile that has it ceases to be Able to fight.
-  - The Combatant is the target of the [Fire](tactical-combat.md#shots) of an opponent.
-  - One of the others of its side ceases to be Able to fight.
+- **At once:** when the fight begins, when the Tactical AI of its side is turned on, when [Bounding overwatch](#bounding-overwatch) says so, when an Order input takes its Tactical order, when a [Go to](tactical-combat.md#play) that a decision gave it fails, and when such a Go to ends while no opponent stands on a Tile to which its Tile has [Line of sight](tactical-combat.md#position-and-sight).
+- **After a delay:** `reaction_delay` after each of the following happens. After the first the delay is `unseen_reaction_delay` instead when that opponent then stands on a Tile outside the [Field of view](tactical-combat.md#position-and-sight) of the Combatant.
+  - While the Combatant has a Go to, its Tile and the Tile of an opponent come to have Line of sight, or it is the target of the [Fire](tactical-combat.md#shots) of an opponent.
   - The Tile on which the Combatant stands comes to be a [Burning Tile](tactical-combat.md#blasts).
   - Its Task changes, other than among Advancing, Bounding, and Overwatching.
 - **In any case:** `rethink_time` after its last decision.
+
+Everything else that happens around a Combatant, e.g. an opponent that comes into sight while it keeps its Tile, or one of the others of its side that falls, brings a Reflex and no decision. E.g., an Overwatching Combatant that comes to see an opponent at the time 300, and whose last decision was at 250, shoots at it by a Reflex from 320 on and decides again at 450, with a `reaction_delay` of 20 and a `rethink_time` of 200.
 
 A decision that falls due while the Combatant makes a Step, a [Rotation](tactical-combat.md#position-and-sight), a [Release](tactical-combat.md#blasts), a Fire, or a [Recover](tactical-combat.md#shots) waits until that [Tactical action](tactical-combat.md#play) has taken effect, and after a Fire until the Recover that follows has. Once a decision is made, every delay that was running ends.
 
@@ -166,6 +172,22 @@ A side thinks for one Combatant at a time, so that a fight never stalls on every
 A decision that weighs many Candidate Tiles thinks over several Ticks, so that no single Tick holds up the fight. It finds its Candidate Tiles in the Tick it starts, and weighs at most `tiles_per_tick` of them in each Tick, each by the state its Tick found: the nearest first by the time of its Path, and among those of the same time, by row and then by column. It ends in the Tick in which it weighs the last of them, passes over a Tile that is no longer a Candidate Tile then, e.g. because a Go to of one of the others of its side now names it, and gives its Tactical order by the state of that Tick. While it thinks, the Combatant goes on with the Tactical order it has. It ends with no Tactical order when the Combatant ceases to be Able to fight, the Tactical AI of its side is turned off, or an Order input gives the Combatant a Tactical order. E.g., with a `tiles_per_tick` of 10, a decision that starts at the time 40 and weighs 171 Candidate Tiles gives its Tactical order at 57.
 
 So each decision is made by a state that holds the Tactical orders which the earlier decisions of its side gave, and two Combatants of a side do not set off for the same Tile. E.g., the second Combatant of a side to decide has no Candidate Tile that the Go to which the first was given names.
+
+## Reflexes
+
+Between decisions a Combatant keeps to what the last one settled, i.e. where it stands and how it holds itself there, and only aims and shoots. So a Reflex weighs no Tile, and asks for the [Hit chances](#damage-rate) of one opponent at most. A Reflex is made for a Combatant that the Tactical AI decides for, that has no Go to, and that has no decision under way, `reaction_delay` after each of the following happens, or `unseen_reaction_delay` after the first two where that opponent then stands outside its Field of view:
+
+- its Tile and the Tile of an opponent come to have Line of sight, or cease to have it, or an opponent on a Tile that has it ceases to be Able to fight;
+- it is the target of the Fire of an opponent;
+- its Tactical order ends or fails.
+
+It waits, as a decision does, while a Tactical action of the Combatant is under way, and a decision made before it ends it. Reflexes are made for every such Combatant in the Tick they fall due, whatever `decision_interval` says. A Reflex gives, by the first of these that holds:
+
+1. **Shoot:** where the Combatant has a [Line of fire](tactical-combat.md#shots) to an opponent, the Shoot at the nearest such opponent, and among those at the same distance the first in the order of its side, with the [Shot type](tactical-combat.md#shots) of the greatest shot value at it, as [Tactical order of a decision](#tactical-order-of-a-decision) says, where that shot value is above 0.
+2. **Face:** otherwise, where its Tile has Line of sight to the Tile of an opponent, a Face that names the [Facing](tactical-combat.md#position-and-sight) nearest to the direction to the nearest such opponent, and the [Kneeling](tactical-combat.md#position-and-sight) and the [Lean](tactical-combat.md#position-and-sight) that the Combatant has.
+3. **Nothing:** otherwise, the Combatant goes on with the Tactical order it has.
+
+A Reflex that gives the Tactical order the Combatant already has changes nothing. E.g., an Overwatching Combatant that sees two opponents, one at a distance of 12 to which it has a Line of fire and one at 7 that kneels behind a [Half-wall](tactical-combat.md#pieces), out of its Line of fire, shoots at the one at 12, and turns toward the one at 7 once the first falls.
 
 # Tile score
 
@@ -192,6 +214,8 @@ A Bounding Combatant that has not made its move of the Bound goes from cover to 
 No Burning Tile is a Candidate Tile but the one the Combatant stands on.
 
 Far Tiles are weighed more coarsely than near ones, since a Combatant that goes far decides again on the way. A Tile to which the Path takes more than `fine_reach_time` is a Candidate Tile only when its column and its row, each counted from 0 at the north-west corner of the [Combat map](tactical-combat.md#combat-map), are both even, or when it is a [Sheltered Tile](#sheltered-tiles) for the Combatant, or the Tile that its Go to names. E.g., with a `reach_time` of 600 and a `fine_reach_time` of 240, a Combatant in the open weighs every Tile within about 6 straight Steps and one Tile in four beyond.
+
+A Fire team keeps together, so a Combatant that is not the Team leader of its [Fire team](#fire-teams), while the Team leader has the same Task, weighs only those of these Tiles that lie at a distance of at most `team_radius` from the Tile of its Team leader, i.e. the Tile that the Go to of the Team leader names, or the Tile it stands on, and the Tile the Combatant stands on. Where none of them but the Tile it stands on is left, it weighs all of these Tiles. E.g., with a `team_radius` of 3, such a Combatant weighs at most 45 Tiles around its Team leader, where the Team leader may weigh 171.
 
 Three kinds of Combatant go rather than weigh whether to: each has the Tile it stands on as a Candidate Tile only when it has no other.
 
@@ -361,6 +385,8 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 | `tiles_per_tick` | The most Candidate Tiles that a decision weighs in one Tick: a whole number of at least 1. | [Decisions](#decisions) |
 | `reach_time` | The longest time of a Path to a Candidate Tile, at least 1. | [Candidate Tiles](#candidate-tiles) |
 | `fine_reach_time` | The longest time of a Path to a Tile that is weighed wherever it lies, at least 0 and at most `reach_time`. | [Candidate Tiles](#candidate-tiles) |
+| `fire_team_size` | The most Combatants of a Fire team: a whole number of at least 1. | [Fire teams](#fire-teams) |
+| `team_radius` | The greatest distance, in Tiles, from the Tile of its Team leader of a Tile that another Combatant of a Fire team weighs: a whole number of at least 0. | [Candidate Tiles](#candidate-tiles) |
 | `hold_radius` | The greatest distance, in Tiles, of a Candidate Tile from where a Combatant came to have the Task Holding: a whole number of at least 0. | [Candidate Tiles](#candidate-tiles) |
 | `bounding_overwatch_distance` | The distance, in Tiles, from an opponent at or within which a side starts Bounding overwatch: a whole number of at least 0. | [Bounding overwatch](#bounding-overwatch) |
 | `bound_reach` | The greatest way to a Candidate Tile of a Bounding Combatant that has not made its move of the Bound, from the Tile on which it stood when the Bound started, at least 1. | [Candidate Tiles](#candidate-tiles) |
