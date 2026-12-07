@@ -58,7 +58,6 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 16 | CRPLAY Combat Replay | AGENT, COMBAT, CORE, DOM, GUI |
 | 16 | CVIEW Charts View | AGENT, COMBAT, CORE, DOM, ECON, ENDING, ENG, GUI, MISSION, WHIST |
 | 16 | LVIEW Leads View | AGENT, CINST, DOM, ECON, EFFECT, ENG, GUI, INVSTG, LEAD |
-| 16 | MUSIC Music | CORE, ENG, GUI, LIFE |
 | 16 | SITP Situation Panel | AGENT, CORE, DOM, ECON, ENG, GUI |
 | 16 | STVIEW Storage View | COMBAT, CORE, DOM, ENG, EQUIP, GUI |
 | 17 | CSIM Combat Simulator | AGENT, COMBAT, CORE, CRPLAY, DOM, GUI, LIFE |
@@ -69,6 +68,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 19 | CSIM2 Combat Simulator V2 | AGENT, COMBAT, CORE, CRPLAY, CSIM, DOM, ENG, LIFE, TAI, TCOMBAT, TUTOR, VIS |
 | 20 | AVIEW Agents View | AGENT, CINST, COMBAT, CORE, CSIM2, DOM, ECON, ENG, EQUIP, GUI, RECOVER, VIS |
 | 20 | MAPED Combat Map Editor | COMBAT, CORE, CSIM2, ENG, GUI, TCOMBAT |
+| 20 | MUSIC Music | CORE, CSIM2, ENG, GUI, LIFE |
 | 20 | SOUNDS Sounds | COMBAT, COMP, COMPV, CORE, CRPLAY, CSIM2, DOM, ENG, GUI, TCOMBAT, TSUM |
 | 21 | CONFIG Configuration | CORE, CRPLAY, CSIM, CSIM2, CSTATE, DETERM, ENG, GDR, GUI, MAPED, SAVES, TIMELINE, TUTOR, VIS, WHIST |
 | 21 | CSCR Campaign Screen | AGENT, AUTO, CORE, CSTATE, DOM, ENDING, ENG, GUI, LIFE, SAVES, SITP, SOUNDS, TSUM |

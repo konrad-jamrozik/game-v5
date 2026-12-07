@@ -10,7 +10,7 @@
 
 # Overview
 
-From the moment the GUI opens, it plays quiet background music under every screen, so that watching the Earth from the command console feels like a covert operation under way. The music is meant to be heard and then forgotten: it plays the Tracks of the Soundtrack in a random order, each fading in and out smoothly, and never stops or restarts because the Player changes screen. The Player can turn it off or skip to the next Track from the Campaign screen, can see there which Track is playing, and does all of this, and sets its volume, in the Settings panel of either screen. The Main menu itself offers no music control, so that it stays free of anything but starting and resuming Campaigns.
+From the moment the GUI opens, it plays quiet background music under every screen, so that watching the Earth from the command console feels like a covert operation under way. The music is meant to be heard and then forgotten: it plays the Tracks of the Soundtrack in a random order, each fading in and out smoothly, and never stops or restarts because the Player changes screen. The Player can turn it off or skip to the next Track from the Campaign screen and the Combat simulator V2, can see there which Track is playing, and does all of this, and sets its volume, in the Settings panel of either screen. The Main menu itself offers no music control, so that it stays free of anything but starting and resuming Campaigns.
 
 The music belongs to the [Graphical User Interface](gui.md) alone. It reads no game state, changes no [Campaign state](../foundation/core-concepts.md#campaign-and-session), and draws no random outcome of a [Campaign](../foundation/core-concepts.md#campaign-and-session); the [Command-Line Interface](cli.md) plays no music. Its settings are part of [Global configuration](../foundation/engine-contract.md#persisted-data), so a choice the Player makes once applies in every later [Session](../foundation/core-concepts.md#campaign-and-session).
 
@@ -108,6 +108,10 @@ The Music control holds these parts, in one row [with the Track title first](#mu
 ## Music control on the Globe stage
 
 On the Campaign Screen the Music control stands over the cosmos around the globe rather than in the [Side panel](gui.md#glossary), which leaves the Side panel's room to the [Situation panel](screens/situation-panel.md). It belongs with the globe's own controls of [Globe Integration](../../implementation/recipes/globe-integration.md), so it is drawn as they are: its buttons are transparent with a thin light outline, so that the stars show through them, and it has no panel or fill of its own. It stands at the bottom right corner of the Globe stage, level with the row of the globe's controls at the bottom left, with the Track title first and the Music toggle and the Skip button at the right end, so that the buttons stay in place whatever the length of the title. It is shown whenever the Globe stage is in view, also when no globe can be shown, and is hidden while a Detail view covers the Globe stage.
+
+## Music control on the Map view
+
+The [Combat simulator V2](screens/combat-simulator-v2.md#glossary) has no Settings panel, and the Game designer may watch a fight there for a long time, so the Music control also stands over its [Map view](screens/combat-simulator-v2.md#glossary), at the bottom right corner, drawn as on the Globe stage: the Track title first, the Music toggle and the Skip button at the right end, with transparent buttons, so that the ground shows through them. It is not shown in a Session that plays no music because it was opened at the [Silent address](#playback).
 
 ## Music control in the Settings panel
 
