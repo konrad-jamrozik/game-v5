@@ -1,0 +1,47 @@
+id: bus
+type: PieceKind
+name: Bus
+stands_on: tiles
+size: [11, 3]
+sight: blocked
+shelters: true
+parts: # its nose points east, and its two doors are on its south side
+  - { shape: box, from: [2, 4, 4], to: [163, 20, 41], material: bus_teal } # the body up to the windows
+  - { shape: box, from: [1.8, 16.6, 3.8], to: [163.2, 20, 41.2], material: bus_stripe }
+  - { shape: box, from: [3.2, 20, 5.2], to: [161.8, 37, 39.8], material: car_interior } # what is seen behind the windows
+  - { shape: box, from: [2.6, 20, 4.6], to: [162.4, 37, 40.4], material: car_glass } # the windows all around: a shot passes them
+  - { shape: box, from: [2, 20, 4], to: [5, 37, 6.2], material: bus_cream } # the posts between the windows of the north side
+  - { shape: box, from: [27, 20, 4], to: [30, 37, 6.2], material: bus_cream }
+  - { shape: box, from: [52, 20, 4], to: [55, 37, 6.2], material: bus_cream }
+  - { shape: box, from: [84, 20, 4], to: [87, 37, 6.2], material: bus_cream }
+  - { shape: box, from: [109, 20, 4], to: [112, 37, 6.2], material: bus_cream }
+  - { shape: box, from: [147, 20, 4], to: [150, 37, 6.2], material: bus_cream }
+  - { shape: box, from: [160, 20, 4], to: [163, 37, 6.2], material: bus_cream }
+  - { shape: box, from: [2, 20, 38.8], to: [5, 37, 41], material: bus_cream } # and of the south side
+  - { shape: box, from: [27, 20, 38.8], to: [30, 37, 41], material: bus_cream }
+  - { shape: box, from: [52, 20, 38.8], to: [55, 37, 41], material: bus_cream }
+  - { shape: box, from: [84, 20, 38.8], to: [87, 37, 41], material: bus_cream }
+  - { shape: box, from: [109, 20, 38.8], to: [112, 37, 41], material: bus_cream }
+  - { shape: box, from: [147, 20, 38.8], to: [150, 37, 41], material: bus_cream }
+  - { shape: box, from: [160, 20, 38.8], to: [163, 37, 41], material: bus_cream }
+  - { shape: box, from: [2, 37, 4], to: [163, 43, 41], material: bus_cream } # the body over the windows
+  - { shape: box, from: [3, 43, 5], to: [162, 46, 40], taper: [0.99, 0.9], material: bus_roof }
+  - { shape: box, from: [51, 46, 13], to: [94, 48.4, 32], material: dark_steel } # the unit on the roof
+  - { shape: box, from: [64.4, 5, 40], to: [80.6, 37, 41.15], material: car_interior } # the two doors, of glass
+  - { shape: box, from: [129.4, 5, 40], to: [145.6, 37, 41.15], material: car_interior }
+  - { shape: box, from: [64, 5, 40.4], to: [81, 37, 41.4], material: car_glass }
+  - { shape: box, from: [129, 5, 40.4], to: [146, 37, 41.4], material: car_glass }
+  - { shape: box, from: [1, 4, 5], to: [3, 9, 40], material: bumper }
+  - { shape: box, from: [162, 4, 5], to: [164, 9, 40], material: bumper }
+  - { shape: box, from: [161.8, 10, 6], to: [163.6, 13.4, 12], material: head_lamp }
+  - { shape: box, from: [161.8, 10, 33], to: [163.6, 13.4, 39], material: head_lamp }
+  - { shape: box, from: [1.4, 10, 6], to: [3.2, 14.4, 10], material: tail_lamp }
+  - { shape: box, from: [1.4, 10, 35], to: [3.2, 14.4, 39], material: tail_lamp }
+  - { shape: cylinder, axis: w, from: [24, 0, 3], to: [38, 14, 8], material: tyre } # the four wheels
+  - { shape: cylinder, axis: w, from: [24, 0, 37], to: [38, 14, 42], material: tyre }
+  - { shape: cylinder, axis: w, from: [120, 0, 3], to: [134, 14, 8], material: tyre }
+  - { shape: cylinder, axis: w, from: [120, 0, 37], to: [134, 14, 42], material: tyre }
+  - { shape: cylinder, axis: w, from: [27.4, 3.4, 2.6], to: [34.6, 10.6, 3.2], material: steel } # their hubs
+  - { shape: cylinder, axis: w, from: [27.4, 3.4, 41.8], to: [34.6, 10.6, 42.4], material: steel }
+  - { shape: cylinder, axis: w, from: [123.4, 3.4, 2.6], to: [130.6, 10.6, 3.2], material: steel }
+  - { shape: cylinder, axis: w, from: [123.4, 3.4, 41.8], to: [130.6, 10.6, 42.4], material: steel }

@@ -1,0 +1,15 @@
+id: sofa
+type: PieceKind
+name: Sofa
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: false
+parts: # its back stands along its north side
+  - { shape: box, from: [2, 1.2, 2], to: [28, 6, 13], material: sofa_blue } # the seat
+  - { shape: box, from: [2, 6, 2], to: [28, 12, 6.4], material: sofa_blue } # the back, 12 Voxels up
+  - { shape: box, from: [2, 6, 2], to: [6.4, 9.6, 13], material: sofa_blue } # the two arms
+  - { shape: box, from: [23.6, 6, 2], to: [28, 9.6, 13], material: sofa_blue }
+  - { shape: box, from: [6.4, 6, 6.4], to: [23.6, 7.4, 13], material: sofa_blue_light } # the cushions
+variants:
+  - { id: red, name: Red, materials: { sofa_blue: sofa_red, sofa_blue_light: sofa_red_light } }

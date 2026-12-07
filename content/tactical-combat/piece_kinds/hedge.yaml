@@ -1,0 +1,8 @@
+id: hedge
+type: PieceKind
+name: Hedge
+stands_on: tiles
+sight: blocked
+shelters: false
+parts:
+  - { shape: box, from: [1, 0, 1], to: [14, 23, 14], taper: [0.9, 0.9], material: hedge_leaves } # leaves hide, and stop no shot

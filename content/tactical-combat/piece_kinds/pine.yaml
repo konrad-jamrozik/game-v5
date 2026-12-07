@@ -1,0 +1,18 @@
+id: pine
+type: PieceKind
+name: Pine
+stands_on: tiles
+sight: blocked
+shelters: false
+parts: # three tiers of needles, each narrower toward its top, which stop no shot; its trunk, the last part, stops one also within them
+  - { shape: cylinder, axis: y, from: [-12, 12, -12], to: [27, 42, 27], taper: [0.42, 0.42], material: pine_needles }
+  - { shape: cylinder, axis: y, from: [-8, 34, -8], to: [23, 62, 23], taper: [0.38, 0.38], material: pine_needles }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [-3.5, 54, -3.5],
+      to: [18.5, 86, 18.5],
+      taper: [0.04, 0.04],
+      material: pine_needles,
+    }
+  - { shape: cylinder, axis: y, from: [5.5, 0, 5.5], to: [9.5, 34, 9.5], taper: [0.6, 0.6], material: bark }

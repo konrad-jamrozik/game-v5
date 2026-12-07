@@ -1,0 +1,44 @@
+id: container_stack
+type: PieceKind
+name: Container stack
+stands_on: tiles
+size: [6, 2]
+sight: blocked
+shelters: true
+parts: # two containers, one on the other, with their doors at the east end
+  - { shape: box, from: [1.4, 0, 1.4], to: [88.6, 38, 28.6], material: container_red }
+  - { shape: box, from: [87.4, 1.6, 2.6], to: [88.8, 36.6, 27.4], material: container_red_door }
+  - { shape: cylinder, axis: y, from: [88.2, 2.6, 7], to: [89, 35.6, 8], material: steel } # the bars of its doors
+  - { shape: cylinder, axis: y, from: [88.2, 2.6, 12], to: [89, 35.6, 13], material: steel }
+  - { shape: cylinder, axis: y, from: [88.2, 2.6, 17], to: [89, 35.6, 18], material: steel }
+  - { shape: cylinder, axis: y, from: [88.2, 2.6, 22], to: [89, 35.6, 23], material: steel }
+  - { shape: box, from: [1, 0, 1], to: [2.6, 38, 2.6], material: dark_steel } # its frame
+  - { shape: box, from: [1, 0, 27.4], to: [2.6, 38, 29], material: dark_steel }
+  - { shape: box, from: [87.4, 0, 1], to: [89, 38, 2.6], material: dark_steel }
+  - { shape: box, from: [87.4, 0, 27.4], to: [89, 38, 29], material: dark_steel }
+  - { shape: box, from: [1, 36.6, 1], to: [89, 38, 2.6], material: dark_steel }
+  - { shape: box, from: [1, 36.6, 27.4], to: [89, 38, 29], material: dark_steel }
+  - { shape: box, from: [1, 36.6, 1], to: [2.6, 38, 29], material: dark_steel }
+  - { shape: box, from: [87.4, 36.6, 1], to: [89, 38, 29], material: dark_steel }
+  - { shape: box, from: [1, 0, 1], to: [89, 1.6, 2.6], material: dark_steel }
+  - { shape: box, from: [1, 0, 27.4], to: [89, 1.6, 29], material: dark_steel }
+  - { shape: box, from: [1, 0, 1], to: [2.6, 1.6, 29], material: dark_steel }
+  - { shape: box, from: [87.4, 0, 1], to: [89, 1.6, 29], material: dark_steel }
+  - { shape: box, from: [1.4, 38, 1.4], to: [88.6, 76, 28.6], material: container_blue } # the container on top
+  - { shape: box, from: [87.4, 39.6, 2.6], to: [88.8, 74.6, 27.4], material: container_blue_door }
+  - { shape: cylinder, axis: y, from: [88.2, 40.6, 7], to: [89, 73.6, 8], material: steel }
+  - { shape: cylinder, axis: y, from: [88.2, 40.6, 12], to: [89, 73.6, 13], material: steel }
+  - { shape: cylinder, axis: y, from: [88.2, 40.6, 17], to: [89, 73.6, 18], material: steel }
+  - { shape: cylinder, axis: y, from: [88.2, 40.6, 22], to: [89, 73.6, 23], material: steel }
+  - { shape: box, from: [1, 38, 1], to: [2.6, 76.2, 2.6], material: dark_steel }
+  - { shape: box, from: [1, 38, 27.4], to: [2.6, 76.2, 29], material: dark_steel }
+  - { shape: box, from: [87.4, 38, 1], to: [89, 76.2, 2.6], material: dark_steel }
+  - { shape: box, from: [87.4, 38, 27.4], to: [89, 76.2, 29], material: dark_steel }
+  - { shape: box, from: [1, 74.6, 1], to: [89, 76.2, 2.6], material: dark_steel }
+  - { shape: box, from: [1, 74.6, 27.4], to: [89, 76.2, 29], material: dark_steel }
+  - { shape: box, from: [1, 74.6, 1], to: [2.6, 76.2, 29], material: dark_steel }
+  - { shape: box, from: [87.4, 74.6, 1], to: [89, 76.2, 29], material: dark_steel }
+  - { shape: box, from: [1, 38, 1], to: [89, 39.6, 2.6], material: dark_steel }
+  - { shape: box, from: [1, 38, 27.4], to: [89, 39.6, 29], material: dark_steel }
+  - { shape: box, from: [1, 38, 1], to: [2.6, 39.6, 29], material: dark_steel }
+  - { shape: box, from: [87.4, 38, 1], to: [89, 39.6, 29], material: dark_steel }

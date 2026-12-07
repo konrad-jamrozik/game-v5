@@ -1,0 +1,96 @@
+id: office
+type: CombatMap
+name: Office
+width: 16
+height: 12
+edge_pieces:
+  W: { kind: wall, variant: cream_plaster }
+  N: { kind: wall_with_window, variant: cream_plaster }
+  D: { kind: door, variant: cream_plaster }
+  O: { kind: doorway, variant: cream_plaster }
+  H: { kind: half_wall }
+north_edges:
+  - '................'
+  - '................'
+  - '....WNNWWNNW....'
+  - '................'
+  - '................'
+  - '................'
+  - '........WOWW....'
+  - '................'
+  - '................'
+  - '................'
+  - '....WNWDWNWW....'
+  - '...........HHH..'
+  - '................'
+west_edges:
+  - '.................'
+  - '.................'
+  - '....W...W...W....'
+  - '....N...O...N....'
+  - '....W...W...W....'
+  - '....D...W...W....'
+  - '....W.......D....'
+  - '....N.......W....'
+  - '....W.......N....'
+  - '....W.......W....'
+  - '.................'
+  - '.................'
+starting_areas:
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+objects:
+  - { kind: potted_plant, x: 4, y: 2 }
+  - { kind: shelf, x: 7, y: 2 }
+  - { kind: potted_plant, x: 8, y: 2 }
+  - { kind: desk, x: 9, y: 2 }
+  - { kind: shelf, x: 11, y: 2 }
+  - { kind: bush, x: 2, y: 3 }
+  - { kind: table, x: 5, y: 4 }
+  - { kind: bush, x: 13, y: 4, variant: flowers }
+  - { kind: sofa, x: 10, y: 5, turns: 2 }
+  - { kind: table, x: 5, y: 6, turns: 1 }
+  - { kind: bush, x: 2, y: 7, variant: flowers }
+  - { kind: shelf, x: 11, y: 7, turns: 1 }
+  - { kind: desk, x: 9, y: 8, turns: 2 }
+  - { kind: shelf, x: 11, y: 8, turns: 1 }
+  - { kind: bush, x: 13, y: 8 }
+  - { kind: potted_plant, x: 4, y: 9 }
+  - { kind: sofa, x: 5, y: 9, turns: 2, variant: red }
+  - { kind: pine, x: 2, y: 10 }
+  - { kind: hedge, x: 4, y: 11 }
+  - { kind: hedge, x: 5, y: 11 }
+  - { kind: hedge, x: 6, y: 11 }
+  - { kind: hedge, x: 8, y: 11 }
+  - { kind: hedge, x: 9, y: 11 }
+  - { kind: hedge, x: 10, y: 11 }
+ground_materials:
+  g: grass
+  p: paving
+  b: floorboards
+  t: floor_tiles
+ground:
+  - 'gggggggggggggggg'
+  - 'gggggggggggggggg'
+  - 'ggggbbbbttttgggg'
+  - 'ggggbbbbttttgggg'
+  - 'ggggbbbbttttgggg'
+  - 'ggggbbbbttttgggg'
+  - 'ggggbbbbbbbbgggg'
+  - 'ggggbbbbbbbbgggg'
+  - 'ggggbbbbbbbbgggg'
+  - 'ggggbbbbbbbbgggg'
+  - 'gggggggpgggggggg'
+  - 'gggggggpgggggggg'
+roofs:
+  - { shape: flat, x: 4, y: 2, width: 8, depth: 8, material: roof_gravel }

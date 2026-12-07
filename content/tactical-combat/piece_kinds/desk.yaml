@@ -1,0 +1,16 @@
+id: desk
+type: PieceKind
+name: Desk
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # its screen stands on its north side and shows to the south
+  - { shape: box, from: [2, 0, 2], to: [4.2, 10.8, 13], material: dark_wood } # its two sides
+  - { shape: box, from: [25.8, 0, 2], to: [28, 10.8, 13], material: dark_wood }
+  - { shape: box, from: [4.2, 3.6, 2], to: [25.8, 10.8, 4.2], material: dark_wood } # its back
+  - { shape: box, from: [19.2, 1.2, 4.2], to: [25.8, 10.8, 12.6], material: white_panel } # its drawers
+  - { shape: box, from: [2, 10.8, 2], to: [28, 12, 13], material: light_wood } # its top, 12 Voxels up
+  - { shape: box, from: [13, 12, 4.4], to: [17, 14.4, 6.2], material: dark_steel } # the foot of the screen
+  - { shape: box, from: [8.4, 14, 4.3], to: [21.6, 21, 5.6], material: dark_steel } # the back of the screen
+  - { shape: box, from: [8.8, 14.4, 5.2], to: [21.2, 20.6, 6], material: screen_glow }

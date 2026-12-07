@@ -110,21 +110,74 @@ starting_areas:
   - 'AAAA................................EEEE'
   - 'AAAA................................EEEE'
 objects:
+  - { kind: tree, x: 12, y: 1 }
   - { kind: sandbags, x: 19, y: 3 }
+  - { kind: bush, x: 24, y: 3, variant: flowers }
+  - { kind: bush, x: 26, y: 3 }
+  - { kind: desk, x: 31, y: 3 }
+  - { kind: small_tree, x: 27, y: 4 }
+  - { kind: shelf, x: 34, y: 4, turns: 1 }
   - { kind: sandbags, x: 12, y: 5 }
   - { kind: sandbags, x: 13, y: 5 }
+  - { kind: bush, x: 25, y: 5, variant: flowers }
+  - { kind: tree, x: 6, y: 6 }
+  - { kind: small_tree, x: 28, y: 7 }
+  - { kind: potted_plant, x: 30, y: 7 }
+  - { kind: lamp_post, x: 10, y: 8 }
+  - { kind: lamp_post, x: 29, y: 8, turns: 2 }
   - { kind: sandbags, x: 3, y: 9 }
+  - { kind: potted_plant, x: 14, y: 9 }
+  - { kind: desk, x: 15, y: 9 }
+  - { kind: shelf, x: 19, y: 9 }
+  - { kind: shelf, x: 21, y: 9 }
+  - { kind: shelf, x: 22, y: 9 }
+  - { kind: shelf, x: 23, y: 9 }
+  - { kind: bench, x: 11, y: 10, turns: 3 }
+  - { kind: sofa, x: 14, y: 11, turns: 3 }
+  - { kind: table, x: 16, y: 11 }
+  - { kind: crate, x: 25, y: 13 }
   - { kind: sandbags, x: 33, y: 13 }
   - { kind: sandbags, x: 7, y: 14 }
+  - { kind: barrels, x: 20, y: 14 }
+  - { kind: crate_stack, x: 25, y: 14 }
   - { kind: sandbags, x: 33, y: 14 }
   - { kind: sandbags, x: 7, y: 15 }
+  - { kind: table, x: 17, y: 17 }
+  - { kind: table, x: 21, y: 17 }
+  - { kind: bench, x: 28, y: 18, turns: 1 }
   - { kind: sandbags, x: 32, y: 18 }
   - { kind: sandbags, x: 8, y: 19 }
+  - { kind: potted_plant, x: 14, y: 20 }
+  - { kind: sofa, x: 22, y: 20, turns: 2, variant: red }
+  - { kind: potted_plant, x: 25, y: 20 }
+  - { kind: pine, x: 33, y: 20 }
+  - { kind: pine, x: 4, y: 21 }
+  - { kind: lamp_post, x: 10, y: 21 }
+  - { kind: lamp_post, x: 29, y: 21, turns: 2 }
   - { kind: sandbags, x: 36, y: 21 }
+  - { kind: potted_plant, x: 5, y: 23 }
+  - { kind: table, x: 6, y: 23 }
+  - { kind: shelf, x: 9, y: 23, turns: 1 }
+  - { kind: tree, x: 13, y: 23 }
+  - { kind: crate, x: 33, y: 23 }
+  - { kind: van, x: 25, y: 24 }
   - { kind: sandbags, x: 20, y: 25 }
   - { kind: sandbags, x: 21, y: 25 }
+  - { kind: sofa, x: 5, y: 26, turns: 3 }
+  - { kind: barrels, x: 32, y: 26, variant: blue }
+  - { kind: crate_stack, x: 33, y: 26 }
+  - { kind: dumpster, x: 25, y: 27 }
+  - { kind: lamp_post, x: 5, y: 28, turns: 1 }
+  - { kind: bench, x: 9, y: 28 }
+  - { kind: bin, x: 12, y: 28 }
+  - { kind: lamp_post, x: 16, y: 28, turns: 1 }
+  - { kind: hydrant, x: 20, y: 28 }
   - { kind: sandbags, x: 27, y: 28 }
+  - { kind: lamp_post, x: 33, y: 28, turns: 1 }
   - { kind: sandbags, x: 27, y: 29 }
+  - { kind: sedan, x: 6, y: 30, variant: silver }
+  - { kind: pickup, x: 14, y: 30, variant: green }
+  - { kind: hatchback, x: 29, y: 30, turns: 2, variant: white }
 ground_materials:
   g: grass
   a: asphalt

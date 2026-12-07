@@ -1,0 +1,10 @@
+id: bush
+type: PieceKind
+name: Bush
+stands_on: tiles
+sight: open
+shelters: false
+parts:
+  - { shape: ellipsoid, from: [1, 0, 1], to: [14, 13, 14], material: leaves }
+variants:
+  - { id: flowers, name: Flowers, materials: { leaves: blossoms } }

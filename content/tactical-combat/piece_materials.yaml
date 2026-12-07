@@ -102,6 +102,430 @@ color: '#b5a27a'
 pattern: sandbag
 breaks_as: soft
 ---
+id: steel
+type: PieceMaterial
+name: Steel
+stops_shots: true
+color: '#c4c9cd'
+pattern: metal
+breaks_as: metal
+---
+id: dark_steel
+type: PieceMaterial
+name: Dark steel
+stops_shots: true
+color: '#5c6166'
+pattern: metal
+breaks_as: metal
+---
+id: wire_mesh
+type: PieceMaterial
+name: Wire mesh
+stops_shots: false # a shot passes between its wires
+color: '#a4abae'
+pattern: wire_mesh
+breaks_as: metal
+---
+id: roller_slats
+type: PieceMaterial
+name: Roller door slats
+stops_shots: true
+color: '#e6e8e4'
+pattern: roller_door
+breaks_as: metal
+---
+id: crate_wood
+type: PieceMaterial
+name: Crate wood
+stops_shots: true
+color: '#c69c62'
+pattern: crate
+breaks_as: wood
+---
+id: light_wood
+type: PieceMaterial
+name: Light wood
+stops_shots: true
+color: '#d8b88a'
+pattern: wood
+breaks_as: wood
+---
+id: dark_wood
+type: PieceMaterial
+name: Dark wood
+stops_shots: true
+color: '#8a5f3c'
+pattern: wood
+breaks_as: wood
+---
+id: white_panel
+type: PieceMaterial
+name: White panel
+stops_shots: true
+color: '#e6e4dc'
+pattern: plain
+breaks_as: wood
+---
+id: shelving
+type: PieceMaterial
+name: Shelving
+stops_shots: true
+color: '#4a4f55'
+pattern: shelving
+breaks_as: metal
+---
+id: screen_glow
+type: PieceMaterial
+name: Screen
+stops_shots: false
+color: '#7fd6e8'
+pattern: screen
+breaks_as: glass
+---
+id: sofa_blue
+type: PieceMaterial
+name: Blue upholstery
+stops_shots: false # a shot passes a cushion
+color: '#4f6d8f'
+pattern: fabric
+breaks_as: soft
+---
+id: sofa_blue_light
+type: PieceMaterial
+name: Light blue upholstery
+stops_shots: false
+color: '#6f8fb3'
+pattern: fabric
+breaks_as: soft
+---
+id: sofa_red
+type: PieceMaterial
+name: Red upholstery
+stops_shots: false
+color: '#8f4a3c'
+pattern: fabric
+breaks_as: soft
+---
+id: sofa_red_light
+type: PieceMaterial
+name: Light red upholstery
+stops_shots: false
+color: '#b0655a'
+pattern: fabric
+breaks_as: soft
+---
+id: terracotta
+type: PieceMaterial
+name: Terracotta
+stops_shots: false
+color: '#b5653f'
+pattern: plain
+breaks_as: masonry
+---
+id: bark
+type: PieceMaterial
+name: Bark
+stops_shots: true # the trunk of a tree stops a shot, and its leaves do not
+color: '#6b4a2f'
+pattern: bark
+breaks_as: wood
+---
+id: leaves
+type: PieceMaterial
+name: Leaves
+stops_shots: false
+color: '#4f8a3a'
+pattern: leaves
+breaks_as: foliage
+---
+id: hedge_leaves
+type: PieceMaterial
+name: Hedge leaves
+stops_shots: false
+color: '#3f7446'
+pattern: leaves
+breaks_as: foliage
+---
+id: pine_needles
+type: PieceMaterial
+name: Pine needles
+stops_shots: false
+color: '#2f5f45'
+pattern: needles
+breaks_as: foliage
+---
+id: blossoms
+type: PieceMaterial
+name: Blossoms
+stops_shots: false
+color: '#e88aa6'
+pattern: flowers
+breaks_as: foliage
+---
+id: barrel_red
+type: PieceMaterial
+name: Red barrel
+stops_shots: true
+color: '#a43a2d'
+pattern: metal
+breaks_as: metal
+---
+id: barrel_blue
+type: PieceMaterial
+name: Blue barrel
+stops_shots: true
+color: '#2d5f8c'
+pattern: metal
+breaks_as: metal
+---
+id: bin_green
+type: PieceMaterial
+name: Green bin
+stops_shots: true
+color: '#2f5a43'
+pattern: metal
+breaks_as: metal
+---
+id: hydrant_red
+type: PieceMaterial
+name: Hydrant red
+stops_shots: true
+color: '#b3261e'
+pattern: metal
+breaks_as: metal
+---
+id: lamp_glow
+type: PieceMaterial
+name: Lamp
+stops_shots: false
+color: '#fff6cf'
+pattern: plain
+breaks_as: glass
+---
+id: shelter_glass
+type: PieceMaterial
+name: Shelter glass
+stops_shots: false
+color: '#bcd9e4'
+pattern: glass
+breaks_as: glass
+---
+id: shelter_roof
+type: PieceMaterial
+name: Shelter roof
+stops_shots: true
+color: '#3f6ea0'
+pattern: metal
+breaks_as: metal
+---
+id: dumpster_green
+type: PieceMaterial
+name: Dumpster steel
+stops_shots: true
+color: '#3f6d54'
+pattern: corrugated
+breaks_as: metal
+---
+id: dumpster_lid
+type: PieceMaterial
+name: Dumpster lid
+stops_shots: true
+color: '#2a3b33'
+pattern: metal
+breaks_as: metal
+---
+id: container_red
+type: PieceMaterial
+name: Red container
+stops_shots: true
+color: '#a8442f'
+pattern: corrugated
+breaks_as: metal
+---
+id: container_red_door
+type: PieceMaterial
+name: Red container door
+stops_shots: true
+color: '#963b29'
+pattern: metal
+breaks_as: metal
+---
+id: container_blue
+type: PieceMaterial
+name: Blue container
+stops_shots: true
+color: '#2c6088'
+pattern: corrugated
+breaks_as: metal
+---
+id: container_blue_door
+type: PieceMaterial
+name: Blue container door
+stops_shots: true
+color: '#265376'
+pattern: metal
+breaks_as: metal
+---
+id: container_green
+type: PieceMaterial
+name: Green container
+stops_shots: true
+color: '#3f705a'
+pattern: corrugated
+breaks_as: metal
+---
+id: container_green_door
+type: PieceMaterial
+name: Green container door
+stops_shots: true
+color: '#36614e'
+pattern: metal
+breaks_as: metal
+---
+id: car_paint_red
+type: PieceMaterial
+name: Red car paint
+stops_shots: true # the body of a car, which holds its engine and its trunk
+color: '#b1322b'
+pattern: metal
+breaks_as: metal
+---
+id: car_paint_navy
+type: PieceMaterial
+name: Navy car paint
+stops_shots: true
+color: '#2a4668'
+pattern: metal
+breaks_as: metal
+---
+id: car_paint_white
+type: PieceMaterial
+name: White car paint
+stops_shots: true
+color: '#e8e7e0'
+pattern: metal
+breaks_as: metal
+---
+id: car_paint_mustard
+type: PieceMaterial
+name: Mustard car paint
+stops_shots: true
+color: '#c9962a'
+pattern: metal
+breaks_as: metal
+---
+id: car_paint_green
+type: PieceMaterial
+name: Green car paint
+stops_shots: true
+color: '#44705a'
+pattern: metal
+breaks_as: metal
+---
+id: car_paint_silver
+type: PieceMaterial
+name: Silver car paint
+stops_shots: true
+color: '#a9aeb3'
+pattern: metal
+breaks_as: metal
+---
+id: car_paint_coal
+type: PieceMaterial
+name: Coal car paint
+stops_shots: true
+color: '#3a3d42'
+pattern: metal
+breaks_as: metal
+---
+id: car_paint_blue
+type: PieceMaterial
+name: Blue car paint
+stops_shots: true
+color: '#2f6ea3'
+pattern: metal
+breaks_as: metal
+---
+id: car_glass
+type: PieceMaterial
+name: Car glass
+stops_shots: false # a shot passes the windows of a car
+color: '#232c36'
+pattern: glass
+breaks_as: glass
+---
+id: car_interior
+type: PieceMaterial
+name: Car interior
+stops_shots: false # the seats behind the windows of a car
+color: '#1d2228'
+pattern: plain
+breaks_as: soft
+---
+id: tyre
+type: PieceMaterial
+name: Tyre
+stops_shots: true # a wheel with its rim
+color: '#1c1c1e'
+pattern: plain
+breaks_as: soft
+---
+id: bumper
+type: PieceMaterial
+name: Bumper
+stops_shots: true
+color: '#34363a'
+pattern: plain
+breaks_as: metal
+---
+id: head_lamp
+type: PieceMaterial
+name: Head lamp
+stops_shots: true
+color: '#f8f0c8'
+pattern: plain
+breaks_as: glass
+---
+id: tail_lamp
+type: PieceMaterial
+name: Tail lamp
+stops_shots: true
+color: '#c0261f'
+pattern: plain
+breaks_as: glass
+---
+id: bus_teal
+type: PieceMaterial
+name: Teal bus paint
+stops_shots: true
+color: '#2c7c82'
+pattern: metal
+breaks_as: metal
+---
+id: bus_stripe
+type: PieceMaterial
+name: Bus stripe
+stops_shots: true
+color: '#1c4a50'
+pattern: metal
+breaks_as: metal
+---
+id: bus_cream
+type: PieceMaterial
+name: Cream bus paint
+stops_shots: true
+color: '#ece6d2'
+pattern: metal
+breaks_as: metal
+---
+id: bus_roof
+type: PieceMaterial
+name: Bus roof
+stops_shots: true
+color: '#d6d3c8'
+pattern: metal
+breaks_as: metal
+---
 id: grass
 type: PieceMaterial
 name: Grass

@@ -1,0 +1,9 @@
+id: shelf
+type: PieceKind
+name: Shelf
+stands_on: tiles
+sight: blocked
+shelters: true
+parts: # on the north part of its Tile, open to the south
+  - { shape: box, from: [1, 0, 1], to: [14, 31, 8], material: dark_steel }
+  - { shape: box, from: [2, 1, 7.4], to: [13, 30, 9], material: shelving } # what it holds

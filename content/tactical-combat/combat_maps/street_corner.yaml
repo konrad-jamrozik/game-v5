@@ -1,0 +1,80 @@
+id: street_corner
+type: CombatMap
+name: Street corner
+width: 16
+height: 12
+edge_pieces: {}
+north_edges:
+  - '................'
+  - '................'
+  - '................'
+  - '................'
+  - '................'
+  - '................'
+  - '................'
+  - '................'
+  - '................'
+  - '................'
+  - '................'
+  - '................'
+  - '................'
+west_edges:
+  - '.................'
+  - '.................'
+  - '.................'
+  - '.................'
+  - '.................'
+  - '.................'
+  - '.................'
+  - '.................'
+  - '.................'
+  - '.................'
+  - '.................'
+  - '.................'
+starting_areas:
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+objects:
+  - { kind: tree, x: 2, y: 0 }
+  - { kind: bus_shelter, x: 4, y: 0 }
+  - { kind: bin, x: 7, y: 0 }
+  - { kind: lamp_post, x: 8, y: 0, turns: 1 }
+  - { kind: bench, x: 9, y: 0 }
+  - { kind: hydrant, x: 12, y: 0 }
+  - { kind: small_tree, x: 13, y: 0 }
+  - { kind: bus, x: 2, y: 2 }
+  - { kind: sedan, x: 2, y: 6, variant: navy }
+  - { kind: hatchback, x: 8, y: 6 }
+  - { kind: pickup, x: 2, y: 8, variant: mustard }
+  - { kind: van, x: 8, y: 8 }
+  - { kind: lamp_post, x: 3, y: 11, turns: 3 }
+  - { kind: bench, x: 5, y: 11, turns: 2 }
+  - { kind: bin, x: 8, y: 11 }
+  - { kind: hydrant, x: 10, y: 11 }
+  - { kind: tree, x: 12, y: 11 }
+ground_materials:
+  p: paving
+  a: asphalt
+ground:
+  - 'pppppppppppppppp'
+  - 'pppppppppppppppp'
+  - 'aaaaaaaaaaaaaaaa'
+  - 'aaaaaaaaaaaaaaaa'
+  - 'aaaaaaaaaaaaaaaa'
+  - 'aaaaaaaaaaaaaaaa'
+  - 'aaaaaaaaaaaaaaaa'
+  - 'aaaaaaaaaaaaaaaa'
+  - 'aaaaaaaaaaaaaaaa'
+  - 'aaaaaaaaaaaaaaaa'
+  - 'pppppppppppppppp'
+  - 'pppppppppppppppp'

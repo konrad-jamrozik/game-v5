@@ -1,0 +1,29 @@
+id: container
+type: PieceKind
+name: Container
+stands_on: tiles
+size: [6, 2]
+sight: blocked
+shelters: true
+parts: # its doors are at its east end
+  - { shape: box, from: [1.4, 0, 1.4], to: [88.6, 38, 28.6], material: container_red } # as high as a Wall
+  - { shape: box, from: [87.4, 1.6, 2.6], to: [88.8, 36.6, 27.4], material: container_red_door }
+  - { shape: cylinder, axis: y, from: [88.2, 2.6, 7], to: [89, 35.6, 8], material: steel } # the bars of its doors
+  - { shape: cylinder, axis: y, from: [88.2, 2.6, 12], to: [89, 35.6, 13], material: steel }
+  - { shape: cylinder, axis: y, from: [88.2, 2.6, 17], to: [89, 35.6, 18], material: steel }
+  - { shape: cylinder, axis: y, from: [88.2, 2.6, 22], to: [89, 35.6, 23], material: steel }
+  - { shape: box, from: [1, 0, 1], to: [2.6, 38.2, 2.6], material: dark_steel } # its frame: four posts, and the rails of its top and of its bottom
+  - { shape: box, from: [1, 0, 27.4], to: [2.6, 38.2, 29], material: dark_steel }
+  - { shape: box, from: [87.4, 0, 1], to: [89, 38.2, 2.6], material: dark_steel }
+  - { shape: box, from: [87.4, 0, 27.4], to: [89, 38.2, 29], material: dark_steel }
+  - { shape: box, from: [1, 36.6, 1], to: [89, 38.2, 2.6], material: dark_steel }
+  - { shape: box, from: [1, 36.6, 27.4], to: [89, 38.2, 29], material: dark_steel }
+  - { shape: box, from: [1, 36.6, 1], to: [2.6, 38.2, 29], material: dark_steel }
+  - { shape: box, from: [87.4, 36.6, 1], to: [89, 38.2, 29], material: dark_steel }
+  - { shape: box, from: [1, 0, 1], to: [89, 1.6, 2.6], material: dark_steel }
+  - { shape: box, from: [1, 0, 27.4], to: [89, 1.6, 29], material: dark_steel }
+  - { shape: box, from: [1, 0, 1], to: [2.6, 1.6, 29], material: dark_steel }
+  - { shape: box, from: [87.4, 0, 1], to: [89, 1.6, 29], material: dark_steel }
+variants:
+  - { id: blue, name: Blue, materials: { container_red: container_blue, container_red_door: container_blue_door } }
+  - { id: green, name: Green, materials: { container_red: container_green, container_red_door: container_green_door } }

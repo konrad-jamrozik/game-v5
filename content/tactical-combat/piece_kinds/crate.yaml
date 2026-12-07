@@ -1,0 +1,8 @@
+id: crate
+type: PieceKind
+name: Crate
+stands_on: tiles
+sight: open
+shelters: true
+parts: # a Tile object leaves the outermost Voxel of its Tiles free, where an Edge piece beside it has its Voxels
+  - { shape: box, from: [1, 0, 1], to: [14, 14, 14], material: crate_wood } # 14 Voxels high: a Kneeling Combatant kneels up to see over it

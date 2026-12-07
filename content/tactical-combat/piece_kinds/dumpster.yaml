@@ -1,0 +1,14 @@
+id: dumpster
+type: PieceKind
+name: Dumpster
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts:
+  - { shape: box, from: [2, 1.4, 2], to: [28, 14.6, 13], material: dumpster_green }
+  - { shape: box, from: [1, 14.4, 1], to: [29, 17, 14], material: dumpster_lid } # its lid, 17 Voxels up: as high as a Kneeling body
+  - { shape: cylinder, axis: w, from: [3.5, 0, 2.4], to: [6.5, 3, 4.4], material: tyre } # its four small wheels
+  - { shape: cylinder, axis: w, from: [3.5, 0, 10.6], to: [6.5, 3, 12.6], material: tyre }
+  - { shape: cylinder, axis: w, from: [23.5, 0, 2.4], to: [26.5, 3, 4.4], material: tyre }
+  - { shape: cylinder, axis: w, from: [23.5, 0, 10.6], to: [26.5, 3, 12.6], material: tyre }

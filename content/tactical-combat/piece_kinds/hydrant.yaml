@@ -1,0 +1,10 @@
+id: hydrant
+type: PieceKind
+name: Hydrant
+stands_on: tiles
+sight: open
+shelters: false
+parts:
+  - { shape: cylinder, axis: y, from: [5, 0, 5], to: [10, 8, 10], material: hydrant_red }
+  - { shape: ellipsoid, from: [5.4, 6.4, 5.4], to: [9.6, 10, 9.6], material: steel } # its cap
+  - { shape: cylinder, axis: l, from: [3.4, 3.6, 6.3], to: [11.6, 6, 8.7], material: hydrant_red } # its two outlets

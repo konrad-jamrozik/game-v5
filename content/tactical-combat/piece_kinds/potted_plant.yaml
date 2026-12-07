@@ -1,0 +1,9 @@
+id: potted_plant
+type: PieceKind
+name: Potted plant
+stands_on: tiles
+sight: open
+shelters: false
+parts:
+  - { shape: cylinder, axis: y, from: [4.5, 0, 4.5], to: [10.5, 5, 10.5], material: terracotta }
+  - { shape: ellipsoid, from: [1.5, 4, 1.5], to: [13.5, 19, 13.5], material: leaves }

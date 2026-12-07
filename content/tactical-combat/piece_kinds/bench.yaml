@@ -1,0 +1,17 @@
+id: bench
+type: PieceKind
+name: Bench
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: false
+parts: # its back stands along its north side
+  - { shape: box, from: [3, 0, 2.2], to: [4.8, 12, 4.2], material: dark_steel } # its legs, which hold the back
+  - { shape: box, from: [25.2, 0, 2.2], to: [27, 12, 4.2], material: dark_steel }
+  - { shape: box, from: [3, 0, 9], to: [4.8, 4.8, 10.8], material: dark_steel }
+  - { shape: box, from: [25.2, 0, 9], to: [27, 4.8, 10.8], material: dark_steel }
+  - { shape: box, from: [3, 3.6, 4.2], to: [4.8, 4.8, 9], material: dark_steel }
+  - { shape: box, from: [25.2, 3.6, 4.2], to: [27, 4.8, 9], material: dark_steel }
+  - { shape: box, from: [2, 4.8, 3.8], to: [28, 6, 11.2], material: light_wood } # the seat
+  - { shape: box, from: [2, 7.2, 1.8], to: [28, 9.4, 3.4], material: light_wood } # the two boards of the back
+  - { shape: box, from: [2, 10.2, 1.8], to: [28, 12.4, 3.4], material: light_wood }

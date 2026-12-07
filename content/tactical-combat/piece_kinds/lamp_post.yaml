@@ -1,0 +1,12 @@
+id: lamp_post
+type: PieceKind
+name: Lamp post
+stands_on: tiles
+sight: open
+shelters: false
+parts: # its arm points east
+  - { shape: box, from: [4, 0, 4], to: [11, 3, 11], material: concrete }
+  - { shape: cylinder, axis: y, from: [6.4, 3, 6.4], to: [8.6, 74, 8.6], material: dark_steel }
+  - { shape: box, from: [7.5, 72.4, 6.6], to: [26, 73.8, 8.4], material: dark_steel } # the arm
+  - { shape: box, from: [17, 70.6, 4.4], to: [28, 73, 10.6], material: dark_steel }
+  - { shape: box, from: [18, 70, 5.4], to: [27, 70.6, 9.6], material: lamp_glow }

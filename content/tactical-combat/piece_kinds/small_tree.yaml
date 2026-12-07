@@ -1,0 +1,11 @@
+id: small_tree
+type: PieceKind
+name: Small tree
+stands_on: tiles
+sight: blocked
+shelters: false
+parts: # its crown reaches over the Tiles around it, above the top of a Wall, and stops no shot; its trunk, the last part, stops one also within the crown
+  - { shape: ellipsoid, from: [-7, 38, -7], to: [22, 64, 22], material: leaves }
+  - { shape: ellipsoid, from: [-11, 40, 2], to: [6, 56, 19], material: leaves }
+  - { shape: ellipsoid, from: [8, 41, -10], to: [25, 57, 7], material: leaves }
+  - { shape: cylinder, axis: y, from: [5.5, 0, 5.5], to: [9.5, 46, 9.5], taper: [0.75, 0.75], material: bark }

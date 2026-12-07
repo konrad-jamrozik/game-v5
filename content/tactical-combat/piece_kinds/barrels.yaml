@@ -1,0 +1,17 @@
+id: barrels
+type: PieceKind
+name: Barrels
+stands_on: tiles
+sight: open
+shelters: true
+parts: # two barrels, 13 Voxels high as a Half-wall is
+  - { shape: cylinder, axis: y, from: [1, 0, 1], to: [8.2, 13, 8.2], material: barrel_red }
+  - { shape: cylinder, axis: y, from: [0.8, 3.6, 0.8], to: [8.4, 4.8, 8.4], material: dark_steel } # its two hoops
+  - { shape: cylinder, axis: y, from: [0.8, 8.1, 0.8], to: [8.4, 9.3, 8.4], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [1.6, 12.6, 1.6], to: [7.6, 13.3, 7.6], material: steel } # its lid
+  - { shape: cylinder, axis: y, from: [6.8, 0, 6.8], to: [14, 13, 14], material: barrel_red }
+  - { shape: cylinder, axis: y, from: [6.6, 3.6, 6.6], to: [14.2, 4.8, 14.2], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [6.6, 8.1, 6.6], to: [14.2, 9.3, 14.2], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [7.4, 12.6, 7.4], to: [13.4, 13.3, 13.4], material: steel }
+variants:
+  - { id: blue, name: Blue, materials: { barrel_red: barrel_blue } }

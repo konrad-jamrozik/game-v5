@@ -1,0 +1,13 @@
+id: tree
+type: PieceKind
+name: Tree
+stands_on: tiles
+sight: blocked
+shelters: false
+parts: # its crown reaches over the Tiles around it, above the top of a Wall, and stops no shot; its trunk, the last part, stops one also within the crown
+  - { shape: ellipsoid, from: [-12, 40, -12], to: [27, 74, 27], material: leaves }
+  - { shape: ellipsoid, from: [-19, 43, -6], to: [5, 65, 18], material: leaves }
+  - { shape: ellipsoid, from: [11, 45, -17], to: [33, 67, 7], material: leaves }
+  - { shape: ellipsoid, from: [8, 42, 10], to: [32, 64, 33], material: leaves }
+  - { shape: ellipsoid, from: [-8, 58, -7], to: [20, 82, 21], material: leaves }
+  - { shape: cylinder, axis: y, from: [4.5, 0, 4.5], to: [10.5, 52, 10.5], taper: [0.7, 0.7], material: bark }

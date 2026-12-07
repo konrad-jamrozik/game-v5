@@ -1,0 +1,83 @@
+id: yard
+type: CombatMap
+name: Yard
+width: 16
+height: 12
+edge_pieces:
+  F: { kind: fence }
+  B: { kind: wall, variant: corrugated }
+  C: { kind: wall_with_window, variant: corrugated }
+  G: { kind: roller_door, variant: corrugated }
+north_edges:
+  - '................'
+  - '..FFFFFFFBBBBF..'
+  - '................'
+  - '................'
+  - '.........BGGB...'
+  - '................'
+  - '................'
+  - '................'
+  - '................'
+  - '................'
+  - '................'
+  - '..FFFFFFFFFFFF..'
+  - '................'
+west_edges:
+  - '.................'
+  - '..F......B...BF..'
+  - '..F......B...CF..'
+  - '..F......B...BF..'
+  - '..F...........F..'
+  - '.................'
+  - '.................'
+  - '..F...........F..'
+  - '..F...........F..'
+  - '..F...........F..'
+  - '..F...........F..'
+  - '.................'
+starting_areas:
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+  - 'AA............EE'
+objects:
+  - { kind: crate_stack, x: 9, y: 1 }
+  - { kind: barrels, x: 12, y: 1, variant: blue }
+  - { kind: container, x: 3, y: 2, variant: green }
+  - { kind: sandbags, x: 4, y: 5 }
+  - { kind: sandbags, x: 5, y: 5 }
+  - { kind: sandbags, x: 6, y: 5 }
+  - { kind: crate, x: 10, y: 6 }
+  - { kind: crate, x: 11, y: 6 }
+  - { kind: crate_stack, x: 12, y: 6 }
+  - { kind: container_stack, x: 3, y: 7 }
+  - { kind: barrels, x: 10, y: 7 }
+  - { kind: barrels, x: 12, y: 7 }
+  - { kind: dumpster, x: 10, y: 9 }
+ground_materials:
+  g: grass
+  v: gravel
+  s: sealed_concrete
+ground:
+  - 'gggggggggggggggg'
+  - 'ggvvvvvvvssssvgg'
+  - 'ggvvvvvvvssssvgg'
+  - 'ggvvvvvvvssssvgg'
+  - 'ggvvvvvvvvvvvvgg'
+  - 'ggvvvvvvvvvvvvgg'
+  - 'ggvvvvvvvvvvvvgg'
+  - 'ggvvvvvvvvvvvvgg'
+  - 'ggvvvvvvvvvvvvgg'
+  - 'ggvvvvvvvvvvvvgg'
+  - 'ggvvvvvvvvvvvvgg'
+  - 'gggggggggggggggg'
+roofs:
+  - { shape: gable, x: 9, y: 1, width: 4, depth: 3, material: roof_corrugated }

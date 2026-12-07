@@ -1,0 +1,12 @@
+id: fence
+type: PieceKind
+name: Fence
+stands_on: edge
+movement: blocked
+sight: open
+shelters: false
+parts:
+  - { shape: box, from: [0, 0, -0.6], to: [15, 28, 0.6], material: wire_mesh } # a shot passes the mesh
+  - { shape: box, from: [-1, 28, -0.6], to: [16, 29.4, 0.6], material: steel } # the rail on its top
+  - { shape: cylinder, axis: y, from: [-1, 0, -1], to: [1, 30, 1], material: dark_steel } # a post at each end
+  - { shape: cylinder, axis: y, from: [14, 0, -1], to: [16, 30, 1], material: dark_steel }

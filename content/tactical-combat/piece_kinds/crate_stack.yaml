@@ -1,0 +1,9 @@
+id: crate_stack
+type: PieceKind
+name: Crate stack
+stands_on: tiles
+sight: blocked
+shelters: true
+parts:
+  - { shape: box, from: [1, 0, 1], to: [14, 14, 14], material: crate_wood }
+  - { shape: box, from: [2, 14, 1], to: [14, 28, 13], material: crate_wood } # the crate on top: higher than a standing body
