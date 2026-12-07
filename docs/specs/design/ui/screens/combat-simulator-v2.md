@@ -45,6 +45,7 @@ The Combat simulator V2 gives the screen to the Map view, under one row of contr
 - **Walls:** a neutral button that turns [cutting walls down](#walls-cut-down) off and on, and that the W key presses. It reads "Show all walls" while walls are cut down, as they are when the screen opens, and "Cut walls" while every wall stands at its full height.
 - **Look:** a neutral button that switches the Map view between its [two looks](#drawing-of-the-pieces), and that the F key presses. It reads "Flat colours" while the look is textured, as it is when the screen opens, and "Textures" while it is flat.
 - **Roofs:** a neutral button that hides and shows the [roofs](#drawing-of-the-pieces), and that the R key presses. It reads "Hide roofs" while roofs are shown, as they are when the screen opens, and "Show roofs" while they are hidden. It is disabled, with a tooltip that says why, while the Map view draws no roof either way: in the flat look, and while walls are cut down.
+- **Grid:** a "Grid" checkbox, on when the screen opens, whose tooltip reads "Show the grid of [Tiles](../../mechanics/tactical-combat.md#combat-map) on the floor". While it is off, the Map view draws no line of the [grid of Tiles](#drawing-of-the-pieces), so that the ground is seen as it looks.
 - **[Screen limit](../visual-design.md#glossary):** the "Min res" checkbox, whose tooltip reads "Limit the screen to the minimal resolution, 1,408 × 784", and which sets the [Screen limit](../visual-design.md#screen-limit), so that the Game designer tries the screen at the size of the [Reference window](../visual-design.md#reference-window) without leaving it.
 - **Reset view:** a neutral button that brings the Map view back to its opening view.
 - **Run controls:** beside the title, shown while the [Combat panel](#combat-panel) shows the fight or its end, so that a fight is run whatever the Combat panel shows:
@@ -67,7 +68,7 @@ Under the row, at the left side of the Map view, stands a legend. Its heading "L
 How the Game designer looks at a fight seldom changes, so the screen opens as it was last left, in every later [Session](../../foundation/core-concepts.md#campaign-and-session). The [Global configuration](../../foundation/configuration.md#global-configuration) setting Combat simulator V2 view options holds what each of these controls was last set to:
 
 - the Combat map shown;
-- whether [walls are cut down](#walls-cut-down), the look of the Map view, whether roofs are shown, and whether the legend is expanded;
+- whether [walls are cut down](#walls-cut-down), the look of the Map view, whether roofs are shown, the Grid checkbox, and whether the legend is expanded;
 - what the Panel button was last set to, and the Speed;
 - the checkbox and the select of the [Tile scores](#tile-scores), and the Orders by pointer checkbox;
 - the Watched Tiles select, the Sight lines checkbox, and the [Aim lines](combat-replay.md#glossary) checkbox of the [Sight part](#sight);
@@ -90,7 +91,7 @@ The Game designer judges a fight by its ground, and reads the ground soonest whe
 - **Textured:** each [Piece](../../mechanics/tactical-combat.md#pieces) is drawn in the shapes of the parts of its [PieceKind](../../mechanics/tactical-combat.md#piecekind), a `box` with flat sides and a `cylinder` and an `ellipsoid` round, so that nothing round is drawn in steps, e.g. the wheel of a car, a barrel, or the crown of a tree. Each part shows the `pattern` of its [PieceMaterial](../../mechanics/tactical-combat.md#piecematerial) in its `color`, e.g. courses of red brick. The ground of each [Tile](../../mechanics/tactical-combat.md#combat-map) shows the PieceMaterial that the `ground` of the [CombatMap](../../mechanics/tactical-combat.md#combatmap) gives it, which blends into the ground beside it, and buildings have roofs.
 - **Flat colours:** each Piece is drawn as the [Voxels](../../mechanics/tactical-combat.md#combat-map) that `getPieceVoxels` returns for its kind, each in the plain `color` of its PieceMaterial, and the ground of a Tile in the plain `color` of its own, with no pattern and no roof. So the Game designer compares what is drawn with what stops a shot.
 
-In both looks the variant of a Piece puts its PieceMaterials in place, a PieceMaterial whose `pattern` is `glass`, `window`, or `wire_mesh` is seen through, bare ground is a plain floor, one sun and the sky light the Combat map, the sun casts soft shadows on the floor, and the floor shows the grid of Tiles as thin lines.
+In both looks the variant of a Piece puts its PieceMaterials in place, a PieceMaterial whose `pattern` is `glass`, `window`, or `wire_mesh` is seen through, bare ground is a plain floor, one sun and the sky light the Combat map, the sun casts soft shadows on the floor, and the floor shows the grid of Tiles as thin lines while the [Grid](#layout) checkbox is on.
 
 | What | Drawn as |
 | --- | --- |
