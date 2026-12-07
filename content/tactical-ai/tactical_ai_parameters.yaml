@@ -26,3 +26,4 @@ focus_bonus: 15 # percent by which a target that another Combatant of its side h
 friendly_fire_weight: 1 # how much the chance of a shot to hit one of its own side weighs against its Hit chance
 cautious_reach: 2 # a Path of at most this many Steps is made in Cautious steps, with the weapon raised
 body_offence_share: 0.7 # a Combatant stays Kneeling, and without a Lean, while that deals at least this share of the most it could deal on the Tile
+expected_burns: 3 # how many burns a decision counts for an opponent that the flames of an Explosive would catch

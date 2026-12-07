@@ -317,11 +317,12 @@ A decision first settles where the Combatant should be, and then what it does th
 - **The Tile it stands on, with an [Explosive](tactical-combat.md#blasts):** a Combatant that carries an Explosive also weighs sending it, as one more way to deal damage, in the measure of a shot value. It weighs each Explosive it carries whose `delivery` is not `set`, at the Tile of each opponent for which the rules would let the Release start once the Combatant has turned toward that Tile and lowered its weapon. The decision gives the [Bomb](tactical-combat.md#play) with the greatest Blast value, where that is above 0 and greater than every shot value:
 
   ```text
-  Blast value = Σ over each opponent of (damage outcome) × 10 / time
+  Blast value = Σ over each opponent of (damage outcome + burns) × 10 / time
+  burns       = expected_burns × burn_damage for an opponent on a Tile that the Blast would set burning, and 0 for any other
   time        = lower + release_time + time from the Release to the Blast + raise
   ```
 
-  The damage outcomes are those of the Blast, were the Release to take effect in this Tick and the Explosive to burst in it, with every Combatant as it stands. The `lower` and the `raise` are those of the Weapon handling of the Combatant, so the time is what the Bomb takes from its shooting. Two things keep a side from wasting Explosives and from harming itself. An opponent the middle of whose body lies within the `blast_radius` of an Explosive under way, from its [Blast point](tactical-combat.md#blasts), counts for nothing. And a Bomb whose Blast would harm the Combatant or one of the others of its side is not weighed.
+  The damage outcomes are those of the Blast, were the Release to take effect in this Tick and the Explosive to burst in it, with every Combatant as it stands. The burns are what its flames add: an opponent that they catch gets out of them, and takes a few burns on its way. The `lower` and the `raise` are those of the Weapon handling of the Combatant, so the time is what the Bomb takes from its shooting. Two things keep a side from wasting Explosives and from harming itself. An opponent counts for nothing while the middle of its body lies within the `blast_radius` of an Explosive under way, from its [Blast point](tactical-combat.md#blasts), or of the Explosive of a Bomb that one of the others of its side has, from the middle of the Tile that Bomb names. And a Bomb whose Blast would harm the Combatant or one of the others of its side, or set burning a Tile on which one of them stands, is not weighed.
 
 - **The Tile it stands on, without a target:** where no shot value and no Blast value is above 0, the decision gives a Face that names Kneeling, the Facing nearest to the direction from its Tile to the Tile of the opponent at the least distance, and the Lean with which it watches round a corner: the Lean toward the Tile to which the first Step of the [way](#pull) from its Tile to the Tile of that opponent goes, where the Tile has that [Lean past a corner](#body-on-a-tile), and none otherwise. A Combatant that is so already, with a raised weapon, is given no Tactical order, and waits.
 
@@ -373,6 +374,7 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 | `friendly_fire_weight` | How much the chance that a shot hits one of the others of its side weighs against its Hit chance, at least 0. | [Tactical order of a decision](#tactical-order-of-a-decision) |
 | `cautious_reach` | The most Steps of a Path that a Combatant makes as Cautious steps: a whole number of at least 0. | [Step type of a Go to](#step-type-of-a-go-to) |
 | `body_offence_share` | The share of the greatest Offence among the bodies of a Tile that a body earlier in their order must reach to be taken, from 0 to 1. | [Body on a Tile](#body-on-a-tile) |
+| `expected_burns` | How many burns a Blast value counts for an opponent that the flames of the Blast would catch: a whole number from 0 to 20. | [Tactical order of a decision](#tactical-order-of-a-decision) |
 
 # Tactical AI in the Session API
 

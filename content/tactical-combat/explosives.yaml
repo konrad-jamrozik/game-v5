@@ -2,7 +2,7 @@ id: frag_grenade
 type: Explosive
 name: Frag grenade
 delivery: thrown
-range: 10 # the greatest distance, in Tiles, of the Tile it is thrown to
+range: 15 # the greatest distance, in Tiles, of the Tile it is thrown to
 release_time: 50 # every time is in Ticks, of which a Time Unit has 10
 flight_time: 8 # for each Tile of the distance it flies
 fuse: 60 # it lands, hops once, and bursts
@@ -15,7 +15,7 @@ id: incendiary_grenade
 type: Explosive
 name: Incendiary grenade
 delivery: thrown
-range: 10
+range: 15
 release_time: 50
 flight_time: 8
 fuse: 0 # it bursts as it lands
