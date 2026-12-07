@@ -1,6 +1,6 @@
-id: yard
+id: goods_yard
 type: CombatMap
-name: Yard
+name: Goods yard
 width: 16
 height: 12
 edge_pieces:
