@@ -3,7 +3,9 @@ type: TacticalAiParameters
 reaction_delay: 20 # from something happening to the decision it brings; every time is in Ticks, of which a Time Unit has 10
 unseen_reaction_delay: 80 # and when the opponent that brought it stands outside the Field of view of the Combatant
 rethink_time: 200 # the longest a Combatant goes without deciding again
+decision_interval: 2 # the least time from one decision of a side to its next, so that a side thinks for one Combatant at a time
 reach_time: 600 # how long a Path to a Candidate Tile may take
+fine_reach_time: 240 # beyond this time of the Path, only one Tile in four is weighed, besides Sheltered Tiles and the Tile of its Go to: 6 straight Steps
 hold_radius: 3 # how far, in Tiles, a Holding Combatant goes from where it came to have that Task
 bounding_overwatch_distance: 25 # a side starts Bounding overwatch once one of its Combatants is this near an opponent, in Tiles
 bound_reach: 320 # how far one move of a Bound may go, as the way from where the Combatant stood when the Bound started: 8 straight Steps
