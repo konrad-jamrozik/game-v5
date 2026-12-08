@@ -42,7 +42,7 @@ The Shooting panel has three tabs, Shot, Charts, and Values. The Sights view and
 
 # Ground
 
-The ground is a [Combat map](../../mechanics/tactical-combat.md#combat-map) of 54 columns and 54 rows of bare floor that the screen builds and that is not content. It is drawn as a floor and nothing more: the Map view and the Sights view draw no [Starting area](../../mechanics/tactical-combat.md#combat-map) on it. The target opens on the [Tile](../../mechanics/tactical-combat.md#combat-map) with 3 Tiles between it and the north rim and 3 between it and the west rim, facing south-east, so that the shooter stands anywhere to its east or south: 50 Tiles in front of it, 50 Tiles to its side, and anywhere between. The Starting area of the [Enemies' side](../../mechanics/combat.md#combatant-condition-in-a-combat) is the 9 Tiles of the 3 columns and 3 rows around the target's Tile, moved inward where the rim cuts them, and every other Tile is that of the Agents' side, so that the ground moves with the target.
+The ground is a [Combat map](../../mechanics/tactical-combat.md#combat-map) of 54 columns and 54 rows of bare floor that the screen builds and that is not content. It is drawn as a floor and nothing more: the Map view and the Sights view draw no [Starting area](../../mechanics/tactical-combat.md#combat-map) on it. The target opens on the [Tile](../../mechanics/tactical-combat.md#combat-map) with 3 Tiles between it and the north rim and 3 between it and the west rim, so that the shooter stands anywhere to its east or south: 50 Tiles in front of it, 50 Tiles to its side, and anywhere between. The Starting area of the [Enemies' side](../../mechanics/combat.md#combatant-condition-in-a-combat) is the 9 Tiles of the 3 columns and 3 rows around the target's Tile, moved inward where the rim cuts them, and every other Tile is that of the Agents' side, so that the ground moves with the target.
 
 Controls of the Shot tab put [Pieces](../../mechanics/tactical-combat.md#pieces) round the target, and the screen builds the Combat map again and places both [Combatants](../../mechanics/domain-model.md#combat) again after each change. A Piece that would stand past the rim is left out.
 
@@ -81,7 +81,7 @@ A Spread read at one instant says nothing of how long it takes to reach it, so t
 
 - **Time bar:** a bar of the Volley's time, in parts for its Raise, its Aim, its Fires, and its [Recover](../../mechanics/tactical-combat.md#shots), each with its length in [Time Units](../../mechanics/tactical-combat.md#play), and a mark at the time shown, which a drag along the bar moves.
 - **Views:** at each time, the Aim lines, the circles of the Sights view, and the readout show the Spread of that time, and the shooter's figure is drawn as a Tactical combat draws it at that time: raising, aiming, firing with its flash, and recovering. A Fire is heard as a Tactical combat's is.
-- **End:** at the end of the Volley the playback stops at its last time, and the views show again the Spread of the first Fire once any control changes or "Play Volley" is pressed again.
+- **End:** at the end of the Volley the playback stops at its last time, and the views show again the Spread of the first Fire once a control of the shot changes; "Play Volley" then plays the Volley again from its start.
 
 # Charts
 
