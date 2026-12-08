@@ -28,7 +28,7 @@ spacing_penalty: 0.4 # for another Combatant of its side beside a Candidate Tile
 spacing_distance: 6 # beyond this distance, in Tiles, another Combatant of its side takes nothing
 shelter_bonus: 1 # what a Sheltered Tile gains: far more than the commitment_margin and the Travel of a few Steps
 shelter_reach: 200 # how long a Path to cover a Combatant that keeps its Tile may take: 5 straight Steps
-shelter_field_of_fire: 0.25 # a Tile is a Sheltered Tile only where a Combatant on it sees at least this share of its Approach Tiles
+shelter_field_of_fire: 0.1 # a Tile is a Sheltered Tile only where a Combatant on it sees at least this share of its Approach Tiles
 approach_distance: 8 # how far, in Tiles, the Approach Tiles of a Tile lie from it at most
 field_of_fire_weight: 0.6 # what seeing every Approach Tile of a Candidate Tile adds to its Tile score
 foresight_distance: 3 # how many Tiles nearer an opponent may come before the Exposure counts what it would deal from there
