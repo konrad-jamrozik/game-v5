@@ -14,9 +14,9 @@ In a [Tactical combat](tactical-combat.md#combat-map) every Combatant acts at th
 
 One number carries every decision. The Tile score says, for a Tile a Combatant could stand on, what it would deal from there, less what it would take there and what getting there costs.
 
-Combatants that each decide alone do not fight as one, so each side has a Tactician. It divides the side into small Fire teams that keep around their Team leaders, and half of them make a Bound from cover to cover while the other half is Overwatching. It also picks the Pathfinder, whose way the whole side takes.
+Combatants that each decide alone do not fight as one, so each side has a Tactician. It divides the side into small Fire teams around their Team leaders, and half of them make a Bound from cover to cover while the other half is Overwatching. It picks the Pathfinder, whose way the side takes, and sends Fire teams round when Bounds stall.
 
-A Combatant thinks seldom and reacts often: a decision, which takes much work, is made now and then, and between decisions Reflexes keep it shooting at the nearest opponent.
+A Combatant thinks seldom and reacts often: a decision, which takes much work, comes now and then, and meanwhile Reflexes keep it shooting at the nearest opponent.
 
 The Tactical AI chooses only among what [Tactical Combat](tactical-combat.md) lets a Combatant do, and the state it reads hides nothing.
 
@@ -29,14 +29,16 @@ Who decides for a [Combatant](domain-model.md#combat), and what steers the decis
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
 | Tactical AI | What gives the Combatants of a [Tactical combat](tactical-combat.md#combat-map) their [Tactical orders](tactical-combat.md#play) where no [Tactical input](tactical-combat.md#play) does. | Bot; computer player; enemy AI |
-| Stance | What one Combatant is commanded to do: Advance, Hold position, or Fall back. | Posture; behaviour; aggression |
+| Stance | What one Combatant is commanded to do: Advance, Flank, Hold position, or Fall back. | Posture; behaviour; aggression |
 | Advance | The Stance that sends a Combatant toward the Combatants of the other side. | Push forward; attack, naming a Stance |
+| Flank | The Stance that sends a Combatant round the side of the opponents, to where their cover does not shelter them. | Outflank; envelop |
 | Hold position | The Stance that keeps a Combatant near the [Tile](tactical-combat.md#combat-map) on which it took the Stance. | Defend; stay |
 | Fall back | The Stance that sends a Combatant toward the [Starting area](tactical-combat.md#combat-map) of its side. | Withdraw; retreat, naming a Stance |
-| Task | What a Combatant does right now to carry out its Stance: Advancing, Bounding, Overwatching, Holding, or Falling back. | Role, naming a Task; activity, naming a Task |
+| Task | What a Combatant does right now to carry out its Stance: Advancing, Bounding, Overwatching, Flanking, Holding, or Falling back. | Role, naming a Task; activity, naming a Task |
 | Advancing | The Task of a Combatant with the Stance Advance while its side is not yet in Bounding overwatch, when all such Combatants of the side move at once. | Moving, naming a Task |
 | Bounding | The Task of a Combatant with the Stance Advance whose Fire team is among those that make the Bound. | Rushing; leapfrogging, naming a Task |
-| Overwatching | The Task of a Combatant with the Stance Advance that keeps its Tile, with its weapon raised, while the other half of the Fire teams of its side makes its Bound. | Covering, naming a Task; supporting |
+| Overwatching | The Task of a Combatant with the Stance Advance that keeps its Tile, with its weapon raised, while the other half of the Fire teams of its side makes its Bound or is Flanking. | Covering, naming a Task; supporting |
+| Flanking | The Task of a Combatant that goes round the side of the opponents toward the Flank Tile of its side. | Outflanking; enveloping, naming a Task |
 | Holding | The Task of a Combatant that stays near the Tile on which it came to have that Task. | Defending; staying |
 | Falling back | The Task of a Combatant that goes toward the Starting area of its side. | Withdrawing; retreating, naming a Task |
 | Candidate Tile | A Tile that a Combatant weighs standing on when the Tactical AI decides for it. | Option, naming a Tile |
@@ -48,11 +50,15 @@ What makes the Combatants of one side fight together.
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Tactician | What settles, for one side of a Tactical combat, how its Combatants go forward together: who makes the Bound, who is Overwatching meanwhile, and by which way. | Commander, naming the Tactician; squad leader |
+| Tactician | What settles, for one side of a Tactical combat, how its Combatants go forward together: who makes the Bound, who is Flanking, who is Overwatching meanwhile, by which way, and how many [Explosives](tactical-combat.md#blasts) the Tactical AI may send. | Commander, naming the Tactician; squad leader |
 | Fire team | One of the small groups, of at most `fire_team_size` Combatants, into which a Tactician divides the Combatants of its side. | Element; squad, naming a Fire team |
 | Team leader | The first Combatant of a Fire team, in the order of its side, that is [Able to fight](combat.md#combatant-condition-in-a-combat): the others of the Fire team stand near the Tile it takes. | Team lead; point, naming a Team leader |
 | Bounding overwatch | The way a side goes forward once it is near the other side: one half of its Fire teams makes a Bound while the other half is Overwatching, and the two halves swap after every Bound. | Leapfrogging, naming Bounding overwatch; fire and movement |
 | Bound | One turn of one half of the Fire teams of a side in Bounding overwatch, in which each of its Bounding Combatants makes one move to a Tile, in cover where it can, and raises its weapon there. | Leap; rush, naming a Bound |
+| Pinned | Of a side in Bounding overwatch: that its last few Bounds brought it no nearer to the opponents. | Stuck; suppressed |
+| Flanking Fire team | A Fire team that the Tactician sends round the side of the opponents while the other half of the Fire teams is Overwatching. | Flank team; manoeuvre element |
+| Flank Tile | The Tile that the Flanking Combatants of a side go toward: one from which they would see an opponent in range whose cover does not shelter it against them, off to the side of where the rest of their side stands. | Flank point; Flank position |
+| Explosive token | One of the few that a side holds, each of which lets the Tactical AI give one Tactical order that sends an Explosive; one that is spent comes back a while later. | Explosive charge, naming an Explosive token |
 | Pathfinder | The Combatant of a side by whose way forward every Advancing, Bounding, and Overwatching Combatant of that side is drawn. | Lead, naming the Pathfinder; leader, naming the Pathfinder; point man |
 | Sheltered Tile | A Tile on which a Combatant has cover against every opponent that would see it there, and against the nearest one, and from which it sees enough of the ground the opponents would come over. | Safe Tile; covered Tile |
 
@@ -85,10 +91,10 @@ The Tactical AI and whoever plays a [Tactical combat](tactical-combat.md#combat-
 
 Two Tactical inputs steer the Tactical AI, and both are made only in the fight:
 
-- **Set Stance:** gives one Combatant, or every Combatant of one side, one of the three Stances, or leaves its Stance to the Tactical AI.
+- **Set Stance:** gives one Combatant, or every Combatant of one side, one of the four Stances, or leaves its Stance to the Tactical AI.
 - **Set Tactical AI:** turns the Tactical AI of one side off or on. Turning it off takes from each Combatant of the side the Tactical order that the Tactical AI gave it.
 
-The state of a Tactical combat also holds whether the Tactical AI of each side is on and whether the Tactical AI may still [start a retreat](#retreat-of-the-agents-side). For each side it also holds what its [Tactician](#tactician-of-a-side) has settled: its Pathfinder, and, once the side is in Bounding overwatch, which half of its Fire teams makes the Bound and when that Bound started. For each Combatant it also holds its Stance, whether a Set Stance input gave it, its Task, the Tile on which it came to have that Task, its Fire team, whether it has not made its move of the Bound and the Tile on which it stood when that Bound started, the Tile that its last [Step](tactical-combat.md#position-and-sight) left and when that Step took effect, whether an Order input gave it its Tactical order, and when it next decides. Its [Tactical log](tactical-combat.md#play) also holds, each with its time, every change of the Task of a Combatant to or from Falling back that no Set Stance input made, and the retreat that the Tactical AI started.
+The state of a Tactical combat also holds whether the Tactical AI of each side is on and whether the Tactical AI may still [start a retreat](#retreat-of-the-agents-side). For each side it also holds what its [Tactician](#tactician-of-a-side) has settled: its Pathfinder, and, once the side is in Bounding overwatch, which half of its Fire teams makes the Bound and when that Bound started, the mean distance to the nearest opponent at the end of each of its last `pinned_bounds` Bounds, its Flanking Fire teams, the opponent it flanks, its Flank Tile and when it picked it, and its Explosive tokens, with when each that was spent comes back. For each Combatant it also holds its Stance, whether a Set Stance input gave it, its Task, the Tile on which it came to have that Task, its Fire team, whether it has not made its move of the Bound and the Tile on which it stood when that Bound started, the Tile that its last [Step](tactical-combat.md#position-and-sight) left and when that Step took effect, whether an Order input gave it its Tactical order, and when it next decides. Its [Tactical log](tactical-combat.md#play) also holds, each with its time, every change of the Task of a Combatant to or from Falling back that no Set Stance input made, and the retreat that the Tactical AI started.
 
 In these rules the opponents of a Combatant are the Combatants of the other side that are Able to fight, and the others of its side are the Combatants of its own side, apart from itself, that are Able to fight. Every [Path](tactical-combat.md#position-and-sight) and every way of these rules is measured in [Standard steps](tactical-combat.md#position-and-sight), whichever [Step type](#step-type-of-a-go-to) a Combatant then goes by.
 
@@ -104,9 +110,10 @@ Each Combatant also has one Task, by the first of these that holds:
 
 1. **Falling back:** its Stance is Fall back, or no Set Stance input gave it its Stance and its [current health](agents-spec.md#combatant-attributes) is at most `fall_back_health_fraction` × its [effective max health](agents-spec.md#combatant-attributes). So a wounded Combatant draws back by itself, and a Stance that was set keeps it in the fight.
 2. **Holding:** its Stance is Hold position.
-3. **Overwatching:** its side is in [Bounding overwatch](#bounding-overwatch) and its Fire team is not among those that make the Bound.
-4. **Bounding:** its side is in Bounding overwatch.
-5. **Advancing:** every other Combatant.
+3. **Flanking:** its side has a Flank Tile, and its Stance is Flank, or its Stance is Advance and its Fire team is a Flanking Fire team.
+4. **Overwatching:** its side is in [Bounding overwatch](#bounding-overwatch) and its Fire team is not among those that make the Bound.
+5. **Bounding:** its side is in Bounding overwatch.
+6. **Advancing:** every other Combatant.
 
 The Task of a Combatant decides three things:
 
@@ -115,12 +122,13 @@ The Task of a Combatant decides three things:
 | Advancing | Every Tile it reaches | Toward where it would see an opponent in range | `advance_caution` |
 | Bounding | Those of its move of the Bound, and once it has made that move the Tile it stands on and cover within reach | Toward where it would see an opponent in range | `advance_caution` |
 | Overwatching | The Tile it stands on and cover within reach | Toward where it would see an opponent in range | `advance_caution` |
+| Flanking | Every Tile it reaches | Toward the Flank Tile of its side | `advance_caution` |
 | Holding | Those near where it came to have the Task | None | `hold_position_caution` |
 | Falling back | Those that take it nearer to the Starting area of its side | Toward the Starting area of its side | `fall_back_caution` |
 
 # Tactician of a side
 
-A side fights as one only when something settles who goes with whom, by which way, and whose Bound it is. The Tactician of a side settles these three and nothing else: it gives no Tactical order, and what it settles only changes which of the Tasks Advancing, Bounding, and Overwatching a Combatant has, which Candidate Tiles it has, and where it is drawn. It acts while the Tactical AI of its side is on, at Begin, after every [Tick](tactical-combat.md#play), and after every Tactical input made in the fight, each time by the state as it then stands.
+A side fights as one only when something settles who goes with whom, by which way, whose Bound it is, and who goes round. The Tactician of a side settles these, and how many Explosives the Tactical AI may send, and nothing else: it gives no Tactical order, and what it settles only changes which of the Tasks Advancing, Bounding, Overwatching, and Flanking a Combatant has, which Candidate Tiles it has, where it is drawn, and whether the Tactical AI may send an Explosive. It acts while the Tactical AI of its side is on, at Begin, after every [Tick](tactical-combat.md#play), and after every Tactical input made in the fight, each time by the state as it then stands.
 
 ## Fire teams
 
@@ -144,6 +152,25 @@ While a side is in Bounding overwatch, one half of its Fire teams makes a Bound 
 - **End of a Bound:** the Bound ends, and the other half starts its Bound, so that the halves swap Tasks, after the first Tick after which both of these hold: `bound_pause` has passed since the Bound started, and, of the Bounding Combatants for which the Tactical AI decides, each has made its move of the Bound and has its weapon raised. While no Combatant of the other half is Able to fight, the same half starts its next Bound instead.
 
 E.g., with a `bound_pause` of 100, a side of 4 has 2 Fire teams of 2, and its odd Fire team starts its Bound at the time 400. Its two Combatants reach their Tiles at 523 and at 610 and have their weapons raised at 551 and at 642, so the Bound ends at 642 and the even Fire team starts its Bound: its Combatants are now Bounding, and the first two are Overwatching.
+
+## Flanking
+
+A side that only goes straight at the other side stops at the cover that faces it, so when its Bounds no longer gain ground, half of its Fire teams go round while the other half keeps the opponents under fire from where it stands.
+
+- **Pinned:** at the end of each of its Bounds the Tactician takes the mean, over the Bounding and the Overwatching Combatants of its side, of the distance from each to its nearest opponent. A side is Pinned at the end of a Bound when that mean is greater than the one at the end of the Bound `pinned_bounds` Bounds before less `pinned_gain`, counting only Bounds since its Flanking Fire teams last ceased to be.
+- **Flanking Fire teams:** when a side is Pinned and each half of its Fire teams has a Combatant Able to fight, the Fire teams of the half that would make the next Bound become its Flanking Fire teams, where the Tactician finds a Flank Tile for them. While a side has Flanking Fire teams, no Fire team of it makes a Bound, so every other Combatant of it with the Stance Advance is Overwatching.
+- **Flank Tile:** the flanked opponent is the opponent nearest to the Team leader of the first Flanking Fire team. A Tile is a Flank Tile where a Combatant on it would see that opponent in range, i.e. the Tile would have the Tile of that opponent in sight and lies at a distance of at most the `range` of the [Weapon handling](tactical-combat.md#shots) of that Team leader from it, where the Tile of that opponent does not [shelter](#sheltered-tiles) it against a Combatant on the Tile, and where the angle at the Tile of that opponent between the direction to the Tile and the direction to the nearest Overwatching Combatant of the side is at least `flank_angle`. The Tactician picks the one at the least way from the Tile of that Team leader, of several at that way the northernmost, and of those the westernmost. Where no Flank Tile exists, the side has no Flanking Fire teams, and is Pinned again only `pinned_bounds` Bounds later.
+- **End:** the Flanking Fire teams cease to be, and the side has no Flank Tile, after the first Tick after which one of these holds: a Flanking Combatant of them stands on the Flank Tile; the flanked opponent is no longer Able to fight; `flank_time` has passed since the Tactician picked the Flank Tile; or no Combatant of them is Flanking. Then the other half starts its Bound, and the half that was Flanking is Overwatching from where it stands, so that it keeps the opponents under fire from their side while the other half comes on.
+
+A Combatant with the Stance Flank goes round by itself, as a Flanking Fire team does. While such a Combatant is Able to fight and its side has no Flank Tile, the Tactician picks one for it as for the Team leader of a Flanking Fire team, with the first such Combatant in the order of its side in place of that Team leader, and with the nearest of the others of its side that has no Stance Flank in place of the nearest Overwatching Combatant, or, where there is none, the Tile on which the first such Combatant stands. That Flank Tile ceases to be by the same rules, and the Tactician picks the next one at once.
+
+E.g., a side of 8 in 2 Fire teams with a `pinned_bounds` of 4 and a `pinned_gain` of 1 has a mean distance to the nearest opponent of 9.5 at the end of one Bound and of 9.0 at the end of the fourth Bound after it, so it is Pinned. Its odd Fire team would make the next Bound, so it becomes the Flanking Fire team. The flanked opponent kneels behind a Half-wall that faces the even Fire team, and with a `flank_angle` of 60 the Flank Tile lies at least 60° round from the even Fire team, where the Half-wall no longer shelters that opponent. The odd Fire team goes there while the even Fire team is Overwatching.
+
+## Explosive tokens
+
+A side that sends all its Explosives at once has none left when they would count, so the Tactician spreads them over the fight. At Begin a side holds as many Explosive tokens as the most of `least_explosive_tokens` and its Combatants divided by `combatants_per_explosive_token` and rounded up. Each Tactical order that sends an Explosive and that the Tactical AI gives, by a decision or by a Reflex, spends one, and the Tactical AI gives none while the side holds no Explosive token. An Explosive token that was spent comes back `explosive_token_time` after the [Release](tactical-combat.md#blasts) takes effect, or at once where the Tactical order ends or fails before the Release takes effect. A Tactical order that an Order input gives spends no Explosive token, and needs none.
+
+E.g., with a `least_explosive_tokens` of 2, a `combatants_per_explosive_token` of 8, and an `explosive_token_time` of 3000, a side of 6 holds 2 Explosive tokens, a side of 30 holds 4, and a side of 99 holds 13. A side of 30 that sends 4 Explosives within a few Time Units sends its next one no sooner than 300 Time Units after the first of them was released.
 
 ## Sheltered Tiles
 
@@ -306,6 +333,7 @@ Pull = Round down to hundredths(pull_weight × (way left from the Tile it stands
 The way between two Tiles is the least time of a sequence of Steps from one to the other that would be allowed if no Combatant stood on the [Combat map](tactical-combat.md#combat-map), so that a Combatant in the way changes no Pull, and the way from a Tile to itself is 0. A way is in Ticks, and `pull_weight` is for a Time Unit, hence the 10. The way left from a Tile follows from the Task:
 
 - **Advancing, Bounding, and Overwatching:** 0 from a Tile from which the Combatant would see an opponent in range, i.e. one that would have the Tile of an opponent in sight and lies at a distance of at most the `range` of the Weapon handling of the Combatant from it. From every other Tile it is the way from that Tile to one such Tile, the same for all of them: the one at the least way from the Tile on which the [Pathfinder](#pathfinder) of its side stands, and of several at that way the northernmost, and of those the westernmost. So every Combatant of a side is drawn the way its Pathfinder would go, round a [Wall](tactical-combat.md#pieces) that hides an opponent, and no closer than it must come. A Combatant whose side has no Pathfinder takes the Tile it stands on in place of that of the Pathfinder.
+- **Flanking:** the way from the Tile to the [Flank Tile](#flanking) of its side.
 - **Falling back:** the least way from the Tile to a Tile of the Starting area of its side.
 - **Holding:** 0.
 
@@ -357,15 +385,16 @@ A decision first settles where the Combatant should be, and then what it does th
 
   The time is that of the [Damage rate](#damage-rate) of the Shot type. The hit chance is the Hit chance of the Fire, were its Aim to start in this Tick at a target that makes no Step, with every Combatant as it is: the weapon settled as it is, the Unsteadiness the Combatant has, and the bodies of the other Combatants in the way. The own side chance is the [Probability](../foundation/numbers.md#glossary) that the shot hits one of the others of its side, in thousandths as a Hit chance is, so that a Combatant shoots past the others of its side only where the target is worth it. The shot value of a target that the Shoot of one of the others of its side names counts `focus_bonus` percent more, so that a side brings its opponents down one at a time.
 
-- **The Tile it stands on, with an [Explosive](tactical-combat.md#blasts):** a Combatant that carries an Explosive also weighs sending it, as one more way to deal damage, in the measure of a shot value. It weighs each Explosive it carries whose `delivery` is not `set`, at the Tile of each opponent and at each Tile beside it, for which the rules would let the Release start once the Combatant has turned toward that Tile and lowered its weapon, so that an Explosive lands beside an opponent whose own Tile it cannot reach, e.g. behind the Half-wall it kneels at. The decision gives the [Bomb](tactical-combat.md#play) with the greatest Blast value, where that is above 0 and greater than every shot value:
+- **The Tile it stands on, with an [Explosive](tactical-combat.md#blasts):** a Combatant that carries an Explosive also weighs sending it, as one more way to deal damage, in the measure of a shot value. While its side holds an [Explosive token](#explosive-tokens), it weighs each Explosive it carries whose `delivery` is not `set`, at the Tile of each opponent and at each Tile beside it, for which the rules would let the Release start once the Combatant has turned toward that Tile and lowered its weapon, so that an Explosive lands beside an opponent whose own Tile it cannot reach, e.g. behind the Half-wall it kneels at. The decision gives the [Bomb](tactical-combat.md#play) with the greatest Blast value, where that is above 0 and greater than every shot value:
 
   ```text
-  Blast value = Σ over each opponent of (damage outcome + burns) × 10 / time
+  Blast value = Σ over each opponent of (damage outcome + burns + cover) × 10 / time
   burns       = expected_burns × burn_damage for an opponent on a Tile that the Blast would set burning, and 0 for any other
+  cover       = cover_value for an opponent whose Tile shelters it against the Combatant and would shelter it no more once the Blast breaks what it breaks, and 0 for any other
   time        = lower + release_time + raise
   ```
 
-  The damage outcomes are those of the Blast, were the Release to take effect in this Tick and the Explosive to burst in it, with every Combatant as it stands. The burns are what its flames add: an opponent that they catch gets out of them, and takes a few burns on its way. The `lower` and the `raise` are those of the Weapon handling of the Combatant, so the time is only what the Bomb takes from its shooting: the Combatant shoots again while the Explosive flies and its fuse burns, so those count for nothing. Two things keep a side from wasting Explosives and from harming itself. An opponent counts for nothing while the middle of its body lies within the `blast_radius` of an Explosive under way, from its [Blast point](tactical-combat.md#blasts), or of the Explosive of a Bomb that one of the others of its side has, from the middle of the Tile that Bomb names. And a Bomb whose Blast would harm the Combatant or one of the others of its side, or set burning a Tile on which one of them stands, is not weighed.
+  The damage outcomes are those of the Blast, were the Release to take effect in this Tick and the Explosive to burst in it, with every Combatant as it stands. The burns are what its flames add: an opponent that they catch gets out of them, and takes a few burns on its way. The cover is what the Blast opens: an opponent whose cover it brings down can be shot at once it has burst, and which Tile shelters whom follows [Sheltered Tiles](#sheltered-tiles). The `lower` and the `raise` are those of the Weapon handling of the Combatant, so the time is only what the Bomb takes from its shooting: the Combatant shoots again while the Explosive flies and its fuse burns, so those count for nothing. Two things keep a side from wasting Explosives and from harming itself. An opponent counts for nothing while the middle of its body lies within the `blast_radius` of an Explosive under way, from its [Blast point](tactical-combat.md#blasts), or of the Explosive of a Bomb that one of the others of its side has, from the middle of the Tile that Bomb names. And a Bomb whose Blast would harm the Combatant or one of the others of its side, or set burning a Tile on which one of them stands, is not weighed.
 
 - **The Tile it stands on, without a target:** where no shot value and no Blast value is above 0, the decision gives a Face that names Kneeling, the Facing nearest to the direction from its Tile to the Tile of the opponent at the least distance, and the Lean with which it looks round a corner: the Lean toward the Tile to which the first Step of the [way](#pull) from its Tile to the Tile of that opponent goes, where the Tile has that [Lean past a corner](#body-on-a-tile), and none otherwise. A Combatant that is so already, with a raised weapon, is given no Tactical order, and waits.
 
@@ -405,11 +434,18 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 | `bound_reach` | The greatest way to a Candidate Tile of a Bounding Combatant that has not made its move of the Bound, from the Tile on which it stood when the Bound started, at least 1. | [Candidate Tiles](#candidate-tiles) |
 | `bound_pause` | The least time from when one Bound of a side starts to when the next does, at least 1. | [Bounding overwatch](#bounding-overwatch) |
 | `bound_detour` | How much greater than the way left from the Tile a Bounding Combatant stands on the way left from a Sheltered Tile of its move of the Bound may be, at least 0. | [Candidate Tiles](#candidate-tiles) |
+| `pinned_bounds` | How many Bounds back a side looks to judge whether it is Pinned: a whole number of at least 1. | [Flanking](#flanking) |
+| `pinned_gain` | The least distance, in Tiles, by which those Bounds must have brought the side nearer to the opponents for it not to be Pinned, at least 0. | [Flanking](#flanking) |
+| `flank_angle` | The least angle, in degrees, at the flanked opponent between a Flank Tile and the rest of its side: a whole number from 0 to 180. | [Flanking](#flanking) |
+| `flank_time` | The longest time for which a Flank Tile stands, at least 1. | [Flanking](#flanking) |
+| `least_explosive_tokens` | The fewest Explosive tokens a side holds at Begin: a whole number of at least 0. | [Explosive tokens](#explosive-tokens) |
+| `combatants_per_explosive_token` | How many Combatants of a side give it one Explosive token at Begin, beyond the fewest: a whole number of at least 1. | [Explosive tokens](#explosive-tokens) |
+| `explosive_token_time` | The time from the Release of an Explosive to when its Explosive token comes back, at least 0. | [Explosive tokens](#explosive-tokens) |
 | `commitment_margin` | By how much the Tile score of another Candidate Tile must exceed that of the present Tile, at least 0. | [Tactical order of a decision](#tactical-order-of-a-decision) |
 | `fall_back_health_fraction` | The share of its effective max health at or below which a Combatant whose Stance no Set Stance input gave is Falling back, from 0 to 1. | [Stance and Task](#stance-and-task) |
 | `caution` | The Caution of a Combatant at full health whose Task factor is 1, at least 0. | [Caution](#caution) |
 | `wounded_caution` | How much greater Caution is at no health than at full health, as a share of it, at least 0. | [Caution](#caution) |
-| `advance_caution` | The Task factor of Advancing, of Bounding, and of Overwatching, at least 0. | [Stance and Task](#stance-and-task) |
+| `advance_caution` | The Task factor of Advancing, of Bounding, of Overwatching, and of Flanking, at least 0. | [Stance and Task](#stance-and-task) |
 | `hold_position_caution` | The Task factor of Holding, at least 0. | [Stance and Task](#stance-and-task) |
 | `fall_back_caution` | The Task factor of Falling back, at least 0. | [Stance and Task](#stance-and-task) |
 | `travel_weight` | What each Time Unit of getting to a Candidate Tile takes from its Tile score, at least 0. | [Travel](#travel) |
@@ -428,6 +464,7 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 | `friendly_fire_weight` | How much the chance that a shot hits one of the others of its side weighs against its Hit chance, at least 0. | [Tactical order of a decision](#tactical-order-of-a-decision) |
 | `cautious_reach` | The most Steps of a Path that a Combatant makes as Cautious steps: a whole number of at least 0. | [Step type of a Go to](#step-type-of-a-go-to) |
 | `body_offence_share` | The share of the greatest Offence among the bodies of a Tile that a body earlier in their order must reach to be taken, from 0 to 1. | [Body on a Tile](#body-on-a-tile) |
+| `cover_value` | What a Blast value counts for an opponent whose cover the Blast would bring down, as health, at least 0. | [Tactical order of a decision](#tactical-order-of-a-decision) |
 | `expected_burns` | How many burns a Blast value counts for an opponent that the flames of the Blast would catch: a whole number from 0 to 20. | [Tactical order of a decision](#tactical-order-of-a-decision) |
 
 # Tactical AI in the Session API
@@ -442,8 +479,7 @@ The Tactical AI needs no operation of its own to act: it decides as the Ticks of
 
 - TODO (later): A Combatant that knows only what it and its side see.
 - TODO (later): A personality of the Tactician of a side, which shapes the Stances of its Combatants and how boldly the side goes forward.
-- TODO (later): Fire teams that take different ways, so that one comes at the other side from its flank.
-- TODO (later): Stances that engage from long range and that flank.
+- TODO (later): A Stance that engages from long range.
 - TODO (later): How well and how fast a Combatant decides, as a value of the Combatant.
 - TODO (later): The least Hit chance at which a decision gives the Shoot. A decision gives it at any Hit chance, e.g. at one under 1%.
 - TODO (later): A Combatant that gets away from an Explosive under way, one that breaks a Piece to open a way or a Line of fire, and one that sets an Explosive.
