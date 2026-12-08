@@ -13,7 +13,7 @@ hold_radius: 3 # how far, in Tiles, a Holding Combatant goes from where it came 
 bounding_overwatch_distance: 25 # a side starts Bounding overwatch once one of its Combatants is this near an opponent, in Tiles
 bound_reach: 320 # how far one move of a Bound may go, as the way from where the Combatant stood when the Bound started: 8 straight Steps
 bound_pause: 100 # the least time of a Bound
-bound_detour: 120 # how much further from what the Task draws toward a move of the Bound may end, on a Sheltered Tile: 3 straight Steps
+bound_detour: 60 # how much further from what the Task draws toward a move of the Bound may end, on a Sheltered Tile: 1.5 straight Steps
 commitment_margin: 0.2 # by how much another Candidate Tile must beat the one a Combatant is on or going to
 fall_back_health_fraction: 0.35 # at or below this share of its effective max health a Combatant whose Stance was not set is Falling back
 caution: 1 # how much Exposure weighs against Offence for a Combatant at full health
