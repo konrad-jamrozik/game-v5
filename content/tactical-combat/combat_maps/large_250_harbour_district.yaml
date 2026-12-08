@@ -1,6 +1,6 @@
 id: large_250_harbour_district
 type: CombatMap
-name: Harbour district (250 × 250)
+name: 'Large 250: Harbour district'
 width: 250
 height: 250
 edge_pieces:
