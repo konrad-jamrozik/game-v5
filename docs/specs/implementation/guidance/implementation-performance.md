@@ -44,9 +44,10 @@ The targets say when slowness is a defect rather than a cost of a large Campaign
 | A control that closes or opens without a Player action, e.g. the [Equipment picker](../../design/ui/screens/agents-view.md#equipment-picker) | One frame, before any Player action it starts |
 | One Turn played by the [Basic Autopilot AI](../../design/autopilot-ais/basic-autopilot-ai.md) | 100 ms |
 | One [Tick](../../design/mechanics/tactical-combat.md#play) of a [Tactical combat](../../design/mechanics/tactical-combat.md#combat-map) of the Tactical combat benchmark on `compound` or `town_block`, so that a frame of the [Combat simulator V2](../../design/ui/screens/combat-simulator-v2.md#glossary) at the Speed 1× is never held up | 30 ms at the slowest |
-| One [Time Unit](../../design/mechanics/tactical-combat.md#play) of the same, so that the Speed 4× keeps its pace | 2.5 ms on average |
-| One Time Unit of the large fight of the Tactical combat benchmark, so that it keeps the Speed 1× | 50 ms on average, and 100 ms at the slowest |
-| A frame of the Combat simulator V2 while a Tactical combat runs, whatever its size | 50 ms at the slowest, since the rules are worked out apart from the drawing |
+| One [Time Unit](../../design/mechanics/tactical-combat.md#play) of the large fight of the Tactical combat benchmark, so that it keeps the Speed 1× | 50 ms on average, and 100 ms at the slowest |
+| A frame of the Combat simulator V2 while a Tactical combat runs at the Speed 1×, whatever its size | 50 ms at the slowest, since the rules are worked out apart from the drawing |
+
+Only the Speed 1× must keep its pace and stay smooth. A faster Speed, e.g. 2× or 4×, may fall behind its pace and hold up a frame, so no target is set for it.
 
 # Measuring a Performance change
 
