@@ -15,7 +15,7 @@ parts: # its nose points east, and its bed is open
   - { shape: box, from: [2, 3, 2.6], to: [6, 7, 27.4], material: bumper }
   - { shape: box, from: [69, 3, 2.6], to: [73, 7, 27.4], material: bumper }
   - { shape: box, from: [36.5, 13, 3.9], to: [56.5, 20.6, 26.1], taper: [0.68, 0.86], material: car_interior } # what is seen behind the windows
-  - { shape: box, from: [36, 13, 3.4], to: [57, 21, 26.6], taper: [0.68, 0.86], material: car_glass } # the cab: a shot passes its windows
+  - { shape: box, from: [36, 13, 3.4], to: [57, 21, 26.6], taper: [0.68, 0.86], material: car_glass } # the cab
   - { shape: box, from: [39.2, 20.4, 4.8], to: [53.8, 22, 25.2], material: car_paint_red } # the roof
   - { shape: box, from: [52, 13, 1.6], to: [55, 15.4, 3.4], material: car_paint_red } # the mirrors
   - { shape: box, from: [52, 13, 26.6], to: [55, 15.4, 28.4], material: car_paint_red }

@@ -8,7 +8,7 @@ shelters: true
 parts: # its nose points east
   - { shape: box, from: [2, 3, 2], to: [73, 17, 28], material: car_paint_white } # the body up to the windows
   - { shape: box, from: [47.5, 17, 3.1], to: [72.5, 29.6, 26.9], taper: [0.6, 0.95], material: car_interior } # what is seen behind the windows
-  - { shape: box, from: [47, 17, 2.6], to: [73, 30, 27.4], taper: [0.6, 0.95], material: car_glass } # the windows of the cab: a shot passes them
+  - { shape: box, from: [47, 17, 2.6], to: [73, 30, 27.4], taper: [0.6, 0.95], material: car_glass } # the windows of the cab
   - { shape: box, from: [51.6, 29.4, 3], to: [68.4, 31, 27], material: car_paint_white } # the roof of the cab
   - { shape: box, from: [2, 17, 2], to: [53, 32, 28], material: car_paint_white } # the hold: higher than a standing body
   - { shape: box, from: [1.8, 11, 1.8], to: [73.2, 14, 28.2], material: car_paint_blue } # the stripe around it

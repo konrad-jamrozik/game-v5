@@ -449,7 +449,7 @@ breaks_as: metal
 id: car_glass
 type: PieceMaterial
 name: Car glass
-stops_shots: false # a shot passes the windows of a car
+stops_shots: true # a vehicle is solid: its windows stop a shot as its body does
 color: '#232c36'
 pattern: glass
 breaks_as: glass
@@ -457,7 +457,7 @@ breaks_as: glass
 id: car_interior
 type: PieceMaterial
 name: Car interior
-stops_shots: false # the seats behind the windows of a car
+stops_shots: true # the seats behind the windows of a vehicle
 color: '#1d2228'
 pattern: plain
 breaks_as: soft

@@ -9,7 +9,7 @@ parts: # its nose points east, and its two doors are on its south side
   - { shape: box, from: [2, 4, 4], to: [163, 20, 41], material: bus_teal } # the body up to the windows
   - { shape: box, from: [1.8, 16.6, 3.8], to: [163.2, 20, 41.2], material: bus_stripe }
   - { shape: box, from: [3.2, 20, 5.2], to: [161.8, 37, 39.8], material: car_interior } # what is seen behind the windows
-  - { shape: box, from: [2.6, 20, 4.6], to: [162.4, 37, 40.4], material: car_glass } # the windows all around: a shot passes them
+  - { shape: box, from: [2.6, 20, 4.6], to: [162.4, 37, 40.4], material: car_glass } # the windows all around
   - { shape: box, from: [2, 20, 4], to: [5, 37, 6.2], material: bus_cream } # the posts between the windows of the north side
   - { shape: box, from: [27, 20, 4], to: [30, 37, 6.2], material: bus_cream }
   - { shape: box, from: [52, 20, 4], to: [55, 37, 6.2], material: bus_cream }
