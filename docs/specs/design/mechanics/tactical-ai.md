@@ -70,6 +70,9 @@ The number that compares Candidate Tiles, and what it is made of.
 | --- | --- | --- |
 | Tile score | The number by which the Tactical AI compares the Candidate Tiles of a Combatant, in health per [Time Unit](tactical-combat.md#play). | Utility; Tile value |
 | Damage rate | The health that one Combatant would take from another over time, each on a given Tile, in health per Time Unit. | DPS |
+| Estimated Hit chance | What the Tactical AI takes the [Hit chance](combat.md#combat-rounds-and-results) of a shot to be when it weighs a Tile: an Open Hit chance cut by the share of the body shot at that the Cover table of its Tile shows. | Approximate Hit chance; expected Hit chance |
+| Open Hit chance | The Hit chance of a shot at a body that nothing hides, read from a table that the [Game build](../foundation/core-concepts.md#game-build-and-content) holds. | Base Hit chance; raw Hit chance |
+| Cover table | What a Tile holds of how much of each body shows past the [Pieces](tactical-combat.md#pieces) beside it, from each of a fixed set of directions. | Cover map; cover lookup |
 | Offence | What a Combatant would deal from a Tile: its greatest Damage rate there. | Attack value |
 | Exposure | What a Combatant would take on a Tile: the Damage rates against it there. | Danger, naming Exposure; threat |
 | Caution | How much Exposure weighs against Offence for one Combatant. | Fear; aggression, naming Caution |
@@ -276,13 +279,26 @@ Damage rate = Round down to hundredths(Σ over each Fire of (hit chance) / 1000 
 time        = aim × aim_half_time + 1 + (fires − 1) × burst_interval + recover
 ```
 
-- **[Hit chance](combat.md#combat-rounds-and-results):** the [Hit chance of each Fire](tactical-combat.md#what-a-shot-hits) of the Shot type, for a shot that starts anew and that nothing disturbs: the weapon is settled on no target when the [Aim](tactical-combat.md#shots) starts, the target makes no Step, the [Unsteadiness](tactical-combat.md#shots) of the shooter is 1, the shooter has the [Facing](tactical-combat.md#position-and-sight) nearest to the direction to the Tile of the target and counts as no [Unseen attacker](tactical-combat.md#shots), and the body of no third Combatant stops a line. So a Tile scores the same whichever way a Combatant happens to look or go, and wherever the others happen to stand.
+- **Hit chance:** the [Estimated Hit chance](#estimated-hit-chance) of each Fire of the Shot type, for a shot that starts anew and that nothing disturbs: the weapon is settled on no target when the [Aim](tactical-combat.md#shots) starts, the target makes no Step, the [Unsteadiness](tactical-combat.md#shots) of the shooter is 1, and the shooter has the [Facing](tactical-combat.md#position-and-sight) nearest to the direction to the Tile of the target and counts as no [Unseen attacker](tactical-combat.md#shots). So a Tile scores the same whichever way a Combatant happens to look or go, and wherever the others happen to stand.
 - **[Effective weapon damage](agents-spec.md#combatant-attributes):** that of the shooter.
 - **Time:** the time of the Aim, of the Fires, and of the [Recover](tactical-combat.md#shots), i.e. the time from one such shot to the next, in Ticks. The 10 are the Ticks of a Time Unit, so that the Damage rate is in health per Time Unit.
 
-The Damage rate is 0 where the shooter so has no [Line of fire](tactical-combat.md#shots) to the target. Wherever these rules read a Hit chance, the Tactical AI may form it from a coarser view of the bodies and a table of [Spreads](tactical-combat.md#shots), to within 100 thousandths of the Hit chance that the shot would have, so that weighing hundreds of Tiles stays fast.
-
 E.g., a Snap shot with a Hit chance of 450, an effective weapon damage of 14, an Aim of 30 Ticks, and a `recover` of 20 gives Round down to hundredths(0.45 × 14 × 10 / 51) = Round down to hundredths(1.235…) = 1.23. A Burst of three Fires with Hit chances of 450, 300, and 200, at a `burst_interval` of 3, gives Round down to hundredths(0.95 × 14 × 10 / 57) = 2.33.
+
+## Estimated Hit chance
+
+A decision weighs a hundred Tiles or more against every opponent, and the [Hit chance of a shot](tactical-combat.md#what-a-shot-hits) follows from its lines through the [Voxels](tactical-combat.md#combat-map) of every Piece and body in its way, which is far too much work for that. So the Damage rate reads an estimate formed from tables that change only when a Piece breaks, and only a shot about to be given, i.e. its [shot value](#tactical-order-of-a-decision), whether a decision or a [Reflex](#reflexes) weighs it, reads the Hit chance itself. The Estimated Hit chance of a Fire of a shooter on one Tile at a target on another, each with a given body, is:
+
+```text
+Estimated Hit chance = Round down(Open Hit chance × shown share)
+```
+
+- **Open Hit chance:** what the table of Open Hit chances of the Game build gives for the body of the target and for the width of the [Spread of the shot](tactical-combat.md#spread) at the target, i.e. that [Spread](tactical-combat.md#shots) times the length of the straight line between the centres of the two Tiles. The table holds, for each body and each such width, the Hit chance of a shot at that body, turned toward the shooter, from a Weapon voxel level with its middle, where nothing else stands in the way. The Spread follows from the [effective skill](agents-spec.md#combatant-attributes) and the Weapon handling of the shooter, the Shot type, and the Fire, so a skilled shooter, a long Aim, and a near target each raise the Open Hit chance.
+- **Shown share:** what the Cover table of the Tile of the target gives for its body and for the direction from that Tile to the Tile from which the shooter looks, i.e. the Tile toward which its Lean goes, or its own Tile where it has no Lean. It is 0 where no Tile from which the shooter looks [would have](tactical-combat.md#line-of-sight) in sight the Tile of the target, or the Tile toward which the Lean of the target goes.
+
+The Cover table of a Tile gives, for each body and for each of a fixed set of directions spread evenly round the Tile, e.g. 32, the share of the Voxels of that body, turned toward that direction, that a level line from that direction reaches without first meeting a Voxel that stops a shot of a Piece [beside](tactical-combat.md#pieces) the Tile, Round down to hundredths. A direction between two of the set reads the nearer. The Cover table of every Tile is formed when the fight begins, and that of each Tile beside a Piece whose [Voxel column](tactical-combat.md#combat-map) breaks is formed again in the Tick it breaks. A Piece further off counts for nothing, as for a [Sheltered Tile](#sheltered-tiles), and neither does a body, since a Tile scores the same wherever the others stand.
+
+E.g., a Kneeling target behind [Sandbags](tactical-combat.md#pieces) on the Tile east of it, whose body shows half over them, has a shown share of 0.50 against a shooter 10 columns straight east. Where the Open Hit chance of its body at that width is 400, its Estimated Hit chance is 200. Against a shooter straight north the Sandbags hide nothing, so it is 400.
 
 ## Offence and Exposure
 
