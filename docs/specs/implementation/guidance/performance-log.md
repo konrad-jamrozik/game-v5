@@ -163,3 +163,22 @@ On `compound`, 6 against 6, the slowest Tick fell from 298 ms to 16 ms, and the 
 | Fewer slices of a body for the Hit chances of the Tactical AI | Tactical AI | Rejected, 2026-12-07 | 16 slices saved 40% of a Hit chance but strayed by up to 991 thousandths at [Spreads](../../design/mechanics/tactical-combat.md#shots) under 1°, beyond the 100 that [Damage rate](../../design/mechanics/tactical-ai.md#damage-rate) allows | Not applied |
 | Score only the Tiles that can matter, by an upper bound of the [Tile score](../../design/mechanics/tactical-ai.md#tile-score) | Tactical AI | Rejected, 2026-12-07 | The bound uses the greatest [Offence](../../design/mechanics/tactical-ai.md#tile-score) a Tile could have, which averaged 910 against a best Tile score of 84, so no Tile was ever left out | Not applied |
 | Cheaper Hit chances on long lines of fire, e.g. a sight kept for a pair of Tiles and bodies across the decisions of a side until a Voxel column on its way breaks, or fewer opponents weighed for Exposure | Tactical AI | Proposed | What remains of a Tick on `town_block` is the Hit chances, at about 58 µs each and up to 190 µs on long lines | Not estimated |
+
+## The large fight
+
+The Game designer then played the HQ team against the Enemies of Defend against HQ assault, 30 against 99, on `depot`, and the fight slowed to a crawl: Exposure sums every opponent for every Candidate Tile, and 99 Combatants that each decide every 200 Ticks never caught up. The large fight joined the Tactical combat benchmark, and the medians of three interleaved rounds on a quiet machine were:
+
+| Large fight, `depot` | Before | After |
+| --- | --- | --- |
+| Mean of a Time Unit | 78.1 ms | 16.3 ms |
+| Slowest Time Unit | 534 ms | 210 ms |
+| Frames over 50 ms in 40 s at the Speed 1× in the browser | 29 | 4 to 6, from the graphics hardware and garbage collection |
+
+| Performance change | Subsystem | Status | Reason | Observed gain |
+| --- | --- | --- | --- | --- |
+| A Combatant [decides only when its plan no longer holds](../../design/mechanics/tactical-ai.md#decisions) and answers the rest by [Reflexes](../../design/mechanics/tactical-ai.md#reflexes), and the others of a [Fire team](../../design/mechanics/tactical-ai.md#fire-teams) weigh only Tiles near their [Team leader](../../design/mechanics/tactical-ai.md#tactician) | Tactical AI | Applied, 2026-12-07, in [`c5de406`](https://github.com/konrad-jamrozik/game-v5/commit/c5de4064b5bfe7738a1b14f9f623b4646897ac13), [`834608f`](https://github.com/konrad-jamrozik/game-v5/commit/834608f80af165eadd3742190add83dc481d1acc), and [`01d4df5`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/01d4df58edbee63d17380dd7ea09972de98f36ad) | Changes the rules: a Team leader decides as before, and another Combatant of a [Fire team](../../design/mechanics/tactical-ai.md#tactician) takes the same Tile in 87% of decisions | The mean of a Time Unit of the large fight from 78.1 ms to 43.2 ms |
+| A threat map of each side: the [Damage rate](../../design/mechanics/tactical-ai.md#tile-score) of each opponent at each Tile and body, kept until what it depends on changes and read by every Combatant of the side | Tactical AI | Applied, 2026-12-07, in [`93f6e16`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/93f6e16ff454729118a46a06a53c3bd3edeba67c) | Exact; every Combatant has the same body | The mean of a Time Unit of the large fight from 43.2 ms to 16.6 ms |
+| The Ticks of a running Tactical combat, the replay, and the [Exposures](../../design/mechanics/tactical-ai.md#tile-score) worked out in a Web Worker, each state sent back as its changes | GUI | Applied, 2026-12-07, in [`e2739a8`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/e2739a8c987e87808a82b22714cc535a6b75bacb) | Exact; the rules no longer hold up a frame | The 99th percentile of a frame of the large fight at 1× from 83 ms to 16.8 ms |
+| A `rethink_time` of 400 instead of 200 | Tactical AI | Rejected, 2026-12-07 | The mean of a Time Unit 18% to 24% less, but no further target met, and the others of a Fire team took the same Tile in 83% of decisions against 87% | Not applied |
+| Graphics compiled while the fight is paused, so that nothing is compiled on its first draw | GUI | Proposed | The graphics hardware stalls for 400 to 520 ms the first time something is drawn | Not estimated |
+| A cheaper opening of the large fight, when the first decisions of all 129 Combatants fall due | Tactical AI | Proposed | Its slowest Time Unit, about 210 ms, is the opening | Not estimated |
