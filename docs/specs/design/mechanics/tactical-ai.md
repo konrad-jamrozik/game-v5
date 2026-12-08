@@ -122,7 +122,7 @@ The Task of a Combatant decides three things:
 | Advancing | Every Tile it reaches | Toward where it would see an opponent in range | `advance_caution` |
 | Bounding | Those of its move of the Bound, and once it has made that move the Tile it stands on and cover within reach | Toward where it would see an opponent in range | `advance_caution` |
 | Overwatching | The Tile it stands on and cover within reach | Toward where it would see an opponent in range | `advance_caution` |
-| Flanking | Every Tile it reaches | Toward the Flank Tile of its side | `advance_caution` |
+| Flanking | Those that take it nearer to the Flank Tile of its side | Toward the Flank Tile of its side | `advance_caution` |
 | Holding | Those near where it came to have the Task | None | `hold_position_caution` |
 | Falling back | Those that take it nearer to the Starting area of its side | Toward the Starting area of its side | `fall_back_caution` |
 
@@ -237,6 +237,7 @@ A Combatant weighs the Tile it stands on against the Tiles it could soon stand o
 - no [Go to](tactical-combat.md#play) of one of the others of its side names the Tile;
 - when its Task is Holding, the Tile is at a [distance](tactical-combat.md#tiles-and-edges) of at most `hold_radius` from the Tile on which the Combatant stood when it last came to have that Task;
 - when its Task is Falling back, the Tile belongs to the Starting area of its side where the Combatant stands on a Tile of that Starting area, and otherwise the [way left](#pull) from the Tile is less than the way left from the Tile the Combatant stands on;
+- when its Task is Flanking, the way left from the Tile is less than the way left from the Tile the Combatant stands on;
 - when it is Bounding and has not made its move of the Bound, as [Bounding overwatch](#bounding-overwatch) says, the [way](#pull) to the Tile from the Tile on which the Combatant stood when the Bound started is at most `bound_reach`, and, when the way left from the Tile it stands on is more than 0, the way left from the Tile is less than that, or, for a Sheltered Tile, at most `bound_detour` more than that. So a Bound may end behind a window of a building whose door lies off the way.
 
 A Bounding Combatant that has not made its move of the Bound goes from cover to cover: when at least one of those other Tiles is a [Sheltered Tile](#sheltered-tiles) for it, only the Sheltered Tiles among them are Candidate Tiles. A Combatant that [keeps its Tile](#bounding-overwatch) has no Candidate Tile but the one it stands on. E.g., a Bounding Combatant that has not made its move of the Bound, for which these rules leave 20 other Tiles, 4 of them Sheltered Tiles, weighs those 4 and the Tile it stands on. Where none of the 20 is a Sheltered Tile, it weighs all 20, so that open ground stops no side for good.
@@ -247,10 +248,11 @@ Far Tiles are weighed more coarsely than near ones, since a Combatant that goes 
 
 A Fire team keeps together, so a Combatant that is not the Team leader of its [Fire team](#fire-teams), while the Team leader has the same Task, weighs only those of these Tiles that lie at a distance of at most `team_radius` from the Tile of its Team leader, i.e. the Tile that the Go to of the Team leader names, or the Tile it stands on, and the Tile the Combatant stands on. Where none of them but the Tile it stands on is left, it weighs all of these Tiles. E.g., with a `team_radius` of 3, such a Combatant weighs at most 45 Tiles around its Team leader, where the Team leader may weigh 171.
 
-Three kinds of Combatant go rather than weigh whether to: each has the Tile it stands on as a Candidate Tile only when it has no other.
+Four kinds of Combatant go rather than weigh whether to: each has the Tile it stands on as a Candidate Tile only when it has no other.
 
 - **In flames:** a Combatant that stands on a Burning Tile, so that it gets out whatever the ground around it is worth.
 - **Falling back:** a Falling back Combatant that stands outside the Starting area of its side, so that it goes back whatever lies on the way, and stays once it is there. E.g., such a Combatant with a way left of 400 Ticks weighs a Tile with a way left of 360 and not one with a way left of 440, however little Exposure that one has.
+- **Flanking:** a Flanking Combatant, so that it keeps going round while the other half keeps the opponents under fire. Without this it stops to shoot at whatever it sees on the way, since Offence outweighs the Pull of a Tile or two, and seldom gets round before `flank_time` has passed.
 - **Move of the Bound:** a Bounding Combatant that has not made its move of the Bound and stands on a Tile from which the way left is more than 0, so that with each Bound of its Fire team it comes nearer, until it would see an opponent in range. Without this so short a way would seldom be worth its Travel, and a side would stop short of the other for good.
 
 The Tactical AI sends no Combatant straight back to where it came from. For each Combatant, no Path of these rules enters the Tile that its last Step left, from when that Step took effect until `rethink_time` later, or until its Task changes, other than among Advancing, Bounding, and Overwatching, if that is sooner. That holds for the Path to a Candidate Tile, so the Tile it left is no Candidate Tile, and for the Path of a Go to that a decision gave, which fails when no other Path leads to its Tile. This keeps two Combatants that come to see each other from both going back and out again without end. E.g., with a `rethink_time` of 200, a Combatant whose last Step took effect at the time 315 is sent over the Tile it left no sooner than at 515, unless its Task so changes before.
@@ -405,7 +407,7 @@ A decision that gives the Tactical order the Combatant already has, i.e. a Go to
 How a Combatant goes says how much it expects on the way: it creeps a Tile or two with its weapon up, runs where it is shot at or must get out, and otherwise jogs. The Go to of a decision names the first of these [Step types](tactical-combat.md#position-and-sight) whose condition holds:
 
 1. **[Cautious step](tactical-combat.md#position-and-sight):** the Path to the Tile has at most `cautious_reach` Steps, and the Task of the Combatant is not Falling back. So a Combatant that only shifts to the next cover keeps its weapon raised and steady.
-2. **[Sprint step](tactical-combat.md#position-and-sight):** its Task is Bounding or Falling back, or the Exposure of the Tile to which some Step of the Path goes is above 0. So a Bound is a rush from cover to cover, and nobody jogs under fire.
+2. **[Sprint step](tactical-combat.md#position-and-sight):** its Task is Bounding, Flanking, or Falling back, or the Exposure of the Tile to which some Step of the Path goes is above 0. So a Bound and a way round are a rush, and nobody jogs under fire.
 3. **Standard step:** every other Go to.
 
 E.g., with a `cautious_reach` of 2, an Overwatching Combatant that goes to a Sheltered Tile 2 Steps away makes Cautious steps, a Bounding Combatant whose move of the Bound is 7 Steps long makes Sprint steps, and an Advancing Combatant far from every opponent makes Standard steps.
