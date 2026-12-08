@@ -70,7 +70,8 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 20 | MAPED Combat Map Editor | COMBAT, CORE, CSIM2, ENG, GUI, TCOMBAT |
 | 20 | MUSIC Music | CORE, CSIM2, ENG, GUI, LIFE |
 | 20 | SOUNDS Sounds | COMBAT, COMP, COMPV, CORE, CRPLAY, CSIM2, DOM, ENG, GUI, TCOMBAT, TSUM |
-| 21 | CONFIG Configuration | CORE, CRPLAY, CSIM, CSIM2, CSTATE, DETERM, ENG, GDR, GUI, MAPED, SAVES, TIMELINE, TUTOR, VIS, WHIST |
+| 20 | SSIM Shooting Simulator | AGENT, COMBAT, CORE, CRPLAY, CSIM2, DOM, ENG, LIFE, NUMBERS, TCOMBAT, TUTOR |
+| 21 | CONFIG Configuration | CORE, CRPLAY, CSIM, CSIM2, CSTATE, DETERM, ENG, GDR, GUI, MAPED, SAVES, SSIM, TIMELINE, TUTOR, VIS, WHIST |
 | 21 | CSCR Campaign Screen | AGENT, AUTO, CORE, CSTATE, DOM, ENDING, ENG, GUI, LIFE, SAVES, SITP, SOUNDS, TSUM |
 | 21 | MVIEW Missions View | AGENT, AVIEW, CINST, COMBAT, DOM, ENG, EQUIP, FACTION, GUI, MISSION, WHIST |
 | 21 | PCAT Piece Catalogue | CORE, CSIM2, DOM, MAPED, TCOMBAT |
@@ -81,7 +82,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 22 | GLOBE Globe Integration | CORE, ENG, GUI, PLACE |
 | 22 | LICENSE Implementation License | PLACE |
 | 22 | LOOP Development Loop | CORE, ENG, PLACE, VIS |
-| 22 | MENU Main Menu | CONFIG, CORE, CSIM, CSIM2, CSTATE, DETERM, DOM, ENG, GDR, GUI, LIFE, SAVES |
+| 22 | MENU Main Menu | CONFIG, CORE, CSIM, CSIM2, CSTATE, DETERM, DOM, ENG, GDR, GUI, LIFE, SAVES, SSIM |
 | 22 | PERF Implementation Performance | AGENT, CORE, CSIM2, CSTATE, DOM, ENG, PLACE, SAVES, TAI, TCOMBAT |
 | 22 | REUSE Rule Reuse | COMBAT, CORE, DOM, ENG, PLACE |
 | 22 | TESTVAL Test Values | CORE, PLACE |

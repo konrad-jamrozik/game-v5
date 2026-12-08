@@ -12,6 +12,12 @@
 
 The GUI opens at the [Main menu](../../foundation/campaign-lifecycle.md#glossary), the state of the [Session lifecycle](../../foundation/campaign-lifecycle.md#session-lifecycle) in which the [Session](../../foundation/core-concepts.md#campaign-and-session) has no [Current campaign](../../foundation/core-concepts.md#campaign-and-session). It is one of the screens that the [Graphical User Interface](../gui.md) lists, and it is drawn with the Design tokens and components of [Visual Design](../visual-design.md).
 
+# Glossary
+
+| Term | Definition |
+| --- | --- |
+| Simulators dialog | The dialog of the [Main menu](../../foundation/campaign-lifecycle.md#glossary) that offers the screens on which the Game designer tries parts of the game apart from a [Campaign](../../foundation/core-concepts.md#campaign-and-session), e.g. the [Combat simulator](combat-simulator.md#glossary). |
+
 # Campaign saves
 
 The [Main menu](../../foundation/campaign-lifecycle.md#glossary) lists the [Campaign saves](../../foundation/engine-contract.md#persisted-data), and lets the Player [delete](../../foundation/saves.md#deleting-campaign-saves) each listed Campaign save and each listed [Campaign](../../foundation/core-concepts.md#campaign-and-session) with all its Campaign saves. Because deleting cannot be undone, the GUI asks the Player to confirm each deletion first, naming the Campaign save or the Campaign and how many Campaign saves it removes.
@@ -41,8 +47,17 @@ The Main menu keeps in view only what the Player comes for: starting a Campaign,
 - When the Player reached the Main menu by leaving a Campaign from the Campaign screen, the Main menu has a [close control](../visual-design.md#close-controls). It and the Escape key do what Resume does for that Campaign. A Main menu reached otherwise, e.g. when the game starts, has no close control.
 - Each Campaign save [listed](../../foundation/saves.md#listing-campaign-saves) for the Campaign is one row of the card: its name, its Turn and its number of [Player actions](../../foundation/engine-contract.md#player-actions-and-turns) in that Turn, e.g. T13 A5, and Load and Delete. Both are disabled on the row of a Campaign save that the Game build rejects, with "A Game build of another [Save format](../../foundation/saves.md#limits) wrote this Campaign save." as their tooltip, so that only Delete Campaign removes it.
 - The rows of a card are ordered by Turn, earliest first, and rows of one Turn by their number of Player actions, fewest first, so that the card reads in the order play reached each Campaign save. Rows equal in both are ordered by the time each was last written, earliest first, except that the Current Autosave comes after every other [Autosave](../../foundation/saves.md#autosave-kinds) equal to it in both, because it stands for where play is now, e.g. after a [Disengagement Autosave](../../foundation/saves.md#autosave-kinds) of that World state.
-- While the [Combat simulator](combat-simulator.md#glossary) shown setting is on, a neutral Combat simulator button stands in the Main menu's header and [opens the Combat simulator](combat-simulator.md#opening-the-combat-simulator).
-- After it stands a neutral [Combat simulator V2](combat-simulator-v2.md#glossary) button, [while it is shown](combat-simulator-v2.md#opening-the-combat-simulator-v2).
+- While the Simulators dialog offers any screen, a neutral Simulators button stands in the Main menu's header and opens it.
+
+# Simulators
+
+The simulators are tools of the Game designer, so one button stands for all of them and spends no more of the header as they grow in number. The Simulators dialog lists, each as a neutral button with one line under it that says what the screen is for, the screens it offers:
+
+- the [Combat simulator](combat-simulator.md#glossary), while it is [shown](combat-simulator.md#opening-the-combat-simulator);
+- the [Combat simulator V2](combat-simulator-v2.md#glossary), while it is [shown](combat-simulator-v2.md#opening-the-combat-simulator-v2);
+- the [Shooting simulator](shooting-simulator.md#glossary), while it is [shown](shooting-simulator.md#opening-the-shooting-simulator).
+
+A button shows its screen in place of the Main menu. The dialog has a close control, which, as the Escape key and a click outside it do, closes it and leaves the Main menu as it was.
 
 # Screenshot
 

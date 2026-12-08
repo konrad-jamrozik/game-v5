@@ -22,7 +22,7 @@ It is a tool for the Game designer and for testing, not part of playing the game
 
 # Opening the Combat simulator
 
-The [Main menu](main-menu.md) shows a Combat simulator button while the [Global configuration](../../foundation/configuration.md#global-configuration) setting Combat simulator shown is on. The button shows the Combat simulator in place of the [Main menu](../../foundation/campaign-lifecycle.md#glossary).
+The [Simulators dialog](main-menu.md#simulators) of the [Main menu](../../foundation/campaign-lifecycle.md#glossary) offers the Combat simulator while the [Global configuration](../../foundation/configuration.md#global-configuration) setting Combat simulator shown is on. Its button shows the Combat simulator in place of the [Main menu](../../foundation/campaign-lifecycle.md#glossary).
 
 | Setting | Permitted values | Game build default | Set by |
 | --- | --- | --- | --- |

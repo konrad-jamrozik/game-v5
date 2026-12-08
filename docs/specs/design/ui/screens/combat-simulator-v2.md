@@ -28,7 +28,7 @@ It is a tool for the Game designer and it is unfinished, so it is hidden twice: 
 
 # Opening the Combat simulator V2
 
-Only the Game designer who has asked for the Combat simulator V2 sees a way to it. The [Main menu](main-menu.md) shows a Combat simulator V2 button while the [Global configuration](../../foundation/configuration.md#global-configuration) setting Combat simulator V2 shown is on and the setting [Dev mode on](../gui.md#developer-tools) is on. The button shows the Combat simulator V2 in place of the [Main menu](../../foundation/campaign-lifecycle.md#glossary).
+Only the Game designer who has asked for the Combat simulator V2 sees a way to it. The [Simulators dialog](main-menu.md#simulators) of the [Main menu](../../foundation/campaign-lifecycle.md#glossary) offers the Combat simulator V2 while the [Global configuration](../../foundation/configuration.md#global-configuration) setting Combat simulator V2 shown is on and the setting [Dev mode on](../gui.md#developer-tools) is on. Its button shows the Combat simulator V2 in place of the [Main menu](../../foundation/campaign-lifecycle.md#glossary).
 
 | Setting | Permitted values | Game build default | Set by |
 | --- | --- | --- | --- |
