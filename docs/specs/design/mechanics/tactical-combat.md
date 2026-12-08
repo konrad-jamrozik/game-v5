@@ -5,7 +5,7 @@
 | Spec ID | TCOMBAT |
 | Family | Mechanics |
 | Audience | Engine designer, Content designer, Implementer |
-| Owns | Tactical combat: the Combat map it is fought on, with its Tiles, Edges, Pieces, and Starting areas; Placement; its time in Ticks and Time Units; the Tactical actions that take time, the Tactical orders that string them together, and the Tactical inputs that steer it; Voxels, the body of a Combatant, Kneeling, and the Lean; Line of sight, the Field of view, and what a Combatant watches; Line of fire; the parts of a shot, the Shot types, the Spread, Unsteadiness, the Aim point, what a shot hits, its Hit chance, and what it does; Explosives, the Release, the Blast, the Voxel columns it breaks, the harm it does, and Burning Tiles; how a Tactical combat ends; the Tactical log; and the PieceKind GDRs, the PieceMaterial GDRs, the CombatMap GDRs, the WeaponHandling GDRs, the Explosive GDRs, and the TacticalCombatParameters GDR. |
+| Owns | Tactical combat: the Combat map it is fought on, with its Tiles, Edges, Pieces, and Starting areas; Placement; its time in Ticks and Time Units; the Tactical actions that take time, the Tactical orders that string them together, and the Tactical inputs that steer it; Voxels, the body of a Combatant, Kneeling, and the Lean; Line of sight, i.e. what a Combatant has in sight; Line of fire; the parts of a shot, the Shot types, the Spread, Unsteadiness, the Aim point, what a shot hits, its Hit chance, and what it does; Explosives, the Release, the Blast, the Voxel columns it breaks, the harm it does, and Burning Tiles; how a Tactical combat ends; the Tactical log; and the PieceKind GDRs, the PieceMaterial GDRs, the CombatMap GDRs, the WeaponHandling GDRs, the Explosive GDRs, and the TacticalCombatParameters GDR. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -84,10 +84,9 @@ Where a Combatant stands, where it goes, and what it sees.
 | Kneeling | What a Combatant is while it is down on one knee: lower and steadier than otherwise, and unable to make a Step. | Crouched; crouching; prone |
 | Lean | What a Combatant has while it bends out past one Edge of its Tile, toward north, east, south, or west, so that it sees and shoots past a Piece beside it. | Peek; sidestep, naming a Lean |
 | Open Door | A Door that a Combatant has stepped through in the Tactical combat. |  |
-| Line of sight | What two Tiles have when the straight line between their centres is not blocked: a Combatant on one sees a Combatant on the other. | LOS; sight line, naming Line of sight |
-| Field of view | The Tiles a Combatant looks into: those in a direction at most 60° away from its Facing. | Cone; view cone; FOV |
-| Watched Tile | A Tile that a Combatant watches: one that lies in its Field of view and has Line of sight to a Tile it looks from. | Visible Tile; seen Tile |
-| Sight line | What joins two Combatants of opposite sides when at least one of them watches the Tile the other stands on. | Line of sight, naming a Sight line |
+| Line of sight | The Tiles a Combatant sees: those in front of it, at most 60° to either side of its Facing, that no Piece hides from it. | LOS; Field of view; view cone; FOV; sight line, naming Line of sight |
+| Tile in sight | A Tile in the Line of sight of a Combatant. | Watched Tile; visible Tile; seen Tile |
+| Sight line | What joins two Combatants of opposite sides when at least one of them has the Tile the other stands on in sight. | Line of sight, naming a Sight line |
 
 ## Shots
 
@@ -100,7 +99,7 @@ The weapon a shot is made with, the ways it is made, its parts, and where it goe
 | Hip shot | The Shot type with no time spent on its Aim: the weapon is fired as it comes to bear. | Point shot; unaimed shot |
 | Snap shot | The Shot type with a short Aim and one shot. | Standard shot; quick shot |
 | Aimed shot | The Shot type with a long Aim and one shot. | Careful shot |
-| Scoped shot | The Shot type with the longest Aim and one shot, made through a sight that narrows the Field of view. | Sniper shot; sighted shot |
+| Scoped shot | The Shot type with the longest Aim and one shot, made through a sight that narrows the Line of sight. | Sniper shot; sighted shot |
 | Burst | The Shot type with a short Aim and a few shots in a row. | Burst fire; salvo |
 | Full auto | The Shot type with a short Aim and many shots in a row. | Automatic fire; spray |
 | Raise | The Tactical action by which a Combatant brings its lowered weapon up, as an Aim and a Cautious step need it. | Presentation; mount; ready position, naming a raised or a lowered weapon |
@@ -112,7 +111,7 @@ The weapon a shot is made with, the ways it is made, its parts, and where it goe
 | Aim point | The point a shot is aimed at: in the body of the Combatant it is to hit, at the middle of what the shooter sees of it or as near to that as the body lies. | Point of aim; crosshair |
 | Spread | The angle, in degrees, by which a shot may stray to any side of the line from the weapon to the Aim point. | Dispersion; accuracy, naming a Spread; cone of fire |
 | Unsteadiness | What a Step leaves a Combatant with: a factor on the Spread of its shots, which falls back to 1 by itself. | Aim debt; movement penalty |
-| Unseen attacker | A Combatant that makes a shot from a Tile outside the Field of view of the Combatant the shot is made at. | Flanker; backstabber |
+| Unseen attacker | A Combatant that makes a shot from a Tile that does not lie in front of the Combatant the shot is made at. | Flanker; backstabber |
 
 ## Blasts
 
@@ -140,7 +139,7 @@ A Piece is what makes one place on a Combat map differ from another. Which kinds
 
 - **Stands on:** an Edge, for an Edge piece, or Tiles, for a Tile object, which fills one Tile or a rectangle of several, e.g. 2 by 5 for a van. A Tile holds the Tile object that fills it, and no Combatant stands on it.
 - **Movement:** whether a Combatant passes an Edge piece, across its Edge.
-- **Sight:** whether a [Line of sight](#line-of-sight) crosses the Piece.
+- **Sight:** whether the Piece [hides](#line-of-sight) what lies behind it.
 - **Voxels:** the Voxels that the Piece fills, each of one [PieceMaterial](#piecematerial), which says whether the Voxel [stops a shot](#line-of-fire). So the shape of a Piece is what shields: a shot passes under a table, through a window between its sill and its lintel, and through the leaves of a hedge.
 
 A Piece is beside a Tile when it stands at it: an Edge piece is beside the two Tiles of its Edge, and a Tile object beside each Tile that shares an Edge with a Tile it fills. The top of a Piece is the height of its highest standing Voxel that stops a shot, and 0 where it has none.
@@ -164,7 +163,7 @@ Each kind of Piece is one [GDR](../foundation/core-concepts.md#game-build-and-co
 | `stands_on` | `edge` for a kind of Edge piece, or `tiles` for a kind of Tile object. |
 | `size` | For a kind of Tile object: how many Tiles it fills from west to east and from north to south while it is not turned, as two whole numbers from 1 to 12, e.g. `[5, 2]`. Without it the kind fills one Tile. |
 | `movement` | For a kind of Edge piece: `open` where a Combatant passes it, or `blocked`. |
-| `sight` | `open` where a Line of sight crosses it, or `blocked`. |
+| `sight` | `open` where it hides nothing, or `blocked`. |
 | `shelters` | Whether the [Tactical AI](tactical-ai.md#sheltered-tiles) takes a Piece of the kind for one that shelters: `true` or `false`. |
 | `opens_as` | For a kind of Edge piece, and only for a Door: the identifier of the kind that a Piece of this kind is [once it is opened](#step), which is a kind of Edge piece without `opens_as`. The opened Piece keeps its variant where that kind has one with the same `id`. |
 | `parts` | The parts that make up its Voxels, at least one. |
@@ -333,23 +332,23 @@ The bodies of two Combatants may share Voxels, e.g. where one leans over the Til
 
 # Line of sight
 
-Whether one Combatant sees another is a question about the ground between them, and it has one answer for both. Two Tiles have Line of sight when the straight line between their centres is blocked nowhere:
+A Combatant sees what lies in front of it and is not hidden from it. Those Tiles are its Line of sight, and each of them is a Tile in sight of it.
+
+A Combatant does not see behind itself. A Tile lies in front of a Combatant when it is the Tile the Combatant stands on, or when its centre lies, seen from the centre of that Tile, in a direction at most 60° away from the Facing of the Combatant, so that it sees 120° wide. E.g., in front of a Combatant with the Facing north lies the Tile 2 rows to the north and 3 columns to the east, which lies 56.3° from north, and not the Tile 1 row to the north and 2 columns to the east, which lies 63.4° from it. A sight shows little beside the target: during the Aim of a Scoped shot only the Tile of the shooter and the Tiles in a direction at most `scoped_sight_angle` away from the direction to the Tile of its target lie in front of it.
+
+A Combatant looks from the Tile it stands on and, while it has a Lean, also from the Tile toward which it leans. A Tile is hidden from it when the straight line from the centre of each Tile it looks from to the centre of that Tile is blocked somewhere. Whether a line is blocked is a question about the ground alone:
 
 - **Edges:** the line is blocked where it crosses an Edge whose Edge piece has Sight Blocked.
 - **Tiles:** the line is blocked where it passes over a Tile, other than the two it joins, whose Tile object has Sight Blocked.
 - **Corners:** where the line passes exactly through a corner of four Tiles, it goes from one Tile to the Tile diagonally opposite, and there are two ways around the corner, one over each of the other two Tiles. A way is blocked when its Tile holds a Tile object with Sight Blocked, or when the Edge by which the way enters that Tile or the Edge by which it leaves holds an Edge piece with Sight Blocked. The line is blocked at the corner only when both ways are. E.g., the line passes the outer corner of a building, where two Walls meet and one way stays free, and it is blocked by a Wall that runs on straight through the corner.
 
-A Combatant blocks no line. A Tile has Line of sight to itself.
+A Combatant blocks no line, and the line from a Tile to itself is blocked nowhere.
 
-# Field of view
+A Combatant Able to fight has in sight each Tile that lies in front of it and is not hidden from it. It has another Combatant in sight when it has in sight the Tile on which that Combatant stands, or the Tile toward which that Combatant leans. A Sight line joins two Combatants of opposite sides, both Able to fight, when at least one of them has the other in sight.
 
-A Combatant does not see behind itself. Its Field of view holds its own Tile and every Tile whose centre lies, seen from the centre of its own Tile, in a direction at most 60° away from its Facing, so the Field of view is 120° wide. E.g., the Field of view of a Combatant that faces north holds the Tile 2 rows to the north and 3 columns to the east, which lies 56.3° from north, and not the Tile 1 row to the north and 2 columns to the east, which lies 63.4° from it.
+Where no Combatant stands, or where its Facing does not matter, the rules ask what a Tile would have in sight. One Tile would have another in sight when the straight line between their centres is blocked nowhere, i.e. when a Combatant that stood on the one with no Lean, turned toward the other, would have it in sight. It holds both ways.
 
-A sight shows little beside the target. During the Aim of a Scoped shot the Field of view of the shooter holds its own Tile and only the Tiles in a direction at most `scoped_field_of_view` away from the direction to the Tile of its target.
-
-What a Combatant looks at is what lies in its Field of view and is not hidden from it. A Combatant looks from the Tile it stands on and, while it has a Lean, also from the Tile toward which it leans. A Combatant Able to fight watches each Tile that lies in its Field of view and has Line of sight to a Tile it looks from, and each such Tile is a Watched Tile of it. It watches another Combatant when it watches the Tile on which that Combatant stands, or the Tile toward which that Combatant leans. A Sight line joins two Combatants of opposite sides, both Able to fight, when at least one of them watches the other.
-
-E.g., two Combatants that stand in Line of sight, each in the Field of view of the other, watch each other. When a Rotation of one takes the other out of its Field of view, only the other still watches, and the Sight line between them stays. A Combatant that stands behind the corner of a Wall and leans past it watches the Tiles along the Wall, and is watched from them.
+E.g., two Combatants turned toward each other across open ground have each other in sight. When a Rotation of one turns it away from the other, only the other still has it in sight, and the Sight line between them stays. A Combatant that stands behind the corner of a Wall and leans past it has the Tiles along the Wall in sight, and a Combatant on one of them turned toward it has it in sight.
 
 # Line of fire
 
@@ -366,7 +365,7 @@ What a shooter sees of its target is the part of the body of the target that suc
 A shot is how one Combatant harms another, and it is made in parts, so that a Combatant whose weapon is already up shoots long before one that must bring it up first. A Combatant shoots with its Weapon at one Combatant of the other side, its target, by one of the [Shot types](#shot-types) that its Weapon handling offers. Each shot is made by a Fire, and the other parts lead up to it and away from it:
 
 - **Raise:** brings the weapon up. It lasts the `raise` of the Weapon handling.
-- **Aim:** settles the weapon on the target, which [narrows its Spread](#spread). It starts only while the target is Able to fight, the Tile of the target lies in the [Field of view](#field-of-view) of the shooter, and the shooter has a [Line of fire](#line-of-fire) to the target. It lasts the time its Shot type gives it, and an Aim that lasts no time takes effect in the Tick in which it starts. In every Tick of it, and of the Fires that follow it, the shooter has the Facing nearest to the direction from its Tile to the Tile of the target. It is broken off in the Tick in which the target is not Able to fight or the shooter has no Line of fire to it.
+- **Aim:** settles the weapon on the target, which [narrows its Spread](#spread). It starts only while the target is Able to fight, the Tile of the target lies [in front](#line-of-sight) of the shooter, and the shooter has a [Line of fire](#line-of-fire) to the target. It lasts the time its Shot type gives it, and an Aim that lasts no time takes effect in the Tick in which it starts. In every Tick of it, and of the Fires that follow it, the shooter has the Facing nearest to the direction from its Tile to the Tile of the target. It is broken off in the Tick in which the target is not Able to fight or the shooter has no Line of fire to it.
 - **Fire:** the first Fire follows a completed Aim at once, and each further Fire of the Shot type follows the one before it. Each makes [one shot](#what-a-shot-hits), or several with a Weapon handling that has `pellets`.
 - **Recover:** follows the last Fire, and lasts the `recover` of the Weapon handling.
 - **Lower:** brings the weapon down. It lasts the `lower` of the Weapon handling.
@@ -457,11 +456,11 @@ A shot reaches only what a straight line reaches, and it leaves the ground as it
 
 ## Release
 
-How an Explosive gets to where it bursts is its `delivery`, and each of the three asks something else of the ground. A Release starts only while the Combatant carries the Explosive, its weapon is lowered, the Tile it sends the Explosive to lies in its Field of view, and that Tile is as the `delivery` asks:
+How an Explosive gets to where it bursts is its `delivery`, and each of the three asks something else of the ground. A Release starts only while the Combatant carries the Explosive, its weapon is lowered, the Tile it sends the Explosive to lies [in front](#line-of-sight) of it, and that Tile is as the `delivery` asks:
 
 | `delivery` | The Tile | The Blast point |
 | --- | --- | --- |
-| `thrown` | A Tile of the Combat map that holds no Tile object, at a distance of at most `range` from the Tile of the Combatant, with Line of sight to a Tile the Combatant [looks from](#field-of-view). So an Explosive is thrown over a Half-wall and through a window, and not over a Wall. | The middle of the Tile, on the ground. |
+| `thrown` | A Tile of the Combat map that holds no Tile object, at a distance of at most `range` from the Tile of the Combatant, that is [not hidden](#line-of-sight) from the Combatant, i.e. a Tile in sight of it. So an Explosive is thrown over a Half-wall and through a window, and not over a Wall. | The middle of the Tile, on the ground. |
 | `launched` | Another Tile of the Combat map, at a distance of at most `range` from the Tile of the Combatant. | Where the first thing stops the straight line from the middle of the Weapon voxel of the Combatant to the middle of the Tile on the ground: a Voxel of a Piece or the body of another Combatant, as either [stops a shot](#line-of-fire), and otherwise the ground at the end of that line. |
 | `set` | The Tile the Combatant stands on. | The middle of the Tile, on the ground. |
 
@@ -505,13 +504,13 @@ A Combatant is told what to achieve and not each thing to do: a Tactical order n
 | Tactical order | Names | The Combatant makes | Ends | Fails |
 | --- | --- | --- | --- | --- |
 | Go to | A Tile and a Step type | A Lean back when it has a Lean, a Stand up when it is Kneeling, a Raise when its weapon is lowered and the Step type is the Cautious step, or a Lower when its weapon is raised and the Step type is another, then the Steps of a Path of that Step type and of the least time from its Tile to that Tile, which is found again before each Step. | When it stands on the Tile. | When no Path leads to the Tile. |
-| Shoot | A target and a Shot type that its Weapon handling offers | Rotations the shorter way round until the Tile of the target lies in its Field of view, a Raise when its weapon is lowered, then the Aim, the Fires, and the Recover. Its body stays as it is. | After the Recover. | When the Aim cannot start, or is broken off. |
+| Shoot | A target and a Shot type that its Weapon handling offers | Rotations the shorter way round until the Tile of the target lies in front of it, a Raise when its weapon is lowered, then the Aim, the Fires, and the Recover. Its body stays as it is. | After the Recover. | When the Aim cannot start, or is broken off. |
 | Face | A Facing, whether to be Kneeling, and a Lean or none | A Lean back when it has a Lean other than the one named, a Kneel or a Stand up when it is not as named, Rotations the shorter way round until it has the Facing, a Raise when its weapon is lowered, then a Lean out when a Lean is named that it has not. | When it is as named and its weapon is raised. | When the rules do not allow the Lean out. |
-| Bomb | An Explosive it carries and a Tile | Rotations the shorter way round until the Tile lies in its Field of view, a Lower when its weapon is raised, then the [Release](#release). Its body stays as it is. | When the Release has taken effect. | When the Release cannot start. |
+| Bomb | An Explosive it carries and a Tile | Rotations the shorter way round until the Tile lies in front of it, a Lower when its weapon is raised, then the [Release](#release). Its body stays as it is. | When the Release has taken effect. | When the Release cannot start. |
 
 A Combatant that is given a Tactical order drops the one it has. The Tactical action it is making goes on where the new Tactical order would have it start that same Tactical action, e.g. a Raise under way when it is given a Shoot. Otherwise it is broken off where that is allowed, and takes effect first where it is not; a Fire is still followed by its Recover.
 
-E.g., a Combatant that stands with its weapon raised and has a Doorway in its Field of view needs only the Aim for a shot at a Combatant that steps into the Doorway, while that Combatant needs a Raise and an Aim after a Standard step, and only the Aim after a Cautious step.
+E.g., a Combatant that stands with its weapon raised and has a Doorway in sight needs only the Aim for a shot at a Combatant that steps into the Doorway, while that Combatant needs a Raise and an Aim after a Standard step, and only the Aim after a Cautious step.
 
 # Tactical inputs
 
@@ -608,7 +607,7 @@ How long a Tactical action lasts, what widens and narrows a Spread whatever the 
 | `burst` | The Burst. | [Shot types](#shot-types) |
 | `full_auto` | The Full auto. | [Shot types](#shot-types) |
 | `burst_interval` | The time of each Fire of a Shot type after its first, at least 1. | [Shot types](#shot-types) |
-| `scoped_field_of_view` | The degrees to either side of the direction to its target that the Field of view of a shooter holds during the Aim of a Scoped shot: more than 0 and at most 60. | [Field of view](#field-of-view) |
+| `scoped_sight_angle` | The degrees to either side of the direction to its target in which Tiles lie in front of a shooter during the Aim of a Scoped shot: more than 0 and at most 60. | [Line of sight](#line-of-sight) |
 | `reference_skill` | The effective skill at which a shooter has the Spreads and the pace of its Weapon handling as they are authored: a whole number of at least 1. | [Spread](#spread) |
 | `kneeling_aim_factor` | What the pace of the Aim of a Kneeling shooter is multiplied by, at least 1. | [Spread](#spread) |
 | `kneeling_kick_factor` | What the `kick` of the Fire of a Kneeling shooter is multiplied by, from 0 to 1. | [Spread](#spread) |
@@ -647,13 +646,13 @@ A Tactical combat reads no Campaign and changes none, so operations of `session.
 - **`advanceTacticalCombat(state, ticks)`** returns the state after that many Ticks have passed, or the state at the end of the Tactical combat when it ends first. The same state and number of Ticks give the same state, whatever happened in between.
 - **`getTacticalPath(state, combatant, tile, stepType)`** returns the Path of the least time that a Go to of the Combatant to `tile` with the Step type would start along, with its time, or that none leads there.
 - **`getTacticalShots(state, combatant, tile)`** returns each shot the Combatant would have from `tile`, with both Combatants as they are but the shooter on `tile`: for each Combatant of the other side that is Able to fight and to which it would have a Line of fire, and each Shot type its Weapon handling offers, the time of its Aim, the Spread and the Hit chance of each of its Fires, the distance, whether the shooter would be an Unseen attacker, and the least and the greatest damage outcome of a hit. The Spreads are those of an Aim that starts in this Tick at a target that makes no Step, with the weapon settled as it is where `tile` is the Tile of the Combatant, and settled on no target with an Unsteadiness of 1 elsewhere.
-- **`getTacticalOutlook(state, combatant, tile)`** returns what would hold for the Combatant on `tile`, with its body as it is: for each of the four sides of the Tile, the greater of the [top](#pieces) of the Edge piece on its Edge and the top of the Tile object on the Tile beyond it, and whether the rules allow a Lean out across it; and each Combatant of the other side that is Able to fight and would have a Line of fire to it, with the share of its body that one would see and whether the Tile lies in the Field of view of that one.
+- **`getTacticalOutlook(state, combatant, tile)`** returns what would hold for the Combatant on `tile`, with its body as it is: for each of the four sides of the Tile, the greater of the [top](#pieces) of the Edge piece on its Edge and the top of the Tile object on the Tile beyond it, and whether the rules allow a Lean out across it; and each Combatant of the other side that is Able to fight and would have a Line of fire to it, with the share of its body that one would see and whether the Tile lies in front of that one.
 - **`getTacticalBodies(state)`** returns, for each Combatant, what follows from its body by the rules and the state does not hold: whether it kneels up, or would while Kneeling on its Tile, how high its body is, its Unsteadiness in this Tick, and the Aim point of the Aim it is making, or that it makes none. So whoever shows a Tactical combat draws a body and an Aim by the rules and forms none of them again.
 - **`getBodyVoxels(facing, kneeling, kneelsUp, lean)`** returns the Voxels of the [body](#bodies) of a Combatant with that Facing that stands, is Kneeling, or kneels up, with that Lean or none: each Voxel by its place from the middle of the Tile of the Combatant, and the Weapon voxel of that body.
 - **`getPieceBreaking(combatMap, broken, point, breachRadius)`** returns what the first step of a [Blast](#blast) with that `breach_radius` at `point` would do on a Combat map that is handed in as a value with the properties of a CombatMap, with the Voxel columns of its Pieces that are broken already: each Piece of which Voxel columns would break, with those Voxel columns and whether the Piece would fall. So a Piece is broken by the rules where no Tactical combat runs.
 - **`getTacticalBlast(state, combatant, explosive, tile)`** returns what a Bomb of the Combatant with the Explosive at `tile` would bring, were its Release to take effect in this Tick and the Explosive to burst in it. It says whether the rules would let that Release start once the Combatant has turned toward `tile` and lowered its weapon, and why not where they would not. Where they would, it returns the Blast point, the time from the Release to the Blast, each Piece of which Voxel columns would break, with those Voxel columns and whether the Piece would fall, each Combatant Able to fight that would be harmed, with its damage outcome, and the Tiles that would burn.
-- **`getSightTiles(state, who)`** returns, for `who`, which is one Combatant Able to fight or one side, every Tile to which a Tile that the Combatant looks from has Line of sight, or a Tile that at least one Combatant of the side Able to fight looks from, each with the number of them that watch it, which is 0 where none does. So the Watched Tiles of `who` are those with a number above 0.
-- **`getSightLines(state, combatant)`** returns the Sight lines of the Combatant: each Combatant of the other side that one joins it to, with whether the Combatant alone watches, that one alone watches, or each watches the other.
+- **`getSightTiles(state, who)`** returns the Line of sight of `who`, which is one Combatant or one side: every Tile in sight of the Combatant, or of at least one Combatant of the side, each with the number of them that have it in sight.
+- **`getSightLines(state, combatant)`** returns the Sight lines of the Combatant: each Combatant of the other side that one joins it to, with whether only the Combatant has the other in sight, only that one has it in sight, or each has the other in sight.
 - **`getTacticalStateAt(state, time)`** returns the state the Tactical combat had at `time`, a time from 0 to the time of `state`, [played again](#tactical-log) from its start.
 
 Each time of these operations is a whole number of Ticks.

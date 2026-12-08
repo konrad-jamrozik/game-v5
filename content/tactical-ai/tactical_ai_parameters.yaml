@@ -1,7 +1,7 @@
 id: tactical_ai_parameters
 type: TacticalAiParameters
 reaction_delay: 20 # from something happening to the decision it brings; every time is in Ticks, of which a Time Unit has 10
-unseen_reaction_delay: 80 # and when the opponent that brought it stands outside the Field of view of the Combatant
+unseen_reaction_delay: 80 # and when the opponent that brought it stands on a Tile that does not lie in front of the Combatant
 rethink_time: 200 # the longest a Combatant goes without deciding again
 decision_interval: 2 # the least time from one decision of a side to its next, so that a side thinks for one Combatant at a time
 tiles_per_tick: 4 # how many Candidate Tiles a decision weighs in each Tick, nearest first, so that it thinks over several Ticks
