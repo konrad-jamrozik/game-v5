@@ -101,3 +101,11 @@ The Shot tab ends with Fire mode, which lets shots fly, so that what the Hit cha
 - **Firing:** each Tactical combat starts from the ground, the Shooting values, and the Combatants as they stand, takes Begin, turns the [Tactical AI](../../mechanics/tactical-ai.md#combatants-the-tactical-ai-decides-for) of both sides off, and gives the shooter [Shoot](../../mechanics/tactical-combat.md#play) orders of the Shot type until the Volleys are made. "Fire ×1" plays its Volley on the Map view at the speed 1×, with its shots drawn as the Combat simulator V2 draws them; the others are fired without being drawn.
 - **Marks:** each shot fired marks the point where it ended, on the Map view and in the Sights view, in Positive where it hit the target, in Text secondary where a Piece stopped it, and in Danger where it went past. "Clear marks", a neutral button, removes them, and any change of the ground, the Combatants, or the Shooting values clears them too.
 - **Observed:** beside the Hit counts, and for a Volley of one shot beside the Hit chance, the share of the Volleys fired that had each Hit count and at least each, against the share expected from the Hit chances that the [Tactical log](../../mechanics/tactical-combat.md#tactical-log) holds for those very Fires.
+
+# Screenshot
+
+The Shooting simulator as the game draws it:
+
+![Shooting simulator Screenshot](../../../../images/screens/shooting-simulator.png)
+
+_Captured on 2026-12-08 15:07 UTC._
