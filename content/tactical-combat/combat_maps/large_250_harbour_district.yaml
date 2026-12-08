@@ -897,7 +897,6 @@ objects:
   - { kind: barrels, x: 141, y: 32 }
   - { kind: barrels, x: 56, y: 104, turns: 1 }
   - { kind: shelf, x: 68, y: 149 }
-  - { kind: bush, x: 138, y: 189, turns: 1 }
   - { kind: desk, x: 142, y: 66 }
   - { kind: bin, x: 58, y: 82 }
   - { kind: hydrant, x: 89, y: 75 }
@@ -1063,7 +1062,6 @@ objects:
   - { kind: container, x: 92, y: 193, variant: green }
   - { kind: van, x: 197, y: 221, turns: 3 }
   - { kind: crate_stack, x: 220, y: 69 }
-  - { kind: bush, x: 149, y: 42, turns: 1 }
   - { kind: dumpster, x: 174, y: 156 }
   - { kind: sandbags, x: 33, y: 229 }
   - { kind: container, x: 185, y: 36, variant: green }
@@ -1085,13 +1083,11 @@ objects:
   - { kind: crate, x: 198, y: 154, turns: 1 }
   - { kind: sandbags, x: 186, y: 22 }
   - { kind: shelf, x: 72, y: 146 }
-  - { kind: pine, x: 149, y: 37, turns: 1 }
   - { kind: van, x: 14, y: 218, turns: 1 }
   - { kind: lamp_post, x: 112, y: 210 }
   - { kind: shelf, x: 108, y: 137 }
   - { kind: sandbags, x: 171, y: 211 }
   - { kind: pine, x: 111, y: 210 }
-  - { kind: bush, x: 149, y: 31, turns: 1 }
   - { kind: pickup, x: 154, y: 166, variant: green }
   - { kind: bin, x: 111, y: 161 }
   - { kind: sedan, x: 201, y: 218, turns: 3, variant: blue }
@@ -1188,7 +1184,6 @@ objects:
   - { kind: sandbags, x: 190, y: 16 }
   - { kind: lamp_post, x: 89, y: 16 }
   - { kind: crate, x: 175, y: 147 }
-  - { kind: bush, x: 35, y: 78, turns: 1 }
   - { kind: table, x: 37, y: 30 }
   - { kind: container, x: 178, y: 36, variant: blue }
   - { kind: lamp_post, x: 219, y: 218 }
@@ -1274,7 +1269,6 @@ objects:
   - { kind: shelf, x: 39, y: 98 }
   - { kind: sedan, x: 64, y: 179, turns: 1 }
   - { kind: sandbags, x: 194, y: 119 }
-  - { kind: small_tree, x: 113, y: 177, turns: 1 }
   - { kind: sandbags, x: 177, y: 22 }
   - { kind: tree, x: 113, y: 102 }
   - { kind: lamp_post, x: 192, y: 82 }
@@ -1284,7 +1278,6 @@ objects:
   - { kind: small_tree, x: 176, y: 120, turns: 1 }
   - { kind: bin, x: 94, y: 124 }
   - { kind: table, x: 30, y: 34 }
-  - { kind: bush, x: 155, y: 36, turns: 1 }
   - { kind: crate, x: 185, y: 17 }
   - { kind: sandbags, x: 96, y: 72 }
   - { kind: bush, x: 64, y: 26, variant: flowers }
@@ -1417,7 +1410,6 @@ objects:
   - { kind: van, x: 226, y: 83 }
   - { kind: sandbags, x: 96, y: 57 }
   - { kind: small_tree, x: 161, y: 211 }
-  - { kind: small_tree, x: 154, y: 151, turns: 1 }
   - { kind: sandbags, x: 40, y: 229 }
   - { kind: crate, x: 32, y: 114 }
   - { kind: barrels, x: 60, y: 215, turns: 1 }
@@ -1574,7 +1566,6 @@ objects:
   - { kind: bush, x: 144, y: 16, variant: flowers }
   - { kind: lamp_post, x: 82, y: 234 }
   - { kind: table, x: 39, y: 35 }
-  - { kind: pine, x: 140, y: 194, turns: 1 }
   - { kind: lamp_post, x: 12, y: 211 }
   - { kind: crate_stack, x: 213, y: 78 }
   - { kind: shelf, x: 174, y: 149 }
@@ -2017,7 +2008,6 @@ objects:
   - { kind: shelf, x: 113, y: 140 }
   - { kind: lamp_post, x: 15, y: 158 }
   - { kind: lamp_post, x: 200, y: 181 }
-  - { kind: tree, x: 42, y: 77 }
   - { kind: table, x: 39, y: 193 }
   - { kind: sandbags, x: 56, y: 227 }
   - { kind: bench, x: 146, y: 80 }
@@ -2041,7 +2031,6 @@ objects:
   - { kind: lamp_post, x: 219, y: 102 }
   - { kind: shelf, x: 18, y: 110 }
   - { kind: barrels, x: 210, y: 105, turns: 1 }
-  - { kind: bush, x: 73, y: 190, turns: 1 }
   - { kind: shelf, x: 177, y: 65 }
   - { kind: crate, x: 181, y: 73 }
   - { kind: sandbags, x: 211, y: 28 }
@@ -2147,6 +2136,7 @@ objects:
   - { kind: sandbags, x: 177, y: 217 }
   - { kind: shelf, x: 19, y: 107 }
   - { kind: bin, x: 131, y: 226 }
+  - { kind: potted_plant, x: 149, y: 42 }
   - { kind: crate, x: 197, y: 44 }
   - { kind: sandbags, x: 112, y: 57 }
   - { kind: sandbags, x: 177, y: 223 }
@@ -2182,6 +2172,7 @@ objects:
   - { kind: van, x: 108, y: 87 }
   - { kind: container, x: 187, y: 98 }
   - { kind: sandbags, x: 228, y: 150 }
+  - { kind: sofa, x: 72, y: 190 }
   - { kind: bin, x: 168, y: 181 }
   - { kind: shelf, x: 38, y: 104 }
   - { kind: bus_shelter, x: 210, y: 161 }
@@ -2466,7 +2457,6 @@ objects:
   - { kind: bin, x: 210, y: 12 }
   - { kind: tree, x: 73, y: 69, turns: 1 }
   - { kind: crate, x: 174, y: 14, turns: 1 }
-  - { kind: pine, x: 154, y: 152, turns: 1 }
   - { kind: sandbags, x: 96, y: 63 }
   - { kind: container, x: 217, y: 107, variant: green }
   - { kind: sandbags, x: 226, y: 35 }
@@ -2690,7 +2680,6 @@ objects:
   - { kind: tree, x: 18, y: 185, turns: 1 }
   - { kind: sandbags, x: 19, y: 172 }
   - { kind: lamp_post, x: 92, y: 44 }
-  - { kind: bush, x: 117, y: 177 }
   - { kind: shelf, x: 21, y: 98 }
   - { kind: shelf, x: 112, y: 149 }
   - { kind: crate, x: 140, y: 213, turns: 1 }
@@ -2864,7 +2853,6 @@ objects:
   - { kind: shelf, x: 106, y: 140 }
   - { kind: hydrant, x: 207, y: 142 }
   - { kind: sandbags, x: 212, y: 141 }
-  - { kind: pine, x: 152, y: 156 }
   - { kind: sandbags, x: 72, y: 211 }
   - { kind: bus_shelter, x: 99, y: 82 }
   - { kind: sandbags, x: 212, y: 22 }
@@ -2953,7 +2941,6 @@ objects:
   - { kind: sandbags, x: 118, y: 22 }
   - { kind: sandbags, x: 42, y: 223 }
   - { kind: sandbags, x: 232, y: 156 }
-  - { kind: bench, x: 139, y: 193, turns: 1 }
   - { kind: sandbags, x: 176, y: 223 }
   - { kind: shelf, x: 39, y: 95 }
   - { kind: pickup, x: 97, y: 32, turns: 3, variant: mustard }
@@ -3036,7 +3023,6 @@ objects:
   - { kind: crate_stack, x: 28, y: 57, turns: 1 }
   - { kind: lamp_post, x: 207, y: 16 }
   - { kind: barrels, x: 93, y: 149 }
-  - { kind: bench, x: 154, y: 40 }
   - { kind: container, x: 185, y: 182, variant: blue }
   - { kind: crate_stack, x: 173, y: 105, turns: 1 }
   - { kind: bin, x: 131, y: 179 }

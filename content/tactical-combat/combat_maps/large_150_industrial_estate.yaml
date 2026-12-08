@@ -509,7 +509,6 @@ objects:
   - { kind: crate, x: 72, y: 123 }
   - { kind: shelf, x: 116, y: 73 }
   - { kind: shelf, x: 115, y: 40 }
-  - { kind: pine, x: 70, y: 108 }
   - { kind: bin, x: 101, y: 16 }
   - { kind: shelf, x: 76, y: 18 }
   - { kind: tree, x: 48, y: 82, turns: 1 }
@@ -630,7 +629,6 @@ objects:
   - { kind: lamp_post, x: 58, y: 114 }
   - { kind: shelf, x: 107, y: 119 }
   - { kind: shelf, x: 109, y: 107 }
-  - { kind: tree, x: 71, y: 107, turns: 1 }
   - { kind: barrels, x: 107, y: 132, turns: 1 }
   - { kind: hydrant, x: 116, y: 101 }
   - { kind: crate, x: 28, y: 22 }
@@ -1384,7 +1382,6 @@ objects:
   - { kind: shelf, x: 76, y: 21 }
   - { kind: hatchback, x: 99, y: 110, turns: 1, variant: silver }
   - { kind: pickup, x: 33, y: 95, turns: 2, variant: blue }
-  - { kind: small_tree, x: 63, y: 110, turns: 1 }
   - { kind: shelf, x: 128, y: 73 }
   - { kind: potted_plant, x: 128, y: 16 }
   - { kind: crate, x: 42, y: 114, turns: 1 }
