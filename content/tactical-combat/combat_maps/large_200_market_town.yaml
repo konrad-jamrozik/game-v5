@@ -1,6 +1,6 @@
-id: market_town
+id: large_200_market_town
 type: CombatMap
-name: Market town
+name: Market town (200 × 200)
 width: 200
 height: 200
 edge_pieces:

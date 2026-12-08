@@ -1,6 +1,6 @@
-id: suburb
+id: large_100_suburb
 type: CombatMap
-name: Suburb
+name: Suburb (100 × 100)
 width: 100
 height: 100
 edge_pieces:

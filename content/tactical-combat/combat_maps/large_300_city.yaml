@@ -1,6 +1,6 @@
-id: city
+id: large_300_city
 type: CombatMap
-name: City
+name: City (300 × 300)
 width: 300
 height: 300
 edge_pieces:
