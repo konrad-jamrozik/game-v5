@@ -54,6 +54,12 @@ A measurement compares versions rather than promising speeds, so the same benchm
 
 A Performance change that is meant to change no rule is suggested to be checked to end every benchmark Campaign in the same [Campaign state](../../design/foundation/core-concepts.md#campaign-and-session), e.g. by comparing a hash of the final Campaign state.
 
+Repeated runs buy only steadier times, so each measurement is suggested to run no more than its question needs:
+
+- **Hash check:** one run of each version, since a hash does not vary from run to run. The runs of a hash check may go side by side, since only times suffer from it.
+- **Working measurement:** while a change is being made, a part of the benchmark, interleaved, e.g. the Tactical combat benchmark over its first 2 seeds, or only the fight that the change slows.
+- **Final measurement:** the whole benchmark, interleaved three times, once for the before and after that is reported or recorded in the Performance Log.
+
 The benchmarks used so far:
 
 | Benchmark | What it runs | Measures |
