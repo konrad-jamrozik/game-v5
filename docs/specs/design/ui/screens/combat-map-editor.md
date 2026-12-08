@@ -55,7 +55,7 @@ The map controls act on a Combat map as a whole.
 - **Duplicate:** a neutral button that makes a Custom Combat map equal to the Combat map shown, named after it with " copy" added, and shows it.
 - **Delete:** a destructive button that, after a [confirmation](../visual-design.md#dialogs), removes the Custom Combat map shown for good. The select then shows its first Combat map.
 - **Name:** a field holding the name of the Custom Combat map shown. A new name applies when the field loses the focus or the Enter key is pressed. An empty name, or one another Combat map of the select has, is not taken, and the field shows the earlier name again.
-- **Size:** a Width field and a Height field, each a whole number from 1 to 100, and a neutral Resize button that gives the Custom Combat map shown that size. Its north-west corner stays where it is: Tiles and Edges that no longer lie on the Combat map are dropped with what they hold, and new ones hold nothing.
+- **Size:** a Width field and a Height field, each a whole number from 1 to 300, and a neutral Resize button that gives the Custom Combat map shown that size. Its north-west corner stays where it is: Tiles and Edges that no longer lie on the Combat map are dropped with what they hold, and new ones hold nothing.
 
 # Brushes
 
