@@ -40,7 +40,7 @@ Who decides for a [Combatant](domain-model.md#combat), and what steers the decis
 | Holding | The Task of a Combatant that stays near the Tile on which it came to have that Task. | Defending; staying |
 | Falling back | The Task of a Combatant that goes toward the Starting area of its side. | Withdrawing; retreating, naming a Task |
 | Candidate Tile | A Tile that a Combatant weighs standing on when the Tactical AI decides for it. | Option, naming a Tile |
-| Reflex | What the Tactical AI gives a Combatant between its decisions, by few and quick checks: a [Shoot](tactical-combat.md#play) at or a [Face](tactical-combat.md#play) toward the nearest opponent. | Reaction; instinct |
+| Reflex | What the Tactical AI gives a Combatant between its decisions, by few and quick checks: a [Shoot](tactical-combat.md#play) at, a [Bomb](tactical-combat.md#play) at, or a [Face](tactical-combat.md#play) toward the nearest opponent. | Reaction; instinct |
 
 ## Tactician
 
@@ -54,7 +54,7 @@ What makes the Combatants of one side fight together.
 | Bounding overwatch | The way a side goes forward once it is near the other side: one half of its Fire teams makes a Bound while the other half is Overwatching, and the two halves swap after every Bound. | Leapfrogging, naming Bounding overwatch; fire and movement |
 | Bound | One turn of one half of the Fire teams of a side in Bounding overwatch, in which each of its Bounding Combatants makes one move to a Tile, in cover where it can, and raises its weapon there. | Leap; rush, naming a Bound |
 | Pathfinder | The Combatant of a side by whose way forward every Advancing, Bounding, and Overwatching Combatant of that side is drawn. | Lead, naming the Pathfinder; leader, naming the Pathfinder; point man |
-| Sheltered Tile | A Tile on which a Combatant has cover against every opponent that would see it there, and against the nearest one. | Safe Tile; covered Tile |
+| Sheltered Tile | A Tile on which a Combatant has cover against every opponent that would see it there, and against the nearest one, and from which it sees enough of the ground the opponents would come over. | Safe Tile; covered Tile |
 
 ## Tile score
 
@@ -72,6 +72,8 @@ The number that compares Candidate Tiles, and what it is made of.
 | Pull | What a Candidate Tile gains for lying nearer to what the Task of the Combatant draws it toward. | Attraction |
 | Spacing | What a Candidate Tile loses for each Combatant of the same side near it. | Crowding |
 | Shelter | What a Candidate Tile gains for the cover it has against the opponents. | Cover bonus |
+| Approach Tile | A Tile over which an opponent could come at a Combatant on a given Tile: one near that Tile and nearer than it to the nearest opponent. | Front, naming an Approach Tile |
+| Field of fire | The share of the Approach Tiles of a Tile that a Combatant on it would see. | Sector; view, naming a Field of fire |
 
 # Combatants the Tactical AI decides for
 
@@ -145,18 +147,18 @@ E.g., with a `bound_pause` of 100, a side of 4 has 2 Fire teams of 2, and its od
 
 ## Sheltered Tiles
 
-A Bounding Combatant stops in cover, and cover counts against those who shoot now and against the direction from which the other side comes. A Tile shelters a Combatant against an opponent when a [Piece](tactical-combat.md#pieces) that stops a shot stands between them at the Tile: a Piece [beside](tactical-combat.md#pieces) the Tile whose kind [`shelters`](tactical-combat.md#piecekind), which is not beside the Tile of the opponent, and which the straight line between the centres of the two Tiles meets, i.e. the line crosses its [Edge](tactical-combat.md#combat-map) or passes over its Tile. Where that line passes exactly through a corner of four Tiles, each of the [two ways around the corner](tactical-combat.md#line-of-sight) must hold such a Piece. A Tile is a Sheltered Tile for a Combatant when it shelters it against each of these opponents:
+A Bounding Combatant stops in cover, and cover counts against those who shoot now and against the direction from which the other side comes. A Tile shelters a Combatant against an opponent when a [Piece](tactical-combat.md#pieces) that stops a shot stands between them at the Tile: a Piece [beside](tactical-combat.md#pieces) the Tile whose kind [`shelters`](tactical-combat.md#piecekind), which is not beside the Tile of the opponent, and which the straight line between the centres of the two Tiles meets, i.e. the line crosses its [Edge](tactical-combat.md#combat-map) or passes over its Tile. Where that line passes exactly through a corner of four Tiles, each of the [two ways around the corner](tactical-combat.md#line-of-sight) must hold such a Piece. Cover that hides everything serves nobody, so a Tile is a Sheltered Tile for a Combatant only where its [Field of fire](#field-of-fire) there is at least `shelter_field_of_fire`, and where it shelters it against each of these opponents:
 
 - **Those that would see it:** each opponent whose Tile has [Line of sight](tactical-combat.md#position-and-sight) to the Tile.
 - **The nearest:** each opponent at the least distance from the Tile, whether or not its Tile has Line of sight to it, so that a Tile which nobody sees yet still shields the Combatant from where an opponent is likeliest to appear.
 
-A Piece further off on the line stops shots too, but it shelters nobody: it stops none once the opponent walks up to it, and a Combatant kneels low only behind a Piece beside its Tile, so a Combatant must be next to cover to be sheltered. E.g., a Tile with [Sandbags](tactical-combat.md#pieces) on the Tile east of it and no other Piece beside it is a Sheltered Tile for a Combatant whose only opponent stands 10 columns further east. It is none once a second opponent has Line of sight to it from 3 Tiles straight south of it, where no Piece stands between them.
+A Piece further off on the line stops shots too, but it shelters nobody: it stops none once the opponent walks up to it, and a Combatant kneels low only behind a Piece beside its Tile, so a Combatant must be next to cover to be sheltered. E.g., a Tile with [Sandbags](tactical-combat.md#pieces) on the Tile east of it and no other Piece beside it is a Sheltered Tile for a Combatant whose only opponent stands 10 columns further east, since it sees east over the Sandbags. It is none once a second opponent has Line of sight to it from 3 Tiles straight south of it, where no Piece stands between them. The Tile west of a long [Wall](tactical-combat.md#pieces) shelters that Combatant just as well, but it sees none of the ground east of the Wall, so it is no Sheltered Tile.
 
 # Decisions
 
 A Combatant does not think in every [Tick](tactical-combat.md#play): it decides when the plan of its last decision no longer holds, and now and then besides, and between decisions its [Reflexes](#reflexes) answer what happens around it. A decision is made at the start of a Tick, by the state the Tick found, for a Combatant that the Tactical AI then decides for. It falls due:
 
-- **At once:** when the fight begins, when the Tactical AI of its side is turned on, when [Bounding overwatch](#bounding-overwatch) says so, when an Order input takes its Tactical order, when a [Go to](tactical-combat.md#play) that a decision gave it fails, and when such a Go to ends while no opponent stands on a Tile to which its Tile has [Line of sight](tactical-combat.md#position-and-sight).
+- **At once:** when the fight begins, when the Tactical AI of its side is turned on, when [Bounding overwatch](#bounding-overwatch) says so, when an Order input takes its Tactical order, when a [Bomb](tactical-combat.md#play) that a decision gave it ends or fails, when a [Go to](tactical-combat.md#play) that a decision gave it fails, and when such a Go to ends while no opponent stands on a Tile to which its Tile has [Line of sight](tactical-combat.md#position-and-sight).
 - **After a delay:** `reaction_delay` after each of the following happens. After the first the delay is `unseen_reaction_delay` instead when that opponent then stands on a Tile outside the [Field of view](tactical-combat.md#position-and-sight) of the Combatant.
   - While the Combatant has a Go to, its Tile and the Tile of an opponent come to have Line of sight, or it is the target of the [Fire](tactical-combat.md#shots) of an opponent.
   - The Tile on which the Combatant stands comes to be a [Burning Tile](tactical-combat.md#blasts).
@@ -175,7 +177,7 @@ So each decision is made by a state that holds the Tactical orders which the ear
 
 ## Reflexes
 
-Between decisions a Combatant keeps to what the last one settled, i.e. where it stands and how it holds itself there, and only aims and shoots. So a Reflex weighs no Tile, and asks for the [Hit chances](#damage-rate) of one opponent at most. A Reflex is made for a Combatant that the Tactical AI decides for, that has no Go to, and that has no decision under way, `reaction_delay` after each of the following happens, or `unseen_reaction_delay` after the first two where that opponent then stands outside its Field of view:
+Between decisions a Combatant keeps to what the last one settled, i.e. where it stands and how it holds itself there, and only aims, shoots, and throws. So a Reflex weighs no Tile, asks for the [Hit chances](#damage-rate) of one opponent at most, and weighs a Bomb only at an opponent it sees and cannot shoot at. A Reflex is made for a Combatant that the Tactical AI decides for, that has no Go to, and that has no decision under way, `reaction_delay` after each of the following happens, or `unseen_reaction_delay` after the first two where that opponent then stands outside its Field of view:
 
 - its Tile and the Tile of an opponent come to have Line of sight, or cease to have it, or an opponent on a Tile that has it ceases to be Able to fight;
 - it is the target of the Fire of an opponent;
@@ -184,20 +186,21 @@ Between decisions a Combatant keeps to what the last one settled, i.e. where it 
 It waits, as a decision does, while a Tactical action of the Combatant is under way, and a decision made before it ends it. Reflexes are made for every such Combatant in the Tick they fall due, whatever `decision_interval` says. A Reflex gives, by the first of these that holds:
 
 1. **Shoot:** where the Combatant has a [Line of fire](tactical-combat.md#shots) to an opponent, the Shoot at the nearest such opponent, and among those at the same distance the first in the order of its side, with the [Shot type](tactical-combat.md#shots) of the greatest shot value at it, as [Tactical order of a decision](#tactical-order-of-a-decision) says, where that shot value is above 0.
-2. **Face:** otherwise, where its Tile has Line of sight to the Tile of an opponent, a Face that names the [Facing](tactical-combat.md#position-and-sight) nearest to the direction to the nearest such opponent, and the [Kneeling](tactical-combat.md#position-and-sight) and the [Lean](tactical-combat.md#position-and-sight) that the Combatant has.
-3. **Nothing:** otherwise, the Combatant goes on with the Tactical order it has.
+2. **Bomb:** otherwise, where its Tile has Line of sight to the Tile of an opponent, the Bomb with the greatest [Blast](tactical-combat.md#blasts) value among those that [Tactical order of a decision](#tactical-order-of-a-decision) weighs at the Tile of the nearest such opponent and at the Tiles beside it, where that Blast value is above 0.
+3. **Face:** otherwise, where its Tile has Line of sight to the Tile of an opponent, a Face that names the [Facing](tactical-combat.md#position-and-sight) nearest to the direction to the nearest such opponent, and the [Kneeling](tactical-combat.md#position-and-sight) and the [Lean](tactical-combat.md#position-and-sight) that the Combatant has.
+4. **Nothing:** otherwise, the Combatant goes on with the Tactical order it has.
 
-A Reflex that gives the Tactical order the Combatant already has changes nothing. E.g., an Overwatching Combatant that sees two opponents, one at a distance of 12 to which it has a Line of fire and one at 7 that kneels behind a [Half-wall](tactical-combat.md#pieces), out of its Line of fire, shoots at the one at 12, and turns toward the one at 7 once the first falls.
+A Reflex that gives the Tactical order the Combatant already has changes nothing. E.g., an Overwatching Combatant that sees two opponents, one at a distance of 12 to which it has a Line of fire and one at 7 that kneels behind a [Half-wall](tactical-combat.md#pieces), out of its Line of fire, shoots at the one at 12. Once the first falls, it throws a Frag grenade at the one at 7 where it carries one, and turns toward it otherwise.
 
 # Tile score
 
 Where a Combatant should stand has many sides: what it could hit from there, what could hit it, how long it takes to get there, and where its Task sends it. The Tile score puts them into one number, so that they are weighed against each other. It is formed for a Combatant and one of its Candidate Tiles, from terms that are each a [Decimal quantity](../foundation/numbers.md#glossary), and it is [evaluated exactly](../foundation/numbers.md#exact-evaluation) and rounded once:
 
 ```text
-Tile score = Round down to hundredths(Offence − Caution × Exposure − Travel + Pull − Spacing + Shelter)
+Tile score = Round down to hundredths(Offence − Caution × Exposure − Travel + Pull − Spacing + Shelter + field_of_fire_weight × Field of fire)
 ```
 
-E.g., an Offence of 1.10, a Caution of 1.2, an Exposure of 0.33, a Travel of 0.12, a Pull of 0.30, a Spacing of 0.06, and a Shelter of 0 give Round down to hundredths(1.10 − 0.396 − 0.12 + 0.30 − 0.06 + 0) = 0.82.
+E.g., an Offence of 1.10, a Caution of 1.2, an Exposure of 0.33, a Travel of 0.12, a Pull of 0.30, a Spacing of 0.06, a Shelter of 0, a `field_of_fire_weight` of 0.5, and a Field of fire of 0.40 give Round down to hundredths(1.10 − 0.396 − 0.12 + 0.30 − 0.06 + 0 + 0.20) = 1.02.
 
 ## Candidate Tiles
 
@@ -207,7 +210,7 @@ A Combatant weighs the Tile it stands on against the Tiles it could soon stand o
 - no [Go to](tactical-combat.md#play) of one of the others of its side names the Tile;
 - when its Task is Holding, the Tile is at a [distance](tactical-combat.md#tiles-and-edges) of at most `hold_radius` from the Tile on which the Combatant stood when it last came to have that Task;
 - when its Task is Falling back, the Tile belongs to the Starting area of its side where the Combatant stands on a Tile of that Starting area, and otherwise the [way left](#pull) from the Tile is less than the way left from the Tile the Combatant stands on;
-- when it is Bounding and has not made its move of the Bound, as [Bounding overwatch](#bounding-overwatch) says, the [way](#pull) to the Tile from the Tile on which the Combatant stood when the Bound started is at most `bound_reach`, and, when the way left from the Tile it stands on is more than 0, the way left from the Tile is less than that.
+- when it is Bounding and has not made its move of the Bound, as [Bounding overwatch](#bounding-overwatch) says, the [way](#pull) to the Tile from the Tile on which the Combatant stood when the Bound started is at most `bound_reach`, and, when the way left from the Tile it stands on is more than 0, the way left from the Tile is less than that, or, for a Sheltered Tile, at most `bound_detour` more than that. So a Bound may end behind a window of a building whose door lies off the way.
 
 A Bounding Combatant that has not made its move of the Bound goes from cover to cover: when at least one of those other Tiles is a [Sheltered Tile](#sheltered-tiles) for it, only the Sheltered Tiles among them are Candidate Tiles. A Combatant that [keeps its Tile](#bounding-overwatch) has no Candidate Tile but the one it stands on. E.g., a Bounding Combatant that has not made its move of the Bound, for which these rules leave 20 other Tiles, 4 of them Sheltered Tiles, weighs those 4 and the Tile it stands on. Where none of the 20 is a Sheltered Tile, it weighs all 20, so that open ground stops no side for good.
 
@@ -257,15 +260,15 @@ E.g., a Snap shot with a Hit chance of 450, an effective weapon damage of 14, an
 The first two terms say what the Combatant would deal and what it would take, with every opponent on the Tile on which it stands and with the body it has. The Combatant has the [body of the Tile](#body-on-a-tile).
 
 - **Offence:** the greatest Damage rate of the Combatant, on the Candidate Tile, against one of its opponents.
-- **Exposure:** what its opponents together would deal to it on a Tile, where an opponent that sees more Combatants to shoot at counts for less against each:
+- **Exposure:** what its opponents together would deal to it on a Tile, now and once they come a few Tiles nearer, where an opponent that sees more Combatants to shoot at counts for less against each:
 
   ```text
-  Exposure = Round down to hundredths(Σ over each opponent of (Damage rate of the opponent / (1 + others seen)))
+  Exposure = Round down to hundredths(Σ over each opponent of (max(Damage rate of the opponent, foresight_weight × Damage rate a few Tiles on) / (1 + others seen)))
   ```
 
-  The Damage rate is that of the opponent against the Combatant on that Tile, with that body, and `others seen` is the number of the others of the side of the Combatant to whose Tile the Tile of the opponent has Line of sight.
+  The Damage rate is that of the opponent against the Combatant on that Tile, with that body, and `others seen` is the number of the others of the side of the Combatant to whose Tile the Tile of the opponent has Line of sight. The Damage rate a few Tiles on is that of the opponent, standing and with no Lean, from the Tile at a distance of `foresight_distance` from its Tile on the straight line from the centre of its Tile to the centre of the Candidate Tile, or from the last Tile before it that the line reaches without crossing a Piece that a [Step](tactical-combat.md#step) cannot pass, and from its own Tile where the Candidate Tile is nearer than that. So a Tile that an opponent would see by walking round the end of a Wall is not taken for safe, and a room whose walls keep out every such line is.
 
-E.g., a Tile on which one opponent that sees one of the others has a Damage rate of 0.60 against the Combatant, and a second opponent that sees none of them one of 0.30, has an Exposure of 0.60 / 2 + 0.30 / 1 = 0.60.
+E.g., a Tile on which one opponent that sees one of the others has a Damage rate of 0.60 against the Combatant, and a second opponent that sees none of them one of 0.30, has an Exposure of 0.60 / 2 + 0.30 / 1 = 0.60. With a `foresight_weight` of 0.5, a third opponent that has no Line of fire to the Tile now and would have a Damage rate of 0.80 against it a few Tiles on adds 0.5 × 0.80 / 1 = 0.40, so the Exposure is 1.00.
 
 ## Caution
 
@@ -330,11 +333,21 @@ Shelter = Round down to hundredths(shelter_bonus × opponents it is sheltered ag
 
 So a Sheltered Tile has a Shelter of `shelter_bonus`. E.g., with a `shelter_bonus` of 0.5, a Tile that three opponents would see and that shelters the Combatant against two of them has a Shelter of 0.5 × 2 / 3 = 0.33.
 
+## Field of fire
+
+A Combatant must see the ground over which the other side would come, or it neither shoots first nor stands ready, and before the fight is joined Offence is 0 on every Tile and tells nothing of it. The Approach Tiles of a Tile, for a Combatant, are the Tiles at a distance of at most `approach_distance` from it that lie nearer than it to the opponent nearest to it, whose column and row, each counted from 0 at the north-west corner of the Combat map, are both even, so that a Tile has few of them to look at. The Field of fire of the Tile is the share of them that have Line of sight to the Tile, or to the Tile toward which a [Lean past a corner](#body-on-a-tile) of the Tile goes:
+
+```text
+Field of fire = Round down to hundredths(Approach Tiles in Line of sight / Approach Tiles)
+```
+
+It is 0 where the Tile has no Approach Tile. E.g., the Tile at the foot of a long Wall, on the side away from the nearest opponent, sees none of its Approach Tiles beyond the Wall and has a Field of fire of 0, while a Tile behind a window of a building that faces that opponent and sees 18 of its 20 Approach Tiles has a Field of fire of 0.90.
+
 # Tactical order of a decision
 
 A decision first settles where the Combatant should be, and then what it does there. The Combatant keeps its present Tile, i.e. the Tile that its Go to names, or the Tile it stands on when it has no Go to, unless that Tile is no Candidate Tile or the greatest Tile score among its Candidate Tiles exceeds the Tile score of that Tile by at least `commitment_margin`. Then it takes a Candidate Tile with the greatest Tile score. The margin keeps a Combatant from going back and forth between two Tiles that are nearly as good.
 
-- **Another Tile than it stands on:** the decision gives a Go to that Tile, with the [Step type](#step-type-of-a-go-to) that suits it.
+- **Another Tile than it stands on:** the decision gives a Go to that Tile, with the [Step type](#step-type-of-a-go-to) that suits it, unless a Bomb comes first: where the greatest Blast value that the Combatant has from the Tile it stands on, as weighed below, is above 0 and greater than every shot value it has there, the decision gives that Bomb, and the next decision falls due once the Bomb ends, so that the Combatant throws and then goes.
 - **The Tile it stands on, with another body:** where the Offence of the Tile is above 0 and the Combatant is not Kneeling as the [body of the Tile](#body-on-a-tile) is, or has not its Lean, the decision gives a [Face](tactical-combat.md#play) that names that body, with the [Facing](tactical-combat.md#position-and-sight) nearest to the direction from its Tile to the Tile of the opponent against which its Damage rate is greatest.
 - **The Tile it stands on, with a target:** otherwise a target is an opponent to which the Combatant has a Line of fire. Among every target and every Shot type that its Weapon handling offers, the decision gives the [Shoot](tactical-combat.md#play) with the greatest shot value, where that is above 0 and no [Blast](tactical-combat.md#blasts) value is greater:
 
@@ -344,15 +357,15 @@ A decision first settles where the Combatant should be, and then what it does th
 
   The time is that of the [Damage rate](#damage-rate) of the Shot type. The hit chance is the Hit chance of the Fire, were its Aim to start in this Tick at a target that makes no Step, with every Combatant as it is: the weapon settled as it is, the Unsteadiness the Combatant has, and the bodies of the other Combatants in the way. The own side chance is the [Probability](../foundation/numbers.md#glossary) that the shot hits one of the others of its side, in thousandths as a Hit chance is, so that a Combatant shoots past the others of its side only where the target is worth it. The shot value of a target that the Shoot of one of the others of its side names counts `focus_bonus` percent more, so that a side brings its opponents down one at a time.
 
-- **The Tile it stands on, with an [Explosive](tactical-combat.md#blasts):** a Combatant that carries an Explosive also weighs sending it, as one more way to deal damage, in the measure of a shot value. It weighs each Explosive it carries whose `delivery` is not `set`, at the Tile of each opponent for which the rules would let the Release start once the Combatant has turned toward that Tile and lowered its weapon. The decision gives the [Bomb](tactical-combat.md#play) with the greatest Blast value, where that is above 0 and greater than every shot value:
+- **The Tile it stands on, with an [Explosive](tactical-combat.md#blasts):** a Combatant that carries an Explosive also weighs sending it, as one more way to deal damage, in the measure of a shot value. It weighs each Explosive it carries whose `delivery` is not `set`, at the Tile of each opponent and at each Tile beside it, for which the rules would let the Release start once the Combatant has turned toward that Tile and lowered its weapon, so that an Explosive lands beside an opponent whose own Tile it cannot reach, e.g. behind the Half-wall it kneels at. The decision gives the [Bomb](tactical-combat.md#play) with the greatest Blast value, where that is above 0 and greater than every shot value:
 
   ```text
   Blast value = Σ over each opponent of (damage outcome + burns) × 10 / time
   burns       = expected_burns × burn_damage for an opponent on a Tile that the Blast would set burning, and 0 for any other
-  time        = lower + release_time + time from the Release to the Blast + raise
+  time        = lower + release_time + raise
   ```
 
-  The damage outcomes are those of the Blast, were the Release to take effect in this Tick and the Explosive to burst in it, with every Combatant as it stands. The burns are what its flames add: an opponent that they catch gets out of them, and takes a few burns on its way. The `lower` and the `raise` are those of the Weapon handling of the Combatant, so the time is what the Bomb takes from its shooting. Two things keep a side from wasting Explosives and from harming itself. An opponent counts for nothing while the middle of its body lies within the `blast_radius` of an Explosive under way, from its [Blast point](tactical-combat.md#blasts), or of the Explosive of a Bomb that one of the others of its side has, from the middle of the Tile that Bomb names. And a Bomb whose Blast would harm the Combatant or one of the others of its side, or set burning a Tile on which one of them stands, is not weighed.
+  The damage outcomes are those of the Blast, were the Release to take effect in this Tick and the Explosive to burst in it, with every Combatant as it stands. The burns are what its flames add: an opponent that they catch gets out of them, and takes a few burns on its way. The `lower` and the `raise` are those of the Weapon handling of the Combatant, so the time is only what the Bomb takes from its shooting: the Combatant shoots again while the Explosive flies and its fuse burns, so those count for nothing. Two things keep a side from wasting Explosives and from harming itself. An opponent counts for nothing while the middle of its body lies within the `blast_radius` of an Explosive under way, from its [Blast point](tactical-combat.md#blasts), or of the Explosive of a Bomb that one of the others of its side has, from the middle of the Tile that Bomb names. And a Bomb whose Blast would harm the Combatant or one of the others of its side, or set burning a Tile on which one of them stands, is not weighed.
 
 - **The Tile it stands on, without a target:** where no shot value and no Blast value is above 0, the decision gives a Face that names Kneeling, the Facing nearest to the direction from its Tile to the Tile of the opponent at the least distance, and the Lean with which it watches round a corner: the Lean toward the Tile to which the first Step of the [way](#pull) from its Tile to the Tile of that opponent goes, where the Tile has that [Lean past a corner](#body-on-a-tile), and none otherwise. A Combatant that is so already, with a raised weapon, is given no Tactical order, and waits.
 
@@ -391,6 +404,7 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 | `bounding_overwatch_distance` | The distance, in Tiles, from an opponent at or within which a side starts Bounding overwatch: a whole number of at least 0. | [Bounding overwatch](#bounding-overwatch) |
 | `bound_reach` | The greatest way to a Candidate Tile of a Bounding Combatant that has not made its move of the Bound, from the Tile on which it stood when the Bound started, at least 1. | [Candidate Tiles](#candidate-tiles) |
 | `bound_pause` | The least time from when one Bound of a side starts to when the next does, at least 1. | [Bounding overwatch](#bounding-overwatch) |
+| `bound_detour` | How much greater than the way left from the Tile a Bounding Combatant stands on the way left from a Sheltered Tile of its move of the Bound may be, at least 0. | [Candidate Tiles](#candidate-tiles) |
 | `commitment_margin` | By how much the Tile score of another Candidate Tile must exceed that of the present Tile, at least 0. | [Tactical order of a decision](#tactical-order-of-a-decision) |
 | `fall_back_health_fraction` | The share of its effective max health at or below which a Combatant whose Stance no Set Stance input gave is Falling back, from 0 to 1. | [Stance and Task](#stance-and-task) |
 | `caution` | The Caution of a Combatant at full health whose Task factor is 1, at least 0. | [Caution](#caution) |
@@ -405,6 +419,11 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 | `spacing_distance` | The distance, in Tiles, beyond which one of the others of its side takes nothing from a Candidate Tile: a whole number of at least 1. | [Spacing](#spacing) |
 | `shelter_bonus` | What a Sheltered Tile gains, at least 0. | [Shelter](#shelter) |
 | `shelter_reach` | The longest time of a Path to a Sheltered Tile that a Combatant which keeps its Tile may take, at least 1. | [Bounding overwatch](#bounding-overwatch) |
+| `shelter_field_of_fire` | The least Field of fire of a Sheltered Tile, from 0 to 1. | [Sheltered Tiles](#sheltered-tiles) |
+| `approach_distance` | The greatest distance, in Tiles, of an Approach Tile from its Tile: a whole number of at least 1. | [Field of fire](#field-of-fire) |
+| `field_of_fire_weight` | What a Field of fire of 1 adds to a Tile score, at least 0. | [Tile score](#tile-score) |
+| `foresight_distance` | How many Tiles nearer an opponent counts a Damage rate a few Tiles on from: a whole number of at least 0. | [Offence and Exposure](#offence-and-exposure) |
+| `foresight_weight` | How much a Damage rate a few Tiles on weighs against one from where the opponent stands, from 0 to 1. | [Offence and Exposure](#offence-and-exposure) |
 | `focus_bonus` | The percent by which a target counts for more when one of the others of its side has a Shoot at it: a whole number of at least 0. | [Tactical order of a decision](#tactical-order-of-a-decision) |
 | `friendly_fire_weight` | How much the chance that a shot hits one of the others of its side weighs against its Hit chance, at least 0. | [Tactical order of a decision](#tactical-order-of-a-decision) |
 | `cautious_reach` | The most Steps of a Path that a Combatant makes as Cautious steps: a whole number of at least 0. | [Step type of a Go to](#step-type-of-a-go-to) |

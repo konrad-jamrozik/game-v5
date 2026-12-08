@@ -42,9 +42,11 @@ blast: rocket
 id: c4_charge
 type: Explosive
 name: C4 charge
-delivery: set
-release_time: 150 # setting it down takes long
-fuse: 400 # and leaves the Combatant the time of about 15 Sprint steps to get away
+delivery: thrown
+range: 12 # it is heavy: 80% of the range of a grenade
+release_time: 80 # a heavy pack takes longer to throw than a grenade
+flight_time: 10 # and flies slower
+fuse: 100 # it lies a while before it bursts
 breach_radius: 3.1 # it levels a small building
 blast_radius: 5.5
 damage: 120
