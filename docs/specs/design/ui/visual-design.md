@@ -112,6 +112,7 @@ Each colour has one role, so that the same colour always means the same thing ac
 | Brass | `#C9A24A` | The casing a kinetic shot throws. |
 | Beam | `#7FD8F0` | The beam of an [energy shot](screens/combat-replay.md#energy-shots) of the Combat replay, the light that gathers at its muzzle, and the glow and embers of its hit. |
 | Beam fringe | `#B99CFF` | The halo, the filaments, and the closing ring of a `focused_laser_rifle`. |
+| Sight | `#B44DFF` | The shade of the [Tiles](../mechanics/tactical-combat.md#combat-map) to which a [Combatant](../mechanics/domain-model.md#combat) has [Line of sight](../mechanics/tactical-combat.md#line-of-sight) in the [Combat simulator V2](screens/combat-simulator-v2.md#sight). |
 | Limit band | `#E5484D` at 12% opacity | The band that marks a losing limit on a chart. |
 | Scrim | `#0D0D0B` at 72% opacity | The layer that dims the screen behind a dialog. |
 | Control backdrop | `#0D0D0B` at 55% opacity | The fill behind a group of controls that stands over a Background artwork, with 10 px of inner padding and the control corner radius, so that the artwork interferes less with reading the controls, e.g. the checkboxes of the Agents View. |
