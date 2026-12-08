@@ -266,7 +266,7 @@ The Player closes every view opened over a screen the same way and finds its clo
 
 - **Shape:** the close control is a square neutral button, 36 px wide and tall, holding a ✕, never a text button, e.g. one labelled Close.
 - **Place:** it ends the title row of its view, at the right edge of the view's rectangle inset by that view's inner padding, never at the corner of the window when the view is narrower. It sits on the title's line, centred on it, whatever else the row holds, so that the ✕ is at the same place in every Detail view.
-- **Escape:** the Escape key does what the close control of the topmost open view does, except in a Detail view that shows a [Back control](gui.md#glossary), where it [does what the Back control does](screens/campaign-screen.md#view-trail), and except while the [search field of the Compendium View](screens/compendium-view.md#panes) holds text, where it clears that field.
+- **Escape:** the Escape key does what the close control of the topmost open view does, except in a Detail view that shows a [Back control](gui.md#glossary), where it [does what the Back control does](screens/campaign-screen.md#view-trail), and except while the [search field of the Compendium View](screens/compendium-view.md#panes) holds text, where it clears that field, and except on the [Combat simulator V2](screens/combat-simulator-v2.md#layout), which it never closes.
 
 ## Tables
 
