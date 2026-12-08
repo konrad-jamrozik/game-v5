@@ -42,7 +42,7 @@ cover_value: 10 # what a decision counts, as health, for an opponent whose cover
 pinned_bounds: 4 # a side is Pinned when its last 4 Bounds brought it no nearer to the opponents
 pinned_gain: 1 # by how many Tiles those Bounds must have brought it nearer, on the mean, for it not to be Pinned
 flank_angle: 60 # how far round from the rest of its side, in degrees, a Flank Tile lies, as seen from the flanked opponent
-flank_time: 1500 # the longest a Flank Tile stands before the Flanking Fire teams give up and the other half bounds: 150 Time Units
+flank_time: 2000 # the longest a Flank Tile stands before the Flanking Fire teams give up and the other half bounds: 200 Time Units
 least_explosive_tokens: 2 # the fewest Explosive tokens a side holds at Begin
 combatants_per_explosive_token: 8 # beyond those, a side holds one Explosive token for each 8 of its Combatants: 4 for a side of 30
 explosive_token_time: 3000 # how long after its Release an Explosive token comes back: 300 Time Units
