@@ -55,7 +55,8 @@ The simulators are tools of the Game designer, so one button stands for all of t
 
 - the [Combat simulator](combat-simulator.md#glossary), while it is [shown](combat-simulator.md#opening-the-combat-simulator);
 - the [Combat simulator V2](combat-simulator-v2.md#glossary), while it is [shown](combat-simulator-v2.md#opening-the-combat-simulator-v2);
-- the [Shooting simulator](shooting-simulator.md#glossary), while it is [shown](shooting-simulator.md#opening-the-shooting-simulator).
+- the [Shooting simulator](shooting-simulator.md#glossary), while it is [shown](shooting-simulator.md#opening-the-shooting-simulator);
+- the [Tactics simulator](tactics-simulator.md#glossary), while it is [shown](tactics-simulator.md#opening-the-tactics-simulator).
 
 A button shows its screen in place of the Main menu. The dialog has a close control, which, as the Escape key and a click outside it do, closes it and leaves the Main menu as it was.
 

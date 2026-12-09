@@ -17,7 +17,7 @@ These informative views are derived from the registered Markdown specifications.
 | Design             | Foundation        | 17             |
 | Design             | Mechanics         | 15             |
 | Design             | Content           | 1              |
-| Design             | UI                | 25             |
+| Design             | UI                | 26             |
 | Design             | Autopilot AIs     | 3              |
 | Implementation     | Mandatory         | 6              |
 | Implementation     | Guidance          | 6              |
@@ -118,6 +118,7 @@ These informative views are derived from the registered Markdown specifications.
 | SSIM | [Shooting Simulator](../specs/design/ui/screens/shooting-simulator.md) | The Shooting simulator screen of the graphical user interface: how it opens, the ground it builds, how it places a shooter and its target, what it shows of the Spread and of the Hit chance, its charts, its editor of the values of shooting, and its Fire mode. |
 | STVIEW | [Storage View](../specs/design/ui/screens/storage-view.md) | What the Storage View of the Campaign screen shows of the Agency's Items and Ammo and of what it can buy, and how it sells and buys them. |
 | TRVIEW | [Turn Report View](../specs/design/ui/screens/turn-report-view.md) | What the Turn Report View of the Campaign screen shows of the most recent Turn report, and how it opens a Combat report or reopens the Turn summary. |
+| TSIM | [Tactics Simulator](../specs/design/ui/screens/tactics-simulator.md) | The Tactics simulator screen of the graphical user interface: how it opens, the Drills it offers and the Combat maps it builds for them, the Tactics panel with its Tactician, Decisions, and AI values tabs, and what its Map view marks of the Tacticians and of a decision. |
 | TSUM | [Turn Summary](../specs/design/ui/screens/turn-summary.md) | When the Turn summary dialog of the Campaign screen appears, which Summary events it shows, and how the Player steps through them; the Special events and the SpecialEvent GDRs. |
 | TUTOR | [Tutorials](../specs/design/ui/tutorials.md) | How the graphical user interface teaches the Player: the Tutorials settings, the Tutorial intro, the Tutorial bubbles and the TutorialBubble GDRs, Tutorial progress, and when a Tutorial bubble disappears. |
 | UVIEW | [Upgrades View](../specs/design/ui/screens/upgrades-view.md) | What the Upgrades View of the Campaign screen shows and how it purchases Upgrades. |

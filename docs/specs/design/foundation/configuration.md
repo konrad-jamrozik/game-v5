@@ -53,6 +53,7 @@ A Game build has the following Global configuration settings. The specification 
 | [Combat simulator V2](../ui/screens/combat-simulator-v2.md#glossary) shown | [Opening the Combat simulator V2](../ui/screens/combat-simulator-v2.md#opening-the-combat-simulator-v2) in Combat Simulator V2 |
 | Combat simulator V2 view options | [View options](../ui/screens/combat-simulator-v2.md#view-options) in Combat Simulator V2 |
 | [Shooting simulator](../ui/screens/shooting-simulator.md#glossary) options | [Values](../ui/screens/shooting-simulator.md#values) in Shooting Simulator |
+| [Tactics simulator](../ui/screens/tactics-simulator.md#glossary) view options | [Layout](../ui/screens/tactics-simulator.md#layout) in Tactics Simulator |
 | [Custom Combat maps](../ui/screens/combat-map-editor.md#glossary) | [Custom Combat maps](../ui/screens/combat-map-editor.md#custom-combat-maps) in Combat Map Editor |
 | [Screen limit](../ui/visual-design.md#glossary) | [Screen limit](../ui/visual-design.md#screen-limit) in Visual Design |
 | [Side panel](../ui/gui.md#glossary) hidden | [Hiding the Side panel](../ui/screens/campaign-screen.md#hiding-the-side-panel) in Campaign Screen |
