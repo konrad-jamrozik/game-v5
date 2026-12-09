@@ -24,6 +24,7 @@ fall_back_caution: 2.5
 travel_weight: 0.01 # what each Time Unit of getting to a Candidate Tile takes from its Tile score
 route_exposure_weight: 0.02 # and what each Time Unit under 1 of Exposure on the way takes, times Caution
 pull_weight: 0.02 # what each Time Unit nearer to what the Task draws toward adds: 0.08 for a straight Step
+seen_step_weight: 2 # how much more each Step of the way forward counts for each opponent that would see the Tile it goes to, so that a side goes round where it is seen
 spacing_penalty: 0.4 # for another Combatant of its side beside a Candidate Tile: 5 straight Steps of Pull
 spacing_distance: 6 # beyond this distance, in Tiles, another Combatant of its side takes nothing
 shelter_bonus: 1 # what a Sheltered Tile gains: far more than the commitment_margin and the Travel of a few Steps

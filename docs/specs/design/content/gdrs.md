@@ -193,6 +193,7 @@ The [coverage of parameter GDRs](../mechanics/compendium.md#coverage-of-paramete
 | `tactical_ai_parameters` | `travel_weight` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `route_exposure_weight` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `pull_weight` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `seen_step_weight` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `spacing_penalty` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `spacing_distance` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `shelter_bonus` | As for `cautious_step`. |
