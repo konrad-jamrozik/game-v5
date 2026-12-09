@@ -462,7 +462,7 @@ How an Explosive gets to where it bursts is its `delivery`, and each of the thre
 
 | `delivery` | The Tile | The Blast point |
 | --- | --- | --- |
-| `thrown` | A Tile of the Combat map that holds no Tile object, at a distance of at most `range` from the Tile of the Combatant, that is [not hidden](#line-of-sight) from the Combatant, i.e. a Tile in sight of it. So an Explosive is thrown over a Half-wall and through a window, and not over a Wall. | The middle of the Tile, on the ground. |
+| `thrown` | A Tile of the Combat map that holds no Tile object, at a distance of at most `range` from the Tile of the Combatant. It flies in an arc high over every Piece, so the Tile need not be [in sight](#line-of-sight) of the Combatant, e.g. it is thrown over a Wall into the yard beyond it. | The middle of the Tile, on the ground. |
 | `launched` | Another Tile of the Combat map, at a distance of at most `range` from the Tile of the Combatant. | Where the first thing stops the straight line from the middle of the Weapon voxel of the Combatant to the middle of the Tile on the ground: a Voxel of a Piece or the body of another Combatant, as either [stops a shot](#line-of-fire), and otherwise the ground at the end of that line. |
 | `set` | The Tile the Combatant stands on. | The middle of the Tile, on the ground. |
 

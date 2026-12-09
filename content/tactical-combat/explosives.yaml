@@ -30,7 +30,7 @@ id: rocket
 type: Explosive
 name: Rocket
 delivery: launched
-range: 30
+range: 40
 release_time: 80 # the launcher comes up to the shoulder first
 flight_time: 2 # it flies fast and straight, and bursts on the first thing in its way
 fuse: 0
