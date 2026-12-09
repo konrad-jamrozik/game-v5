@@ -222,7 +222,7 @@ Which Combat maps a [Game build](../foundation/core-concepts.md#game-build-and-c
 | Property | Meaning |
 | --- | --- |
 | `name` | The display name of the Combat map, e.g. "Compound". It is non-empty text. |
-| `width`, `height` | The [size of the Combat map](#tiles-and-edges) in Tiles, each a whole number from 1 to 300. |
+| `width`, `height` | The [size of the Combat map](#tiles-and-edges) in Tiles, each a whole number from 1 to 120. |
 | `edge_pieces` | What each character of `north_edges` and `west_edges` stands for in this file: for each character, a letter or a digit, the `kind`, the identifier of a [PieceKind](#piecekind) of Edge piece, and where the Edge piece has one, the `variant`, the `id` of a variant of that kind. |
 | `north_edges` | A list of `height` + 1 texts of `width` characters each. Each of the first `height` texts holds the north Edges of one row of Tiles, and the last text the south Edges of the last row. A character is `.` for an Edge with no Edge piece, or a character of `edge_pieces`. |
 | `west_edges` | A list of `height` texts of `width` + 1 characters each, with the characters of `north_edges`. Each text holds the west Edges of one row of Tiles, and as its last character the east Edge of the row's last Tile. |
