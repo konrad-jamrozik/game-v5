@@ -22,6 +22,7 @@ It is a tool for the Game designer and it is unfinished, so it is hidden twice: 
 | --- | --- |
 | Combat simulator V2 | The screen of the GUI that shows a [Combat map](../../mechanics/tactical-combat.md#combat-map) in the Map view, and on which the Game designer builds and tries [Tactical combat](../../mechanics/tactical-combat.md#combat-map). |
 | Map view | The drawing of one Combat map in three dimensions, which the Game designer turns, zooms, and moves. |
+| Crown | A part of a [Tile object](../../mechanics/tactical-combat.md#pieces) whose PieceMaterial, as the variant of its [Piece](../../mechanics/tactical-combat.md#pieces) puts it in place, stops no shot, and that reaches out over the [Tiles](../../mechanics/tactical-combat.md#combat-map) around those the Tile object fills, e.g. the leaves of a tree, which stand over the trunk that stops a shot. |
 | Side colour | The colour by which the Map view and the Combat panel tell what belongs to one side, e.g. the clothes of its Combatants: one for the Agents' side and another for the Enemies' side. |
 | Combat panel | The part of the Combat simulator V2 in which the Game designer sets up a Tactical combat, lets it run, and steers it by [Tactical inputs](../../mechanics/tactical-combat.md#play). |
 | Selection | The [Combatants](../../mechanics/domain-model.md#combat) of one side that are selected together and are given an [order by pointer](#orders-by-pointer) together; one of them is the selected Combatant, which the Selected Combatant part shows. |
@@ -46,6 +47,7 @@ The Combat simulator V2 gives the screen to the Map view, under one row of contr
 - **Walls:** a neutral button that turns [cutting walls down](#walls-cut-down) off and on, and that the W key presses. It reads "Show all walls" while walls are cut down, as they are when the screen opens, and "Cut walls" while every wall stands at its full height.
 - **Look:** a neutral button that steps the Map view through its [three looks](#drawing-of-the-pieces), textured, flat colours, and mono colours, and that the F key presses. It reads the name of the look a press brings: "Flat colours" while the look is textured, as it is when the screen opens, "Mono colours" while it is flat colours, and "Textures" while it is mono colours.
 - **Roofs:** a neutral button that hides and shows the [roofs](#drawing-of-the-pieces), and that the R key presses. It reads "Hide roofs" while roofs are shown, as they are when the screen opens, and "Show roofs" while they are hidden. It is disabled, with a tooltip that says why, while the Map view draws no roof either way: in the flat colours look and the mono colours look, and while walls are cut down.
+- **Crowns:** a neutral button that hides and shows the [Crowns](#drawing-of-the-pieces), apart from the roofs, and that the Y key presses. It reads "Hide crowns" while Crowns are shown, as they are when the screen opens, and "Show crowns" while they are hidden.
 - **Grid:** a "Grid" checkbox, on when the screen opens, whose tooltip reads "Show the grid of [Tiles](../../mechanics/tactical-combat.md#combat-map) on the floor". While it is off, the Map view draws no line of the [grid of Tiles](#drawing-of-the-pieces), so that the ground is seen as it looks.
 - **[Screen limit](../visual-design.md#glossary):** the "Min res" checkbox, whose tooltip reads "Limit the screen to the minimal resolution, 1,408 × 784", and which sets the [Screen limit](../visual-design.md#screen-limit), so that the Game designer tries the screen at the size of the [Reference window](../visual-design.md#reference-window) without leaving it.
 - **Reset view:** a neutral button that brings the Map view back to its opening view.
@@ -71,7 +73,7 @@ At the bottom right corner of the Map view stands the [Music control](../music.m
 How the Game designer looks at a fight seldom changes, so the screen opens as it was last left, in every later [Session](../../foundation/core-concepts.md#campaign-and-session). The [Global configuration](../../foundation/configuration.md#global-configuration) setting Combat simulator V2 view options holds what each of these controls was last set to:
 
 - the Combat map shown;
-- whether [walls are cut down](#walls-cut-down), the look of the Map view, whether roofs are shown, the Grid checkbox, and whether the legend is expanded;
+- whether [walls are cut down](#walls-cut-down), the look of the Map view, whether roofs are shown, whether Crowns are shown, the Grid checkbox, and whether the legend is expanded;
 - what the Panel button was last set to, and the Speed;
 - the checkbox and the select of the [Tile scores](#tile-scores), and the Orders by pointer checkbox;
 - the Line of sight select, the Sight lines checkbox, the [Aim lines](combat-replay.md#glossary) checkbox, and the Spread cone checkbox of the [Sight part](#sight);
@@ -100,6 +102,7 @@ In every look the variant of a Piece puts its PieceMaterials in place, a PieceMa
 | What | Drawn as |
 | --- | --- |
 | Roof | A `flat` roof is a slab over its Tiles with a low rim, and a `gable` roof two slopes that meet in a ridge along its longer side. Each lies on top of the walls under it, in the `pattern` and the `color` of its PieceMaterial. A roof is drawn in the textured look, while roofs are shown and [walls are not cut down](#walls-cut-down). |
+| Crown | Drawn in every look while Crowns are shown. While they are hidden, neither it nor its shadow is drawn, and the rest of its Piece stands as it is, e.g. the whole trunk of a tree, so that the floor and the Combatants under the trees are seen. |
 | [Open Door](../../mechanics/tactical-combat.md#position-and-sight) | The Voxels of the kind it is once opened, and its leaf swung open against the [Edge piece](../../mechanics/tactical-combat.md#pieces) beside it. |
 | Starting area | Diagonal stripes on the floor of its Tiles, in a grey slightly tinted with the Side colour of its side, so that it is taken for no tint of [Tile scores](#tile-scores): one for the Agents' side and another for the [Enemies' side](../../mechanics/combat.md#combatant-condition-in-a-combat). |
 
