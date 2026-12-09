@@ -19,7 +19,9 @@ burst: { aim: 1, fires: 3 }
 full_auto: { aim: 1, fires: 10 }
 burst_interval: 3 # each Fire of a Shot type after its first
 scoped_sight_angle: 15 # degrees to either side of the target that a shooter sees during the Aim of a Scoped shot
+sight_range: 30 # the farthest, in Tiles, that a Combatant sees and has a Line of fire
 reference_skill: 100 # the effective skill at which a Weapon handling has its Spreads and its pace as authored
+skill_exponent: 0.5 # a shooter of 4 times the reference_skill strays half as far and settles twice as fast, and one of a quarter strays twice as far
 kneeling_aim_factor: 1.5 # a Kneeling shooter settles its weapon half again as fast
 kneeling_kick_factor: 0.7 # and a Fire widens its Spread less
 unseen_attacker_spread: 0.85 # what the Spread of the shot of an Unseen attacker is multiplied by

@@ -84,7 +84,7 @@ Where a Combatant stands, where it goes, and what it sees.
 | Kneeling | What a Combatant is while it is down on one knee: lower and steadier than otherwise, and unable to make a Step. | Crouched; crouching; prone |
 | Lean | What a Combatant has while it bends out past one Edge of its Tile, toward north, east, south, or west, so that it sees and shoots past a Piece beside it. | Peek; sidestep, naming a Lean |
 | Open Door | A Door that a Combatant has stepped through in the Tactical combat. |  |
-| Line of sight | The Tiles a Combatant sees: those in front of it, at most 60° to either side of its Facing, that no Piece hides from it. | LOS; Field of view; view cone; FOV; sight line, naming Line of sight |
+| Line of sight | The Tiles a Combatant sees: those in front of it, at most 60° to either side of its Facing and at most `sight_range` Tiles away, that no Piece hides from it. | LOS; Field of view; view cone; FOV; sight line, naming Line of sight |
 | Tile in sight | A Tile in the Line of sight of a Combatant. | Watched Tile; visible Tile; seen Tile |
 | Sight line | What joins two Combatants of opposite sides when at least one of them has the Tile the other stands on in sight. | Line of sight, naming a Sight line |
 
@@ -338,6 +338,8 @@ A Combatant sees what lies in front of it and is not hidden from it. Those Tiles
 
 A Combatant does not see behind itself. A Tile lies in front of a Combatant when it is the Tile the Combatant stands on, or when its centre lies, seen from the centre of that Tile, in a direction at most 60° away from the Facing of the Combatant, so that it sees 120° wide. E.g., in front of a Combatant with the Facing north lies the Tile 2 rows to the north and 3 columns to the east, which lies 56.3° from north, and not the Tile 1 row to the north and 2 columns to the east, which lies 63.4° from it. A sight shows little beside the target: during the Aim of a Scoped shot only the Tile of the shooter and the Tiles in a direction at most `scoped_sight_angle` away from the direction to the Tile of its target lie in front of it.
 
+Nor does a Combatant see far, so that a fight is joined at the distances at which shots are made and not across a whole Combat map. A Tile at a distance of more than `sight_range` from the Tile a Combatant stands on is in sight of it nowhere, whatever lies between. E.g., with a `sight_range` of 30, a Combatant has in sight across open ground the Tile 30 columns east of it, and neither the Tile 31 columns east nor the Tile 22 columns east and 22 rows south, which lies at a distance of 31.
+
 A Combatant looks from the Tile it stands on and, while it has a Lean, also from the Tile toward which it leans. A Tile is hidden from it when the straight line from the centre of each Tile it looks from to the centre of that Tile is blocked somewhere. Whether a line is blocked is a question about the ground alone:
 
 - **Edges:** the line is blocked where it crosses an Edge whose Edge piece has Sight Blocked.
@@ -346,15 +348,15 @@ A Combatant looks from the Tile it stands on and, while it has a Lean, also from
 
 A Combatant blocks no line, and the line from a Tile to itself is blocked nowhere.
 
-A Combatant Able to fight has in sight each Tile that lies in front of it and is not hidden from it. It has another Combatant in sight when it has in sight the Tile on which that Combatant stands, or the Tile toward which that Combatant leans. A Sight line joins two Combatants of opposite sides, both Able to fight, when at least one of them has the other in sight.
+A Combatant Able to fight has in sight each Tile that lies in front of it, at a distance of at most `sight_range` from the Tile it stands on, and is not hidden from it. It has another Combatant in sight when it has in sight the Tile on which that Combatant stands, or the Tile toward which that Combatant leans. A Sight line joins two Combatants of opposite sides, both Able to fight, when at least one of them has the other in sight.
 
-Where no Combatant stands, or where its Facing does not matter, the rules ask what a Tile would have in sight. One Tile would have another in sight when the straight line between their centres is blocked nowhere, i.e. when a Combatant that stood on the one with no Lean, turned toward the other, would have it in sight. It holds both ways.
+Where no Combatant stands, or where its Facing does not matter, the rules ask what a Tile would have in sight. One Tile would have another in sight when the two lie at a distance of at most `sight_range` and the straight line between their centres is blocked nowhere, i.e. when a Combatant that stood on the one with no Lean, turned toward the other, would have it in sight. It holds both ways.
 
 E.g., two Combatants turned toward each other across open ground have each other in sight. When a Rotation of one turns it away from the other, only the other still has it in sight, and the Sight line between them stays. A Combatant that stands behind the corner of a Wall and leans past it has the Tiles along the Wall in sight, and a Combatant on one of them turned toward it has it in sight.
 
 # Line of fire
 
-Whether a shot can reach a Combatant is a question about bodies and not about Tiles: a shooter that leans past a corner reaches what the Tile it stands on does not see, and a target that kneels behind Sandbags shows half of itself. A Combatant has a Line of fire to another Combatant when some straight line from the middle of its Weapon voxel reaches the body of the other before anything stops it. What stops such a line stops a shot:
+Whether a shot can reach a Combatant is a question about bodies and not about Tiles: a shooter that leans past a corner reaches what the Tile it stands on does not see, and a target that kneels behind Sandbags shows half of itself. A Combatant has a Line of fire to another Combatant when the Tile of the other lies at a distance of at most `sight_range` from its own, so that nobody aims at what lies past its sight, and some straight line from the middle of its Weapon voxel reaches the body of the other before anything stops it. What stops such a line stops a shot:
 
 - **Pieces:** each Voxel of a Piece that stands, i.e. whose Voxel column is not broken, and whose [PieceMaterial](#piecematerial) has `stops_shots`. A line that meets no such Voxel passes the Piece, e.g. under a table or through the glass of a window.
 - **Bodies:** the body of every other Combatant Able to fight, of either side. The body of the Combatant itself stops none of its lines.
@@ -391,15 +393,16 @@ How far a shot strays is the Spread of the weapon in the Tick of its Fire: a wea
 A weapon is settled on at most one target, with one Spread, and it stays so only while its Combatant keeps still: it is settled no more once the Combatant starts a Step, a Kneel, a Stand up, a Lean out, a Lean back, or a Lower.
 
 ```text
-start  = start_spread × reference_skill / effective skill
-best   = best_spread × reference_skill / effective skill
-pace   = effective skill / reference_skill × kneeling factor / (1 + crossing / tracking)
-spread = best + (spread − best) × 0.5 ^ (pace / aim_half_time)
+skill factor = (effective skill / reference_skill) ^ skill_exponent
+start        = start_spread / skill factor
+best         = best_spread / skill factor
+pace         = skill factor × kneeling factor / (1 + crossing / tracking)
+spread       = best + (spread − best) × 0.5 ^ (pace / aim_half_time)
 ```
 
 - **Where an Aim starts:** an Aim at the target on which the weapon is settled starts from the Spread the weapon has, and at most from `start`. Every other Aim settles the weapon on its target with a Spread of `start`.
 - **Narrowing:** each Tick of an Aim gives the weapon the `spread` of the last line, so the part of its Spread above `best` halves in each `aim_half_time` at a `pace` of 1.
-- **Skill:** the [effective skill](agents-spec.md#effective-skill) is that of the shooter, so a Combatant of twice the `reference_skill` strays half as far and settles twice as fast.
+- **Skill:** the [effective skill](agents-spec.md#effective-skill) is that of the shooter. [Effective skills](agents-spec.md#combatant-attributes) range far, e.g. from 40 to 800 among the Enemies, and `skill_exponent` keeps that range from deciding every shot, so that a skilled shooter is better and not sure: at a `skill_exponent` of 0.5, a Combatant of four times the `reference_skill` strays half as far and settles twice as fast, and one of a quarter of it strays twice as far.
 - **Kneeling factor:** `kneeling_aim_factor` for a Kneeling shooter, and 1 otherwise.
 - **Crossing:** how fast the target crosses the view of the shooter, in degrees for each Time Unit: 0 while the target makes no Step, and otherwise the angle, seen from the centre of the Tile of the shooter, between the centres of the Tile that the target leaves and the Tile it goes to, divided by the time of the Step in Time Units. `tracking` is that of the Weapon handling, so a target that crosses at `tracking` halves the pace.
 - **Kick:** each Fire, once its shot is made, widens the Spread of the weapon by the `kick` of the Weapon handling, times `kneeling_kick_factor` for a Kneeling shooter, and at most to `start`.
@@ -407,7 +410,7 @@ spread = best + (spread − best) × 0.5 ^ (pace / aim_half_time)
 
 Nothing but an Aim narrows the Spread of a weapon, and nothing but a Fire widens it. So a second shot at the same target starts from where the first left the weapon, and a shot at another target starts anew.
 
-E.g., a shooter with an effective skill of 100, at a `reference_skill` of 100, has a Weapon handling with a `start_spread` of 14, a `best_spread` of 1.5, and an `aim_half_time` of 30. An Aim of 30 Ticks at a target that makes no Step brings the Spread from 14 to 1.5 + 12.5 × 0.5 = 7.75, and one of 90 Ticks to 1.5 + 12.5 × 0.125 = 3.06…. For a Kneeling shooter, at a `kneeling_aim_factor` of 1.5, the Aim of 30 Ticks brings it to 1.5 + 12.5 × 0.5 ^ 1.5 = 5.91….
+E.g., a shooter with an effective skill of 100, at a `reference_skill` of 100, has a Weapon handling with a `start_spread` of 14, a `best_spread` of 1.5, and an `aim_half_time` of 30. An Aim of 30 Ticks at a target that makes no Step brings the Spread from 14 to 1.5 + 12.5 × 0.5 = 7.75, and one of 90 Ticks to 1.5 + 12.5 × 0.125 = 3.06…. For a Kneeling shooter, at a `kneeling_aim_factor` of 1.5, the Aim of 30 Ticks brings it to 1.5 + 12.5 × 0.5 ^ 1.5 = 5.91…. A shooter with an effective skill of 400 has, at a `skill_exponent` of 0.5, a skill factor of 2, so its `start` is 7 and its `best` 0.75, and the Aim of 30 Ticks brings its Spread to 0.75 + 6.25 × 0.5 ^ 2 = 2.31….
 
 ## Unsteadiness
 
@@ -564,7 +567,7 @@ How a Weapon handles in a Tactical combat is content of its own, apart from what
 | `aim_half_time` | The time of an Aim in which the part of the Spread above the best halves, at a pace of 1. | [Spread](#spread), [Shot types](#shot-types) |
 | `kick` | The degrees by which a Fire widens the Spread, at least 0. | [Spread](#spread) |
 | `tracking` | How well the Weapon follows a target that crosses the view: the crossing, in degrees for each Time Unit, at which an Aim narrows the Spread at half its pace. More than 0. | [Spread](#spread) |
-| `range` | The distance, in Tiles, within which the [Tactical AI](tactical-ai.md) brings the Weapon to bear: a whole number of at least 1. No rule of a shot reads it. | [Tactical AI](tactical-ai.md#pull) |
+| `range` | The distance, in Tiles, within which the [Tactical AI](tactical-ai.md) brings the Weapon to bear: a whole number of at least 1. No rule of a shot reads it, and the Tactical AI brings no Weapon to bear past `sight_range`. | [Tactical AI](tactical-ai.md#pull) |
 | `shot_types` | The Shot types the Weapon offers: a list of at least one of `hip_shot`, `snap_shot`, `aimed_shot`, `scoped_shot`, `burst`, and `full_auto`, each at most once. | [Shot types](#shot-types) |
 | `pellets` | Optional: how many shots one Fire of the Weapon makes: a whole number from 2 to 30. A Weapon whose Weapon handling has none makes one. | [What a shot hits](#what-a-shot-hits) |
 | `pellet_spread` | Present exactly when `pellets` is: the least Spread, in degrees, of each of those shots, more than 0 and at most 90. | [Spread](#spread) |
@@ -610,7 +613,9 @@ How long a Tactical action lasts, what widens and narrows a Spread whatever the 
 | `full_auto` | The Full auto. | [Shot types](#shot-types) |
 | `burst_interval` | The time of each Fire of a Shot type after its first, at least 1. | [Shot types](#shot-types) |
 | `scoped_sight_angle` | The degrees to either side of the direction to its target in which Tiles lie in front of a shooter during the Aim of a Scoped shot: more than 0 and at most 60. | [Line of sight](#line-of-sight) |
+| `sight_range` | The greatest distance, in Tiles, at which a Combatant has a Tile in sight or a Line of fire: a whole number of at least 1. | [Line of sight](#line-of-sight), [Line of fire](#line-of-fire) |
 | `reference_skill` | The effective skill at which a shooter has the Spreads and the pace of its Weapon handling as they are authored: a whole number of at least 1. | [Spread](#spread) |
+| `skill_exponent` | The power to which the effective skill of a shooter over the `reference_skill` is raised to give its skill factor: more than 0 and at most 1. | [Spread](#spread) |
 | `kneeling_aim_factor` | What the pace of the Aim of a Kneeling shooter is multiplied by, at least 1. | [Spread](#spread) |
 | `kneeling_kick_factor` | What the `kick` of the Fire of a Kneeling shooter is multiplied by, from 0 to 1. | [Spread](#spread) |
 | `unseen_attacker_spread` | What the Spread of the shot of an Unseen attacker is multiplied by: more than 0 and at most 1. | [Spread](#spread) |
