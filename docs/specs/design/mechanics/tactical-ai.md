@@ -61,7 +61,7 @@ What makes the Combatants of one side fight together.
 | Flank Tile | The Tile that the Flanking Combatants of a side go toward: one from which they would see an opponent in range whose cover does not shelter it against them, off to the side of where the rest of their side stands. | Flank point; Flank position |
 | Explosive token | One of the few that a side holds, each of which lets the Tactical AI give one Tactical order that sends an Explosive; one that is spent comes back a while later. | Explosive charge, naming an Explosive token |
 | Pathfinder | The Combatant of a side by whose way forward every Advancing, Bounding, and Overwatching Combatant of that side is drawn. | Lead, naming the Pathfinder; leader, naming the Pathfinder; point man |
-| Sheltered Tile | A Tile on which a Combatant has cover against every opponent that would see it there, and against the nearest one, and from which it sees enough of the ground the opponents would come over. | Safe Tile; covered Tile |
+| Sheltered Tile | A Tile on which a Combatant has cover against every opponent that would see it there, and against the nearest one where that one is near, and from which it sees enough of the ground the opponents would come over. | Safe Tile; covered Tile |
 
 ## Tile score
 
@@ -181,12 +181,12 @@ E.g., with a `least_explosive_tokens` of 2, a `combatants_per_explosive_token` o
 
 ## Sheltered Tiles
 
-A Bounding Combatant stops in cover, and cover counts against those who shoot now and against the direction from which the other side comes. A Tile shelters a Combatant against an opponent when a [Piece](tactical-combat.md#pieces) that stops a shot stands between them at the Tile: a Piece [beside](tactical-combat.md#pieces) the Tile whose kind [`shelters`](tactical-combat.md#piecekind), which is not beside the Tile of the opponent, and which the straight line between the centres of the two Tiles meets, i.e. the line crosses its [Edge](tactical-combat.md#combat-map) or passes over its Tile. Where that line passes exactly through a corner of four Tiles, each of the [two ways around the corner](tactical-combat.md#line-of-sight) must hold such a Piece. Cover that hides everything serves nobody, so a Tile is a Sheltered Tile for a Combatant only where its [Field of fire](#field-of-fire) there is at least `shelter_field_of_fire`, and where it shelters it against each of these opponents:
+A Bounding Combatant stops in cover, and cover counts against those who shoot now and against the direction from which the other side comes. A Tile shelters a Combatant against an opponent when a [Piece](tactical-combat.md#pieces) that stops a shot stands between them at the Tile: a Piece [beside](tactical-combat.md#pieces) the Tile whose kind [`shelters`](tactical-combat.md#piecekind), which is not beside the Tile of the opponent, and which the straight line between the centres of the two Tiles meets, i.e. the line crosses its [Edge](tactical-combat.md#combat-map) or passes over its Tile. Where that line passes exactly through a corner of four Tiles, each of the [two ways around the corner](tactical-combat.md#line-of-sight) must hold such a Piece. Cover that hides everything serves nobody, so a Tile is a Sheltered Tile for a Combatant only where its [Field of fire](#field-of-fire) there is at least `shelter_field_of_fire`, and where it shelters it against each of these opponents, of which there is at least one:
 
 - **Those that would see it:** each opponent whose Tile [would have](tactical-combat.md#line-of-sight) the [Tile in sight](tactical-combat.md#position-and-sight).
-- **The nearest:** each opponent at the least distance from the Tile, whether or not its Tile would have it in sight, so that a Tile which nobody sees yet still shields the Combatant from where an opponent is likeliest to appear.
+- **The nearest:** each opponent at the least distance from the Tile, where that distance is at most `bounding_overwatch_distance`, whether or not its Tile would have it in sight, so that a Tile which nobody sees yet still shields the Combatant from where an opponent is likeliest to appear. An opponent further off comes at it no time soon, and cover against it would only hold the Combatant back from the fight.
 
-A Piece further off on the line stops shots too, but it shelters nobody: it stops none once the opponent walks up to it, and a Combatant kneels low only behind a Piece beside its Tile, so a Combatant must be next to cover to be sheltered. E.g., a Tile with [Sandbags](tactical-combat.md#pieces) on the Tile east of it and no other Piece beside it is a Sheltered Tile for a Combatant whose only opponent stands 10 columns further east, since it sees east over the Sandbags. It is none once a second opponent 3 Tiles straight south of it would have it in sight, where no Piece stands between them. The Tile west of a long [Wall](tactical-combat.md#pieces) shelters that Combatant just as well, but it sees none of the ground east of the Wall, so it is no Sheltered Tile.
+A Piece further off on the line stops shots too, but it shelters nobody: it stops none once the opponent walks up to it, and a Combatant kneels low only behind a Piece beside its Tile, so a Combatant must be next to cover to be sheltered. E.g., a Tile with [Sandbags](tactical-combat.md#pieces) on the Tile east of it and no other Piece beside it is a Sheltered Tile for a Combatant whose only opponent stands 10 columns further east, since it sees east over the Sandbags. It is none once a second opponent 3 Tiles straight south of it would have it in sight, where no Piece stands between them. The Tile west of a long [Wall](tactical-combat.md#pieces) shelters that Combatant just as well, but it sees none of the ground east of the Wall, so it is no Sheltered Tile. E.g., with a `bounding_overwatch_distance` of 25, the Tile beside the Sandbags is no Sheltered Tile either once its only opponent stands 40 columns further east and would not have the Tile in sight, since no opponent counts.
 
 # Decisions
 
@@ -380,13 +380,13 @@ E.g., with a `spacing_penalty` of 0.3 and a `spacing_distance` of 4, one of the 
 
 ## Shelter
 
-A Combatant that shoots from the open is shot more easily than it shoots, and what Exposure tells of cover is small at a long distance, where every shot is unlikely. So cover counts by itself, and a Combatant goes to stand next to cover before it stands and shoots. The Shelter of a Candidate Tile is the share of the opponents that count for a [Sheltered Tile](#sheltered-tiles), i.e. those that would see it and the nearest, against whom the Tile shelters it:
+A Combatant that shoots from the open is shot more easily than it shoots, and what Exposure tells of cover is small at a long distance, where every shot is unlikely. So cover counts by itself, and a Combatant goes to stand next to cover before it stands and shoots. The Shelter of a Candidate Tile is the share of the opponents that count for a [Sheltered Tile](#sheltered-tiles), i.e. those that would see it and the nearest where that one is near, against whom the Tile shelters it:
 
 ```text
 Shelter = Round down to hundredths(shelter_bonus × opponents it is sheltered against / opponents that count)
 ```
 
-So a Sheltered Tile has a Shelter of `shelter_bonus`. E.g., with a `shelter_bonus` of 0.5, a Tile that three opponents would see and that shelters the Combatant against two of them has a Shelter of 0.5 × 2 / 3 = 0.33.
+It is 0 where no opponent counts, and where the [Field of fire](#field-of-fire) of the Tile is below `shelter_field_of_fire`, since there too cover that hides everything serves nobody. So a Sheltered Tile has a Shelter of `shelter_bonus`. E.g., with a `shelter_bonus` of 0.5, a Tile that three opponents would see and that shelters the Combatant against two of them has a Shelter of 0.5 × 2 / 3 = 0.33. E.g., the Tile at the foot of a long Wall, on the side away from the opponents, shelters the Combatant against every one of them but has a Field of fire of 0, so it has a Shelter of 0 and holds no Combatant there.
 
 ## Field of fire
 
@@ -457,7 +457,7 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 | `fire_team_size` | The most Combatants of a Fire team: a whole number of at least 1. | [Fire teams](#fire-teams) |
 | `team_radius` | The greatest distance, in Tiles, from the Tile of its Team leader of a Tile that another Combatant of a Fire team weighs: a whole number of at least 0. | [Candidate Tiles](#candidate-tiles) |
 | `hold_radius` | The greatest distance, in Tiles, of a Candidate Tile from where a Combatant came to have the Task Holding: a whole number of at least 0. | [Candidate Tiles](#candidate-tiles) |
-| `bounding_overwatch_distance` | The distance, in Tiles, from an opponent at or within which a side starts Bounding overwatch, and a Combatant has something to overwatch: a whole number of at least 0. | [Bounding overwatch](#bounding-overwatch); [Stance and Task](#stance-and-task) |
+| `bounding_overwatch_distance` | The distance, in Tiles, from an opponent at or within which a side starts Bounding overwatch, a Combatant has something to overwatch, and the nearest opponent counts for a Sheltered Tile: a whole number of at least 0. | [Bounding overwatch](#bounding-overwatch); [Stance and Task](#stance-and-task); [Sheltered Tiles](#sheltered-tiles) |
 | `bound_reach` | The greatest way to a Candidate Tile of a Bounding Combatant that has not made its move of the Bound, from the Tile on which it stood when the Bound started, at least 1. | [Candidate Tiles](#candidate-tiles) |
 | `bound_pause` | The least time from when one Bound of a side starts to when the next does, at least 1. | [Bounding overwatch](#bounding-overwatch) |
 | `bound_detour` | How much greater than the way left from the Tile a Bounding Combatant stands on the way left from a Sheltered Tile of its move of the Bound may be, at least 0. | [Candidate Tiles](#candidate-tiles) |
@@ -483,7 +483,7 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 | `spacing_distance` | The distance, in Tiles, beyond which one of the others of its side takes nothing from a Candidate Tile: a whole number of at least 1. | [Spacing](#spacing) |
 | `shelter_bonus` | What a Sheltered Tile gains, at least 0. | [Shelter](#shelter) |
 | `shelter_reach` | The longest time of a Path to a Sheltered Tile that a Combatant which keeps its Tile may take, at least 1. | [Bounding overwatch](#bounding-overwatch) |
-| `shelter_field_of_fire` | The least Field of fire of a Sheltered Tile, and of the Tile of a Combatant with something to overwatch, from 0 to 1. | [Sheltered Tiles](#sheltered-tiles); [Stance and Task](#stance-and-task) |
+| `shelter_field_of_fire` | The least Field of fire of a Sheltered Tile, of a Tile with a Shelter above 0, and of the Tile of a Combatant with something to overwatch, from 0 to 1. | [Sheltered Tiles](#sheltered-tiles); [Shelter](#shelter); [Stance and Task](#stance-and-task) |
 | `approach_distance` | The greatest distance, in Tiles, of an Approach Tile from its Tile: a whole number of at least 1. | [Field of fire](#field-of-fire) |
 | `field_of_fire_weight` | What a Field of fire of 1 adds to a Tile score, at least 0. | [Tile score](#tile-score) |
 | `foresight_distance` | How many Tiles nearer an opponent counts a Damage rate a few Tiles on from: a whole number of at least 0. | [Offence and Exposure](#offence-and-exposure) |
