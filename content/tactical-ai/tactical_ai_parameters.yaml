@@ -5,6 +5,7 @@ unseen_reaction_delay: 80 # and when the opponent that brought it stands on a Ti
 rethink_time: 200 # the longest a Combatant goes without deciding again
 decision_interval: 2 # the least time from one decision of a side to its next, so that a side thinks for one Combatant at a time
 tiles_per_tick: 4 # how many Candidate Tiles a decision weighs in each Tick, nearest first, so that it thinks over several Ticks
+combatants_per_tiles_per_tick: 25 # a decision weighs tiles_per_tick Candidate Tiles in each Tick for each 25 Combatants of its side Able to fight, or part of them: 16 for a side of 99
 reach_time: 600 # how long a Path to a Candidate Tile may take
 fine_reach_time: 240 # beyond this time of the Path, only one Tile in four is weighed, besides Sheltered Tiles and the Tile of its Go to: 6 straight Steps
 fire_team_size: 4 # the most Combatants of a Fire team: a side of 8 has 2 Fire teams of 4, and one of 99 has 25

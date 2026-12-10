@@ -161,6 +161,7 @@ The [coverage of parameter GDRs](../mechanics/compendium.md#coverage-of-paramete
 | `tactical_ai_parameters` | `rethink_time` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `decision_interval` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `tiles_per_tick` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `combatants_per_tiles_per_tick` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `reach_time` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `fine_reach_time` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `fire_team_size` | As for `cautious_step`. |
