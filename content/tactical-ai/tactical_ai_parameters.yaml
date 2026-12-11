@@ -1,6 +1,6 @@
 id: tactical_ai_parameters
 type: TacticalAiParameters
-reaction_delay: 20 # from something happening to the decision it brings; every time is in Ticks, of which a Time Unit has 10
+reaction_delay: 20 # from something happening to the decision or the Reaction it brings, with reflexes of 100; every time is in Ticks, of which a Time Unit has 10
 unseen_reaction_delay: 80 # and when the opponent that brought it stands on a Tile that does not lie in front of the Combatant
 rethink_time: 200 # the longest a Combatant goes without deciding again
 decision_interval: 2 # the least time from one decision of a side to its next, so that a side thinks for one Combatant at a time
@@ -19,6 +19,7 @@ commitment_margin: 0.2 # by how much another Candidate Tile must beat the one a 
 fall_back_health_fraction: 0.35 # at or below this share of its effective max health a Combatant whose Stance was not set is Falling back, while another of its side is above it
 caution: 1 # how much Exposure weighs against Offence for a Combatant at full health
 wounded_caution: 1.5 # a Combatant at half of its effective max health is 1 + 1.5 × 0.5 = 1.75 times as cautious
+suppressed_caution: 1 # and one under a Suppression of 100 is twice as cautious as under none
 advance_caution: 0.7 # the factor of each Task on Caution
 hold_position_caution: 1
 fall_back_caution: 2.5
@@ -35,6 +36,10 @@ approach_distance: 8 # how far, in Tiles, the Approach Tiles of a Tile lie from 
 field_of_fire_weight: 0.6 # what seeing every Approach Tile of a Candidate Tile adds to its Tile score
 foresight_distance: 3 # how many Tiles nearer an opponent may come before the Exposure counts what it would deal from there
 foresight_weight: 0.5 # how much what an opponent would deal from a few Tiles on weighs against what it deals from where it stands
+ducking_threat: 0.3 # how much an opponent that is Ducking still counts in an Exposure, since it shoots at nobody for a while
+unspotted_weight: 0.35 # how much hitting an opponent counts where it is only thought to be
+suppression_value: 0.03 # what each point of Suppression that a shot brings counts for, as health
+stun_weight: 0.6 # and each point of Stun
 focus_bonus: 15 # percent by which a target that another Combatant of its side has a Shoot at counts for more
 friendly_fire_weight: 1 # how much the chance of a shot to hit one of its own side weighs against its Hit chance
 cautious_reach: 2 # a Path of at most this many Steps is made in Cautious steps, with the weapon raised

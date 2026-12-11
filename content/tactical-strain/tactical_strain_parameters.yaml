@@ -1,0 +1,46 @@
+id: tactical_strain_parameters
+type: TacticalStrainParameters
+# Load: every weight is in kilograms.
+carrying_capacity: 40 # what a Combatant with a strength of 100 carries with ease
+armor_weight: 0.3 # for each point of armor: a Ballistic vest of 20 weighs 6
+# Energy: what each Tactical action takes, before the Relative Load adds to it, and what comes back in each Time Unit.
+energy_capacity: 100
+energy_recovery: 0.16
+cautious_energy: 0.2 # a straight Step of 6 Time Units, in which 0.96 comes back
+standard_energy: 0.5 # 4 Time Units, 0.64
+sprint_energy: 2 # 2.6 Time Units, 0.42: some 60 Tiles at a run before a rested Combatant is out of breath
+throw_energy: 3
+blow_energy: 6
+winded_share: 0.25
+# Exhaustion: what a fight takes out of a Combatant for good.
+exertion_exhaustion: 0.02 # for each point of Energy taken
+fight_exhaustion: 0.01 # in each Time Unit: 4 in a fight of 400
+exhaustion_free: 30 # up to here it costs nothing
+recovery_loss: 0.01
+morale_loss: 0.5
+# Suppression: how hard fire presses on those it is aimed at.
+shot_suppression: 0.6 # for each point of damage of a shot that passes at no distance: 8.4 for a Rifle
+suppression_radius: 1.5 # in Tiles
+blast_suppression: 80
+blast_reach: 2 # in blast_radius of the Explosive
+suppression_fade: 0.8 # in each Time Unit: from 100 to nothing in 125
+suppression_spread: 1 # at 100 the Spread is twice as wide
+suppression_slowdown: 0.5 # and a Step takes half as long again
+ducking_start: 50
+ducking_end: 25
+# Morale: what happens around a Combatant, and what it does when it has little left.
+fall_morale: 160 # shared by the side: 20 each on a side of 8, and 4 each on one of 40
+fall_morale_most: 20
+win_morale: 80
+win_morale_most: 10
+wound_morale: 40
+nerve_morale: 50
+unnerved_time: 1500 # 150 Time Units
+rally_morale: 60
+freezing_weight: 2
+fleeing_weight: 2
+firing_wildly_weight: 1
+# Stun
+blow_stun: 25 # one Blow that hits knocks out whoever wears no armor, and two one that does
+stun_fade: 0.1 # in each Time Unit
+waking_share: 0.5

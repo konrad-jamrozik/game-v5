@@ -110,11 +110,11 @@ Each colour has one role, so that the same colour always means the same thing ac
 | Tracer red | `#FF5236` | The round of a kinetic shot that fires a tracer round, and the brackets that close on the defender of a `sighted_rifle`. |
 | Health flash | `#FF0D00` | The flash of a figure in the [Combat simulator V2](screens/combat-simulator-v2.md) whose hit took health. |
 | Brass | `#C9A24A` | The casing a kinetic shot throws. |
-| Beam | `#7FD8F0` | The beam of an [energy shot](screens/combat-replay.md#energy-shots) of the Combat replay, the light that gathers at its muzzle, and the glow and embers of its hit. |
+| Beam | `#7FD8F0` | The beam of an [energy shot](screens/combat-replay.md#energy-shots) of the Combat replay, the light that gathers at its muzzle, and the glow and embers of its hit. Also the bar of the [Energy](../mechanics/tactical-strain.md#the-body) of a [Combatant](../mechanics/domain-model.md#combat) in the [Combat simulator V2](screens/combat-simulator-v2.md#symbols). |
 | Beam fringe | `#B99CFF` | The halo, the filaments, and the closing ring of a `focused_laser_rifle`. |
 | Mono piece | `#B4B4B4` | Every [Piece](../mechanics/tactical-combat.md#pieces) in the [mono colours look](screens/combat-simulator-v2.md#drawing-of-the-pieces). |
 | Mono ground | `#6E6E6E` | The ground of every [Tile](../mechanics/tactical-combat.md#combat-map) in that look. |
-| Sight | `#B44DFF` | The shade of the [Line of sight](../mechanics/tactical-combat.md#line-of-sight) of a [Combatant](../mechanics/domain-model.md#combat) in the [Combat simulator V2](screens/combat-simulator-v2.md#sight). |
+| Sight | `#B44DFF` | The shade of the [Line of sight](../mechanics/tactical-combat.md#line-of-sight) of a [Combatant](../mechanics/domain-model.md#combat) in the [Combat simulator V2](screens/combat-simulator-v2.md#sight), and the bar of its [Detection](../mechanics/tactical-detection.md#glossary). |
 | Limit band | `#E5484D` at 12% opacity | The band that marks a losing limit on a chart. |
 | Scrim | `#0D0D0B` at 72% opacity | The layer that dims the screen behind a dialog. |
 | Control backdrop | `#0D0D0B` at 55% opacity | The fill behind a group of controls that stands over a Background artwork, with 10 px of inner padding and the control corner radius, so that the artwork interferes less with reading the controls, e.g. the checkboxes of the Agents View. |

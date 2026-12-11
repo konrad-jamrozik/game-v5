@@ -1,0 +1,264 @@
+id: regular_profile
+type: AttributeProfile
+name: Regular
+strength: 100 # every Attribute is measured against 100, which is what a trained soldier has
+speed: 100
+endurance: 100
+throwing_accuracy: 100
+melee_skill: 100
+stealth: 100
+composure: 100
+willpower: 100
+reflexes: 100
+perception: 100
+---
+id: recruit_profile
+type: AttributeProfile
+name: Recruit
+strength: 100
+speed: 100
+endurance: 90
+throwing_accuracy: 80
+melee_skill: 80
+stealth: 90
+composure: 60 # fit enough, and not used to being shot at
+willpower: 70
+reflexes: 90
+perception: 90
+---
+id: veteran_profile
+type: AttributeProfile
+name: Veteran
+strength: 100
+speed: 100
+endurance: 110
+throwing_accuracy: 130
+melee_skill: 130
+stealth: 130
+composure: 200 # has seen it all, and is neither held down nor shaken easily
+willpower: 200
+reflexes: 140
+perception: 140
+---
+id: lightweight_scout_profile
+type: AttributeProfile
+name: Lightweight scout
+strength: 70 # runs far and unseen, as long as it carries little
+speed: 125
+endurance: 130
+throwing_accuracy: 100
+melee_skill: 80
+stealth: 160
+composure: 90
+willpower: 90
+reflexes: 120
+perception: 150
+---
+id: explosive_runner_profile
+type: AttributeProfile
+name: Explosive runner
+strength: 75
+speed: 130 # the fastest there is, and soon out of breath
+endurance: 60
+throwing_accuracy: 100
+melee_skill: 110
+stealth: 110
+composure: 100
+willpower: 90
+reflexes: 120
+perception: 100
+---
+id: heavy_infantry_profile
+type: AttributeProfile
+name: Heavy infantry
+strength: 170 # slow, loud, and hard to stop
+speed: 85
+endurance: 150
+throwing_accuracy: 110
+melee_skill: 120
+stealth: 60
+composure: 130
+willpower: 120
+reflexes: 90
+perception: 90
+---
+id: assault_specialist_profile
+type: AttributeProfile
+name: Assault specialist
+strength: 150 # made for one short rush that ends hand to hand
+speed: 120
+endurance: 70
+throwing_accuracy: 110
+melee_skill: 160
+stealth: 90
+composure: 140
+willpower: 110
+reflexes: 130
+perception: 100
+---
+id: marksman_profile
+type: AttributeProfile
+name: Marksman
+strength: 90
+speed: 95
+endurance: 100
+throwing_accuracy: 90
+melee_skill: 70
+stealth: 140 # sees first, is seen late, and stays calm
+composure: 150
+willpower: 110
+reflexes: 110
+perception: 170
+---
+id: grenadier_profile
+type: AttributeProfile
+name: Grenadier
+strength: 140 # throws far
+speed: 95
+endurance: 110
+throwing_accuracy: 250 # and to where it means to
+melee_skill: 110
+stealth: 90
+composure: 110
+willpower: 110
+reflexes: 100
+perception: 100
+---
+id: initiate_profile
+type: AttributeProfile
+name: Initiate
+enemy_archetype: initiate
+strength: 90
+speed: 95
+endurance: 80
+throwing_accuracy: 70
+melee_skill: 80
+stealth: 80
+composure: 50 # a believer with a pistol, who runs when it goes badly
+willpower: 60
+reflexes: 80
+perception: 80
+---
+id: operative_profile
+type: AttributeProfile
+name: Operative
+enemy_archetype: operative
+strength: 95
+speed: 105
+endurance: 100
+throwing_accuracy: 90
+melee_skill: 100
+stealth: 120 # used to work unnoticed
+composure: 80
+willpower: 80
+reflexes: 100
+perception: 100
+---
+id: handler_profile
+type: AttributeProfile
+name: Handler
+enemy_archetype: handler
+strength: 90
+speed: 100
+endurance: 90
+throwing_accuracy: 90
+melee_skill: 90
+stealth: 110
+composure: 100
+willpower: 110
+reflexes: 100
+perception: 120 # watches people for a living
+---
+id: soldier_profile
+type: AttributeProfile
+name: Soldier
+enemy_archetype: soldier
+strength: 110
+speed: 100
+endurance: 110
+throwing_accuracy: 100
+melee_skill: 100
+stealth: 90
+composure: 100
+willpower: 100
+reflexes: 100
+perception: 100
+---
+id: lieutenant_profile
+type: AttributeProfile
+name: Lieutenant
+enemy_archetype: lieutenant
+strength: 110
+speed: 100
+endurance: 110
+throwing_accuracy: 110
+melee_skill: 110
+stealth: 100
+composure: 130
+willpower: 130
+reflexes: 110
+perception: 120
+---
+id: elite_profile
+type: AttributeProfile
+name: Elite
+enemy_archetype: elite
+strength: 150 # carries a machine gun and Tactical armor as if they were nothing
+speed: 110
+endurance: 150
+throwing_accuracy: 130
+melee_skill: 150
+stealth: 100
+composure: 180
+willpower: 170
+reflexes: 140
+perception: 130
+terror: 5 # the first sight of one costs a little nerve
+---
+id: commander_profile
+type: AttributeProfile
+name: Commander
+enemy_archetype: commander
+strength: 130
+speed: 105
+endurance: 130
+throwing_accuracy: 130
+melee_skill: 140
+stealth: 110
+composure: 200
+willpower: 200
+reflexes: 140
+perception: 150
+terror: 8
+---
+id: high_commander_profile
+type: AttributeProfile
+name: High commander
+enemy_archetype: high_commander
+strength: 140
+speed: 105
+endurance: 140
+throwing_accuracy: 140
+melee_skill: 160
+stealth: 110
+composure: 250
+willpower: 250
+reflexes: 160
+perception: 170
+terror: 12
+---
+id: cult_leader_profile
+type: AttributeProfile
+name: Cult leader
+enemy_archetype: cult_leader
+strength: 160
+speed: 110
+endurance: 180
+throwing_accuracy: 160
+melee_skill: 220
+stealth: 120
+composure: 400 # nothing shakes one who thinks nothing can happen to them
+willpower: 400
+reflexes: 200
+perception: 200
+terror: 25 # and the sight of one shakes everybody else

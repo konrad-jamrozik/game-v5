@@ -52,7 +52,7 @@ Controls of the Shot tab put [Pieces](../../mechanics/tactical-combat.md#pieces)
 
 # Shooter and target
 
-The target is a Combatant of the Enemies' side and the shooter one of the Agents' side. Both have full health and no armor, the target is [invincible](../../mechanics/tactical-combat.md#combatants), and neither carries an [Explosive](../../mechanics/tactical-combat.md#blasts). The shooter starts 20 Tiles south of the target.
+The target is a Combatant of the Enemies' side and the shooter one of the Agents' side. Both have full health and no armor, and 100 for each [Attribute](../../mechanics/attributes.md#glossary) that an [Attribute profile](../../mechanics/attributes.md#glossary) holds. The target is [invincible](../../mechanics/tactical-combat.md#combatants), and neither carries an [Explosive](../../mechanics/tactical-combat.md#blasts). The [Tactical combat](../../mechanics/tactical-combat.md#combat-map) is in [Plain view](../../mechanics/tactical-detection.md#glossary), so that nothing hides the target from the shooter. The shooter starts 20 Tiles south of the target.
 
 - **Shooter:** a click on a Tile of the Map view that the shooter may stand on places it there, facing the target.
 - **Target:** dragging the target to a Tile moves it there and builds the ground round it again, and the shooter keeps its Tile where it may still stand on it. The target's [Facing](../../mechanics/tactical-combat.md#position-and-sight) is "Toward the shooter", at which it opens, or one of the eight [Facings](../../mechanics/tactical-combat.md#position-and-sight). The Q and E keys turn it by 45° to the left and to the right.
@@ -61,7 +61,7 @@ The Shot tab opens with one row of the Weapon, the Shot type, and the [Fire mode
 
 - **Weapon:** a select of every Weapon that a [Weapon handling](../../mechanics/tactical-combat.md#shots) of the Game build names, by its name, which opens at the rifle.
 - **[Shot type](../../mechanics/tactical-combat.md#shots):** a select of the [Shot types](../../mechanics/tactical-combat.md#shot-types) the Weapon offers, which opens at the [Snap shot](../../mechanics/tactical-combat.md#shots), or the first the Weapon offers.
-- **Skill:** the [effective skill](../../mechanics/agents-spec.md#combatant-attributes) of the shooter, a whole number from 40 to 800, which opens at 100.
+- **Shooting accuracy:** the [`shooting_accuracy`](../../mechanics/attributes.md#the-twelve-attributes) of the shooter, a whole number from 40 to 800, which opens at 100.
 - **Last [Step](../../mechanics/tactical-combat.md#position-and-sight):** the [Step type](../../mechanics/tactical-combat.md#position-and-sight) of the Step that took effect as the shooter's [Raise](../../mechanics/tactical-combat.md#shots) began, or "None", at which it opens.
 - **Target crossing:** "Stays", at which it opens, or Steps of one Step type square to the line from the shooter. It sets only what the Spreads are measured for: the target never leaves its Tile. While it is not "Stays", the target faces across the line, to the right of the shooter, and its figure walks on the spot in the gait of that Step type, and the Facing select of the target is disabled.
 - **Postures:** a [Kneeling](../../mechanics/tactical-combat.md#position-and-sight) checkbox and a [Lean](../../mechanics/tactical-combat.md#position-and-sight) select for the shooter and for the target, each Lean offering "None" and only the directions a [Lean out](../../mechanics/tactical-combat.md#kneeling-and-lean) on that Tile would allow.
@@ -98,7 +98,7 @@ Where a Volley of the Shot type makes more than one shot, i.e. its Fires times t
 
 # Values
 
-The Values tab is an editor of the Shooting values. A table holds one row for each Weapon handling, with a field for each of its properties but `weapon` and `shot_types`, which it shows as text, and fields below it for the properties of the TacticalCombatParameters that shooting reads: `aim` and `fires` of each Shot type, `burst_interval`, `sight_range`, `reference_skill`, `skill_exponent`, `kneeling_aim_factor`, `kneeling_kick_factor`, `unseen_attacker_spread`, `unsteadiness_half_time`, and the `step_time` and `unsteadiness` of each Step type.
+The Values tab is an editor of the Shooting values. A table holds one row for each Weapon handling, with a field for each of its properties but `weapon` and `shot_types`, which it shows as text, and `weight`, which no shot reads, and fields below it for the properties of the TacticalCombatParameters that shooting reads: `aim` and `fires` of each Shot type, `burst_interval`, `sight_range`, `reference_attribute`, `attribute_exponent`, `kneeling_aim_factor`, `kneeling_kick_factor`, `unseen_attacker_spread`, `unsteadiness_half_time`, and the `step_time` and `unsteadiness` of each Step type.
 
 - **Edits:** a value entered that its [GDR](../../foundation/core-concepts.md#game-build-and-content) permits stands at once in every Spread, Hit chance, chart, and Fire of the screen, and the field is outlined in Accent while it differs from the Game build's. A value its GDR would not permit changes nothing, and the field shows why.
 - **Reset:** a neutral button at the end of each row returns its values to those of the Game build, and "Reset all" returns every value.

@@ -1,0 +1,18 @@
+id: tactical_detection_parameters
+type: TacticalDetectionParameters
+# What a Combatant gains of Detection in each Time Unit from one opponent that has it in sight; it is Spotted at 100.
+detection_rate: 3 # for one that keeps still in the open as far off as sight goes: Spotted after 34 Time Units, and at half that distance after 17
+cautious_detection: 1.5 # what moving multiplies it by, by the Step type
+standard_detection: 2.5
+sprint_detection: 4
+kneeling_detection: 0.6 # and what makes a Combatant harder to see
+cover_detection: 0.5
+detection_fade: 2 # what it loses in each Time Unit in which nobody has it in sight: all of it in 50
+# How far off, in Tiles, what a Combatant does is heard.
+fire_noise: 40
+sprint_noise: 8
+standard_noise: 5
+cautious_noise: 1 # who creeps is heard by nobody but a neighbour
+door_noise: 8
+blow_noise: 6
+contact_time: 6000 # how long a side keeps a Contact of an opponent that it neither sees nor hears: 600 Time Units

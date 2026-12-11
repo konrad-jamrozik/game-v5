@@ -9,6 +9,8 @@ fuse: 60 # it lands, hops once, and bursts
 breach_radius: 1.15 # every radius is in Tiles: within this one its Blast breaks the Voxel columns of Pieces
 blast_radius: 3.5 # and within this one it harms Combatants, the more the nearer they are
 damage: 40 # the damage outcome of a Combatant at the Blast point that the Blast reaches whole
+stun: 10 # and how much it dazes that Combatant
+weight: 0.4 # in kilograms
 blast: frag # how its flight and its Blast look and sound
 ---
 id: incendiary_grenade
@@ -24,7 +26,23 @@ blast_radius: 1.5
 damage: 12 # and its Blast harms little: its flames do the harm
 burn_radius: 2.4 # its Blast leaves flames on the Tiles within this radius that they reach
 burn_time: 700 # for this long
+weight: 0.6
 blast: incendiary
+---
+id: stun_grenade
+type: Explosive
+name: Stun grenade
+delivery: thrown
+range: 15
+release_time: 50
+flight_time: 8
+fuse: 15 # it bursts almost as it lands
+breach_radius: 0 # it breaks nothing
+blast_radius: 4.5
+damage: 0 # and wounds nobody
+stun: 45 # but it knocks out whoever is near, for a while
+weight: 0.3
+blast: flash
 ---
 id: rocket
 type: Explosive
@@ -37,6 +55,8 @@ fuse: 0
 breach_radius: 1.9 # it opens a wall three Tiles wide
 blast_radius: 3.5
 damage: 60
+stun: 15
+weight: 6 # the launcher with it
 blast: rocket
 ---
 id: c4_charge
@@ -50,4 +70,6 @@ fuse: 100 # it lies a while before it bursts
 breach_radius: 3.1 # it levels a small building
 blast_radius: 5.5
 damage: 120
+stun: 30
+weight: 4
 blast: charge

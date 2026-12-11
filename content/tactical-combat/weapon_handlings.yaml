@@ -4,13 +4,14 @@ weapon: basic_pistol
 raise: 20 # every time is in Ticks, of which a Time Unit has 10
 lower: 15
 recover: 15
-start_spread: 4.5 # every Spread is in degrees, for a shooter with the reference_skill
+start_spread: 4.5 # every Spread is in degrees, for a shooter with a shooting_accuracy of the reference_attribute
 best_spread: 3.2 # a short weapon comes to bear at once and never gets precise, so it hits little past 15 Tiles
 aim_half_time: 15 # and it settles fast
 kick: 1 # what each Fire widens the Spread by
 tracking: 6 # a target that crosses the view at this many degrees a Time Unit halves the pace of the Aim
 range: 12 # the distance, in Tiles, within which the Tactical AI brings the Weapon to bear
 shot_types: [hip_shot, snap_shot, aimed_shot]
+weight: 1 # in kilograms, with its magazines
 ---
 id: combat_pistol_handling
 type: WeaponHandling
@@ -25,6 +26,7 @@ kick: 1.3
 tracking: 6
 range: 14
 shot_types: [hip_shot, snap_shot, aimed_shot]
+weight: 1.3
 ---
 id: rifle_handling
 type: WeaponHandling
@@ -39,6 +41,7 @@ kick: 1
 tracking: 3 # and it follows a crossing target worse
 range: 22
 shot_types: [hip_shot, snap_shot, aimed_shot, burst]
+weight: 4.5
 ---
 id: augmented_rifle_handling
 type: WeaponHandling
@@ -53,6 +56,7 @@ kick: 1
 tracking: 3
 range: 24
 shot_types: [hip_shot, snap_shot, aimed_shot, scoped_shot, burst]
+weight: 5
 ---
 id: machine_gun_handling
 type: WeaponHandling
@@ -67,6 +71,7 @@ kick: 0.46 # its weight takes the recoil, so a long row of Fires stays together
 tracking: 2
 range: 20
 shot_types: [hip_shot, snap_shot, burst, full_auto] # it has no Aimed shot
+weight: 10 # with a belt or two
 ---
 id: submachine_gun_handling
 type: WeaponHandling
@@ -81,6 +86,7 @@ kick: 0.57
 tracking: 6
 range: 12
 shot_types: [hip_shot, snap_shot, aimed_shot, burst, full_auto]
+weight: 3
 ---
 id: shotgun_handling
 type: WeaponHandling
@@ -95,6 +101,7 @@ kick: 2
 tracking: 8 # the best there is at a target that runs past
 range: 8
 shot_types: [hip_shot, snap_shot]
+weight: 4
 pellets: 8 # each Fire throws this many shots, which share the damage of the Weapon
 pellet_spread: 2 # and no Aim brings them closer together than this
 ---
@@ -111,6 +118,7 @@ kick: 3
 tracking: 1 # and nearly unable to follow a target that crosses the view
 range: 30
 shot_types: [hip_shot, snap_shot, aimed_shot, scoped_shot]
+weight: 7
 ---
 id: laser_pistol_handling
 type: WeaponHandling
@@ -125,6 +133,7 @@ kick: 0.4
 tracking: 6
 range: 16
 shot_types: [hip_shot, snap_shot, aimed_shot]
+weight: 1.5
 ---
 id: laser_rifle_handling
 type: WeaponHandling
@@ -139,6 +148,7 @@ kick: 0.4
 tracking: 3
 range: 26
 shot_types: [hip_shot, snap_shot, aimed_shot]
+weight: 5
 ---
 id: augmented_laser_rifle_handling
 type: WeaponHandling
@@ -153,3 +163,4 @@ kick: 0.4
 tracking: 3
 range: 28
 shot_types: [hip_shot, snap_shot, aimed_shot, scoped_shot]
+weight: 5.5

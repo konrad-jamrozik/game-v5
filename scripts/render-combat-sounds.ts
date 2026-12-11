@@ -357,6 +357,37 @@ const RECIPES: readonly Recipe[] = [
       noise({ at: 1.2, dur: 0.02, peak: 0.4, filter: 'highpass', f0: 3000 }),
     ],
   },
+  // A stun grenade: a crack sharper than that of a fragmentation grenade, hardly a body, and the ringing it leaves.
+  {
+    name: 'blast-flash',
+    level: 0.85,
+    seed: 75,
+    parts: [
+      noise({ dur: 0.06, peak: 1, filter: 'highpass', f0: 3000 }),
+      noise({ dur: 0.2, peak: 0.9, f0: 9000, f1: 900 }),
+      tone({ dur: 0.12, peak: 0.7, f0: 190, f1: 75 }),
+      noise({ at: 0.04, dur: 0.5, peak: 0.18, f0: 1300, f1: 300 }),
+      tone({ at: 0.06, attack: 0.08, dur: 1.3, peak: 0.06, f0: 3150 }),
+      tone({ at: 0.06, attack: 0.08, dur: 1.1, peak: 0.04, f0: 4210 }),
+    ],
+  },
+  // A Blow of a Strike: a dull thud with a slap of cloth where it hits, and a short, falling swing where it does not.
+  {
+    name: 'hit-blow',
+    level: 0.5,
+    seed: 76,
+    parts: [
+      tone({ dur: 0.12, peak: 0.9, f0: 145, f1: 46 }),
+      noise({ dur: 0.07, peak: 0.6, filter: 'bandpass', q: 1.2, f0: 950, f1: 320 }),
+      noise({ dur: 0.015, peak: 0.25, filter: 'highpass', f0: 2200 }),
+    ],
+  },
+  {
+    name: 'miss-blow',
+    level: 0.25,
+    seed: 77,
+    parts: [noise({ attack: 0.05, dur: 0.15, peak: 0.4, filter: 'bandpass', q: 1.6, f0: 1200, f1: 380 })],
+  },
 ]
 
 /** A small seeded generator of white noise, from -1 to 1. */

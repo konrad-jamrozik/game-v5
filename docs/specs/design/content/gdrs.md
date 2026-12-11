@@ -79,6 +79,10 @@ One ScheduledMissionSite opens every Campaign with a Foil recruitment push of Re
 
 The EnemyArchetypes form a ladder, and each tier of the Victory path brings its next rungs into play. Among the rank and file, a soldier roughly matches a newly hired [Agent](../mechanics/domain-model.md#agency-and-agents), the initiate and the operative are weaker, and an elite is about twice as skilled as a soldier. Each has an officer: the handler leads initiates and operatives, the lieutenant leads soldiers, and the commander leads elites. Above them stand the high commander and the cult leader, who leads a Faction and is met only at its headquarters.
 
+## Attributes GDRs
+
+Each [Attribute profile](../mechanics/attributes.md#glossary) without an `enemy_archetype` is one way to be good at the trade of an [Agent](../mechanics/domain-model.md#agency-and-agents), bought with a weakness, e.g. the Explosive runner is the fastest and the first out of breath. Three of them instead differ in experience alone: the Recruit, the Regular, and the Veteran, whose minds harden far more than their bodies do. Those of the EnemyArchetypes climb the ladder of their ranks, and what rises most on it is the mind: a believer with a pistol runs when the fight goes badly, and a Cult leader never does.
+
 ## Factions GDRs
 
 The three Factions differ only in when they wake. Red Dawn skips the first [Faction activity level](../mechanics/factions.md#glossary), at which a Faction carries out no operations, so it threatens the Agency from the first [Turn](../foundation/engine-contract.md#player-actions-and-turns), while Exalt and Black Lotus stay at that level for a while.
@@ -108,7 +112,10 @@ The GDRs are authored in YAML files under the `content/` directory at the reposi
 | `content/investigations/` | [Investigations](../mechanics/investigations.md) | `investigation_archetypes.yaml`, `investigation_parameters.yaml` |
 | `content/missions/` | [Missions](../mechanics/missions.md) | `mission_site_archetypes.yaml`, `mission_archetypes.yaml`, `scheduled_mission_sites.yaml` |
 | `content/combat/` | [Combat](../mechanics/combat.md) | `enemy_archetypes.yaml`, `weapons.yaml`, `armors.yaml`, `ammo_types.yaml`, `combat_parameters.yaml` |
+| `content/attributes/` | [Attributes](../mechanics/attributes.md) | `attribute_profiles.yaml` |
 | `content/tactical-combat/` | [Tactical Combat](../mechanics/tactical-combat.md) | `tactical_combat_parameters.yaml`, `weapon_handlings.yaml`, `explosives.yaml`, `piece_materials.yaml`, the directory `piece_kinds/`, with one file for each PieceKind, and the directory `combat_maps/`, with one file for each CombatMap |
+| `content/tactical-detection/` | [Tactical Detection](../mechanics/tactical-detection.md) | `tactical_detection_parameters.yaml` |
+| `content/tactical-strain/` | [Tactical Strain](../mechanics/tactical-strain.md) | `tactical_strain_parameters.yaml` |
 | `content/tactical-ai/` | [Tactical AI](../mechanics/tactical-ai.md) | `tactical_ai_parameters.yaml` |
 | `content/equipment/` | [Equipment](../mechanics/equipment.md) | `equipment_parameters.yaml` |
 | `content/agent-recovery/` | [Agent Recovery](../mechanics/agent-recovery.md) | `recovery_parameters.yaml` |
@@ -147,12 +154,19 @@ The [coverage of parameter GDRs](../mechanics/compendium.md#coverage-of-paramete
 | `tactical_combat_parameters` | `burst_interval` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `scoped_sight_angle` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `sight_range` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `reference_skill` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `skill_exponent` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `reference_attribute` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `attribute_exponent` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `kneeling_aim_factor` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `kneeling_kick_factor` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `unseen_attacker_spread` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `unspotted_spread` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `unsteadiness_half_time` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `blow_time` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `blow_damage` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `strike_chance` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `least_strike_chance` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `greatest_strike_chance` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `throw_scatter` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `burn_interval` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `burn_damage` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `door_burn_time` | As for `cautious_step`. |
@@ -205,6 +219,63 @@ The [coverage of parameter GDRs](../mechanics/compendium.md#coverage-of-paramete
 | `tactical_ai_parameters` | `cautious_reach` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `body_offence_share` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `expected_burns` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `suppressed_caution` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `ducking_threat` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `unspotted_weight` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `suppression_value` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `stun_weight` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `detection_rate` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `cautious_detection` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `standard_detection` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `sprint_detection` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `kneeling_detection` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `cover_detection` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `detection_fade` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `fire_noise` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `sprint_noise` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `standard_noise` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `cautious_noise` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `door_noise` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `blow_noise` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `contact_time` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `carrying_capacity` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `armor_weight` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `energy_capacity` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `energy_recovery` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `cautious_energy` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `standard_energy` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `sprint_energy` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `throw_energy` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `blow_energy` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `winded_share` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `exertion_exhaustion` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `fight_exhaustion` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `exhaustion_free` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `recovery_loss` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `morale_loss` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `shot_suppression` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `suppression_radius` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `blast_suppression` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `blast_reach` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `suppression_fade` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `suppression_spread` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `suppression_slowdown` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `ducking_start` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `ducking_end` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `fall_morale` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `fall_morale_most` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `win_morale` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `win_morale_most` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `wound_morale` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `nerve_morale` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `unnerved_time` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `rally_morale` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `freezing_weight` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `fleeing_weight` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `firing_wildly_weight` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `blow_stun` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `stun_fade` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `waking_share` | As for `cautious_step`. |
 
 The repository check `npm run compendium:check` reads the exemptions from this table, so a property added to a parameter GDR fails the check until an article explains the property or the table exempts it.
 

@@ -44,9 +44,21 @@ Mechanics specifications own the player-facing game systems: their rules, transi
 
 [Combat](combat.md) answers _how does a Combat play out?_ A Combat is fully automatic, and its result is reproducible.
 
+## Attributes
+
+[Attributes](attributes.md) answers _what is each Combatant good at?_ Only a Tactical combat reads them yet.
+
 ## Tactical Combat
 
 [Tactical Combat](tactical-combat.md) answers _what ground is a clash fought on when position matters, and what can a Combatant do, see, and hit on it as time passes?_ It stands beside Combat, and no Mission is decided by it.
+
+## Tactical Detection
+
+[Tactical Detection](tactical-detection.md) answers _what does each side of a Tactical combat know of the other, and how does it come to know it?_
+
+## Tactical Strain
+
+[Tactical Strain](tactical-strain.md) answers _what does a Tactical combat do to a Combatant besides wounding it?_
 
 ## Tactical AI
 
