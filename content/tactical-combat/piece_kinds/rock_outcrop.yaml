@@ -1,0 +1,22 @@
+id: rock_outcrop
+type: PieceKind
+name: Rock outcrop
+stands_on: tiles
+size: [3, 3]
+sight: blocked
+shelters: true
+parts: # a jumble of upright slabs of rock on a low mound, from 20 up to 50 Voxels high
+  - { shape: box, from: [2, 0, 2], to: [43, 12, 43], taper: [0.85, 0.85], material: sandstone_rock } # the mound they stand on
+  - { shape: box, from: [3, 0, 4], to: [16, 42, 24], taper: [0.55, 0.75], material: sandstone_rock } # the slabs, each narrower toward its top
+  - { shape: box, from: [14, 0, 3], to: [31, 50, 18], taper: [0.6, 0.5], material: sandstone_rock }
+  - { shape: box, from: [29, 0, 5], to: [43, 34, 22], taper: [0.65, 0.7], material: sandstone_rock }
+  - { shape: box, from: [12, 0, 20], to: [30, 36, 38], taper: [0.7, 0.6], material: sandstone_rock }
+  - { shape: box, from: [28, 0, 22], to: [43, 24, 42], taper: [0.6, 0.75], material: sandstone_rock }
+  - { shape: box, from: [2, 0, 24], to: [15, 20, 43], taper: [0.7, 0.6], material: sandstone_rock }
+  - { shape: box, from: [18, 30, 12], to: [34, 37, 22], taper: [0.85, 0.9], material: sandstone_rock } # a slab that fell across two others
+  - { shape: ellipsoid, from: [35, 0, 36], to: [44, 7, 44], material: sandstone_rock } # stones at its foot
+  - { shape: ellipsoid, from: [1, 0, 36], to: [9, 6, 44], material: sandstone_rock }
+  - { shape: ellipsoid, from: [36, 0, 1], to: [44, 5, 8], material: sandstone_rock }
+  - { shape: ellipsoid, from: [31, 18, 26], to: [38, 26, 33], material: dry_leaves } # a dry shrub grown in a crack
+variants:
+  - { id: granite, name: Granite, materials: { sandstone_rock: granite } }

@@ -1,0 +1,23 @@
+id: bed
+type: PieceKind
+name: Bed
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: false
+parts: # its head is at its west end; its wooden frame stops a shot up to 5 Voxels, and the mattress and the bedding stop none
+  - { shape: box, from: [1, 0, 1], to: [3, 16, 3], material: dark_wood } # the two posts at its head
+  - { shape: box, from: [1, 0, 12], to: [3, 16, 14], material: dark_wood }
+  - { shape: box, from: [1, 1, 3], to: [3, 15, 12], material: dark_wood } # the headboard, 1 metre high
+  - { shape: box, from: [27, 0, 1], to: [29, 11, 3], material: dark_wood } # the two posts at its foot
+  - { shape: box, from: [27, 0, 12], to: [29, 11, 14], material: dark_wood }
+  - { shape: box, from: [27, 1, 3], to: [29, 10, 12], material: dark_wood } # the footboard
+  - { shape: box, from: [3, 1, 1], to: [27, 5, 14], material: dark_wood } # the frame under the mattress
+  - { shape: box, from: [3, 5, 1], to: [27, 8, 14], material: linen } # the mattress in its sheet
+  - { shape: ellipsoid, from: [3.5, 7, 3], to: [9.5, 10, 12], material: linen } # the pillow
+  - { shape: box, from: [12, 5, 1], to: [27, 9, 14], material: cloth_blue } # the blanket
+  - { shape: box, from: [12, 8, 1], to: [14, 10, 14], material: linen } # the sheet, turned down over the blanket
+variants:
+  - { id: pine, name: Pine, materials: { dark_wood: light_wood, cloth_blue: cloth_green } }
+  - { id: white, name: White, materials: { dark_wood: white_panel, cloth_blue: cloth_red } }
+  - { id: iron, name: Iron, materials: { dark_wood: dark_steel, cloth_blue: cloth_grey } }

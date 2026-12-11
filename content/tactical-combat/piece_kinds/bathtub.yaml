@@ -1,0 +1,24 @@
+id: bathtub
+type: PieceKind
+name: Bathtub
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # a tub of enamelled cast iron on four feet, its taps at its east end; its sides stop a shot up to 9 Voxels
+  - { shape: ellipsoid, from: [3, 0, 3], to: [6, 3, 6], material: chrome } # the four feet
+  - { shape: ellipsoid, from: [24, 0, 3], to: [27, 3, 6], material: chrome }
+  - { shape: ellipsoid, from: [3, 0, 9], to: [6, 3, 12], material: chrome }
+  - { shape: ellipsoid, from: [24, 0, 9], to: [27, 3, 12], material: chrome }
+  - { shape: box, from: [2, 2, 2], to: [28, 4, 13], material: enamel } # its bottom
+  - { shape: box, from: [2, 4, 2], to: [28, 8, 4], material: enamel } # its four sides
+  - { shape: box, from: [2, 4, 11], to: [28, 8, 13], material: enamel }
+  - { shape: box, from: [2, 4, 4], to: [4, 8, 11], material: enamel }
+  - { shape: box, from: [26, 4, 4], to: [28, 8, 11], material: enamel }
+  - { shape: box, from: [1, 8, 1], to: [29, 9, 4], material: enamel } # the rolled rim, 9 Voxels high
+  - { shape: box, from: [1, 8, 11], to: [29, 9, 14], material: enamel }
+  - { shape: box, from: [1, 8, 4], to: [4, 9, 11], material: enamel }
+  - { shape: box, from: [26, 8, 4], to: [29, 9, 11], material: enamel }
+  - { shape: box, from: [26, 9, 5], to: [27, 11, 6], material: chrome } # the two taps, and the spout between them
+  - { shape: box, from: [26, 9, 9], to: [27, 11, 10], material: chrome }
+  - { shape: box, from: [23, 10, 7], to: [27, 11, 8], material: chrome }

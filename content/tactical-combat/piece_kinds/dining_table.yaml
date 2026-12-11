@@ -1,0 +1,44 @@
+id: dining_table
+type: PieceKind
+name: Dining table
+stands_on: tiles
+size: [2, 2]
+sight: open
+shelters: false
+parts: # a table with two chairs on its north side and two on its south side; a shot passes under the top, and between the legs and the rails of the chairs
+  - { shape: box, from: [4, 0, 10], to: [6, 10, 12], material: dark_wood } # the four legs of the table
+  - { shape: box, from: [24, 0, 10], to: [26, 10, 12], material: dark_wood }
+  - { shape: box, from: [4, 0, 18], to: [6, 10, 20], material: dark_wood }
+  - { shape: box, from: [24, 0, 18], to: [26, 10, 20], material: dark_wood }
+  - { shape: box, from: [3, 10, 9], to: [27, 11, 21], material: light_wood } # its top, 11 Voxels high
+  - { shape: box, from: [6, 11, 13], to: [24, 12, 17], material: linen } # a runner on it, and a vase of flowers
+  - { shape: cylinder, axis: y, from: [14, 12, 14], to: [16, 15, 16], material: terracotta }
+  - { shape: ellipsoid, from: [12.5, 14, 12.5], to: [17.5, 18, 17.5], material: blossoms }
+  - { shape: box, from: [6, 6, 3], to: [12, 7, 9], material: dark_wood } # the west chair on the north side: its seat, its back posts, its front legs, and the rail of its back
+  - { shape: box, from: [6, 0, 3], to: [7, 15, 4], material: dark_wood }
+  - { shape: box, from: [11, 0, 3], to: [12, 15, 4], material: dark_wood }
+  - { shape: box, from: [6, 0, 8], to: [7, 6, 9], material: dark_wood }
+  - { shape: box, from: [11, 0, 8], to: [12, 6, 9], material: dark_wood }
+  - { shape: box, from: [7, 12, 3], to: [11, 15, 4], material: dark_wood }
+  - { shape: box, from: [18, 6, 3], to: [24, 7, 9], material: dark_wood } # the east chair on the north side
+  - { shape: box, from: [18, 0, 3], to: [19, 15, 4], material: dark_wood }
+  - { shape: box, from: [23, 0, 3], to: [24, 15, 4], material: dark_wood }
+  - { shape: box, from: [18, 0, 8], to: [19, 6, 9], material: dark_wood }
+  - { shape: box, from: [23, 0, 8], to: [24, 6, 9], material: dark_wood }
+  - { shape: box, from: [19, 12, 3], to: [23, 15, 4], material: dark_wood }
+  - { shape: box, from: [6, 6, 21], to: [12, 7, 27], material: dark_wood } # the west chair on the south side
+  - { shape: box, from: [6, 0, 26], to: [7, 15, 27], material: dark_wood }
+  - { shape: box, from: [11, 0, 26], to: [12, 15, 27], material: dark_wood }
+  - { shape: box, from: [6, 0, 21], to: [7, 6, 22], material: dark_wood }
+  - { shape: box, from: [11, 0, 21], to: [12, 6, 22], material: dark_wood }
+  - { shape: box, from: [7, 12, 26], to: [11, 15, 27], material: dark_wood }
+  - { shape: box, from: [18, 6, 21], to: [24, 7, 27], material: dark_wood } # the east chair on the south side
+  - { shape: box, from: [18, 0, 26], to: [19, 15, 27], material: dark_wood }
+  - { shape: box, from: [23, 0, 26], to: [24, 15, 27], material: dark_wood }
+  - { shape: box, from: [18, 0, 21], to: [19, 6, 22], material: dark_wood }
+  - { shape: box, from: [23, 0, 21], to: [24, 6, 22], material: dark_wood }
+  - { shape: box, from: [19, 12, 26], to: [23, 15, 27], material: dark_wood }
+variants:
+  - { id: pine, name: Pine, materials: { dark_wood: light_wood } }
+  - { id: dark, name: Dark, materials: { light_wood: dark_wood } }
+  - { id: white, name: White, materials: { dark_wood: white_panel } }

@@ -1,0 +1,32 @@
+id: oak_tree
+type: PieceKind
+name: Oak tree
+stands_on: tiles
+sight: blocked
+shelters: false
+parts: # its broad crown reaches far over the Tiles around it, above the top of a Wall, and stops no shot; its limbs and its trunk, the last parts, stop one also within the crown
+  - { shape: ellipsoid, from: [-16, 40, -16], to: [31, 76, 31], material: leaves } # the heart of the crown
+  - { shape: ellipsoid, from: [8, 40, -9], to: [38, 63, 23], material: hedge_leaves } # the lower lobes, in shade
+  - { shape: ellipsoid, from: [-23, 41, -8], to: [7, 63, 24], material: hedge_leaves }
+  - { shape: ellipsoid, from: [-8, 42, -23], to: [24, 64, 7], material: hedge_leaves }
+  - { shape: ellipsoid, from: [-9, 40, 8], to: [23, 62, 38], material: hedge_leaves }
+  - { shape: ellipsoid, from: [-14, 56, -12], to: [18, 80, 18], material: leaves } # the upper lobes, in sun
+  - { shape: ellipsoid, from: [0, 55, -2], to: [30, 77, 28], material: leaves }
+  - { shape: ellipsoid, from: [6, 50, -18], to: [32, 70, 6], material: leaves }
+  - { shape: ellipsoid, from: [-18, 50, 8], to: [8, 70, 32], material: leaves }
+  - { shape: cylinder, axis: l, from: [10, 31, 5.5], to: [18, 35, 9.5], material: bark } # four limbs, each rising in two lengths into the crown
+  - { shape: cylinder, axis: l, from: [16, 33, 6], to: [24, 37, 9], material: bark }
+  - { shape: box, from: [21, 35, 6.5], to: [24, 44, 8.5], material: bark }
+  - { shape: cylinder, axis: l, from: [-3, 32, 6], to: [5, 36, 10], material: bark }
+  - { shape: cylinder, axis: l, from: [-10, 34, 6.5], to: [-2, 38, 9.5], material: bark }
+  - { shape: box, from: [-10, 36, 6.5], to: [-7, 45, 8.5], material: bark }
+  - { shape: cylinder, axis: w, from: [6, 33, -3], to: [10, 37, 5], material: bark }
+  - { shape: cylinder, axis: w, from: [6.5, 35, -10], to: [9.5, 39, -2], material: bark }
+  - { shape: box, from: [6.5, 37, -10], to: [8.5, 46, -7], material: bark }
+  - { shape: cylinder, axis: w, from: [5, 30, 10], to: [9, 34, 18], material: bark }
+  - { shape: cylinder, axis: w, from: [5.5, 32, 17], to: [8.5, 36, 25], material: bark }
+  - { shape: box, from: [6, 34, 22], to: [8, 43, 25], material: bark }
+  - { shape: cylinder, axis: y, from: [2.5, 0, 2.5], to: [12.5, 5, 12.5], taper: [0.7, 0.7], material: bark } # the flare of its roots
+  - { shape: cylinder, axis: y, from: [3.5, 0, 3.5], to: [11.5, 52, 11.5], taper: [0.5, 0.5], material: bark } # the trunk, more than half a metre thick
+variants:
+  - { id: autumn, name: Autumn, materials: { leaves: autumn_leaves, hedge_leaves: golden_leaves } }

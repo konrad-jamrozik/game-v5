@@ -1,0 +1,32 @@
+id: woodpile
+type: PieceKind
+name: Woodpile
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # split logs stacked from north to south between four posts, 12 Voxels high, their sawn ends toward north and south
+  - { shape: box, from: [1, 0, 2], to: [29, 1, 4], material: dark_wood } # the two sleepers it stands on
+  - { shape: box, from: [1, 0, 11], to: [29, 1, 13], material: dark_wood }
+  - { shape: box, from: [3, 1, 3], to: [27, 11.5, 12], material: bark } # the bark of the logs deep in the pile, seen between their ends
+  - { shape: cylinder, axis: w, from: [3, 1, 1.5], to: [7, 5, 13.5], material: light_wood } # the lowest row of logs
+  - { shape: cylinder, axis: w, from: [7, 1, 1.5], to: [11, 5, 13.5], material: crate_wood }
+  - { shape: cylinder, axis: w, from: [11, 1, 1.5], to: [15, 5, 13.5], material: light_wood }
+  - { shape: cylinder, axis: w, from: [15, 1, 1.5], to: [19, 5, 13.5], material: crate_wood }
+  - { shape: cylinder, axis: w, from: [19, 1, 1.5], to: [23, 5, 13.5], material: light_wood }
+  - { shape: cylinder, axis: w, from: [23, 1, 1.5], to: [27, 5, 13.5], material: crate_wood }
+  - { shape: cylinder, axis: w, from: [5, 4.4, 1.5], to: [9, 8.4, 13.5], material: crate_wood } # the middle row, in the hollows of the lowest
+  - { shape: cylinder, axis: w, from: [9, 4.4, 1.5], to: [13, 8.4, 13.5], material: light_wood }
+  - { shape: cylinder, axis: w, from: [13, 4.4, 1.5], to: [17, 8.4, 13.5], material: crate_wood }
+  - { shape: cylinder, axis: w, from: [17, 4.4, 1.5], to: [21, 8.4, 13.5], material: light_wood }
+  - { shape: cylinder, axis: w, from: [21, 4.4, 1.5], to: [25, 8.4, 13.5], material: crate_wood }
+  - { shape: cylinder, axis: w, from: [3, 7.8, 1.5], to: [7, 11.8, 13.5], material: light_wood } # the top row
+  - { shape: cylinder, axis: w, from: [7, 7.8, 1.5], to: [11, 11.8, 13.5], material: crate_wood }
+  - { shape: cylinder, axis: w, from: [11, 7.8, 1.5], to: [15, 11.8, 13.5], material: light_wood }
+  - { shape: cylinder, axis: w, from: [15, 7.8, 1.5], to: [19, 11.8, 13.5], material: crate_wood }
+  - { shape: cylinder, axis: w, from: [19, 7.8, 1.5], to: [23, 11.8, 13.5], material: light_wood }
+  - { shape: cylinder, axis: w, from: [23, 7.8, 1.5], to: [27, 11.8, 13.5], material: crate_wood }
+  - { shape: box, from: [1, 0, 1.5], to: [3, 17, 3.5], material: creosoted_wood } # the four posts that hold the pile
+  - { shape: box, from: [1, 0, 11.5], to: [3, 17, 13.5], material: creosoted_wood }
+  - { shape: box, from: [27, 0, 1.5], to: [29, 17, 3.5], material: creosoted_wood }
+  - { shape: box, from: [27, 0, 11.5], to: [29, 17, 13.5], material: creosoted_wood }

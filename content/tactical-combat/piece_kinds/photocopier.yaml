@@ -1,0 +1,23 @@
+id: photocopier
+type: PieceKind
+name: Photocopier
+stands_on: tiles
+sight: open
+shelters: true
+parts: # its drawers of paper face south, and its tray for the copies is on its east side; only its body stops a shot
+  - { shape: box, from: [1, 0, 2], to: [2, 1, 3], material: black_plastic } # the four casters
+  - { shape: box, from: [10, 0, 2], to: [11, 1, 3], material: black_plastic }
+  - { shape: box, from: [1, 0, 11], to: [2, 1, 12], material: black_plastic }
+  - { shape: box, from: [10, 0, 11], to: [11, 1, 12], material: black_plastic }
+  - { shape: box, from: [1, 1, 2], to: [11, 13, 12], material: white_panel } # the body, 13 Voxels high
+  - { shape: box, from: [2, 1, 12], to: [10, 4, 13], material: white_panel } # the three drawers of paper
+  - { shape: box, from: [2, 5, 12], to: [10, 8, 13], material: white_panel }
+  - { shape: box, from: [2, 9, 12], to: [10, 12, 13], material: white_panel }
+  - { shape: box, from: [4, 3, 13], to: [8, 4, 14], material: black_plastic } # their handles
+  - { shape: box, from: [4, 7, 13], to: [8, 8, 14], material: black_plastic }
+  - { shape: box, from: [4, 11, 13], to: [8, 12, 14], material: black_plastic }
+  - { shape: box, from: [1, 13, 2], to: [11, 15, 10], material: black_plastic } # the lid over the glass
+  - { shape: box, from: [3, 15, 3], to: [9, 16, 9], material: white_plastic } # the tray on the lid that feeds the pages
+  - { shape: box, from: [1, 13, 10], to: [11, 14, 12], material: black_plastic } # the panel of buttons, and its screen
+  - { shape: box, from: [3, 13, 10], to: [7, 14, 11], material: screen_glow }
+  - { shape: box, from: [11, 8, 4], to: [14, 9, 10], material: white_plastic } # the tray for the copies

@@ -1,0 +1,18 @@
+id: utility_cabinet
+type: PieceKind
+name: Utility cabinet
+stands_on: tiles
+sight: open
+shelters: true
+parts: # a steel cabinet for the cables of the street, 21 Voxels high, on a concrete plinth, with two doors on its south side
+  - { shape: box, from: [0.5, 0, 3.5], to: [14.5, 1.5, 11.5], material: concrete } # the plinth
+  - { shape: box, from: [1, 1.5, 4.5], to: [14, 19, 10.5], material: bottle_green } # the cabinet
+  - { shape: box, from: [0.6, 19, 4], to: [14.4, 20.6, 11], taper: [0.96, 0.6], material: bottle_green } # its lid, sloping to the front and the back
+  - { shape: box, from: [1.5, 2.5, 10.4], to: [7.35, 18, 10.9], material: bottle_green } # the doors, the gap between them, and their handles
+  - { shape: box, from: [7.65, 2.5, 10.4], to: [13.5, 18, 10.9], material: bottle_green }
+  - { shape: box, from: [7.35, 2.5, 10.45], to: [7.65, 18, 10.7], material: dark_steel }
+  - { shape: box, from: [6.2, 9.5, 10.6], to: [6.8, 12.5, 11.6], material: steel }
+  - { shape: box, from: [8.2, 9.5, 10.6], to: [8.8, 12.5, 11.6], material: steel }
+variants:
+  - { id: grey, name: Grey, materials: { bottle_green: steel } }
+  - { id: cream, name: Cream, materials: { bottle_green: white_panel } }

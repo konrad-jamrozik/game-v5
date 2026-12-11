@@ -1,0 +1,49 @@
+id: armoured_car
+type: PieceKind
+name: Armoured car
+stands_on: tiles
+size: [5, 3]
+sight: blocked
+shelters: true
+parts: # a four-wheeled armoured vehicle with its nose to the east, unarmed; its hull stops a shot up to its roof, and its sloping hood up to a Kneeling body and more
+  - { shape: cylinder, axis: w, from: [10, 0, 3], to: [28, 18, 10], material: tyre } # the four wheels
+  - { shape: cylinder, axis: w, from: [10, 0, 35], to: [28, 18, 42], material: tyre }
+  - { shape: cylinder, axis: w, from: [47, 0, 3], to: [65, 18, 10], material: tyre }
+  - { shape: cylinder, axis: w, from: [47, 0, 35], to: [65, 18, 42], material: tyre }
+  - { shape: cylinder, axis: w, from: [14, 4, 3], to: [24, 14, 4], material: military_green } # their painted rims
+  - { shape: cylinder, axis: w, from: [14, 4, 41], to: [24, 14, 42], material: military_green }
+  - { shape: cylinder, axis: w, from: [51, 4, 3], to: [61, 14, 4], material: military_green }
+  - { shape: cylinder, axis: w, from: [51, 4, 41], to: [61, 14, 42], material: military_green }
+  - { shape: box, from: [8, 5, 11], to: [68, 9, 34], material: military_green } # the hull: its belly, shaped to turn a blast aside
+  - { shape: box, from: [4, 9, 6], to: [71, 18, 39], material: military_green }
+  - { shape: box, from: [4, 18, 5], to: [57, 29, 40], material: military_green } # the crew compartment, with its roof sloping in at the edges
+  - { shape: box, from: [4, 29, 5], to: [57, 34, 40], taper: [0.95, 0.8], material: military_green }
+  - { shape: box, from: [5, 19, 6], to: [56, 29, 39], material: car_interior } # what is seen behind its windows
+  - { shape: box, from: [56, 20, 9], to: [57, 28, 21], material: bulletproof_glass } # its two windscreens and four side windows, all armoured
+  - { shape: box, from: [56, 20, 24], to: [57, 28, 36], material: bulletproof_glass }
+  - { shape: box, from: [20, 21, 5], to: [28, 27, 6], material: bulletproof_glass }
+  - { shape: box, from: [34, 21, 5], to: [42, 27, 6], material: bulletproof_glass }
+  - { shape: box, from: [20, 21, 39], to: [28, 27, 40], material: bulletproof_glass }
+  - { shape: box, from: [34, 21, 39], to: [42, 27, 40], material: bulletproof_glass }
+  - { shape: box, from: [57, 18, 7], to: [72, 26, 38], taper: [0.72, 0.9], material: military_green } # the sloping hood over the engine
+  - { shape: cylinder, axis: y, from: [26, 34, 15], to: [36, 37, 25], material: military_green } # the hatch on the roof
+  - { shape: cylinder, axis: y, from: [27, 37, 16], to: [35, 38, 24], material: dark_steel }
+  - { shape: box, from: [8, 34, 9], to: [9, 52, 10], material: black_plastic } # two whip aerials, which stop no shot
+  - { shape: box, from: [8, 34, 35], to: [9, 52, 36], material: black_plastic }
+  - { shape: box, from: [9, 18, 3], to: [29, 20, 11], material: military_green } # the mudguards over the wheels
+  - { shape: box, from: [9, 18, 34], to: [29, 20, 42], material: military_green }
+  - { shape: box, from: [46, 18, 3], to: [66, 20, 11], material: military_green }
+  - { shape: box, from: [46, 18, 34], to: [66, 20, 42], material: military_green }
+  - { shape: box, from: [30, 11, 3], to: [45, 17, 6], material: military_green } # the stowage boxes between the wheels
+  - { shape: box, from: [30, 11, 39], to: [45, 17, 42], material: military_green }
+  - { shape: box, from: [70, 6, 6], to: [73, 10, 39], material: dark_steel } # the bumper, and the head lamps over it
+  - { shape: box, from: [71, 12, 8], to: [72, 15, 12], material: head_lamp }
+  - { shape: box, from: [71, 12, 33], to: [72, 15, 37], material: head_lamp }
+  - { shape: box, from: [3, 12, 7], to: [4, 15, 10], material: tail_lamp } # the tail lamps, and the spare wheel on the rear door
+  - { shape: box, from: [3, 12, 35], to: [4, 15, 38], material: tail_lamp }
+  - { shape: cylinder, axis: l, from: [1, 17, 15], to: [4, 32, 30], material: tyre }
+  - { shape: cylinder, axis: l, from: [1, 21, 19], to: [2, 28, 26], material: military_green }
+variants:
+  - { id: desert, name: Desert, materials: { military_green: military_tan } }
+  - { id: camouflage, name: Camouflage, materials: { military_green: camouflage } }
+  - { id: white, name: White, materials: { military_green: car_paint_white } }

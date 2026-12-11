@@ -1,0 +1,19 @@
+id: fallen_log
+type: PieceKind
+name: Fallen log
+stands_on: tiles
+size: [3, 1]
+sight: open
+shelters: true
+parts: # a sawn trunk lying from west to east, 10 Voxels thick: it hides most of a Kneeling body
+  - { shape: cylinder, axis: l, from: [2, 0, 2.5], to: [43, 10, 12.5], material: bark }
+  - { shape: cylinder, axis: l, from: [2, 0, 2.5], to: [3, 10, 12.5], material: light_wood } # its two sawn ends
+  - { shape: cylinder, axis: l, from: [42, 0, 2.5], to: [43, 10, 12.5], material: light_wood }
+  - { shape: cylinder, axis: y, from: [13, 8, 6], to: [16, 13, 9], material: bark } # the stubs of its lopped branches
+  - { shape: cylinder, axis: w, from: [26, 3, 11], to: [29, 6, 14], material: bark }
+  - { shape: cylinder, axis: w, from: [36, 3, 1], to: [39, 6, 4], material: bark }
+  - { shape: ellipsoid, from: [5, 7, 4], to: [13, 11, 11], material: hedge_leaves } # moss on its top, which stops no shot
+  - { shape: ellipsoid, from: [24, 7, 5], to: [31, 11, 10], material: hedge_leaves }
+variants:
+  - { id: dead, name: Dead wood, materials: { bark: dead_wood } }
+  - { id: birch, name: Birch, materials: { bark: birch_bark } }

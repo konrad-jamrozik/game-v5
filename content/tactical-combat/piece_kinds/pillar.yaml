@@ -1,0 +1,22 @@
+id: pillar
+type: PieceKind
+name: Pillar
+stands_on: tiles
+sight: open
+shelters: false
+parts: # a column that carries the ceiling, 38 Voxels high as a Wall is; it stops a shot over a third of the width of its Tile
+  - { shape: box, from: [3, 0, 3], to: [12, 1, 12], material: cap_stone } # its base, in two steps
+  - { shape: box, from: [4, 1, 4], to: [11, 3, 11], material: cap_stone }
+  - { shape: box, from: [5, 3, 5], to: [10, 33, 10], material: concrete } # its shaft, a third of a metre across
+  - { shape: box, from: [4, 30, 4], to: [11, 31, 11], material: cap_stone } # a band below its head
+  - { shape: box, from: [4, 33, 4], to: [11, 35, 11], material: cap_stone } # its head, in two steps up to the ceiling
+  - { shape: box, from: [3, 35, 3], to: [12, 38, 12], material: cap_stone }
+  - { shape: box, from: [6, 10, 10], to: [9, 11, 11], material: dark_steel } # the bracket of a fire extinguisher on its south face
+  - { shape: cylinder, axis: y, from: [6, 3, 10], to: [9, 10, 13], material: hydrant_red } # the fire extinguisher
+  - { shape: box, from: [7, 10, 11], to: [8, 12, 12], material: black_plastic } # its valve
+  - { shape: box, from: [8, 5, 13], to: [9, 10, 14], material: black_plastic } # its hose
+variants:
+  - { id: white_plaster, name: White plaster, materials: { concrete: white_plaster } }
+  - { id: red_brick, name: Red brick, materials: { concrete: red_brick } }
+  - { id: sandstone, name: Sandstone, materials: { concrete: sandstone, cap_stone: sandstone } }
+  - { id: adobe, name: Adobe, materials: { concrete: adobe, cap_stone: adobe } }

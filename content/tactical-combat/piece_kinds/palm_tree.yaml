@@ -1,0 +1,61 @@
+id: palm_tree
+type: PieceKind
+name: Palm tree
+stands_on: tiles
+sight: open
+shelters: false
+parts: # its crown reaches over the Tiles around it high above a standing body
+  - { shape: ellipsoid, from: [15.77, 87, -1.68], to: [22.17, 89.8, 4.72], material: palm_fronds } # eight fronds, each a chain of blades that rises from the crown and droops; leaves stop no shot
+  - { shape: ellipsoid, from: [20.05, 86.6, -1.41], to: [26.85, 89.4, 5.39], material: palm_fronds }
+  - { shape: ellipsoid, from: [24.92, 85.2, -0.54], to: [30.92, 88, 5.46], material: palm_fronds }
+  - { shape: ellipsoid, from: [30, 83.2, 0.53], to: [34.8, 86, 5.33], material: palm_fronds }
+  - { shape: ellipsoid, from: [14.27, 87, 0.82], to: [20.67, 89.8, 7.22], material: palm_fronds }
+  - { shape: ellipsoid, from: [17.2, 86.2, 3.33], to: [24, 89, 10.13], material: palm_fronds }
+  - { shape: ellipsoid, from: [20.72, 84.6, 6.45], to: [26.72, 87.4, 12.45], material: palm_fronds }
+  - { shape: ellipsoid, from: [24.45, 82.6, 9.77], to: [29.25, 85.4, 14.57], material: palm_fronds }
+  - { shape: ellipsoid, from: [10.52, 87, 3.09], to: [16.92, 89.8, 9.49], material: palm_fronds }
+  - { shape: ellipsoid, from: [10.07, 86.6, 7.66], to: [16.87, 89.4, 14.46], material: palm_fronds }
+  - { shape: ellipsoid, from: [10.22, 85.2, 12.82], to: [16.22, 88, 18.82], material: palm_fronds }
+  - { shape: ellipsoid, from: [10.57, 83.2, 18.18], to: [15.37, 86, 22.98], material: palm_fronds }
+  - { shape: ellipsoid, from: [7.88, 87, 1.54], to: [14.28, 89.8, 7.94], material: palm_fronds }
+  - { shape: ellipsoid, from: [5.04, 86.2, 4.71], to: [11.84, 89, 11.51], material: palm_fronds }
+  - { shape: ellipsoid, from: [2.81, 84.6, 8.48], to: [8.81, 87.4, 14.48], material: palm_fronds }
+  - { shape: ellipsoid, from: [0.78, 82.6, 12.45], to: [5.58, 85.4, 17.25], material: palm_fronds }
+  - { shape: ellipsoid, from: [5.82, 87, -2.64], to: [12.22, 89.8, 3.76], material: palm_fronds }
+  - { shape: ellipsoid, from: [1.14, 86.6, -3.23], to: [7.94, 89.4, 3.57], material: palm_fronds }
+  - { shape: ellipsoid, from: [-2.95, 85.2, -3.22], to: [3.05, 88, 2.78], material: palm_fronds }
+  - { shape: ellipsoid, from: [-6.83, 83.2, -3.01], to: [-2.03, 86, 1.79], material: palm_fronds }
+  - { shape: ellipsoid, from: [7.46, 87, -5.21], to: [13.86, 89.8, 1.19], material: palm_fronds }
+  - { shape: ellipsoid, from: [4.25, 86.2, -8.12], to: [11.05, 89, -1.32], material: palm_fronds }
+  - { shape: ellipsoid, from: [1.64, 84.6, -10.43], to: [7.64, 87.4, -4.43], material: palm_fronds }
+  - { shape: ellipsoid, from: [-0.77, 82.6, -12.54], to: [4.03, 85.4, -7.74], material: palm_fronds }
+  - { shape: ellipsoid, from: [11.52, 87, -7.35], to: [17.92, 89.8, -0.95], material: palm_fronds }
+  - { shape: ellipsoid, from: [11.98, 86.6, -12.18], to: [18.78, 89.4, -5.38], material: palm_fronds }
+  - { shape: ellipsoid, from: [13.03, 85.2, -16.42], to: [19.03, 88, -10.42], material: palm_fronds }
+  - { shape: ellipsoid, from: [14.28, 83.2, -20.45], to: [19.08, 86, -15.65], material: palm_fronds }
+  - { shape: ellipsoid, from: [13.89, 87, -5.88], to: [20.29, 89.8, 0.52], material: palm_fronds }
+  - { shape: ellipsoid, from: [16.46, 86.2, -9.39], to: [23.26, 89, -2.59], material: palm_fronds }
+  - { shape: ellipsoid, from: [19.64, 84.6, -12.3], to: [25.64, 87.4, -6.3], material: palm_fronds }
+  - { shape: ellipsoid, from: [23.02, 82.6, -15], to: [27.82, 85.4, -10.2], material: palm_fronds }
+  - { shape: ellipsoid, from: [10, 81, -3], to: [18, 89, 5], material: palm_fronds } # the heart of the crown
+  - { shape: ellipsoid, from: [12, 86, 0], to: [15, 98, 3], material: palm_fronds } # two young fronds standing up
+  - { shape: ellipsoid, from: [14, 85.5, -2], to: [17, 94.5, 1], material: palm_fronds }
+  - { shape: ellipsoid, from: [15, 77, 2], to: [19, 82, 6], material: dates } # two bunches of fruit under the crown
+  - { shape: ellipsoid, from: [9.2, 77.5, -3.3], to: [12.8, 82.1, 0.3], material: dates }
+  - { shape: cylinder, axis: y, from: [10.5, 76, -2.5], to: [17.5, 82, 4.5], taper: [0.7, 0.7], material: dry_fronds } # the dead fronds hanging under the crown
+  - { shape: cylinder, axis: y, from: [3.5, 0, 3.5], to: [11.5, 3, 11.5], taper: [0.74, 0.74], material: palm_trunk } # the swollen foot of the trunk
+  - { shape: cylinder, axis: y, from: [4.96, 0, 3.9], to: [11.1, 7, 10.04], material: palm_trunk } # the slender trunk, which leans to the north-east and curves up: the only part that stops a shot
+  - { shape: cylinder, axis: y, from: [6.02, 7, 2.98], to: [12.02, 14, 8.98], material: palm_trunk }
+  - { shape: cylinder, axis: y, from: [6.99, 14, 2.14], to: [12.86, 21, 8.01], material: palm_trunk }
+  - { shape: cylinder, axis: y, from: [7.87, 21, 1.39], to: [13.61, 28, 7.13], material: palm_trunk }
+  - { shape: cylinder, axis: y, from: [8.66, 28, 0.74], to: [14.26, 35, 6.34], material: palm_trunk }
+  - { shape: cylinder, axis: y, from: [9.36, 35, 0.17], to: [14.83, 42, 5.64], material: palm_trunk }
+  - { shape: cylinder, axis: y, from: [9.97, 42, -0.3], to: [15.3, 49, 5.03], material: palm_trunk }
+  - { shape: cylinder, axis: y, from: [10.49, 49, -0.69], to: [15.69, 56, 4.51], material: palm_trunk }
+  - { shape: cylinder, axis: y, from: [10.91, 56, -0.98], to: [15.98, 63, 4.09], material: palm_trunk }
+  - { shape: cylinder, axis: y, from: [11.25, 63, -1.18], to: [16.18, 70, 3.75], material: palm_trunk }
+  - { shape: cylinder, axis: y, from: [11.5, 70, -1.3], to: [16.3, 77, 3.5], material: palm_trunk }
+  - { shape: cylinder, axis: y, from: [11.66, 77, -1.32], to: [16.32, 84, 3.34], material: palm_trunk }
+variants:
+  - { id: date, name: Date palm, materials: { palm_fronds: date_fronds } }
+  - { id: dry, name: Dry, materials: { palm_fronds: dry_fronds, dates: dry_fronds } }

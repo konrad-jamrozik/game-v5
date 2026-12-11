@@ -1,0 +1,16 @@
+id: round_bale
+type: PieceKind
+name: Round bale
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # a round bale lying on its side, its round faces toward north and south: 21 Voxels high, it wholly hides a Kneeling Combatant
+  - { shape: cylinder, axis: w, from: [4.5, 0, 1], to: [25.5, 21, 14], material: hay }
+  - { shape: cylinder, axis: w, from: [8.5, 4, 1], to: [21.5, 17, 2], material: baled_straw } # the rings of the rolled hay on its two faces
+  - { shape: cylinder, axis: w, from: [12, 7.5, 1], to: [18, 13.5, 2], material: hay }
+  - { shape: cylinder, axis: w, from: [8.5, 4, 13], to: [21.5, 17, 14], material: baled_straw }
+  - { shape: cylinder, axis: w, from: [12, 7.5, 13], to: [18, 13.5, 14], material: hay }
+variants:
+  - { id: straw, name: Straw, materials: { hay: baled_straw, baled_straw: hay } }
+  - { id: wrapped, name: Wrapped, materials: { hay: silage_wrap, baled_straw: silage_wrap } }

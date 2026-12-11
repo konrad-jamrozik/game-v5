@@ -1,0 +1,16 @@
+id: tree_stump
+type: PieceKind
+name: Tree stump
+stands_on: tiles
+sight: open
+shelters: true
+parts: # the sawn stump of a big tree, 8 Voxels high: it hides half of a Kneeling body
+  - { shape: ellipsoid, from: [1, 0, 5], to: [6, 3.5, 10], material: bark } # its roots
+  - { shape: ellipsoid, from: [9, 0, 5.5], to: [14, 3, 10.5], material: bark }
+  - { shape: ellipsoid, from: [5, 0, 1], to: [10, 3, 6], material: bark }
+  - { shape: ellipsoid, from: [4.5, 0, 9], to: [9.5, 3.5, 14], material: bark }
+  - { shape: cylinder, axis: y, from: [2, 0, 2], to: [13, 8, 13], taper: [0.92, 0.92], material: bark }
+  - { shape: cylinder, axis: y, from: [2.5, 7, 2.5], to: [12.5, 8, 12.5], material: light_wood } # the sawn face
+variants:
+  - { id: birch, name: Birch, materials: { bark: birch_bark } }
+  - { id: old, name: Old, materials: { bark: dead_wood, light_wood: weathered_planks } }

@@ -1,0 +1,18 @@
+id: steel_gateway
+type: PieceKind
+name: Steel gateway
+stands_on: edge
+movement: open
+sight: open
+shelters: false
+parts: # the two steel posts of a Steel gate that stands open, its leaf swung back out of the way
+  - { shape: box, from: [-1, 0, -1], to: [1, 31, 1], material: dark_steel } # the two posts
+  - { shape: box, from: [14, 0, -1], to: [16, 31, 1], material: dark_steel }
+  - { shape: box, from: [-1, 31, -1], to: [1, 32, 1], material: steel } # their caps
+  - { shape: box, from: [14, 31, -1], to: [16, 32, 1], material: steel }
+  - { shape: box, from: [0, 4, -1], to: [1, 7, 0], material: steel } # the hinges on the west post
+  - { shape: box, from: [0, 22, -1], to: [1, 25, 0], material: steel }
+  - { shape: box, from: [14, 12, -1], to: [15, 15, 0], material: steel } # the keeper of the latch on the east post
+variants:
+  - { id: green, name: Green, materials: { dark_steel: military_green } }
+  - { id: galvanised, name: Galvanised, materials: { dark_steel: steel, steel: dark_steel } }

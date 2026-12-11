@@ -1,0 +1,48 @@
+id: forklift
+type: PieceKind
+name: Forklift
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # its forks point east; its body is as high as a Half-wall, and its overhead guard is a grille that a shot passes
+  - { shape: box, from: [3, 2, 2], to: [22, 7, 13], material: safety_yellow } # the chassis, with the floor of the seat
+  - { shape: box, from: [8, 7, 2], to: [15, 11, 13], material: safety_yellow } # the hood under the seat
+  - { shape: box, from: [15, 7, 2], to: [21, 10, 3], material: safety_yellow } # the steps on each side
+  - { shape: box, from: [15, 7, 12], to: [21, 10, 13], material: safety_yellow }
+  - { shape: box, from: [17, 7, 4], to: [21, 13, 11], material: safety_yellow } # the dashboard
+  - { shape: box, from: [4, 2, 2], to: [9, 14, 13], material: dark_steel } # the counterweight at its back, rounded
+  - { shape: cylinder, axis: y, from: [1, 2, 2], to: [9, 14, 13], material: dark_steel }
+  - { shape: box, from: [9, 11, 4], to: [14, 13, 11], material: black_plastic } # the seat
+  - { shape: box, from: [8, 11, 4], to: [9, 18, 11], material: black_plastic }
+  - { shape: box, from: [17, 13, 7], to: [18, 15, 8], material: dark_steel } # the steering column and wheel
+  - { shape: cylinder, axis: y, from: [14, 15, 5], to: [19, 16, 10], material: black_plastic }
+  - { shape: box, from: [6, 11, 2], to: [7, 30, 3], material: dark_steel } # the four posts of the overhead guard
+  - { shape: box, from: [6, 11, 12], to: [7, 30, 13], material: dark_steel }
+  - { shape: box, from: [19, 10, 2], to: [20, 30, 3], material: dark_steel }
+  - { shape: box, from: [19, 10, 12], to: [20, 30, 13], material: dark_steel }
+  - { shape: box, from: [5, 30, 2], to: [21, 31, 3], material: dark_steel } # its grille
+  - { shape: box, from: [5, 30, 12], to: [21, 31, 13], material: dark_steel }
+  - { shape: box, from: [6, 30, 3], to: [7, 31, 12], material: dark_steel }
+  - { shape: box, from: [10, 30, 3], to: [11, 31, 12], material: dark_steel }
+  - { shape: box, from: [14, 30, 3], to: [15, 31, 12], material: dark_steel }
+  - { shape: box, from: [19, 30, 3], to: [20, 31, 12], material: dark_steel }
+  - { shape: box, from: [11, 31, 6], to: [13, 33, 8], material: orange_plastic } # the beacon on the guard
+  - { shape: box, from: [21, 1, 3], to: [23, 32, 5], material: dark_steel } # the mast, with its lifting cylinder
+  - { shape: box, from: [21, 1, 10], to: [23, 32, 12], material: dark_steel }
+  - { shape: box, from: [21, 30, 5], to: [23, 32, 10], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [21, 2, 6.5], to: [23, 24, 8.5], material: chrome }
+  - { shape: box, from: [23, 1, 2], to: [24, 13, 13], material: dark_steel } # the carriage and the two forks
+  - { shape: box, from: [24, 1, 3], to: [29, 2, 5], material: dark_steel }
+  - { shape: box, from: [24, 1, 10], to: [29, 2, 12], material: dark_steel }
+  - { shape: box, from: [20, 26, 2], to: [21, 28, 3], material: head_lamp } # the head lamps on the guard
+  - { shape: box, from: [20, 26, 12], to: [21, 28, 13], material: head_lamp }
+  - { shape: cylinder, axis: w, from: [14, 0, 1], to: [22, 8, 4], material: tyre } # the two front wheels, and the two smaller back wheels
+  - { shape: cylinder, axis: w, from: [14, 0, 11], to: [22, 8, 14], material: tyre }
+  - { shape: cylinder, axis: w, from: [3, 0, 1], to: [9, 6, 4], material: tyre }
+  - { shape: cylinder, axis: w, from: [3, 0, 11], to: [9, 6, 14], material: tyre }
+  - { shape: cylinder, axis: w, from: [16, 2, 1], to: [20, 6, 2], material: steel } # their hubs
+  - { shape: cylinder, axis: w, from: [16, 2, 13], to: [20, 6, 14], material: steel }
+variants:
+  - { id: red, name: Red, materials: { safety_yellow: tractor_red } }
+  - { id: green, name: Green, materials: { safety_yellow: tractor_green } }

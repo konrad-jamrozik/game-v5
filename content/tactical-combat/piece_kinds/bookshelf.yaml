@@ -1,0 +1,32 @@
+id: bookshelf
+type: PieceKind
+name: Bookshelf
+stands_on: tiles
+size: [2, 1]
+sight: blocked
+shelters: true
+parts: # its back stands along its north side, and its shelves open to the south
+  - { shape: box, from: [1, 0, 1], to: [29, 32, 2], material: dark_wood } # the back
+  - { shape: box, from: [1, 0, 2], to: [2, 32, 7], material: dark_wood } # the two sides
+  - { shape: box, from: [28, 0, 2], to: [29, 32, 7], material: dark_wood }
+  - { shape: box, from: [2, 0, 2], to: [28, 2, 7], material: dark_wood } # the base, which is the bottom shelf
+  - { shape: box, from: [14, 2, 2], to: [16, 32, 7], material: dark_wood } # the upright in its middle
+  - { shape: box, from: [2, 9, 2], to: [28, 10, 7], material: dark_wood } # the three shelves
+  - { shape: box, from: [2, 17, 2], to: [28, 18, 7], material: dark_wood }
+  - { shape: box, from: [2, 25, 2], to: [28, 26, 7], material: dark_wood }
+  - { shape: box, from: [1, 32, 1], to: [29, 33, 8], material: dark_wood } # the top
+  - { shape: box, from: [2, 2, 2], to: [10, 8, 6], material: books } # the books, a little back from the front of each shelf
+  - { shape: box, from: [11, 2, 2], to: [14, 5, 6], material: books }
+  - { shape: box, from: [16, 2, 2], to: [23, 7, 6], material: books }
+  - { shape: box, from: [2, 10, 2], to: [7, 15, 6], material: books }
+  - { shape: box, from: [8, 10, 2], to: [14, 14, 6], material: books }
+  - { shape: box, from: [16, 10, 2], to: [26, 16, 6], material: books }
+  - { shape: box, from: [4, 18, 2], to: [14, 23, 6], material: books }
+  - { shape: box, from: [16, 18, 2], to: [21, 24, 6], material: books }
+  - { shape: box, from: [22, 18, 2], to: [28, 22, 6], material: books }
+  - { shape: box, from: [2, 26, 2], to: [12, 31, 6], material: books }
+  - { shape: box, from: [18, 26, 2], to: [28, 30, 6], material: books }
+variants:
+  - { id: oak, name: Oak, materials: { dark_wood: light_wood } }
+  - { id: white, name: White, materials: { dark_wood: white_panel } }
+  - { id: rustic, name: Rustic, materials: { dark_wood: weathered_planks } }

@@ -1,0 +1,34 @@
+id: archway
+type: PieceKind
+name: Archway
+stands_on: edge
+movement: open
+sight: open
+shelters: false
+parts: # an opening as wide as a Doorway under a pointed arch, which is passed and seen through
+  - { shape: box, from: [-1, 0, -1], to: [1, 33, 1], material: red_brick } # the two piers
+  - { shape: box, from: [14, 0, -1], to: [16, 33, 1], material: red_brick }
+  - { shape: box, from: [1, 27, -1], to: [2, 33, 1], material: red_brick } # the masonry between the piers and the arch, row by row
+  - { shape: box, from: [2, 29, -1], to: [3, 33, 1], material: red_brick }
+  - { shape: box, from: [3, 30, -1], to: [4, 33, 1], material: red_brick }
+  - { shape: box, from: [4, 31, -1], to: [5, 33, 1], material: red_brick }
+  - { shape: box, from: [5, 32, -1], to: [7, 33, 1], material: red_brick }
+  - { shape: box, from: [13, 27, -1], to: [14, 33, 1], material: red_brick }
+  - { shape: box, from: [12, 29, -1], to: [13, 33, 1], material: red_brick }
+  - { shape: box, from: [11, 30, -1], to: [12, 33, 1], material: red_brick }
+  - { shape: box, from: [10, 31, -1], to: [11, 33, 1], material: red_brick }
+  - { shape: box, from: [8, 32, -1], to: [10, 33, 1], material: red_brick }
+  - { shape: box, from: [-1, 33, -1], to: [16, 38, 1], material: red_brick } # the wall over the arch, up to the height of a Wall
+variants:
+  - { id: tan_brick, name: Tan brick, materials: { red_brick: tan_brick } }
+  - { id: white_plaster, name: White plaster, materials: { red_brick: white_plaster } }
+  - { id: cream_plaster, name: Cream plaster, materials: { red_brick: cream_plaster } }
+  - { id: corrugated, name: Corrugated steel, materials: { red_brick: corrugated_blue } }
+  - { id: adobe, name: Adobe, materials: { red_brick: adobe } }
+  - { id: sandstone, name: Sandstone, materials: { red_brick: sandstone } }
+  - { id: fieldstone, name: Fieldstone, materials: { red_brick: fieldstone } }
+  - { id: planks, name: Weathered planks, materials: { red_brick: weathered_planks } }
+  - { id: barn_red, name: Barn red planks, materials: { red_brick: barn_red } }
+  - { id: concrete, name: Concrete, materials: { red_brick: concrete } }
+  - { id: green_corrugated, name: Green corrugated steel, materials: { red_brick: corrugated_green } }
+  - { id: rusted, name: Rusted steel, materials: { red_brick: rust_sheet } }

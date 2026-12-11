@@ -1,0 +1,23 @@
+id: bastion
+type: PieceKind
+name: Bastion
+stands_on: tiles
+sight: open
+shelters: true
+parts: # a cage of steel mesh lined with cloth and filled with sand, 20 Voxels high: a Kneeling Combatant is wholly hidden behind it
+  - { shape: box, from: [1, 0, 1], to: [14, 1, 14], material: steel } # the cage: four rings of wire around it, which the liner, a later part, fills inside
+  - { shape: box, from: [1, 6, 1], to: [14, 7, 14], material: steel }
+  - { shape: box, from: [1, 13, 1], to: [14, 14, 14], material: steel }
+  - { shape: box, from: [1, 19, 1], to: [14, 20, 14], material: steel }
+  - { shape: box, from: [5, 0, 1], to: [6, 20, 14], material: steel } # the upright wires of its north and south faces
+  - { shape: box, from: [9, 0, 1], to: [10, 20, 14], material: steel }
+  - { shape: box, from: [1, 0, 5], to: [14, 20, 6], material: steel } # and of its west and east faces
+  - { shape: box, from: [1, 0, 9], to: [14, 20, 10], material: steel }
+  - { shape: box, from: [1, 0, 1], to: [2, 21, 2], material: dark_steel } # the coiled hinges at its corners
+  - { shape: box, from: [13, 0, 1], to: [14, 21, 2], material: dark_steel }
+  - { shape: box, from: [1, 0, 13], to: [2, 21, 14], material: dark_steel }
+  - { shape: box, from: [13, 0, 13], to: [14, 21, 14], material: dark_steel }
+  - { shape: box, from: [2, 0, 2], to: [13, 20, 13], material: bastion_liner } # the liner, one Voxel inside the cage
+  - { shape: box, from: [3, 19, 3], to: [12, 20, 12], material: sand_fill } # the sand it is filled with
+variants:
+  - { id: olive, name: Olive, materials: { bastion_liner: bastion_liner_olive } }

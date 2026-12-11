@@ -1,0 +1,27 @@
+id: scarecrow
+type: PieceKind
+name: Scarecrow
+stands_on: tiles
+sight: open
+shelters: false
+parts: # old clothes stuffed with straw on a thin pole, its arms from west to east: only the pole stops a shot
+  - { shape: box, from: [7, 0, 7], to: [8, 31, 8], material: dark_wood } # the pole and its crossbar
+  - { shape: box, from: [1, 20, 7], to: [14, 21, 8], material: dark_wood }
+  - { shape: box, from: [5, 4, 6], to: [7, 13, 9], material: sofa_blue } # the trousers
+  - { shape: box, from: [8, 4, 6], to: [10, 13, 9], material: sofa_blue }
+  - { shape: box, from: [5, 11, 6], to: [10, 14, 9], material: sofa_blue }
+  - { shape: ellipsoid, from: [4.5, 2, 5.5], to: [7.5, 5, 9.5], material: wheat } # straw out of its legs, its sleeves, and its collar
+  - { shape: ellipsoid, from: [7.5, 2, 5.5], to: [10.5, 5, 9.5], material: wheat }
+  - { shape: ellipsoid, from: [-1.5, 18.5, 5.5], to: [1.5, 22.5, 9.5], material: wheat }
+  - { shape: ellipsoid, from: [13.5, 18.5, 5.5], to: [16.5, 22.5, 9.5], material: wheat }
+  - { shape: ellipsoid, from: [4.5, 21, 5.5], to: [10.5, 24, 9.5], material: wheat }
+  - { shape: box, from: [4, 13, 5], to: [11, 22, 10], taper: [0.85, 0.9], material: sofa_red } # the shirt and its sleeves
+  - { shape: box, from: [0, 19, 6], to: [4, 22, 9], material: sofa_red }
+  - { shape: box, from: [11, 19, 6], to: [15, 22, 9], material: sofa_red }
+  - { shape: box, from: [5, 15, 9], to: [7, 17, 10], material: sofa_blue_light } # a patch
+  - { shape: ellipsoid, from: [4.5, 22.5, 5], to: [10.5, 29, 10], material: canvas } # the head, a sack
+  - { shape: cylinder, axis: y, from: [3, 28, 3.5], to: [12, 29, 11.5], material: wheat } # the straw hat and its band
+  - { shape: cylinder, axis: y, from: [5, 29, 5.5], to: [10, 32, 9.5], material: wheat }
+  - { shape: cylinder, axis: y, from: [4.8, 29, 5.3], to: [10.2, 30, 9.7], material: sofa_red }
+variants:
+  - { id: green, name: Green shirt, materials: { sofa_red: tarpaulin } }

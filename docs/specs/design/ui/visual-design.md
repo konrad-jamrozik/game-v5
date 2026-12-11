@@ -55,7 +55,7 @@ A screen drawn in a window smaller than the Reference window cuts off or overlap
 
 ## Screen limit
 
-A Player whose window is larger than the Reference window, e.g. the Game designer at a wide monitor, can still play the game exactly as the Reference window shows it. The Screen limit is a [Global configuration](../foundation/configuration.md#global-configuration) setting, set by the "Limit the screen to 1408 × 784" checkbox of the [Settings panel](gui.md#settings-panel) and of the [Combat simulator V2](screens/combat-simulator-v2.md#layout), and turned on and off on every screen by [Ctrl](gui.md#glossary)+X, so that the Game designer checks a screen at the Reference window in one keystroke, except while a text field has the focus, where Ctrl+X cuts its text.
+A Player whose window is larger than the Reference window, e.g. the Game designer at a wide monitor, can still play the game exactly as the Reference window shows it. The Screen limit is a [Global configuration](../foundation/configuration.md#global-configuration) setting, set by the "Limit the screen to 1408 × 784" checkbox of the [Settings panel](gui.md#settings-panel) and of the [Combat simulator V2](screens/combat-simulator-v2.md#layout), and turned on and off on every screen by [Ctrl](gui.md#glossary)+X, so that the Game designer checks a screen at the Reference window in one keystroke, except while a text field has the focus, where Ctrl+X cuts its text, and where the specification of a screen gives Ctrl+X a use of its own.
 
 | Setting      | Permitted values | Game build default |
 | ------------ | ---------------- | ------------------ |

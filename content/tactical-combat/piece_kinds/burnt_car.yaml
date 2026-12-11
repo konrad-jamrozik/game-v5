@@ -1,0 +1,46 @@
+id: burnt_car
+type: PieceKind
+name: Burnt car
+stands_on: tiles
+size: [5, 2]
+sight: open
+shelters: true
+parts: # a burnt-out car with no glass and no tyres; its nose points east
+  - { shape: box, from: [4, 1, 2], to: [71, 11, 28], taper: [0.98, 0.93], material: rust } # the shell, down on its rims: 11 Voxels high
+  - { shape: box, from: [55, 10, 5], to: [70, 11, 25], material: car_interior } # its bonnet, black with soot
+  - { shape: cylinder, axis: w, from: [11, 0, 1.6], to: [21, 10, 2.6], material: car_interior } # the empty wheel arches
+  - { shape: cylinder, axis: w, from: [11, 0, 27.4], to: [21, 10, 28.4], material: car_interior }
+  - { shape: cylinder, axis: w, from: [54, 0, 1.6], to: [64, 10, 2.6], material: car_interior }
+  - { shape: cylinder, axis: w, from: [54, 0, 27.4], to: [64, 10, 28.4], material: car_interior }
+  - { shape: cylinder, axis: w, from: [13, 0, 1.2], to: [19, 6, 3], material: dark_steel } # the bare rims
+  - { shape: cylinder, axis: w, from: [13, 0, 27], to: [19, 6, 28.8], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [56, 0, 1.2], to: [62, 6, 3], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [56, 0, 27], to: [62, 6, 28.8], material: dark_steel }
+  - { shape: box, from: [37, 2, 2], to: [38, 10.5, 3], material: car_interior } # the gaps of its doors
+  - { shape: box, from: [37, 2, 27], to: [38, 10.5, 28], material: car_interior }
+  - { shape: box, from: [22, 2, 2], to: [23, 10.5, 3], material: car_interior }
+  - { shape: box, from: [22, 2, 27], to: [23, 10.5, 28], material: car_interior }
+  - { shape: box, from: [70, 7, 4], to: [71, 9.5, 8.5], material: car_interior } # where its lamps were
+  - { shape: box, from: [70, 7, 21.5], to: [71, 9.5, 26], material: car_interior }
+  - { shape: box, from: [4, 7, 4], to: [5, 9.5, 8], material: car_interior }
+  - { shape: box, from: [4, 7, 22], to: [5, 9.5, 26], material: car_interior }
+  - { shape: box, from: [2, 2, 3.5], to: [4.5, 5.5, 26.5], material: dark_steel } # its bumpers
+  - { shape: box, from: [70.5, 1, 3.5], to: [73, 4.5, 26.5], material: dark_steel }
+  - { shape: box, from: [52, 11, 2.8], to: [55, 14.5, 4.4], material: rust } # the pillars of its empty windows: a shot passes between them
+  - { shape: box, from: [50.5, 14.5, 3.2], to: [53, 18, 4.6], material: rust }
+  - { shape: box, from: [52, 11, 25.6], to: [55, 14.5, 27.2], material: rust }
+  - { shape: box, from: [50.5, 14.5, 25.4], to: [53, 18, 26.8], material: rust }
+  - { shape: box, from: [36, 11, 2.8], to: [38, 18, 4.4], material: rust }
+  - { shape: box, from: [36, 11, 25.6], to: [38, 18, 27.2], material: rust }
+  - { shape: box, from: [18.5, 11, 2.8], to: [21.5, 14.5, 4.4], material: rust }
+  - { shape: box, from: [20, 14.5, 3.2], to: [23, 18, 4.6], material: rust }
+  - { shape: box, from: [18.5, 11, 25.6], to: [21.5, 14.5, 27.2], material: rust }
+  - { shape: box, from: [20, 14.5, 25.4], to: [23, 18, 26.8], material: rust }
+  - { shape: box, from: [21, 17.4, 3.4], to: [52, 19, 26.6], material: rust } # the roof
+  - { shape: box, from: [49, 10, 4.5], to: [53, 13.5, 25.5], material: car_interior } # what is left inside: the dashboard, the steering wheel, and the frames of the seats
+  - { shape: cylinder, axis: l, from: [47.5, 11.5, 6.5], to: [48.5, 16, 11], material: dark_steel }
+  - { shape: box, from: [38.6, 10, 5], to: [40.4, 16.5, 13.5], material: dark_steel }
+  - { shape: box, from: [38.6, 10, 16.5], to: [40.4, 16.5, 25], material: dark_steel }
+  - { shape: box, from: [23.5, 10, 5], to: [25.3, 15.5, 25], material: dark_steel }
+variants:
+  - { id: blackened, name: Blackened, materials: { rust: car_paint_coal } }

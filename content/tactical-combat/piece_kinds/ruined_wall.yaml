@@ -1,0 +1,38 @@
+id: ruined_wall
+type: PieceKind
+name: Ruined wall
+stands_on: edge
+movement: blocked
+sight: open
+shelters: true
+parts: # a Wall broken down to an uneven top: full height at its west end, as low as a Half-wall in its breach, and with two holes a shot passes
+  - { shape: box, from: [-1, 0, -1], to: [1, 38, 1], material: red_brick } # its west end, still 2.5 metres high
+  - { shape: box, from: [1, 0, -1], to: [2, 36, 1], material: red_brick }
+  - { shape: box, from: [2, 0, -1], to: [5, 15, 1], material: red_brick } # below and above a hole
+  - { shape: box, from: [2, 21, -1], to: [3, 35, 1], material: red_brick }
+  - { shape: box, from: [3, 21, -1], to: [5, 31, 1], material: red_brick }
+  - { shape: box, from: [5, 0, -1], to: [7, 25, 1], material: red_brick }
+  - { shape: box, from: [7, 0, -1], to: [8, 19, 1], material: red_brick }
+  - { shape: box, from: [8, 0, -1], to: [9, 14, 1], material: red_brick } # the breach, as high as a Half-wall
+  - { shape: box, from: [9, 0, -1], to: [11, 12, 1], material: red_brick }
+  - { shape: box, from: [11, 0, -1], to: [12, 15, 1], material: red_brick }
+  - { shape: box, from: [12, 0, -1], to: [14, 8, 1], material: red_brick } # below and above a smaller hole
+  - { shape: box, from: [12, 11, -1], to: [14, 20, 1], material: red_brick }
+  - { shape: box, from: [14, 0, -1], to: [16, 24, 1], material: red_brick } # its east end
+  - { shape: box, from: [4, 31, 0], to: [5, 32, 1], material: red_brick } # loose bricks on its broken top
+  - { shape: box, from: [6, 25, -1], to: [7, 26, 0], material: red_brick }
+  - { shape: box, from: [13, 20, 0], to: [14, 21, 1], material: red_brick }
+  - { shape: box, from: [10, 12, -1], to: [11, 13, 0], material: red_brick }
+variants:
+  - { id: tan_brick, name: Tan brick, materials: { red_brick: tan_brick } }
+  - { id: white_plaster, name: White plaster, materials: { red_brick: white_plaster } }
+  - { id: cream_plaster, name: Cream plaster, materials: { red_brick: cream_plaster } }
+  - { id: corrugated, name: Corrugated steel, materials: { red_brick: corrugated_blue } }
+  - { id: adobe, name: Adobe, materials: { red_brick: adobe } }
+  - { id: sandstone, name: Sandstone, materials: { red_brick: sandstone } }
+  - { id: fieldstone, name: Fieldstone, materials: { red_brick: fieldstone } }
+  - { id: planks, name: Weathered planks, materials: { red_brick: weathered_planks } }
+  - { id: barn_red, name: Barn red planks, materials: { red_brick: barn_red } }
+  - { id: concrete, name: Concrete, materials: { red_brick: concrete } }
+  - { id: green_corrugated, name: Green corrugated steel, materials: { red_brick: corrugated_green } }
+  - { id: rusted, name: Rusted steel, materials: { red_brick: rust_sheet } }

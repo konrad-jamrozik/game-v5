@@ -1,0 +1,26 @@
+id: security_counter
+type: PieceKind
+name: Security counter
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # a counter under a screen of bulletproof glass, which is seen through and stops a shot; whoever serves sits on its north side
+  - { shape: box, from: [1, 0, 6], to: [29, 15, 13], material: white_panel } # the counter, 1 metre high
+  - { shape: box, from: [1, 15, 5], to: [29, 16, 14], material: marble } # its top
+  - { shape: box, from: [1, 16, 8], to: [29, 33, 9], material: bulletproof_glass } # the screen, up to 2.2 metres
+  - { shape: box, from: [1, 16, 7], to: [2, 34, 10], material: steel } # its three posts, and the rail over it
+  - { shape: box, from: [14, 16, 7], to: [16, 34, 10], material: steel }
+  - { shape: box, from: [28, 16, 7], to: [29, 34, 10], material: steel }
+  - { shape: box, from: [1, 33, 7], to: [29, 34, 10], material: steel }
+  - { shape: box, from: [5, 15, 7], to: [10, 16, 11], material: steel } # the two trays under the glass for what is handed through
+  - { shape: box, from: [20, 15, 7], to: [25, 16, 11], material: steel }
+  - { shape: cylinder, axis: w, from: [6, 23, 7.5], to: [9, 26, 9.5], material: chrome } # the two grilles to speak through
+  - { shape: cylinder, axis: w, from: [21, 23, 7.5], to: [24, 26, 9.5], material: chrome }
+  - { shape: box, from: [1, 10, 1], to: [29, 11, 6], material: light_wood } # the desk on the north side, 11 Voxels high
+  - { shape: box, from: [2, 0, 2], to: [7, 10, 6], material: white_panel } # its drawers
+  - { shape: box, from: [18, 11, 3], to: [24, 16, 4], material: dark_steel } # a screen on it, which shows to the north
+  - { shape: box, from: [19, 12, 2], to: [23, 15, 3], material: screen_glow }
+variants:
+  - { id: wood, name: Wood, materials: { white_panel: dark_wood } }
+  - { id: oak, name: Oak, materials: { white_panel: light_wood } }

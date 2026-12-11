@@ -1,0 +1,42 @@
+id: vegetable_rows
+type: PieceKind
+name: Vegetable rows
+stands_on: tiles
+size: [3, 2]
+sight: open
+shelters: false
+parts: # four ridges of soil from west to east: beans on canes along the north side, then carrots, lettuces, and cabbages; the plants and the canes stop no shot
+  - { shape: box, from: [1, 0, 2], to: [44, 2, 7], taper: [1, 0.6], material: tilled_soil } # the four ridges
+  - { shape: box, from: [1, 0, 9], to: [44, 2, 14], taper: [1, 0.6], material: tilled_soil }
+  - { shape: box, from: [1, 0, 16], to: [44, 2, 21], taper: [1, 0.6], material: tilled_soil }
+  - { shape: box, from: [1, 0, 23], to: [44, 2, 28], taper: [1, 0.6], material: tilled_soil }
+  - { shape: cylinder, axis: y, from: [1, 2, 2.5], to: [6, 19, 6.5], taper: [0.5, 0.5], material: leaves } # the beans, climbing their canes
+  - { shape: cylinder, axis: y, from: [7, 2, 2.5], to: [12, 18, 6.5], taper: [0.5, 0.5], material: leaves }
+  - { shape: cylinder, axis: y, from: [13, 2, 2.5], to: [18, 19, 6.5], taper: [0.5, 0.5], material: leaves }
+  - { shape: cylinder, axis: y, from: [19, 2, 2.5], to: [24, 17, 6.5], taper: [0.5, 0.5], material: leaves }
+  - { shape: cylinder, axis: y, from: [25, 2, 2.5], to: [30, 19, 6.5], taper: [0.5, 0.5], material: leaves }
+  - { shape: cylinder, axis: y, from: [31, 2, 2.5], to: [36, 18, 6.5], taper: [0.5, 0.5], material: leaves }
+  - { shape: cylinder, axis: y, from: [37, 2, 2.5], to: [42, 19, 6.5], taper: [0.5, 0.5], material: leaves }
+  - { shape: box, from: [3, 0, 4], to: [4, 21, 5], material: dry_stalks } # the garden canes, and the cane tied across them
+  - { shape: box, from: [9, 0, 4], to: [10, 21, 5], material: dry_stalks }
+  - { shape: box, from: [15, 0, 4], to: [16, 21, 5], material: dry_stalks }
+  - { shape: box, from: [21, 0, 4], to: [22, 21, 5], material: dry_stalks }
+  - { shape: box, from: [27, 0, 4], to: [28, 21, 5], material: dry_stalks }
+  - { shape: box, from: [33, 0, 4], to: [34, 21, 5], material: dry_stalks }
+  - { shape: box, from: [39, 0, 4], to: [40, 21, 5], material: dry_stalks }
+  - { shape: box, from: [2, 20, 4], to: [41, 21, 5], material: dry_stalks }
+  - { shape: box, from: [2, 1, 10], to: [21, 5, 13], taper: [1, 0.4], material: crop_leaves } # the feathery tops of the carrots, a few already pulled
+  - { shape: box, from: [25, 1, 10], to: [43, 5, 13], taper: [1, 0.4], material: crop_leaves }
+  - { shape: ellipsoid, from: [2, 1, 16.5], to: [7, 4.5, 20.5], material: crop_leaves } # the lettuces
+  - { shape: ellipsoid, from: [8, 1, 16.5], to: [13, 4.5, 20.5], material: crop_leaves }
+  - { shape: ellipsoid, from: [14, 1, 16.5], to: [19, 4.5, 20.5], material: crop_leaves }
+  - { shape: ellipsoid, from: [20, 1, 16.5], to: [25, 4.5, 20.5], material: crop_leaves }
+  - { shape: ellipsoid, from: [26, 1, 16.5], to: [31, 4.5, 20.5], material: crop_leaves }
+  - { shape: ellipsoid, from: [32, 1, 16.5], to: [37, 4.5, 20.5], material: crop_leaves }
+  - { shape: ellipsoid, from: [38, 1, 16.5], to: [43, 4.5, 20.5], material: crop_leaves }
+  - { shape: ellipsoid, from: [2, 1, 22.5], to: [8, 6.5, 28.5], material: hedge_leaves } # the cabbages
+  - { shape: ellipsoid, from: [9, 1, 22.5], to: [15, 6.5, 28.5], material: hedge_leaves }
+  - { shape: ellipsoid, from: [16, 1, 22.5], to: [22, 6.5, 28.5], material: hedge_leaves }
+  - { shape: ellipsoid, from: [23, 1, 22.5], to: [29, 6.5, 28.5], material: hedge_leaves }
+  - { shape: ellipsoid, from: [30, 1, 22.5], to: [36, 6.5, 28.5], material: hedge_leaves }
+  - { shape: ellipsoid, from: [37, 1, 22.5], to: [43, 6.5, 28.5], material: hedge_leaves }

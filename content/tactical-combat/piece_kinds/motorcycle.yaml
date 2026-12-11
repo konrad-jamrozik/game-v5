@@ -1,0 +1,37 @@
+id: motorcycle
+type: PieceKind
+name: Motorcycle
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # a roadster parked upright, facing east; its engine and the rims of its wheels stop a shot, and a shot passes between the spokes
+  - { shape: cylinder, axis: w, from: [0.5, 0, 6.3], to: [10.5, 10, 8.7], material: tyre } # the back wheel: its tyre, its spokes and its hub
+  - { shape: cylinder, axis: w, from: [1.9, 1.4, 6.1], to: [9.1, 8.6, 8.9], material: wire_mesh }
+  - { shape: cylinder, axis: w, from: [4.2, 3.7, 5.9], to: [6.8, 6.3, 9.1], material: chrome }
+  - { shape: cylinder, axis: w, from: [19.5, 0, 6.5], to: [29.5, 10, 8.5], material: tyre } # the front wheel
+  - { shape: cylinder, axis: w, from: [20.9, 1.4, 6.3], to: [28.1, 8.6, 8.7], material: wire_mesh }
+  - { shape: cylinder, axis: w, from: [23.2, 3.7, 6.1], to: [25.8, 6.3, 8.9], material: chrome }
+  - { shape: box, from: [11, 2.5, 5.6], to: [18.5, 6.5, 9.4], material: dark_steel } # the engine: its case, and the finned block on it
+  - { shape: box, from: [12.5, 6.5, 5.2], to: [17, 9.4, 9.8], material: steel }
+  - { shape: box, from: [5.5, 4.3, 9], to: [11.5, 5.7, 9.6], material: dark_steel } # the arm that holds the back wheel, and its spring
+  - { shape: box, from: [7.1, 5.7, 9], to: [7.9, 10.2, 9.6], material: chrome }
+  - { shape: cylinder, axis: l, from: [2, 2.6, 9.8], to: [15, 4.4, 11.4], material: chrome } # the exhaust
+  - { shape: box, from: [11, 9.5, 6.6], to: [22.5, 10.5, 8.4], material: dark_steel } # the frame from the seat to the head
+  - { shape: ellipsoid, from: [12, 9, 5.3], to: [21, 15, 9.7], material: car_paint_red } # the tank
+  - { shape: box, from: [1.5, 10.2, 6.4], to: [12, 11.2, 8.6], material: car_paint_red } # the tail under the seat, with its lamp
+  - { shape: box, from: [1, 10.4, 6.8], to: [1.6, 11, 8.2], material: tail_lamp }
+  - { shape: box, from: [4, 11.2, 5.8], to: [13, 12.9, 9.2], material: black_plastic } # the seat
+  - { shape: box, from: [21, 10.3, 6.2], to: [28, 10.9, 8.8], material: car_paint_red } # the mudguard over the front wheel
+  - { shape: box, from: [24.1, 5, 5.1], to: [24.9, 13.5, 5.9], material: chrome } # the fork, a leg on each side of the wheel
+  - { shape: box, from: [24.1, 5, 9.1], to: [24.9, 13.5, 9.9], material: chrome }
+  - { shape: box, from: [22.5, 10.2, 5.3], to: [25.5, 14, 9.7], material: dark_steel } # the head, which holds the fork and the lamp
+  - { shape: cylinder, axis: l, from: [25.5, 11, 5.9], to: [27.5, 14, 9.1], material: head_lamp }
+  - { shape: box, from: [24.1, 14, 1.5], to: [24.9, 14.8, 13.5], material: chrome } # the handlebar and its grips
+  - { shape: box, from: [23.8, 13.8, 1.2], to: [25.2, 15, 3.4], material: black_plastic }
+  - { shape: box, from: [23.8, 13.8, 11.6], to: [25.2, 15, 13.8], material: black_plastic }
+variants:
+  - { id: navy, name: Navy, materials: { car_paint_red: car_paint_navy } }
+  - { id: coal, name: Coal, materials: { car_paint_red: car_paint_coal } }
+  - { id: mustard, name: Mustard, materials: { car_paint_red: car_paint_mustard } }
+  - { id: silver, name: Silver, materials: { car_paint_red: car_paint_silver } }

@@ -1,0 +1,29 @@
+id: fuel_drums
+type: PieceKind
+name: Fuel drums
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # two drums standing, 13 Voxels high as a Half-wall is, one lying on its side, and a jerrycan
+  - { shape: cylinder, axis: y, from: [1, 0, 1], to: [9.4, 13, 9.4], material: barrel_red } # a standing drum: its hoops, its lid, and its bung
+  - { shape: cylinder, axis: y, from: [0.8, 3.6, 0.8], to: [9.6, 4.6, 9.6], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [0.8, 8.4, 0.8], to: [9.6, 9.4, 9.6], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [1.6, 12.6, 1.6], to: [8.8, 13.3, 8.8], material: steel }
+  - { shape: box, from: [6.2, 13, 2], to: [7.2, 13.8, 3], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [11, 0, 5.4], to: [19.4, 13, 13.8], material: barrel_blue }
+  - { shape: cylinder, axis: y, from: [10.8, 3.6, 5.2], to: [19.6, 4.6, 14], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [10.8, 8.4, 5.2], to: [19.6, 9.4, 14], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [11.6, 12.6, 6], to: [18.8, 13.3, 13.2], material: steel }
+  - { shape: box, from: [16.2, 13, 6.4], to: [17.2, 13.8, 7.4], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [20.6, 0, 1], to: [29, 8.4, 14], material: barrel_red } # the drum lying along its east end
+  - { shape: cylinder, axis: w, from: [20.4, 0, 4.4], to: [29.2, 8.8, 5.4], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [20.4, 0, 9.6], to: [29.2, 8.8, 10.6], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [21.4, 0.8, 13.4], to: [28.2, 7.6, 14.2], material: steel }
+  - { shape: box, from: [26, 5, 13.4], to: [27, 6, 14.2], material: dark_steel }
+  - { shape: box, from: [2, 0, 10.6], to: [8.4, 6.6, 13.2], material: military_green } # a jerrycan
+  - { shape: box, from: [3, 6.6, 11.4], to: [6.6, 7.6, 12.4], material: military_green }
+  - { shape: box, from: [7, 6.6, 11.4], to: [8, 8, 12.4], material: dark_steel }
+variants:
+  - { id: military, name: Military, materials: { barrel_red: military_green, barrel_blue: military_green } }
+  - { id: rusted, name: Rusted, materials: { barrel_red: rust, barrel_blue: rust } }

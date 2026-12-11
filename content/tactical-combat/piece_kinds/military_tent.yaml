@@ -1,0 +1,40 @@
+id: military_tent
+type: PieceKind
+name: Military tent
+stands_on: tiles
+size: [4, 3]
+sight: blocked
+shelters: false
+parts: # a ridge tent of green cloth on a frame of poles, its door at its east end; it hides what lies behind it, and a shot passes through its cloth
+  - { shape: box, from: [2, 0, 3], to: [57, 18, 42], material: tarpaulin } # the side walls
+  - { shape: box, from: [2, 18, 1], to: [57, 36, 44], taper: [1, 0.06], material: tarpaulin } # the roof, with its eaves over the walls
+  - { shape: box, from: [56, 0, 16], to: [57, 24, 29], material: black_plastic } # the doorway, dark inside, and its two flaps rolled and tied back
+  - { shape: cylinder, axis: y, from: [56, 0, 13], to: [59, 22, 16], material: tarpaulin }
+  - { shape: cylinder, axis: y, from: [56, 0, 29], to: [59, 22, 32], material: tarpaulin }
+  - { shape: box, from: [9, 9, 41], to: [16, 15, 42], material: black_plastic } # the windows along both sides, with their flaps rolled up over them
+  - { shape: box, from: [25, 9, 41], to: [32, 15, 42], material: black_plastic }
+  - { shape: box, from: [41, 9, 41], to: [48, 15, 42], material: black_plastic }
+  - { shape: box, from: [9, 9, 3], to: [16, 15, 4], material: black_plastic }
+  - { shape: box, from: [25, 9, 3], to: [32, 15, 4], material: black_plastic }
+  - { shape: box, from: [41, 9, 3], to: [48, 15, 4], material: black_plastic }
+  - { shape: cylinder, axis: l, from: [9, 15, 41], to: [16, 17, 43], material: tarpaulin }
+  - { shape: cylinder, axis: l, from: [25, 15, 41], to: [32, 17, 43], material: tarpaulin }
+  - { shape: cylinder, axis: l, from: [41, 15, 41], to: [48, 17, 43], material: tarpaulin }
+  - { shape: cylinder, axis: l, from: [9, 15, 2], to: [16, 17, 4], material: tarpaulin }
+  - { shape: cylinder, axis: l, from: [25, 15, 2], to: [32, 17, 4], material: tarpaulin }
+  - { shape: cylinder, axis: l, from: [41, 15, 2], to: [48, 17, 4], material: tarpaulin }
+  - { shape: box, from: [2, 36, 22], to: [3, 39, 23], material: dark_wood } # the tips of its three poles, through the ridge
+  - { shape: box, from: [29, 36, 22], to: [30, 39, 23], material: dark_wood }
+  - { shape: box, from: [56, 36, 22], to: [57, 39, 23], material: dark_wood }
+  - { shape: cylinder, axis: y, from: [46, 27, 30], to: [48, 41, 32], material: dark_steel } # the pipe of the stove inside, through the roof, with its rain cap
+  - { shape: box, from: [45, 41, 29], to: [49, 42, 33], material: dark_steel }
+  - { shape: box, from: [6, 0, 1], to: [7, 2, 2], material: dark_wood } # the pegs of its guy ropes along both sides
+  - { shape: box, from: [29, 0, 1], to: [30, 2, 2], material: dark_wood }
+  - { shape: box, from: [52, 0, 1], to: [53, 2, 2], material: dark_wood }
+  - { shape: box, from: [6, 0, 43], to: [7, 2, 44], material: dark_wood }
+  - { shape: box, from: [29, 0, 43], to: [30, 2, 44], material: dark_wood }
+  - { shape: box, from: [52, 0, 43], to: [53, 2, 44], material: dark_wood }
+variants:
+  - { id: tan, name: Tan, materials: { tarpaulin: canvas } }
+  - { id: camouflage, name: Camouflage, materials: { tarpaulin: camouflage_net } }
+  - { id: desert, name: Desert camouflage, materials: { tarpaulin: camouflage_net_tan } }

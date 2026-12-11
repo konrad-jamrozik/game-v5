@@ -1,0 +1,26 @@
+id: prickly_pear
+type: PieceKind
+name: Prickly pear
+stands_on: tiles
+sight: open
+shelters: false
+parts: # a low clump of pads, which stops no shot
+  - { shape: ellipsoid, from: [1.75, 0, 5.7], to: [8.25, 8, 7.3], material: cactus } # flat pads, one Voxel thick, each grown from the rim of one below
+  - { shape: ellipsoid, from: [8.7, 0, 6], to: [10.3, 7.2, 12], material: cactus }
+  - { shape: ellipsoid, from: [3.2, 0, 10.7], to: [8.8, 6.8, 12.3], material: cactus }
+  - { shape: ellipsoid, from: [10.7, 0, 1.6], to: [12.3, 7.6, 7.4], material: cactus }
+  - { shape: ellipsoid, from: [2.7, 0, 6.5], to: [4.3, 6.4, 11.5], material: cactus }
+  - { shape: ellipsoid, from: [0.9, 7.1, 5.7], to: [6.3, 13.7, 7.3], material: cactus }
+  - { shape: ellipsoid, from: [4.6, 7.4, 5.7], to: [9.8, 14.2, 7.3], material: cactus }
+  - { shape: ellipsoid, from: [8.7, 6.6, 7.3], to: [10.3, 13, 12.7], material: cactus }
+  - { shape: ellipsoid, from: [10.7, 7.3, 1.5], to: [12.3, 13.9, 6.5], material: cactus }
+  - { shape: ellipsoid, from: [3.5, 6.4, 10.7], to: [8.5, 12.4, 12.3], material: cactus }
+  - { shape: ellipsoid, from: [2.8, 13.2, 5.7], to: [7.6, 19.2, 7.3], material: cactus }
+  - { shape: ellipsoid, from: [8.7, 12.6, 7.1], to: [10.3, 18.2, 11.7], material: cactus }
+  - { shape: ellipsoid, from: [10.7, 13.2, 2.4], to: [12.3, 18.8, 6.8], material: cactus }
+  - { shape: ellipsoid, from: [3.1, 18.4, 5.6], to: [4.9, 20.4, 7.4], material: blossoms } # its fruit on the rims of the pads
+  - { shape: ellipsoid, from: [5.5, 18, 5.6], to: [7.3, 20, 7.4], material: blossoms }
+  - { shape: ellipsoid, from: [8.6, 17.3, 7.5], to: [10.4, 19.3, 9.3], material: blossoms }
+  - { shape: ellipsoid, from: [10.6, 17.9, 2.9], to: [12.4, 19.9, 4.7], material: blossoms }
+  - { shape: ellipsoid, from: [4.7, 11.6, 10.6], to: [6.5, 13.6, 12.4], material: blossoms }
+  - { shape: ellipsoid, from: [1.7, 12.8, 5.6], to: [3.5, 14.8, 7.4], material: blossoms }

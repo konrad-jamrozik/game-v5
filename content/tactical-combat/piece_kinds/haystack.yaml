@@ -1,0 +1,15 @@
+id: haystack
+type: PieceKind
+name: Haystack
+stands_on: tiles
+size: [2, 2]
+sight: blocked
+shelters: true
+parts: # a tall stack of loose hay, built wider as it rose, under a domed top: higher than a Wall
+  - { shape: ellipsoid, from: [1, 6, 1], to: [29, 46, 29], material: baled_straw } # its domed top, of paler weathered hay
+  - { shape: cylinder, axis: y, from: [3, 0, 3], to: [27, 9, 27], material: hay } # its sides, in three courses
+  - { shape: cylinder, axis: y, from: [2, 8, 2], to: [28, 18, 28], material: hay }
+  - { shape: cylinder, axis: y, from: [1, 17, 1], to: [29, 26, 29], material: hay }
+  - { shape: cylinder, axis: y, from: [14, 42, 14], to: [16, 53, 16], material: dark_wood } # the pole it was stacked around
+variants:
+  - { id: straw, name: Straw, materials: { hay: baled_straw, baled_straw: hay } }

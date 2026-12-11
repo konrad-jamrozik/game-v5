@@ -1,0 +1,20 @@
+id: flower_bed
+type: PieceKind
+name: Flower bed
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: false
+parts: # a bed of flowers inside a low clipped border of box, with a cone of box in the middle; nothing in it stops a shot
+  - { shape: box, from: [1, 0, 1], to: [29, 3, 3], material: hedge_leaves } # the border
+  - { shape: box, from: [1, 0, 12], to: [29, 3, 14], material: hedge_leaves }
+  - { shape: box, from: [1, 0, 3], to: [3, 3, 12], material: hedge_leaves }
+  - { shape: box, from: [27, 0, 3], to: [29, 3, 12], material: hedge_leaves }
+  - { shape: ellipsoid, from: [3, 0, 3], to: [10, 5, 12], material: blossoms } # the flowers
+  - { shape: ellipsoid, from: [8.5, 0, 3], to: [14, 6, 12], material: yellow_blossoms }
+  - { shape: ellipsoid, from: [16, 0, 3], to: [21.5, 6, 12], material: purple_blossoms }
+  - { shape: ellipsoid, from: [20, 0, 3], to: [27, 5, 12], material: blossoms }
+  - { shape: cylinder, axis: y, from: [12, 0, 5], to: [18, 13, 10], taper: [0, 0], material: hedge_leaves } # a cone of clipped box
+variants:
+  - { id: pink, name: Pink, materials: { yellow_blossoms: blossoms, purple_blossoms: blossoms } }
+  - { id: golden, name: Golden, materials: { blossoms: yellow_blossoms, purple_blossoms: yellow_blossoms } }

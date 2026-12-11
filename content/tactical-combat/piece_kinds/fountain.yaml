@@ -1,0 +1,21 @@
+id: fountain
+type: PieceKind
+name: Fountain
+stands_on: tiles
+size: [3, 3]
+sight: open
+shelters: true
+parts: # a round basin whose rim, 11 Voxels high, stops a shot; the water in it stops none
+  - { shape: cylinder, axis: y, from: [1, 0, 1], to: [44, 10, 44], material: sandstone } # the wall of the basin
+  - { shape: cylinder, axis: y, from: [1, 10, 1], to: [44, 11, 44], material: cap_stone } # its coping
+  - { shape: cylinder, axis: y, from: [4, 7, 4], to: [41, 11.4, 41], material: water } # the water, brimming over the coping
+  - { shape: cylinder, axis: y, from: [19, 7, 19], to: [26, 19, 26], material: sandstone } # the column in the middle
+  - { shape: cylinder, axis: y, from: [17, 18, 17], to: [28, 19, 28], material: cap_stone } # the bowl on it
+  - { shape: cylinder, axis: y, from: [15, 19, 15], to: [30, 21, 30], material: cap_stone }
+  - { shape: cylinder, axis: y, from: [16, 20, 16], to: [29, 21.4, 29], material: water }
+  - { shape: box, from: [21, 21, 21], to: [24, 26, 24], material: sandstone } # the stem over the bowl, with a small dish and a knob
+  - { shape: cylinder, axis: y, from: [20, 26, 20], to: [25, 27, 25], material: cap_stone }
+  - { shape: ellipsoid, from: [21, 26, 21], to: [24, 30, 24], material: cap_stone }
+variants:
+  - { id: marble, name: Marble, materials: { sandstone: marble } }
+  - { id: granite, name: Granite, materials: { sandstone: granite, cap_stone: granite } }

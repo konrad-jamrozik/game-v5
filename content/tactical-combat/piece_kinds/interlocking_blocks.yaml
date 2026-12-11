@@ -1,0 +1,15 @@
+id: interlocking_blocks
+type: PieceKind
+name: Interlocking blocks
+stands_on: edge
+movement: blocked
+sight: open
+shelters: true
+parts: # two courses of cast concrete blocks, the upper set over the joints of the lower and keyed into it by the knobs on their tops; they stop a shot up to a Kneeling body
+  - { shape: box, from: [-1, 0, -1], to: [7, 9, 1], material: concrete } # the lower course
+  - { shape: box, from: [8, 0, -1], to: [16, 9, 1], material: concrete }
+  - { shape: box, from: [0, 9, -1], to: [14, 18, 1], material: concrete } # the upper course
+  - { shape: box, from: [3, 18, -1], to: [5, 19, 1], material: concrete } # the knobs on its top
+  - { shape: box, from: [9, 18, -1], to: [11, 19, 1], material: concrete }
+variants:
+  - { id: pale, name: Pale, materials: { concrete: cap_stone } }

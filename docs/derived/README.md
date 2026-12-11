@@ -15,7 +15,7 @@ These informative views are derived from the registered Markdown specifications.
 | Governance         | Conventions       | 8              |
 | Governance         | Process           | 3              |
 | Design             | Foundation        | 17             |
-| Design             | Mechanics         | 15             |
+| Design             | Mechanics         | 16             |
 | Design             | Content           | 1              |
 | Design             | UI                | 26             |
 | Design             | Autopilot AIs     | 3              |
@@ -81,6 +81,7 @@ These informative views are derived from the registered Markdown specifications.
 | FACTION | [Factions](../specs/design/mechanics/factions.md) | What a Faction has, its creation, its escalation through Faction activity levels, Faction operation occurrence generation, and elimination. |
 | INVSTG | [Investigations](../specs/design/mechanics/investigations.md) | What an Investigation has, the InvestigationArchetype and InvestigationParameters GDRs, the Investigation lifecycle, the startInvestigation and assignAgentsToInvestigation actions, leaving, Progress loss, and abandonment, Investigation progress, Assessment, completion, and the Team progress estimate query. |
 | LEAD | [Leads and Progression](../specs/design/mechanics/leads-and-progression.md) | What a Lead GDR describes, Lead discovery, Lead availability, Lead status, the effect of completing a Lead, the Initiative operation level, and the Contracting cap growth that Initiative wins bring. |
+| MAPGEN | [Map Generation](../specs/design/mechanics/map-generation.md) | The Map generator: the Biomes and their GDRs, the Generation methods and Parcel kinds by which it lays out and fills a Combat map, the Map score by which it keeps the best of its Drafts, and how it remakes a rectangle of Tiles of a Combat map to fit the ground around it. |
 | MISSION | [Missions](../specs/design/mechanics/missions.md) | What a Mission site and a Mission have, Mission site creation, the Mission site and Mission lifecycles, the deployAgents action, Mission resolution, expiration, and the Consequences for the Campaign. |
 | RECOVER | [Agent Recovery](../specs/design/mechanics/agent-recovery.md) | Health recovery and exhaustion recovery of Agents, and the RecoveryParameters GDR. |
 | TAI | [Tactical AI](../specs/design/mechanics/tactical-ai.md) | The Tactical AI: for which Combatants of a Tactical combat it decides, and when; the Stance of a Combatant and its Task; the Tactician of a side, with its Fire teams and its Pathfinder; the Tile score and its terms; the Tactical order that a decision gives; the retreat it starts for the Agents' side; the Tactical inputs that steer it; and the TacticalAiParameters GDR. |
@@ -108,7 +109,7 @@ These informative views are derived from the registered Markdown specifications.
 | GUI | [Graphical User Interface](../specs/design/ui/gui.md) | Which screens the graphical user interface has, the progress indicators that several of them show, the warnings it gives, its developer tools, how it names an Agent, an Enemy, and a Mission site, and the Ranks of Agents. |
 | HVIEW | [History View](../specs/design/ui/screens/history-view.md) | What the History View of the Campaign screen shows and in which order: its columns, the events of each Turn with the links from its Missions to their Mission sites, and the list of each Turn's Player actions. |
 | LVIEW | [Leads View](../specs/design/ui/screens/leads-view.md) | What the Leads View of the Campaign screen shows, how its panes are arranged, and how it starts and staffs Investigations. |
-| MAPED | [Combat Map Editor](../specs/design/ui/screens/combat-map-editor.md) | The Map editor of the Combat simulator V2: its Brushes and Strokes, undo, the checks it shows, and the Custom Combat maps it makes, with the setting that keeps them and their export and import as text. |
+| MAPED | [Combat Map Editor](../specs/design/ui/screens/combat-map-editor.md) | The Map editor of the Combat simulator V2: its Brushes and Strokes, finding, picking, and filling with a Brush, Regions and Stamps and what is done with them, undo, the checks and Measures it shows, and the Custom Combat maps it makes, with the setting that keeps them and their export and import as text. |
 | MENU | [Main Menu](../specs/design/ui/screens/main-menu.md) | What the Main menu screen of the graphical user interface shows and how it is laid out. |
 | MUSIC | [Music](../specs/design/ui/music.md) | The music of the graphical user interface: the Soundtrack, how it is played, its settings, and the Music control. |
 | MVIEW | [Missions View](../specs/design/ui/screens/missions-view.md) | What the Missions View of the Campaign screen shows, how its panes are arranged, and how it deploys Agents. |

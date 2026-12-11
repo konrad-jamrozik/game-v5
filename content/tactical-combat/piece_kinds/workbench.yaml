@@ -1,0 +1,35 @@
+id: workbench
+type: PieceKind
+name: Workbench
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: false
+parts: # its back stands along its north side, under a shelf on two posts; its thick top stops a shot from 11 to 14 Voxels, and a shot passes beneath it, between its legs
+  - { shape: box, from: [2, 0, 2], to: [4, 12, 4], material: dark_steel } # the four legs
+  - { shape: box, from: [26, 0, 2], to: [28, 12, 4], material: dark_steel }
+  - { shape: box, from: [2, 0, 10], to: [4, 12, 12], material: dark_steel }
+  - { shape: box, from: [26, 0, 10], to: [28, 12, 12], material: dark_steel }
+  - { shape: box, from: [2, 2, 4], to: [4, 3, 10], material: dark_steel } # the bars between them at each end
+  - { shape: box, from: [26, 2, 4], to: [28, 3, 10], material: dark_steel }
+  - { shape: box, from: [4, 11, 2], to: [26, 12, 3], material: dark_steel } # the rails under the top
+  - { shape: box, from: [4, 11, 11], to: [26, 12, 12], material: dark_steel }
+  - { shape: box, from: [1, 12, 1], to: [29, 14, 13], material: light_wood } # the top, 14 Voxels high
+  - { shape: box, from: [2, 14, 1], to: [4, 26, 3], material: dark_steel } # the two posts of the shelf, and the shelf
+  - { shape: box, from: [26, 14, 1], to: [28, 26, 3], material: dark_steel }
+  - { shape: box, from: [1, 24, 1], to: [29, 25, 5], material: light_wood }
+  - { shape: cylinder, axis: y, from: [6, 25, 1], to: [9, 29, 4], material: orange_plastic } # jugs and a box on the shelf, which stop no shot
+  - { shape: cylinder, axis: y, from: [10, 25, 1], to: [13, 28, 4], material: white_plastic }
+  - { shape: box, from: [18, 25, 1], to: [24, 28, 5], material: red_plastic }
+  - { shape: box, from: [9, 19, 3], to: [10, 24, 4], material: steel } # a spanner and a hammer hung under the shelf
+  - { shape: box, from: [15, 19, 3], to: [16, 24, 4], material: dark_wood }
+  - { shape: box, from: [14, 18, 3], to: [17, 19, 4], material: black_steel }
+  - { shape: box, from: [21, 14, 9], to: [25, 17, 12], material: steel_blue } # a vise at its front, and the bar that turns it
+  - { shape: box, from: [22, 15, 12], to: [24, 16, 13], material: steel }
+  - { shape: box, from: [5, 14, 5], to: [12, 17, 9], material: red_plastic } # a toolbox and its handle
+  - { shape: box, from: [7, 17, 6], to: [10, 18, 8], material: black_plastic }
+  - { shape: box, from: [13, 14, 3], to: [19, 15, 6], material: steel } # a saw lying on the top
+  - { shape: box, from: [19, 14, 3], to: [21, 15, 6], material: dark_wood }
+variants:
+  - { id: wood, name: Wood, materials: { dark_steel: dark_wood } }
+  - { id: steel, name: Steel, materials: { light_wood: steel } }

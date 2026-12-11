@@ -1,0 +1,12 @@
+id: concertina_wire
+type: PieceKind
+name: Concertina wire
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: false
+parts: # a coil of razor wire, stretched from west to east and staked to the ground; a shot passes through it, and only the thin stakes stop one
+  - { shape: cylinder, axis: l, from: [1, 0, 1], to: [29, 13, 14], material: wire_mesh }
+  - { shape: box, from: [3, 0, 7], to: [4, 14, 8], material: dark_steel } # the three stakes that hold it down
+  - { shape: box, from: [14, 0, 7], to: [15, 14, 8], material: dark_steel }
+  - { shape: box, from: [26, 0, 7], to: [27, 14, 8], material: dark_steel }

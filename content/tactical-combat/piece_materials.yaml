@@ -526,6 +526,366 @@ color: '#d6d3c8'
 pattern: metal
 breaks_as: metal
 ---
+id: adobe
+type: PieceMaterial
+name: Adobe
+stops_shots: true
+color: '#c8a27a'
+pattern: adobe
+breaks_as: masonry
+---
+id: sandstone
+type: PieceMaterial
+name: Sandstone
+stops_shots: true
+color: '#d4b98e'
+pattern: ashlar
+breaks_as: masonry
+---
+id: fieldstone
+type: PieceMaterial
+name: Fieldstone
+stops_shots: true
+color: '#9e998f'
+pattern: stone
+breaks_as: masonry
+---
+id: weathered_planks
+type: PieceMaterial
+name: Weathered planks
+stops_shots: true
+color: '#8f8578'
+pattern: planks
+breaks_as: wood
+---
+id: barn_red
+type: PieceMaterial
+name: Barn red planks
+stops_shots: true
+color: '#8e3b2e'
+pattern: planks
+breaks_as: wood
+---
+id: corrugated_green
+type: PieceMaterial
+name: Green corrugated steel
+stops_shots: true
+color: '#5f7a5c'
+pattern: corrugated
+breaks_as: metal
+---
+id: rust_sheet
+type: PieceMaterial
+name: Rusted steel
+stops_shots: true
+color: '#7d5a44'
+pattern: rust
+breaks_as: metal
+---
+id: door_blue
+type: PieceMaterial
+name: Blue door
+stops_shots: true
+color: '#2f5f8a'
+pattern: door
+breaks_as: wood
+---
+id: door_teal
+type: PieceMaterial
+name: Teal door
+stops_shots: true
+color: '#2e7a78'
+pattern: door
+breaks_as: wood
+---
+id: door_weathered
+type: PieceMaterial
+name: Weathered door
+stops_shots: true
+color: '#7d7466'
+pattern: door
+breaks_as: wood
+---
+id: palm_fronds
+type: PieceMaterial
+name: Palm fronds
+stops_shots: false
+color: '#5c8a3c'
+pattern: fronds
+breaks_as: foliage
+---
+id: palm_trunk
+type: PieceMaterial
+name: Palm trunk
+stops_shots: true
+color: '#8c7050'
+pattern: bark
+breaks_as: wood
+---
+id: dry_leaves
+type: PieceMaterial
+name: Dry leaves
+stops_shots: false
+color: '#8f8a4a'
+pattern: leaves
+breaks_as: foliage
+---
+id: cactus
+type: PieceMaterial
+name: Cactus
+stops_shots: false # a shot passes through the soft flesh of a cactus
+color: '#5b7d48'
+pattern: cactus
+breaks_as: foliage
+---
+id: sandstone_rock
+type: PieceMaterial
+name: Sandstone rock
+stops_shots: true
+color: '#b89c74'
+pattern: rock
+breaks_as: masonry
+---
+id: granite
+type: PieceMaterial
+name: Granite
+stops_shots: true
+color: '#8e8b86'
+pattern: rock
+breaks_as: masonry
+---
+id: canvas
+type: PieceMaterial
+name: Canvas
+stops_shots: false # cloth hides what is behind it and stops no shot
+color: '#c9b48a'
+pattern: fabric
+breaks_as: soft
+---
+id: tarpaulin
+type: PieceMaterial
+name: Green tarpaulin
+stops_shots: false
+color: '#4f6b45'
+pattern: fabric
+breaks_as: soft
+---
+id: awning_red
+type: PieceMaterial
+name: Red awning
+stops_shots: false
+color: '#a8382e'
+pattern: awning
+breaks_as: soft
+---
+id: awning_blue
+type: PieceMaterial
+name: Blue awning
+stops_shots: false
+color: '#2f5f8f'
+pattern: awning
+breaks_as: soft
+---
+id: awning_green
+type: PieceMaterial
+name: Green awning
+stops_shots: false
+color: '#3f7a4f'
+pattern: awning
+breaks_as: soft
+---
+id: rust
+type: PieceMaterial
+name: Rust
+stops_shots: true
+color: '#7d5a44'
+pattern: rust
+breaks_as: metal
+---
+id: camouflage
+type: PieceMaterial
+name: Camouflage paint
+stops_shots: true
+color: '#6f7a52'
+pattern: camouflage
+breaks_as: metal
+---
+id: camouflage_net
+type: PieceMaterial
+name: Camouflage net
+stops_shots: false
+color: '#5e6b48'
+pattern: camouflage
+breaks_as: soft
+---
+id: military_green
+type: PieceMaterial
+name: Military green
+stops_shots: true
+color: '#4e5a3c'
+pattern: metal
+breaks_as: metal
+---
+id: safety_yellow
+type: PieceMaterial
+name: Safety yellow
+stops_shots: true
+color: '#d6a42a'
+pattern: metal
+breaks_as: metal
+---
+id: hazard_yellow
+type: PieceMaterial
+name: Hazard stripes
+stops_shots: true
+color: '#e0b12a'
+pattern: hazard_stripes
+breaks_as: metal
+---
+id: water
+type: PieceMaterial
+name: Water
+stops_shots: false
+color: '#4d7f9e'
+pattern: water
+breaks_as: soft
+---
+id: hay
+type: PieceMaterial
+name: Hay
+stops_shots: true # pressed hay stops a shot
+color: '#d2b86e'
+pattern: straw
+breaks_as: soft
+---
+id: wheat
+type: PieceMaterial
+name: Wheat
+stops_shots: false
+color: '#d6b960'
+pattern: straw
+breaks_as: foliage
+---
+id: crop_leaves
+type: PieceMaterial
+name: Crop leaves
+stops_shots: false
+color: '#6c8f3a'
+pattern: leaves
+breaks_as: foliage
+---
+id: books
+type: PieceMaterial
+name: Books
+stops_shots: true
+color: '#6b4a32'
+pattern: books
+breaks_as: wood
+---
+id: linen
+type: PieceMaterial
+name: Bed linen
+stops_shots: false
+color: '#e8e4da'
+pattern: fabric
+breaks_as: soft
+---
+id: enamel
+type: PieceMaterial
+name: White enamel
+stops_shots: true # enamelled cast iron
+color: '#eeeeea'
+pattern: plain
+breaks_as: metal
+---
+id: chrome
+type: PieceMaterial
+name: Chrome
+stops_shots: true
+color: '#d8dde0'
+pattern: metal
+breaks_as: metal
+---
+id: black_plastic
+type: PieceMaterial
+name: Black plastic
+stops_shots: false
+color: '#2a2c30'
+pattern: plain
+breaks_as: soft
+---
+id: white_plastic
+type: PieceMaterial
+name: White plastic
+stops_shots: false
+color: '#e4e2dc'
+pattern: plain
+breaks_as: soft
+---
+id: red_plastic
+type: PieceMaterial
+name: Red plastic
+stops_shots: false
+color: '#c0392b'
+pattern: plain
+breaks_as: soft
+---
+id: orange_plastic
+type: PieceMaterial
+name: Orange plastic
+stops_shots: false
+color: '#e0662a'
+pattern: plain
+breaks_as: soft
+---
+id: bulletproof_glass
+type: PieceMaterial
+name: Bulletproof glass
+stops_shots: true # seen through, and it stops a shot
+color: '#a9c7d2'
+pattern: glass
+breaks_as: glass
+---
+id: tractor_green
+type: PieceMaterial
+name: Tractor green
+stops_shots: true
+color: '#3f7a3a'
+pattern: metal
+breaks_as: metal
+---
+id: tractor_red
+type: PieceMaterial
+name: Tractor red
+stops_shots: true
+color: '#a8302a'
+pattern: metal
+breaks_as: metal
+---
+id: bronze
+type: PieceMaterial
+name: Weathered bronze
+stops_shots: true
+color: '#5f8a74'
+pattern: metal
+breaks_as: metal
+---
+id: marble
+type: PieceMaterial
+name: Marble
+stops_shots: true
+color: '#e6e2da'
+pattern: plain
+breaks_as: masonry
+---
+id: status_lights
+type: PieceMaterial
+name: Status lights
+stops_shots: false
+color: '#57d38a'
+pattern: screen
+breaks_as: glass
+---
 id: grass
 type: PieceMaterial
 name: Grass
@@ -616,6 +976,78 @@ color: '#808684'
 pattern: concrete
 breaks_as: masonry
 ---
+id: sand
+type: PieceMaterial
+name: Sand
+covers: ground
+stops_shots: false
+color: '#d8bf8c'
+pattern: sand
+breaks_as: soft
+---
+id: packed_earth
+type: PieceMaterial
+name: Packed earth
+covers: ground
+stops_shots: false
+color: '#a9875e'
+pattern: dirt
+breaks_as: soft
+---
+id: bare_rock
+type: PieceMaterial
+name: Bare rock
+covers: ground
+stops_shots: false
+color: '#a08f78'
+pattern: rock
+breaks_as: masonry
+---
+id: dry_grass
+type: PieceMaterial
+name: Dry grass
+covers: ground
+stops_shots: false
+color: '#9a9152'
+pattern: grass
+breaks_as: foliage
+---
+id: cobbles
+type: PieceMaterial
+name: Cobbles
+covers: ground
+stops_shots: false
+color: '#9c968c'
+pattern: cobbles
+breaks_as: masonry
+---
+id: terracotta_paving
+type: PieceMaterial
+name: Terracotta paving
+covers: ground
+stops_shots: false
+color: '#b8754f'
+pattern: paving
+breaks_as: masonry
+---
+id: red_carpet
+type: PieceMaterial
+name: Red carpet
+covers: ground
+stops_shots: false
+color: '#8a3b36'
+pattern: carpet
+breaks_as: soft
+---
+id: grey_carpet
+type: PieceMaterial
+name: Grey carpet
+covers: ground
+stops_shots: false
+color: '#7c8088'
+pattern: carpet
+breaks_as: soft
+---
 id: roof_gravel
 type: PieceMaterial
 name: Gravel roof
@@ -642,3 +1074,416 @@ stops_shots: false
 color: '#b9c0c2'
 pattern: corrugated
 breaks_as: metal
+---
+id: roof_adobe
+type: PieceMaterial
+name: Adobe roof
+covers: roof
+stops_shots: false
+color: '#b8946a'
+pattern: adobe
+breaks_as: masonry
+---
+id: roof_thatch
+type: PieceMaterial
+name: Thatch
+covers: roof
+stops_shots: false
+color: '#b49a5a'
+pattern: straw
+breaks_as: soft
+---
+id: roof_rust
+type: PieceMaterial
+name: Rusted sheet roof
+covers: roof
+stops_shots: false
+color: '#8a6a52'
+pattern: rust
+breaks_as: metal
+---
+id: roof_slate
+type: PieceMaterial
+name: Slate roof
+covers: roof
+stops_shots: false
+color: '#5d6470'
+pattern: roof_tiles
+breaks_as: masonry
+---
+id: roof_green_steel
+type: PieceMaterial
+name: Green steel roof
+covers: roof
+stops_shots: false
+color: '#4f6e5a'
+pattern: corrugated
+breaks_as: metal
+---
+id: cloth_blue
+type: PieceMaterial
+name: Blue cloth
+stops_shots: false # cloth hides what is behind it and stops no shot, e.g. a blanket or a coat
+color: '#3d5f8c'
+pattern: fabric
+breaks_as: soft
+---
+id: cloth_red
+type: PieceMaterial
+name: Red cloth
+stops_shots: false
+color: '#9a3b36'
+pattern: fabric
+breaks_as: soft
+---
+id: cloth_green
+type: PieceMaterial
+name: Green cloth
+stops_shots: false
+color: '#2f7a4e'
+pattern: fabric
+breaks_as: soft
+---
+id: cloth_grey
+type: PieceMaterial
+name: Grey cloth
+stops_shots: false
+color: '#72746d'
+pattern: fabric
+breaks_as: soft
+---
+id: leather_brown
+type: PieceMaterial
+name: Brown leather
+stops_shots: false
+color: '#6e4630'
+pattern: plain
+breaks_as: soft
+---
+id: black_steel
+type: PieceMaterial
+name: Black steel
+stops_shots: true
+color: '#2c2f34'
+pattern: metal
+breaks_as: metal
+---
+id: steel_blue
+type: PieceMaterial
+name: Blue painted steel
+stops_shots: true
+color: '#3e6b93'
+pattern: metal
+breaks_as: metal
+---
+id: black_lacquer
+type: PieceMaterial
+name: Black lacquer
+stops_shots: true # lacquered wood, e.g. the case of a piano
+color: '#1f1e22'
+pattern: plain
+breaks_as: wood
+---
+id: date_fronds
+type: PieceMaterial
+name: Date palm fronds
+stops_shots: false
+color: '#76895a'
+pattern: fronds
+breaks_as: foliage
+---
+id: dry_fronds
+type: PieceMaterial
+name: Dry palm fronds
+stops_shots: false
+color: '#a88f5a'
+pattern: fronds
+breaks_as: foliage
+---
+id: dates
+type: PieceMaterial
+name: Dates
+stops_shots: false
+color: '#9c4a24'
+pattern: plain
+breaks_as: foliage
+---
+id: saltbush
+type: PieceMaterial
+name: Saltbush
+stops_shots: false
+color: '#8c9878'
+pattern: leaves
+breaks_as: foliage
+---
+id: tent_black
+type: PieceMaterial
+name: Black tent cloth
+stops_shots: false # cloth hides what is behind it and stops no shot
+color: '#3d3530'
+pattern: fabric
+breaks_as: soft
+---
+id: kilim
+type: PieceMaterial
+name: Kilim
+stops_shots: false
+color: '#9a3c2e'
+pattern: carpet
+breaks_as: soft
+---
+id: glazed_pottery
+type: PieceMaterial
+name: Glazed pottery
+stops_shots: false # a shot passes through a pot, as through terracotta
+color: '#2f7a8c'
+pattern: plain
+breaks_as: masonry
+---
+id: woven_sack
+type: PieceMaterial
+name: Woven sack
+stops_shots: true # a full sack stops a shot as a sandbag does
+color: '#ddd8c6'
+pattern: sandbag
+breaks_as: soft
+---
+id: bastion_liner
+type: PieceMaterial
+name: Bastion liner
+stops_shots: true # the liner of a bastion is filled with sand, which stops a shot
+color: '#b9a985'
+pattern: fabric
+breaks_as: soft
+---
+id: bastion_liner_olive
+type: PieceMaterial
+name: Olive bastion liner
+stops_shots: true
+color: '#7b7853'
+pattern: fabric
+breaks_as: soft
+---
+id: sand_fill
+type: PieceMaterial
+name: Sand fill
+stops_shots: true
+color: '#c9b083'
+pattern: sand
+breaks_as: soft
+---
+id: sandbag_olive
+type: PieceMaterial
+name: Olive sandbag
+stops_shots: true
+color: '#7a7650'
+pattern: sandbag
+breaks_as: soft
+---
+id: military_tan
+type: PieceMaterial
+name: Military tan
+stops_shots: true
+color: '#b39a6c'
+pattern: metal
+breaks_as: metal
+---
+id: crate_olive
+type: PieceMaterial
+name: Olive crate wood
+stops_shots: true
+color: '#5f6542'
+pattern: crate
+breaks_as: wood
+---
+id: camouflage_net_tan
+type: PieceMaterial
+name: Tan camouflage net
+stops_shots: false # a net of cloth strips, which a shot passes through
+color: '#b5a072'
+pattern: camouflage
+breaks_as: soft
+---
+id: birch_bark
+type: PieceMaterial
+name: Birch bark
+stops_shots: true
+color: '#e2ded3'
+pattern: bark
+breaks_as: wood
+---
+id: dead_wood
+type: PieceMaterial
+name: Dead wood
+stops_shots: true # the bare, grey wood of a dead tree
+color: '#857c70'
+pattern: bark
+breaks_as: wood
+---
+id: creosoted_wood
+type: PieceMaterial
+name: Creosoted wood
+stops_shots: true # the tarred timber of a pole or a post
+color: '#4f4034'
+pattern: wood
+breaks_as: wood
+---
+id: autumn_leaves
+type: PieceMaterial
+name: Autumn leaves
+stops_shots: false
+color: '#b8642c'
+pattern: leaves
+breaks_as: foliage
+---
+id: golden_leaves
+type: PieceMaterial
+name: Golden leaves
+stops_shots: false
+color: '#d4a537'
+pattern: leaves
+breaks_as: foliage
+---
+id: green_stalks
+type: PieceMaterial
+name: Green stalks
+stops_shots: false # the stems of growing reeds or corn, which a shot passes through
+color: '#8d9654'
+pattern: straw
+breaks_as: foliage
+---
+id: dry_stalks
+type: PieceMaterial
+name: Dry stalks
+stops_shots: false # dry, hollow stems, e.g. garden canes or dead reeds, which a shot passes through
+color: '#c2a978'
+pattern: straw
+breaks_as: foliage
+---
+id: seed_heads
+type: PieceMaterial
+name: Seed heads
+stops_shots: false # the ears, tassels and plumes at the tops of grain and grasses
+color: '#c9a046'
+pattern: needles
+breaks_as: foliage
+---
+id: baled_straw
+type: PieceMaterial
+name: Baled straw
+stops_shots: true # pressed straw stops a shot, as pressed hay does
+color: '#efe2ac'
+pattern: straw
+breaks_as: soft
+---
+id: silage_wrap
+type: PieceMaterial
+name: Silage wrap
+stops_shots: true # the film over a bale, which stops a shot with the hay it wraps
+color: '#dfe2d9'
+pattern: plain
+breaks_as: soft
+---
+id: tilled_soil
+type: PieceMaterial
+name: Tilled soil
+stops_shots: true # a ridge of earth
+color: '#5b4331'
+pattern: soil
+breaks_as: soft
+---
+id: wrought_iron
+type: PieceMaterial
+name: Wrought iron
+stops_shots: true
+color: '#2b2e31'
+pattern: metal
+breaks_as: metal
+---
+id: gilt
+type: PieceMaterial
+name: Gilt
+stops_shots: true
+color: '#c9a23c'
+pattern: metal
+breaks_as: metal
+---
+id: pillar_box_red
+type: PieceMaterial
+name: Pillar box red
+stops_shots: true
+color: '#b3241d'
+pattern: metal
+breaks_as: metal
+---
+id: bottle_green
+type: PieceMaterial
+name: Bottle green
+stops_shots: true
+color: '#2c5a45'
+pattern: metal
+breaks_as: metal
+---
+id: prussian_blue
+type: PieceMaterial
+name: Prussian blue
+stops_shots: true
+color: '#2a4f7c'
+pattern: metal
+breaks_as: metal
+---
+id: signal_red
+type: PieceMaterial
+name: Red signal lamp
+stops_shots: false
+color: '#e8392c'
+pattern: plain
+breaks_as: glass
+---
+id: signal_amber
+type: PieceMaterial
+name: Amber signal lamp
+stops_shots: false
+color: '#f2a531'
+pattern: plain
+breaks_as: glass
+---
+id: signal_green
+type: PieceMaterial
+name: Green signal lamp
+stops_shots: false
+color: '#38c97b'
+pattern: plain
+breaks_as: glass
+---
+id: newsprint
+type: PieceMaterial
+name: Newsprint
+stops_shots: true # tied bundles of newspapers stop a shot
+color: '#d9d5c7'
+pattern: plain
+breaks_as: soft
+---
+id: yellow_blossoms
+type: PieceMaterial
+name: Yellow blossoms
+stops_shots: false
+color: '#eec33f'
+pattern: flowers
+breaks_as: foliage
+---
+id: purple_blossoms
+type: PieceMaterial
+name: Purple blossoms
+stops_shots: false
+color: '#9c70d2'
+pattern: flowers
+breaks_as: foliage
+---
+id: trellis
+type: PieceMaterial
+name: Trellis
+stops_shots: false # a lattice of thin laths, which a shot passes between
+color: '#a5825a'
+pattern: wire_mesh
+breaks_as: wood

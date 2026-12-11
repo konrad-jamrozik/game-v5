@@ -1,0 +1,32 @@
+id: bastion_line
+type: PieceKind
+name: Bastion line
+stands_on: tiles
+size: [3, 1]
+sight: open
+shelters: true
+parts: # three cages of steel mesh joined in a row, lined with cloth and filled with sand, 20 Voxels high: a Kneeling Combatant is wholly hidden behind it
+  - { shape: box, from: [1, 0, 1], to: [44, 1, 14], material: steel } # the cages: four rings of wire around them, which the liner, a later part, fills inside
+  - { shape: box, from: [1, 6, 1], to: [44, 7, 14], material: steel }
+  - { shape: box, from: [1, 13, 1], to: [44, 14, 14], material: steel }
+  - { shape: box, from: [1, 19, 1], to: [44, 20, 14], material: steel }
+  - { shape: box, from: [5, 0, 1], to: [6, 20, 14], material: steel } # the upright wires of their north and south faces
+  - { shape: box, from: [10, 0, 1], to: [11, 20, 14], material: steel }
+  - { shape: box, from: [20, 0, 1], to: [21, 20, 14], material: steel }
+  - { shape: box, from: [25, 0, 1], to: [26, 20, 14], material: steel }
+  - { shape: box, from: [35, 0, 1], to: [36, 20, 14], material: steel }
+  - { shape: box, from: [40, 0, 1], to: [41, 20, 14], material: steel }
+  - { shape: box, from: [15, 0, 1], to: [16, 20, 14], material: dark_steel } # the coiled hinges that join the cages
+  - { shape: box, from: [30, 0, 1], to: [31, 20, 14], material: dark_steel }
+  - { shape: box, from: [1, 0, 5], to: [44, 20, 6], material: steel } # the upright wires of the west and east ends
+  - { shape: box, from: [1, 0, 9], to: [44, 20, 10], material: steel }
+  - { shape: box, from: [1, 0, 1], to: [2, 21, 2], material: dark_steel } # the coiled hinges at the corners
+  - { shape: box, from: [43, 0, 1], to: [44, 21, 2], material: dark_steel }
+  - { shape: box, from: [1, 0, 13], to: [2, 21, 14], material: dark_steel }
+  - { shape: box, from: [43, 0, 13], to: [44, 21, 14], material: dark_steel }
+  - { shape: box, from: [2, 0, 2], to: [43, 20, 13], material: bastion_liner } # the liner, one Voxel inside the cages
+  - { shape: box, from: [3, 19, 3], to: [15, 20, 12], material: sand_fill } # the sand in each cage, with the liner between them
+  - { shape: box, from: [16, 19, 3], to: [30, 20, 12], material: sand_fill }
+  - { shape: box, from: [31, 19, 3], to: [42, 20, 12], material: sand_fill }
+variants:
+  - { id: olive, name: Olive, materials: { bastion_liner: bastion_liner_olive } }

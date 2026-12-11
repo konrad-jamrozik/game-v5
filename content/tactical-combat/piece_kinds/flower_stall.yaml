@@ -1,0 +1,40 @@
+id: flower_stall
+type: PieceKind
+name: Flower stall
+stands_on: tiles
+size: [2, 1]
+sight: blocked
+shelters: false
+parts: # a stall of cloth on poles of plastic, open to the south, with three tiers of flowers in buckets; nothing in it stops a shot
+  - { shape: box, from: [1, 0, 1], to: [29, 29, 1.8], material: canvas } # the back and the sides
+  - { shape: box, from: [1, 0, 1.8], to: [1.8, 29, 13.5], material: canvas }
+  - { shape: box, from: [28.2, 0, 1.8], to: [29, 29, 13.5], material: canvas }
+  - { shape: box, from: [1.1, 0, 13.5], to: [1.9, 29, 14.3], material: white_plastic } # the poles at the front
+  - { shape: box, from: [28.1, 0, 13.5], to: [28.9, 29, 14.3], material: white_plastic }
+  - { shape: box, from: [0, 29, 0], to: [30, 34, 15.5], taper: [1, 0.08], material: awning_green } # the roof, its ridge from west to east
+  - { shape: box, from: [1.8, 0, 12.2], to: [28.2, 6, 13], material: canvas } # the skirt under the front tier
+  - { shape: box, from: [1.8, 6, 9.5], to: [28.2, 6.6, 13], material: wire_mesh } # the three tiers, each higher and further back
+  - { shape: box, from: [1.8, 11, 5.5], to: [28.2, 11.6, 9.5], material: wire_mesh }
+  - { shape: box, from: [1.8, 16, 1.8], to: [28.2, 16.6, 5.5], material: wire_mesh }
+  # the front tier: four buckets, each under a mound of flowers
+  - { shape: cylinder, axis: y, from: [3, 6.6, 9.6], to: [7.4, 10, 12.9], material: orange_plastic }
+  - { shape: cylinder, axis: y, from: [9.4, 6.6, 9.6], to: [13.8, 10, 12.9], material: black_plastic }
+  - { shape: cylinder, axis: y, from: [15.8, 6.6, 9.6], to: [20.2, 10, 12.9], material: orange_plastic }
+  - { shape: cylinder, axis: y, from: [22.2, 6.6, 9.6], to: [26.6, 10, 12.9], material: black_plastic }
+  - { shape: ellipsoid, from: [2.6, 8.5, 9.2], to: [7.8, 14, 13.3], material: blossoms }
+  - { shape: ellipsoid, from: [9, 8.5, 9.2], to: [14.2, 14, 13.3], material: yellow_blossoms }
+  - { shape: ellipsoid, from: [15.4, 8.5, 9.2], to: [20.6, 14, 13.3], material: purple_blossoms }
+  - { shape: ellipsoid, from: [21.8, 8.5, 9.2], to: [27, 14, 13.3], material: blossoms }
+  # the middle tier: three buckets
+  - { shape: cylinder, axis: y, from: [4, 11.6, 5.8], to: [9, 15, 9.2], material: black_plastic }
+  - { shape: cylinder, axis: y, from: [12.5, 11.6, 5.8], to: [17.5, 15, 9.2], material: orange_plastic }
+  - { shape: cylinder, axis: y, from: [21, 11.6, 5.8], to: [26, 15, 9.2], material: black_plastic }
+  - { shape: ellipsoid, from: [3.6, 13.5, 5.2], to: [9.4, 19, 9.8], material: yellow_blossoms }
+  - { shape: ellipsoid, from: [12.1, 13.5, 5.2], to: [17.9, 19, 9.8], material: blossoms }
+  - { shape: ellipsoid, from: [20.6, 13.5, 5.2], to: [26.4, 19, 9.8], material: purple_blossoms }
+  # the back tier: tall greenery and sprays of flowers
+  - { shape: ellipsoid, from: [2, 16, 1.9], to: [15, 25, 5.6], material: leaves }
+  - { shape: ellipsoid, from: [14, 16, 1.9], to: [28, 24, 5.6], material: yellow_blossoms }
+variants:
+  - { id: blue, name: Blue, materials: { awning_green: awning_blue } }
+  - { id: red, name: Red, materials: { awning_green: awning_red } }

@@ -48,7 +48,7 @@
   <text class="engine-title" x="500" y="599">Game engine</text>
   <rect class="band-mech" x="234" y="612" width="532" height="52" rx="8"/>
   <text class="band-name ink-mech" x="500" y="634">Mechanics</text>
-  <text class="band-count ink-mech" x="500" y="652">15 specifications</text>
+  <text class="band-count ink-mech" x="500" y="652">16 specifications</text>
   <rect class="band-found" x="194" y="672" width="612" height="52" rx="8"/>
   <text class="band-name ink-found" x="500" y="694">Foundation</text>
   <text class="band-count ink-found" x="500" y="712">17 specifications</text>

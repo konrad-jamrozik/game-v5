@@ -1,0 +1,21 @@
+id: palm_fence
+type: PieceKind
+name: Palm fence
+stands_on: edge
+movement: blocked
+sight: open
+shelters: false
+parts: # a fence of palm-frond ribs tied to two rails between posts
+  - { shape: cylinder, axis: y, from: [-1, 0, -1], to: [1, 27, 1], material: palm_trunk } # a post of palm trunk at each end
+  - { shape: cylinder, axis: y, from: [14, 0, -1], to: [16, 27, 1], material: palm_trunk }
+  - { shape: box, from: [2, 0, -1], to: [3, 24, 1], material: light_wood } # the ribs of palm fronds, with gaps between them that a shot passes
+  - { shape: box, from: [4, 0, -1], to: [5, 25.5, 1], material: light_wood }
+  - { shape: box, from: [7, 0, -1], to: [8, 23.5, 1], material: light_wood }
+  - { shape: box, from: [9, 0, -1], to: [10, 26, 1], material: light_wood }
+  - { shape: box, from: [12, 0, -1], to: [13, 24.5, 1], material: light_wood }
+  - { shape: ellipsoid, from: [2.8, 24, -1], to: [6.2, 28, 1], material: dry_fronds } # the dry leaves left at the tips of some
+  - { shape: ellipsoid, from: [7.8, 24.5, -1], to: [11.2, 28.5, 1], material: dry_fronds }
+  - { shape: box, from: [-1, 5, -1], to: [16, 6, 1], material: palm_trunk } # the two rails they are tied to
+  - { shape: box, from: [-1, 18, -1], to: [16, 19, 1], material: palm_trunk }
+variants:
+  - { id: weathered, name: Weathered, materials: { light_wood: weathered_planks } }

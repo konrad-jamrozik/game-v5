@@ -1,0 +1,29 @@
+id: iron_fence
+type: PieceKind
+name: Iron fence
+stands_on: edge
+movement: blocked
+sight: open
+shelters: false
+parts: # its bars stand one Voxel apart, in the row of Voxels on its north or west side, and a shot passes between them
+  - { shape: box, from: [-0.8, 0, -0.8], to: [0.8, 27, 0.8], material: wrought_iron } # a post at each end, with a gilt cap
+  - { shape: box, from: [-0.9, 27, -0.9], to: [0.9, 29, 0.9], taper: [0, 0], material: gilt }
+  - { shape: box, from: [14.2, 0, -0.8], to: [15.8, 27, 0.8], material: wrought_iron }
+  - { shape: box, from: [14.1, 27, -0.9], to: [15.9, 29, 0.9], taper: [0, 0], material: gilt }
+  - { shape: box, from: [0.8, 3, -0.6], to: [14.2, 4, 0.6], material: wrought_iron } # the bottom rail
+  - { shape: box, from: [0.8, 22, -0.6], to: [14.2, 23, 0.6], material: wrought_iron } # the top rail, which the bars pass
+  - { shape: box, from: [2.25, 0, -0.65], to: [2.75, 25, 0.1], material: wrought_iron } # the bars
+  - { shape: box, from: [4.25, 0, -0.65], to: [4.75, 25, 0.1], material: wrought_iron }
+  - { shape: box, from: [6.25, 0, -0.65], to: [6.75, 25, 0.1], material: wrought_iron }
+  - { shape: box, from: [8.25, 0, -0.65], to: [8.75, 25, 0.1], material: wrought_iron }
+  - { shape: box, from: [10.25, 0, -0.65], to: [10.75, 25, 0.1], material: wrought_iron }
+  - { shape: box, from: [12.25, 0, -0.65], to: [12.75, 25, 0.1], material: wrought_iron }
+  - { shape: box, from: [2.1, 25, -0.7], to: [2.9, 27, 0.2], taper: [0, 0], material: gilt } # their spikes, up to 27 Voxels
+  - { shape: box, from: [4.1, 25, -0.7], to: [4.9, 27, 0.2], taper: [0, 0], material: gilt }
+  - { shape: box, from: [6.1, 25, -0.7], to: [6.9, 27, 0.2], taper: [0, 0], material: gilt }
+  - { shape: box, from: [8.1, 25, -0.7], to: [8.9, 27, 0.2], taper: [0, 0], material: gilt }
+  - { shape: box, from: [10.1, 25, -0.7], to: [10.9, 27, 0.2], taper: [0, 0], material: gilt }
+  - { shape: box, from: [12.1, 25, -0.7], to: [12.9, 27, 0.2], taper: [0, 0], material: gilt }
+variants:
+  - { id: green, name: Green, materials: { wrought_iron: bottle_green } }
+  - { id: plain, name: Plain black, materials: { gilt: wrought_iron } }

@@ -1,0 +1,15 @@
+id: concrete_divider
+type: PieceKind
+name: Concrete divider
+stands_on: edge
+movement: blocked
+sight: open
+shelters: true
+parts: # a precast concrete road barrier, 12 Voxels high, whose segments butt end to end along a line of Edges
+  - { shape: box, from: [-1, 0, -1], to: [5, 2, 1], material: concrete } # its foot, with a drain slot under its middle
+  - { shape: box, from: [10, 0, -1], to: [16, 2, 1], material: concrete }
+  - { shape: box, from: [-1, 2, -1], to: [16, 10, 1], material: concrete }
+  - { shape: box, from: [-1, 10, -1], to: [16, 12, 1], material: cap_stone } # its narrow top, 12 Voxels up
+  - { shape: box, from: [7, 7, -1], to: [8, 8, 1], material: safety_yellow } # a reflector on each face
+variants:
+  - { id: striped, name: Striped, materials: { cap_stone: hazard_yellow } }

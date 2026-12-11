@@ -1,0 +1,14 @@
+id: rock
+type: PieceKind
+name: Rock
+stands_on: tiles
+sight: open
+shelters: true
+parts: # a rock with flat faces, 14 Voxels high at its north-west: a Kneeling Combatant kneels up to see over it
+  - { shape: box, from: [1.5, 0, 2], to: [13.5, 9, 13], taper: [0.78, 0.82], material: sandstone_rock } # its broad foot
+  - { shape: ellipsoid, from: [1, 0, 1.5], to: [10.5, 13.5, 11], material: sandstone_rock }
+  - { shape: ellipsoid, from: [4.5, 0, 4], to: [14, 10.5, 13.5], material: sandstone_rock }
+  - { shape: box, from: [3.5, 8, 3.5], to: [10.5, 14, 10], taper: [0.55, 0.6], material: sandstone_rock } # its top
+  - { shape: ellipsoid, from: [10.5, 0, 10.5], to: [14, 3.4, 14], material: sandstone_rock } # a stone broken from it
+variants:
+  - { id: granite, name: Granite, materials: { sandstone_rock: granite } }

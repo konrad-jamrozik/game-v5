@@ -1,0 +1,32 @@
+id: kiosk
+type: PieceKind
+name: Kiosk
+stands_on: tiles
+size: [2, 1]
+sight: blocked
+shelters: true
+parts: # its serving window is on its south side; a shot through it meets the rack and the wall behind
+  - { shape: box, from: [1, 0, 1], to: [29, 1, 14], material: dark_steel } # the plinth
+  - { shape: box, from: [1, 1, 1], to: [29, 34, 2], material: bottle_green } # the north wall, as high as a Wall nearly
+  - { shape: box, from: [1, 1, 2], to: [2, 34, 13], material: bottle_green } # the west wall
+  - { shape: box, from: [28, 1, 2], to: [29, 16, 13], material: bottle_green } # the east wall, around a window
+  - { shape: box, from: [28, 26, 2], to: [29, 34, 13], material: bottle_green }
+  - { shape: box, from: [28, 16, 2], to: [29, 26, 4], material: bottle_green }
+  - { shape: box, from: [28, 16, 11], to: [29, 26, 13], material: bottle_green }
+  - { shape: box, from: [28.3, 16, 4], to: [28.7, 26, 11], material: shelter_glass }
+  - { shape: box, from: [1, 1, 13], to: [29, 13, 14], material: bottle_green } # the south wall around the serving window
+  - { shape: box, from: [1, 13, 13], to: [5, 27, 14], material: bottle_green }
+  - { shape: box, from: [25, 13, 13], to: [29, 27, 14], material: bottle_green }
+  - { shape: box, from: [1, 27, 13], to: [29, 34, 14], material: bottle_green }
+  - { shape: box, from: [4, 29, 13.4], to: [26, 32, 14.4], material: white_panel } # a sign board over the window, blank
+  - { shape: box, from: [3, 14, 2], to: [27, 30, 4], material: books } # the rack of magazines along the north wall
+  - { shape: box, from: [4, 12, 9], to: [26, 13.4, 15], material: light_wood } # the counter
+  - { shape: box, from: [6, 13.4, 10], to: [11, 15, 13], material: newsprint } # newspapers on it
+  - { shape: box, from: [19, 13.4, 10], to: [24, 14.4, 13], material: newsprint }
+  - { shape: box, from: [3, 27, 14], to: [27, 27.7, 19], material: awning_red } # the awning over the window
+  - { shape: box, from: [3, 25.5, 18.4], to: [27, 27, 19], material: awning_red }
+  - { shape: box, from: [0, 34, 0], to: [30, 35, 15], material: dark_steel } # the roof
+  - { shape: box, from: [2, 35, 2], to: [28, 37, 13], taper: [0.85, 0.6], material: dark_steel }
+variants:
+  - { id: blue, name: Blue, materials: { bottle_green: prussian_blue } }
+  - { id: red, name: Red, materials: { bottle_green: pillar_box_red, awning_red: awning_green } }

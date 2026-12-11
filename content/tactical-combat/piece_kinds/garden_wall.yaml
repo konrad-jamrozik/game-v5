@@ -1,0 +1,23 @@
+id: garden_wall
+type: PieceKind
+name: Garden wall
+stands_on: edge
+movement: blocked
+sight: open
+shelters: true
+parts: # lower than a Half-wall: a Kneeling Combatant sees and shoots over it without kneeling up
+  - { shape: box, from: [-1, 0, -1], to: [16, 9, 1], material: red_brick }
+  - { shape: box, from: [-1, 9, -1], to: [16, 10, 1], material: cap_stone } # the coping, 10 Voxels up
+variants:
+  - { id: tan_brick, name: Tan brick, materials: { red_brick: tan_brick } }
+  - { id: white_plaster, name: White plaster, materials: { red_brick: white_plaster } }
+  - { id: cream_plaster, name: Cream plaster, materials: { red_brick: cream_plaster } }
+  - { id: corrugated, name: Corrugated steel, materials: { red_brick: corrugated_blue, cap_stone: steel } }
+  - { id: adobe, name: Adobe, materials: { red_brick: adobe, cap_stone: adobe } }
+  - { id: sandstone, name: Sandstone, materials: { red_brick: sandstone, cap_stone: sandstone } }
+  - { id: fieldstone, name: Fieldstone, materials: { red_brick: fieldstone, cap_stone: fieldstone } }
+  - { id: planks, name: Weathered planks, materials: { red_brick: weathered_planks, cap_stone: dark_wood } }
+  - { id: barn_red, name: Barn red planks, materials: { red_brick: barn_red, cap_stone: dark_wood } }
+  - { id: concrete, name: Concrete, materials: { red_brick: concrete } }
+  - { id: green_corrugated, name: Green corrugated steel, materials: { red_brick: corrugated_green, cap_stone: steel } }
+  - { id: rusted, name: Rusted steel, materials: { red_brick: rust_sheet, cap_stone: dark_steel } }

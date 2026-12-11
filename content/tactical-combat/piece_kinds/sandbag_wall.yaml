@@ -1,0 +1,13 @@
+id: sandbag_wall
+type: PieceKind
+name: Sandbag wall
+stands_on: edge
+movement: blocked
+sight: open
+shelters: true
+parts: # sandbags laid in courses along the Edge, 13 Voxels high as a Half-wall is
+  - { shape: box, from: [-1, 0, -1], to: [16, 10, 1], material: sandbag } # the lower courses
+  - { shape: ellipsoid, from: [-1, 8.6, -1], to: [7.5, 13.4, 1], material: sandbag } # the two bags of the top course, rounded where they meet
+  - { shape: ellipsoid, from: [7.5, 8.6, -1], to: [16, 13.4, 1], material: sandbag }
+variants:
+  - { id: olive, name: Olive, materials: { sandbag: sandbag_olive } }

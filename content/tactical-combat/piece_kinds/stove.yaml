@@ -1,0 +1,24 @@
+id: stove
+type: PieceKind
+name: Stove
+stands_on: tiles
+sight: open
+shelters: true
+parts: # its back stands along its north side, and its oven opens to the south
+  - { shape: box, from: [1, 0, 1], to: [14, 1, 9], material: dark_steel } # the plinth
+  - { shape: box, from: [1, 1, 1], to: [14, 13, 10], material: enamel } # the body
+  - { shape: box, from: [1, 13, 1], to: [14, 14, 10], material: black_steel } # the hob, 14 Voxels high
+  - { shape: cylinder, axis: y, from: [2, 13, 1], to: [6, 14, 5], material: steel } # the four burners in it
+  - { shape: cylinder, axis: y, from: [9, 13, 1], to: [13, 14, 5], material: steel }
+  - { shape: cylinder, axis: y, from: [2, 13, 5], to: [6, 14, 9], material: steel }
+  - { shape: cylinder, axis: y, from: [9, 13, 5], to: [13, 14, 9], material: steel }
+  - { shape: box, from: [2, 2, 10], to: [13, 10, 11], material: enamel } # the door of the oven
+  - { shape: box, from: [4, 3, 10], to: [11, 7, 11], material: black_plastic } # its window
+  - { shape: box, from: [3, 8, 11], to: [12, 9, 12], material: chrome } # its handle
+  - { shape: box, from: [2, 11, 10], to: [3, 12, 11], material: black_plastic } # the knobs over it
+  - { shape: box, from: [5, 11, 10], to: [6, 12, 11], material: black_plastic }
+  - { shape: box, from: [9, 11, 10], to: [10, 12, 11], material: black_plastic }
+  - { shape: box, from: [12, 11, 10], to: [13, 12, 11], material: black_plastic }
+variants:
+  - { id: steel, name: Steel, materials: { enamel: steel } }
+  - { id: black, name: Black, materials: { enamel: black_steel } }

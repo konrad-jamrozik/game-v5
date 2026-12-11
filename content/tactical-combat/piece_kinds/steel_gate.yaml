@@ -1,0 +1,29 @@
+id: steel_gate
+type: PieceKind
+name: Steel gate
+stands_on: edge
+movement: open
+sight: open
+shelters: false
+opens_as: steel_gateway
+parts: # a leaf of steel bars hung on the north side of two steel posts; a shot passes between its bars
+  - { shape: box, from: [-1, 0, -1], to: [1, 31, 1], material: dark_steel } # the two posts
+  - { shape: box, from: [14, 0, -1], to: [16, 31, 1], material: dark_steel }
+  - { shape: box, from: [-1, 31, -1], to: [1, 32, 1], material: steel } # their caps
+  - { shape: box, from: [14, 31, -1], to: [16, 32, 1], material: steel }
+  - { shape: box, from: [0, 4, -1], to: [1, 7, 0], material: steel } # the hinges on the west post
+  - { shape: box, from: [0, 22, -1], to: [1, 25, 0], material: steel }
+  - { shape: box, from: [1, 1, -1], to: [2, 27, 0], material: dark_steel } # the frame of the leaf
+  - { shape: box, from: [13, 1, -1], to: [14, 27, 0], material: dark_steel }
+  - { shape: box, from: [2, 1, -1], to: [13, 2, 0], material: dark_steel }
+  - { shape: box, from: [2, 13, -1], to: [13, 14, 0], material: dark_steel }
+  - { shape: box, from: [2, 26, -1], to: [13, 27, 0], material: dark_steel }
+  - { shape: box, from: [3, 2, -1], to: [4, 29, 0], material: dark_steel } # its bars, which rise to points over the frame
+  - { shape: box, from: [5, 2, -1], to: [6, 29, 0], material: dark_steel }
+  - { shape: box, from: [7, 2, -1], to: [8, 29, 0], material: dark_steel }
+  - { shape: box, from: [9, 2, -1], to: [10, 29, 0], material: dark_steel }
+  - { shape: box, from: [11, 2, -1], to: [12, 29, 0], material: dark_steel }
+  - { shape: box, from: [12, 12, 0], to: [14, 15, 1], material: steel } # the latch on the south side of the leaf
+variants:
+  - { id: green, name: Green, materials: { dark_steel: military_green } }
+  - { id: galvanised, name: Galvanised, materials: { dark_steel: steel, steel: dark_steel } }

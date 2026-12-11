@@ -1,0 +1,14 @@
+id: tire_stack
+type: PieceKind
+name: Tyre stack
+stands_on: tiles
+sight: open
+shelters: true
+parts: # four old tyres stacked untidily, as high as a Half-wall, with rain water standing in the top one
+  - { shape: ellipsoid, from: [2, 0, 2], to: [13, 3, 13], material: tyre }
+  - { shape: ellipsoid, from: [3, 3, 1], to: [14, 6, 12], material: tyre }
+  - { shape: ellipsoid, from: [1, 6, 3], to: [12, 9, 14], material: tyre }
+  - { shape: ellipsoid, from: [2, 9, 2], to: [13, 12, 13], material: tyre }
+  - { shape: cylinder, axis: y, from: [5, 11, 5], to: [10, 12, 10], material: water }
+variants:
+  - { id: white, name: Painted white, materials: { tyre: enamel } }

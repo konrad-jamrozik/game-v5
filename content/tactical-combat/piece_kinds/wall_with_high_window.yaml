@@ -1,0 +1,28 @@
+id: wall_with_high_window
+type: PieceKind
+name: Wall with high window
+stands_on: edge
+movement: blocked
+sight: open
+shelters: true
+parts:
+  - { shape: box, from: [-1, 0, -1], to: [16, 20, 1], material: red_brick } # up to the sill
+  - { shape: box, from: [-1, 20, -1], to: [4, 38, 1], material: red_brick } # the wall beside the window
+  - { shape: box, from: [11, 20, -1], to: [16, 38, 1], material: red_brick }
+  - { shape: box, from: [4, 20, -1], to: [11, 21, 1], material: cap_stone } # the sill, 21 Voxels up: it hides a Kneeling body whole, and a standing one shoots over it
+  - { shape: box, from: [4, 21, -0.6], to: [11, 33, 0.6], material: window_glass } # a small window, up to 33 Voxels
+  - { shape: box, from: [4, 33, -1], to: [11, 34, 1], material: cap_stone } # the lintel
+  - { shape: box, from: [4, 34, -1], to: [11, 38, 1], material: red_brick }
+variants:
+  - { id: tan_brick, name: Tan brick, materials: { red_brick: tan_brick } }
+  - { id: white_plaster, name: White plaster, materials: { red_brick: white_plaster } }
+  - { id: cream_plaster, name: Cream plaster, materials: { red_brick: cream_plaster } }
+  - { id: corrugated, name: Corrugated steel, materials: { red_brick: corrugated_blue, cap_stone: steel } }
+  - { id: adobe, name: Adobe, materials: { red_brick: adobe, cap_stone: dark_wood } }
+  - { id: sandstone, name: Sandstone, materials: { red_brick: sandstone } }
+  - { id: fieldstone, name: Fieldstone, materials: { red_brick: fieldstone } }
+  - { id: planks, name: Weathered planks, materials: { red_brick: weathered_planks, cap_stone: white_panel } }
+  - { id: barn_red, name: Barn red planks, materials: { red_brick: barn_red, cap_stone: white_panel } }
+  - { id: concrete, name: Concrete, materials: { red_brick: concrete } }
+  - { id: green_corrugated, name: Green corrugated steel, materials: { red_brick: corrugated_green, cap_stone: steel } }
+  - { id: rusted, name: Rusted steel, materials: { red_brick: rust_sheet, cap_stone: dark_steel } }

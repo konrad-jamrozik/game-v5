@@ -1,0 +1,51 @@
+id: hay_wagon
+type: PieceKind
+name: Hay wagon
+stands_on: tiles
+size: [4, 2]
+sight: open
+shelters: true
+parts: # a flat trailer loaded with bales, its drawbar to the east: the bales stop shots up to 23 Voxels, and 28 in its middle
+  - { shape: cylinder, axis: w, from: [7, 0, 1.5], to: [18, 11, 5.5], material: tyre } # the four wheels
+  - { shape: cylinder, axis: w, from: [7, 0, 24.5], to: [18, 11, 28.5], material: tyre }
+  - { shape: cylinder, axis: w, from: [34, 0, 1.5], to: [45, 11, 5.5], material: tyre }
+  - { shape: cylinder, axis: w, from: [34, 0, 24.5], to: [45, 11, 28.5], material: tyre }
+  - { shape: cylinder, axis: w, from: [9.5, 2.5, 1], to: [15.5, 8.5, 2], material: steel } # their hubs
+  - { shape: cylinder, axis: w, from: [9.5, 2.5, 28], to: [15.5, 8.5, 29], material: steel }
+  - { shape: cylinder, axis: w, from: [36.5, 2.5, 1], to: [42.5, 8.5, 2], material: steel }
+  - { shape: cylinder, axis: w, from: [36.5, 2.5, 28], to: [42.5, 8.5, 29], material: steel }
+  - { shape: box, from: [11, 4, 5], to: [14, 7, 25], material: dark_steel } # the axles
+  - { shape: box, from: [38, 4, 5], to: [41, 7, 25], material: dark_steel }
+  - { shape: box, from: [3, 9, 7], to: [51, 11, 9], material: dark_steel } # the frame under the bed
+  - { shape: box, from: [3, 9, 21], to: [51, 11, 23], material: dark_steel }
+  - { shape: box, from: [2, 11, 1.5], to: [51, 13, 28.5], material: weathered_planks } # the bed of boards
+  - { shape: box, from: [51, 7, 13], to: [57, 9, 17], material: dark_steel } # the drawbar and its eye
+  - { shape: cylinder, axis: y, from: [56, 7, 12.5], to: [59, 9, 17.5], material: dark_steel }
+  - { shape: box, from: [2, 13, 2], to: [4, 32, 4], material: light_wood } # the racks at its two ends
+  - { shape: box, from: [2, 13, 26], to: [4, 32, 28], material: light_wood }
+  - { shape: box, from: [2, 22, 2], to: [4, 24, 28], material: light_wood }
+  - { shape: box, from: [2, 30, 2], to: [4, 32, 28], material: light_wood }
+  - { shape: box, from: [49, 13, 2], to: [51, 32, 4], material: light_wood }
+  - { shape: box, from: [49, 13, 26], to: [51, 32, 28], material: light_wood }
+  - { shape: box, from: [49, 22, 2], to: [51, 24, 28], material: light_wood }
+  - { shape: box, from: [49, 30, 2], to: [51, 32, 28], material: light_wood }
+  - { shape: box, from: [4, 13, 4], to: [19, 18, 11], material: hay } # the lower layer of bales
+  - { shape: box, from: [19, 13, 4], to: [34, 18, 11], material: baled_straw }
+  - { shape: box, from: [34, 13, 4], to: [49, 18, 11], material: hay }
+  - { shape: box, from: [4, 13, 11], to: [19, 18, 18], material: baled_straw }
+  - { shape: box, from: [19, 13, 11], to: [34, 18, 18], material: hay }
+  - { shape: box, from: [34, 13, 11], to: [49, 18, 18], material: baled_straw }
+  - { shape: box, from: [4, 13, 18], to: [19, 18, 25], material: hay }
+  - { shape: box, from: [19, 13, 18], to: [34, 18, 25], material: baled_straw }
+  - { shape: box, from: [34, 13, 18], to: [49, 18, 25], material: hay }
+  - { shape: box, from: [4, 18, 4], to: [19, 23, 11], material: baled_straw } # the upper layer
+  - { shape: box, from: [19, 18, 4], to: [34, 23, 11], material: hay }
+  - { shape: box, from: [34, 18, 4], to: [49, 23, 11], material: baled_straw }
+  - { shape: box, from: [4, 18, 11], to: [19, 23, 18], material: hay }
+  - { shape: box, from: [19, 18, 11], to: [34, 23, 18], material: baled_straw }
+  - { shape: box, from: [34, 18, 11], to: [49, 23, 18], material: hay }
+  - { shape: box, from: [4, 18, 18], to: [19, 23, 25], material: baled_straw }
+  - { shape: box, from: [19, 18, 18], to: [34, 23, 25], material: hay }
+  - { shape: box, from: [34, 18, 18], to: [49, 23, 25], material: baled_straw }
+  - { shape: box, from: [11, 23, 7], to: [26, 28, 14], material: hay } # two more bales thrown on top
+  - { shape: box, from: [26, 23, 11], to: [41, 28, 18], material: baled_straw }

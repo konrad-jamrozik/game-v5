@@ -1,0 +1,29 @@
+id: transformer
+type: PieceKind
+name: Transformer
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # an electrical transformer on a concrete slab, its tank 18 Voxels high with cooling fins along its north and south sides and three insulators on its lid
+  - { shape: box, from: [1, 0, 1], to: [29, 1, 14], material: concrete } # the slab
+  - { shape: box, from: [7, 3, 1], to: [8, 15, 14], material: steel } # the cooling fins, which the tank, a later part, fills between its sides
+  - { shape: box, from: [9, 3, 1], to: [10, 15, 14], material: steel }
+  - { shape: box, from: [11, 3, 1], to: [12, 15, 14], material: steel }
+  - { shape: box, from: [13, 3, 1], to: [14, 15, 14], material: steel }
+  - { shape: box, from: [15, 3, 1], to: [16, 15, 14], material: steel }
+  - { shape: box, from: [17, 3, 1], to: [18, 15, 14], material: steel }
+  - { shape: box, from: [19, 3, 1], to: [20, 15, 14], material: steel }
+  - { shape: box, from: [21, 3, 1], to: [22, 15, 14], material: steel }
+  - { shape: box, from: [23, 3, 1], to: [24, 15, 14], material: steel }
+  - { shape: box, from: [6, 3, 1], to: [24, 4, 14], material: dark_steel } # the pipes that join the fins at their foot and at their top
+  - { shape: box, from: [6, 14, 1], to: [24, 15, 14], material: dark_steel }
+  - { shape: box, from: [6, 1, 3], to: [24, 17, 12], material: steel } # the tank
+  - { shape: box, from: [5, 17, 2], to: [25, 18, 13], material: dark_steel } # its lid
+  - { shape: cylinder, axis: y, from: [9, 18, 6], to: [12, 24, 9], taper: [0.5, 0.5], material: terracotta } # the three insulators, of glazed porcelain, each with its terminal
+  - { shape: box, from: [10, 24, 7], to: [11, 26, 8], material: chrome }
+  - { shape: cylinder, axis: y, from: [14, 18, 6], to: [17, 24, 9], taper: [0.5, 0.5], material: terracotta }
+  - { shape: box, from: [15, 24, 7], to: [16, 26, 8], material: chrome }
+  - { shape: cylinder, axis: y, from: [19, 18, 6], to: [22, 24, 9], taper: [0.5, 0.5], material: terracotta }
+  - { shape: box, from: [20, 24, 7], to: [21, 26, 8], material: chrome }
+  - { shape: box, from: [24, 9, 6], to: [25, 12, 9], material: hazard_yellow } # the warning plate on its east end

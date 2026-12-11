@@ -1,0 +1,23 @@
+id: broken_column
+type: PieceKind
+name: Broken column
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # the stump of a column on its west Tile, broken off higher at its north-west, and a drum of it fallen on its east Tile
+  - { shape: box, from: [1.5, 0, 1.5], to: [13.5, 2, 13.5], material: sandstone } # its plinth and its base
+  - { shape: cylinder, axis: y, from: [2.5, 2, 2.5], to: [12.5, 3.6, 12.5], material: sandstone }
+  - { shape: cylinder, axis: y, from: [3, 3.6, 3], to: [12, 4.4, 12], material: sandstone }
+  - { shape: cylinder, axis: y, from: [3.5, 4.4, 3.5], to: [11.5, 14, 11.5], taper: [0.98, 0.98], material: sandstone } # the stump
+  - { shape: box, from: [3.6, 14, 3.6], to: [8.6, 21, 8.2], taper: [0.35, 0.45], material: sandstone } # the jagged shards of its break, highest at the north-west
+  - { shape: box, from: [7.5, 14, 3.8], to: [11, 17.6, 7.2], taper: [0.4, 0.5], material: sandstone }
+  - { shape: box, from: [3.8, 14, 7.6], to: [7.4, 18.4, 11], taper: [0.5, 0.4], material: sandstone }
+  - { shape: box, from: [7, 14, 7], to: [10.8, 15.4, 10.8], taper: [0.7, 0.7], material: sandstone }
+  - { shape: cylinder, axis: w, from: [17.5, 0, 3], to: [25.5, 8, 12], material: sandstone } # the fallen drum, lying on its side
+  - { shape: ellipsoid, from: [25.5, 0, 3.7], to: [28.9, 3.2, 8.3], material: sandstone_rock } # pieces broken off it
+  - { shape: ellipsoid, from: [18, 0, 12.2], to: [21, 1.6, 14.6], material: sandstone_rock }
+  - { shape: ellipsoid, from: [11.4, 0, 12.6], to: [13.8, 1.6, 14.6], material: sandstone_rock }
+variants:
+  - { id: marble, name: Marble, materials: { sandstone: marble, sandstone_rock: marble } }
+  - { id: weathered, name: Weathered, materials: { sandstone: sandstone_rock } }

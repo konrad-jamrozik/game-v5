@@ -1,0 +1,22 @@
+id: wardrobe
+type: PieceKind
+name: Wardrobe
+stands_on: tiles
+sight: blocked
+shelters: true
+parts: # its back stands along its north side, and its doors open to the south
+  - { shape: box, from: [2, 0, 2], to: [13, 1, 9], material: dark_wood } # the plinth
+  - { shape: box, from: [1, 1, 1], to: [14, 29, 10], material: dark_wood } # the body, 2 metres high
+  - { shape: box, from: [2, 2, 10], to: [13, 6, 11], material: dark_wood } # the drawer under the doors
+  - { shape: box, from: [2, 7, 10], to: [7, 28, 11], material: dark_wood } # the two doors
+  - { shape: box, from: [8, 7, 10], to: [13, 28, 11], material: dark_wood }
+  - { shape: box, from: [9, 9, 10], to: [12, 26, 11], material: chrome } # a mirror on the east door
+  - { shape: box, from: [6, 15, 11], to: [7, 19, 12], material: chrome } # the handles
+  - { shape: box, from: [8, 15, 11], to: [9, 19, 12], material: chrome }
+  - { shape: box, from: [6, 3, 11], to: [9, 4, 12], material: chrome }
+  - { shape: box, from: [1, 29, 1], to: [14, 31, 12], material: dark_wood } # the cornice
+  - { shape: box, from: [3, 31, 2], to: [11, 33, 8], material: leather_brown } # a suitcase on its top
+variants:
+  - { id: oak, name: Oak, materials: { dark_wood: light_wood } }
+  - { id: white, name: White, materials: { dark_wood: white_panel } }
+  - { id: rustic, name: Rustic, materials: { dark_wood: weathered_planks } }

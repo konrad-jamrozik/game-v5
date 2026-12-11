@@ -1,0 +1,18 @@
+id: post_box
+type: PieceKind
+name: Post box
+stands_on: tiles
+sight: open
+shelters: false
+parts: # a pillar of cast iron, 25 Voxels high and half a metre across; its slot is on its south side
+  - { shape: cylinder, axis: y, from: [3.2, 0, 3.2], to: [11.8, 2, 11.8], material: wrought_iron } # the foot
+  - { shape: cylinder, axis: y, from: [3.6, 2, 3.6], to: [11.4, 19, 11.4], material: pillar_box_red } # the body
+  - { shape: cylinder, axis: y, from: [3.1, 19, 3.1], to: [11.9, 20, 11.9], material: pillar_box_red } # the rim of its cap
+  - { shape: ellipsoid, from: [3.6, 17, 3.6], to: [11.4, 24, 11.4], material: pillar_box_red } # the domed cap
+  - { shape: cylinder, axis: y, from: [6.6, 23.6, 6.6], to: [8.4, 25, 8.4], material: pillar_box_red } # the knob on it
+  - { shape: box, from: [5.2, 14, 10.6], to: [9.8, 14.7, 11.6], material: wrought_iron } # the slot
+  - { shape: box, from: [6, 9, 11.1], to: [9, 12, 11.6], material: white_panel } # a blank plate under it
+variants:
+  - { id: yellow, name: Yellow, materials: { pillar_box_red: safety_yellow } }
+  - { id: blue, name: Blue, materials: { pillar_box_red: prussian_blue } }
+  - { id: green, name: Green, materials: { pillar_box_red: bottle_green } }

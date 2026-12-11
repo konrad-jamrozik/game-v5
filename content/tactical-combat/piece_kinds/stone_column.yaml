@@ -1,0 +1,17 @@
+id: stone_column
+type: PieceKind
+name: Stone column
+stands_on: tiles
+sight: open
+shelters: false
+parts: # a column 3.9 metres high, of which the shaft covers half the width of its Tile
+  - { shape: box, from: [1.5, 0, 1.5], to: [13.5, 2, 13.5], material: sandstone } # its plinth and its base
+  - { shape: cylinder, axis: y, from: [2.5, 2, 2.5], to: [12.5, 3.6, 12.5], material: sandstone }
+  - { shape: cylinder, axis: y, from: [3, 3.6, 3], to: [12, 4.4, 12], material: sandstone }
+  - { shape: cylinder, axis: y, from: [3.5, 4.4, 3.5], to: [11.5, 52, 11.5], taper: [0.88, 0.88], material: sandstone } # its shaft, a little narrower toward its top
+  - { shape: cylinder, axis: y, from: [3.7, 50.4, 3.7], to: [11.3, 51.4, 11.3], material: sandstone } # its capital
+  - { shape: ellipsoid, from: [2.7, 51.7, 2.7], to: [12.3, 56.7, 12.3], material: sandstone }
+  - { shape: box, from: [1.8, 55.4, 1.8], to: [13.2, 58, 13.2], material: sandstone }
+variants:
+  - { id: marble, name: Marble, materials: { sandstone: marble } }
+  - { id: weathered, name: Weathered, materials: { sandstone: sandstone_rock } }

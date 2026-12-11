@@ -1,0 +1,17 @@
+id: gateway
+type: PieceKind
+name: Gateway
+stands_on: edge
+movement: open
+sight: open
+shelters: false
+parts: # two gate posts and nothing between them: an opened Wooden gate
+  - { shape: box, from: [-1, 0, -1], to: [2, 21, 1], material: dark_wood } # the hanging post, at the west or north end
+  - { shape: box, from: [13, 0, -1], to: [16, 21, 1], material: dark_wood } # the latch post
+  - { shape: box, from: [-1, 21, -1], to: [2.5, 22, 1], material: creosoted_wood } # their caps, a Voxel over the opening
+  - { shape: box, from: [12.5, 21, -1], to: [16, 22, 1], material: creosoted_wood }
+  - { shape: box, from: [2, 3, 0], to: [3, 4, 1], material: dark_steel } # the pins of the hinges
+  - { shape: box, from: [2, 13, 0], to: [3, 14, 1], material: dark_steel }
+variants:
+  - { id: stone, name: Stone pillars, materials: { dark_wood: fieldstone, creosoted_wood: cap_stone } }
+  - { id: brick, name: Brick pillars, materials: { dark_wood: red_brick, creosoted_wood: cap_stone } }

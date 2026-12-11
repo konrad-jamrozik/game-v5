@@ -1,0 +1,101 @@
+id: water_tower
+type: PieceKind
+name: Water tower
+stands_on: tiles
+size: [2, 2]
+sight: open
+shelters: false
+parts: # a tank high on four legs; below it only the legs and their bracing stop a shot
+  - { shape: box, from: [1, 0, 1], to: [5, 2, 5], material: concrete } # the footings of its four legs
+  - { shape: box, from: [25, 0, 1], to: [29, 2, 5], material: concrete }
+  - { shape: box, from: [1, 0, 25], to: [5, 2, 29], material: concrete }
+  - { shape: box, from: [25, 0, 25], to: [29, 2, 29], material: concrete }
+  - { shape: box, from: [2, 0, 2], to: [4, 63, 4], material: dark_steel } # the legs, 4.2 metres high
+  - { shape: box, from: [26, 0, 2], to: [28, 63, 4], material: dark_steel }
+  - { shape: box, from: [2, 0, 26], to: [4, 63, 28], material: dark_steel }
+  - { shape: box, from: [26, 0, 26], to: [28, 63, 28], material: dark_steel }
+  - { shape: box, from: [4, 20, 2], to: [26, 21.4, 3], material: dark_steel } # the girts between the legs
+  - { shape: box, from: [4, 20, 27], to: [26, 21.4, 28], material: dark_steel }
+  - { shape: box, from: [2, 20, 4], to: [3, 21.4, 26], material: dark_steel }
+  - { shape: box, from: [27, 20, 4], to: [28, 21.4, 26], material: dark_steel }
+  - { shape: box, from: [4, 41, 2], to: [26, 42.4, 3], material: dark_steel }
+  - { shape: box, from: [4, 41, 27], to: [26, 42.4, 28], material: dark_steel }
+  - { shape: box, from: [2, 41, 4], to: [3, 42.4, 26], material: dark_steel }
+  - { shape: box, from: [27, 41, 4], to: [28, 42.4, 26], material: dark_steel }
+  - { shape: box, from: [4, 2, 2], to: [7.67, 5, 3], material: dark_steel } # the cross bracing below the lower girts
+  - { shape: box, from: [7.67, 5, 2], to: [11.33, 8, 3], material: dark_steel }
+  - { shape: box, from: [11.33, 8, 2], to: [15, 11, 3], material: dark_steel }
+  - { shape: box, from: [15, 11, 2], to: [18.67, 14, 3], material: dark_steel }
+  - { shape: box, from: [18.67, 14, 2], to: [22.33, 17, 3], material: dark_steel }
+  - { shape: box, from: [22.33, 17, 2], to: [26, 20, 3], material: dark_steel }
+  - { shape: box, from: [22.33, 2, 2], to: [26, 5, 3], material: dark_steel }
+  - { shape: box, from: [18.67, 5, 2], to: [22.33, 8, 3], material: dark_steel }
+  - { shape: box, from: [15, 8, 2], to: [18.67, 11, 3], material: dark_steel }
+  - { shape: box, from: [11.33, 11, 2], to: [15, 14, 3], material: dark_steel }
+  - { shape: box, from: [7.67, 14, 2], to: [11.33, 17, 3], material: dark_steel }
+  - { shape: box, from: [4, 17, 2], to: [7.67, 20, 3], material: dark_steel }
+  - { shape: box, from: [4, 2, 27], to: [7.67, 5, 28], material: dark_steel }
+  - { shape: box, from: [7.67, 5, 27], to: [11.33, 8, 28], material: dark_steel }
+  - { shape: box, from: [11.33, 8, 27], to: [15, 11, 28], material: dark_steel }
+  - { shape: box, from: [15, 11, 27], to: [18.67, 14, 28], material: dark_steel }
+  - { shape: box, from: [18.67, 14, 27], to: [22.33, 17, 28], material: dark_steel }
+  - { shape: box, from: [22.33, 17, 27], to: [26, 20, 28], material: dark_steel }
+  - { shape: box, from: [22.33, 2, 27], to: [26, 5, 28], material: dark_steel }
+  - { shape: box, from: [18.67, 5, 27], to: [22.33, 8, 28], material: dark_steel }
+  - { shape: box, from: [15, 8, 27], to: [18.67, 11, 28], material: dark_steel }
+  - { shape: box, from: [11.33, 11, 27], to: [15, 14, 28], material: dark_steel }
+  - { shape: box, from: [7.67, 14, 27], to: [11.33, 17, 28], material: dark_steel }
+  - { shape: box, from: [4, 17, 27], to: [7.67, 20, 28], material: dark_steel }
+  - { shape: box, from: [2, 2, 4], to: [3, 5, 7.67], material: dark_steel }
+  - { shape: box, from: [2, 5, 7.67], to: [3, 8, 11.33], material: dark_steel }
+  - { shape: box, from: [2, 8, 11.33], to: [3, 11, 15], material: dark_steel }
+  - { shape: box, from: [2, 11, 15], to: [3, 14, 18.67], material: dark_steel }
+  - { shape: box, from: [2, 14, 18.67], to: [3, 17, 22.33], material: dark_steel }
+  - { shape: box, from: [2, 17, 22.33], to: [3, 20, 26], material: dark_steel }
+  - { shape: box, from: [2, 2, 22.33], to: [3, 5, 26], material: dark_steel }
+  - { shape: box, from: [2, 5, 18.67], to: [3, 8, 22.33], material: dark_steel }
+  - { shape: box, from: [2, 8, 15], to: [3, 11, 18.67], material: dark_steel }
+  - { shape: box, from: [2, 11, 11.33], to: [3, 14, 15], material: dark_steel }
+  - { shape: box, from: [2, 14, 7.67], to: [3, 17, 11.33], material: dark_steel }
+  - { shape: box, from: [2, 17, 4], to: [3, 20, 7.67], material: dark_steel }
+  - { shape: box, from: [27, 2, 4], to: [28, 5, 7.67], material: dark_steel }
+  - { shape: box, from: [27, 5, 7.67], to: [28, 8, 11.33], material: dark_steel }
+  - { shape: box, from: [27, 8, 11.33], to: [28, 11, 15], material: dark_steel }
+  - { shape: box, from: [27, 11, 15], to: [28, 14, 18.67], material: dark_steel }
+  - { shape: box, from: [27, 14, 18.67], to: [28, 17, 22.33], material: dark_steel }
+  - { shape: box, from: [27, 17, 22.33], to: [28, 20, 26], material: dark_steel }
+  - { shape: box, from: [27, 2, 22.33], to: [28, 5, 26], material: dark_steel }
+  - { shape: box, from: [27, 5, 18.67], to: [28, 8, 22.33], material: dark_steel }
+  - { shape: box, from: [27, 8, 15], to: [28, 11, 18.67], material: dark_steel }
+  - { shape: box, from: [27, 11, 11.33], to: [28, 14, 15], material: dark_steel }
+  - { shape: box, from: [27, 14, 7.67], to: [28, 17, 11.33], material: dark_steel }
+  - { shape: box, from: [27, 17, 4], to: [28, 20, 7.67], material: dark_steel }
+  - { shape: box, from: [-4, 62, -4], to: [34, 63.4, 34], material: dark_steel } # the catwalk under the tank and its railing
+  - { shape: box, from: [-4, 68, -4], to: [34, 69, -3], material: dark_steel }
+  - { shape: box, from: [-4, 68, 33], to: [34, 69, 34], material: dark_steel }
+  - { shape: box, from: [-4, 68, -3], to: [-3, 69, 33], material: dark_steel }
+  - { shape: box, from: [33, 68, -3], to: [34, 69, 33], material: dark_steel }
+  - { shape: box, from: [-4, 63.4, -4], to: [-3, 68, -3], material: dark_steel }
+  - { shape: box, from: [33, 63.4, -4], to: [34, 68, -3], material: dark_steel }
+  - { shape: box, from: [-4, 63.4, 33], to: [-3, 68, 34], material: dark_steel }
+  - { shape: box, from: [33, 63.4, 33], to: [34, 68, 34], material: dark_steel }
+  - { shape: box, from: [28, 2, 13], to: [29, 62, 14], material: dark_steel } # the ladder up its east face
+  - { shape: box, from: [28, 2, 16], to: [29, 62, 17], material: dark_steel }
+  - { shape: box, from: [28, 6, 14], to: [29, 7, 16], material: dark_steel }
+  - { shape: box, from: [28, 12, 14], to: [29, 13, 16], material: dark_steel }
+  - { shape: box, from: [28, 18, 14], to: [29, 19, 16], material: dark_steel }
+  - { shape: box, from: [28, 24, 14], to: [29, 25, 16], material: dark_steel }
+  - { shape: box, from: [28, 30, 14], to: [29, 31, 16], material: dark_steel }
+  - { shape: box, from: [28, 36, 14], to: [29, 37, 16], material: dark_steel }
+  - { shape: box, from: [28, 42, 14], to: [29, 43, 16], material: dark_steel }
+  - { shape: box, from: [28, 48, 14], to: [29, 49, 16], material: dark_steel }
+  - { shape: box, from: [28, 54, 14], to: [29, 55, 16], material: dark_steel }
+  - { shape: box, from: [28, 60, 14], to: [29, 61, 16], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [-2, 63.4, -2], to: [32, 88, 32], material: steel } # the tank, 1.6 metres high, and its conical roof
+  - { shape: cylinder, axis: y, from: [-2.4, 70, -2.4], to: [32.4, 71.2, 32.4], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [-2.4, 80, -2.4], to: [32.4, 81.2, 32.4], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [-2.6, 88, -2.6], to: [32.6, 96, 32.6], taper: [0.1, 0.1], material: steel }
+  - { shape: cylinder, axis: y, from: [14, 95, 14], to: [16, 99, 16], material: dark_steel }
+variants:
+  - { id: rusted, name: Rusted, materials: { steel: rust } }
+  - { id: white, name: White, materials: { steel: enamel } }

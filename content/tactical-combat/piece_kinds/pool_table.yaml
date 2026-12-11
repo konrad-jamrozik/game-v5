@@ -1,0 +1,38 @@
+id: pool_table
+type: PieceKind
+name: Pool table
+stands_on: tiles
+size: [3, 2]
+sight: open
+shelters: true
+parts: # a heavy table of wood on six legs, with a bed of slate under its cloth; a shot passes under it, and its cloth and its balls stop none
+  - { shape: cylinder, axis: y, from: [3, 0, 5], to: [7, 4, 9], material: dark_wood } # the six legs
+  - { shape: cylinder, axis: y, from: [20.5, 0, 5], to: [24.5, 4, 9], material: dark_wood }
+  - { shape: cylinder, axis: y, from: [38, 0, 5], to: [42, 4, 9], material: dark_wood }
+  - { shape: cylinder, axis: y, from: [3, 0, 21], to: [7, 4, 25], material: dark_wood }
+  - { shape: cylinder, axis: y, from: [20.5, 0, 21], to: [24.5, 4, 25], material: dark_wood }
+  - { shape: cylinder, axis: y, from: [38, 0, 21], to: [42, 4, 25], material: dark_wood }
+  - { shape: box, from: [2, 4, 4], to: [43, 10, 26], material: dark_wood } # the body, which holds the slate
+  - { shape: box, from: [2, 10, 4], to: [43, 12, 7], material: dark_wood } # the rails around the cloth, 12 Voxels high
+  - { shape: box, from: [2, 10, 23], to: [43, 12, 26], material: dark_wood }
+  - { shape: box, from: [2, 10, 7], to: [5, 12, 23], material: dark_wood }
+  - { shape: box, from: [40, 10, 7], to: [43, 12, 23], material: dark_wood }
+  - { shape: box, from: [5, 10, 7], to: [40, 11, 23], material: cloth_green } # the cloth
+  - { shape: box, from: [4, 10, 6], to: [6, 12, 8], material: black_plastic } # the six pockets
+  - { shape: box, from: [39, 10, 6], to: [41, 12, 8], material: black_plastic }
+  - { shape: box, from: [4, 10, 22], to: [6, 12, 24], material: black_plastic }
+  - { shape: box, from: [39, 10, 22], to: [41, 12, 24], material: black_plastic }
+  - { shape: box, from: [21, 10, 6], to: [24, 12, 7], material: black_plastic }
+  - { shape: box, from: [21, 10, 23], to: [24, 12, 24], material: black_plastic }
+  - { shape: box, from: [30, 11, 15], to: [31, 12, 16], material: red_plastic } # the balls
+  - { shape: box, from: [31, 11, 14], to: [32, 12, 15], material: orange_plastic }
+  - { shape: box, from: [31, 11, 16], to: [32, 12, 17], material: red_plastic }
+  - { shape: box, from: [32, 11, 13], to: [33, 12, 14], material: red_plastic }
+  - { shape: box, from: [32, 11, 15], to: [33, 12, 16], material: black_plastic }
+  - { shape: box, from: [32, 11, 17], to: [33, 12, 18], material: orange_plastic }
+  - { shape: box, from: [12, 11, 15], to: [13, 12, 16], material: white_plastic }
+  - { shape: box, from: [8, 11, 19], to: [30, 12, 20], material: light_wood } # a cue lying on the cloth
+variants:
+  - { id: blue, name: Blue, materials: { cloth_green: cloth_blue } }
+  - { id: red, name: Red, materials: { cloth_green: cloth_red } }
+  - { id: oak, name: Oak, materials: { dark_wood: light_wood } }

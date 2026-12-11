@@ -1,0 +1,25 @@
+id: camo_net
+type: PieceKind
+name: Camouflage net
+stands_on: tiles
+size: [3, 3]
+sight: blocked
+shelters: false
+parts: # a camouflage net hung from a line of three poles and staked to the ground all round; it hides what lies under and behind it, and a shot passes through it
+  - { shape: box, from: [1, 0, 1], to: [44, 20, 44], taper: [0.55, 0.2], material: camouflage_net } # the net, sloping from the line of its poles down to its stakes
+  - { shape: ellipsoid, from: [17, 12, 17], to: [28, 28, 28], material: camouflage_net } # the net rounded over the spreader of the middle pole, the highest
+  - { shape: ellipsoid, from: [9, 10, 18], to: [18, 24, 27], material: camouflage_net } # and over the pole at each end
+  - { shape: ellipsoid, from: [27, 10, 18], to: [36, 24, 27], material: camouflage_net }
+  - { shape: box, from: [1, 0, 6], to: [2, 2, 7], material: dark_wood } # the stakes at its edge
+  - { shape: box, from: [1, 0, 38], to: [2, 2, 39], material: dark_wood }
+  - { shape: box, from: [43, 0, 6], to: [44, 2, 7], material: dark_wood }
+  - { shape: box, from: [43, 0, 38], to: [44, 2, 39], material: dark_wood }
+  - { shape: box, from: [6, 0, 43], to: [7, 2, 44], material: dark_wood }
+  - { shape: box, from: [22, 0, 43], to: [23, 2, 44], material: dark_wood }
+  - { shape: box, from: [38, 0, 43], to: [39, 2, 44], material: dark_wood }
+  - { shape: box, from: [6, 0, 1], to: [7, 2, 2], material: dark_wood }
+  - { shape: box, from: [22, 0, 1], to: [23, 2, 2], material: dark_wood }
+  - { shape: box, from: [38, 0, 1], to: [39, 2, 2], material: dark_wood }
+variants:
+  - { id: desert, name: Desert, materials: { camouflage_net: camouflage_net_tan } }
+  - { id: brush, name: Dry brush, materials: { camouflage_net: dry_leaves } }

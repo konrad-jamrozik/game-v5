@@ -1,0 +1,14 @@
+id: bund_wall
+type: PieceKind
+name: Bund wall
+stands_on: edge
+movement: blocked
+sight: open
+shelters: true
+parts: # a knee-high wall that keeps a spill inside a yard, with a coping on its top and a drain through its foot; it stops a shot only near the ground
+  - { shape: box, from: [-1, 0, -1], to: [16, 7, 1], material: concrete }
+  - { shape: box, from: [-1, 7, -1], to: [16, 8, 1], material: cap_stone } # the coping
+  - { shape: box, from: [6, 1, -1], to: [9, 3, 1], material: dark_steel } # the grating over the drain
+variants:
+  - { id: red_brick, name: Red brick, materials: { concrete: red_brick } }
+  - { id: fieldstone, name: Fieldstone, materials: { concrete: fieldstone, cap_stone: fieldstone } }

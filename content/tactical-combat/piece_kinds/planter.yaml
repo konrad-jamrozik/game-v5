@@ -1,0 +1,19 @@
+id: planter
+type: PieceKind
+name: Planter
+stands_on: tiles
+size: [2, 1]
+sight: blocked
+shelters: true
+parts: # a concrete trough 8 Voxels high, which stops a shot, with shrubs over it that hide what is behind it and stop none
+  - { shape: ellipsoid, from: [2, 4, 1.5], to: [13, 21, 13.5], material: hedge_leaves } # the shrubs, first, so that the trough keeps its Voxels where they meet
+  - { shape: ellipsoid, from: [10, 4, 1], to: [21, 24, 14], material: leaves }
+  - { shape: ellipsoid, from: [18, 4, 1.5], to: [28, 20, 13.5], material: hedge_leaves }
+  - { shape: box, from: [1, 0, 1], to: [29, 7, 14], material: concrete } # the trough
+  - { shape: box, from: [0.7, 7, 0.7], to: [29.3, 8, 2], material: cap_stone } # its rim
+  - { shape: box, from: [0.7, 7, 13], to: [29.3, 8, 14.3], material: cap_stone }
+  - { shape: box, from: [0.7, 7, 2], to: [2, 8, 13], material: cap_stone }
+  - { shape: box, from: [28, 7, 2], to: [29.3, 8, 13], material: cap_stone }
+  - { shape: box, from: [2.1, 6.6, 2.1], to: [27.9, 7.6, 12.9], material: bark } # the bark over its soil
+variants:
+  - { id: flowers, name: Flowers, materials: { leaves: blossoms } }

@@ -1,0 +1,33 @@
+id: ammo_crates
+type: PieceKind
+name: Ammunition crates
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # a stack of olive ammunition crates two layers high, as high as a Half-wall, with steel cans on its east end
+  - { shape: box, from: [1, 0, 1], to: [14, 6, 6], material: crate_olive } # the lower layer: four crates lying along it
+  - { shape: box, from: [1, 0, 7], to: [14, 6, 13], material: crate_olive }
+  - { shape: box, from: [15, 0, 1], to: [28, 6, 6], material: crate_olive }
+  - { shape: box, from: [15, 0, 7], to: [28, 6, 13], material: crate_olive }
+  - { shape: box, from: [4, 3, 12], to: [5, 5, 13], material: steel } # the latches on their long sides
+  - { shape: box, from: [10, 3, 12], to: [11, 5, 13], material: steel }
+  - { shape: box, from: [18, 3, 12], to: [19, 5, 13], material: steel }
+  - { shape: box, from: [24, 3, 12], to: [25, 5, 13], material: steel }
+  - { shape: box, from: [28, 3, 2], to: [29, 4, 5], material: canvas } # the rope handles on their ends
+  - { shape: box, from: [28, 3, 8], to: [29, 4, 12], material: canvas }
+  - { shape: box, from: [2, 6, 1], to: [8, 12, 13], material: crate_olive } # the upper layer: three crates lying across it
+  - { shape: box, from: [9, 6, 1], to: [15, 12, 13], material: crate_olive }
+  - { shape: box, from: [16, 6, 1], to: [22, 12, 13], material: crate_olive }
+  - { shape: box, from: [9, 9, 1], to: [15, 10, 13], material: safety_yellow } # the painted band of one crate
+  - { shape: box, from: [4, 8, 13], to: [6, 9, 14], material: canvas } # the rope handles on their ends
+  - { shape: box, from: [11, 8, 13], to: [13, 9, 14], material: canvas }
+  - { shape: box, from: [18, 8, 13], to: [20, 9, 14], material: canvas }
+  - { shape: box, from: [23, 6, 2], to: [27, 9, 5], material: military_green } # three steel cans, with the handles on their lids
+  - { shape: box, from: [23, 6, 6], to: [27, 9, 9], material: military_green }
+  - { shape: box, from: [23, 6, 10], to: [27, 9, 13], material: military_green }
+  - { shape: box, from: [24, 9, 3], to: [26, 10, 4], material: dark_steel }
+  - { shape: box, from: [24, 9, 7], to: [26, 10, 8], material: dark_steel }
+  - { shape: box, from: [24, 9, 11], to: [26, 10, 12], material: dark_steel }
+variants:
+  - { id: wood, name: Plain wood, materials: { crate_olive: crate_wood } }

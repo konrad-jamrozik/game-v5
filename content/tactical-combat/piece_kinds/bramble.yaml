@@ -1,0 +1,22 @@
+id: bramble
+type: PieceKind
+name: Bramble
+stands_on: tiles
+size: [2, 1]
+sight: blocked
+shelters: false
+parts: # a low, tangled thicket of brambles in flower, 22 Voxels at its highest: it hides a Kneeling Combatant wholly and stops no shot
+  - { shape: ellipsoid, from: [1, 0, 1], to: [14, 14, 14], material: hedge_leaves } # the dark mound of its canes and leaves
+  - { shape: ellipsoid, from: [7, 0, 1], to: [22, 19, 14], material: hedge_leaves }
+  - { shape: ellipsoid, from: [17, 0, 2], to: [29, 15, 14], material: hedge_leaves }
+  - { shape: ellipsoid, from: [3, 5, 2], to: [12, 17, 11], material: leaves } # younger growth over it
+  - { shape: ellipsoid, from: [20, 4, 5], to: [29, 14, 14], material: leaves }
+  - { shape: ellipsoid, from: [4, 9, 4], to: [14, 19, 13], material: blossoms } # the flowering tops
+  - { shape: ellipsoid, from: [12, 11, 2], to: [24, 22, 12], material: blossoms }
+  - { shape: ellipsoid, from: [21, 8, 3], to: [28, 16, 11], material: blossoms }
+variants:
+  - {
+      id: autumn,
+      name: Autumn,
+      materials: { hedge_leaves: autumn_leaves, leaves: golden_leaves, blossoms: dry_leaves },
+    }

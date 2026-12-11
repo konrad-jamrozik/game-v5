@@ -1,0 +1,35 @@
+id: server_rack
+type: PieceKind
+name: Server rack
+stands_on: tiles
+sight: blocked
+shelters: true
+parts: # a cabinet of black steel, 2 metres high, full of servers whose fronts face south
+  - { shape: box, from: [2, 0, 1], to: [13, 31, 13], material: black_steel } # the cabinet
+  - { shape: box, from: [2, 0, 13], to: [3, 31, 14], material: black_steel } # the frame around its front
+  - { shape: box, from: [12, 0, 13], to: [13, 31, 14], material: black_steel }
+  - { shape: box, from: [3, 0, 13], to: [12, 1, 14], material: black_steel }
+  - { shape: box, from: [3, 30, 13], to: [12, 31, 14], material: black_steel }
+  - { shape: box, from: [3, 2, 13], to: [12, 4, 14], material: dark_steel } # the fronts of the servers
+  - { shape: box, from: [3, 5, 13], to: [12, 8, 14], material: dark_steel }
+  - { shape: box, from: [3, 9, 13], to: [12, 10, 14], material: dark_steel }
+  - { shape: box, from: [3, 11, 13], to: [12, 13, 14], material: dark_steel }
+  - { shape: box, from: [3, 14, 13], to: [12, 17, 14], material: dark_steel }
+  - { shape: box, from: [3, 18, 13], to: [12, 19, 14], material: dark_steel }
+  - { shape: box, from: [3, 20, 13], to: [12, 22, 14], material: dark_steel }
+  - { shape: box, from: [3, 23, 13], to: [12, 26, 14], material: dark_steel }
+  - { shape: box, from: [3, 27, 13], to: [12, 29, 14], material: dark_steel }
+  - { shape: box, from: [4, 5, 13], to: [8, 8, 14], material: steel } # the bays of their disks
+  - { shape: box, from: [4, 23, 13], to: [8, 26, 14], material: steel }
+  - { shape: box, from: [9, 3, 13], to: [11, 4, 14], material: status_lights } # their lights, which stop no shot
+  - { shape: box, from: [9, 7, 13], to: [11, 8, 14], material: status_lights }
+  - { shape: box, from: [9, 9, 13], to: [11, 10, 14], material: orange_plastic }
+  - { shape: box, from: [9, 12, 13], to: [11, 13, 14], material: status_lights }
+  - { shape: box, from: [9, 16, 13], to: [11, 17, 14], material: status_lights }
+  - { shape: box, from: [9, 18, 13], to: [11, 19, 14], material: status_lights }
+  - { shape: box, from: [9, 21, 13], to: [11, 22, 14], material: orange_plastic }
+  - { shape: box, from: [9, 25, 13], to: [11, 26, 14], material: status_lights }
+  - { shape: box, from: [9, 28, 13], to: [11, 29, 14], material: status_lights }
+variants:
+  - { id: grey, name: Grey, materials: { black_steel: dark_steel, dark_steel: steel } }
+  - { id: white, name: White, materials: { black_steel: enamel, dark_steel: steel } }

@@ -52,6 +52,10 @@ Mechanics specifications own the player-facing game systems: their rules, transi
 
 [Tactical AI](tactical-ai.md) answers _what does a Combatant of a Tactical combat do when nobody tells it?_ It chooses only among what Tactical Combat lets a Combatant do.
 
+## Map Generation
+
+[Map Generation](map-generation.md) answers _how is a Combat map made by a program rather than by hand?_ It builds on Tactical Combat, whose valid Combat maps it makes.
+
 ## Missions
 
 [Missions](missions.md) answers _what happens at a place where Enemies are present, and what follows from its result?_ Its subjects are the Mission site and the Mission that deploying Agents to it creates.

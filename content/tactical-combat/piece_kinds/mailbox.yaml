@@ -1,0 +1,19 @@
+id: mailbox
+type: PieceKind
+name: Mailbox
+stands_on: tiles
+sight: open
+shelters: false
+parts: # a box with a rounded top on a wooden post, its door facing east
+  - { shape: box, from: [6, 0, 6], to: [8, 15, 8], material: dark_wood } # the post
+  - { shape: box, from: [4, 15, 5], to: [12, 16, 9], material: dark_wood } # the board the box is fixed to
+  - { shape: box, from: [4, 16, 5], to: [12, 19, 9], material: steel }
+  - { shape: cylinder, axis: l, from: [4, 16, 5], to: [12, 22, 9], material: steel } # its rounded top
+  - { shape: box, from: [12, 18, 6], to: [13, 19, 8], material: dark_steel } # the handle of its door
+  - { shape: box, from: [8, 17, 9], to: [9, 22, 10], material: hydrant_red } # the red signal arm on its south side
+  - { shape: box, from: [8, 20, 9], to: [11, 22, 10], material: hydrant_red }
+  - { shape: box, from: [5, 12, 8], to: [7, 15, 9], material: dark_wood } # the brace under the board
+variants:
+  - { id: black, name: Black, materials: { steel: dark_steel } }
+  - { id: green, name: Green, materials: { steel: bin_green } }
+  - { id: red, name: Red, materials: { steel: barrel_red } }

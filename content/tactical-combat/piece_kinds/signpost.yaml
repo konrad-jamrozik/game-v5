@@ -1,0 +1,18 @@
+id: signpost
+type: PieceKind
+name: Signpost
+stands_on: tiles
+sight: open
+shelters: false
+parts: # a post with three blank arms pointing east, west, and south, all above head height
+  - { shape: box, from: [7, 0, 7], to: [9, 40, 9], material: dark_wood }
+  - { shape: box, from: [6, 40, 6], to: [10, 42, 10], taper: [0.3, 0.3], material: dark_wood } # its cap
+  - { shape: box, from: [9, 36, 7], to: [21, 39, 8], material: white_panel } # the arm pointing east, and its tip
+  - { shape: box, from: [21, 37, 7], to: [22, 38, 8], material: white_panel }
+  - { shape: box, from: [-5, 32, 8], to: [7, 35, 9], material: white_panel } # the arm pointing west
+  - { shape: box, from: [-6, 33, 8], to: [-5, 34, 9], material: white_panel }
+  - { shape: box, from: [7, 28, 9], to: [8, 31, 21], material: white_panel } # the arm pointing south
+  - { shape: box, from: [7, 29, 21], to: [8, 30, 22], material: white_panel }
+  - { shape: box, from: [6, 0, 6], to: [10, 2, 10], material: fieldstone } # the stones packed around its foot
+variants:
+  - { id: wooden, name: Wooden arms, materials: { white_panel: light_wood } }

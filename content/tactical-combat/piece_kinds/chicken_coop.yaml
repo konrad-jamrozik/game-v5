@@ -1,0 +1,35 @@
+id: chicken_coop
+type: PieceKind
+name: Chicken coop
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: false
+parts: # a plank coop on legs in its west Tile, which stops shots from 5 to 21 Voxels with a gap under it, and a run of wire mesh in its east Tile, which stops none
+  - { shape: box, from: [3, 0, 3], to: [4, 5, 4], material: dark_wood } # the four legs of the coop
+  - { shape: box, from: [13, 0, 3], to: [14, 5, 4], material: dark_wood }
+  - { shape: box, from: [3, 0, 11], to: [4, 5, 12], material: dark_wood }
+  - { shape: box, from: [13, 0, 11], to: [14, 5, 12], material: dark_wood }
+  - { shape: box, from: [2, 5, 2], to: [15, 17, 13], material: barn_red }
+  - { shape: box, from: [1, 16, 1], to: [16, 23, 14], taper: [1, 0], material: rust_sheet } # its roof, whose ridge runs from west to east
+  - { shape: box, from: [2, 16, 2], to: [15, 21.5, 13], taper: [1, 0], material: barn_red } # its gables
+  - { shape: box, from: [5, 7, 12], to: [11, 15, 13], material: door_weathered } # the door to collect the eggs, in its south wall
+  - { shape: box, from: [14, 5, 6], to: [15, 9, 9], material: bumper } # the hole to the run, in its east wall
+  - { shape: box, from: [15, 4, 6], to: [17, 5, 9], material: light_wood } # the ramp down to the run
+  - { shape: box, from: [17, 3, 6], to: [19, 4, 9], material: light_wood }
+  - { shape: box, from: [19, 2, 6], to: [21, 3, 9], material: light_wood }
+  - { shape: box, from: [21, 1, 6], to: [23, 2, 9], material: light_wood }
+  - { shape: box, from: [16, 0, 2], to: [27, 13, 3], material: wire_mesh } # the mesh of the run, on three sides and over it: a shot passes it
+  - { shape: box, from: [16, 0, 12], to: [27, 13, 13], material: wire_mesh }
+  - { shape: box, from: [27, 0, 3], to: [28, 13, 12], material: wire_mesh }
+  - { shape: box, from: [16, 13, 3], to: [27, 14, 12], material: wire_mesh }
+  - { shape: box, from: [15, 0, 2], to: [16, 14, 3], material: light_wood } # the posts and the top rails of the run
+  - { shape: box, from: [27, 0, 2], to: [28, 14, 3], material: light_wood }
+  - { shape: box, from: [15, 0, 12], to: [16, 14, 13], material: light_wood }
+  - { shape: box, from: [27, 0, 12], to: [28, 14, 13], material: light_wood }
+  - { shape: box, from: [15, 13, 2], to: [28, 14, 3], material: light_wood }
+  - { shape: box, from: [15, 13, 12], to: [28, 14, 13], material: light_wood }
+  - { shape: box, from: [27, 13, 2], to: [28, 14, 13], material: light_wood }
+variants:
+  - { id: weathered, name: Weathered, materials: { barn_red: weathered_planks } }
+  - { id: white, name: White, materials: { barn_red: white_panel } }

@@ -1,0 +1,18 @@
+id: hedge_bank
+type: PieceKind
+name: Hedge bank
+stands_on: edge
+movement: blocked
+sight: blocked
+shelters: true
+parts: # a bank of earth faced with stones, 18 Voxels high, which hides a Kneeling Combatant; the hedge on it hides more and stops no shot
+  - { shape: box, from: [-1, 0, -1], to: [16, 15, 1], material: fieldstone }
+  - { shape: box, from: [-1, 15, -1], to: [16, 18, 1], material: tilled_soil } # the earth of its top
+  - { shape: box, from: [-1, 18, -1], to: [16, 27, 1], material: hedge_leaves }
+  - { shape: ellipsoid, from: [-1, 21, -1], to: [6, 32, 1], material: hedge_leaves } # the uneven top of the hedge
+  - { shape: ellipsoid, from: [3, 22, -1], to: [11, 34, 1], material: hedge_leaves }
+  - { shape: ellipsoid, from: [8, 21, -1], to: [14, 31, 1], material: hedge_leaves }
+  - { shape: ellipsoid, from: [11, 22, -1], to: [16, 33, 1], material: hedge_leaves }
+variants:
+  - { id: granite, name: Granite, materials: { fieldstone: granite } }
+  - { id: autumn, name: Autumn, materials: { hedge_leaves: autumn_leaves } }

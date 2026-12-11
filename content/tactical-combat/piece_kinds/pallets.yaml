@@ -1,0 +1,28 @@
+id: pallets
+type: PieceKind
+name: Pallets
+stands_on: tiles
+sight: open
+shelters: true
+parts: # four wooden pallets stacked a little askew, 8 Voxels high as the Sandbags are; each is three bearers under a deck, and a shot passes from west to east through the gaps between the bearers
+  - { shape: box, from: [1, 0, 1], to: [13, 1, 3], material: light_wood } # the lowest pallet
+  - { shape: box, from: [1, 0, 6], to: [13, 1, 8], material: light_wood }
+  - { shape: box, from: [1, 0, 11], to: [13, 1, 13], material: light_wood }
+  - { shape: box, from: [1, 1, 1], to: [13, 2, 13], material: light_wood }
+  - { shape: box, from: [2, 2, 2], to: [14, 3, 4], material: light_wood } # the second
+  - { shape: box, from: [2, 2, 7], to: [14, 3, 9], material: light_wood }
+  - { shape: box, from: [2, 2, 12], to: [14, 3, 14], material: light_wood }
+  - { shape: box, from: [2, 3, 2], to: [14, 4, 14], material: light_wood }
+  - { shape: box, from: [1, 4, 2], to: [13, 5, 4], material: light_wood } # the third
+  - { shape: box, from: [1, 4, 7], to: [13, 5, 9], material: light_wood }
+  - { shape: box, from: [1, 4, 12], to: [13, 5, 14], material: light_wood }
+  - { shape: box, from: [1, 5, 2], to: [13, 6, 14], material: light_wood }
+  - { shape: box, from: [2, 6, 1], to: [14, 7, 3], material: light_wood } # the top one, with gaps between the boards of its deck
+  - { shape: box, from: [2, 6, 6], to: [14, 7, 8], material: light_wood }
+  - { shape: box, from: [2, 6, 11], to: [14, 7, 13], material: light_wood }
+  - { shape: box, from: [2, 7, 1], to: [4, 8, 13], material: light_wood }
+  - { shape: box, from: [5, 7, 1], to: [8, 8, 13], material: light_wood }
+  - { shape: box, from: [9, 7, 1], to: [11, 8, 13], material: light_wood }
+  - { shape: box, from: [12, 7, 1], to: [14, 8, 13], material: light_wood }
+variants:
+  - { id: weathered, name: Weathered, materials: { light_wood: weathered_planks } }

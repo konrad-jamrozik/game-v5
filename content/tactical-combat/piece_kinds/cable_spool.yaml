@@ -1,0 +1,21 @@
+id: cable_spool
+type: PieceKind
+name: Cable spool
+stands_on: tiles
+size: [2, 2]
+sight: open
+shelters: true
+parts: # a large wooden drum of cable lying on one of its flanges, 17 Voxels high: a Kneeling Combatant is hidden behind it
+  - { shape: cylinder, axis: y, from: [1, 0, 1], to: [29, 2, 29], material: light_wood } # the lower flange
+  - { shape: cylinder, axis: y, from: [4, 2, 4], to: [26, 15, 26], material: tyre } # the cable wound on the drum between the flanges
+  - { shape: cylinder, axis: y, from: [1, 15, 1], to: [29, 17, 29], material: light_wood } # the upper flange
+  - { shape: box, from: [1, 16, 14], to: [29, 17, 16], material: dark_wood } # the batten across it
+  - { shape: cylinder, axis: y, from: [12, 16, 12], to: [18, 17, 18], material: dark_steel } # the steel plate around the hole for the axle
+  - { shape: box, from: [14, 16, 14], to: [16, 17, 16], material: tyre }
+  - { shape: box, from: [5, 16, 7], to: [6, 17, 8], material: dark_steel } # the bolts that hold the flange to the drum
+  - { shape: box, from: [24, 16, 7], to: [25, 17, 8], material: dark_steel }
+  - { shape: box, from: [5, 16, 22], to: [6, 17, 23], material: dark_steel }
+  - { shape: box, from: [24, 16, 22], to: [25, 17, 23], material: dark_steel }
+  - { shape: box, from: [24, 2, 18], to: [27, 4, 27], material: tyre } # the loose end of the cable, lying on the lower flange
+variants:
+  - { id: weathered, name: Weathered, materials: { light_wood: weathered_planks, dark_wood: weathered_planks } }

@@ -1,0 +1,30 @@
+id: lockers
+type: PieceKind
+name: Lockers
+stands_on: tiles
+size: [2, 1]
+sight: blocked
+shelters: true
+parts: # a row of seven steel lockers, their backs along its north side and their doors to the south
+  - { shape: box, from: [1, 0, 1], to: [29, 2, 7], material: black_steel } # the plinth
+  - { shape: box, from: [1, 2, 1], to: [29, 29, 8], material: dark_steel } # the lockers, 29 Voxels high
+  - { shape: box, from: [1, 3, 8], to: [4, 28, 9], material: steel_blue } # the seven doors
+  - { shape: box, from: [5, 3, 8], to: [8, 28, 9], material: steel_blue }
+  - { shape: box, from: [9, 3, 8], to: [12, 28, 9], material: steel_blue }
+  - { shape: box, from: [13, 3, 8], to: [16, 28, 9], material: steel_blue }
+  - { shape: box, from: [17, 3, 8], to: [20, 28, 9], material: steel_blue }
+  - { shape: box, from: [21, 3, 8], to: [24, 28, 9], material: steel_blue }
+  - { shape: box, from: [25, 3, 8], to: [28, 28, 9], material: steel_blue }
+  - { shape: box, from: [1, 23, 8], to: [29, 24, 9], material: black_steel } # the slots of their vents
+  - { shape: box, from: [1, 25, 8], to: [29, 26, 9], material: black_steel }
+  - { shape: box, from: [3, 13, 9], to: [4, 16, 10], material: chrome } # their handles
+  - { shape: box, from: [7, 13, 9], to: [8, 16, 10], material: chrome }
+  - { shape: box, from: [11, 13, 9], to: [12, 16, 10], material: chrome }
+  - { shape: box, from: [15, 13, 9], to: [16, 16, 10], material: chrome }
+  - { shape: box, from: [19, 13, 9], to: [20, 16, 10], material: chrome }
+  - { shape: box, from: [23, 13, 9], to: [24, 16, 10], material: chrome }
+  - { shape: box, from: [27, 13, 9], to: [28, 16, 10], material: chrome }
+variants:
+  - { id: grey, name: Grey, materials: { steel_blue: steel } }
+  - { id: olive, name: Olive, materials: { steel_blue: military_green } }
+  - { id: yellow, name: Yellow, materials: { steel_blue: safety_yellow } }

@@ -1,0 +1,40 @@
+id: storage_tank
+type: PieceKind
+name: Storage tank
+stands_on: tiles
+size: [3, 3]
+sight: blocked
+shelters: true
+parts: # an upright steel tank on a ring of concrete, with a ladder up its south side to a landing on its roof
+  - { shape: cylinder, axis: y, from: [3, 0, 3], to: [42, 2, 42], material: concrete }
+  - { shape: cylinder, axis: y, from: [4, 2, 4], to: [41, 70, 41], material: enamel } # its shell, 2.5 metres across and 4.5 metres high
+  - { shape: cylinder, axis: y, from: [4, 24, 4], to: [41, 25, 41], material: steel } # the seams between its courses of plate
+  - { shape: cylinder, axis: y, from: [4, 47, 4], to: [41, 48, 41], material: steel }
+  - { shape: cylinder, axis: y, from: [4, 70, 4], to: [41, 76, 41], taper: [0.12, 0.12], material: steel } # its low cone of a roof
+  - { shape: cylinder, axis: y, from: [20, 76, 20], to: [25, 79, 25], material: dark_steel } # the vent at its top
+  - { shape: box, from: [20, 2, 41], to: [21, 78, 42], material: dark_steel } # the ladder
+  - { shape: box, from: [24, 2, 41], to: [25, 78, 42], material: dark_steel }
+  - { shape: box, from: [21, 7, 41], to: [24, 8, 42], material: dark_steel }
+  - { shape: box, from: [21, 13, 41], to: [24, 14, 42], material: dark_steel }
+  - { shape: box, from: [21, 19, 41], to: [24, 20, 42], material: dark_steel }
+  - { shape: box, from: [21, 25, 41], to: [24, 26, 42], material: dark_steel }
+  - { shape: box, from: [21, 31, 41], to: [24, 32, 42], material: dark_steel }
+  - { shape: box, from: [21, 37, 41], to: [24, 38, 42], material: dark_steel }
+  - { shape: box, from: [21, 43, 41], to: [24, 44, 42], material: dark_steel }
+  - { shape: box, from: [21, 49, 41], to: [24, 50, 42], material: dark_steel }
+  - { shape: box, from: [21, 55, 41], to: [24, 56, 42], material: dark_steel }
+  - { shape: box, from: [21, 61, 41], to: [24, 62, 42], material: dark_steel }
+  - { shape: box, from: [21, 67, 41], to: [24, 68, 42], material: dark_steel }
+  - { shape: box, from: [17, 70, 35], to: [28, 71, 41], material: dark_steel } # the landing at the top of the ladder, with a rail on each side
+  - { shape: box, from: [17, 71, 40], to: [18, 78, 41], material: dark_steel }
+  - { shape: box, from: [27, 71, 40], to: [28, 78, 41], material: dark_steel }
+  - { shape: box, from: [17, 77, 35], to: [18, 78, 41], material: dark_steel }
+  - { shape: box, from: [27, 77, 35], to: [28, 78, 41], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [40, 10, 18], to: [42, 20, 27], material: dark_steel } # the manhole on its east side
+  - { shape: cylinder, axis: l, from: [40, 3, 20], to: [43, 7, 25], material: steel } # the outlet pipe under it, with a flange and a red valve wheel
+  - { shape: cylinder, axis: l, from: [42, 2, 19], to: [43, 8, 26], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [39, 7, 20], to: [44, 8, 25], material: barrel_red }
+variants:
+  - { id: grey, name: Grey, materials: { enamel: car_paint_silver } }
+  - { id: green, name: Green, materials: { enamel: tractor_green } }
+  - { id: rusted, name: Rusted, materials: { enamel: rust } }

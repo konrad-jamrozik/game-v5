@@ -16,3 +16,15 @@ variants:
   - { id: white_plaster, name: White plaster, materials: { red_brick: white_plaster, door_green: door_wood } }
   - { id: cream_plaster, name: Cream plaster, materials: { red_brick: cream_plaster, door_green: door_red } }
   - { id: corrugated, name: Corrugated steel, materials: { red_brick: corrugated_blue, door_green: door_grey } }
+  - { id: adobe, name: Adobe, materials: { red_brick: adobe, door_green: door_teal } }
+  - { id: sandstone, name: Sandstone, materials: { red_brick: sandstone, door_green: door_blue } }
+  - { id: fieldstone, name: Fieldstone, materials: { red_brick: fieldstone, door_green: door_weathered } }
+  - { id: planks, name: Weathered planks, materials: { red_brick: weathered_planks, door_green: door_weathered } }
+  - { id: barn_red, name: Barn red planks, materials: { red_brick: barn_red, door_green: door_weathered } }
+  - { id: concrete, name: Concrete, materials: { red_brick: concrete, door_green: door_grey } }
+  - {
+      id: green_corrugated,
+      name: Green corrugated steel,
+      materials: { red_brick: corrugated_green, door_green: door_grey },
+    }
+  - { id: rusted, name: Rusted steel, materials: { red_brick: rust_sheet, door_green: door_grey } }

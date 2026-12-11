@@ -1,0 +1,20 @@
+id: newspaper_rack
+type: PieceKind
+name: Newspaper rack
+stands_on: tiles
+sight: open
+shelters: true
+parts: # an iron stand with two tiers of tied bundles of newspapers, the back tier higher than the front
+  - { shape: box, from: [2.2, 0, 3.2], to: [2.8, 10.6, 3.8], material: wrought_iron } # the posts, the back two higher
+  - { shape: box, from: [12.2, 0, 3.2], to: [12.8, 10.6, 3.8], material: wrought_iron }
+  - { shape: box, from: [2.2, 0, 11.2], to: [2.8, 6.6, 11.8], material: wrought_iron }
+  - { shape: box, from: [12.2, 0, 11.2], to: [12.8, 6.6, 11.8], material: wrought_iron }
+  - { shape: box, from: [2.8, 10, 3.2], to: [12.2, 10.6, 3.8], material: wrought_iron } # a rail across the top, and one on each side
+  - { shape: box, from: [2.2, 6, 3.8], to: [2.8, 6.6, 11.2], material: wrought_iron }
+  - { shape: box, from: [12.2, 6, 3.8], to: [12.8, 6.6, 11.2], material: wrought_iron }
+  - { shape: box, from: [2.8, 2, 7.5], to: [12.2, 2.6, 11.8], material: wire_mesh } # the front tier: a wire shelf and two bundles
+  - { shape: box, from: [3.2, 2.6, 7.8], to: [7.6, 5.6, 11.4], material: newsprint }
+  - { shape: box, from: [7.9, 2.6, 7.8], to: [11.8, 5.1, 11.4], material: newsprint }
+  - { shape: box, from: [2.8, 5.4, 3.2], to: [12.2, 6, 7.5], material: wire_mesh } # the back tier
+  - { shape: box, from: [3.2, 6, 3.6], to: [7.6, 8.6, 7.2], material: newsprint }
+  - { shape: box, from: [7.9, 6, 3.6], to: [11.8, 9.1, 7.2], material: newsprint }

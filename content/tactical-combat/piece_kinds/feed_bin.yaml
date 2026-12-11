@@ -1,0 +1,37 @@
+id: feed_bin
+type: PieceKind
+name: Feed bin
+stands_on: tiles
+size: [2, 2]
+sight: open
+shelters: false
+parts: # a steel bin on four legs with a hopper under it: it stops shots high up, from 17 Voxels over most of its width, and a shot passes under it between its legs
+  - { shape: box, from: [5, 0, 5], to: [7, 30, 7], material: dark_steel } # the four legs
+  - { shape: box, from: [23, 0, 5], to: [25, 30, 7], material: dark_steel }
+  - { shape: box, from: [5, 0, 23], to: [7, 30, 25], material: dark_steel }
+  - { shape: box, from: [23, 0, 23], to: [25, 30, 25], material: dark_steel }
+  - { shape: box, from: [7, 8, 5], to: [23, 9, 6], material: dark_steel } # the rails between them
+  - { shape: box, from: [7, 8, 24], to: [23, 9, 25], material: dark_steel }
+  - { shape: box, from: [5, 8, 7], to: [6, 9, 23], material: dark_steel }
+  - { shape: box, from: [24, 8, 7], to: [25, 9, 23], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [13, 9, 13], to: [17, 13, 17], material: dark_steel } # the spout
+  - { shape: cylinder, axis: y, from: [12, 13, 12], to: [18, 15, 18], material: steel } # the hopper, widening upward
+  - { shape: cylinder, axis: y, from: [10, 15, 10], to: [20, 17, 20], material: steel }
+  - { shape: cylinder, axis: y, from: [8, 17, 8], to: [22, 19, 22], material: steel }
+  - { shape: cylinder, axis: y, from: [6, 19, 6], to: [24, 21, 24], material: steel }
+  - { shape: cylinder, axis: y, from: [4, 21, 4], to: [26, 23, 26], material: steel }
+  - { shape: cylinder, axis: y, from: [2.5, 23, 2.5], to: [27.5, 52, 27.5], material: steel } # the bin
+  - { shape: cylinder, axis: y, from: [2.3, 33, 2.3], to: [27.7, 34, 27.7], material: dark_steel } # its seams
+  - { shape: cylinder, axis: y, from: [2.3, 43, 2.3], to: [27.7, 44, 27.7], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [2, 52, 2], to: [28, 64, 28], taper: [0.1, 0.1], material: steel } # its roof
+  - { shape: cylinder, axis: y, from: [13, 62, 13], to: [17, 66, 17], material: dark_steel } # the lid on top
+  - { shape: box, from: [28, 2, 13], to: [29, 56, 14], material: dark_steel } # the ladder up its east side
+  - { shape: box, from: [28, 2, 16], to: [29, 56, 17], material: dark_steel }
+  - { shape: box, from: [28, 8, 14], to: [29, 9, 16], material: dark_steel }
+  - { shape: box, from: [28, 14, 14], to: [29, 15, 16], material: dark_steel }
+  - { shape: box, from: [28, 20, 14], to: [29, 21, 16], material: dark_steel }
+  - { shape: box, from: [28, 26, 14], to: [29, 27, 16], material: dark_steel }
+  - { shape: box, from: [28, 32, 14], to: [29, 33, 16], material: dark_steel }
+  - { shape: box, from: [28, 38, 14], to: [29, 39, 16], material: dark_steel }
+  - { shape: box, from: [28, 44, 14], to: [29, 45, 16], material: dark_steel }
+  - { shape: box, from: [28, 50, 14], to: [29, 51, 16], material: dark_steel }

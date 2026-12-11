@@ -1,0 +1,20 @@
+id: fridge
+type: PieceKind
+name: Fridge
+stands_on: tiles
+sight: blocked
+shelters: true
+parts: # 60 centimetres wide, its back along its north side; its doors open to the south, the freezer below and the fridge over it
+  - { shape: box, from: [3, 0, 1], to: [12, 1, 9], material: dark_steel } # its foot, set back under the doors
+  - { shape: box, from: [3, 1, 1], to: [12, 28, 10], material: enamel } # the body, 1.85 metres high
+  - { shape: box, from: [3, 1, 10], to: [12, 10, 11], material: enamel } # the door of the freezer
+  - { shape: box, from: [3, 11, 10], to: [12, 28, 11], material: enamel } # the door of the fridge
+  - { shape: box, from: [5, 8, 11], to: [10, 9, 12], material: chrome } # the handles
+  - { shape: box, from: [4, 13, 11], to: [5, 22, 12], material: chrome }
+  - { shape: box, from: [11, 26, 10], to: [12, 27, 11], material: dark_steel } # the hinges
+  - { shape: box, from: [11, 12, 10], to: [12, 13, 11], material: dark_steel }
+  - { shape: box, from: [7, 22, 11], to: [8, 23, 12], material: red_plastic } # two magnets on the door
+  - { shape: box, from: [9, 19, 11], to: [10, 20, 12], material: orange_plastic }
+variants:
+  - { id: steel, name: Steel, materials: { enamel: steel } }
+  - { id: black, name: Black, materials: { enamel: black_steel } }

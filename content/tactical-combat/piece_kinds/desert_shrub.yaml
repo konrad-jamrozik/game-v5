@@ -1,0 +1,19 @@
+id: desert_shrub
+type: PieceKind
+name: Desert shrub
+stands_on: tiles
+sight: blocked
+shelters: false
+parts: # higher than a Kneeling body and dense, so it hides one
+  - { shape: ellipsoid, from: [1, 0, 1.5], to: [13.5, 13, 13.5], material: dry_leaves } # a dense mass of dry twigs and leaves, which hides and stops no shot
+  - { shape: ellipsoid, from: [0, 4.5, 0.5], to: [10, 19, 10], material: dry_leaves }
+  - { shape: ellipsoid, from: [5, 5, 4.5], to: [15.5, 19.5, 15], material: dry_leaves }
+  - { shape: ellipsoid, from: [3.5, 9, 3], to: [12.5, 23, 12.5], material: dry_leaves }
+  - { shape: ellipsoid, from: [0, 3, 7.5], to: [8, 15, 15], material: dry_leaves }
+  - { shape: ellipsoid, from: [8, 2, 0], to: [15, 14, 7.5], material: dry_leaves }
+  - { shape: ellipsoid, from: [8, 13.5, 8.5], to: [13, 18.5, 13.5], material: dry_fronds } # dead patches in its sides
+  - { shape: ellipsoid, from: [0.4, 9, 8.8], to: [4.8, 14, 13.2], material: dry_fronds }
+  - { shape: ellipsoid, from: [10.2, 6, 1.4], to: [14.6, 11, 5.8], material: dry_fronds }
+  - { shape: ellipsoid, from: [4.5, 19, 4], to: [9.5, 22, 9], material: dry_fronds }
+variants:
+  - { id: grey, name: Grey, materials: { dry_leaves: saltbush } }

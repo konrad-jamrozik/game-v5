@@ -1,0 +1,29 @@
+id: reception_desk
+type: PieceKind
+name: Reception desk
+stands_on: tiles
+size: [3, 1]
+sight: open
+shelters: true
+parts: # its raised front stands along its south side, toward whoever comes to it, and the desk of whoever receives them is behind it, to the north
+  - { shape: box, from: [1, 0, 11], to: [44, 17, 13], material: light_wood } # the raised front, 17 Voxels high
+  - { shape: box, from: [1, 0, 1], to: [3, 17, 11], material: light_wood } # its two ends
+  - { shape: box, from: [42, 0, 1], to: [44, 17, 11], material: light_wood }
+  - { shape: box, from: [1, 12, 12], to: [44, 13, 13], material: dark_wood } # a band across its front
+  - { shape: box, from: [1, 17, 9], to: [44, 18, 14], material: marble } # the counter on the front, 18 Voxels high, and on the two ends
+  - { shape: box, from: [1, 17, 1], to: [3, 18, 9], material: marble }
+  - { shape: box, from: [42, 17, 1], to: [44, 18, 9], material: marble }
+  - { shape: box, from: [3, 10, 1], to: [42, 11, 11], material: light_wood } # the desk behind it, 11 Voxels high
+  - { shape: box, from: [30, 0, 2], to: [38, 10, 10], material: white_panel } # the drawers under the desk
+  - { shape: box, from: [31, 1, 1], to: [37, 5, 2], material: white_panel }
+  - { shape: box, from: [31, 6, 1], to: [37, 9, 2], material: white_panel }
+  - { shape: box, from: [10, 12, 5], to: [18, 18, 6], material: dark_steel } # a screen on the desk, which shows to the north
+  - { shape: box, from: [11, 13, 4], to: [17, 17, 5], material: screen_glow }
+  - { shape: box, from: [13, 11, 5], to: [15, 12, 7], material: black_plastic } # its foot, a keyboard, and a telephone, which stop no shot
+  - { shape: box, from: [11, 11, 2], to: [17, 12, 4], material: black_plastic }
+  - { shape: box, from: [21, 11, 3], to: [24, 12, 5], material: black_plastic }
+  - { shape: cylinder, axis: y, from: [4, 18, 10], to: [7, 21, 13], material: terracotta } # a plant on the counter
+  - { shape: ellipsoid, from: [2.5, 20, 8.5], to: [8.5, 26, 14], material: leaves }
+variants:
+  - { id: dark, name: Dark, materials: { light_wood: dark_wood, dark_wood: light_wood } }
+  - { id: white, name: White, materials: { light_wood: white_panel } }

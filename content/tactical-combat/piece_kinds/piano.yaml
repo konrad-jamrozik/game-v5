@@ -1,0 +1,34 @@
+id: piano
+type: PieceKind
+name: Piano
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # an upright piano with its back along its north side, its keys to the south, and its bench before them
+  - { shape: box, from: [3, 0, 1], to: [27, 19, 6], material: black_lacquer } # the case, 19 Voxels high
+  - { shape: box, from: [3, 19, 1], to: [27, 20, 7], material: black_lacquer } # the lid
+  - { shape: box, from: [3, 9, 6], to: [27, 11, 10], material: black_lacquer } # the bed of the keys
+  - { shape: box, from: [3, 0, 7], to: [5, 9, 10], material: black_lacquer } # the two legs under it
+  - { shape: box, from: [25, 0, 7], to: [27, 9, 10], material: black_lacquer }
+  - { shape: box, from: [4, 11, 6], to: [26, 15, 7], material: black_lacquer } # the board behind the keys, which holds the music
+  - { shape: box, from: [4, 11, 7], to: [26, 12, 10], material: white_plastic } # the white keys, which stop no shot
+  - { shape: box, from: [5, 11, 7], to: [7, 12, 8], material: black_plastic } # the black keys, in groups of two and three
+  - { shape: box, from: [8, 11, 7], to: [11, 12, 8], material: black_plastic }
+  - { shape: box, from: [12, 11, 7], to: [14, 12, 8], material: black_plastic }
+  - { shape: box, from: [15, 11, 7], to: [18, 12, 8], material: black_plastic }
+  - { shape: box, from: [19, 11, 7], to: [21, 12, 8], material: black_plastic }
+  - { shape: box, from: [22, 11, 7], to: [25, 12, 8], material: black_plastic }
+  - { shape: box, from: [12, 1, 6], to: [13, 2, 8], material: chrome } # the three pedals
+  - { shape: box, from: [14, 1, 6], to: [15, 2, 8], material: chrome }
+  - { shape: box, from: [16, 1, 6], to: [17, 2, 8], material: chrome }
+  - { shape: box, from: [9, 5, 11], to: [21, 7, 14], material: black_lacquer } # the bench, its cushion, and its four legs
+  - { shape: box, from: [9, 7, 11], to: [21, 8, 14], material: leather_brown }
+  - { shape: box, from: [9, 0, 11], to: [10, 5, 12], material: black_lacquer }
+  - { shape: box, from: [20, 0, 11], to: [21, 5, 12], material: black_lacquer }
+  - { shape: box, from: [9, 0, 13], to: [10, 5, 14], material: black_lacquer }
+  - { shape: box, from: [20, 0, 13], to: [21, 5, 14], material: black_lacquer }
+variants:
+  - { id: walnut, name: Walnut, materials: { black_lacquer: dark_wood } }
+  - { id: oak, name: Oak, materials: { black_lacquer: light_wood } }
+  - { id: white, name: White, materials: { black_lacquer: white_panel } }

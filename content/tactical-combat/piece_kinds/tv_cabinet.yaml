@@ -1,0 +1,31 @@
+id: tv_cabinet
+type: PieceKind
+name: TV cabinet
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # its back stands along its north side, and its screen shows to the south; the cabinet stops a shot up to 9 Voxels, and the screen and the speaker stop none
+  - { shape: box, from: [3, 0, 3], to: [4, 1, 4], material: dark_wood } # the four feet
+  - { shape: box, from: [26, 0, 3], to: [27, 1, 4], material: dark_wood }
+  - { shape: box, from: [3, 0, 7], to: [4, 1, 8], material: dark_wood }
+  - { shape: box, from: [26, 0, 7], to: [27, 1, 8], material: dark_wood }
+  - { shape: box, from: [2, 1, 2], to: [28, 8, 9], material: dark_wood } # the cabinet
+  - { shape: box, from: [3, 2, 9], to: [11, 7, 10], material: dark_wood } # its two doors, and the drawer between them
+  - { shape: box, from: [19, 2, 9], to: [27, 7, 10], material: dark_wood }
+  - { shape: box, from: [12, 4, 9], to: [18, 7, 10], material: dark_wood }
+  - { shape: box, from: [10, 4, 10], to: [11, 6, 11], material: chrome } # the handles
+  - { shape: box, from: [19, 4, 10], to: [20, 6, 11], material: chrome }
+  - { shape: box, from: [14, 5, 10], to: [16, 6, 11], material: chrome }
+  - { shape: box, from: [1, 8, 1], to: [29, 9, 10], material: dark_wood } # its top, 9 Voxels high
+  - { shape: box, from: [12, 9, 3], to: [18, 10, 6], material: black_plastic } # the foot of the screen
+  - { shape: box, from: [14, 10, 4], to: [16, 12, 5], material: black_plastic }
+  - { shape: box, from: [6, 11, 4], to: [24, 22, 6], material: black_plastic } # the screen
+  - { shape: box, from: [7, 12, 5], to: [23, 21, 6], material: screen_glow }
+  - { shape: box, from: [9, 9, 7], to: [21, 10, 9], material: black_plastic } # a speaker before it
+  - { shape: cylinder, axis: y, from: [25, 9, 3], to: [28, 11, 6], material: terracotta } # a small plant
+  - { shape: ellipsoid, from: [24.5, 10, 2], to: [28.5, 15, 7], material: leaves }
+variants:
+  - { id: oak, name: Oak, materials: { dark_wood: light_wood } }
+  - { id: white, name: White, materials: { dark_wood: white_panel } }
+  - { id: black, name: Black, materials: { dark_wood: black_lacquer } }

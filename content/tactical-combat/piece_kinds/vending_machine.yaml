@@ -1,0 +1,24 @@
+id: vending_machine
+type: PieceKind
+name: Vending machine
+stands_on: tiles
+sight: blocked
+shelters: true
+parts: # a cabinet as tall as a standing body, with a window onto its shelves and a panel of buttons on its south side
+  - { shape: box, from: [1.4, 0, 1.9], to: [13.6, 1, 11.6], material: dark_steel } # the foot
+  - { shape: box, from: [1, 1, 1.5], to: [14, 28, 12], material: pillar_box_red } # the cabinet
+  - { shape: box, from: [1, 1, 12], to: [10, 9, 13], material: pillar_box_red } # its front round the window
+  - { shape: box, from: [1, 9, 12], to: [2, 26, 13], material: pillar_box_red }
+  - { shape: box, from: [1, 26, 12], to: [10, 28, 13], material: pillar_box_red }
+  - { shape: box, from: [10, 1, 12], to: [14, 28, 13], material: pillar_box_red }
+  - { shape: box, from: [2, 9, 12], to: [10, 26, 12.9], material: shelving } # the shelves of goods, behind the window
+  - { shape: box, from: [2, 9, 12.9], to: [10, 26, 13.6], material: shelter_glass }
+  - { shape: box, from: [2.5, 3, 12.6], to: [9.5, 6.5, 13.5], material: black_plastic } # the flap where the goods come out
+  - { shape: box, from: [11, 19, 12.6], to: [13, 21, 13.6], material: screen_glow } # a small screen over the buttons
+  - { shape: box, from: [11, 15, 12.7], to: [13, 18, 13.5], material: dark_steel }
+  - { shape: box, from: [1.5, 26.3, 12.6], to: [13.5, 27.7, 13.5], material: lamp_glow } # the lit panel across its top, which shows no words
+  - { shape: box, from: [0.8, 28, 1.3], to: [14.2, 28.6, 13.2], material: dark_steel } # the lid
+variants:
+  - { id: blue, name: Blue, materials: { pillar_box_red: prussian_blue } }
+  - { id: white, name: White, materials: { pillar_box_red: enamel } }
+  - { id: green, name: Green, materials: { pillar_box_red: bottle_green } }

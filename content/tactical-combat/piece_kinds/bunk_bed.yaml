@@ -1,0 +1,38 @@
+id: bunk_bed
+type: PieceKind
+name: Bunk bed
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: false
+parts: # two beds, one over the other, on a frame of steel tubes; a shot passes between the tubes, and through the mattresses and the bedding
+  - { shape: box, from: [1, 0, 1], to: [3, 27, 3], material: dark_steel } # the four posts, 1.8 metres high
+  - { shape: box, from: [1, 0, 12], to: [3, 27, 14], material: dark_steel }
+  - { shape: box, from: [27, 0, 1], to: [29, 27, 3], material: dark_steel }
+  - { shape: box, from: [27, 0, 12], to: [29, 27, 14], material: dark_steel }
+  - { shape: box, from: [3, 3, 1], to: [27, 5, 2], material: dark_steel } # the rails of the lower bed
+  - { shape: box, from: [3, 3, 13], to: [27, 5, 14], material: dark_steel }
+  - { shape: box, from: [1, 3, 3], to: [3, 5, 12], material: dark_steel }
+  - { shape: box, from: [27, 3, 3], to: [29, 5, 12], material: dark_steel }
+  - { shape: box, from: [3, 18, 1], to: [27, 20, 2], material: dark_steel } # the rails of the upper bed
+  - { shape: box, from: [3, 18, 13], to: [27, 20, 14], material: dark_steel }
+  - { shape: box, from: [1, 18, 3], to: [3, 20, 12], material: dark_steel }
+  - { shape: box, from: [27, 18, 3], to: [29, 20, 12], material: dark_steel }
+  - { shape: box, from: [3, 24, 1], to: [27, 25, 2], material: dark_steel } # the guard rails of the upper bed
+  - { shape: box, from: [3, 24, 13], to: [27, 25, 14], material: dark_steel }
+  - { shape: box, from: [1, 24, 3], to: [3, 25, 12], material: dark_steel }
+  - { shape: box, from: [27, 24, 3], to: [29, 25, 12], material: dark_steel }
+  - { shape: box, from: [27, 9, 3], to: [29, 10, 12], material: dark_steel } # the rungs of the ladder at its foot
+  - { shape: box, from: [27, 14, 3], to: [29, 15, 12], material: dark_steel }
+  - { shape: box, from: [3, 4, 2], to: [27, 5, 13], material: wire_mesh } # the springs that carry each mattress
+  - { shape: box, from: [3, 19, 2], to: [27, 20, 13], material: wire_mesh }
+  - { shape: box, from: [3, 5, 2], to: [27, 7, 13], material: canvas } # the two mattresses
+  - { shape: box, from: [3, 20, 2], to: [27, 22, 13], material: canvas }
+  - { shape: box, from: [11, 5, 2], to: [27, 8, 13], material: cloth_grey } # the two blankets
+  - { shape: box, from: [11, 20, 2], to: [27, 23, 13], material: cloth_grey }
+  - { shape: ellipsoid, from: [3.5, 6, 4], to: [8.5, 9, 11], material: linen } # the two pillows
+  - { shape: ellipsoid, from: [3.5, 21, 4], to: [8.5, 24, 11], material: linen }
+variants:
+  - { id: olive, name: Olive, materials: { dark_steel: military_green } }
+  - { id: white, name: White, materials: { dark_steel: enamel, cloth_grey: cloth_blue } }
+  - { id: pine, name: Pine, materials: { dark_steel: light_wood, cloth_grey: cloth_red } }

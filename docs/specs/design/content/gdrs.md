@@ -119,6 +119,7 @@ The GDRs are authored in YAML files under the `content/` directory at the reposi
 | `content/gui/` | [Graphical User Interface](../ui/gui.md) | `ranks.yaml` |
 | `content/turn-summary/` | [Turn Summary](../ui/screens/turn-summary.md) | `special_events.yaml` |
 | `content/tutorials/` | [Tutorials](../ui/tutorials.md) | `tutorial_bubbles.yaml` |
+| `content/map-generator/` | [Map Generation](../mechanics/map-generation.md) | The directory `biomes/`, with one file for each [Biome](../mechanics/map-generation.md#glossary) |
 
 # Compendium coverage
 

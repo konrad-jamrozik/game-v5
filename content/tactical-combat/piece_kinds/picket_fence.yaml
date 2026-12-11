@@ -1,0 +1,22 @@
+id: picket_fence
+type: PieceKind
+name: Picket fence
+stands_on: edge
+movement: blocked
+sight: open
+shelters: false
+parts: # its pickets stand along its south side, nailed to two rails along its north side
+  - { shape: box, from: [-1, 3, -1], to: [16, 4, 0], material: white_panel } # the two rails
+  - { shape: box, from: [-1, 10, -1], to: [16, 11, 0], material: white_panel }
+  - { shape: box, from: [1, 1, 0], to: [2, 14, 1], material: white_panel } # seven pickets a Voxel apart: a shot passes between them
+  - { shape: box, from: [3, 1, 0], to: [4, 14, 1], material: white_panel }
+  - { shape: box, from: [5, 1, 0], to: [6, 14, 1], material: white_panel }
+  - { shape: box, from: [7, 1, 0], to: [8, 14, 1], material: white_panel }
+  - { shape: box, from: [9, 1, 0], to: [10, 14, 1], material: white_panel }
+  - { shape: box, from: [11, 1, 0], to: [12, 14, 1], material: white_panel }
+  - { shape: box, from: [13, 1, 0], to: [14, 14, 1], material: white_panel }
+  - { shape: box, from: [-1, 0, -1], to: [1, 16, 1], material: white_panel } # a post at each end
+  - { shape: box, from: [14, 0, -1], to: [16, 16, 1], material: white_panel }
+variants:
+  - { id: natural, name: Natural wood, materials: { white_panel: light_wood } }
+  - { id: weathered, name: Weathered, materials: { white_panel: weathered_planks } }

@@ -1,0 +1,32 @@
+id: bar_counter
+type: PieceKind
+name: Bar counter
+stands_on: tiles
+size: [4, 1]
+sight: open
+shelters: true
+parts: # its front and its four stools face south, and whoever serves stands to the north of it
+  - { shape: box, from: [1, 0, 3], to: [59, 16, 10], material: dark_wood } # the bar
+  - { shape: box, from: [1, 0, 9], to: [59, 1, 10], material: black_lacquer } # the plinth and the moulding of its front
+  - { shape: box, from: [1, 14, 9], to: [59, 15, 10], material: black_lacquer }
+  - { shape: box, from: [1, 16, 1], to: [59, 17, 12], material: light_wood } # its top, 17 Voxels high, which reaches over both sides
+  - { shape: box, from: [1, 2, 10], to: [59, 3, 11], material: chrome } # the rail for the feet
+  - { shape: box, from: [27, 17, 3], to: [33, 19, 4], material: chrome } # the taps, and their handles, which stop no shot
+  - { shape: box, from: [28, 19, 3], to: [29, 21, 4], material: black_plastic }
+  - { shape: box, from: [31, 19, 3], to: [32, 21, 4], material: black_plastic }
+  - { shape: cylinder, axis: y, from: [6, 0, 10], to: [10, 1, 14], material: chrome } # the four stools: the foot, the post, and the seat of each
+  - { shape: cylinder, axis: y, from: [7, 1, 11], to: [9, 10, 13], material: chrome }
+  - { shape: cylinder, axis: y, from: [6, 10, 10], to: [10, 12, 14], material: leather_brown }
+  - { shape: cylinder, axis: y, from: [21, 0, 10], to: [25, 1, 14], material: chrome }
+  - { shape: cylinder, axis: y, from: [22, 1, 11], to: [24, 10, 13], material: chrome }
+  - { shape: cylinder, axis: y, from: [21, 10, 10], to: [25, 12, 14], material: leather_brown }
+  - { shape: cylinder, axis: y, from: [36, 0, 10], to: [40, 1, 14], material: chrome }
+  - { shape: cylinder, axis: y, from: [37, 1, 11], to: [39, 10, 13], material: chrome }
+  - { shape: cylinder, axis: y, from: [36, 10, 10], to: [40, 12, 14], material: leather_brown }
+  - { shape: cylinder, axis: y, from: [51, 0, 10], to: [55, 1, 14], material: chrome }
+  - { shape: cylinder, axis: y, from: [52, 1, 11], to: [54, 10, 13], material: chrome }
+  - { shape: cylinder, axis: y, from: [51, 10, 10], to: [55, 12, 14], material: leather_brown }
+variants:
+  - { id: marble, name: Marble, materials: { light_wood: marble } }
+  - { id: zinc, name: Zinc, materials: { light_wood: steel } }
+  - { id: rustic, name: Rustic, materials: { dark_wood: weathered_planks, light_wood: dark_wood } }

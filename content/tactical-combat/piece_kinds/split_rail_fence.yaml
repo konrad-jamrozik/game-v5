@@ -1,0 +1,17 @@
+id: split_rail_fence
+type: PieceKind
+name: Split-rail fence
+stands_on: edge
+movement: blocked
+sight: open
+shelters: false
+parts: # two split rails from post to post: a shot passes over them, under them, and between them
+  - { shape: box, from: [-1, 5, -1], to: [16, 7, 1], material: dark_wood }
+  - { shape: box, from: [-1, 12, -1], to: [16, 14, 1], material: dark_wood }
+  - { shape: box, from: [-1, 0, -1], to: [1, 16, 1], material: creosoted_wood } # a post at each end, through which the rails pass
+  - { shape: box, from: [14, 0, -1], to: [16, 16, 1], material: creosoted_wood }
+  - { shape: box, from: [-1, 16, -1], to: [0, 17, 1], material: creosoted_wood } # the rough split tops of the posts
+  - { shape: box, from: [15, 16, -1], to: [16, 17, 1], material: creosoted_wood }
+variants:
+  - { id: weathered, name: Weathered, materials: { dark_wood: weathered_planks, creosoted_wood: dead_wood } }
+  - { id: white, name: White, materials: { dark_wood: white_panel, creosoted_wood: white_panel } }

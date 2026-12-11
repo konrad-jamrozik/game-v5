@@ -1,0 +1,43 @@
+id: skip_container
+type: PieceKind
+name: Skip
+stands_on: tiles
+size: [3, 2]
+sight: open
+shelters: true
+parts: # a builders' skip full of rubble, its ends sloping out to its rim; its steel stops a shot up to a Kneeling body
+  - { shape: box, from: [10, 0, 5], to: [35, 2, 8], material: dark_steel } # the two runners under it
+  - { shape: box, from: [10, 0, 22], to: [35, 2, 25], material: dark_steel }
+  - { shape: box, from: [9, 2, 3], to: [36, 4, 27], material: safety_yellow } # the body, its ends stepping out as they rise
+  - { shape: box, from: [8, 4, 3], to: [37, 6, 27], material: safety_yellow }
+  - { shape: box, from: [7, 6, 3], to: [38, 8, 27], material: safety_yellow }
+  - { shape: box, from: [6, 8, 3], to: [39, 10, 27], material: safety_yellow }
+  - { shape: box, from: [5, 10, 3], to: [40, 12, 27], material: safety_yellow }
+  - { shape: box, from: [4, 12, 3], to: [41, 14, 27], material: safety_yellow }
+  - { shape: box, from: [3, 14, 3], to: [42, 16, 27], material: safety_yellow }
+  - { shape: box, from: [2, 16, 3], to: [43, 17, 27], material: safety_yellow }
+  - { shape: box, from: [1, 17, 2], to: [44, 19, 28], material: safety_yellow } # the rim
+  - { shape: box, from: [1, 17, 2], to: [2, 19, 28], material: hazard_yellow } # the striped rim of each end
+  - { shape: box, from: [43, 17, 2], to: [44, 19, 28], material: hazard_yellow }
+  - { shape: box, from: [13, 2, 27], to: [14, 17, 28], material: safety_yellow } # the ribs along its sides
+  - { shape: box, from: [22, 2, 27], to: [23, 17, 28], material: safety_yellow }
+  - { shape: box, from: [31, 2, 27], to: [32, 17, 28], material: safety_yellow }
+  - { shape: box, from: [13, 2, 2], to: [14, 17, 3], material: safety_yellow }
+  - { shape: box, from: [22, 2, 2], to: [23, 17, 3], material: safety_yellow }
+  - { shape: box, from: [31, 2, 2], to: [32, 17, 3], material: safety_yellow }
+  - { shape: cylinder, axis: w, from: [5, 10, 27], to: [8, 13, 29], material: dark_steel } # the four lugs it is lifted by
+  - { shape: cylinder, axis: w, from: [37, 10, 27], to: [40, 13, 29], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [5, 10, 1], to: [8, 13, 3], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [37, 10, 1], to: [40, 13, 3], material: dark_steel }
+  - { shape: box, from: [3, 17, 4], to: [42, 19, 26], material: granite } # the rubble it is full of, heaped at one end: broken stone, and a block of concrete
+  - { shape: ellipsoid, from: [5, 15, 5], to: [24, 24, 21], material: granite }
+  - { shape: ellipsoid, from: [9, 16, 13], to: [21, 22, 25], material: fieldstone }
+  - { shape: box, from: [18, 19, 9], to: [26, 23, 17], material: concrete }
+  - { shape: box, from: [24, 19, 18], to: [41, 20, 20], material: weathered_planks } # a plank, broken bricks and a bag of rubbish on top
+  - { shape: box, from: [28, 19, 6], to: [31, 20, 9], material: red_brick }
+  - { shape: box, from: [36, 19, 21], to: [39, 21, 24], material: red_brick }
+  - { shape: ellipsoid, from: [33, 18, 8], to: [40, 24, 15], material: black_plastic }
+variants:
+  - { id: green, name: Green, materials: { safety_yellow: tractor_green } }
+  - { id: blue, name: Blue, materials: { safety_yellow: barrel_blue } }
+  - { id: rusted, name: Rusted, materials: { safety_yellow: rust } }

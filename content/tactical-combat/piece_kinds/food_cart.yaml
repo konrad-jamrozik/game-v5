@@ -1,0 +1,27 @@
+id: food_cart
+type: PieceKind
+name: Food cart
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # a cart on two wheels with a steel counter 14 Voxels up, a glass case on it, and a parasol of cloth over it
+  - { shape: cylinder, axis: w, from: [6, 0, 0.9], to: [13, 7, 1.9], material: tyre } # a wheel on each side, with its hub
+  - { shape: cylinder, axis: w, from: [8.2, 2.2, 0.5], to: [10.8, 4.8, 2.1], material: chrome }
+  - { shape: cylinder, axis: w, from: [6, 0, 13.1], to: [13, 7, 14.1], material: tyre }
+  - { shape: cylinder, axis: w, from: [8.2, 2.2, 12.9], to: [10.8, 4.8, 14.5], material: chrome }
+  - { shape: box, from: [22, 0, 3], to: [23, 3, 4], material: dark_steel } # two legs at the other end
+  - { shape: box, from: [22, 0, 11], to: [23, 3, 12], material: dark_steel }
+  - { shape: box, from: [3, 3, 2], to: [25, 13, 13], material: enamel } # the cabinet, with a band of colour round it
+  - { shape: box, from: [2.9, 9, 1.9], to: [25.1, 10.5, 13.1], material: pillar_box_red }
+  - { shape: box, from: [2.5, 13, 1.5], to: [25.5, 14, 13.5], material: steel } # the counter
+  - { shape: box, from: [5, 14, 3], to: [14, 18, 11], material: shelter_glass } # the glass case
+  - { shape: box, from: [1.3, 11, 2.5], to: [3, 11.8, 3.3], material: steel } # the handle to push it by
+  - { shape: box, from: [1.3, 11, 11.7], to: [3, 11.8, 12.5], material: steel }
+  - { shape: box, from: [0.5, 11, 2.5], to: [1.3, 11.8, 12.5], material: steel }
+  - { shape: cylinder, axis: y, from: [19.1, 14, 7.1], to: [19.9, 34.6, 7.9], material: steel } # the parasol, on a pole through the counter
+  - { shape: cylinder, axis: y, from: [6.5, 28, -5.5], to: [32.5, 34, 20.5], taper: [0, 0], material: awning_red }
+variants:
+  - { id: blue, name: Blue, materials: { awning_red: awning_blue, pillar_box_red: prussian_blue } }
+  - { id: green, name: Green, materials: { awning_red: awning_green, pillar_box_red: bottle_green } }
+  - { id: cream, name: Cream, materials: { awning_red: canvas } }

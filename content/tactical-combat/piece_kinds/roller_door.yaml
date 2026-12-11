@@ -14,3 +14,6 @@ parts:
 variants:
   - { id: tan_brick, name: Tan brick, materials: { red_brick: tan_brick } }
   - { id: corrugated, name: Corrugated steel, materials: { red_brick: corrugated_blue } }
+  - { id: concrete, name: Concrete, materials: { red_brick: concrete } }
+  - { id: green_corrugated, name: Green corrugated steel, materials: { red_brick: corrugated_green } }
+  - { id: rusted, name: Rusted steel, materials: { red_brick: rust_sheet } }

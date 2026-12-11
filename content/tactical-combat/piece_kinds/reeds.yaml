@@ -1,0 +1,41 @@
+id: reeds
+type: PieceKind
+name: Reeds
+stands_on: tiles
+size: [2, 2]
+sight: blocked
+shelters: false
+parts: # a dense bed of reeds in a shallow pool, taller than a standing Combatant: it hides what is behind it and stops no shot
+  - { shape: cylinder, axis: y, from: [1, 0, 2], to: [29, 1, 28], material: water } # the pool
+  - { shape: cylinder, axis: y, from: [3, 0, 3], to: [19, 24, 19], taper: [0.6, 0.6], material: green_stalks } # the dense lower bed
+  - { shape: cylinder, axis: y, from: [11, 0, 4], to: [28, 22, 21], taper: [0.6, 0.6], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [4, 0, 12], to: [24, 20, 28], taper: [0.6, 0.6], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [22, 0, 22], to: [28, 27, 28], taper: [0.15, 0.15], material: green_stalks } # tufts at its edge
+  - { shape: cylinder, axis: y, from: [2, 0, 23], to: [8, 25, 29], taper: [0.15, 0.15], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [23, 0, 1], to: [29, 30, 7], taper: [0.15, 0.15], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [3, 0, 4], to: [10, 33, 11], taper: [0.15, 0.15], material: green_stalks } # tufts of leaves that rise to points over it
+  - { shape: cylinder, axis: y, from: [9, 0, 2], to: [16, 38, 9], taper: [0.15, 0.15], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [15, 0, 3], to: [22, 31, 10], taper: [0.15, 0.15], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [21, 0, 6], to: [28, 35, 13], taper: [0.15, 0.15], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [5, 0, 10], to: [12, 36, 17], taper: [0.15, 0.15], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [11, 0, 9], to: [19, 41, 17], taper: [0.15, 0.15], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [18, 0, 12], to: [25, 33, 19], taper: [0.15, 0.15], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [4, 0, 17], to: [11, 30, 24], taper: [0.15, 0.15], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [10, 0, 16], to: [17, 37, 23], taper: [0.15, 0.15], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [16, 0, 19], to: [23, 34, 26], taper: [0.15, 0.15], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [21, 0, 17], to: [28, 29, 24], taper: [0.15, 0.15], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [9, 0, 22], to: [16, 28, 28], taper: [0.15, 0.15], material: green_stalks }
+  - { shape: box, from: [13, 0, 4], to: [14, 42, 5], material: green_stalks } # single stems, each with its seed head
+  - { shape: box, from: [22, 0, 5], to: [23, 38, 6], material: green_stalks }
+  - { shape: box, from: [6, 0, 15], to: [7, 40, 16], material: green_stalks }
+  - { shape: box, from: [15, 0, 13], to: [16, 44, 14], material: green_stalks }
+  - { shape: box, from: [22, 0, 20], to: [23, 39, 21], material: green_stalks }
+  - { shape: box, from: [14, 0, 23], to: [15, 37, 24], material: green_stalks }
+  - { shape: ellipsoid, from: [12, 38, 3], to: [15, 44, 6], material: seed_heads }
+  - { shape: ellipsoid, from: [21, 34, 4], to: [24, 40, 7], material: seed_heads }
+  - { shape: ellipsoid, from: [5, 36, 14], to: [8, 42, 17], material: seed_heads }
+  - { shape: ellipsoid, from: [14, 40, 12], to: [17, 46, 15], material: seed_heads }
+  - { shape: ellipsoid, from: [21, 35, 19], to: [24, 41, 22], material: seed_heads }
+  - { shape: ellipsoid, from: [13, 33, 22], to: [16, 39, 25], material: seed_heads }
+variants:
+  - { id: dry, name: Dry, materials: { green_stalks: dry_stalks, seed_heads: dry_leaves } }

@@ -1,0 +1,36 @@
+id: desert_tent
+type: PieceKind
+name: Desert tent
+stands_on: tiles
+size: [4, 3]
+sight: blocked
+shelters: false
+parts: # a low wide tent of cloth on poles, whose roof reaches out over a shaded porch along its south side; cloth hides and stops no shot
+  - { shape: box, from: [2, 0, 2], to: [58, 18, 3], material: canvas } # its walls, 1.2 metres high; the south wall stands back under the roof, with a door in its middle
+  - { shape: box, from: [2, 0, 3], to: [3, 18, 36], material: canvas }
+  - { shape: box, from: [57, 0, 3], to: [58, 18, 36], material: canvas }
+  - { shape: box, from: [3, 0, 35], to: [22, 18, 36], material: canvas }
+  - { shape: box, from: [38, 0, 35], to: [57, 18, 36], material: canvas }
+  - { shape: cylinder, axis: l, from: [22, 15.4, 34.4], to: [38, 18, 37], material: canvas } # the rolled-up cloth over its door
+  - { shape: box, from: [3, 0, 3], to: [57, 1, 35], material: kilim } # the rug inside
+  - { shape: box, from: [0, 18, 0], to: [60, 30, 45], taper: [1, 0], material: canvas } # its roof, with the ridge along its middle
+  - { shape: box, from: [0, 16.6, 44], to: [60, 18, 45], material: canvas } # the hem along the edge of the porch roof
+  - { shape: box, from: [12, 29, 19.5], to: [18, 33.5, 25.5], taper: [0.2, 0.2], material: canvas } # the cloth pushed up by its three middle poles
+  - { shape: box, from: [27, 29, 19.5], to: [33, 33.5, 25.5], taper: [0.2, 0.2], material: canvas }
+  - { shape: box, from: [42, 29, 19.5], to: [48, 33.5, 25.5], taper: [0.2, 0.2], material: canvas }
+  - { shape: cylinder, axis: y, from: [14.2, 0, 21.7], to: [15.8, 35, 23.3], material: dark_wood } # the three middle poles
+  - { shape: cylinder, axis: y, from: [29.2, 0, 21.7], to: [30.8, 35, 23.3], material: dark_wood }
+  - { shape: cylinder, axis: y, from: [44.2, 0, 21.7], to: [45.8, 35, 23.3], material: dark_wood }
+  - { shape: cylinder, axis: y, from: [1.7, 0, 42.7], to: [3.3, 18, 44.3], material: dark_wood } # the poles that hold up the edge of the porch roof
+  - { shape: cylinder, axis: y, from: [20.2, 0, 42.7], to: [21.8, 18, 44.3], material: dark_wood }
+  - { shape: cylinder, axis: y, from: [38.2, 0, 42.7], to: [39.8, 18, 44.3], material: dark_wood }
+  - { shape: cylinder, axis: y, from: [56.7, 0, 42.7], to: [58.3, 18, 44.3], material: dark_wood }
+  - { shape: box, from: [4, 0, 36], to: [56, 1, 43], material: kilim } # a rug, cushions and a tray on the porch
+  - { shape: box, from: [5, 0, 36.5], to: [20, 4, 40], material: sofa_red }
+  - { shape: box, from: [40, 0, 36.5], to: [55, 4, 40], material: sofa_red }
+  - { shape: box, from: [5, 0, 40], to: [9, 3.5, 42.5], material: sofa_red_light }
+  - { shape: cylinder, axis: y, from: [27, 0, 37.5], to: [33, 2.6, 43.5], material: bronze }
+  - { shape: cylinder, axis: y, from: [28.1, 2.6, 39.1], to: [29.9, 5, 40.9], material: bronze }
+variants:
+  - { id: black, name: Black cloth, materials: { canvas: tent_black } }
+  - { id: green, name: Green tarpaulin, materials: { canvas: tarpaulin } }

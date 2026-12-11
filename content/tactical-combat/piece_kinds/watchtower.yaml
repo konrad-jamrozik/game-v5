@@ -1,0 +1,49 @@
+id: watchtower
+type: PieceKind
+name: Watchtower
+stands_on: tiles
+size: [2, 2]
+sight: open
+shelters: false
+parts: # a cabin on four tall legs, with its ladder on its south side; near the ground only the legs and the ladder stop a shot
+  - { shape: box, from: [1, 0, 1], to: [5, 1, 5], material: concrete } # the footings of the four legs
+  - { shape: box, from: [25, 0, 1], to: [29, 1, 5], material: concrete }
+  - { shape: box, from: [1, 0, 25], to: [5, 1, 29], material: concrete }
+  - { shape: box, from: [25, 0, 25], to: [29, 1, 29], material: concrete }
+  - { shape: box, from: [2, 1, 2], to: [4, 48, 4], material: dark_steel } # the four legs, 3 metres high
+  - { shape: box, from: [26, 1, 2], to: [28, 48, 4], material: dark_steel }
+  - { shape: box, from: [2, 1, 26], to: [4, 48, 28], material: dark_steel }
+  - { shape: box, from: [26, 1, 26], to: [28, 48, 28], material: dark_steel }
+  - { shape: box, from: [4, 24, 2], to: [26, 25, 3], material: dark_steel } # the braces between the legs
+  - { shape: box, from: [4, 24, 27], to: [26, 25, 28], material: dark_steel }
+  - { shape: box, from: [2, 24, 4], to: [3, 25, 26], material: dark_steel }
+  - { shape: box, from: [27, 24, 4], to: [28, 25, 26], material: dark_steel }
+  - { shape: box, from: [12, 1, 28], to: [13, 52, 29], material: dark_steel } # the ladder up to a hatch in the floor
+  - { shape: box, from: [17, 1, 28], to: [18, 52, 29], material: dark_steel }
+  - { shape: box, from: [13, 5, 28], to: [17, 6, 29], material: dark_steel }
+  - { shape: box, from: [13, 10, 28], to: [17, 11, 29], material: dark_steel }
+  - { shape: box, from: [13, 15, 28], to: [17, 16, 29], material: dark_steel }
+  - { shape: box, from: [13, 20, 28], to: [17, 21, 29], material: dark_steel }
+  - { shape: box, from: [13, 25, 28], to: [17, 26, 29], material: dark_steel }
+  - { shape: box, from: [13, 30, 28], to: [17, 31, 29], material: dark_steel }
+  - { shape: box, from: [13, 35, 28], to: [17, 36, 29], material: dark_steel }
+  - { shape: box, from: [13, 40, 28], to: [17, 41, 29], material: dark_steel }
+  - { shape: box, from: [13, 45, 28], to: [17, 46, 29], material: dark_steel }
+  - { shape: box, from: [-1, 46, -1], to: [31, 48, 31], material: weathered_planks } # the floor of the cabin
+  - { shape: box, from: [0, 48, 0], to: [30, 62, 1], material: corrugated_green } # the walls of the cabin up to its windows
+  - { shape: box, from: [0, 48, 29], to: [30, 62, 30], material: corrugated_green }
+  - { shape: box, from: [0, 48, 1], to: [1, 62, 29], material: corrugated_green }
+  - { shape: box, from: [29, 48, 1], to: [30, 62, 29], material: corrugated_green }
+  - { shape: box, from: [0, 62, 0], to: [30, 73, 30], material: window_glass } # its windows all around, and the room behind them
+  - { shape: box, from: [1, 62, 1], to: [29, 73, 29], material: car_interior }
+  - { shape: box, from: [0, 62, 0], to: [2, 73, 2], material: dark_steel } # the four posts between the windows
+  - { shape: box, from: [28, 62, 0], to: [30, 73, 2], material: dark_steel }
+  - { shape: box, from: [0, 62, 28], to: [2, 73, 30], material: dark_steel }
+  - { shape: box, from: [28, 62, 28], to: [30, 73, 30], material: dark_steel }
+  - { shape: box, from: [-2, 73, -2], to: [32, 75, 32], material: corrugated_green } # the roof, over the walls all around
+  - { shape: box, from: [-1, 75, -1], to: [31, 80, 31], taper: [0.25, 0.25], material: corrugated_green }
+  - { shape: cylinder, axis: w, from: [22, 64, 30], to: [26, 68, 33], material: steel } # the searchlight at its south window
+  - { shape: cylinder, axis: w, from: [22.5, 64.5, 33], to: [25.5, 67.5, 33.6], material: lamp_glow }
+variants:
+  - { id: timber, name: Timber, materials: { dark_steel: dark_wood, corrugated_green: weathered_planks } }
+  - { id: rusted, name: Rusted steel, materials: { corrugated_green: rust_sheet } }

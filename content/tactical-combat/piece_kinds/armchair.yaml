@@ -1,0 +1,23 @@
+id: armchair
+type: PieceKind
+name: Armchair
+stands_on: tiles
+sight: open
+shelters: false
+parts: # its back stands along its north side; its wooden base stops a shot up to 5 Voxels, and the upholstery stops none
+  - { shape: box, from: [2, 0, 2], to: [3, 1, 3], material: dark_wood } # the four feet
+  - { shape: box, from: [12, 0, 2], to: [13, 1, 3], material: dark_wood }
+  - { shape: box, from: [2, 0, 12], to: [3, 1, 13], material: dark_wood }
+  - { shape: box, from: [12, 0, 12], to: [13, 1, 13], material: dark_wood }
+  - { shape: box, from: [1, 1, 1], to: [14, 5, 14], material: dark_wood } # the base
+  - { shape: box, from: [1, 5, 1], to: [14, 14, 4], material: sofa_blue } # the back
+  - { shape: box, from: [1, 5, 4], to: [3, 10, 14], material: sofa_blue } # the two arms
+  - { shape: box, from: [12, 5, 4], to: [14, 10, 14], material: sofa_blue }
+  - { shape: box, from: [1, 10, 4], to: [3, 11, 14], material: dark_wood } # the wooden rests on the arms
+  - { shape: box, from: [12, 10, 4], to: [14, 11, 14], material: dark_wood }
+  - { shape: box, from: [3, 5, 4], to: [12, 7, 14], material: sofa_blue_light } # the cushions of the seat and the back
+  - { shape: box, from: [3, 7, 4], to: [12, 13, 5], material: sofa_blue_light }
+variants:
+  - { id: red, name: Red, materials: { sofa_blue: sofa_red, sofa_blue_light: sofa_red_light } }
+  - { id: leather, name: Leather, materials: { sofa_blue: leather_brown, sofa_blue_light: leather_brown } }
+  - { id: green, name: Green, materials: { sofa_blue: cloth_green, sofa_blue_light: cloth_green } }

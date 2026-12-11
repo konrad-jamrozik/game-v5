@@ -1,0 +1,27 @@
+id: billboard
+type: PieceKind
+name: Billboard
+stands_on: tiles
+size: [3, 1]
+sight: blocked
+shelters: false
+parts: # a poster board on two steel legs, 22 Voxels up, so that a shot passes under it; its face is to the south, lit by two lamps
+  - { shape: box, from: [6.5, 0, 5.5], to: [11.5, 1.5, 10.5], material: concrete } # the footings of the legs
+  - { shape: box, from: [33.5, 0, 5.5], to: [38.5, 1.5, 10.5], material: concrete }
+  - { shape: box, from: [8, 1.5, 7], to: [10, 50, 9], material: dark_steel } # the legs, behind the board
+  - { shape: box, from: [35, 1.5, 7], to: [37, 50, 9], material: dark_steel }
+  - { shape: box, from: [1, 22, 9], to: [44, 52, 11], material: dark_steel } # the board
+  - { shape: box, from: [1.8, 22.8, 10.6], to: [43.2, 51.2, 11.6], material: white_panel } # the poster, of shapes in colour and no words
+  - { shape: cylinder, axis: w, from: [5, 29, 11.4], to: [17, 41, 11.9], material: pillar_box_red }
+  - { shape: box, from: [20, 26, 11.4], to: [40, 34, 11.9], material: prussian_blue }
+  - { shape: box, from: [20, 38, 11.4], to: [40, 42, 11.9], material: safety_yellow }
+  - { shape: box, from: [11.1, 52, 10], to: [11.9, 52.8, 15.8], material: dark_steel } # the lamps, on arms over the poster
+  - { shape: box, from: [10, 51.2, 13.5], to: [13, 52.2, 16], material: lamp_glow }
+  - { shape: box, from: [33.1, 52, 10], to: [33.9, 52.8, 15.8], material: dark_steel }
+  - { shape: box, from: [32, 51.2, 13.5], to: [35, 52.2, 16], material: lamp_glow }
+variants:
+  - {
+      id: other_poster,
+      name: Other poster,
+      materials: { pillar_box_red: safety_yellow, safety_yellow: pillar_box_red, prussian_blue: bottle_green },
+    }

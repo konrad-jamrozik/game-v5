@@ -1,0 +1,20 @@
+id: ivy_trellis
+type: PieceKind
+name: Ivy trellis
+stands_on: edge
+movement: blocked
+sight: blocked
+shelters: false
+parts: # a lattice of laths between two posts, overgrown with ivy that hides what is behind it; only the posts stop a shot
+  - { shape: box, from: [-1, 0, -1], to: [1, 28, 1], material: dark_wood } # a post at each end, with a pointed cap
+  - { shape: box, from: [-1, 28, -1], to: [1, 30, 1], taper: [0, 0], material: dark_wood }
+  - { shape: box, from: [14, 0, -1], to: [16, 28, 1], material: dark_wood }
+  - { shape: box, from: [14, 28, -1], to: [16, 30, 1], taper: [0, 0], material: dark_wood }
+  - { shape: box, from: [1, 1, -0.6], to: [14, 27, 0.4], material: trellis } # the lattice
+  - { shape: ellipsoid, from: [0.5, 0, -1], to: [9, 20, 1], material: hedge_leaves } # the ivy, thick low down and thinner at the top, where the lattice shows
+  - { shape: ellipsoid, from: [5, 1, -1], to: [14, 17, 1], material: hedge_leaves }
+  - { shape: ellipsoid, from: [0.8, 12, -1], to: [7.5, 28, 1], material: hedge_leaves }
+  - { shape: ellipsoid, from: [5.5, 10, -1], to: [12, 25, 1], material: leaves }
+  - { shape: ellipsoid, from: [9.5, 14, -1], to: [14, 22, 1], material: leaves }
+variants:
+  - { id: climbing_rose, name: Climbing rose, materials: { leaves: blossoms } }

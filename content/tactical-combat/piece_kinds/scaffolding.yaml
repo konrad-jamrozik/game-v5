@@ -1,0 +1,55 @@
+id: scaffolding
+type: PieceKind
+name: Scaffolding
+stands_on: tiles
+size: [3, 1]
+sight: open
+shelters: false
+parts: # a free-standing bay of tube scaffolding two lifts high, with a deck of boards at the top and a ladder up through it; a shot passes between its tubes below the deck
+  - { shape: box, from: [1, 0, 1], to: [4, 1, 14], material: weathered_planks } # the sole boards under its feet
+  - { shape: box, from: [21, 0, 1], to: [24, 1, 14], material: weathered_planks }
+  - { shape: box, from: [41, 0, 1], to: [44, 1, 14], material: weathered_planks }
+  - { shape: box, from: [2, 1, 2], to: [3, 45, 3], material: steel } # the six standards
+  - { shape: box, from: [2, 1, 12], to: [3, 45, 13], material: steel }
+  - { shape: box, from: [22, 1, 2], to: [23, 45, 3], material: steel }
+  - { shape: box, from: [22, 1, 12], to: [23, 45, 13], material: steel }
+  - { shape: box, from: [42, 1, 2], to: [43, 45, 3], material: steel }
+  - { shape: box, from: [42, 1, 12], to: [43, 45, 13], material: steel }
+  - { shape: box, from: [2, 15, 2], to: [43, 16, 3], material: steel } # the ledgers along both sides
+  - { shape: box, from: [2, 15, 12], to: [43, 16, 13], material: steel }
+  - { shape: box, from: [2, 29, 2], to: [43, 30, 3], material: steel }
+  - { shape: box, from: [2, 29, 12], to: [43, 30, 13], material: steel }
+  - { shape: box, from: [2, 29, 2], to: [3, 30, 13], material: steel } # the transoms under the deck
+  - { shape: box, from: [22, 29, 2], to: [23, 30, 13], material: steel }
+  - { shape: box, from: [42, 29, 2], to: [43, 30, 13], material: steel }
+  - { shape: box, from: [2, 30, 2], to: [43, 31, 5], material: light_wood } # the three boards of the deck, the middle one short of the ladder
+  - { shape: box, from: [2, 30, 6], to: [37, 31, 9], material: light_wood }
+  - { shape: box, from: [2, 30, 10], to: [43, 31, 13], material: light_wood }
+  - { shape: box, from: [2, 31, 2], to: [43, 33, 3], material: light_wood } # the toe boards round the deck
+  - { shape: box, from: [2, 31, 12], to: [43, 33, 13], material: light_wood }
+  - { shape: box, from: [2, 31, 3], to: [3, 33, 12], material: light_wood }
+  - { shape: box, from: [42, 31, 3], to: [43, 33, 12], material: light_wood }
+  - { shape: box, from: [2, 37, 2], to: [43, 38, 3], material: steel } # the guard rails round the deck
+  - { shape: box, from: [2, 37, 12], to: [43, 38, 13], material: steel }
+  - { shape: box, from: [2, 44, 2], to: [43, 45, 3], material: steel }
+  - { shape: box, from: [2, 44, 12], to: [43, 45, 13], material: steel }
+  - { shape: box, from: [2, 37, 3], to: [3, 38, 12], material: steel }
+  - { shape: box, from: [42, 37, 3], to: [43, 38, 12], material: steel }
+  - { shape: box, from: [2, 44, 3], to: [3, 45, 12], material: steel }
+  - { shape: box, from: [42, 44, 3], to: [43, 45, 12], material: steel }
+  - { shape: box, from: [37, 0, 7], to: [38, 38, 8], material: steel } # the ladder, up through the gap in the deck
+  - { shape: box, from: [41, 0, 7], to: [42, 38, 8], material: steel }
+  - { shape: box, from: [38, 4, 7], to: [41, 5, 8], material: steel }
+  - { shape: box, from: [38, 8, 7], to: [41, 9, 8], material: steel }
+  - { shape: box, from: [38, 12, 7], to: [41, 13, 8], material: steel }
+  - { shape: box, from: [38, 16, 7], to: [41, 17, 8], material: steel }
+  - { shape: box, from: [38, 20, 7], to: [41, 21, 8], material: steel }
+  - { shape: box, from: [38, 24, 7], to: [41, 25, 8], material: steel }
+  - { shape: box, from: [38, 28, 7], to: [41, 29, 8], material: steel }
+  - { shape: box, from: [38, 33, 7], to: [41, 34, 8], material: steel }
+  - { shape: box, from: [24, 0, 4], to: [36, 1, 11], material: light_wood } # spare boards and tubes on the ground
+  - { shape: box, from: [25, 1, 4], to: [35, 2, 11], material: light_wood }
+  - { shape: box, from: [23, 2, 6], to: [37, 3, 7], material: steel }
+  - { shape: box, from: [23, 2, 8], to: [37, 3, 9], material: steel }
+variants:
+  - { id: weathered, name: Weathered boards, materials: { light_wood: weathered_planks } }

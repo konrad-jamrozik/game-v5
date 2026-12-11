@@ -1,0 +1,31 @@
+id: shade_canopy
+type: PieceKind
+name: Shade canopy
+stands_on: tiles
+size: [3, 2]
+sight: open
+shelters: false
+parts: # a sheet of canvas over a frame on six poles, with a rug and cushions under it; nothing under it stops a shot
+  - { shape: cylinder, axis: y, from: [1.5, 0, 1.5], to: [3.3, 33, 3.3], material: dark_wood } # the four poles at its corners
+  - { shape: cylinder, axis: y, from: [41.7, 0, 1.5], to: [43.5, 33, 3.3], material: dark_wood }
+  - { shape: cylinder, axis: y, from: [1.5, 0, 26.7], to: [3.3, 33, 28.5], material: dark_wood }
+  - { shape: cylinder, axis: y, from: [41.7, 0, 26.7], to: [43.5, 33, 28.5], material: dark_wood }
+  - { shape: cylinder, axis: y, from: [1.5, 0, 14.1], to: [3.3, 36, 15.9], material: dark_wood } # the two poles that hold its ridge
+  - { shape: cylinder, axis: y, from: [41.7, 0, 14.1], to: [43.5, 36, 15.9], material: dark_wood }
+  - { shape: box, from: [1.2, 31.6, 1.6], to: [43.8, 33, 3.2], material: light_wood } # the frame, 2.1 metres up: all it has that stops a shot, with the poles
+  - { shape: box, from: [1.2, 31.6, 26.8], to: [43.8, 33, 28.4], material: light_wood }
+  - { shape: box, from: [1.6, 31.6, 3.2], to: [3.2, 33, 26.8], material: light_wood }
+  - { shape: box, from: [41.8, 31.6, 3.2], to: [43.4, 33, 26.8], material: light_wood }
+  - { shape: box, from: [0, 33, 0], to: [45, 37.5, 30], taper: [1, 0], material: canvas } # the canvas, with its ridge along its middle
+  - { shape: box, from: [0, 31, 0], to: [45, 33, 0.8], material: canvas } # its two hanging edges
+  - { shape: box, from: [0, 31, 29.2], to: [45, 33, 30], material: canvas }
+  - { shape: box, from: [5, 0, 5], to: [40, 1, 25], material: kilim } # a rug, cushions, and a tray table under it
+  - { shape: box, from: [6, 0, 5.4], to: [39, 3.6, 8.6], material: sofa_red }
+  - { shape: cylinder, axis: l, from: [6.5, 3.2, 5.6], to: [38.5, 6.4, 8.4], material: sofa_red_light }
+  - { shape: box, from: [5.4, 0, 9], to: [8.6, 3.6, 24], material: sofa_red }
+  - { shape: cylinder, axis: y, from: [20.5, 0, 15.5], to: [24.5, 3, 19.5], material: dark_wood }
+  - { shape: cylinder, axis: y, from: [18.5, 3, 13.5], to: [26.5, 4, 21.5], material: bronze }
+  - { shape: ellipsoid, from: [21.3, 3.8, 16.3], to: [23.7, 6.2, 18.7], material: bronze }
+variants:
+  - { id: striped, name: Striped, materials: { canvas: awning_red } }
+  - { id: green, name: Green, materials: { canvas: tarpaulin } }

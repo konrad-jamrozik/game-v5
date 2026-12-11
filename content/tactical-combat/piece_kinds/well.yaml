@@ -1,0 +1,47 @@
+id: well
+type: PieceKind
+name: Well
+stands_on: tiles
+size: [2, 2]
+sight: open
+shelters: true
+parts: # a round stone well with a windlass on two posts, from which a bucket hangs
+  - { shape: cylinder, axis: y, from: [7.5, 0, 7.5], to: [22.5, 2.5, 22.5], material: water } # the water down in it
+  - { shape: cylinder, axis: y, from: [21.4, 0, 11.8], to: [27.8, 7, 18.2], material: fieldstone } # its round wall: two courses of stones, 13 Voxels high
+  - { shape: cylinder, axis: y, from: [20.11, 0, 16.6], to: [26.51, 7, 23], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [16.6, 0, 20.11], to: [23, 7, 26.51], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [11.8, 0, 21.4], to: [18.2, 7, 27.8], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [7, 0, 20.11], to: [13.4, 7, 26.51], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [3.49, 0, 16.6], to: [9.89, 7, 23], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [2.2, 0, 11.8], to: [8.6, 7, 18.2], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [3.49, 0, 7], to: [9.89, 7, 13.4], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [7, 0, 3.49], to: [13.4, 7, 9.89], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [11.8, 0, 2.2], to: [18.2, 7, 8.6], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [16.6, 0, 3.49], to: [23, 7, 9.89], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [20.11, 0, 7], to: [26.51, 7, 13.4], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [21.07, 7, 14.28], to: [27.47, 13, 20.68], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [18.59, 7, 18.59], to: [24.99, 13, 24.99], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [14.28, 7, 21.07], to: [20.68, 13, 27.47], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [9.32, 7, 21.07], to: [15.72, 13, 27.47], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [5.01, 7, 18.59], to: [11.41, 13, 24.99], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [2.53, 7, 14.28], to: [8.93, 13, 20.68], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [2.53, 7, 9.32], to: [8.93, 13, 15.72], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [5.01, 7, 5.01], to: [11.41, 13, 11.41], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [9.32, 7, 2.53], to: [15.72, 13, 8.93], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [14.28, 7, 2.53], to: [20.68, 13, 8.93], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [18.59, 7, 5.01], to: [24.99, 13, 11.41], material: fieldstone }
+  - { shape: cylinder, axis: y, from: [21.07, 7, 9.32], to: [27.47, 13, 15.72], material: fieldstone }
+  - { shape: box, from: [0.6, 0, 14], to: [2.6, 32, 16], material: dark_wood } # the two posts and the beam on them
+  - { shape: box, from: [27.4, 0, 14], to: [29.4, 32, 16], material: dark_wood }
+  - { shape: box, from: [0.2, 32, 13.6], to: [29.8, 34, 16.4], material: dark_wood }
+  - { shape: cylinder, axis: l, from: [2.6, 23.5, 13.2], to: [27.4, 27, 16.8], material: light_wood } # the windlass, with the rope wound on it
+  - { shape: cylinder, axis: l, from: [11.5, 23.2, 12.9], to: [18.5, 27.3, 17.1], material: canvas }
+  - { shape: box, from: [29.4, 24.5, 14.6], to: [30.6, 26, 15.6], material: dark_steel } # its crank
+  - { shape: box, from: [30.6, 20.5, 14.6], to: [31.6, 26, 15.6], material: dark_steel }
+  - { shape: box, from: [14, 19, 14], to: [15, 23.5, 15], material: canvas } # the rope and the bucket on it
+  - { shape: cylinder, axis: y, from: [12.3, 13.4, 12.3], to: [16.7, 18, 16.7], material: dark_wood }
+  - { shape: cylinder, axis: y, from: [12.1, 16.6, 12.1], to: [16.9, 17.4, 16.9], material: dark_steel }
+  - { shape: box, from: [14, 18, 14], to: [15, 19, 15], material: dark_steel }
+variants:
+  - { id: sandstone, name: Sandstone, materials: { fieldstone: sandstone } }
+  - { id: adobe, name: Adobe, materials: { fieldstone: adobe } }

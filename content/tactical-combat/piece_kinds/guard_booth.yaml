@@ -1,0 +1,39 @@
+id: guard_booth
+type: PieceKind
+name: Guard booth
+stands_on: tiles
+size: [2, 2]
+sight: open
+shelters: true
+parts: # a steel booth with windows of bulletproof glass all around, which are seen through and stop a shot; its door is on its south side
+  - { shape: box, from: [1, 0, 1], to: [29, 1, 29], material: concrete } # the slab it stands on
+  - { shape: box, from: [2, 1, 2], to: [28, 14, 3], material: military_green } # the walls up to the windows
+  - { shape: box, from: [2, 1, 27], to: [28, 14, 28], material: military_green }
+  - { shape: box, from: [2, 1, 3], to: [3, 14, 27], material: military_green }
+  - { shape: box, from: [27, 1, 3], to: [28, 14, 27], material: military_green }
+  - { shape: box, from: [2, 14, 2], to: [28, 31, 3], material: bulletproof_glass } # the windows, up to 2 metres
+  - { shape: box, from: [2, 14, 27], to: [28, 31, 28], material: bulletproof_glass }
+  - { shape: box, from: [2, 14, 3], to: [3, 31, 27], material: bulletproof_glass }
+  - { shape: box, from: [27, 14, 3], to: [28, 31, 27], material: bulletproof_glass }
+  - { shape: box, from: [2, 1, 2], to: [4, 31, 4], material: dark_steel } # the posts at its corners and between its windows
+  - { shape: box, from: [26, 1, 2], to: [28, 31, 4], material: dark_steel }
+  - { shape: box, from: [2, 1, 26], to: [4, 31, 28], material: dark_steel }
+  - { shape: box, from: [26, 1, 26], to: [28, 31, 28], material: dark_steel }
+  - { shape: box, from: [14, 14, 2], to: [16, 31, 3], material: dark_steel }
+  - { shape: box, from: [2, 14, 14], to: [3, 31, 16], material: dark_steel }
+  - { shape: box, from: [27, 14, 14], to: [28, 31, 16], material: dark_steel }
+  - { shape: box, from: [2, 13, 27], to: [16, 14, 28], material: dark_steel } # the sill of the south window
+  - { shape: box, from: [16, 1, 27], to: [17, 31, 28], material: dark_steel } # the frame of the door
+  - { shape: box, from: [25, 1, 27], to: [26, 31, 28], material: dark_steel }
+  - { shape: box, from: [17, 30, 27], to: [25, 31, 28], material: dark_steel }
+  - { shape: box, from: [17, 1, 27], to: [25, 30, 28], material: door_grey } # the door
+  - { shape: box, from: [0, 31, 0], to: [30, 34, 30], material: military_green } # the roof, over the walls all around
+  - { shape: cylinder, axis: y, from: [13, 34, 13], to: [17, 37, 17], material: orange_plastic } # the beacon on the roof
+  - { shape: box, from: [4, 1, 4], to: [26, 10, 9], material: dark_wood } # the counter inside, along the north wall
+  - { shape: box, from: [10, 10, 5], to: [16, 15, 6], material: dark_steel } # a screen on the counter
+  - { shape: box, from: [10.5, 10.5, 6], to: [15.5, 14.5, 6.6], material: screen_glow }
+  - { shape: box, from: [28, 18, 7], to: [29, 25, 15], material: steel } # the air conditioner on the east wall
+  - { shape: cylinder, axis: l, from: [28, 19, 8], to: [29, 24, 13], material: dark_steel }
+variants:
+  - { id: white, name: White, materials: { military_green: enamel } }
+  - { id: concrete, name: Concrete, materials: { military_green: concrete } }

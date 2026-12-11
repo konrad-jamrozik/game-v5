@@ -14,3 +14,11 @@ variants:
   - { id: white_plaster, name: White plaster, materials: { red_brick: white_plaster } }
   - { id: cream_plaster, name: Cream plaster, materials: { red_brick: cream_plaster } }
   - { id: corrugated, name: Corrugated steel, materials: { red_brick: corrugated_blue } }
+  - { id: adobe, name: Adobe, materials: { red_brick: adobe } }
+  - { id: sandstone, name: Sandstone, materials: { red_brick: sandstone } }
+  - { id: fieldstone, name: Fieldstone, materials: { red_brick: fieldstone } }
+  - { id: planks, name: Weathered planks, materials: { red_brick: weathered_planks } }
+  - { id: barn_red, name: Barn red planks, materials: { red_brick: barn_red } }
+  - { id: concrete, name: Concrete, materials: { red_brick: concrete } }
+  - { id: green_corrugated, name: Green corrugated steel, materials: { red_brick: corrugated_green } }
+  - { id: rusted, name: Rusted steel, materials: { red_brick: rust_sheet } }

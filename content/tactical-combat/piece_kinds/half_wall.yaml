@@ -10,3 +10,6 @@ parts:
   - { shape: box, from: [-1, 12, -1], to: [16, 13, 1], material: cap_stone } # its top is 13 Voxels: a Kneeling Combatant kneels up to see over it
 variants:
   - { id: red_brick, name: Red brick, materials: { concrete: red_brick } }
+  - { id: adobe, name: Adobe, materials: { concrete: adobe, cap_stone: adobe } }
+  - { id: sandstone, name: Sandstone, materials: { concrete: sandstone, cap_stone: sandstone } }
+  - { id: fieldstone, name: Fieldstone, materials: { concrete: fieldstone, cap_stone: fieldstone } }

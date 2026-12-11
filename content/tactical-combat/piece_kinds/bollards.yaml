@@ -1,0 +1,22 @@
+id: bollards
+type: PieceKind
+name: Bollards
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: false
+parts: # three cast posts in a row from west to east, 13 Voxels high, each with a foot, a gilt band and a domed cap
+  - { shape: cylinder, axis: y, from: [3, 0, 5.5], to: [7, 1, 9.5], material: wrought_iron }
+  - { shape: cylinder, axis: y, from: [3.4, 0, 5.9], to: [6.6, 11, 9.1], material: wrought_iron }
+  - { shape: cylinder, axis: y, from: [3.1, 8, 5.6], to: [6.9, 9, 9.4], material: gilt }
+  - { shape: ellipsoid, from: [3.4, 9.5, 5.9], to: [6.6, 13, 9.1], material: wrought_iron }
+  - { shape: cylinder, axis: y, from: [13, 0, 5.5], to: [17, 1, 9.5], material: wrought_iron }
+  - { shape: cylinder, axis: y, from: [13.4, 0, 5.9], to: [16.6, 11, 9.1], material: wrought_iron }
+  - { shape: cylinder, axis: y, from: [13.1, 8, 5.6], to: [16.9, 9, 9.4], material: gilt }
+  - { shape: ellipsoid, from: [13.4, 9.5, 5.9], to: [16.6, 13, 9.1], material: wrought_iron }
+  - { shape: cylinder, axis: y, from: [23, 0, 5.5], to: [27, 1, 9.5], material: wrought_iron }
+  - { shape: cylinder, axis: y, from: [23.4, 0, 5.9], to: [26.6, 11, 9.1], material: wrought_iron }
+  - { shape: cylinder, axis: y, from: [23.1, 8, 5.6], to: [26.9, 9, 9.4], material: gilt }
+  - { shape: ellipsoid, from: [23.4, 9.5, 5.9], to: [26.6, 13, 9.1], material: wrought_iron }
+variants:
+  - { id: steel, name: Steel, materials: { wrought_iron: steel, gilt: dark_steel } }

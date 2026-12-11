@@ -1,0 +1,13 @@
+id: stone_wall
+type: PieceKind
+name: Stone wall
+stands_on: edge
+movement: blocked
+sight: open
+shelters: true
+parts: # a dry stone wall, laid without mortar
+  - { shape: box, from: [-1, 0, -1], to: [16, 12, 1], material: fieldstone }
+  - { shape: box, from: [3, 12, -1], to: [9, 13, 1], material: fieldstone } # where its top course was laid a Voxel higher
+variants:
+  - { id: granite, name: Granite, materials: { fieldstone: granite } }
+  - { id: sandstone, name: Sandstone, materials: { fieldstone: sandstone_rock } }

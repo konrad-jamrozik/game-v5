@@ -1,0 +1,201 @@
+id: desert
+type: Biome
+name: Desert
+parcels:
+  - { kind: building, weight: 5 }
+  - { kind: yard, weight: 3 }
+  - { kind: open_ground, weight: 2 }
+  - { kind: plaza, weight: 1 }
+road_width: 3
+roadside_width: 1
+ground:
+  - { site: road, material: packed_earth, weight: 1 }
+  - { site: roadside, material: sand, weight: 1 }
+  - { site: floor, material: packed_earth, weight: 2 }
+  - { site: floor, material: terracotta_paving, weight: 2 }
+  - { site: floor, material: red_carpet, weight: 1 }
+  - { site: yard, material: packed_earth, weight: 2 }
+  - { site: yard, material: sand, weight: 1 }
+  - { site: open_ground, material: sand, weight: 5 }
+  - { site: open_ground, material: dry_grass, weight: 1 }
+  - { site: open_ground, material: bare_rock, weight: 1 }
+  - { site: plaza, material: terracotta_paving, weight: 2 }
+  - { site: plaza, material: packed_earth, weight: 1 }
+walls:
+  - { variant: adobe, weight: 3 }
+  - { variant: sandstone, weight: 2 }
+  - { variant: white_plaster, weight: 1 }
+inner_walls:
+  - { variant: adobe, weight: 2 }
+  - { variant: white_plaster, weight: 1 }
+roofs:
+  - { shape: flat, material: roof_adobe, weight: 3 }
+  - { shape: flat, material: roof_gravel, weight: 1 }
+pieces:
+  - { site: road, kind: pickup, weight: 3 }
+  - { site: road, kind: van, weight: 1 }
+  - { site: road, kind: rubble, variant: standard, weight: 3 }
+  - { site: road, kind: burnt_car, weight: 3 }
+  - { site: road, kind: bastion, weight: 4 }
+  - { site: road, kind: bastion_line, weight: 3 }
+  - { site: road, kind: concertina_wire, weight: 3 }
+  - { site: road, kind: military_truck, weight: 2 }
+  - { site: road, kind: armoured_car, weight: 2 }
+  - { site: road, kind: tire_stack, weight: 3 }
+  - { site: road, kind: motorcycle, weight: 3 }
+  - { site: roadside, kind: barrels, weight: 2 }
+  - { site: roadside, kind: crate, weight: 1 }
+  - { site: roadside, kind: small_tree, weight: 1 }
+  - { site: roadside, kind: palm_tree, weight: 4 }
+  - { site: roadside, kind: desert_shrub, weight: 5 }
+  - { site: roadside, kind: rock, weight: 5 }
+  - { site: roadside, kind: market_stall, weight: 4 }
+  - { site: roadside, kind: burnt_car, weight: 3 }
+  - { site: roadside, kind: fuel_drums, variant: standard, weight: 3 }
+  - { site: roadside, kind: satellite_dish, variant: standard, weight: 2 }
+  - { site: roadside, kind: tire_stack, weight: 3 }
+  - { site: roadside, kind: telephone_pole, weight: 3 }
+  - { site: roadside, kind: motorcycle, weight: 3 }
+  - { site: roadside, kind: billboard, weight: 2 }
+  - { site: facade, kind: wall_with_window, weight: 1 }
+  - { site: facade, kind: ruined_wall, weight: 3 }
+  - { site: facade, kind: archway, weight: 2 }
+  - { site: facade, kind: wall_with_barred_window, weight: 3 }
+  - { site: facade, kind: wall_with_slit, weight: 2 }
+  - { site: entrance, kind: door, weight: 3 }
+  - { site: interior, kind: table, weight: 2 }
+  - { site: interior, kind: shelf, weight: 2 }
+  - { site: interior, kind: sofa, weight: 1 }
+  - { site: interior, kind: crate, weight: 1 }
+  - { site: interior, kind: bed, weight: 4 }
+  - { site: interior, kind: bunk_bed, weight: 2 }
+  - { site: interior, kind: wardrobe, weight: 3 }
+  - { site: interior, kind: bookshelf, weight: 3 }
+  - { site: interior, kind: kitchen_counter, weight: 4 }
+  - { site: interior, kind: fridge, weight: 3 }
+  - { site: interior, kind: stove, weight: 3 }
+  - { site: interior, kind: filing_cabinets, weight: 3 }
+  - { site: interior, kind: piano, weight: 1 }
+  - { site: interior, kind: bathtub, weight: 2 }
+  - { site: interior, kind: armchair, weight: 4 }
+  - { site: interior, kind: dining_table, weight: 3 }
+  - { site: interior, kind: reception_desk, weight: 2 }
+  - { site: interior, kind: pool_table, weight: 1 }
+  - { site: interior, kind: bar_counter, weight: 2 }
+  - { site: interior, kind: photocopier, weight: 2 }
+  - { site: interior, kind: tv_cabinet, weight: 3 }
+  - { site: interior, kind: lockers, weight: 2 }
+  - { site: interior, kind: workbench, weight: 3 }
+  - { site: interior, kind: crate_shelving, weight: 3 }
+  - { site: interior, kind: clothes_rack, weight: 2 }
+  - { site: interior, kind: pillar, variant: adobe, weight: 1 }
+  - { site: interior, kind: pillar, variant: sandstone, weight: 1 }
+  - { site: interior, kind: pillar, variant: white_plaster, weight: 1 }
+  - { site: interior, kind: security_counter, weight: 1 }
+  - { site: interior, kind: clay_pots, weight: 3 }
+  - { site: interior, kind: grain_sacks, weight: 3 }
+  - { site: interior, kind: ammo_crates, weight: 3 }
+  - { site: enclosure, kind: half_wall, weight: 3 }
+  - { site: enclosure, kind: fence, weight: 1 }
+  - { site: enclosure, kind: ruined_wall, variant: adobe, weight: 1 }
+  - { site: enclosure, kind: ruined_wall, variant: sandstone, weight: 1 }
+  - { site: enclosure, kind: ruined_wall, variant: white_plaster, weight: 1 }
+  - { site: enclosure, kind: palm_fence, weight: 3 }
+  - { site: enclosure, kind: barbed_wire, weight: 3 }
+  - { site: enclosure, kind: stone_wall, variant: sandstone, weight: 4 }
+  - { site: gate, kind: archway, variant: adobe, weight: 1 }
+  - { site: gate, kind: archway, variant: sandstone, weight: 1 }
+  - { site: gate, kind: archway, variant: white_plaster, weight: 1 }
+  - { site: gate, kind: doorway, weight: 1 }
+  - { site: yard, kind: barrels, weight: 2 }
+  - { site: yard, kind: crate, weight: 2 }
+  - { site: yard, kind: crate_stack, weight: 1 }
+  - { site: yard, kind: pickup, weight: 1 }
+  - { site: yard, kind: dining_table, weight: 3 }
+  - { site: yard, kind: workbench, weight: 3 }
+  - { site: yard, kind: crate_shelving, weight: 3 }
+  - { site: yard, kind: palm_tree, weight: 4 }
+  - { site: yard, kind: date_palms, weight: 3 }
+  - { site: yard, kind: prickly_pear, weight: 3 }
+  - { site: yard, kind: rubble, variant: standard, weight: 3 }
+  - { site: yard, kind: shade_canopy, weight: 2 }
+  - { site: yard, kind: clay_pots, weight: 3 }
+  - { site: yard, kind: well, variant: adobe, weight: 1 }
+  - { site: yard, kind: well, variant: sandstone, weight: 1 }
+  - { site: yard, kind: water_trough, variant: standard, weight: 2 }
+  - { site: yard, kind: desert_tent, weight: 2 }
+  - { site: yard, kind: grain_sacks, weight: 3 }
+  - { site: yard, kind: water_tower, variant: standard, weight: 1 }
+  - { site: yard, kind: burnt_car, weight: 3 }
+  - { site: yard, kind: fuel_drums, variant: standard, weight: 3 }
+  - { site: yard, kind: satellite_dish, variant: standard, weight: 2 }
+  - { site: yard, kind: bastion, weight: 4 }
+  - { site: yard, kind: bastion_line, weight: 3 }
+  - { site: yard, kind: concertina_wire, weight: 3 }
+  - { site: yard, kind: watchtower, variant: standard, weight: 1 }
+  - { site: yard, kind: generator, weight: 3 }
+  - { site: yard, kind: military_truck, weight: 2 }
+  - { site: yard, kind: armoured_car, weight: 2 }
+  - { site: yard, kind: military_tent, weight: 2 }
+  - { site: yard, kind: camo_net, weight: 2 }
+  - { site: yard, kind: ammo_crates, weight: 3 }
+  - { site: yard, kind: tire_stack, weight: 3 }
+  - { site: yard, kind: motorcycle, weight: 3 }
+  - { site: open_ground, kind: bush, weight: 3 }
+  - { site: open_ground, kind: small_tree, weight: 1 }
+  - { site: open_ground, kind: sandbags, weight: 1 }
+  - { site: open_ground, kind: palm_tree, weight: 4 }
+  - { site: open_ground, kind: date_palms, weight: 3 }
+  - { site: open_ground, kind: saguaro, weight: 3 }
+  - { site: open_ground, kind: prickly_pear, weight: 3 }
+  - { site: open_ground, kind: desert_shrub, weight: 5 }
+  - { site: open_ground, kind: rock, weight: 5 }
+  - { site: open_ground, kind: boulder, weight: 3 }
+  - { site: open_ground, kind: rock_outcrop, weight: 2 }
+  - { site: open_ground, kind: rubble, variant: standard, weight: 3 }
+  - { site: open_ground, kind: shade_canopy, weight: 2 }
+  - { site: open_ground, kind: well, variant: adobe, weight: 1 }
+  - { site: open_ground, kind: well, variant: sandstone, weight: 1 }
+  - { site: open_ground, kind: water_trough, variant: standard, weight: 2 }
+  - { site: open_ground, kind: desert_tent, weight: 2 }
+  - { site: open_ground, kind: water_tower, variant: standard, weight: 1 }
+  - { site: open_ground, kind: burnt_car, weight: 3 }
+  - { site: open_ground, kind: stone_column, weight: 2 }
+  - { site: open_ground, kind: broken_column, weight: 2 }
+  - { site: open_ground, kind: bastion, weight: 4 }
+  - { site: open_ground, kind: bastion_line, weight: 3 }
+  - { site: open_ground, kind: concertina_wire, weight: 3 }
+  - { site: open_ground, kind: watchtower, variant: standard, weight: 1 }
+  - { site: open_ground, kind: military_tent, weight: 2 }
+  - { site: open_ground, kind: camo_net, weight: 2 }
+  - { site: open_ground, kind: dead_tree, weight: 2 }
+  - { site: open_ground, kind: billboard, weight: 2 }
+  - { site: barricade, kind: half_wall, weight: 1 }
+  - { site: barricade, kind: ruined_wall, variant: adobe, weight: 1 }
+  - { site: barricade, kind: ruined_wall, variant: sandstone, weight: 1 }
+  - { site: barricade, kind: ruined_wall, variant: white_plaster, weight: 1 }
+  - { site: barricade, kind: concrete_divider, weight: 4 }
+  - { site: barricade, kind: sandbag_wall, weight: 4 }
+  - { site: barricade, kind: barbed_wire, weight: 3 }
+  - { site: barricade, kind: stone_wall, variant: sandstone, weight: 4 }
+  - { site: plaza, kind: small_tree, weight: 2 }
+  - { site: plaza, kind: bench, weight: 1 }
+  - { site: plaza, kind: potted_plant, weight: 1 }
+  - { site: plaza, kind: palm_tree, weight: 4 }
+  - { site: plaza, kind: rubble, variant: standard, weight: 3 }
+  - { site: plaza, kind: market_stall, weight: 4 }
+  - { site: plaza, kind: shade_canopy, weight: 2 }
+  - { site: plaza, kind: clay_pots, weight: 3 }
+  - { site: plaza, kind: well, variant: adobe, weight: 1 }
+  - { site: plaza, kind: well, variant: sandstone, weight: 1 }
+  - { site: plaza, kind: water_trough, variant: standard, weight: 2 }
+  - { site: plaza, kind: grain_sacks, weight: 3 }
+  - { site: plaza, kind: stone_column, weight: 2 }
+  - { site: plaza, kind: broken_column, weight: 2 }
+fill:
+  - { site: road, percent: 4 }
+  - { site: roadside, percent: 8 }
+  - { site: interior, percent: 14 }
+  - { site: yard, percent: 10 }
+  - { site: open_ground, percent: 6 }
+  - { site: plaza, percent: 6 }

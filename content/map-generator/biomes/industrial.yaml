@@ -1,0 +1,180 @@
+id: industrial
+type: Biome
+name: Industrial estate
+parcels:
+  - { kind: building, weight: 4 }
+  - { kind: yard, weight: 4 }
+  - { kind: open_ground, weight: 1 }
+road_width: 6
+roadside_width: 1
+ground:
+  - { site: road, material: asphalt, weight: 1 }
+  - { site: roadside, material: concrete_ground, weight: 1 }
+  - { site: floor, material: sealed_concrete, weight: 4 }
+  - { site: floor, material: floor_tiles, weight: 1 }
+  - { site: yard, material: concrete_ground, weight: 2 }
+  - { site: yard, material: gravel, weight: 2 }
+  - { site: yard, material: asphalt, weight: 1 }
+  - { site: open_ground, material: gravel, weight: 2 }
+  - { site: open_ground, material: dirt, weight: 2 }
+  - { site: open_ground, material: dry_grass, weight: 1 }
+  - { site: plaza, material: concrete_ground, weight: 1 }
+walls:
+  - { variant: concrete, weight: 3 }
+  - { variant: corrugated, weight: 2 }
+  - { variant: green_corrugated, weight: 2 }
+  - { variant: rusted, weight: 1 }
+inner_walls:
+  - { variant: concrete, weight: 2 }
+  - { variant: standard, weight: 1 }
+roofs:
+  - { shape: flat, material: roof_corrugated, weight: 2 }
+  - { shape: flat, material: roof_green_steel, weight: 1 }
+  - { shape: flat, material: roof_rust, weight: 1 }
+  - { shape: gable, material: roof_corrugated, weight: 1 }
+pieces:
+  - { site: road, kind: van, weight: 3 }
+  - { site: road, kind: pickup, weight: 2 }
+  - { site: road, kind: bus, weight: 1 }
+  - { site: road, kind: rubble, variant: concrete, weight: 3 }
+  - { site: road, kind: burnt_car, weight: 3 }
+  - { site: road, kind: bastion, weight: 4 }
+  - { site: road, kind: bastion_line, weight: 3 }
+  - { site: road, kind: concertina_wire, weight: 3 }
+  - { site: road, kind: military_truck, weight: 2 }
+  - { site: road, kind: armoured_car, weight: 2 }
+  - { site: road, kind: tire_stack, weight: 3 }
+  - { site: roadside, kind: lamp_post, weight: 3 }
+  - { site: roadside, kind: bin, weight: 1 }
+  - { site: roadside, kind: barrels, weight: 1 }
+  - { site: roadside, kind: burnt_car, weight: 3 }
+  - { site: roadside, kind: fuel_drums, variant: rusted, weight: 3 }
+  - { site: roadside, kind: satellite_dish, variant: rusted, weight: 2 }
+  - { site: roadside, kind: guard_booth, variant: concrete, weight: 2 }
+  - { site: roadside, kind: pallets, weight: 4 }
+  - { site: roadside, kind: cable_spool, weight: 3 }
+  - { site: roadside, kind: transformer, weight: 2 }
+  - { site: roadside, kind: floodlight_tower, weight: 2 }
+  - { site: roadside, kind: tire_stack, weight: 3 }
+  - { site: roadside, kind: scaffolding, weight: 2 }
+  - { site: roadside, kind: skip_container, variant: rusted, weight: 3 }
+  - { site: roadside, kind: telephone_pole, weight: 3 }
+  - { site: roadside, kind: bollards, weight: 4 }
+  - { site: roadside, kind: billboard, weight: 2 }
+  - { site: roadside, kind: vending_machine, weight: 2 }
+  - { site: roadside, kind: utility_cabinet, weight: 3 }
+  - { site: facade, kind: wall_with_window, weight: 1 }
+  - { site: facade, kind: wall_with_slit, weight: 2 }
+  - { site: facade, kind: wall_with_large_window, weight: 3 }
+  - { site: facade, kind: wall_with_high_window, weight: 2 }
+  - { site: entrance, kind: roller_door, weight: 3 }
+  - { site: entrance, kind: door, weight: 2 }
+  - { site: interior, kind: shelf, weight: 3 }
+  - { site: interior, kind: crate_stack, weight: 2 }
+  - { site: interior, kind: crate, weight: 2 }
+  - { site: interior, kind: barrels, weight: 2 }
+  - { site: interior, kind: desk, weight: 1 }
+  - { site: interior, kind: bed, weight: 4 }
+  - { site: interior, kind: bunk_bed, weight: 2 }
+  - { site: interior, kind: wardrobe, weight: 3 }
+  - { site: interior, kind: bookshelf, weight: 3 }
+  - { site: interior, kind: kitchen_counter, weight: 4 }
+  - { site: interior, kind: fridge, weight: 3 }
+  - { site: interior, kind: stove, weight: 3 }
+  - { site: interior, kind: filing_cabinets, weight: 3 }
+  - { site: interior, kind: armchair, weight: 4 }
+  - { site: interior, kind: dining_table, weight: 3 }
+  - { site: interior, kind: reception_desk, weight: 2 }
+  - { site: interior, kind: server_rack, weight: 2 }
+  - { site: interior, kind: bar_counter, weight: 2 }
+  - { site: interior, kind: photocopier, weight: 2 }
+  - { site: interior, kind: tv_cabinet, weight: 3 }
+  - { site: interior, kind: lockers, weight: 2 }
+  - { site: interior, kind: workbench, weight: 3 }
+  - { site: interior, kind: crate_shelving, weight: 3 }
+  - { site: interior, kind: pillar, variant: standard, weight: 2 }
+  - { site: interior, kind: security_counter, weight: 1 }
+  - { site: interior, kind: forklift, weight: 2 }
+  - { site: interior, kind: pallets, weight: 4 }
+  - { site: interior, kind: ammo_crates, weight: 3 }
+  - { site: interior, kind: vending_machine, weight: 2 }
+  - { site: enclosure, kind: fence, weight: 3 }
+  - { site: enclosure, kind: barbed_wire, weight: 3 }
+  - { site: enclosure, kind: screened_fence, weight: 3 }
+  - { site: enclosure, kind: interlocking_blocks, weight: 3 }
+  - { site: enclosure, kind: bund_wall, variant: standard, weight: 3 }
+  - { site: enclosure, kind: railing, weight: 3 }
+  - { site: gate, kind: doorway, weight: 1 }
+  - { site: gate, kind: steel_gate, weight: 3 }
+  - { site: gate, kind: steel_gateway, weight: 1 }
+  - { site: yard, kind: container, weight: 3 }
+  - { site: yard, kind: container_stack, weight: 1 }
+  - { site: yard, kind: crate_stack, weight: 2 }
+  - { site: yard, kind: barrels, weight: 2 }
+  - { site: yard, kind: dumpster, weight: 1 }
+  - { site: yard, kind: van, weight: 1 }
+  - { site: yard, kind: dining_table, weight: 3 }
+  - { site: yard, kind: workbench, weight: 3 }
+  - { site: yard, kind: crate_shelving, weight: 3 }
+  - { site: yard, kind: rubble, variant: concrete, weight: 3 }
+  - { site: yard, kind: water_tower, variant: rusted, weight: 1 }
+  - { site: yard, kind: burnt_car, weight: 3 }
+  - { site: yard, kind: fuel_drums, variant: rusted, weight: 3 }
+  - { site: yard, kind: satellite_dish, variant: rusted, weight: 2 }
+  - { site: yard, kind: bastion, weight: 4 }
+  - { site: yard, kind: bastion_line, weight: 3 }
+  - { site: yard, kind: concertina_wire, weight: 3 }
+  - { site: yard, kind: watchtower, variant: rusted, weight: 1 }
+  - { site: yard, kind: guard_booth, variant: concrete, weight: 2 }
+  - { site: yard, kind: forklift, weight: 2 }
+  - { site: yard, kind: pallets, weight: 4 }
+  - { site: yard, kind: gas_cylinders, weight: 2 }
+  - { site: yard, kind: storage_tank, variant: rusted, weight: 2 }
+  - { site: yard, kind: pipe_rack, weight: 2 }
+  - { site: yard, kind: cable_spool, weight: 3 }
+  - { site: yard, kind: generator, weight: 3 }
+  - { site: yard, kind: transformer, weight: 2 }
+  - { site: yard, kind: military_truck, weight: 2 }
+  - { site: yard, kind: armoured_car, weight: 2 }
+  - { site: yard, kind: military_tent, weight: 2 }
+  - { site: yard, kind: camo_net, weight: 2 }
+  - { site: yard, kind: ammo_crates, weight: 3 }
+  - { site: yard, kind: floodlight_tower, weight: 2 }
+  - { site: yard, kind: tire_stack, weight: 3 }
+  - { site: yard, kind: scaffolding, weight: 2 }
+  - { site: yard, kind: skip_container, variant: rusted, weight: 3 }
+  - { site: yard, kind: silo, weight: 1 }
+  - { site: yard, kind: feed_bin, weight: 1 }
+  - { site: yard, kind: utility_cabinet, weight: 3 }
+  - { site: open_ground, kind: bush, weight: 2 }
+  - { site: open_ground, kind: crate, weight: 1 }
+  - { site: open_ground, kind: barrels, weight: 1 }
+  - { site: open_ground, kind: rubble, variant: concrete, weight: 3 }
+  - { site: open_ground, kind: water_tower, variant: rusted, weight: 1 }
+  - { site: open_ground, kind: burnt_car, weight: 3 }
+  - { site: open_ground, kind: bastion, weight: 4 }
+  - { site: open_ground, kind: bastion_line, weight: 3 }
+  - { site: open_ground, kind: concertina_wire, weight: 3 }
+  - { site: open_ground, kind: watchtower, variant: rusted, weight: 1 }
+  - { site: open_ground, kind: military_tent, weight: 2 }
+  - { site: open_ground, kind: camo_net, weight: 2 }
+  - { site: open_ground, kind: billboard, weight: 2 }
+  - { site: barricade, kind: half_wall, weight: 1 }
+  - { site: barricade, kind: fence, weight: 1 }
+  - { site: barricade, kind: concrete_divider, weight: 4 }
+  - { site: barricade, kind: sandbag_wall, weight: 4 }
+  - { site: barricade, kind: barbed_wire, weight: 3 }
+  - { site: barricade, kind: interlocking_blocks, weight: 3 }
+  - { site: barricade, kind: bund_wall, variant: standard, weight: 3 }
+  - { site: barricade, kind: railing, weight: 3 }
+  - { site: plaza, kind: lamp_post, weight: 1 }
+  - { site: plaza, kind: rubble, variant: concrete, weight: 3 }
+  - { site: plaza, kind: bollards, weight: 4 }
+  - { site: plaza, kind: vending_machine, weight: 2 }
+fill:
+  - { site: road, percent: 5 }
+  - { site: roadside, percent: 6 }
+  - { site: interior, percent: 20 }
+  - { site: yard, percent: 14 }
+  - { site: open_ground, percent: 6 }
+  - { site: plaza, percent: 4 }

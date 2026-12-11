@@ -1,0 +1,28 @@
+id: street_planter_tree
+type: PieceKind
+name: Street tree
+stands_on: tiles
+sight: open
+shelters: false
+parts: # a young tree tied to a stake, in a square guard of iron posts with mesh between them, over a grate in the pavement
+  - { shape: box, from: [1, 0, 1], to: [14, 0.6, 14], material: wire_mesh } # the grate
+  - { shape: box, from: [2.1, 0.6, 2.1], to: [2.9, 15, 2.9], material: wrought_iron } # the guard: four posts, the mesh between them, and a rail round the top
+  - { shape: box, from: [12.1, 0.6, 2.1], to: [12.9, 15, 2.9], material: wrought_iron }
+  - { shape: box, from: [2.1, 0.6, 12.1], to: [2.9, 15, 12.9], material: wrought_iron }
+  - { shape: box, from: [12.1, 0.6, 12.1], to: [12.9, 15, 12.9], material: wrought_iron }
+  - { shape: box, from: [2.9, 0.6, 2.1], to: [12.1, 14.2, 2.9], material: wire_mesh }
+  - { shape: box, from: [2.9, 0.6, 12.1], to: [12.1, 14.2, 12.9], material: wire_mesh }
+  - { shape: box, from: [2.1, 0.6, 2.9], to: [2.9, 14.2, 12.1], material: wire_mesh }
+  - { shape: box, from: [12.1, 0.6, 2.9], to: [12.9, 14.2, 12.1], material: wire_mesh }
+  - { shape: box, from: [2.9, 14.2, 2.1], to: [12.1, 15, 2.9], material: wrought_iron }
+  - { shape: box, from: [2.9, 14.2, 12.1], to: [12.1, 15, 12.9], material: wrought_iron }
+  - { shape: box, from: [2.1, 14.2, 2.9], to: [2.9, 15, 12.1], material: wrought_iron }
+  - { shape: box, from: [12.1, 14.2, 2.9], to: [12.9, 15, 12.1], material: wrought_iron }
+  - { shape: ellipsoid, from: [0, 28, 0], to: [15, 48, 15], material: leaves } # the crown, which stops no shot
+  - { shape: ellipsoid, from: [7, 31, 6], to: [16, 43, 14.5], material: hedge_leaves }
+  - { shape: ellipsoid, from: [3, 40, 3.5], to: [12.5, 53, 12.5], material: leaves }
+  - { shape: cylinder, axis: y, from: [6.8, 0.6, 6.8], to: [8.2, 32, 8.2], material: bark } # the trunk, after the crown so that it stops a shot also within it, and the stake it is tied to
+  - { shape: box, from: [9.1, 0.6, 7.1], to: [9.9, 17, 7.9], material: light_wood }
+variants:
+  - { id: blossom, name: In blossom, materials: { leaves: blossoms } }
+  - { id: autumn, name: Autumn, materials: { leaves: dry_leaves, hedge_leaves: dry_leaves } }

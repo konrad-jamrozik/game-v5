@@ -1,0 +1,43 @@
+id: cafe_table
+type: PieceKind
+name: Cafe table
+stands_on: tiles
+size: [2, 2]
+sight: open
+shelters: false
+parts: # a round table with a chair on each side, under a parasol of cloth that stops no shot
+  - { shape: cylinder, axis: y, from: [12.5, 0, 12.5], to: [18.5, 0.8, 18.5], material: wrought_iron } # the table: its foot, its stem, and a marble top 11 Voxels up
+  - { shape: cylinder, axis: y, from: [14.4, 0.8, 14.4], to: [16.6, 10.2, 16.6], material: wrought_iron }
+  - { shape: cylinder, axis: y, from: [10, 10.2, 10], to: [21, 11, 21], material: marble }
+  - { shape: cylinder, axis: y, from: [-3.5, 28, -3.5], to: [34.5, 36, 34.5], taper: [0, 0], material: canvas } # the parasol, 28 Voxels up at its rim
+  - { shape: cylinder, axis: y, from: [15.1, 0.8, 15.1], to: [15.9, 36.6, 15.9], material: light_wood } # its pole, through the table, and the knob on it
+  - { shape: ellipsoid, from: [14.8, 36, 14.8], to: [16.2, 37.4, 16.2], material: light_wood }
+  # the chairs, each a seat, a back, and four legs, of which the two at the back hold the back
+  - { shape: box, from: [2.8, 6.4, 12.6], to: [8.8, 7.2, 18.4], material: light_wood } # west
+  - { shape: box, from: [3.1, 8, 13.6], to: [3.9, 13, 17.4], material: light_wood }
+  - { shape: box, from: [3.2, 0, 13.2], to: [3.8, 13, 13.6], material: wrought_iron }
+  - { shape: box, from: [3.2, 0, 17.4], to: [3.8, 13, 17.8], material: wrought_iron }
+  - { shape: box, from: [8.2, 0, 13.2], to: [8.8, 6.4, 13.6], material: wrought_iron }
+  - { shape: box, from: [8.2, 0, 17.4], to: [8.8, 6.4, 17.8], material: wrought_iron }
+  - { shape: box, from: [22.2, 6.4, 12.6], to: [28.2, 7.2, 18.4], material: light_wood } # east
+  - { shape: box, from: [27.1, 8, 13.6], to: [27.9, 13, 17.4], material: light_wood }
+  - { shape: box, from: [27.2, 0, 13.2], to: [27.8, 13, 13.6], material: wrought_iron }
+  - { shape: box, from: [27.2, 0, 17.4], to: [27.8, 13, 17.8], material: wrought_iron }
+  - { shape: box, from: [22.2, 0, 13.2], to: [22.8, 6.4, 13.6], material: wrought_iron }
+  - { shape: box, from: [22.2, 0, 17.4], to: [22.8, 6.4, 17.8], material: wrought_iron }
+  - { shape: box, from: [12.6, 6.4, 2.8], to: [18.4, 7.2, 8.8], material: light_wood } # north
+  - { shape: box, from: [13.6, 8, 3.1], to: [17.4, 13, 3.9], material: light_wood }
+  - { shape: box, from: [13.2, 0, 3.2], to: [13.6, 13, 3.8], material: wrought_iron }
+  - { shape: box, from: [17.4, 0, 3.2], to: [17.8, 13, 3.8], material: wrought_iron }
+  - { shape: box, from: [13.2, 0, 8.2], to: [13.6, 6.4, 8.8], material: wrought_iron }
+  - { shape: box, from: [17.4, 0, 8.2], to: [17.8, 6.4, 8.8], material: wrought_iron }
+  - { shape: box, from: [12.6, 6.4, 22.2], to: [18.4, 7.2, 28.2], material: light_wood } # south
+  - { shape: box, from: [13.6, 8, 27.1], to: [17.4, 13, 27.9], material: light_wood }
+  - { shape: box, from: [13.2, 0, 27.2], to: [13.6, 13, 27.8], material: wrought_iron }
+  - { shape: box, from: [17.4, 0, 27.2], to: [17.8, 13, 27.8], material: wrought_iron }
+  - { shape: box, from: [13.2, 0, 22.2], to: [13.6, 6.4, 22.8], material: wrought_iron }
+  - { shape: box, from: [17.4, 0, 22.2], to: [17.8, 6.4, 22.8], material: wrought_iron }
+variants:
+  - { id: red, name: Red parasol, materials: { canvas: awning_red } }
+  - { id: blue, name: Blue parasol, materials: { canvas: awning_blue } }
+  - { id: green, name: Green parasol, materials: { canvas: awning_green } }

@@ -1,0 +1,16 @@
+id: boulder
+type: PieceKind
+name: Boulder
+stands_on: tiles
+size: [2, 2]
+sight: blocked
+shelters: true
+parts: # a rounded boulder: over most of it as high as a Kneeling body, and up to 27 Voxels at its crest
+  - { shape: cylinder, axis: y, from: [2, 0, 2.5], to: [28, 19, 27.5], taper: [0.68, 0.68], material: sandstone_rock } # its broad foot
+  - { shape: ellipsoid, from: [1.5, 0, 2], to: [24.5, 27, 25], material: sandstone_rock }
+  - { shape: ellipsoid, from: [8, 0, 7], to: [29, 22, 28.5], material: sandstone_rock }
+  - { shape: ellipsoid, from: [2.5, 0, 12], to: [20, 17, 29], material: sandstone_rock }
+  - { shape: box, from: [6, 16, 6], to: [21, 26, 19], taper: [0.55, 0.6], material: sandstone_rock } # a flat face at its crest
+  - { shape: ellipsoid, from: [24.5, 0, 1.5], to: [29, 4.5, 6.5], material: sandstone_rock } # a stone broken from it
+variants:
+  - { id: granite, name: Granite, materials: { sandstone_rock: granite } }

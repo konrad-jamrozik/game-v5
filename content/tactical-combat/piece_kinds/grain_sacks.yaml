@@ -1,0 +1,29 @@
+id: grain_sacks
+type: PieceKind
+name: Grain sacks
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # full sacks stacked three high in the middle: 13 Voxels there, and lower toward its ends
+  - { shape: box, from: [2.2, 0, 1.7], to: [13.8, 3.8, 7.1], material: sandbag } # the four sacks at the bottom
+  - { shape: ellipsoid, from: [1.5, 0, 1], to: [14.5, 4.8, 7.8], material: sandbag }
+  - { shape: box, from: [16.2, 0, 1.7], to: [27.8, 3.8, 7.1], material: woven_sack }
+  - { shape: ellipsoid, from: [15.5, 0, 1], to: [28.5, 4.8, 7.8], material: woven_sack }
+  - { shape: box, from: [2.2, 0, 7.9], to: [13.8, 3.8, 13.3], material: woven_sack }
+  - { shape: ellipsoid, from: [1.5, 0, 7.2], to: [14.5, 4.8, 14], material: woven_sack }
+  - { shape: box, from: [16.2, 0, 7.9], to: [27.8, 3.8, 13.3], material: sandbag }
+  - { shape: ellipsoid, from: [15.5, 0, 7.2], to: [28.5, 4.8, 14], material: sandbag }
+  - { shape: box, from: [3.7, 4, 1.9], to: [10.8, 7.8, 13.1], material: woven_sack } # three across them
+  - { shape: ellipsoid, from: [3, 4, 1.2], to: [11.5, 8.8, 13.8], material: woven_sack }
+  - { shape: box, from: [11.7, 4, 1.9], to: [18.8, 7.8, 13.1], material: sandbag }
+  - { shape: ellipsoid, from: [11, 4, 1.2], to: [19.5, 8.8, 13.8], material: sandbag }
+  - { shape: box, from: [19.7, 4, 1.9], to: [26.8, 7.8, 13.1], material: woven_sack }
+  - { shape: ellipsoid, from: [19, 4, 1.2], to: [27.5, 8.8, 13.8], material: woven_sack }
+  - { shape: box, from: [7.7, 8, 3.2], to: [18.8, 11.8, 8.3], material: sandbag } # two on top
+  - { shape: ellipsoid, from: [7, 8, 2.5], to: [19.5, 12.8, 9], material: sandbag }
+  - { shape: box, from: [12.7, 8, 8.2], to: [23.8, 11.8, 12.8], material: woven_sack }
+  - { shape: ellipsoid, from: [12, 8, 7.5], to: [24.5, 12.8, 13.5], material: woven_sack }
+variants:
+  - { id: burlap, name: Burlap, materials: { woven_sack: sandbag } }
+  - { id: white, name: White, materials: { sandbag: woven_sack } }

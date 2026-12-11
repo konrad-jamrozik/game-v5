@@ -1,0 +1,45 @@
+id: gas_cylinders
+type: PieceKind
+name: Gas cylinders
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: false
+parts: # two rows of upright cylinders in a steel rack, each painted on its shoulder in the colour of its gas; a shot passes in the gaps between them
+  - { shape: box, from: [1, 0, 1], to: [29, 1, 14], material: steel } # the floor of the rack
+  - { shape: box, from: [1, 1, 1], to: [2, 25, 2], material: dark_steel } # its four posts
+  - { shape: box, from: [28, 1, 1], to: [29, 25, 2], material: dark_steel }
+  - { shape: box, from: [1, 1, 13], to: [2, 25, 14], material: dark_steel }
+  - { shape: box, from: [28, 1, 13], to: [29, 25, 14], material: dark_steel }
+  - { shape: box, from: [1, 12, 1], to: [29, 13, 2], material: dark_steel } # the rails that hold the cylinders upright
+  - { shape: box, from: [1, 12, 13], to: [29, 13, 14], material: dark_steel }
+  - { shape: box, from: [1, 24, 1], to: [29, 25, 2], material: dark_steel }
+  - { shape: box, from: [1, 24, 13], to: [29, 25, 14], material: dark_steel }
+  - { shape: box, from: [1, 12, 2], to: [2, 13, 13], material: dark_steel }
+  - { shape: box, from: [28, 12, 2], to: [29, 13, 13], material: dark_steel }
+  - { shape: box, from: [1, 24, 2], to: [2, 25, 13], material: dark_steel }
+  - { shape: box, from: [28, 24, 2], to: [29, 25, 13], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [4, 1, 2], to: [8, 21, 6], material: dark_steel } # the north row: a body, a rounded shoulder, and a valve under a cap
+  - { shape: ellipsoid, from: [4, 17, 2], to: [8, 23, 6], material: enamel }
+  - { shape: box, from: [5, 22, 3], to: [7, 25, 5], material: steel }
+  - { shape: cylinder, axis: y, from: [10, 1, 2], to: [14, 21, 6], material: dark_steel }
+  - { shape: ellipsoid, from: [10, 17, 2], to: [14, 23, 6], material: enamel }
+  - { shape: box, from: [11, 22, 3], to: [13, 25, 5], material: steel }
+  - { shape: cylinder, axis: y, from: [16, 1, 2], to: [20, 21, 6], material: barrel_red }
+  - { shape: ellipsoid, from: [16, 17, 2], to: [20, 23, 6], material: barrel_red }
+  - { shape: box, from: [17, 22, 3], to: [19, 25, 5], material: steel }
+  - { shape: cylinder, axis: y, from: [22, 1, 2], to: [26, 21, 6], material: steel }
+  - { shape: ellipsoid, from: [22, 17, 2], to: [26, 23, 6], material: military_green }
+  - { shape: box, from: [23, 22, 3], to: [25, 25, 5], material: steel }
+  - { shape: cylinder, axis: y, from: [4, 1, 9], to: [8, 21, 13], material: barrel_blue } # the south row
+  - { shape: ellipsoid, from: [4, 17, 9], to: [8, 23, 13], material: barrel_blue }
+  - { shape: box, from: [5, 22, 10], to: [7, 25, 12], material: steel }
+  - { shape: cylinder, axis: y, from: [10, 1, 9], to: [14, 21, 13], material: steel }
+  - { shape: ellipsoid, from: [10, 17, 9], to: [14, 23, 13], material: military_green }
+  - { shape: box, from: [11, 22, 10], to: [13, 25, 12], material: steel }
+  - { shape: cylinder, axis: y, from: [16, 1, 9], to: [20, 21, 13], material: dark_steel }
+  - { shape: ellipsoid, from: [16, 17, 9], to: [20, 23, 13], material: enamel }
+  - { shape: box, from: [17, 22, 10], to: [19, 25, 12], material: steel }
+  - { shape: cylinder, axis: y, from: [22, 1, 9], to: [26, 21, 13], material: barrel_red }
+  - { shape: ellipsoid, from: [22, 17, 9], to: [26, 23, 13], material: barrel_red }
+  - { shape: box, from: [23, 22, 10], to: [25, 25, 12], material: steel }

@@ -1,0 +1,23 @@
+id: rubble
+type: PieceKind
+name: Rubble
+stands_on: tiles
+size: [2, 2]
+sight: open
+shelters: true
+parts: # a heap of broken masonry, low at its rim and up to a Half-wall high at a chunk of wall
+  - { shape: box, from: [2, 0, 2], to: [28, 4.5, 28], taper: [0.8, 0.78], material: adobe } # the heap
+  - { shape: box, from: [5, 3.5, 5], to: [22, 7.5, 21], taper: [0.65, 0.7], material: adobe }
+  - { shape: box, from: [4, 2, 4], to: [12.5, 11, 11], material: adobe } # a block of wall
+  - { shape: box, from: [13, 3, 12.5], to: [24.5, 13.5, 16.5], taper: [0.55, 0.9], material: adobe } # a chunk of wall standing on its edge
+  - { shape: box, from: [18, 0, 3], to: [26.5, 6.5, 9.5], material: sandstone } # cut stones
+  - { shape: box, from: [20.5, 1.5, 19.5], to: [27, 8.5, 26.5], material: sandstone }
+  - { shape: box, from: [8, 3, 17], to: [13.5, 8, 22.5], material: sandstone }
+  - { shape: box, from: [2.5, 0, 21], to: [8, 4.5, 27.5], material: sandstone }
+  - { shape: ellipsoid, from: [22, 0, 10.5], to: [27, 3.5, 15], material: sandstone }
+  - { shape: box, from: [3, 4.2, 23], to: [12.5, 6.2, 25], material: dark_wood } # a broken beam
+  - { shape: box, from: [12, 3, 23], to: [21, 5, 25], material: dark_wood }
+variants:
+  - { id: stone, name: Stone, materials: { adobe: sandstone, sandstone: fieldstone } }
+  - { id: brick, name: Brick, materials: { adobe: red_brick, sandstone: concrete } }
+  - { id: concrete, name: Concrete, materials: { adobe: concrete, sandstone: cap_stone } }

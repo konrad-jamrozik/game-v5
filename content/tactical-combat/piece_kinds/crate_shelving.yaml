@@ -1,0 +1,38 @@
+id: crate_shelving
+type: PieceKind
+name: Crate shelving
+stands_on: tiles
+size: [3, 1]
+sight: open
+shelters: false
+parts: # pallet racking of two bays between three frames, with its beams at 14 and at 26 Voxels; a shot passes between the crates, and through the loads wrapped in tarpaulin
+  - { shape: box, from: [4, 0, 2], to: [20, 1, 13], material: weathered_planks } # the pallets
+  - { shape: box, from: [4, 14, 2], to: [20, 15, 13], material: weathered_planks }
+  - { shape: box, from: [4, 26, 2], to: [20, 27, 13], material: weathered_planks }
+  - { shape: box, from: [24, 0, 2], to: [40, 1, 13], material: weathered_planks }
+  - { shape: box, from: [24, 14, 2], to: [40, 15, 13], material: weathered_planks }
+  - { shape: box, from: [5, 1, 3], to: [11, 9, 12], material: crate_wood } # what they hold in the west bay
+  - { shape: box, from: [12, 1, 3], to: [19, 6, 12], material: crate_wood }
+  - { shape: box, from: [5, 15, 3], to: [19, 22, 12], material: tarpaulin }
+  - { shape: box, from: [6, 27, 4], to: [14, 33, 11], material: crate_wood }
+  - { shape: box, from: [25, 1, 3], to: [39, 10, 12], material: tarpaulin } # and in the east bay
+  - { shape: box, from: [25, 15, 3], to: [31, 22, 12], material: crate_wood }
+  - { shape: box, from: [33, 15, 4], to: [39, 20, 11], material: crate_wood }
+  - { shape: box, from: [3, 12, 1], to: [41, 14, 3], material: safety_yellow } # the beams
+  - { shape: box, from: [3, 12, 12], to: [41, 14, 14], material: safety_yellow }
+  - { shape: box, from: [3, 24, 1], to: [41, 26, 3], material: safety_yellow }
+  - { shape: box, from: [3, 24, 12], to: [41, 26, 14], material: safety_yellow }
+  - { shape: box, from: [1, 7, 3], to: [3, 8, 12], material: steel_blue } # the braces of the three frames
+  - { shape: box, from: [1, 20, 3], to: [3, 21, 12], material: steel_blue }
+  - { shape: box, from: [21, 7, 3], to: [23, 8, 12], material: steel_blue }
+  - { shape: box, from: [21, 20, 3], to: [23, 21, 12], material: steel_blue }
+  - { shape: box, from: [41, 7, 3], to: [43, 8, 12], material: steel_blue }
+  - { shape: box, from: [41, 20, 3], to: [43, 21, 12], material: steel_blue }
+  - { shape: box, from: [1, 0, 1], to: [3, 36, 3], material: steel_blue } # their posts, 36 Voxels high
+  - { shape: box, from: [1, 0, 12], to: [3, 36, 14], material: steel_blue }
+  - { shape: box, from: [21, 0, 1], to: [23, 36, 3], material: steel_blue }
+  - { shape: box, from: [21, 0, 12], to: [23, 36, 14], material: steel_blue }
+  - { shape: box, from: [41, 0, 1], to: [43, 36, 3], material: steel_blue }
+  - { shape: box, from: [41, 0, 12], to: [43, 36, 14], material: steel_blue }
+variants:
+  - { id: grey, name: Grey, materials: { steel_blue: dark_steel, safety_yellow: steel } }
