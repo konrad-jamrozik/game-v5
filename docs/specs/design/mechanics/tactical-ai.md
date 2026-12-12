@@ -114,7 +114,7 @@ A Stance is the command a Combatant has, and its Task is what it does right now 
 
 Each Combatant also has one Task, by the first of these that holds:
 
-1. **Falling back:** its Stance is Fall back, or no Set Stance input gave it its Stance, its [current health](agents-spec.md#combatant-attributes) is at most `fall_back_health_fraction` × its [effective max health](agents-spec.md#combatant-attributes), and another Combatant of its side that is Able to fight has a current health above that share of its own effective max health. So a wounded Combatant draws back by itself while others of its side fight on, the last Combatants of a side fight on however wounded they are, and a Stance that was set keeps it in the fight. E.g., when the two Agents left Able to fight are both at a fifth of their effective max health, both have the Task their Stance of Advance gives them rather than Falling back, so that a fight in which every Combatant left on both sides is wounded does not stand still with each side back in its Starting area.
+1. **Falling back:** its Stance is Fall back, or no Set Stance input gave it its Stance, its [current health](agents-spec.md#combatant-attributes) is at most `fall_back_health_fraction` × its [`health`](attributes.md#the-twelve-attributes), and another Combatant of its side that is Able to fight has a current health above that share of its own `health`. So a wounded Combatant draws back by itself while others of its side fight on, the last Combatants of a side fight on however wounded they are, and a Stance that was set keeps it in the fight. E.g., when the two Agents left Able to fight are both at a fifth of their `health`, both have the Task their Stance of Advance gives them rather than Falling back, so that a fight in which every Combatant left on both sides is wounded does not stand still with each side back in its Starting area.
 2. **Holding:** its Stance is Hold position.
 3. **Flanking:** its side has a Flank Tile, and its Stance is Flank, or its Stance is Advance and its Fire team is a Flanking Fire team.
 4. **Bounding:** its side is in [Bounding overwatch](#bounding-overwatch) and has no Flanking Fire teams, and its Fire team is among those that make the Bound, or it has nothing to overwatch: no opponent stands at a distance of at most `bounding_overwatch_distance` from it, whether or not it sees it, or the [Field of fire](#field-of-fire) of the Tile it stands on is below `shelter_field_of_fire`.
@@ -348,10 +348,10 @@ E.g., a Tile on which one opponent that sees one of the others has a Damage rate
 How much a Combatant minds what it would take is what makes it bold or careful, and it minds more the less health it has left and the more [Suppression](tactical-strain.md#the-nerve) presses on it. Caution × Exposure, the term that the Tile score takes off, is the Risk of the Candidate Tile:
 
 ```text
-Caution = Round down to hundredths(caution × (1 + wounded_caution × (1 − current health / effective max health)) × (1 + suppressed_caution × Suppression / 100) × Task factor)
+Caution = Round down to hundredths(caution × (1 + wounded_caution × (1 − current health / health)) × (1 + suppressed_caution × Suppression / 100) × Task factor)
 ```
 
-The Task factor is the one that the [Task](#stance-and-task) of the Combatant has. E.g., with a `caution` of 1, a `wounded_caution` of 1.5, a `suppressed_caution` of 1, and a Task factor of 0.7, a Combatant with a current health of 24, an effective max health of 30, and no Suppression has a Caution of Round down to hundredths(1 × 1.3 × 1 × 0.7) = 0.91, and with a Suppression of 40 one of 1.27.
+The Task factor is the one that the [Task](#stance-and-task) of the Combatant has. E.g., with a `caution` of 1, a `wounded_caution` of 1.5, a `suppressed_caution` of 1, and a Task factor of 0.7, a Combatant with a current health of 24, a `health` of 30, and no Suppression has a Caution of Round down to hundredths(1 × 1.3 × 1 × 0.7) = 0.91, and with a Suppression of 40 one of 1.27.
 
 ## Travel
 
@@ -468,7 +468,7 @@ E.g., with a `cautious_reach` of 2, an Overwatching Combatant with no opponent i
 
 # Retreat of the Agents' side
 
-Agents that are losing leave the fight by themselves, on the terms on which they leave a [Combat](domain-model.md#combat). While the Tactical AI of the Agents' side is on, it starts the [retreat of the Agents' side](tactical-combat.md#end-of-a-tactical-combat), as a Start retreat input does, after the first Tick after which the [Retreated check](combat.md#combat-end-checks) of a Combat holds for the [Combat rating](combat.md#combatant-condition-in-a-combat) of the Agents' side as it then stands and that of the opponents it knows of, with the Combat rating that the Agents' side had at Begin as its starting Combat rating. After a Cancel retreat input the Tactical AI starts no retreat for the rest of the Tactical combat.
+Agents that are losing leave the fight by themselves, on the terms on which they leave a [Combat](domain-model.md#combat). While the Tactical AI of the Agents' side is on, it starts the [retreat of the Agents' side](tactical-combat.md#end-of-a-tactical-combat), as a Start retreat input does, after the first Tick after which the [Retreated check](combat.md#combat-end-checks) of a Combat holds for the [Combat rating](combat.md#combatant-condition-in-a-combat) of the Agents' side as it then stands and that of the opponents it knows of, with the Combat rating that the Agents' side had at Begin as its starting Combat rating. In these Combat ratings the [effective skill](agents-spec.md#combatant-attributes) of a Combatant is Round down(its `shooting_accuracy` × its current health / its `health`), and its [effective max health](agents-spec.md#combatant-attributes) is its `health`. After a Cancel retreat input the Tactical AI starts no retreat for the rest of the Tactical combat.
 
 # TacticalAiParameters
 
@@ -499,7 +499,7 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 | `combatants_per_explosive_token` | How many Combatants of a side give it one Explosive token at Begin, beyond the fewest: a whole number of at least 1. | [Explosive tokens](#explosive-tokens) |
 | `explosive_token_time` | The time from the Release of an Explosive to when its Explosive token comes back, at least 0. | [Explosive tokens](#explosive-tokens) |
 | `commitment_margin` | By how much the Tile score of another Candidate Tile must exceed that of the present Tile, at least 0. | [Tactical order of a decision](#tactical-order-of-a-decision) |
-| `fall_back_health_fraction` | The share of its effective max health at or below which a Combatant whose Stance no Set Stance input gave is Falling back while another Combatant of its side is above that share, from 0 to 1. | [Stance and Task](#stance-and-task) |
+| `fall_back_health_fraction` | The share of its `health` at or below which a Combatant whose Stance no Set Stance input gave is Falling back while another Combatant of its side is above that share, from 0 to 1. | [Stance and Task](#stance-and-task) |
 | `caution` | The Caution of a Combatant at full health whose Task factor is 1, at least 0. | [Caution](#caution) |
 | `wounded_caution` | How much greater Caution is at no health than at full health, as a share of it, at least 0. | [Caution](#caution) |
 | `suppressed_caution` | How much greater Caution is at a Suppression of 100 than at none, as a share of it, at least 0. | [Caution](#caution) |
@@ -551,6 +551,7 @@ A Tactical AI that decides by other numbers is tried before they become content,
 - TODO (later): A Stance that engages from long range.
 - TODO (later): A Stance with which a Combatant waits unseen and holds its fire until an opponent is near.
 - TODO (later): How well a Combatant decides, as a value of the Combatant.
+- TODO (later): A measure of how strong a side is that counts every [Attribute](attributes.md#glossary), in place of the Combat rating by which the Agents' side retreats, e.g. so that a side made for hand to hand is not taken for a weak one.
 - TODO (later): A Fire team that goes to look at a Contact while the rest of its side covers it, and a Combatant that goes round an opponent to strike it from behind.
 - TODO (later): The least Hit chance at which a decision gives the Shoot. A decision gives it at any Hit chance, e.g. at one under 1%.
 - TODO (later): A Combatant that gets away from an Explosive under way, one that breaks a Piece to open a way or a Line of fire, and one that sets an Explosive.

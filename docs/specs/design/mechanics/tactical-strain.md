@@ -74,7 +74,7 @@ E.g., with a `sprint_energy` of 2, an `energy_recovery` of 0.16, and a `step_tim
 
 What a fight takes out of a Combatant does not come back before it ends. In a [Tactical combat](tactical-combat.md#combat-map) the [exhaustion](agents-spec.md#combatant-attributes) of a Combatant is a [Decimal quantity](../foundation/numbers.md#glossary) that starts at the one it was supplied with. It rises by `exertion_exhaustion` for each point of Energy taken from the Combatant, [Round down](../foundation/numbers.md#glossary) to hundredths, and by `fight_exhaustion` in each Time Unit.
 
-Exhaustion weakens two things directly, its Energy recovery and its Maximum Morale. Besides that it counts, [Round up](../foundation/numbers.md#glossary), in the [Incapacitation condition](combat.md#combatant-condition-in-a-combat), by which a Combatant may drop from it.
+Exhaustion weakens two things directly, the Energy recovery and the Maximum Morale of the Combatant, and it makes no shot and no [Blow](tactical-combat.md#shots) worse. A Combatant whose exhaustion comes to be at least `collapse_exhaustion` drops from it, i.e. it is [Incapacitated](tactical-combat.md#combatants-out-of-the-fight).
 
 # Suppression
 
@@ -118,7 +118,7 @@ It is Round down to hundredths, and Morale above it falls to it. These events ch
 | A Combatant ceases to be Able to fight. | The others of its side | − `fall_morale`, shared, at most `fall_morale_most` |
 | A [Spotted](tactical-combat.md#position-and-sight) Combatant ceases to be Able to fight. | Its opponents | + `win_morale`, shared, at most `win_morale_most` |
 | A Combatant is Spotted for the first time. | Its opponents | − its `terror` |
-| A Combatant loses health. | That Combatant | − `wound_morale` × [Health removed](combat.md#combat-rounds-and-results) / its [effective max health](agents-spec.md#combatant-attributes) |
+| A Combatant loses health. | That Combatant | − `wound_morale` × [Health removed](combat.md#combat-rounds-and-results) / its `health` |
 
 A loss is divided by the Attribute factor of the `willpower` of the Combatant that has it. Each change is Round down to hundredths. Those of one Tick are added up first, and Morale then stays from 0 to the Maximum Morale.
 
@@ -149,7 +149,7 @@ A Combatant can be put out of the fight without being wounded. Two things add to
 - **Blast:** one of an Explosive with a `stun` adds Round down(`stun` × (1 − distance / `blast_radius`) × [Voxels](tactical-combat.md#combat-map) reached / Voxels of its body), where the distance and the Voxels reached are those of its [harm](tactical-combat.md#blast), whatever armor the Combatant has.
 - **Blow:** one that hits adds `blow_stun`.
 
-Stun falls by `stun_fade` in each Time Unit, down to 0. A Combatant is [Unconscious](tactical-combat.md#state-of-a-combatant) from the Tick that leaves it alive with a Stun of at least its [current health](agents-spec.md#combatant-attributes). It comes to once its Stun is at most `waking_share` × its current health, no other Combatant stands on its Tile or is making a Step to it, and it does not meet the Incapacitation condition.
+Stun falls by `stun_fade` in each Time Unit, down to 0. A Combatant is [Unconscious](tactical-combat.md#state-of-a-combatant) from the Tick that leaves it alive with a Stun of at least its [current health](agents-spec.md#combatant-attributes). It comes to once its Stun is at most `waking_share` × its current health, no other Combatant stands on its Tile or is making a Step to it, and neither its wounds nor its exhaustion leave it [Incapacitated](combat.md#combatant-condition-in-a-combat).
 
 E.g., with a `waking_share` of 0.5 and a `stun_fade` of 0.1, a Combatant with a current health of 20 and a Stun of 24 is Unconscious until its Stun is 10, i.e. for 140 Time Units. A wound makes it easier to knock out, since its Stun is measured against the health it has left.
 
@@ -180,6 +180,7 @@ How hard a fight is on those who fight it is content, so that it is tuned withou
 | `exhaustion_free` | The exhaustion up to which neither Energy recovery nor Maximum Morale suffers: a whole number. | [Energy](#energy), [Morale](#morale) |
 | `recovery_loss` | The share of its Energy recovery that each point of exhaustion above `exhaustion_free` takes, at most 1. Where they take all of it, the Combatant regains none. | [Energy](#energy) |
 | `morale_loss` | The Maximum Morale that each such point takes. | [Morale](#morale) |
+| `collapse_exhaustion` | The exhaustion from which on a Combatant is Incapacitated: a whole number of at least 1. | [Exhaustion of a fight](#exhaustion-of-a-fight) |
 | `shot_suppression` | The Suppression that a shot which passes at no distance adds for each point of its damage. | [Suppression](#suppression) |
 | `suppression_radius` | The distance, in Tiles, beyond which a shot adds no Suppression: more than 0. | [Suppression](#suppression) |
 | `blast_suppression` | The Suppression that a Blast adds at its Blast point. | [Suppression](#suppression) |

@@ -1,0 +1,461 @@
+id: regular_archetype
+type: CombatantArchetype
+name: Regular
+description: A trained soldier, against whom every other is measured.
+side: agents
+health: 30 # two or three hits of a rifle
+strength: 100 # every Attribute but health is measured against 100, which is what a trained soldier has
+speed: 100
+endurance: 100
+shooting_accuracy: 100
+throwing_accuracy: 100
+melee_skill: 100
+stealth: 100
+composure: 100
+willpower: 100
+reflexes: 100
+perception: 100
+weapon: rifle
+armor: padded_jacket
+explosives: { frag_grenade: 1 }
+---
+id: recruit_archetype
+type: CombatantArchetype
+name: Recruit
+description: Fit enough, and not used to being shot at.
+side: agents
+health: 28
+strength: 95
+speed: 100
+endurance: 85
+shooting_accuracy: 65
+throwing_accuracy: 70
+melee_skill: 70
+stealth: 85
+composure: 55 # what a recruit lacks most is nerve
+willpower: 60
+reflexes: 80
+perception: 80
+weapon: rifle
+armor: standard_uniform
+explosives: { frag_grenade: 1 }
+---
+id: veteran_archetype
+type: CombatantArchetype
+name: Veteran
+description: Has seen it all, and is neither held down nor shaken easily.
+side: agents
+health: 32
+strength: 105 # years in the field harden the mind far more than the body
+speed: 100
+endurance: 120
+shooting_accuracy: 180
+throwing_accuracy: 150
+melee_skill: 150
+stealth: 140
+composure: 230
+willpower: 230
+reflexes: 160
+perception: 160
+weapon: augmented_rifle
+armor: ballistic_vest
+explosives: { frag_grenade: 1, stun_grenade: 1 }
+---
+id: lightweight_scout_archetype
+type: CombatantArchetype
+name: Lightweight scout
+description: Sees first and goes unseen, and runs far as long as it carries little.
+side: agents
+health: 26
+strength: 70
+speed: 130
+endurance: 160
+shooting_accuracy: 100
+throwing_accuracy: 90
+melee_skill: 70
+stealth: 210
+composure: 90
+willpower: 90
+reflexes: 130
+perception: 200
+weapon: submachine_gun
+armor: standard_uniform # any armor would weigh it down
+explosives: { stun_grenade: 1 }
+---
+id: explosive_runner_archetype
+type: CombatantArchetype
+name: Explosive runner
+description: The fastest there is, and soon out of breath. Brings a charge to a wall and is gone.
+side: agents
+health: 28
+strength: 75
+speed: 155
+endurance: 55
+shooting_accuracy: 90
+throwing_accuracy: 110
+melee_skill: 130
+stealth: 110
+composure: 120
+willpower: 90
+reflexes: 160
+perception: 100
+weapon: submachine_gun
+armor: standard_uniform
+explosives: { c4_charge: 1 }
+---
+id: heavy_infantry_archetype
+type: CombatantArchetype
+name: Heavy infantry
+description: Carries a machine gun with ease and is hard to stop, but slow, loud, and the last to notice anything.
+side: agents
+health: 40
+strength: 210
+speed: 80
+endurance: 150
+shooting_accuracy: 90
+throwing_accuracy: 90
+melee_skill: 120
+stealth: 50
+composure: 170
+willpower: 130
+reflexes: 75
+perception: 75
+weapon: machine_gun
+armor: reinforced_ballistic_vest
+---
+id: assault_specialist_archetype
+type: CombatantArchetype
+name: Assault specialist
+description: Made for one short rush that ends hand to hand.
+side: agents
+health: 34
+strength: 170
+speed: 125
+endurance: 60 # one rush, and not two
+shooting_accuracy: 90
+throwing_accuracy: 110
+melee_skill: 230
+stealth: 80
+composure: 170
+willpower: 130
+reflexes: 150
+perception: 90
+weapon: shotgun
+armor: ballistic_vest
+explosives: { stun_grenade: 2 }
+---
+id: marksman_archetype
+type: CombatantArchetype
+name: Marksman
+description: Sees far, shoots straight, and stays calm, and is lost hand to hand.
+side: agents
+health: 28
+strength: 90
+speed: 95
+endurance: 100
+shooting_accuracy: 270
+throwing_accuracy: 80
+melee_skill: 60
+stealth: 160
+composure: 160
+willpower: 100
+reflexes: 100
+perception: 230
+weapon: sniper_rifle
+armor: padded_jacket
+---
+id: grenadier_archetype
+type: CombatantArchetype
+name: Grenadier
+description: Throws far and to where it means to, and carries a rocket for a wall.
+side: agents
+health: 30
+strength: 160
+speed: 95
+endurance: 110
+shooting_accuracy: 90
+throwing_accuracy: 320
+melee_skill: 110
+stealth: 85
+composure: 110
+willpower: 110
+reflexes: 100
+perception: 100
+weapon: submachine_gun
+armor: padded_jacket
+explosives: { frag_grenade: 3, incendiary_grenade: 1, rocket: 1 }
+---
+id: initiate_archetype
+type: CombatantArchetype
+name: Initiate
+description: A believer with a pistol, who runs when it goes badly.
+side: enemies
+health: 24
+strength: 90
+speed: 95
+endurance: 80
+shooting_accuracy: 50
+throwing_accuracy: 60
+melee_skill: 80
+stealth: 70
+composure: 45
+willpower: 45
+reflexes: 70
+perception: 70
+weapon: basic_pistol
+armor: basic_clothing
+---
+id: operative_archetype
+type: CombatantArchetype
+name: Operative
+description: Used to work unnoticed, and shoots from where nobody looks.
+side: enemies
+health: 26
+strength: 90
+speed: 110
+endurance: 110
+shooting_accuracy: 100
+throwing_accuracy: 90
+melee_skill: 110
+stealth: 220
+composure: 90
+willpower: 90
+reflexes: 130
+perception: 120
+weapon: submachine_gun
+armor: basic_clothing
+explosives: { stun_grenade: 1 }
+---
+id: handler_archetype
+type: CombatantArchetype
+name: Handler
+description: Watches people for a living, notices who comes, and stays when the others run.
+side: enemies
+health: 28
+strength: 90
+speed: 100
+endurance: 90
+shooting_accuracy: 110
+throwing_accuracy: 90
+melee_skill: 90
+stealth: 130
+composure: 120
+willpower: 160
+reflexes: 110
+perception: 190
+weapon: combat_pistol
+armor: padded_jacket
+explosives: { stun_grenade: 1 }
+---
+id: zealot_archetype
+type: CombatantArchetype
+name: Zealot
+description: Shoots badly and comes on through any fire, because no loss shakes it.
+side: enemies
+health: 30
+strength: 110
+speed: 120
+endurance: 130
+shooting_accuracy: 50
+throwing_accuracy: 80
+melee_skill: 160
+stealth: 60
+composure: 350
+willpower: 600
+reflexes: 110
+perception: 80
+terror: 3 # each sight of one costs a little nerve
+weapon: submachine_gun
+armor: basic_clothing
+explosives: { incendiary_grenade: 1 }
+---
+id: soldier_archetype
+type: CombatantArchetype
+name: Soldier
+description: A trained soldier, the match of a Regular of the Agents.
+side: enemies
+health: 30 # each value is that of the Regular, so that two sides of these are even
+strength: 100
+speed: 100
+endurance: 100
+shooting_accuracy: 100
+throwing_accuracy: 100
+melee_skill: 100
+stealth: 100
+composure: 100
+willpower: 100
+reflexes: 100
+perception: 100
+weapon: rifle
+armor: padded_jacket
+explosives: { frag_grenade: 1 }
+---
+id: gunner_archetype
+type: CombatantArchetype
+name: Gunner
+description: Holds the ground in front of a machine gun, and is slow to leave its place.
+side: enemies
+health: 34
+strength: 180
+speed: 80
+endurance: 130
+shooting_accuracy: 110
+throwing_accuracy: 80
+melee_skill: 90
+stealth: 50
+composure: 180
+willpower: 140
+reflexes: 80
+perception: 90
+weapon: machine_gun
+armor: ballistic_vest
+---
+id: enforcer_archetype
+type: CombatantArchetype
+name: Enforcer
+description: Deadly hand to hand and hard to scare, but sees little and shoots worse.
+side: enemies
+health: 44
+strength: 220
+speed: 100
+endurance: 110
+shooting_accuracy: 60
+throwing_accuracy: 90
+melee_skill: 300
+stealth: 70
+composure: 220
+willpower: 200
+reflexes: 110
+perception: 70
+terror: 5
+weapon: shotgun
+armor: ballistic_vest
+---
+id: watcher_archetype
+type: CombatantArchetype
+name: Watcher
+description: Waits with a sniper rifle and sees from far away who comes, and is lost once found.
+side: enemies
+health: 26
+strength: 80
+speed: 100
+endurance: 100
+shooting_accuracy: 250
+throwing_accuracy: 70
+melee_skill: 60
+stealth: 190
+composure: 130
+willpower: 90
+reflexes: 90
+perception: 260
+weapon: sniper_rifle
+armor: basic_clothing
+---
+id: lieutenant_archetype
+type: CombatantArchetype
+name: Lieutenant
+description: Leads soldiers, and keeps its head when they lose theirs.
+side: enemies
+health: 32
+strength: 110
+speed: 100
+endurance: 120
+shooting_accuracy: 150
+throwing_accuracy: 110
+melee_skill: 110
+stealth: 100
+composure: 170
+willpower: 190
+reflexes: 130
+perception: 130
+weapon: augmented_rifle
+armor: reinforced_ballistic_vest
+explosives: { frag_grenade: 1 }
+---
+id: elite_archetype
+type: CombatantArchetype
+name: Elite
+description: Has no weakness, and wears Tactical armor as if it were nothing.
+side: enemies
+health: 40
+strength: 180
+speed: 110
+endurance: 170
+shooting_accuracy: 220
+throwing_accuracy: 150
+melee_skill: 180
+stealth: 110
+composure: 260
+willpower: 260
+reflexes: 180
+perception: 150
+terror: 6
+weapon: augmented_rifle
+armor: tactical_armor
+explosives: { frag_grenade: 2, stun_grenade: 1 }
+---
+id: commander_archetype
+type: CombatantArchetype
+name: Commander
+description: Leads elites, and misses nothing that happens on the ground.
+side: enemies
+health: 36
+strength: 130
+speed: 105
+endurance: 130
+shooting_accuracy: 240
+throwing_accuracy: 140
+melee_skill: 140
+stealth: 120
+composure: 320
+willpower: 350
+reflexes: 170
+perception: 210
+terror: 8
+weapon: laser_pistol
+armor: battle_suit
+explosives: { stun_grenade: 1 }
+---
+id: high_commander_archetype
+type: CombatantArchetype
+name: High commander
+description: A Commander who has outlived every other.
+side: enemies
+health: 42
+strength: 140
+speed: 105
+endurance: 140
+shooting_accuracy: 300
+throwing_accuracy: 160
+melee_skill: 180
+stealth: 120
+composure: 420
+willpower: 450
+reflexes: 200
+perception: 230
+terror: 12
+weapon: laser_rifle
+armor: reinforced_battle_suit
+explosives: { frag_grenade: 2 }
+---
+id: cult_leader_archetype
+type: CombatantArchetype
+name: Cult leader
+description: Thinks that nothing can happen to it, and the sight of it shakes everybody else.
+side: enemies
+health: 60
+strength: 200
+speed: 115
+endurance: 250
+shooting_accuracy: 300
+throwing_accuracy: 200
+melee_skill: 400
+stealth: 120
+composure: 900
+willpower: 1000
+reflexes: 250
+perception: 250
+terror: 25
+weapon: augmented_laser_rifle
+armor: augmented_battle_suit
+explosives: { incendiary_grenade: 2 }

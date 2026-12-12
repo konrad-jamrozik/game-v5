@@ -22,6 +22,7 @@ scoped_sight_angle: 15 # degrees to either side of the target that a shooter see
 sight_range: 30 # the farthest, in Tiles, that a Combatant sees and has a Line of fire
 reference_attribute: 100 # the Attribute at which every number of the content holds as authored, e.g. the Spreads of a Weapon handling
 attribute_exponent: 0.5 # an Attribute of 4 times that counts for twice as much, and one of a quarter for half
+incapacitated_health_share: 0.1 # a Combatant with a health of 30 fights on at 4 and is out of the fight at 3
 kneeling_aim_factor: 1.5 # a Kneeling shooter settles its weapon half again as fast
 kneeling_kick_factor: 0.7 # and a Fire widens its Spread less
 unseen_attacker_spread: 0.85 # what the Spread of the shot of an Unseen attacker is multiplied by

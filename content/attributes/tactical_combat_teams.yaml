@@ -1,0 +1,127 @@
+id: field_team
+type: TacticalCombatTeam
+name: Field team
+side: agents
+combatants: { regular_archetype: 3, heavy_infantry_archetype: 1, marksman_archetype: 1, grenadier_archetype: 1 }
+---
+id: recruit_team
+type: TacticalCombatTeam
+name: Recruits
+side: agents
+combatants: { recruit_archetype: 8 }
+---
+id: veteran_team
+type: TacticalCombatTeam
+name: Veterans
+side: agents
+combatants: { veteran_archetype: 4 }
+---
+id: assault_team
+type: TacticalCombatTeam
+name: Assault team
+side: agents
+combatants:
+  assault_specialist_archetype: 3
+  heavy_infantry_archetype: 2
+  explosive_runner_archetype: 1
+  grenadier_archetype: 1
+---
+id: recon_team
+type: TacticalCombatTeam
+name: Recon team
+side: agents
+combatants: { lightweight_scout_archetype: 2, marksman_archetype: 2 }
+---
+id: every_agent_team
+type: TacticalCombatTeam
+name: One of each
+side: agents
+combatants:
+  regular_archetype: 1
+  recruit_archetype: 1
+  veteran_archetype: 1
+  lightweight_scout_archetype: 1
+  explosive_runner_archetype: 1
+  heavy_infantry_archetype: 1
+  assault_specialist_archetype: 1
+  marksman_archetype: 1
+  grenadier_archetype: 1
+---
+id: hq_garrison_team
+type: TacticalCombatTeam
+name: HQ garrison
+side: agents
+combatants: # the large fight of the Tactical combat benchmark, 30 against the 99 of the HQ assault
+  veteran_archetype: 4
+  regular_archetype: 12
+  heavy_infantry_archetype: 4
+  marksman_archetype: 3
+  grenadier_archetype: 3
+  lightweight_scout_archetype: 2
+  assault_specialist_archetype: 2
+---
+id: patrol_team
+type: TacticalCombatTeam
+name: Patrol
+side: enemies
+combatants: { soldier_archetype: 5, lieutenant_archetype: 1 }
+---
+id: cell_team
+type: TacticalCombatTeam
+name: Cell
+side: enemies
+combatants: { initiate_archetype: 5, operative_archetype: 2, handler_archetype: 1 }
+---
+id: strongpoint_team
+type: TacticalCombatTeam
+name: Strongpoint
+side: enemies
+combatants: { soldier_archetype: 3, gunner_archetype: 2, watcher_archetype: 1 }
+---
+id: raider_team
+type: TacticalCombatTeam
+name: Raiders
+side: enemies
+combatants: { enforcer_archetype: 2, zealot_archetype: 4, operative_archetype: 2 }
+---
+id: elite_guard_team
+type: TacticalCombatTeam
+name: Elite guard
+side: enemies
+combatants: { elite_archetype: 4, commander_archetype: 1 }
+---
+id: every_enemy_team
+type: TacticalCombatTeam
+name: One of each
+side: enemies
+combatants:
+  initiate_archetype: 1
+  operative_archetype: 1
+  handler_archetype: 1
+  zealot_archetype: 1
+  soldier_archetype: 1
+  gunner_archetype: 1
+  enforcer_archetype: 1
+  watcher_archetype: 1
+  lieutenant_archetype: 1
+  elite_archetype: 1
+  commander_archetype: 1
+  high_commander_archetype: 1
+  cult_leader_archetype: 1
+---
+id: hq_assault_team
+type: TacticalCombatTeam
+name: HQ assault
+side: enemies
+combatants:
+  initiate_archetype: 30
+  operative_archetype: 14
+  handler_archetype: 8
+  zealot_archetype: 8
+  soldier_archetype: 18
+  gunner_archetype: 5
+  enforcer_archetype: 4
+  watcher_archetype: 3
+  lieutenant_archetype: 4
+  elite_archetype: 4
+  high_commander_archetype: 1

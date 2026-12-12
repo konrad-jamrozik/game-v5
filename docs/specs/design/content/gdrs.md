@@ -81,7 +81,11 @@ The EnemyArchetypes form a ladder, and each tier of the Victory path brings its 
 
 ## Attributes GDRs
 
-Each [Attribute profile](../mechanics/attributes.md#glossary) without an `enemy_archetype` is one way to be good at the trade of an [Agent](../mechanics/domain-model.md#agency-and-agents), bought with a weakness, e.g. the Explosive runner is the fastest and the first out of breath. Three of them instead differ in experience alone: the Recruit, the Regular, and the Veteran, whose minds harden far more than their bodies do. Those of the EnemyArchetypes climb the ladder of their ranks, and what rises most on it is the mind: a believer with a pistol runs when the fight goes badly, and a Cult leader never does.
+Each [Combatant archetype](../mechanics/attributes.md#glossary) of the Agents' side is one way to be good at a fight, bought with a weakness, e.g. the Explosive runner is the fastest and the first out of breath. Three of them instead differ in experience alone: the Recruit, the Regular, and the Veteran, whose minds harden far more than their bodies do.
+
+Those of the [Enemies' side](../mechanics/combat.md#combatant-condition-in-a-combat) climb a ladder of ranks, and what rises most on it is the mind: a believer with a pistol runs when the fight goes badly, and a Cult leader never does. Beside the ladder stand four specialists, each a question that a team of Agents has to answer: the Gunner holds ground, the Watcher sees and hits from afar, the Enforcer must not come near, and the Zealot comes on through any fire.
+
+The Regular and the Soldier have the same Attributes and carry the same, so that two such sides are even and every other Combatant archetype is measured against them. Each carries what its Attributes are good for, e.g. the Grenadier several [Explosives](../mechanics/tactical-combat.md#blasts) and the Heavy infantry a machine gun.
 
 ## Factions GDRs
 
@@ -112,7 +116,7 @@ The GDRs are authored in YAML files under the `content/` directory at the reposi
 | `content/investigations/` | [Investigations](../mechanics/investigations.md) | `investigation_archetypes.yaml`, `investigation_parameters.yaml` |
 | `content/missions/` | [Missions](../mechanics/missions.md) | `mission_site_archetypes.yaml`, `mission_archetypes.yaml`, `scheduled_mission_sites.yaml` |
 | `content/combat/` | [Combat](../mechanics/combat.md) | `enemy_archetypes.yaml`, `weapons.yaml`, `armors.yaml`, `ammo_types.yaml`, `combat_parameters.yaml` |
-| `content/attributes/` | [Attributes](../mechanics/attributes.md) | `attribute_profiles.yaml` |
+| `content/attributes/` | [Attributes](../mechanics/attributes.md) | `combatant_archetypes.yaml`, `tactical_combat_teams.yaml` |
 | `content/tactical-combat/` | [Tactical Combat](../mechanics/tactical-combat.md) | `tactical_combat_parameters.yaml`, `weapon_handlings.yaml`, `explosives.yaml`, `piece_materials.yaml`, the directory `piece_kinds/`, with one file for each PieceKind, and the directory `combat_maps/`, with one file for each CombatMap |
 | `content/tactical-detection/` | [Tactical Detection](../mechanics/tactical-detection.md) | `tactical_detection_parameters.yaml` |
 | `content/tactical-strain/` | [Tactical Strain](../mechanics/tactical-strain.md) | `tactical_strain_parameters.yaml` |
@@ -156,6 +160,7 @@ The [coverage of parameter GDRs](../mechanics/compendium.md#coverage-of-paramete
 | `tactical_combat_parameters` | `sight_range` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `reference_attribute` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `attribute_exponent` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `incapacitated_health_share` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `kneeling_aim_factor` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `kneeling_kick_factor` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `unseen_attacker_spread` | As for `cautious_step`. |
@@ -253,6 +258,7 @@ The [coverage of parameter GDRs](../mechanics/compendium.md#coverage-of-paramete
 | `tactical_strain_parameters` | `exhaustion_free` | As for `cautious_step`. |
 | `tactical_strain_parameters` | `recovery_loss` | As for `cautious_step`. |
 | `tactical_strain_parameters` | `morale_loss` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `collapse_exhaustion` | As for `cautious_step`. |
 | `tactical_strain_parameters` | `shot_suppression` | As for `cautious_step`. |
 | `tactical_strain_parameters` | `suppression_radius` | As for `cautious_step`. |
 | `tactical_strain_parameters` | `blast_suppression` | As for `cautious_step`. |

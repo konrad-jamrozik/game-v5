@@ -5,16 +5,16 @@
 | Spec ID | TCOMBAT |
 | Family | Mechanics |
 | Audience | Engine designer, Content designer, Implementer |
-| Owns | Tactical combat: the Combat map it is fought on, with its Tiles, Edges, Pieces, and Starting areas; Placement; its time in Ticks and Time Units; the Tactical actions that take time, the Tactical orders that string them together, and the Tactical inputs that steer it; Voxels, the body of a Combatant, Kneeling, and the Lean; Line of sight, i.e. what a Combatant has in sight; Line of fire; what a side knows of its opponents, i.e. its Contacts; what an Attribute of a Combatant counts for; the parts of a shot, the Shot types, the Spread, Unsteadiness, the Aim point, what a shot hits, its Hit chance, and what it does; the Strike; Explosives, the Release, the Throw scatter, the Blast, the Voxel columns it breaks, the harm it does, and Burning Tiles; what being Winded, Ducking, Unnerved, or Unconscious keeps a Combatant from; how a Tactical combat ends; the Tactical log; and the PieceKind GDRs, the PieceMaterial GDRs, the CombatMap GDRs, the WeaponHandling GDRs, the Explosive GDRs, and the TacticalCombatParameters GDR. |
+| Owns | Tactical combat: the Combat map it is fought on, with its Tiles, Edges, Pieces, and Starting areas; Placement; its time in Ticks and Time Units; the Tactical actions that take time, the Tactical orders that string them together, and the Tactical inputs that steer it; Voxels, the body of a Combatant, Kneeling, and the Lean; Line of sight, i.e. what a Combatant has in sight; Line of fire; what a side knows of its opponents, i.e. its Contacts; what an Attribute of a Combatant counts for; the parts of a shot, the Shot types, the Spread, Unsteadiness, the Aim point, what a shot hits, its Hit chance, and what it does; the Strike; Explosives, the Release, the Throw scatter, the Blast, the Voxel columns it breaks, the harm it does, and Burning Tiles; what being Winded, Ducking, Unnerved, or Unconscious keeps a Combatant from; when one is Incapacitated; how a Tactical combat ends; the Tactical log; and the PieceKind GDRs, the PieceMaterial GDRs, the CombatMap GDRs, the WeaponHandling GDRs, the Explosive GDRs, and the TacticalCombatParameters GDR. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
 
-In a [Combat](domain-model.md#combat), where a Combatant stands means nothing: every Combatant can attack every opponent. A Tactical combat gives the clash a place. It is fought on a Combat map, where the ground decides whom a Combatant can reach, what it sees, and what shields it.
+In a [Combat](domain-model.md#combat), where a Combatant stands means nothing: every Combatant can attack every opponent. A Tactical combat gives the clash a place, a Combat map, where the ground decides whom a Combatant can reach, what it sees, and what shields it.
 
 A Combat map is a grid of square Tiles, and everything that shapes the ground is a Piece, which stands on the Edge between two Tiles, as a Wall does, or on a Tile, as Sandbags do. On it both sides act at the same time. Everything a Combatant does is a Tactical action that takes time, so that whoever is ready first shoots first. A shot is a straight line that strays while the weapon is unsettled and hits the first thing in its way, and the Blast of an Explosive harms whom no shot reaches. Neither side sees everything: each knows of its opponents only what its Combatants have come to notice.
 
-Tactical combat stands beside Combat: its Combatants have the values of a Combat, and a hit means the same in both, but no [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) is decided by one. It is being built in a tool of the Game designer.
+Tactical combat stands beside Combat, and decides no [Mission](domain-model.md#leads-investigations-mission-sites-and-missions). A hit means the same in both, but its Combatants are its own, each with twelve [Attributes](attributes.md) in place of one skill. It is being built in a tool of the Game designer.
 
 # Glossary
 
@@ -24,7 +24,7 @@ The ground of a Tactical combat and its parts.
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Tactical combat | An armed clash between Agents and Enemies on a Combat map, in which where each [Combatant](domain-model.md#combat) stands decides what it can do and what protects it. | Combat V2; positional Combat |
+| Tactical combat | An armed clash between the Agents' side and the [Enemies' side](combat.md#combatant-condition-in-a-combat) on a Combat map, in which where each [Combatant](domain-model.md#combat) stands decides what it can do and what protects it. | Combat V2; positional Combat |
 | Combat map | The ground a Tactical combat is fought on: a rectangle of Tiles, the Pieces that stand on it, and one Starting area for each side. | Battle map; level |
 | Tile | One square of a Combat map, 1 metre on a side. | Cell; square, naming a Tile |
 | Edge | One side of a Tile: the line between two neighbouring Tiles, or between a Tile and the rim of the Combat map. | Boundary or border, naming an Edge |
@@ -272,26 +272,25 @@ At every moment it has one state: its Combat map, its Open Doors, the broken Vox
 
 ## Combatants
 
-A Tactical combat is fought by Combatants that whoever starts it supplies as values, as a [Detached Combat](combat.md#detached-combat) is, so that it needs no Campaign, and they are the values a [Combat](domain-model.md#combat) reads, so that the same teams fight either. Each side has at least 1 Combatant and at most as many as its Starting area has Tiles, in a fixed order. A Tile holds at most one Combatant [Able to fight](combat.md#combatant-condition-in-a-combat). Each Combatant has:
+A Tactical combat is fought by Combatants that whoever starts it supplies as values, so that it needs no [Campaign](../foundation/core-concepts.md#campaign-and-session). They are Combatants of its own, and nothing of them comes from an [Agent](domain-model.md#agency-and-agents) or an [Enemy](domain-model.md#combat) of a Campaign. These rules still call a Combatant of the Agents' side an Agent, and one of the Enemies' side an Enemy. Each side has at least 1 Combatant and at most as many as its Starting area has Tiles, in a fixed order. A Tile holds at most one Combatant [Able to fight](combat.md#combatant-condition-in-a-combat). Each Combatant has:
 
 - **A name and a side:** the side is the Agents' side or the Enemies' side.
-- **The values of a Combat:** those of an [explicit entry of a Detached Combat](combat.md#detached-combat). Its [current armor](agents-spec.md#combatant-attributes) at the start is its [effective armor](agents-spec.md#combatant-attributes).
-- **Attributes:** its twelve [Attributes](attributes.md#the-twelve-attributes). Its `health` is its [effective max health](agents-spec.md#combatant-attributes), and its `shooting_accuracy` its [base skill](agents-spec.md#combatant-attributes), as a whole number, [Round down](../foundation/numbers.md#glossary). Whoever starts the Tactical combat supplies the ten others, e.g. those of an [Attribute profile](attributes.md#glossary), and each that is not supplied is 100. A Combatant also has a `terror`, which is 0 where none is supplied.
-- **A Weapon:** by its identifier, and only one that a [Weapon handling](#weaponhandling) names, e.g. not a knife that none names.
+- **Attributes:** its twelve [Attributes](attributes.md#the-twelve-attributes) and its `terror`, e.g. those of a [Combatant archetype](attributes.md#glossary). Its `health` is always supplied. Each other Attribute that is not supplied is 100, and a `terror` that is not is 0.
+- **A Weapon:** by its identifier, and only one that a [Weapon handling](#weaponhandling) names, e.g. not a knife that none names. Its [effective weapon damage](agents-spec.md#combatant-attributes) is the `base_weapon_damage` of the [Weapon](combat.md#weapon), unless another is supplied.
+- **An Armor:** by its identifier. Its [effective armor](agents-spec.md#combatant-attributes) is the `base_armor` of the [Armor](combat.md#armor), unless another is supplied. Its [current armor](agents-spec.md#combatant-attributes) at the start is its effective armor.
+- **[Current health](agents-spec.md#combatant-attributes) and [exhaustion](agents-spec.md#combatant-attributes):** its [current health](agents-spec.md#combatant-attributes) is its `health` and its [exhaustion](agents-spec.md#combatant-attributes) is 0, unless others are supplied, e.g. for a Combatant that comes into the fight wounded.
 - **Explosives:** how many of each [Explosive](#explosive) it carries, a whole number from 0 to 9 for each, and none of one that is not named.
-- **Invincible:** whether it is invincible, which it is only where whoever starts the Tactical combat says so, e.g. so that a shot at a target that stays is measured again and again. The [effects of a shot](#effects-of-a-shot), of a [Blow](#strikes), of a [Blast](#blast), and of a [burn](#burning-tiles) leave its current armor and [current health](agents-spec.md#combatant-attributes) as they are, so it is never dead or [Incapacitated](combat.md#combatant-condition-in-a-combat). It is still hit, and the Tactical log still holds the damage outcome of each hit, with no [Armor removed](combat.md#combat-rounds-and-results) and no [Health removed](combat.md#combat-rounds-and-results).
-
-The [effective skill](agents-spec.md#effective-skill) of a Combatant is formed from its values as they stand in the Tick that reads it. No shot reads it.
+- **Invincible:** whether it is invincible, which it is only where whoever starts the Tactical combat says so, e.g. so that a shot at a target that stays is measured again and again. The [effects of a shot](#effects-of-a-shot), of a [Blow](#strikes), of a [Blast](#blast), and of a [burn](#burning-tiles) leave its current armor and [current health](agents-spec.md#combatant-attributes) as they are, so it is never dead or [Incapacitated](#combatants-out-of-the-fight). It is still hit, and the Tactical log still holds the damage outcome of each hit, with no [Armor removed](combat.md#combat-rounds-and-results) and no [Health removed](combat.md#combat-rounds-and-results).
 
 ## Attribute factors
 
-Attributes lie far apart, e.g. a `shooting_accuracy` from 40 to 800 among the Enemies, so what a rule reads of one is not the Attribute itself but its Attribute factor, which keeps one high Attribute from deciding every fight:
+Attributes lie far apart, e.g. the `willpower` of a recruit and that of a fanatic, so what a rule reads of one is not the Attribute itself but its Attribute factor, which keeps one high Attribute from deciding every fight:
 
 ```text
 Attribute factor = Round down to hundredths((Attribute / reference_attribute) ^ attribute_exponent)
 ```
 
-It is at least 0.01. A wound spoils what takes a steady hand: in the Attribute factor of a `shooting_accuracy`, a `throwing_accuracy`, and a `melee_skill`, the Attribute counts times the current health of the Combatant divided by its effective max health.
+It is at least 0.01. A wound spoils what takes a steady hand: in the Attribute factor of a `shooting_accuracy`, a `throwing_accuracy`, and a `melee_skill`, the Attribute counts times the current health of the Combatant divided by its `health`.
 
 E.g., at a `reference_attribute` of 100 and an `attribute_exponent` of 0.5, an Attribute of 400 has the Attribute factor 2, one of 120 the Attribute factor 1.09, and one of 25 the Attribute factor 0.5. A Combatant with a `melee_skill` of 100 that is left with a quarter of its health strikes with an Attribute factor of 0.5.
 
@@ -409,7 +408,7 @@ What a shooter sees of its target is the part of the body of the target that suc
 
 Each side acts on what it knows, and it knows of its opponents only what its Combatants have noticed. What one side knows of one Combatant of the other is its Contact of that Combatant. The Combatants of a side tell each other at once what they notice, so a Contact belongs to the whole side. [Tactical Detection](tactical-detection.md) says when a Combatant is Spotted, and when a Contact begins and ends.
 
-- **What it shows:** the Tile on which the Combatant stands, its Facing, whether it is Kneeling, its Lean, whether it is Ducking, its current health, and its current armor, each as the side knows it. What lasts throughout a fight is known with it, e.g. its Weapon and its effective max health.
+- **What it shows:** the Tile on which the Combatant stands, its Facing, whether it is Kneeling, its Lean, whether it is Ducking, its current health, and its current armor, each as the side knows it. What lasts throughout a fight is known with it, e.g. its Weapon and its `health`.
 - **Spotted:** the Contact of a Combatant that is Spotted shows at every moment what is so. When the Combatant ceases to be Spotted, its Contact keeps what it showed last, on the Tile on which the Combatant stood then, or on the one to which it was making a Step.
 - **What a side acts on:** a Shoot and a Strike name only a Combatant of which the side of the one that is to carry it out has a Contact. Until a shot is made, every rule that speaks of its target, of the body of its target, or of the bodies in its way means, of the other side, the Contacts alone, e.g. for a Line of fire and for a Hit chance. The shot itself hits what truly stands in its way.
 - **What is not known:** a Combatant of which a side has no Contact changes nothing that the side or its Combatants decide, aim at, or plan. A Step to the Tile on which it stands does not start, and the Combatant that would make it waits.
@@ -496,13 +495,19 @@ A hit does what a hit of an attack of a [Combat](domain-model.md#combat) does, s
 
 1. **Damage outcome:** the shot has the [damage outcome](combat.md#damage-outcome) of an attack with the [effective weapon damage](agents-spec.md#combatant-attributes) of the shooter and the `weapon_damage_range` of [CombatParameters](combat.md#combatparameters).
 2. **Armor and health:** the current armor of the Combatant falls by the [Armor removed](combat.md#combat-rounds-and-results), and its [current health](agents-spec.md#combatant-attributes) by the [Health removed](combat.md#combat-rounds-and-results).
-3. **Evaluation:** the Combatant is dead when its current health is 0. Otherwise it is [Incapacitated](combat.md#combatant-condition-in-a-combat) when it meets the [Incapacitation condition](combat.md#incapacitation-condition).
+3. **Evaluation:** the Combatant is dead when its current health is 0. Otherwise it is [Incapacitated](combat.md#combatant-condition-in-a-combat) when that is [too little to fight on](#combatants-out-of-the-fight).
 
 A shot gives no [Experience](agents-spec.md#growth) and spends no [Ammo](combat.md#ammo). What it does to the nerve of those it passes or hits is [the strain of the fight](tactical-strain.md#suppression).
 
 E.g., a Combatant with current health 12 and current armor 4 that is hit with the damage outcome 13 is left with current armor 0 and current health 3.
 
 ## Combatants out of the fight
+
+A Combatant can be out of a fight that it lives through. One that is alive is [Incapacitated](combat.md#combatant-condition-in-a-combat) when at least one of these holds, whatever the [Incapacitation condition](combat.md#incapacitation-condition) of a Combat says:
+
+- **Wounds:** its current health is at most `incapacitated_health_share` × its `health`, e.g. at most 3 of 30 at an `incapacitated_health_share` of 0.1.
+- **Exhaustion:** it has [dropped from exhaustion](tactical-strain.md#exhaustion-of-a-fight).
+- **[Stun](tactical-strain.md#stun):** it is [Unconscious](#held-back).
 
 A Combatant that is dead or Incapacitated is not Able to fight, and stays so until the Tactical combat ends, unless it is only [Unconscious](#held-back). The Tactical action it was making ends without taking effect, it has no Tactical order, it is the target of no shot, and it has no body, so that no shot hits it and none is stopped by it. It stays on the Tile it stood on and holds it no longer: every rule treats that Tile as one on which no Combatant stands, so that no fallen Combatant closes a Doorway.
 
@@ -707,6 +712,7 @@ How long a Tactical action lasts, what widens and narrows a Spread whatever the 
 | `sight_range` | The greatest distance, in Tiles, at which a Combatant has a Tile in sight or a Line of fire: a whole number of at least 1. | [Line of sight](#line-of-sight), [Line of fire](#line-of-fire) |
 | `reference_attribute` | The Attribute whose Attribute factor is 1, so that every number of the content holds as it is authored: a whole number of at least 1. | [Attribute factors](#attribute-factors) |
 | `attribute_exponent` | The power to which an Attribute over the `reference_attribute` is raised to give its Attribute factor: more than 0 and at most 1. | [Attribute factors](#attribute-factors) |
+| `incapacitated_health_share` | The share of its `health` at or below which the current health of a Combatant leaves it Incapacitated: at least 0 and less than 1. | [Combatants out of the fight](#combatants-out-of-the-fight) |
 | `kneeling_aim_factor` | What the pace of the Aim of a Kneeling shooter is multiplied by, at least 1. | [Spread](#spread) |
 | `kneeling_kick_factor` | What the `kick` of the Fire of a Kneeling shooter is multiplied by, from 0 to 1. | [Spread](#spread) |
 | `unseen_attacker_spread` | What the Spread of the shot of an Unseen attacker is multiplied by: more than 0 and at most 1. | [Spread](#spread) |
@@ -746,7 +752,8 @@ A Tactical combat reads no Campaign and changes none, so operations of `session.
 
 - **`getWeaponHandlings()`** returns every [WeaponHandling](#weaponhandling) of the Game build with all its properties, in their authored order.
 - **`getExplosives()`** returns every [Explosive](#explosive) of the Game build with all its properties, in their authored order.
-- **`getAttributeProfiles()`** returns every [AttributeProfile](attributes.md#attributeprofile) of the Game build with all its properties, in their authored order, for whoever supplies the Attributes of a Combatant.
+- **`getCombatantArchetypes()`** returns every [CombatantArchetype](attributes.md#combatantarchetype) of the Game build with all its properties, in their authored order, for whoever supplies the Combatants of a Tactical combat.
+- **`getTacticalCombatTeams()`** returns every [TacticalCombatTeam](attributes.md#tacticalcombatteam) of the Game build with all its properties, in their authored order.
 - **`getTacticalCombatParameters()`** returns the [TacticalCombatParameters](#tacticalcombatparameters) of the Game build with all its properties.
 - **`startTacticalCombat(setup)`** returns the state of a new Tactical combat at the start of Placement. `setup` holds a Combat map as a value with the properties of a [CombatMap](#combatmap), so that a Combat map that is not content can be fought on, the [Combatants](#combatants) of each side in their order, and the [seed](#tactical-log). It may also hold Weapon handlings, each as a value with the properties of a WeaponHandling, and TacticalCombatParameters as a value with all its properties, which stand for that Tactical combat in place of those of the Game build, so that a value is tried before it becomes content. It rejects a Combat map that is not valid, Combatants that the rules for them do not allow, a seed that is not permitted, and a value that its GDR would not permit.
 - **`applyTacticalInput(state, input)`** returns the state that the Tactical input leaves, or rejects it and says why.

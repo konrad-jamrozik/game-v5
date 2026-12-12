@@ -18,6 +18,7 @@ fight_exhaustion: 0.01 # in each Time Unit: 4 in a fight of 400
 exhaustion_free: 30 # up to here it costs nothing
 recovery_loss: 0.01
 morale_loss: 0.5
+collapse_exhaustion: 100 # and here a Combatant drops
 # Suppression: how hard fire presses on those it is aimed at.
 shot_suppression: 0.6 # for each point of damage of a shot that passes at no distance: 8.4 for a Rifle
 suppression_radius: 1.5 # in Tiles

@@ -62,7 +62,7 @@ A Combat, its participants, and its [retained](../foundation/world-history.md#gl
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
 | Combat | One armed clash between the Agents deployed to a Mission site and the Enemies there, fought in full within one [Advance turn](../foundation/engine-contract.md#player-actions-and-turns), or the same clash fought for a developer tool on Agents and Enemies it supplies. | Battle; skirmish; fight, as a noun. Ordinary verbs, e.g. "Agents fight Enemies", remain valid. |
-| Combatant | An Agent or an Enemy as a participant in a Combat. |  |
+| Combatant | An Agent or an Enemy as a participant in a Combat, or one of those who fight a [Tactical combat](tactical-combat.md). |  |
 | Combatant Role Type | What an Agent or an Enemy must have in order to be a Combatant, and what it gains while a Combat lasts. |  |
 | Enemy | An opponent present at one Mission site, whom the Agency's Agents fight in a Combat. |  |
 | Combat report | The record of how a Combat went, kept as part of the [Turn report](../foundation/campaign-state.md#glossary) of the Advance turn that fought it and used to determine its Mission's Consequences. | Battle result |
@@ -116,6 +116,8 @@ Each game concept has the following modeling role and multiplicity.
 | Armor GDRs | GDRs | Not Campaign instances | [Armor](combat.md#armor) in Combat |
 | AmmoType GDRs | GDRs | Not Campaign instances | [AmmoType](combat.md#ammotype) in Combat |
 | DetachedCombatTeam GDRs | GDRs serving the Display content purpose | Not Campaign instances | [DetachedCombatTeam](combat.md#detachedcombatteam) in Combat |
+| CombatantArchetype GDRs | GDRs serving the Calculation parameter purpose | Not Campaign instances | [CombatantArchetype](attributes.md#combatantarchetype) in Attributes |
+| TacticalCombatTeam GDRs | GDRs serving the Display content purpose | Not Campaign instances | [TacticalCombatTeam](attributes.md#tacticalcombatteam) in Attributes |
 | PieceKind GDRs | GDRs serving the Display content purpose | Not Campaign instances | [PieceKind](tactical-combat.md#piecekind) in Tactical Combat |
 | PieceMaterial GDRs | GDRs serving the Display content purpose | Not Campaign instances | [PieceMaterial](tactical-combat.md#piecematerial) in Tactical Combat |
 | CombatMap GDRs | GDRs serving the Display content purpose | Not Campaign instances | [CombatMap](tactical-combat.md#combatmap) in Tactical Combat |

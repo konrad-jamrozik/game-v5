@@ -16,9 +16,9 @@ bound_reach: 320 # how far one move of a Bound may go, as the way from where the
 bound_pause: 100 # the least time of a Bound
 bound_detour: 60 # how much further from what the Task draws toward a move of the Bound may end, on a Sheltered Tile: 1.5 straight Steps
 commitment_margin: 0.2 # by how much another Candidate Tile must beat the one a Combatant is on or going to
-fall_back_health_fraction: 0.35 # at or below this share of its effective max health a Combatant whose Stance was not set is Falling back, while another of its side is above it
+fall_back_health_fraction: 0.35 # at or below this share of its `health` a Combatant whose Stance was not set is Falling back, while another of its side is above it
 caution: 1 # how much Exposure weighs against Offence for a Combatant at full health
-wounded_caution: 1.5 # a Combatant at half of its effective max health is 1 + 1.5 × 0.5 = 1.75 times as cautious
+wounded_caution: 1.5 # a Combatant at half of its `health` is 1 + 1.5 × 0.5 = 1.75 times as cautious
 suppressed_caution: 1 # and one under a Suppression of 100 is twice as cautious as under none
 advance_caution: 0.7 # the factor of each Task on Caution
 hold_position_caution: 1

@@ -1,6 +1,6 @@
 # Agent attribute and resource system
 
-Status: Design proposal — agreed direction. A Tactical combat has all of it but what no Tactical combat holds yet, i.e. psionic attacks, objectives, and reinforcements, as [Attributes](../specs/design/mechanics/attributes.md), [Tactical Detection](../specs/design/mechanics/tactical-detection.md), and [Tactical Strain](../specs/design/mechanics/tactical-strain.md) say. For the Agents of a Campaign, numerical balance and implementation details remain open.
+Status: Design proposal — agreed direction. A Tactical combat has all of it but what no Tactical combat holds yet, i.e. psionic attacks, objectives, and reinforcements, as [Attributes](../specs/design/mechanics/attributes.md), [Tactical Detection](../specs/design/mechanics/tactical-detection.md), and [Tactical Strain](../specs/design/mechanics/tactical-strain.md) say. Both sides of a Tactical combat are made of [Combatant archetypes](../specs/design/mechanics/attributes.md#combatantarchetype) of its own, in which the numbers are tried out. For the Agents and the Enemies of a Campaign, numerical balance and implementation details remain open.
 
 ## Design goals
 
