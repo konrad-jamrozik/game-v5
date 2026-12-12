@@ -257,3 +257,23 @@ On `compound` and `town_block` the slowest Tick fell from 24.5 ms to 18.9 ms and
 | The threat maps and the Damage rates a few Tiles on held in pages of 256 places, each made when one of its places is first set, rather than 10 places for each Tile made whole for each opponent that changes Tile | Tactical AI | Applied, 2026-12-10, in [`d517834`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/d517834c64f5e554471afc870a6d1fde1cd8c985) | Exact; a decision reads a few hundred places near the Combatant | Measured together with the two above |
 | The checks of every line worked out when the first ground of a width and sight range is built, which Begin does, rather than when each is first read | Tactical combat | Applied, 2026-12-10, in [`d517834`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/d517834c64f5e554471afc870a6d1fde1cd8c985) | Exact; worked out as they were read, they took about 7 ms of the first Tick of the first fight | The slowest Tick of `compound`, the first Tick of its first fight, from 33.6 ms to 18.9 ms |
 | The Tiles that would see an opponent in range, and the Concealed way, worked out again only around the opponents that changed Tile, as the counts of how many opponents would have each [Tile in sight](../../design/mechanics/tactical-combat.md#position-and-sight) already are | Tactical AI | Proposed | Over 2 seeds of the large fight the Concealed way took 4.6 s and those Tiles 1.8 s beyond their lists, of 46.8 s | Not estimated |
+
+# Use explosive investigation, 2026-12-12
+
+Since its Combatants come from [TacticalCombatTeams](../../design/mechanics/attributes.md#tacticalcombatteam), the large fight has three Grenadiers, each with a rocket that reaches 40 Tiles, and its slowest Time Unit rose to 192 ms, against the 100 ms of its [Responsiveness target](implementation-performance.md#responsiveness-targets). A [decision](../../design/mechanics/tactical-ai.md#decisions) weighs a [Use explosive](../../design/mechanics/tactical-combat.md#play) at the Tile of each opponent and at the Tiles beside it, and for every one of them it worked out which [Voxel columns](../../design/mechanics/tactical-combat.md#combat-map) the [Blast](../../design/mechanics/tactical-combat.md#blasts) would break, since its harm, its flames, and the cover it would bring down all follow from that. This took 104 ms of the 107 ms of the slowest Tick.
+
+- **T3 thread:** Tactical Combat v2 Improvement Ideas, `7ce6e3e9-5c54-4a0c-ad76-690efdd546c7`, 2026-12-12.
+- **Benchmark:** the large fight of the Tactical combat benchmark over its first 2 seeds, three runs of each version, interleaved, the median of each kept; a hash check of all 18 fights.
+
+| Large fight, 2 seeds           | Before   | After   |
+| ------------------------------ | -------- | ------- |
+| Mean of a Time Unit            | 18.3 ms  | 17.8 ms |
+| 99th percentile of a Time Unit | 41.2 ms  | 36.7 ms |
+| Slowest Time Unit              | 192.1 ms | 62.1 ms |
+| Slowest Tick                   | 118.3 ms | 27.5 ms |
+
+Over all 6 seeds the large fight now takes 65.9 ms for its slowest Time Unit, and the slowest Tick is 19.1 ms on `compound` and 14.9 ms on `town_block`, so the benchmark meets each of its Responsiveness targets.
+
+| Performance change | Subsystem | Status | Reason | Observed gain |
+| --- | --- | --- | --- | --- |
+| The Use explosives weighed from the one that could be worth the most down, by an upper bound of the [Blast value](../../design/mechanics/tactical-ai.md#tactical-order-of-a-decision) that reads no Voxel, until none that is left could be worth as much as the best so far | Tactical AI | Applied, 2026-12-12, in [`6389b15`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/6389b15f3fd8e723881e8a268eaa7b478281c13e) | Exact; the bound counts every opponent near enough to the [Blast point](../../design/mechanics/tactical-combat.md#blasts) as if no Piece stood between them, and the cover of an opponent only where a Piece beside its Tile may break | The slowest Time Unit of the large fight from 192.1 ms to 62.1 ms, and its slowest Tick from 118.3 ms to 27.5 ms |
