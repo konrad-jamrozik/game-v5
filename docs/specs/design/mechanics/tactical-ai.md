@@ -41,6 +41,7 @@ Who decides for a [Combatant](domain-model.md#combat), and what steers the decis
 | Flanking | The Task of a Combatant that goes round the side of the opponents toward the Flank Tile of its side. | Outflanking; enveloping, naming a Task |
 | Holding | The Task of a Combatant that stays near the Tile on which it came to have that Task. | Defending; staying |
 | Falling back | The Task of a Combatant that goes toward the Starting area of its side. | Withdrawing; retreating, naming a Task |
+| Firing position | The Tile on which a Combatant that goes forward stands, while it would deal so much from there that it [keeps the Tile](#firing-positions) and shoots rather than go on. | Firing Tile; fighting position |
 | Candidate Tile | A Tile that a Combatant weighs standing on when the Tactical AI decides for it. | Option, naming a Tile |
 | Reaction | What the Tactical AI gives a Combatant between its decisions, by few and quick checks: a [Shoot](tactical-combat.md#play) at, a [Use explosive](tactical-combat.md#play) at, or a [Face](tactical-combat.md#play) toward the nearest opponent. | Reflex, naming a Reaction; instinct |
 | Decision trace | The record that a Tactical combat keeps, where whoever starts it asks for one, of each decision and of each thing its Tacticians settle, each with why, so that the Tactical AI is read after it acted. No rule reads it. | AI log; debug log |
@@ -121,7 +122,7 @@ Each Combatant also has one Task, by the first of these that holds:
 5. **Overwatching:** its side is in Bounding overwatch.
 6. **Advancing:** every other Combatant.
 
-The Task of a Combatant decides three things:
+The Task of a Combatant decides three things, but one in a [Firing position](#firing-positions) keeps its Tile whichever of Advancing, Bounding, and Overwatching its Task is:
 
 | Task | [Candidate Tiles](#candidate-tiles) | [Pull](#pull) | Task factor of [Caution](#caution) |
 | --- | --- | --- | --- |
@@ -170,6 +171,15 @@ While a side is in Bounding overwatch, one half of its Fire teams makes a Bound 
 E.g., with a `bound_pause` of 100, a side of 4 has 2 Fire teams of 2, and its odd Fire team starts its Bound at the time 400. Its two Combatants reach their Tiles at 523 and at 610 and have their weapons raised at 551 and at 642, so the Bound ends at 642 and the even Fire team starts its Bound: its Combatants are now Bounding, and the first two are Overwatching.
 
 E.g., with a `bounding_overwatch_distance` of 25 and a `shelter_field_of_fire` of 0.1, a side of 16 in 4 Fire teams fights the opponents south of a long Wall. Of its even Fire teams, four stand north of the Wall at its foot, 20 Tiles from the nearest opponent, where the Field of fire is 0, two stand 40 Tiles back, and two south of the Wall see the opponents. When the odd Fire teams make their Bound, the six make a move too, while the two south of the Wall are Overwatching, and no Bound waits for the six. Each of the six makes one move after another, round the Wall toward the fight, until the Tile each stands on lies within 25 Tiles of an opponent and has a Field of fire of at least 0.1, e.g. past the end of the Wall.
+
+## Firing positions
+
+Whoever walks on while it has a good shot is shot at and answers nothing. So a Combatant that goes forward stops where it has one, and shoots. The Tile on which a Combatant stands whose Task is Advancing, Bounding, or Overwatching and whose side has a Contact is a Firing position while both of these hold:
+
+- **Enough to deal:** the greatest [Offence](#offence-and-exposure) that any of the [bodies](#body-on-a-tile) gives it there is at least `firing_position_offence`.
+- **A shot to make:** a [shot value](#tactical-order-of-a-decision) that it has there is above 0, or it has not the body of that Tile, so that it takes that body before it finds out whether it has a shot. E.g., one of its side that stands in the way leaves it none.
+
+A Combatant in a Firing position [keeps its Tile](#bounding-overwatch), as an Overwatching one does: also while its side is not in Bounding overwatch, and in place of its move of the Bound, which it has made once a decision has it keep that Tile. E.g., with a `firing_position_offence` of 0.2, an Advancing Combatant that comes to see an opponent from where it would deal 0.85 health to it in each Time Unit stops, kneels, and shoots at it. Once that opponent falls, and the next one kneels so far off and so well behind [Sandbags](tactical-combat.md#pieces) that it would deal 0.07 to it, the Combatant goes on.
 
 ## Flanking
 
@@ -268,7 +278,7 @@ A Combatant weighs the Tile it stands on against the Tiles it could soon stand o
 - when its Task is Holding, the Tile is at a [distance](tactical-combat.md#tiles-and-edges) of at most `hold_radius` from the Tile on which the Combatant stood when it last came to have that Task, and, unless the Combatant stands on a [Burning Tile](tactical-combat.md#blasts), the Path to it opens no [Door](tactical-combat.md#pieces), so that nobody opens the room it holds;
 - when its Task is Falling back, the Tile belongs to the Starting area of its side where the Combatant stands on a Tile of that Starting area, and otherwise the [way left](#pull) from the Tile is less than the way left from the Tile the Combatant stands on;
 - when its Task is Flanking, the way left from the Tile is less than the way left from the Tile the Combatant stands on;
-- when it is Bounding and has not made its move of the Bound, as [Bounding overwatch](#bounding-overwatch) says, the [way](#pull) to the Tile from the Tile from which its move of the Bound started is at most `bound_reach`, and, when the way left from the Tile it stands on is more than 0, the way left from the Tile is less than that, or, for a Sheltered Tile, at most `bound_detour` more than that, and in either case less than the way left from the Tile from which its move of the Bound before this one started. So a move may end behind a window of a building whose door lies off the way, and the next move makes up for it: of two moves one after another, the second ends nearer than the first started, so that move after move no side drifts along the opponents or away from them. E.g., a Combatant that starts a Bound on a Tile with a way left of 300 and ends it behind a window with a way left of 310 next weighs only Tiles with a way left of less than 300, and not that first Tile again.
+- when it is Bounding and has not made its move of the Bound, as [Bounding overwatch](#bounding-overwatch) says, the [way](#pull) to the Tile from the Tile from which its move of the Bound started is at most `bound_reach`, and, when the way left from the Tile it stands on is more than 0, the way left from the Tile is less than that, or, for a Sheltered Tile, at most `bound_detour` more than that, and in either case less than the way left from the Tile from which its move of the Bound before this one started. When the way left from the Tile it stands on is 0, and it has no shot value above 0 there, the way left from the Tile is 0 too. And the Combatant bears the [harm of the way](#harm-of-a-way) to the Tile. So a move may end behind a window of a building whose door lies off the way, and the next move makes up for it: of two moves one after another, the second ends nearer than the first started, so that move after move no side drifts along the opponents or away from them. E.g., a Combatant that starts a Bound on a Tile with a way left of 300 and ends it behind a window with a way left of 310 next weighs only Tiles with a way left of less than 300, and not that first Tile again.
 
 A Bounding Combatant that has not made its move of the Bound goes from cover to cover: when at least one of those other Tiles is a [Sheltered Tile](#sheltered-tiles) for it, only the Sheltered Tiles among them are Candidate Tiles. A Combatant that [keeps its Tile](#bounding-overwatch) has no Candidate Tile but the one it stands on. E.g., a Bounding Combatant that has not made its move of the Bound, for which these rules leave 20 other Tiles, 4 of them Sheltered Tiles, weighs those 4 and the Tile it stands on. Where none of the 20 is a Sheltered Tile, it weighs all 20, so that open ground stops no side for good.
 
@@ -283,9 +293,25 @@ Four kinds of Combatant go rather than weigh whether to: each has the Tile it st
 - **In flames:** a Combatant that stands on a Burning Tile, so that it gets out whatever the ground around it is worth.
 - **Falling back:** a Falling back Combatant that stands outside the Starting area of its side, so that it goes back whatever lies on the way, and stays once it is there. E.g., such a Combatant with a way left of 400 Ticks weighs a Tile with a way left of 360 and not one with a way left of 440, however little Exposure that one has. Where no Path takes it nearer, e.g. since one of the others of its side stands in the only Doorway, it makes room instead: it weighs every Tile it reaches, and the Tile it stands on only while none of the others of its side stands beside it.
 - **Flanking:** a Flanking Combatant, so that it keeps going round while the other half has the opponents Under fire. Without this it stops to shoot at whatever it sees on the way, since Offence outweighs the Pull of a Tile or two, and seldom gets round before `flank_time` has passed.
-- **Move of the Bound:** a Bounding Combatant that has not made its move of the Bound and stands on a Tile from which the way left is more than 0, so that with each Bound of its Fire team it comes nearer, until it would see an opponent in range. Without this so short a way would seldom be worth its Travel, and a side would stop short of the other for good.
+- **Move of the Bound:** a Bounding Combatant that has not made its move of the Bound and stands on a Tile from which the way left is more than 0, so that with each Bound of its Fire team it comes nearer, until it would see an opponent in range, or from which it has no shot value above 0, so that it does not stay where it sees an opponent that it cannot shoot at. Without this so short a way would seldom be worth its Travel, and a side would stop short of the other for good.
 
 The Tactical AI sends no Combatant straight back to where it came from. For each Combatant, no Path of these rules enters the Tile that its last Step left, from when that Step took effect until `rethink_time` later, or until its Task changes, other than among Advancing, Bounding, and Overwatching, if that is sooner. That holds for the Path to a Candidate Tile, so the Tile it left is no Candidate Tile, and for the Path of a Go to that a decision gave, which fails when no other Path leads to its Tile. This keeps two Combatants that come to see each other from both going back and out again without end. E.g., with a `rethink_time` of 200, a Combatant whose last Step took effect at the time 315 is sent over the Tile it left no sooner than at 515, unless its Task so changes before.
+
+## Harm of a way
+
+Nobody crosses ground on which it would lose much for little, e.g. an open [Doorway](tactical-combat.md#pieces) that the opponents watch, while its side could first bring down those who watch it. The harm of a way is the health that its opponents would take from a Combatant over the Path of the least time to a Tile, beyond what they would take from it in that time where it stands:
+
+```text
+harm = (Σ over each Step of the Path of (Exposure × time of the Step) − Exposure here × time of the Path) / 10
+```
+
+The Exposure of a Step is that of [Travel](#travel), and the Exposure here is that of the Tile the Combatant stands on, with the body it has. Each time is in Ticks, hence the 10. For its move of the Bound a Combatant bears the harm of a way that is at most
+
+```text
+bound_harm_share × current health × (1 + time stood / bound_patience)
+```
+
+where the time stood is the time since its last Step took effect, or since Begin where it has made none. So it risks more the longer it stands, and two sides that watch the same ground do not wait for each other for good. E.g., with a `bound_harm_share` of 0.05 and a `bound_patience` of 100, a Combatant with a current health of 30, on a Tile that no opponent sees, bears a harm of 1.5 as it comes to stand there. So it does not cross a [Doorway](tactical-combat.md#pieces) on which two Steps of 40 Ticks would each have an Exposure of 0.50, whose harm is 0.50 × 80 / 10 = 4, until it has stood for 170 Ticks, when it bears 1.5 × 2.7 = 4.05, or until the others of its side have an opponent there Ducking or down.
 
 ## Body on a Tile
 
@@ -491,6 +517,9 @@ How the Tactical AI weighs things is content, so that its behaviour is tuned wit
 | `bound_reach` | The greatest way to a Candidate Tile of a Bounding Combatant that has not made its move of the Bound, from the Tile from which that move started, at least 1. | [Candidate Tiles](#candidate-tiles) |
 | `bound_pause` | The least time from when one Bound of a side starts to when the next does, at least 1. | [Bounding overwatch](#bounding-overwatch) |
 | `bound_detour` | How much greater than the way left from the Tile a Bounding Combatant stands on the way left from a Sheltered Tile of its move of the Bound may be, at least 0. | [Candidate Tiles](#candidate-tiles) |
+| `bound_harm_share` | The harm of a way that a Combatant which has just made a Step bears for its move of the Bound, as a share of its current health, at least 0. | [Harm of a way](#harm-of-a-way) |
+| `bound_patience` | The time without a Step after which it bears twice that harm, at least 1. | [Harm of a way](#harm-of-a-way) |
+| `firing_position_offence` | The least Offence of a Firing position, at least 0. | [Firing positions](#firing-positions) |
 | `flank_angle` | The least angle, in degrees, at the flanked opponent between a Flank Tile and the rest of its side: a whole number from 0 to 180. | [Flanking](#flanking) |
 | `flank_reach` | The greatest Concealed way to a Flank Tile of Flanking Fire teams, at least 1. | [Flanking](#flanking) |
 | `flank_time` | The longest time for which a Flank Tile stands, at least 1. | [Flanking](#flanking) |
@@ -536,7 +565,7 @@ The Tactical AI needs no operation of its own to act: it decides as the Ticks of
 
 - **`applyTacticalInput(state, input)`** also takes the Set Stance input and the Set Tactical AI input.
 - **`getTacticalAiParameters()`** returns the TacticalAiParameters of the Game build with all its properties, as a Tactical combat holds them.
-- **`getTileScores(state, combatant, whole)`** returns, for a Combatant Able to fight in the fight, its Caution, whether it has not made its move of the Bound, keeps its Tile, or neither, each of its Candidate Tiles with its Tile score, Offence, Exposure, Travel, Pull, Spacing, and Shelter, and whether it is a Sheltered Tile for the Combatant, the Tile to which its way left leads, as Pull says, where it has one, and the Tile that a decision made on that state would have the Combatant keep or take. It also returns, apart from the Candidate Tiles, every other Tile to which a Path of at most `reach_time` leads, or, when `whole` is given, every other Tile to which a Path of the Combatant leads at all, with the Tile score and the terms it would have as a Candidate Tile, so that what the Combatant would find on the Tiles it does not weigh is read too. No decision weighs these.
+- **`getTileScores(state, combatant, whole)`** returns, for a Combatant Able to fight in the fight, its Caution, whether it stands in a Firing position, has not made its move of the Bound, keeps its Tile until the Bound ends, or none of these, each of its Candidate Tiles with its Tile score, Offence, Exposure, Travel, Pull, Spacing, and Shelter, and whether it is a Sheltered Tile for the Combatant, the Tile to which its way left leads, as Pull says, where it has one, and the Tile that a decision made on that state would have the Combatant keep or take. It also returns, apart from the Candidate Tiles, every other Tile to which a Path of at most `reach_time` leads, or, when `whole` is given, every other Tile to which a Path of the Combatant leads at all, with the Tile score and the terms it would have as a Candidate Tile, so that what the Combatant would find on the Tiles it does not weigh is read too. No decision weighs these.
 - **`getExposures(state)`** returns, for each Combatant Able to fight in the fight, its Exposure on the Tile it stands on, with the body it has.
 - **`getTacticians(state)`** returns, for each side in the fight, what its Tactician reads: its Fire teams, each with its half, its Team leader, and its Combatants; the Tile to which the way left of its Advancing, Bounding, and Overwatching Combatants leads; its Search Tile while it searches; the least distance from one of its Combatants Able to fight to an opponent, or that it has no Contact; for each half of its Fire teams, how many of its Combatants go forward and how many of those would see an opponent in range, so that it is read which half has the opponents Under fire; and each of its Bounding Combatants for which the Tactical AI decides that has not made its move of the Bound or has not its weapon raised, so that what a Bound waits for is read.
 

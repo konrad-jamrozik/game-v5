@@ -15,6 +15,9 @@ bounding_overwatch_distance: 25 # a side starts Bounding overwatch once one of i
 bound_reach: 320 # how far one move of a Bound may go, as the way from where the move started: 8 straight Steps
 bound_pause: 100 # the least time of a Bound
 bound_detour: 60 # how much further from what the Task draws toward a move of the Bound may end, on a Sheltered Tile: 1.5 straight Steps
+bound_harm_share: 0.05 # the harm that the way of a move of the Bound may do right after a Step, as a share of the current health: 1.5 for a health of 30
+bound_patience: 100 # after 10 Time Units without a Step it may do twice as much, after 20 three times, and so on, so that nobody waits for good
+firing_position_offence: 0.2 # a Combatant that goes forward stops where it would deal at least this much health in each Time Unit, and shoots
 commitment_margin: 0.2 # by how much another Candidate Tile must beat the one a Combatant is on or going to
 fall_back_health_fraction: 0.35 # at or below this share of its `health` a Combatant whose Stance was not set is Falling back, while another of its side is above it
 caution: 1 # how much Exposure weighs against Offence for a Combatant at full health
