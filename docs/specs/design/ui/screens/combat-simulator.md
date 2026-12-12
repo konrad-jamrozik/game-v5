@@ -85,7 +85,7 @@ The Combat simulator as the game draws it:
 
 ![Combat simulator Screenshot](../../../../images/screens/combat-simulator.png)
 
-_Captured on 2026-12-05 13:18 UTC._
+_Captured on 2026-12-12 04:11 UTC._
 
 # TODOs
 

@@ -102,7 +102,7 @@ The Turn Summary as the game draws it:
 
 ![Turn summary Screenshot](../../../../images/screens/turn-summary.png)
 
-_Captured on 2026-12-05 13:18 UTC._
+_Captured on 2026-12-12 04:11 UTC._
 
 # TODOs
 

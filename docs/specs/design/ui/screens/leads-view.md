@@ -48,4 +48,4 @@ The Leads View as the game draws it:
 
 ![Leads View Screenshot, reached from the Turn Report View](../../../../images/screens/leads-view.png)
 
-_Captured on 2026-12-05 13:18 UTC._
+_Captured on 2026-12-12 04:11 UTC._

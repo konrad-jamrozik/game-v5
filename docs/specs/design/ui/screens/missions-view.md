@@ -110,8 +110,8 @@ The Missions View as the game draws it:
 
 ![Missions View Screenshot](../../../../images/screens/missions-view.png)
 
-_Captured on 2026-12-05 13:18 UTC._
+_Captured on 2026-12-12 04:11 UTC._
 
 ![Missions View Screenshot with the Concluded toggle on](../../../../images/screens/missions-view-concluded.png)
 
-_Captured on 2026-12-05 13:18 UTC._
+_Captured on 2026-12-12 04:11 UTC._
