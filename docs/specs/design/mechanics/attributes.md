@@ -10,7 +10,7 @@
 
 # Overview
 
-When one number says how good a Combatant is, every Combatant is a better or a worse copy of the next. The Attributes tell apart what each is good at, so that a light scout who runs far and goes unseen differs from a heavy gunner who carries much and stands firm under fire, though neither is the better one.
+When one number says how good a Combatant is, every Combatant is a better or a worse copy of the next. The Attributes tell apart what each is good at, so that a light scout who runs far and goes unseen differs from a heavy gunner who carries much and stands firm when shot at, though neither is the better one.
 
 Each Attribute answers one question about a Combatant, and none stands in for another. So an unusual mix, e.g. strong and soon out of breath, plays in a way of its own.
 
@@ -42,7 +42,7 @@ The twelve are four physical ones, four of what a Combatant has learned for a fi
 | Mental and sensory | Reflexes | `reflexes` | How soon it reacts to what happens around it. |
 | Mental and sensory | Perception | `perception` | How soon it notices an opponent. |
 
-**Informative rationale:** Composure and Willpower are two Attributes because a fight presses on a person in two ways. One who keeps calm under fire may still lose heart when friends fall, and one who would never give up may still keep their head down while bullets fly.
+**Informative rationale:** Composure and Willpower are two Attributes because a fight presses on a person in two ways. One who keeps calm when shot at may still lose heart when friends fall, and one who would never give up may still keep their head down while bullets fly.
 
 # AttributeProfile
 

@@ -101,7 +101,7 @@ What tells one Combatant from another, and what a fight keeps one from doing for
 | Spread factor | What the Spread of the shots of a Combatant is multiplied by for what the fight has done to it, at least 1. |  |
 | Step factor | What the time of the Steps of a Combatant is multiplied by for what the fight has done to it, at least 1. |  |
 | Winded | Of a Combatant: out of breath, so that it makes no Sprint step. | Exhausted; tired |
-| Ducking | Of a Combatant: with its head down under fire, so that it neither looks over or past its cover nor aims. | Suppressed, naming a Combatant; cowering |
+| Ducking | Of a Combatant: with its head down because of the shots that pass near it, so that it neither looks over or past its cover nor aims. | Suppressed, naming a Combatant; cowering |
 | Unnerved | Of a Combatant: not in control of itself for a while, so that nobody gives it a Tactical order. | Panicked; broken |
 | Unconscious | Of a Combatant: Incapacitated by what stunned it, until it comes to. | Knocked out; stunned |
 
