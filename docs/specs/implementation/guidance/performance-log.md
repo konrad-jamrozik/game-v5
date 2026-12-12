@@ -277,3 +277,33 @@ Over all 6 seeds the large fight now takes 65.9 ms for its slowest Time Unit, an
 | Performance change | Subsystem | Status | Reason | Observed gain |
 | --- | --- | --- | --- | --- |
 | The Use explosives weighed from the one that could be worth the most down, by an upper bound of the [Blast value](../../design/mechanics/tactical-ai.md#tactical-order-of-a-decision) that reads no Voxel, until none that is left could be worth as much as the best so far | Tactical AI | Applied, 2026-12-12, in [`6389b15`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/6389b15f3fd8e723881e8a268eaa7b478281c13e) | Exact; the bound counts every opponent near enough to the [Blast point](../../design/mechanics/tactical-combat.md#blasts) as if no Piece stood between them, and the cover of an opponent only where a Piece beside its Tile may break | The slowest Time Unit of the large fight from 192.1 ms to 62.1 ms, and its slowest Tick from 118.3 ms to 27.5 ms |
+
+# Line of fire and PoV view investigation, 2026-12-12
+
+Since a Combatant that goes forward stops in a [Firing position](../../design/mechanics/tactical-ai.md#firing-positions), more of the large fight is spent in shooting, and the mean of its Time Units rose from 35.0 ms to 44.1 ms. A fifth of the fight went into one question: a Combatant [Firing wildly](../../design/mechanics/tactical-strain.md#the-nerve) asks in every Tick for its [Line of fire](../../design/mechanics/tactical-combat.md#shots) to each opponent that its side knows of. A Line of fire was kept only until any body moved, which one of 129 Combatants does in most Ticks, so the rules looked at the same [Walls](../../design/mechanics/tactical-combat.md#pieces) over and over.
+
+The [PoV view](../../design/ui/screens/combat-simulator-v2.md#pov-view) draws the fight a second time, and while it was open up to 6 frames in 45 s took more than 50 ms, the slowest 283 ms, waiting for the graphics card. A trace of it showed two causes. A shader is made ready only once something is drawn with it, e.g. the figure of the first [Contact](../../design/mechanics/tactical-combat.md#position-and-sight). And the small pictures of names, symbols, and the [Spread](../../design/mechanics/tactical-combat.md#shots) were drawn on canvases held by the graphics card, from which a new one took up to 128 ms to reach its texture.
+
+- **T3 thread:** Tactical Combat v2 Improvement Ideas, `7ce6e3e9-5c54-4a0c-ad76-690efdd546c7`, 2026-12-12.
+- **Benchmark:** the large fight over its first 2 seeds, three runs of each version, interleaved, the median of each kept, and a hash check of all 18 fights. The machine ran at about half the speed of the investigation above, so these times compare with each other only. Frames in a browser on `large_100_suburb` for 45 s at the Speed 1×, three runs of each version.
+
+| Large fight, 2 seeds           | Before the Firing positions | With them | With the Performance change too |
+| ------------------------------ | --------------------------- | --------- | ------------------------------- |
+| Mean of a Time Unit            | 35.0 ms                     | 44.1 ms   | 35.4 ms                         |
+| 99th percentile of a Time Unit | 80.4 ms                     | 104.7 ms  | 78.4 ms                         |
+| Slowest Time Unit              | 105.9 ms                    | 151.3 ms  | 147.6 ms                        |
+| Slowest Tick                   | 44.6 ms                     | 67.8 ms   | 66.2 ms                         |
+
+The slowest Time Unit of the same code varied from 103.5 ms to 191.2 ms, so the mean and the 99th percentile are the measure.
+
+| PoV view open for 45 s | Before       | After |
+| ---------------------- | ------------ | ----- |
+| Frames over 50 ms      | 2 to 6       | 0     |
+| Slowest frame          | 83 to 283 ms | 17 ms |
+
+| Performance change | Subsystem | Status | Reason | Observed gain |
+| --- | --- | --- | --- | --- |
+| The pairs of a shooter and a body between which the ground alone leaves no Line of fire kept for each state of the ground | Tactical combat | Applied, 2026-12-12, in [`aa0862d`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/aa0862d3cb444bc90c13b365a3a85c27508e591d) | Exact; the ground changes only as a [Door](../../design/mechanics/tactical-combat.md#pieces) opens or a Voxel column breaks | The mean of a Time Unit of the large fight from 44.1 ms to 35.4 ms |
+| The scene of the [Map view](../../design/ui/screens/combat-simulator-v2.md#glossary), as it opens, draws once, onto one point, also what is still empty, e.g. the glow of the shots, and what it otherwise makes when first needed, e.g. the figure of a [Contact](../../design/mechanics/tactical-combat.md#position-and-sight) | GUI | Applied, 2026-12-12, in [`aa0862d`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/aa0862d3cb444bc90c13b365a3a85c27508e591d) | It already drew what it hid, but a mesh of no solids had no shader made ready | The frames that waited 70 to 133 ms in drawing, gone |
+| The pictures of names, symbols, and the Spread drawn on canvases in memory | GUI | Applied, 2026-12-12, in [`aa0862d`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/aa0862d3cb444bc90c13b365a3a85c27508e591d) | The first of them took 81 ms to reach its texture from the graphics card, and 6 ms from memory | The other frames over 50 ms, gone |
+| The bodies in front of a Line of fire chosen by their distance from it before any is looked at | Tactical combat | Proposed | Finding which part of its width each of them covers took 5.4% of the large fight | Not estimated |
