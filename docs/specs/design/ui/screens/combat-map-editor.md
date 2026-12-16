@@ -47,7 +47,7 @@ The Map editor is a way of using the Combat simulator V2, not a screen of its ow
 
 While the Map editor is open, its panel stands at the right side of the Map view, and on a Custom Combat map the primary mouse button on the Map view makes [Strokes](#strokes), and a click of the secondary one [erases what is under the pointer](#erasing-by-click). The camera is then panned with the middle mouse button alone, and turned as it always is. Closing the Map editor loses nothing.
 
-From top to bottom the panel holds the [map controls](#map-controls), the [Brushes](#brushes), the [Region part](#regions) while a Region is marked, the Undo and Redo buttons, the [checks](#checks), the [Measures](#measures), the Export and Import buttons, and the [Try it](#try-it) button. While the Map editor is open, the Help note of the screen lists the keys and the clicks of the Map editor.
+From top to bottom the panel holds the [map controls](#map-controls), the [Brushes](#brushes), the [Region part](#regions) while a Region is marked, the Undo and Redo buttons, the [checks](#checks), the [Measures](#measures), the Export and Import buttons, and the [Try it](#try-it) button. While the Map editor is open, the [Help dialog](combat-simulator-v2.md#help-dialog) lists the keys and the clicks of the Map editor.
 
 While the Combat map shown is a CombatMap of the Game build, the line "A Combat map of the Game build is not edited. Duplicate it to edit a copy." stands at the top of the panel, and every control that would change the Combat map is disabled: the Name field, the size fields, Resize, Delete, the Brushes, Undo, Redo, and every operation on a Region but Copy.
 
