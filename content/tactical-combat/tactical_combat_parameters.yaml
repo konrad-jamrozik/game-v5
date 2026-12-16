@@ -19,7 +19,7 @@ burst: { aim: 1, fires: 3 }
 full_auto: { aim: 1, fires: 10 }
 burst_interval: 4 # each Fire of a Shot type after its first
 scoped_sight_angle: 15 # degrees to either side of the target that a shooter sees during the Aim of a Scoped shot
-sight_range: 30 # the farthest, in Tiles, that a Combatant sees and has a Line of fire
+sight_range: 30 # the farthest, in Tiles, that a Combatant with a perception of at most 100 sees and shoots; one of 260 does 48
 reference_attribute: 100 # the Attribute at which every number of the content holds as authored, e.g. the Spreads of a Weapon handling
 attribute_exponent: 0.5 # an Attribute of 4 times that counts for twice as much, and one of a quarter for half
 incapacitated_health_share: 0.1 # a Combatant with a health of 30 fights on at 4 and is out of the fight at 3

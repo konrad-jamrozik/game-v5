@@ -116,7 +116,7 @@ best_spread: 0.2
 aim_half_time: 35
 kick: 3
 tracking: 1 # and nearly unable to follow a target that crosses the view
-range: 30
+range: 48 # as far as the best of eyes see, so each sniper shoots from as far off as its own do
 shot_types: [hip_shot, snap_shot, aimed_shot, scoped_shot]
 weight: 7
 ---
