@@ -23,6 +23,8 @@ Play slows down as a Campaign grows because much of the Implementation's work is
 | Performance change status | Where a Performance change stands: Proposed, Applied, Postponed, Rejected, or Reverted. |
 | Estimated gain | The time a Performance change is expected to save, given before it is applied, with the measurement it is derived from. |
 | Observed gain | The time a Performance change saved, measured on the same benchmark before and after it is applied. |
+| Benchmark record | What one run of a benchmark saved for good: the code and the machine it ran on, every time it measured, and its profile where one was taken. |
+| Machine speed | How fast the machine was during a measurement, read from a fixed calculation timed beside it: 1 where the calculation takes as long as on the Game designer's machine with nothing else to do, and 0.5 where it takes twice as long. |
 
 # Where the time goes
 
@@ -71,14 +73,24 @@ The benchmarks used so far:
 
 A Node benchmark leaves out the browser: IndexedDB writes and React rendering are measured in the browser's performance profiler, and a Node figure is a lower bound of the browser's.
 
+## Benchmark records
+
+Every run of the Tactical combat benchmark, in Node or in a browser, is suggested to save a Benchmark record, so that a later question is answered without measuring again, and runs weeks apart compare.
+
+- **Where:** outside both repositories, which would grow with every run: in the folder `performance_traces` of the game's folder in the Game designer's OneDrive, which backs it up. A measurement is never kept only in a temporary folder.
+- **What it ran on:** the commit, with the changes not yet committed; the machine; its Machine speed throughout the run; and how many of its threads were busy, with every other program counted.
+- **What it measured:** the time of every Tick, Time Unit, or frame rather than only their mean, the hash of every end state, and on request the [profile](#profiling-a-tactical-combat).
+- **Comparing:** the same code takes twice as long at half the Machine speed, so times of runs that were not interleaved are compared as they would be at a Machine speed of 1. This leaves some of the difference, so a Final measurement is interleaved all the same.
+- **Reading:** one npm script lists the Benchmark records and compares two of them, and another draws one as a page. The Performance Log names the Benchmark records that its gains come from.
+
 # Profiling a Tactical combat
 
 A Tactical combat slows down in bursts, e.g. a Tick in which many Combatants decide, so a mean hides what is felt, and a profiler's flame graph shows functions but not why a Tick asked for so much of them. The Implementation is suggested to count, beside the time, the work the rules were asked for, so that a slow Tick reads at once as many decisions, many [Candidate Tiles](../../design/mechanics/tactical-ai.md#deciding), or many lines walked.
 
-- **Probes:** named spans and counters in the engine around each part of a Tick, e.g. the decisions of the Tactical AI, the Candidate Tiles it weighs, each Hit chance it forms, each line walked over the Pieces, a [Blast](../../design/mechanics/tactical-combat.md#blasts), and the check of the state. They are off unless turned on, cost no measurable time while off, and never change a result.
-- **Benchmark script:** one npm script plays the Tactical combat benchmark, or one CombatMap and seed of it, and prints its times, with the probes of its slowest Ticks while profiling is on. It also prints a hash of the state each Tactical combat ends in, so that a Performance change meant to change no rule is checked by equal hashes before and after. For a hash check, or for counts taken over many fights, it plays the fights side by side, one process for each up to the number of cores, and then prints no time, since such runs slow each other.
+- **Probes:** named spans and counters in the engine around each part of a Tick, e.g. the decisions of the Tactical AI, the Candidate Tiles it weighs, each Hit chance it forms, each line walked over the Pieces, a [Blast](../../design/mechanics/tactical-combat.md#blasts), and the check of the state. Each span knows the span it lies in, so that the profile says what a part took by itself, and together they cover nearly the whole Tick, so that no large part of it stays unexplained. They are off unless turned on, cost no measurable time while off, and never change a result.
+- **Benchmark script:** one npm script plays the Tactical combat benchmark, or one CombatMap and seed of it, and saves and prints its times. Profiling costs time of its own, so it never runs while the times are taken: on request the fights are played again with the probes on, which gives the share of each part and every span of the slowest Time Units, and once more under the sampling profiler of Node, which names the functions. The script also prints a hash of the state each Tactical combat ends in, so that a Performance change meant to change no rule is checked by equal hashes before and after. For a hash check, or for counts taken over many fights, it plays the fights side by side, one process for each up to the number of cores, and then prints no time, since such runs slow each other.
 - **In the browser:** a parameter of the address turns the probes on in the Combat simulator V2 and writes each frame slower than 50 ms to the browser console, with its time in the engine, its time in drawing, and the probes of its Ticks. Nothing of it is shown on the screen.
-- **Frames in a browser:** one npm script plays a Tactical combat of one CombatMap in the Combat simulator V2, or its [replay](../../design/ui/screens/combat-simulator-v2.md#end-and-replay) from a time once it has ended, in a browser drawing on the graphics card, and prints the spread of its frame times, its long tasks, and the slow frames the page writes; on request also each long stretch of the page's JavaScript with the functions it ran, and a trace of the graphics card.
+- **Frames in a browser:** one npm script plays a Tactical combat of one CombatMap in the Combat simulator V2, or its [replay](../../design/ui/screens/combat-simulator-v2.md#end-and-replay) from a time once it has ended, in a browser drawing on the graphics card, and prints the spread of its frame times, its long tasks, and the slow frames the page writes; on request also each long stretch of the page's JavaScript with the functions it ran, and a trace that says how busy each thread of the browser was, e.g. the one that draws and the one that works the rules out, and what the graphics card did.
 
 # Recording a Performance change
 
