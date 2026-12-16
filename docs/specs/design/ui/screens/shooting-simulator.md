@@ -125,4 +125,4 @@ The Shooting simulator as the game draws it:
 
 ![Shooting simulator Screenshot](../../../../images/screens/shooting-simulator.png)
 
-_Captured on 2026-12-12 04:11 UTC._
+_Captured on 2026-12-16 18:25 UTC._
