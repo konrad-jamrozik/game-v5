@@ -51,7 +51,7 @@ The GUI plays the following Sounds. A file of the directory whose Sound name is 
 | `interesting-turn-summary` | When the [Turn summary](screens/turn-summary.md#glossary) [appears after an Advance turn](#turn-summary). |
 | `shot-` followed by a [shot](screens/combat-replay.md#shots) with a hyphen for each underscore, e.g. `shot-light-pistol` | When a Weapon with that shot [fires in the Combat replay](#combat-replay-sounds) or [in a Tactical combat](#tactical-combat-sounds). |
 | `hit-blade`, `hit-kinetic`, `hit-energy` | When a shot of that kind [hits its defender in the Combat replay](#combat-replay-sounds) or [a Combatant in a Tactical combat](#tactical-combat-sounds). |
-| `miss-kinetic-1`, `miss-kinetic-2`, `miss-kinetic-3` | One of the three when a kinetic shot [passes its defender in the Combat replay](#combat-replay-sounds) or [hits no Combatant in a Tactical combat](#tactical-combat-sounds). |
+| `miss-kinetic-1`, `miss-kinetic-2`, `miss-kinetic-3` | One of the three when a kinetic shot [passes its defender in the Combat replay](#combat-replay-sounds). |
 | `hit-blow`, `miss-blow` | When a [Blow](../mechanics/tactical-combat.md#shots) hits a [Combatant](../mechanics/domain-model.md#combat), and when it hits none, [in a Tactical combat](#tactical-combat-sounds). |
 | `release-thrown`, `release-launched`, `release-set` | When the [Release](../mechanics/tactical-combat.md#blasts) of an [Explosive](../mechanics/tactical-combat.md#blasts) with that `delivery` [takes effect in a Tactical combat](#tactical-combat-sounds). |
 | `blast-` followed by a `blast` of an Explosive, e.g. `blast-frag` | When an Explosive with that `blast` [bursts in a Tactical combat](#tactical-combat-sounds). |
@@ -122,7 +122,8 @@ A Tactical combat is watched on the [Map view](screens/combat-simulator-v2.md#gl
 
 1. **Shot:** the `shot-` Sound of the `shot` of the Weapon of the shooter, once, at the Fire.
 2. **Hit:** when the shot hits a [Combatant](../mechanics/domain-model.md#combat), one Sound as it lands on it: `hit-kinetic` for a kinetic shot, and `hit-energy` for an energy shot.
-3. **Miss:** when a kinetic shot hits no Combatant, one of `miss-kinetic-1`, `miss-kinetic-2`, and `miss-kinetic-3` once, as it ends. Which one follows from the place of the Fire in the [Tactical log](../mechanics/tactical-combat.md#play).
+
+A shot that hits no Combatant plays no further Sound, unlike one in the Combat replay: most shots of a Tactical combat hit none, and their Sounds would drown the others.
 
 A [Blow](../mechanics/tactical-combat.md#shots) is shown in the same way, and the GUI plays one Sound for it as it takes effect: `hit-blow` where it hits a Combatant, and `miss-blow` where it hits none.
 
@@ -134,7 +135,7 @@ An Explosive is heard as it is seen too. For each that the Map view shows as the
 4. **Rubble:** `rubble` once, 2 Time Units after a Blast that made at least one [Piece](../mechanics/tactical-combat.md#pieces) fall.
 5. **Flames:** `flames` once as a Blast leaves [Burning Tiles](../mechanics/tactical-combat.md#blasts), and again every 15 Time Units while one of them burns.
 
-A Fire, a Blow, or an Explosive that is shown without being played plays no Sound, e.g. while the Tactical combat is paused or while the slider of its replay is dragged. The shift in pitch of the Sounds of an Explosive follows from the place of its Release in the Tactical log. The [limits on Combat replay Sounds](#combat-replay-sounds) hold for the Tactical combat Sounds as well, i.e. one Sound of a Sound name at one moment, at most 6 at the same time, and the shift in pitch, which follows from the place of the Fire or of the Blow in the Tactical log.
+A Fire, a Blow, or an Explosive that is shown without being played plays no Sound, e.g. while the Tactical combat is paused or while the slider of its replay is dragged. The shift in pitch of the Sounds of an Explosive follows from the place of its Release in the [Tactical log](../mechanics/tactical-combat.md#play). The [limits on Combat replay Sounds](#combat-replay-sounds) hold for the Tactical combat Sounds as well, i.e. one Sound of a Sound name at one moment, at most 6 at the same time, and the shift in pitch, which follows from the place of the Fire or of the Blow in the Tactical log. A Blast is what a fight turns on, so the Player hears each, however many shots are heard with it: a `blast-` Sound is played also while 6 Sounds are playing, and does not count among the 6.
 
 # Sound settings
 
