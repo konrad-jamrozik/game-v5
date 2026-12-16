@@ -197,6 +197,7 @@ The [coverage of parameter GDRs](../mechanics/compendium.md#coverage-of-paramete
 | `tactical_ai_parameters` | `flank_reach` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `flank_time` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `flank_halt_distance` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `flank_look_time` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `least_explosive_tokens` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `combatants_per_explosive_token` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `explosive_token_time` | As for `cautious_step`. |

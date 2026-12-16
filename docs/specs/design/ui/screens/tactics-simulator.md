@@ -78,12 +78,12 @@ Restart combat starts the same Tactical combat again with the Tactics values in 
 What each Tactician has settled, and what it is about to settle, stands in one block for each side, the Agents' side first, and follows the fight, or the slider of the replay, from the state and from `getTacticians`:
 
 - **[Search](../../mechanics/tactical-ai.md#search):** the Search Tile of the side, e.g. "Search Tile (12, 7)", or "None" while it has a Contact.
-- **Bounding overwatch:** before it starts, the least distance to a Contact against `bounding_overwatch_distance`, e.g. "Not yet: nearest Contact 31.0 Tiles, starts at 25", or "Not yet: no Contact". Once it has, which half makes the Bound, since when, how much of `bound_pause` has passed, and each Combatant it waits for, e.g. "Odd Fire teams bound since 412 TU · 8 of 10 TU · waits for Agent 3 to move, Agent 1 to raise", or, while the side has Flanking Fire teams, that none does, e.g. "No Bound while Even Fire teams are [Flanking](../../mechanics/tactical-ai.md#deciding)".
-- **Under fire:** once Bounding overwatch has started, for each half of the Fire teams, how many of its Combatants that go forward would see an opponent in range, e.g. "Odd Fire teams 3 of 4 · Even Fire teams 0 of 4", so that it is read which half has the opponents Under fire, and how far the other is from it.
-- **Flanking:** its Flanking Fire teams, the flanked opponent, the Flank Tile, and the time it has left of `flank_time`, or "None".
+- **Bounding overwatch:** before it starts, the least distance to a Contact against `bounding_overwatch_distance`, e.g. "Not yet: nearest Contact 31.0 Tiles, starts at 25", or "Not yet: no Contact". Once it has, which half makes the Bound, since when, how much of `bound_pause` has passed, and each Combatant it waits for, e.g. "Odd Fire teams bound since 412 TU · 8 of 10 TU · waits for Agent 3 to move, Agent 1 to raise".
+- **Under fire:** each Fire team that has an opponent [Under fire](../../mechanics/tactical-ai.md#flanking), with those opponents, e.g. "Fire team 1: Enemy 2, Enemy 3", or "None".
+- **Flanking:** one line for each Flanking Fire team, and one for the Stance [Flank](../../mechanics/tactical-ai.md#deciding), with the flanked opponent, the Flank Tile, and the time left of `flank_time`, e.g. "Fire team 2 · flank Enemy 3 toward (26, 5) · 143 TU of flank_time left", or "None".
 - **Pathfinder:** its name and the Tile toward which the way left of the side leads.
 - **Fire teams:** one row for each Fire team, with its number, its half, and its Combatants, the [Team leader](../../mechanics/tactical-ai.md#tactician) first and marked, each with its [Task](../../mechanics/tactical-ai.md#deciding). Pressing a row selects its Combatants [Able to fight](../../mechanics/combat.md#combatant-condition-in-a-combat), so that a Stance or an order by pointer is given to that Fire team.
-- **Tactician log:** the Tactician entries of the Decision trace for the side, the latest first, each with its time, e.g. "530 · Flanking Even Fire teams: flank Enemy 3 toward (26, 5)".
+- **Tactician log:** the Tactician entries of the Decision trace for the side, the latest first, each with its time, e.g. "530 · Fire team 2: flank Enemy 3 toward (26, 5)".
 
 ## Decisions
 
@@ -110,7 +110,7 @@ The Tactics values stand for each Tactical combat that Place or Restart combat s
 The Map view also marks what the Tacticians settle, so that a Bound and a way round are seen on the ground. In the fight and at the end, from `getTacticians`:
 
 - **Fire team lines:** while the Fire teams checkbox is on, a line on the floor runs from each Combatant Able to fight to the Team leader of its Fire team, in its [Side colour](combat-simulator-v2.md#glossary), solid for the odd Fire teams and dashed for the even ones.
-- **Tactician marks:** while the Tactician marks checkbox is on, the Tile toward which the way left of each side leads is outlined in its Side colour, and its Flank Tile, while it has one, is marked in Warning as a [Go to](../../mechanics/tactical-combat.md#play) mark is, with a dashed line in Warning from the flanked opponent to it.
+- **Tactician marks:** while the Tactician marks checkbox is on, the Tile toward which the way left of each side leads is outlined in its Side colour, and each Flank Tile of it is marked in Warning as a [Go to](../../mechanics/tactical-combat.md#play) mark is, with a dashed line in Warning from the flanked opponent to it.
 - **Decision marks:** while a line of the Decisions tab is pressed, its five Tiles are tinted by their Tile scores as the Tile scores tint them, its present Tile is marked in Accent as a Go to mark is, the Tile it settled on is outlined in Text, and a line in Text runs to it from the Tile on which its Combatant stood when it decided. They stand in place of the tint of the Tile scores.
 
 # TODOs

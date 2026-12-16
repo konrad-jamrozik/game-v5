@@ -31,7 +31,7 @@ seen_step_weight: 2 # how much more each Step of the way forward counts for each
 spacing_penalty: 0.4 # for another Combatant of its side beside a Candidate Tile: 5 straight Steps of Pull
 spacing_distance: 6 # beyond this distance, in Tiles, another Combatant of its side takes nothing
 shelter_bonus: 1 # what a Sheltered Tile gains: far more than the commitment_margin and the Travel of a few Steps
-shelter_reach: 200 # how long a Path to cover a Combatant that keeps its Tile may take: 5 straight Steps
+shelter_reach: 400 # how long a Path to cover a Combatant that keeps its Tile may take: 10 straight Steps
 shelter_field_of_fire: 0.1 # a Tile is a Sheltered Tile, and has a Shelter, only where a Combatant on it sees at least this share of its Approach Tiles
 approach_distance: 8 # how far, in Tiles, the Approach Tiles of a Tile lie from it at most
 field_of_fire_weight: 0.6 # what seeing every Approach Tile of a Candidate Tile adds to its Tile score
@@ -47,10 +47,11 @@ cautious_reach: 2 # a Path of at most this many Steps is made in Cautious steps,
 body_offence_share: 0.7 # a Combatant stays Kneeling, and without a Lean, while that deals at least this share of the most it could deal on the Tile
 expected_burns: 3 # how many burns a decision counts for an opponent that the flames of an Explosive would catch
 cover_value: 10 # what a decision counts, as health, for an opponent whose cover the Blast of an Explosive would bring down
-flank_angle: 60 # how far round from the rest of its side, in degrees, a Flank Tile lies, as seen from the flanked opponent
-flank_reach: 3000 # the longest way round that Flanking Fire teams take: 75 straight Steps that no opponent sees, or 25 that one does
-flank_time: 2000 # the longest a Flank Tile stands before the Flanking Fire teams give up and the other half bounds: 200 Time Units
-flank_halt_distance: 12 # the Flanking Fire teams give up once one of them sees another opponent than the flanked one this near, in Tiles, and nearer than that one
+flank_angle: 60 # how far round from those that have the flanked opponent Under fire, in degrees, a Flank Tile lies, as seen from the flanked opponent
+flank_reach: 2000 # the longest way round that a Flanking Fire team takes: 50 straight Steps that no opponent sees, which fill the flank_time, or 16 that one does
+flank_time: 2000 # the longest a Flank Tile stands before the Flanking Fire team gives up: 200 Time Units
+flank_halt_distance: 12 # a Flanking Fire team stops and fights once one of it sees another opponent than the flanked one this near, in Tiles, and nearer than that one
+flank_look_time: 100 # how often the Tactician looks for a way round for each Fire team: every 10 Time Units
 least_explosive_tokens: 2 # the fewest Explosive tokens a side holds at Begin
 combatants_per_explosive_token: 8 # beyond those, a side holds one Explosive token for each 8 of its Combatants: 4 for a side of 30
 explosive_token_time: 3000 # how long after its Release an Explosive token comes back: 300 Time Units
