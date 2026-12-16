@@ -314,3 +314,40 @@ The slowest Time Unit of the same code varied from 103.5 ms to 191.2 ms, so the 
 | A figure that is hit drawn together with its flash, in place of a mesh for each step of the flash | GUI | Rejected, 2026-12-12 | Those meshes held up no frame, and the flash would be weaker where two surfaces of a figure overlap | None: 3 of 8 runs had a frame over 40 ms before, and 2 of 8 after. Not applied |
 | The lights of the shots never wholly dark, so that their number never changes | GUI | Rejected, 2026-12-12 | The first light of a shot held up no frame | None: 3 of 12 runs had a frame over 40 ms before, and 5 of 12 after. Not applied |
 | The bodies in front of a Line of fire chosen by their distance from it before any is looked at | Tactical combat | Proposed | Finding which part of its width each of them covers took 5.4% of the large fight | Not estimated |
+
+# Benchmark record investigation, 2026-12-16
+
+The Game designer asked where the time of a fight in the Combat simulator V2 goes. The times and profiles of the investigations above had been kept only in temporary files, most of which were gone, and 11% of the large fight lay in no probe. So the runs of the benchmarks now save [Benchmark records](implementation-performance.md#benchmark-records), and this is the first of them. No rule changed: all 18 fights ended in the same states.
+
+- **T3 thread:** Combat Simulator v2 Performance Review, `209f4381-1175-4041-ba19-9e849afdd053`, 2026-12-16.
+- **Artifacts:** [Combat simulator V2 profile](https://claude.ai/artifact/Bh9681trGMibXVCKES3oqY), the [Benchmark record](implementation-performance.md#glossary) drawn as a page.
+- **Benchmark:** the whole Tactical combat benchmark in three rounds with its profile, `2026-12-16-0811-tactical-18a45ea`, at a [Machine speed](implementation-performance.md#glossary) of 0.95. Frames in a browser on `large_100_suburb` at the Speed 1×: the fight for 78 s and its replay for 61 s, `2026-12-16-0820-browser-18a45ea` and `2026-12-16-0821-browser-18a45ea`, and each traced for 15 s, `2026-12-16-0823-browser-18a45ea` and `2026-12-16-0824-browser-18a45ea`.
+
+Every [Responsiveness target](implementation-performance.md#responsiveness-targets) of a Tactical combat is met while the machine has little else to do:
+
+| Measured                                | Result  | Target |
+| --------------------------------------- | ------- | ------ |
+| Mean of a Time Unit of the large fight  | 14.3 ms | 50 ms  |
+| Slowest Time Unit of the large fight    | 47.7 ms | 100 ms |
+| Slowest Tick on `compound`              | 13.3 ms | 30 ms  |
+| Slowest Tick on `town_block`            | 11.6 ms | 30 ms  |
+| Slowest frame, the fight and the replay | 16.8 ms | 50 ms  |
+
+A busy machine is what misses them. The large fight on the seed 1 took 16.9 ms a Time Unit in this run, and 49.7 ms a quarter of an hour earlier, while other programs kept 16 of the 32 threads of the machine busy; its slowest Time Unit then took 475 ms.
+
+| Part of the large fight                                                         | Share of its time |
+| ------------------------------------------------------------------------------- | ----------------- |
+| Choosing a Tile: the searches for ways and Paths over the Combat map            | 25%               |
+| Choosing a Tile: picking the Candidate Tiles and their Tile scores              | 14%               |
+| Reading the state before each Tick and making the new one unchangeable after it | 18%               |
+| Lines of fire, wherever the rules ask for them                                  | 16%               |
+
+Of 272 Tiles in reach, a decision picks 43 Candidate Tiles and works out the Tile score of 6. In the browser, the page is busy 43% of the time during the fight, and the Worker, which works the rules out, 10%.
+
+| Performance change | Subsystem | Status | Reason | Observed gain |
+| --- | --- | --- | --- | --- |
+| Benchmark records, with probes that know the span each lies in, a Machine speed, `npm run perf:runs`, and `npm run perf:report` | Tools | Applied, 2026-12-16, in [`200c801`](https://github.com/konrad-jamrozik/game-v5/commit/200c801d361073871895b39985805db746a5ee8e), [`18a45ea`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/18a45eaded46261da946e330681cbb5acca82243), and [`0e91b8d`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/0e91b8dbd723ee5789681b9182e5b142df58ca99) | A later question is answered without measuring again | None; 0.2% of the large fight lies in no probe, in place of 11% |
+| The Worker keeps its working state from one Tick to the next, in place of reading it from the state and making a new state unchangeable in each | Tactical combat | Proposed | Both take the whole state, however little a Tick changed | Not applied; estimated at no more than 18% of the large fight |
+| The searches for ways and Paths over a part of the Combat map, e.g. no farther than the opponents that count | Tactical AI | Proposed | They reach 272 Tiles for the 6 that get a Tile score; a smaller reach may change where a Combatant goes | Not applied; estimated at no more than 25% of the large fight |
+| The Combat map of a state from the Worker not checked again where it equals the one checked last | GUI | Proposed | The page checks the same Combat map for each state it takes over | Not applied; estimated at 6% of the JavaScript of the page |
+| The height of the Map view kept until the window changes, in place of asked of the browser for every symbol | GUI | Proposed | Asking for it may make the browser lay the page out again | Not applied; estimated at 4% of the JavaScript of the page in the fight, and 7% in the replay |
