@@ -31,7 +31,7 @@ seen_step_weight: 2 # how much more each Step of the way forward counts for each
 spacing_penalty: 0.4 # for another Combatant of its side beside a Candidate Tile: 5 straight Steps of Pull
 spacing_distance: 6 # beyond this distance, in Tiles, another Combatant of its side takes nothing
 shelter_bonus: 1 # what a Sheltered Tile gains: far more than the commitment_margin and the Travel of a few Steps
-shelter_reach: 400 # how long a Path to cover a Combatant that keeps its Tile may take: 10 straight Steps
+shelter_reach: 400 # how long a Path to cover a Combatant that keeps its Tile may take, and one to go aside from behind its own side: 10 straight Steps
 shelter_field_of_fire: 0.1 # a Tile is a Sheltered Tile, and has a Shelter, only where a Combatant on it sees at least this share of its Approach Tiles
 approach_distance: 8 # how far, in Tiles, the Approach Tiles of a Tile lie from it at most
 field_of_fire_weight: 0.6 # what seeing every Approach Tile of a Candidate Tile adds to its Tile score
@@ -42,7 +42,7 @@ unspotted_weight: 0.35 # how much hitting an opponent counts where it is only th
 suppression_value: 0.03 # what each point of Suppression that a shot brings counts for, as health
 stun_weight: 0.6 # and each point of Stun
 focus_bonus: 15 # percent by which a target that another Combatant of its side has a Shoot at counts for more
-friendly_fire_weight: 1 # how much the chance of a shot to hit one of its own side weighs against its Hit chance
+friendly_fire_weight: 3 # how much the chance of a shot to hit one of its own side weighs against its Hit chance
 cautious_reach: 2 # a Path of at most this many Steps is made in Cautious steps, with the weapon raised
 body_offence_share: 0.7 # a Combatant stays Kneeling, and without a Lean, while that deals at least this share of the most it could deal on the Tile
 expected_burns: 3 # how many burns a decision counts for an opponent that the flames of an Explosive would catch

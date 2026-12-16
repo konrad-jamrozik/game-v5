@@ -442,7 +442,7 @@ A Shot type trades time for a narrower Spread, or one Aim for several shots. The
 
 - **Time of the Aim:** the `aim` of the Shot type × the `aim_half_time` of the Weapon handling.
 - **Fires:** the `fires` of the Shot type. The first lasts one Tick, and each further one `burst_interval`.
-- **A Fire with nothing to shoot at:** a Fire makes no shot, and no further Fire follows it, when the side of its shooter has no Contact of its target or its shooter has no Line of fire to its target, by the state the Tick of the Fire found.
+- **A Fire with nothing to shoot at:** a Fire makes no shot, and no further Fire follows it, when the side of its shooter has no Contact of its target or its shooter has no Line of fire to its target, by the state the Tick of the Fire found. A [Held Fire](tactical-ai.md#held-fire) is such a Fire too.
 
 E.g., with an `aim` of 1 and a `fires` of 3 for the Burst, an `aim_half_time` of 30, and a `burst_interval` of 3, the three shots of a Burst are made in the Ticks that end 31, 34, and 37 Ticks after its Aim started.
 
