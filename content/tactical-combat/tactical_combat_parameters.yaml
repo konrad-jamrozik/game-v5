@@ -17,7 +17,7 @@ aimed_shot: { aim: 3, fires: 1 }
 scoped_shot: { aim: 6, fires: 1 }
 burst: { aim: 1, fires: 3 }
 full_auto: { aim: 1, fires: 10 }
-burst_interval: 3 # each Fire of a Shot type after its first
+burst_interval: 4 # each Fire of a Shot type after its first
 scoped_sight_angle: 15 # degrees to either side of the target that a shooter sees during the Aim of a Scoped shot
 sight_range: 30 # the farthest, in Tiles, that a Combatant sees and has a Line of fire
 reference_attribute: 100 # the Attribute at which every number of the content holds as authored, e.g. the Spreads of a Weapon handling

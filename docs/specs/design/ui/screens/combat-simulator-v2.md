@@ -200,7 +200,7 @@ A Combatant must be told from the ground and from the other side at a glance, an
 
 Each Combatant of the Selection stands in a ring on the floor in Accent, and the selected Combatant in a thicker one.
 
-The [bodies](../../mechanics/tactical-combat.md#bodies) of the rules are made from this figure, so that a shot hits what is seen. The Implementation's script `npm run bodies:generate` makes them: for each way a Combatant holds itself, the Voxels whose middle lies in the figure as it stands still in that way, with a vest and a helmet and its weapon raised, without the weapon. The Implementation keeps what the script makes, and a test of it fails while the two differ.
+The [bodies](../../mechanics/tactical-combat.md#bodies) of the rules are made from this figure, so that a shot hits what is seen. The Implementation's script `npm run bodies:generate` makes them: for each way a Combatant holds itself and each figure it can be, the Voxels whose middle lies in that figure as it stands still in that way, without the weapon. The Implementation keeps what the script makes, and a test of it fails while the two differ.
 
 What a Combatant does is seen on its figure, so that the fight is read off the Map view:
 
