@@ -71,7 +71,7 @@ The Tactics panel shows a part for each stage of a [Tactical combat](../../mecha
 - **Placement:** as in the Combat simulator V2. Begin also makes each Set Stance input of the Drill, and the Set Tactical AI input for a side the Tactical AI does not play.
 - **Fight and end:** five tabs, Fight, Tactician, Decisions, Values, and Combatant archetypes. The Fight tab holds the parts of the fight, or of the end, of the Combat panel, and its Sight part also holds the Fire teams checkbox, which the K key presses, and the Tactician marks checkbox, which the J key presses, both on when the screen opens.
 
-Restart combat starts the same Tactical combat again with the Tactics values in force, so that one fight is tried under other numbers: the same Drill, seed, and Tiles, in Plain view where it was, the same [Tactical inputs](../../mechanics/tactical-combat.md#play) of Begin, and none since.
+Restart combat starts the same Tactical combat again with the Tactics values in force, so that one fight is tried under other numbers: the same Drill, seed, and Tiles, in Plain view where it was, the same [Tactical inputs](../../mechanics/tactical-combat.md#play) of Begin, and none since. Restart with new seed does so with a seed of its own.
 
 ## Tactician
 
@@ -103,7 +103,7 @@ The Game designer tries other numbers for how a side decides, what it notices, a
 
 What each kind of Combatant is good at is tried on the Combatant archetypes tab, which is [that of the Combat simulator V2](combat-simulator-v2.md#combatant-archetypes) for the CombatantArchetypes of the Tactics values. What is changed on one of the two screens changes nothing on the other.
 
-The Tactics values stand for each Tactical combat that Place or Restart combat starts, and not for one under way.
+The Tactics values stand for each Tactical combat that Place, Restart combat, or Restart with new seed starts, and not for one under way.
 
 # Map view marks
 
