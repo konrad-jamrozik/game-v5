@@ -49,8 +49,10 @@ expected_burns: 3 # how many burns a decision counts for an opponent that the fl
 cover_value: 10 # what a decision counts, as health, for an opponent whose cover the Blast of an Explosive would bring down
 flank_angle: 60 # how far round from those that have the flanked opponent Under fire, in degrees, a Flank Tile lies, as seen from the flanked opponent
 flank_reach: 2000 # the longest way round that a Flanking Fire team takes: 50 straight Steps that no opponent sees, which fill the flank_time, or 16 that one does
+stalled_time: 200 # a Fire team that gets nowhere shoots from where it stands for 20 Time Units before it goes round
+stalled_offence: 0.3 # and goes only where none of it would deal more than this from there: what a rifle deals to a Kneeling opponent behind a Half-wall some 26 Tiles off
 flank_time: 2000 # the longest a Flank Tile stands before the Flanking Fire team gives up: 200 Time Units
-flank_halt_distance: 12 # a Flanking Fire team stops and fights once one of it sees another opponent than the flanked one this near, in Tiles, and nearer than that one
+flank_halt_distance: 12 # a Flanking Fire team stops and fights once one of it sees another opponent than the flanked one this near, in Tiles, and nearer than that one; and nobody leaves for cover while an opponent this near has none against it
 flank_look_time: 100 # how often the Tactician looks for a way round for each Fire team: every 10 Time Units
 least_explosive_tokens: 2 # the fewest Explosive tokens a side holds at Begin
 combatants_per_explosive_token: 8 # beyond those, a side holds one Explosive token for each 8 of its Combatants: 4 for a side of 30

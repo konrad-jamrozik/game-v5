@@ -364,6 +364,8 @@ This page inventories declared glossary entries. It does not establish terminolo
 | Open Door | A Door that a Combatant has stepped through in the Tactical combat. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Open History entry | What the History entry of the current Turn would hold if Advance turn ended it at the [Current world state](../specs/design/foundation/engine-contract.md#player-actions-and-turns), without the Turn report part, [derived](../specs/design/foundation/world-history.md#open-history-entry) from the [Timeline](../specs/design/foundation/engine-contract.md#persisted-data). It is neither a History entry nor part of the History, and it changes with every [Player action](../specs/design/foundation/engine-contract.md#player-actions-and-turns), undo, and redo. | [WHIST — History and Turn Report](../specs/design/foundation/world-history.md#glossary) |
 | Open Hit chance | The Hit chance of a shot at a body that nothing hides, read from a table that the [Game build](../specs/design/foundation/core-concepts.md#game-build-and-content) holds. | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
+| Open shot | What a Combatant has at an opponent that is Open to it and that looks away from it or is near, so that it [shoots at once](../specs/design/mechanics/tactical-ai.md#firing-positions), as it stands. | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
+| Open to | Of an opponent: that a Combatant would [deal enough](../specs/design/mechanics/tactical-ai.md#firing-positions) to it from the Tile on which it stands, and that the Tile of the opponent does not [shelter](../specs/design/mechanics/tactical-combat.md#what-shelters) it against that Combatant. | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Overwatching | The Task of a Combatant with the Stance Advance that keeps its Tile, with its weapon raised, while the other half of the Fire teams of its side makes its Bound. | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Owned count | For one Item, its count in Storage plus its Equipped count; for one AmmoType, its count in Storage. | [EQUIP — Equipment](../specs/design/mechanics/equipment.md#glossary) |
 | Panic | How alarmed the public is, from 0% to 100%; the Campaign is lost when it gets high enough. | [DOM — Domain Model](../specs/design/mechanics/domain-model.md#glossary) |
@@ -509,6 +511,7 @@ This page inventories declared glossary entries. It does not establish terminolo
 | Spread | The angle, in degrees, by which a shot may stray to any side of the line from the weapon to the Aim point. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Spread factor | What the Spread of the shots of a Combatant is multiplied by for what the fight has done to it, at least 1. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Sprint step | The fastest Step type, which a Combatant makes with its weapon lowered. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
+| Stalled | Of a Fire team: that it has opponents Under fire whose cover leaves it so little to hit that it gets nowhere where it stands. | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Stamp | What a Copy or a Cut took from a Region, which Paste puts down again. | [MAPED — Combat Map Editor](../specs/design/ui/screens/combat-map-editor.md#glossary) |
 | Stance | What one Combatant is commanded to do: Advance, Flank, Hold position, or Fall back. | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Standard step | The Step type of middling speed, which a Combatant makes with its weapon lowered. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
@@ -592,7 +595,7 @@ This page inventories declared glossary entries. It does not establish terminolo
 | Type | A named description of the structure and permitted values of data. A Type may be composed of other Types through properties, collections, unions, or references. Similar to a type declaration in a programming language. | [CORE — Core Concepts](../specs/design/foundation/core-concepts.md#glossary) |
 | UI designer | The Persona that designs player-facing interfaces over the engine API. | [CONV — Specification Conventions](../specs/governance/conventions/spec-conventions.md#glossary) |
 | Unconscious | Of a Combatant: Incapacitated by what stunned it, until it comes to. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
-| Under fire | Of an opponent: that a Combatant of a Fire team that goes forward would see it in range from the Tile on which it stands. Such a Fire team has that opponent Under fire. | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
+| Under fire | Of an opponent: that a Combatant of a Fire team that goes forward would see it in range, or would deal enough to it from further off, from the Tile on which it stands. Such a Fire team has that opponent Under fire. | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Undone action | A Timeline entry after the [Timeline pointer](../specs/design/foundation/engine-contract.md#persisted-data), which redo can reach again. The Undone actions are always the last Timeline entries of the Timeline, and committing a new action removes all of them. | [TIMELINE — Timeline](../specs/design/foundation/timeline.md#glossary) |
 | Unfinished Mission site | A Mission site whose lifecycle state is not a Final Mission site state, i.e. Active or [Deployed](../specs/design/mechanics/agents-spec.md#assignments). | [MISSION — Missions](../specs/design/mechanics/missions.md#glossary) |
 | Unlocked | Whether the Agency may buy an Item or an AmmoType. | [EQUIP — Equipment](../specs/design/mechanics/equipment.md#glossary) |
@@ -768,6 +771,8 @@ Each row lists the Prohibited synonyms that the owning Glossary records for a te
 | Sound, naming a Noise; loudness | Noise | [TDETECT — Tactical Detection](../specs/design/mechanics/tactical-detection.md#glossary) |
 | Attack value | Offence | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Base Hit chance; raw Hit chance | Open Hit chance | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
+| Clear shot; clean shot | Open shot | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
+| Exposed to, of an opponent; vulnerable | Open to | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Covering, naming a Task; supporting | Overwatching | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Lot; plot | Parcel | [MAPGEN — Map Generation](../specs/design/mechanics/map-generation.md#glossary) |
 | Participation; agent history; past participation | Participation history | [DOM — Domain Model](../specs/design/mechanics/domain-model.md#glossary) |
@@ -814,6 +819,7 @@ Each row lists the Prohibited synonyms that the owning Glossary records for a te
 | Detected; revealed; visible, naming a Combatant | Spotted | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Dispersion; accuracy, naming a Spread; cone of fire | Spread | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Dash; charge | Sprint step | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
+| Stuck; held up | Stalled | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Posture; behaviour; aggression | Stance | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Normal step; default step | Standard step | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Spawn area; deployment zone | Starting area | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
