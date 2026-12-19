@@ -43,7 +43,7 @@ Waits on: whether the Game designer wants either option drafted as a design chan
 
 Started on 2026-11-28 in two T3 threads: `Combat Replay Visual Upgrade Ideas`, ID `ad29d65a-3462-4ef4-91c7-ba2aca1ff431`, and `Isometric Wireframe of Armored Soldier`, ID `5823a6e6-4870-4937-a243-f359390294cc`.
 
-The goal is a step change in the [Combatants](../../design/mechanics/domain-model.md#combat) of the [Combat replay](../../design/ui/screens/combat-replay.md), toward a sober, tense, lived-in look, not a refinement of the current SVG figures. The Game designer approved the "Combatant Art Bible", <https://claude.ai/artifact/Fo76KfRBekqjw7eDRFqjnJ>: three mood pillars, squared Agents against asymmetric Enemies, values before hues, one cold light, no outlines, full bodies with legs, and a look of its own for each [Faction](../../design/mechanics/domain-model.md#factions). Blender and other external 3D modelling tools are ruled out.
+The goal is a step change in the [Combatants](../../design/mechanics/domain-model.md#combat) of the [Combat replay](../../design/ui/screens/combat-replay.md), toward a sober, tense, lived-in look, not a refinement of the current SVG figures. Its art direction is proposed in the "Combatant Art Bible", <https://claude.ai/artifact/Fo76KfRBekqjw7eDRFqjnJ>, a private page that the Game designer has not yet reviewed: three mood pillars, squared Agents against asymmetric Enemies, values before hues, one cold light, no outlines, full bodies with legs, and a look of its own for each [Faction](../../design/mechanics/domain-model.md#factions). Blender and other external 3D modelling tools are ruled out.
 
 The Game designer chose the route: rigged models, made by this pipeline.
 
@@ -67,7 +67,9 @@ Next: put the trial soldier on the [Battlefield](../../design/ui/screens/combat-
 
 # Write one art bible for images, Sounds and music
 
-Requested on 2026-12-01 by the Game designer, from the "Combatant Art Bible", <https://claude.ai/artifact/Fo76KfRBekqjw7eDRFqjnJ>, which the T3 thread `Combat Replay Visual Upgrade Ideas`, ID `ad29d65a-3462-4ef4-91c7-ba2aca1ff431`, wrote and the Game designer approved on 2026-11-28.
+Requested on 2026-12-01 by the Game designer, from the "Combatant Art Bible", <https://claude.ai/artifact/Fo76KfRBekqjw7eDRFqjnJ>, which the T3 thread `Combat Replay Visual Upgrade Ideas`, ID `ad29d65a-3462-4ef4-91c7-ba2aca1ff431`, wrote on 2026-11-28.
+
+Postponed on 2026-12-16 in the T3 thread `Reducing Game Spec to High-Level`, ID `2abd1f07-d3c5-4279-931a-8b79efa72072`, until the Game designer raises it: it needs art direction the Game designer has not decided, and the Combatant Art Bible is not yet reviewed. Until then nobody writes it or fills its gaps with invented direction.
 
 The game has no single source for its mood. Visual Design holds only the tokens and components of the GUI; [Music](../../design/ui/music.md) says how the [Soundtrack](../../design/ui/music.md#glossary) plays, and its moods are only a list in `assets/music/music-taxonomy.md`; Sounds says when each [Sound](../../design/ui/sounds.md#glossary) plays, not how it should sound; and the prompts that made the [Background artwork](../../design/ui/visual-design.md#glossary) and the reference images are not recorded. The Combatant Art Bible covers only the Combatants of the Combat replay.
 
@@ -85,4 +87,22 @@ Open questions for the Game designer:
 - Where it lives: a [Design specification](../conventions/spec-conventions.md#specifications) beside Visual Design and Sounds, which the `apply` skill keeps true, or a document under `assets/` beside the music taxonomy.
 - Whether the reference images in OneDrive, e.g. the Exalt Liquidator and Black Lotus images, are copied into `assets/images/` so the art bible can link them.
 
+- How Enemies of Black Lotus look, how images other than those of Combatants look, how each kind of Sound should feel, and which prompts are worth keeping as templates: nothing records them yet.
+
 Next: once those are settled, write the art bible from the Combatant Art Bible, the music taxonomy, Sounds and Visual Design, and link it from each of them.
+
+## Visual language quarantined until then
+
+On 2026-12-16 the Design specifications were cut to [what the code cannot say](../conventions/design-spec-conventions.md#what-belongs-in-a-design-specification). The visual language was left out of that cut on purpose, so that nothing recorded about it is lost before the art bible exists. These texts are quarantined: they hold values, sizes, and the details of components that the conventions leave to the code, and they stay as they are until the art bible is written.
+
+- [Visual Design](../../design/ui/visual-design.md), whole.
+- In [Combat Replay](../../design/ui/screens/combat-replay.md), the sections on how the Battlefield, its figures, and its shots look.
+- In [Combat Simulator V2](../../design/ui/screens/combat-simulator-v2.md), the sections on how [Pieces](../../design/mechanics/tactical-combat.md#pieces), Combatants, and [Blasts](../../design/mechanics/tactical-combat.md#blasts) are drawn on the [Map view](../../design/ui/screens/combat-simulator-v2.md#glossary).
+- `assets/music/music-taxonomy.md`, which is no [specification](../conventions/spec-conventions.md#specifications).
+
+Writing the art bible ends the quarantine, and the same change splits these texts by one question, who needs to read them:
+
+- **Kept in Visual Design:** the visual direction, e.g. "a dark tactical command console"; what each colour means, and that each has one role; and the rules that all screens share, e.g. that text nested under a heading is never larger than the heading. A new screen is designed from them, and the code does not say them.
+- **Moved to the art bible:** mood, shapes, lighting, the look of each [Faction](../../design/mechanics/domain-model.md#factions), what the art must never do, prompts, and references. Whoever makes an image, a Sound, or a [Track](../../design/ui/music.md#glossary) reads them, often an image or music model that never sees the code. The art palette and the prompts stay there with their exact values, because no code holds them.
+- **Left to the code:** the exact colours and sizes of the interface, which `src/web/styles.css` of the [Implementation](../conventions/spec-conventions.md#artifacts) holds.
+- **Deleted:** the styling of a single component, e.g. of a table or a slider, unless several screens share the rule.

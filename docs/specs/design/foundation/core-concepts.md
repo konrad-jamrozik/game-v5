@@ -5,7 +5,7 @@
 | Spec ID | CORE |
 | Family | Foundation |
 | Audience | Engine designer, Content designer, UI designer, AI designer, Implementer |
-| Owns | Shared vocabulary for modeling and engine execution, e.g. Campaign, Session, and Game build. |
+| Owns | The words that every other specification builds on, e.g. Campaign, Session, and Game build, and what sets Authoritative values apart from Derived ones. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -43,8 +43,8 @@ What a version of the game supplies: shared by every Campaign and unchanged duri
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
 | Game build | A particular version of the game's data and of the executable implementation of its Game rules, supplied together. | Build. Ordinary build-tool operations keep their meaning. |
-| Game build ID | The text that tells one Game build from another: the date, in Pacific Standard Time all year, of the Implementation commit the Game build is made from, that commit's number among the commits of that date in its history, and the first seven characters of its hash, e.g. "2026-11-25 PST #48 ec8d48c". A Game build made without a known commit has the Game build ID "dev". No version number and no hash of the game data is part of it. | Game build version; build version; version number; build hash |
-| Game rules | The rules of the game: which actions the player may take, what each action changes, what happens when the player ends a turn, and what each query reports. A Game build implements them, and the specifications state them. | Game behavior; game behaviour. Ordinary uses of "behavior", e.g. the behavior of an interface, remain valid. |
+| Game build ID | The text that tells one Game build from another, made from the date, the number on that date, and the hash of the Implementation commit the Game build is made from, e.g. "2026-11-25 PST #48 ec8d48c", or "dev" where that commit is not known. No version number and no hash of the game data is part of it. | Game build version; build version; version number; build hash |
+| Game rules | The rules of the game: which actions the player may take, what each action changes, what happens when the player ends a turn, and what each query reports. A Game build implements them. | Game behavior; game behaviour. Ordinary uses of "behavior", e.g. the behavior of an interface, remain valid. |
 | Game Data Record (GDR) | Concrete game data supplied by a Game build, conforming to a declared Type and immutable during gameplay; a GDR is never instantiated. | Content entry; Content; entry; entries; Content definition; GDR role, for which say GDR purpose. The Content Family, document titles, and the Display content GDR purpose keep their names. |
 
 ## Campaign and Session
@@ -64,8 +64,8 @@ Classifications of a value, whether a GDR or Campaign state supplies it.
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Authoritative value | A value that a GDR supplies, or a value of Campaign state that specifications define by its initial value and the changes the Game rules make to it, rather than by a formula over other values. | Authoritative fact |
-| Derived value | A value that specifications define by a formula over the Authoritative values of one Campaign state and of GDRs. It always equals that formula applied to the Campaign state as it is at that moment. | Computed value; calculated value |
+| Authoritative value | A value that a GDR supplies, or a value of Campaign state that is given by its initial value and the changes the Game rules make to it, rather than calculated from other values. | Authoritative fact |
+| Derived value | A value that the Game rules calculate from the Authoritative values of one Campaign state and of GDRs. It always equals that calculation applied to the Campaign state as it is at that moment. | Computed value; calculated value |
 
 # Campaign versus Session
 
@@ -73,17 +73,17 @@ A Campaign and a Session differ in kind: a Session is not part of any Campaign, 
 
 # Authoritative and Derived values
 
-A Derived value's formula reads only the current Campaign state and GDRs, never an earlier Campaign state. Replaying a Campaign would reproduce every value, but that does not make a value Derived. The classification has the following consequences:
+A Derived value is calculated from the current Campaign state and GDRs alone, never from an earlier Campaign state. Replaying a Campaign would reproduce every value, but that does not make a value Derived. The classification has the following consequences:
 
-- **A Derived value follows its inputs:** when an Authoritative value its formula uses changes, the Derived value changes too, without any rule saying so.
-- **An Authoritative value changes only when the Game rules change it:** the Game rules change only the Authoritative values its specification says it changes. E.g., an unlock recorded as earned stays earned after its condition stops holding.
+- **A Derived value follows its inputs:** when an Authoritative value it is calculated from changes, the Derived value changes too, without any rule saying so.
+- **An Authoritative value changes only when the Game rules change it:** e.g., an unlock recorded as earned stays earned after its condition stops holding.
 - **Campaign state consists of Authoritative values:** two Campaign states are equal exactly when their Authoritative values are equal.
 
 Which values are Authoritative is the Engine designer's choice, because the player can see the difference.
 
 E.g., current health always equals base health minus damage taken, and a level-up raises base health by 5. If [base health](../mechanics/agents-spec.md#combatant-attributes) and [damage taken](../mechanics/combat.md#combat-rounds-and-results) are Authoritative, [current health](../mechanics/agents-spec.md#combatant-attributes) rises by 5. If base health and current health are Authoritative, damage taken rises by 5 instead.
 
-The way a specification defines a value fixes its classification, so no separate label is needed. The classification is independent of mutability, of player visibility, and of what an implementation stores.
+How a value comes about fixes its classification, so no separate label is needed. The classification is independent of mutability, of player visibility, and of what an implementation stores.
 
 # The GDR abbreviation
 

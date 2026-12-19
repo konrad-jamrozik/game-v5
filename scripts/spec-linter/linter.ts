@@ -1,4 +1,4 @@
-import type { Blockquote, Heading, ListItem, Paragraph, RootContent, Table } from 'mdast'
+import type { Blockquote, Code, Heading, InlineCode, ListItem, Paragraph, RootContent, Table } from 'mdast'
 import type { Node } from 'unist'
 
 import {
@@ -853,6 +853,43 @@ function validateRepetition(parsed: ParsedInput, diagnostics: Diagnostic[]): voi
   }
 }
 
+/** The languages of a code block that shows a diagram or the text of a file, and never a formula. */
+const NON_FORMULA_LANGUAGES = new Set(['mermaid', 'yaml', 'json', 'html'])
+/** An equals sign of its own, i.e. none that is part of a comparison or an arrow. */
+const EQUATION = /(?<![=<>!])=(?![=>])/
+/** A call or a path of an operation of the engine API, e.g. "loadCampaign(id)" or "session.saves.list". */
+const API_OPERATION = /^(?:[a-z]\w*(?:\.\w+)*\([^()]*\)|(?:session|player|developer)\.\w+(?:\.\w+)*)$/
+
+function isCode(node: Node): node is Code | InlineCode {
+  return node.type === 'code' || node.type === 'inlineCode'
+}
+
+/**
+ * Rejects what the code holds in every Design specification and every overview beside one: a formula, and an operation
+ * of the engine API. The word budgets file lists the documents for which the Game designer asked for a formula.
+ */
+function validateLeftToTheCode(parsed: ParsedInput, diagnostics: Diagnostic[]): void {
+  const exempt = new Set((parsed.wordBudgets?.mayStateFormulas ?? []).map(normalizePath))
+  for (const { path, document } of [...parsed.specifications, ...parsed.overviews]) {
+    if (!path.startsWith(`${parsed.specificationRoot}/design/`) || exempt.has(path)) continue
+    visit(document.tree, (node) => {
+      if (!isCode(node)) return
+      const { value } = node
+      const language = node.type === 'code' ? node.lang : undefined
+      const isFormula = EQUATION.test(value) && !NON_FORMULA_LANGUAGES.has(language ?? '')
+      const isOperation = node.type === 'inlineCode' && API_OPERATION.test(value)
+      if (!isFormula && !isOperation) return
+      addDiagnostic(
+        diagnostics,
+        path,
+        node,
+        'SPEC615',
+        `"${value.trim().split('\n')[0]?.slice(0, 60) ?? ''}" is ${isFormula ? 'a formula' : 'an operation of the engine API'}, which the code holds; say in prose what depends on what, or what the operation is for.`,
+      )
+    })
+  }
+}
+
 function validateOverviewLength(specification: Specification, overview: Heading, diagnostics: Diagnostic[]): void {
   const words = wordCount(sectionNodes(specification.document, overview).map(renderedText).join(' '))
   if (words > OVERVIEW_WORD_LIMIT) {
@@ -1600,6 +1637,7 @@ export function analyzeSpecifications(input: LintInput): SpecificationAnalysis {
   validateLayout(parsed, diagnostics)
   validateWordBudgets(parsed, diagnostics)
   validateRepetition(parsed, diagnostics)
+  validateLeftToTheCode(parsed, diagnostics)
   validateLinks(parsed, diagnostics)
   validateFamilyOverviews(parsed, diagnostics)
   validateNoRelationshipsSection(parsed.specifications, diagnostics)

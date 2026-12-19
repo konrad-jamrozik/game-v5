@@ -1,41 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1080" viewBox="0 0 1000 1080" role="img" aria-label="Specification layers from top to bottom. Mechanics, from its top layer to its bottom layer: Turn Advancement; Investigations; Leads and Progression, Tactical AI; Compendium, Economy and Upgrades, Map Generation, Missions, Tactical Detection, Tactical Strain; Equipment, Tactical Combat; Agent Recovery, Combat; Agents, Attributes, Factions, Panic and Endings; Domain Model. Foundation, from its top layer to its bottom layer: Configuration; Developer Access, History and Turn Report; Campaign Lifecycle, Timeline; Autopilot, Campaign Instances, Saves; Determinism and Randomness, Game Data Records, Player API; Campaign State, Conditions, Effect Lists, Numbers; Engine Contract; Core Concepts.">
-  <title>Specification layers from top to bottom. Mechanics, from its top layer to its bottom layer: Turn Advancement; Investigations; Leads and Progression, Tactical AI; Compendium, Economy and Upgrades, Map Generation, Missions, Tactical Detection, Tactical Strain; Equipment, Tactical Combat; Agent Recovery, Combat; Agents, Attributes, Factions, Panic and Endings; Domain Model. Foundation, from its top layer to its bottom layer: Configuration; Developer Access, History and Turn Report; Campaign Lifecycle, Timeline; Autopilot, Campaign Instances, Saves; Determinism and Randomness, Game Data Records, Player API; Campaign State, Conditions, Effect Lists, Numbers; Engine Contract; Core Concepts.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="972" viewBox="0 0 1000 972" role="img" aria-label="Specification layers from top to bottom. Mechanics, from its top layer to its bottom layer: Tactical AI; Agent Recovery, Compendium, Map Generation, Missions, Tactical Detection, Tactical Strain; Economy and Upgrades, Equipment, Investigations, Tactical Combat, Turn Advancement; Combat, Leads and Progression; Agents, Attributes, Factions, Panic and Endings; Domain Model. Foundation, from its top layer to its bottom layer: Configuration; Campaign Lifecycle, Timeline; Autopilot, Campaign Instances, Developer Access, Saves; Determinism and Randomness, Game Data Records, History and Turn Report; Campaign State, Conditions, Numbers, Player API; Effect Lists, Engine Contract; Core Concepts.">
+  <title>Specification layers from top to bottom. Mechanics, from its top layer to its bottom layer: Tactical AI; Agent Recovery, Compendium, Map Generation, Missions, Tactical Detection, Tactical Strain; Economy and Upgrades, Equipment, Investigations, Tactical Combat, Turn Advancement; Combat, Leads and Progression; Agents, Attributes, Factions, Panic and Endings; Domain Model. Foundation, from its top layer to its bottom layer: Configuration; Campaign Lifecycle, Timeline; Autopilot, Campaign Instances, Developer Access, Saves; Determinism and Randomness, Game Data Records, History and Turn Report; Campaign State, Conditions, Numbers, Player API; Effect Lists, Engine Contract; Core Concepts.</title>
   <style>
     :root { --bg: #ffffff; --muted: #5b6676; --frame: #c3c9d4; --frame-fill: #f8f9fb;
       --r0-bg: #e9ebef; --r0-fg: #3d4452;
-      --r1-bg: #e6e9f1; --r1-fg: #394362;
-      --r2-bg: #e3e7f3; --r2-fg: #344173;
-      --r3-bg: #dfe5f5; --r3-fg: #304083;
-      --r4-bg: #dee4f6; --r4-fg: #303e8f;
-      --r5-bg: #e1e2f6; --r5-fg: #3c3990;
-      --r6-bg: #e4e0f6; --r6-fg: #483490;
-      --r7-bg: #e7def6; --r7-fg: #542f91;
-      --r8-bg: #eaddf4; --r8-fg: #612d8a;
-      --r9-bg: #eedcf1; --r9-fg: #6e2c7c;
-      --r10-bg: #f1dcee; --r10-fg: #7b2b6e;
-      --r11-bg: #f5dbeb; --r11-fg: #892a60;
-      --r12-bg: #f7dbe1; --r12-fg: #8f2f4c;
-      --r13-bg: #f9dad4; --r13-fg: #933534;
-      --r14-bg: #fbdac8; --r14-fg: #963c1d;
-      --r15-bg: #fdd9bb; --r15-fg: #9a4206; }
+      --r1-bg: #e5e9f1; --r1-fg: #384266;
+      --r2-bg: #e1e6f4; --r2-fg: #32417b;
+      --r3-bg: #dde4f6; --r3-fg: #2d3f8f;
+      --r4-bg: #e1e2f6; --r4-fg: #3c3990;
+      --r5-bg: #e4dff6; --r5-fg: #4b3390;
+      --r6-bg: #e8ddf6; --r6-fg: #5a2d91;
+      --r7-bg: #eddcf2; --r7-fg: #6b2c80;
+      --r8-bg: #f1dcee; --r8-fg: #7b2b6e;
+      --r9-bg: #f6dbea; --r9-fg: #8c2a5d;
+      --r10-bg: #f8dada; --r10-fg: #913240;
+      --r11-bg: #fbdacb; --r11-fg: #953a23;
+      --r12-bg: #fdd9bb; --r12-fg: #9a4206; }
     @media (prefers-color-scheme: dark) {
       :root { --bg: #12161d; --muted: #9aa5b5; --frame: #3a4352; --frame-fill: #171c24;
         --r0-bg: #262b34; --r0-fg: #c6ccd6;
-        --r1-bg: #252b3a; --r1-fg: #c1c9e1;
-        --r2-bg: #242b40; --r2-fg: #bcc7ec;
-        --r3-bg: #232b46; --r3-fg: #b7c4f7;
-        --r4-bg: #232b4a; --r4-fg: #b5c1ff;
-        --r5-bg: #28294a; --r5-fg: #bebfff;
-        --r6-bg: #2c284b; --r6-fg: #c7bcff;
-        --r7-bg: #31274b; --r7-fg: #d0b9ff;
-        --r8-bg: #352649; --r8-fg: #d8b7f9;
-        --r9-bg: #392545; --r9-fg: #e1b4ed;
-        --r10-bg: #3e2440; --r10-fg: #eab2e2;
-        --r11-bg: #42233c; --r11-fg: #f3b0d6;
-        --r12-bg: #452533; --r12-fg: #f7b2c3;
-        --r13-bg: #472728; --r13-fg: #fab6af;
-        --r14-bg: #492a1e; --r14-fg: #fcbb9a;
-        --r15-bg: #4b2c13; --r15-fg: #ffbf85; }
+        --r1-bg: #252b3b; --r1-fg: #c0c9e4;
+        --r2-bg: #232b43; --r2-fg: #b9c5f1;
+        --r3-bg: #222b4a; --r3-fg: #b3c2ff;
+        --r4-bg: #28294a; --r4-fg: #bebfff;
+        --r5-bg: #2d284b; --r5-fg: #c9bbff;
+        --r6-bg: #33264b; --r6-fg: #d4b8ff;
+        --r7-bg: #382546; --r7-fg: #dfb5f0;
+        --r8-bg: #3e2440; --r8-fg: #eab2e2;
+        --r9-bg: #43233b; --r9-fg: #f5afd3;
+        --r10-bg: #46262e; --r10-fg: #f8b4b9;
+        --r11-bg: #482920; --r11-fg: #fcba9f;
+        --r12-bg: #4b2c13; --r12-fg: #ffbf85; }
     }
     text { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; text-anchor: middle; }
     .bg { fill: var(--bg); }
@@ -59,122 +53,113 @@
     .fill-r10 { fill: var(--r10-bg); } .ink-r10 { fill: var(--r10-fg); } .stroke-r10 { stroke: var(--r10-fg); }
     .fill-r11 { fill: var(--r11-bg); } .ink-r11 { fill: var(--r11-fg); } .stroke-r11 { stroke: var(--r11-fg); }
     .fill-r12 { fill: var(--r12-bg); } .ink-r12 { fill: var(--r12-fg); } .stroke-r12 { stroke: var(--r12-fg); }
-    .fill-r13 { fill: var(--r13-bg); } .ink-r13 { fill: var(--r13-fg); } .stroke-r13 { stroke: var(--r13-fg); }
-    .fill-r14 { fill: var(--r14-bg); } .ink-r14 { fill: var(--r14-fg); } .stroke-r14 { stroke: var(--r14-fg); }
-    .fill-r15 { fill: var(--r15-bg); } .ink-r15 { fill: var(--r15-fg); } .stroke-r15 { stroke: var(--r15-fg); }
   </style>
-  <rect class="bg" x="0" y="0" width="1000" height="1080"/>
-  <rect class="frame" x="90.6" y="24" width="818.7" height="490" rx="10"/>
-  <text class="eyebrow ink-r15" x="500" y="50">MECHANICS</text>
-  <text class="name ink-r15" x="500" y="77">Game concepts and mechanics</text>
-  <rect class="fill-r15" x="106.6" y="91" width="786.7" height="42" rx="7"/>
-  <text class="row-label ink-r15" x="116.6" y="116">LAYER 8</text>
-  <rect class="chip stroke-r15" x="426.2" y="98" width="147.6" height="28" rx="14"/>
-  <text class="chip-text ink-r15" x="500" y="117">Turn Advancement</text>
-  <rect class="fill-r14" x="106.6" y="139" width="786.7" height="42" rx="7"/>
-  <text class="row-label ink-r14" x="116.6" y="164">LAYER 7</text>
-  <rect class="chip stroke-r14" x="433.8" y="146" width="132.4" height="28" rx="14"/>
-  <text class="chip-text ink-r14" x="500" y="165">Investigations</text>
-  <rect class="fill-r13" x="106.6" y="187" width="786.7" height="42" rx="7"/>
-  <text class="row-label ink-r13" x="116.6" y="212">LAYER 6</text>
-  <rect class="chip stroke-r13" x="348.4" y="194" width="185.6" height="28" rx="14"/>
-  <text class="chip-text ink-r13" x="441.2" y="213">Leads and Progression</text>
-  <rect class="chip stroke-r13" x="542" y="194" width="109.6" height="28" rx="14"/>
-  <text class="chip-text ink-r13" x="596.8" y="213">Tactical AI</text>
-  <rect class="fill-r12" x="106.6" y="235" width="786.7" height="78" rx="7"/>
-  <text class="row-label ink-r12" x="116.6" y="278">LAYER 5</text>
-  <rect class="chip stroke-r12" x="238.4" y="242" width="102" height="28" rx="14"/>
-  <text class="chip-text ink-r12" x="289.4" y="261">Compendium</text>
-  <rect class="chip stroke-r12" x="348.4" y="242" width="178" height="28" rx="14"/>
-  <text class="chip-text ink-r12" x="437.4" y="261">Economy and Upgrades</text>
-  <rect class="chip stroke-r12" x="534.4" y="242" width="132.4" height="28" rx="14"/>
-  <text class="chip-text ink-r12" x="600.6" y="261">Map Generation</text>
-  <rect class="chip stroke-r12" x="674.8" y="242" width="86.8" height="28" rx="14"/>
-  <text class="chip-text ink-r12" x="718.2" y="261">Missions</text>
-  <rect class="chip stroke-r12" x="344.6" y="278" width="162.8" height="28" rx="14"/>
-  <text class="chip-text ink-r12" x="426" y="297">Tactical Detection</text>
-  <rect class="chip stroke-r12" x="515.4" y="278" width="140" height="28" rx="14"/>
-  <text class="chip-text ink-r12" x="585.4" y="297">Tactical Strain</text>
-  <rect class="fill-r11" x="106.6" y="319" width="786.7" height="42" rx="7"/>
-  <text class="row-label ink-r11" x="116.6" y="344">LAYER 4</text>
-  <rect class="chip stroke-r11" x="378.8" y="326" width="94.4" height="28" rx="14"/>
-  <text class="chip-text ink-r11" x="426" y="345">Equipment</text>
-  <rect class="chip stroke-r11" x="481.2" y="326" width="140" height="28" rx="14"/>
-  <text class="chip-text ink-r11" x="551.2" y="345">Tactical Combat</text>
-  <rect class="fill-r10" x="106.6" y="367" width="786.7" height="42" rx="7"/>
-  <text class="row-label ink-r10" x="116.6" y="392">LAYER 3</text>
-  <rect class="chip stroke-r10" x="394" y="374" width="132.4" height="28" rx="14"/>
-  <text class="chip-text ink-r10" x="460.2" y="393">Agent Recovery</text>
-  <rect class="chip stroke-r10" x="534.4" y="374" width="71.6" height="28" rx="14"/>
-  <text class="chip-text ink-r10" x="570.2" y="393">Combat</text>
-  <rect class="fill-r9" x="106.6" y="415" width="786.7" height="42" rx="7"/>
-  <text class="row-label ink-r9" x="116.6" y="440">LAYER 2</text>
-  <rect class="chip stroke-r9" x="280.2" y="422" width="71.6" height="28" rx="14"/>
-  <text class="chip-text ink-r9" x="316" y="441">Agents</text>
-  <rect class="chip stroke-r9" x="359.8" y="422" width="102" height="28" rx="14"/>
-  <text class="chip-text ink-r9" x="410.8" y="441">Attributes</text>
-  <rect class="chip stroke-r9" x="469.8" y="422" width="86.8" height="28" rx="14"/>
-  <text class="chip-text ink-r9" x="513.2" y="441">Factions</text>
-  <rect class="chip stroke-r9" x="564.6" y="422" width="155.2" height="28" rx="14"/>
-  <text class="chip-text ink-r9" x="642.2" y="441">Panic and Endings</text>
-  <rect class="fill-r8" x="106.6" y="463" width="786.7" height="42" rx="7"/>
-  <text class="row-label ink-r8" x="116.6" y="488">LAYER 1</text>
-  <rect class="chip stroke-r8" x="441.4" y="470" width="117.2" height="28" rx="14"/>
-  <text class="chip-text ink-r8" x="500" y="489">Domain Model</text>
-  <text class="connector" x="500" y="535">depends on ↓</text>
-  <rect class="frame" x="24" y="548" width="952" height="454" rx="10"/>
-  <text class="eyebrow ink-r7" x="500" y="574">FOUNDATION</text>
-  <text class="name ink-r7" x="500" y="601">The engine</text>
-  <rect class="fill-r7" x="40" y="615" width="920" height="42" rx="7"/>
-  <text class="row-label ink-r7" x="50" y="640">LAYER 8</text>
-  <rect class="chip stroke-r7" x="437.6" y="622" width="124.8" height="28" rx="14"/>
-  <text class="chip-text ink-r7" x="500" y="641">Configuration</text>
-  <rect class="fill-r6" x="40" y="663" width="920" height="42" rx="7"/>
-  <text class="row-label ink-r6" x="50" y="688">LAYER 7</text>
-  <rect class="chip stroke-r6" x="321.8" y="670" width="147.6" height="28" rx="14"/>
-  <text class="chip-text ink-r6" x="395.6" y="689">Developer Access</text>
-  <rect class="chip stroke-r6" x="477.4" y="670" width="200.8" height="28" rx="14"/>
-  <text class="chip-text ink-r6" x="577.8" y="689">History and Turn Report</text>
-  <rect class="fill-r5" x="40" y="711" width="920" height="42" rx="7"/>
-  <text class="row-label ink-r5" x="50" y="736">LAYER 6</text>
-  <rect class="chip stroke-r5" x="371.2" y="718" width="162.8" height="28" rx="14"/>
-  <text class="chip-text ink-r5" x="452.6" y="737">Campaign Lifecycle</text>
-  <rect class="chip stroke-r5" x="542" y="718" width="86.8" height="28" rx="14"/>
-  <text class="chip-text ink-r5" x="585.4" y="737">Timeline</text>
-  <rect class="fill-r4" x="40" y="759" width="920" height="42" rx="7"/>
-  <text class="row-label ink-r4" x="50" y="784">LAYER 5</text>
-  <rect class="chip stroke-r4" x="331.4" y="766" width="94.4" height="28" rx="14"/>
-  <text class="chip-text ink-r4" x="378.6" y="785">Autopilot</text>
-  <rect class="chip stroke-r4" x="433.8" y="766" width="162.8" height="28" rx="14"/>
-  <text class="chip-text ink-r4" x="515.2" y="785">Campaign Instances</text>
-  <rect class="chip stroke-r4" x="604.6" y="766" width="64" height="28" rx="14"/>
-  <text class="chip-text ink-r4" x="636.6" y="785">Saves</text>
-  <rect class="fill-r3" x="40" y="807" width="920" height="42" rx="7"/>
-  <text class="row-label ink-r3" x="50" y="832">LAYER 4</text>
-  <rect class="chip stroke-r3" x="251.6" y="814" width="223.6" height="28" rx="14"/>
-  <text class="chip-text ink-r3" x="363.4" y="833">Determinism and Randomness</text>
-  <rect class="chip stroke-r3" x="483.2" y="814" width="155.2" height="28" rx="14"/>
-  <text class="chip-text ink-r3" x="560.8" y="833">Game Data Records</text>
-  <rect class="chip stroke-r3" x="646.4" y="814" width="102" height="28" rx="14"/>
-  <text class="chip-text ink-r3" x="697.4" y="833">Player API</text>
-  <rect class="fill-r2" x="40" y="855" width="920" height="42" rx="7"/>
-  <text class="row-label ink-r2" x="50" y="880">LAYER 3</text>
-  <rect class="chip stroke-r2" x="272.6" y="862" width="132.4" height="28" rx="14"/>
-  <text class="chip-text ink-r2" x="338.8" y="881">Campaign State</text>
-  <rect class="chip stroke-r2" x="413" y="862" width="102" height="28" rx="14"/>
-  <text class="chip-text ink-r2" x="464" y="881">Conditions</text>
-  <rect class="chip stroke-r2" x="523" y="862" width="117.2" height="28" rx="14"/>
-  <text class="chip-text ink-r2" x="581.6" y="881">Effect Lists</text>
-  <rect class="chip stroke-r2" x="648.2" y="862" width="79.2" height="28" rx="14"/>
-  <text class="chip-text ink-r2" x="687.8" y="881">Numbers</text>
-  <rect class="fill-r1" x="40" y="903" width="920" height="42" rx="7"/>
-  <text class="row-label ink-r1" x="50" y="928">LAYER 2</text>
-  <rect class="chip stroke-r1" x="430" y="910" width="140" height="28" rx="14"/>
-  <text class="chip-text ink-r1" x="500" y="929">Engine Contract</text>
-  <rect class="fill-r0" x="40" y="951" width="920" height="42" rx="7"/>
-  <text class="row-label ink-r0" x="50" y="976">LAYER 1</text>
-  <rect class="chip stroke-r0" x="437.6" y="958" width="124.8" height="28" rx="14"/>
-  <text class="chip-text ink-r0" x="500" y="977">Core Concepts</text>
-  <text class="caption" x="500" y="1028">Some Foundation specifications depend on Mechanics specifications.</text>
-  <text class="caption" x="500" y="1048">Autopilot AIs, Autopilot Studies, UI, Mandatory, Guidance, Content and Recipes specifications sit beside the stack and are not drawn.</text>
+  <rect class="bg" x="0" y="0" width="1000" height="972"/>
+  <rect class="frame" x="90.6" y="24" width="818.7" height="430" rx="10"/>
+  <text class="eyebrow ink-r12" x="500" y="50">MECHANICS</text>
+  <text class="name ink-r12" x="500" y="77">Game concepts and mechanics</text>
+  <rect class="fill-r12" x="106.6" y="91" width="786.7" height="42" rx="7"/>
+  <text class="row-label ink-r12" x="116.6" y="116">LAYER 6</text>
+  <rect class="chip stroke-r12" x="445.2" y="98" width="109.6" height="28" rx="14"/>
+  <text class="chip-text ink-r12" x="500" y="117">Tactical AI</text>
+  <rect class="fill-r11" x="106.6" y="139" width="786.7" height="78" rx="7"/>
+  <text class="row-label ink-r11" x="116.6" y="182">LAYER 5</text>
+  <rect class="chip stroke-r11" x="175.8" y="146" width="132.4" height="28" rx="14"/>
+  <text class="chip-text ink-r11" x="242" y="165">Agent Recovery</text>
+  <rect class="chip stroke-r11" x="316.2" y="146" width="102" height="28" rx="14"/>
+  <text class="chip-text ink-r11" x="367.2" y="165">Compendium</text>
+  <rect class="chip stroke-r11" x="426.2" y="146" width="132.4" height="28" rx="14"/>
+  <text class="chip-text ink-r11" x="492.4" y="165">Map Generation</text>
+  <rect class="chip stroke-r11" x="566.6" y="146" width="86.8" height="28" rx="14"/>
+  <text class="chip-text ink-r11" x="610" y="165">Missions</text>
+  <rect class="chip stroke-r11" x="661.4" y="146" width="162.8" height="28" rx="14"/>
+  <text class="chip-text ink-r11" x="742.8" y="165">Tactical Detection</text>
+  <rect class="chip stroke-r11" x="430" y="182" width="140" height="28" rx="14"/>
+  <text class="chip-text ink-r11" x="500" y="201">Tactical Strain</text>
+  <rect class="fill-r10" x="106.6" y="223" width="786.7" height="78" rx="7"/>
+  <text class="row-label ink-r10" x="116.6" y="266">LAYER 4</text>
+  <rect class="chip stroke-r10" x="215.6" y="230" width="178" height="28" rx="14"/>
+  <text class="chip-text ink-r10" x="304.6" y="249">Economy and Upgrades</text>
+  <rect class="chip stroke-r10" x="401.6" y="230" width="94.4" height="28" rx="14"/>
+  <text class="chip-text ink-r10" x="448.8" y="249">Equipment</text>
+  <rect class="chip stroke-r10" x="504" y="230" width="132.4" height="28" rx="14"/>
+  <text class="chip-text ink-r10" x="570.2" y="249">Investigations</text>
+  <rect class="chip stroke-r10" x="644.4" y="230" width="140" height="28" rx="14"/>
+  <text class="chip-text ink-r10" x="714.4" y="249">Tactical Combat</text>
+  <rect class="chip stroke-r10" x="426.2" y="266" width="147.6" height="28" rx="14"/>
+  <text class="chip-text ink-r10" x="500" y="285">Turn Advancement</text>
+  <rect class="fill-r9" x="106.6" y="307" width="786.7" height="42" rx="7"/>
+  <text class="row-label ink-r9" x="116.6" y="332">LAYER 3</text>
+  <rect class="chip stroke-r9" x="367.4" y="314" width="71.6" height="28" rx="14"/>
+  <text class="chip-text ink-r9" x="403.2" y="333">Combat</text>
+  <rect class="chip stroke-r9" x="447" y="314" width="185.6" height="28" rx="14"/>
+  <text class="chip-text ink-r9" x="539.8" y="333">Leads and Progression</text>
+  <rect class="fill-r8" x="106.6" y="355" width="786.7" height="42" rx="7"/>
+  <text class="row-label ink-r8" x="116.6" y="380">LAYER 2</text>
+  <rect class="chip stroke-r8" x="280.2" y="362" width="71.6" height="28" rx="14"/>
+  <text class="chip-text ink-r8" x="316" y="381">Agents</text>
+  <rect class="chip stroke-r8" x="359.8" y="362" width="102" height="28" rx="14"/>
+  <text class="chip-text ink-r8" x="410.8" y="381">Attributes</text>
+  <rect class="chip stroke-r8" x="469.8" y="362" width="86.8" height="28" rx="14"/>
+  <text class="chip-text ink-r8" x="513.2" y="381">Factions</text>
+  <rect class="chip stroke-r8" x="564.6" y="362" width="155.2" height="28" rx="14"/>
+  <text class="chip-text ink-r8" x="642.2" y="381">Panic and Endings</text>
+  <rect class="fill-r7" x="106.6" y="403" width="786.7" height="42" rx="7"/>
+  <text class="row-label ink-r7" x="116.6" y="428">LAYER 1</text>
+  <rect class="chip stroke-r7" x="441.4" y="410" width="117.2" height="28" rx="14"/>
+  <text class="chip-text ink-r7" x="500" y="429">Domain Model</text>
+  <text class="connector" x="500" y="475">depends on ↓</text>
+  <rect class="frame" x="24" y="488" width="952" height="406" rx="10"/>
+  <text class="eyebrow ink-r6" x="500" y="514">FOUNDATION</text>
+  <text class="name ink-r6" x="500" y="541">The engine</text>
+  <rect class="fill-r6" x="40" y="555" width="920" height="42" rx="7"/>
+  <text class="row-label ink-r6" x="50" y="580">LAYER 7</text>
+  <rect class="chip stroke-r6" x="437.6" y="562" width="124.8" height="28" rx="14"/>
+  <text class="chip-text ink-r6" x="500" y="581">Configuration</text>
+  <rect class="fill-r5" x="40" y="603" width="920" height="42" rx="7"/>
+  <text class="row-label ink-r5" x="50" y="628">LAYER 6</text>
+  <rect class="chip stroke-r5" x="371.2" y="610" width="162.8" height="28" rx="14"/>
+  <text class="chip-text ink-r5" x="452.6" y="629">Campaign Lifecycle</text>
+  <rect class="chip stroke-r5" x="542" y="610" width="86.8" height="28" rx="14"/>
+  <text class="chip-text ink-r5" x="585.4" y="629">Timeline</text>
+  <rect class="fill-r4" x="40" y="651" width="920" height="42" rx="7"/>
+  <text class="row-label ink-r4" x="50" y="676">LAYER 5</text>
+  <rect class="chip stroke-r4" x="253.6" y="658" width="94.4" height="28" rx="14"/>
+  <text class="chip-text ink-r4" x="300.8" y="677">Autopilot</text>
+  <rect class="chip stroke-r4" x="356" y="658" width="162.8" height="28" rx="14"/>
+  <text class="chip-text ink-r4" x="437.4" y="677">Campaign Instances</text>
+  <rect class="chip stroke-r4" x="526.8" y="658" width="147.6" height="28" rx="14"/>
+  <text class="chip-text ink-r4" x="600.6" y="677">Developer Access</text>
+  <rect class="chip stroke-r4" x="682.4" y="658" width="64" height="28" rx="14"/>
+  <text class="chip-text ink-r4" x="714.4" y="677">Saves</text>
+  <rect class="fill-r3" x="40" y="699" width="920" height="42" rx="7"/>
+  <text class="row-label ink-r3" x="50" y="724">LAYER 4</text>
+  <rect class="chip stroke-r3" x="202.2" y="706" width="223.6" height="28" rx="14"/>
+  <text class="chip-text ink-r3" x="314" y="725">Determinism and Randomness</text>
+  <rect class="chip stroke-r3" x="433.8" y="706" width="155.2" height="28" rx="14"/>
+  <text class="chip-text ink-r3" x="511.4" y="725">Game Data Records</text>
+  <rect class="chip stroke-r3" x="597" y="706" width="200.8" height="28" rx="14"/>
+  <text class="chip-text ink-r3" x="697.4" y="725">History and Turn Report</text>
+  <rect class="fill-r2" x="40" y="747" width="920" height="42" rx="7"/>
+  <text class="row-label ink-r2" x="50" y="772">LAYER 3</text>
+  <rect class="chip stroke-r2" x="280.2" y="754" width="132.4" height="28" rx="14"/>
+  <text class="chip-text ink-r2" x="346.4" y="773">Campaign State</text>
+  <rect class="chip stroke-r2" x="420.6" y="754" width="102" height="28" rx="14"/>
+  <text class="chip-text ink-r2" x="471.6" y="773">Conditions</text>
+  <rect class="chip stroke-r2" x="530.6" y="754" width="79.2" height="28" rx="14"/>
+  <text class="chip-text ink-r2" x="570.2" y="773">Numbers</text>
+  <rect class="chip stroke-r2" x="617.8" y="754" width="102" height="28" rx="14"/>
+  <text class="chip-text ink-r2" x="668.8" y="773">Player API</text>
+  <rect class="fill-r1" x="40" y="795" width="920" height="42" rx="7"/>
+  <text class="row-label ink-r1" x="50" y="820">LAYER 2</text>
+  <rect class="chip stroke-r1" x="367.4" y="802" width="117.2" height="28" rx="14"/>
+  <text class="chip-text ink-r1" x="426" y="821">Effect Lists</text>
+  <rect class="chip stroke-r1" x="492.6" y="802" width="140" height="28" rx="14"/>
+  <text class="chip-text ink-r1" x="562.6" y="821">Engine Contract</text>
+  <rect class="fill-r0" x="40" y="843" width="920" height="42" rx="7"/>
+  <text class="row-label ink-r0" x="50" y="868">LAYER 1</text>
+  <rect class="chip stroke-r0" x="437.6" y="850" width="124.8" height="28" rx="14"/>
+  <text class="chip-text ink-r0" x="500" y="869">Core Concepts</text>
+  <text class="caption" x="500" y="920">No Foundation specification depends on a Mechanics specification.</text>
+  <text class="caption" x="500" y="940">Autopilot AIs, Autopilot Studies, UI, Mandatory, Guidance, Content and Recipes specifications sit beside the stack and are not drawn.</text>
 </svg>

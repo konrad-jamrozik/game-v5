@@ -12,7 +12,7 @@
 
 The [Game designer](../conventions/spec-conventions.md#participants) delegates as much of the game's development to LLMs as possible, but no more: LLMs write the specifications and the code, while the Game designer keeps every creative and design decision. That is how the game can be developed fast and still be tightly designed and fun to play, rather than generic.
 
-The split rests on one rule: every design decision lives in the specifications, and the [Implementation](../conventions/spec-conventions.md#artifacts) follows them. A change to a decision therefore enters as a change to the specifications and reaches the code through an Implementation update, while what the specifications do not state is decided by the code. Playing the Implementation shows the Game designer what to change next, which becomes Designer feedback, and the loop repeats.
+The split rests on one rule: each fact about the game has one home. The code of the [Implementation](../conventions/spec-conventions.md#artifacts) holds the exact rules, the game data files hold their values, and the specifications hold what neither can say, e.g. what a term means and why a system exists. So most changes go straight to the code, and a specification changes only when a system, a term, or a dependency does. Playing the Implementation shows the Game designer what to change next, which becomes Designer feedback, and the loop repeats.
 
 # Glossary
 
@@ -24,13 +24,13 @@ The split rests on one rule: every design decision lives in the specifications, 
 
 # Sources of truth
 
-Each question about the game has one source of truth, and no other artifact answers it. There is one Implementation, it is never rebuilt from the specifications, and so the specifications do not have to describe everything it does: they hold the decisions, and the code holds the rest.
+Each question about the game has one source of truth, and no other artifact answers it. There is one Implementation, it is never rebuilt from the specifications, and so the specifications do not have to describe everything it does: they hold [what the code cannot say](../conventions/design-spec-conventions.md#what-belongs-in-a-design-specification), and the code holds the rest.
 
 | Question | Source of truth |
 | --- | --- |
-| What is the game meant to be, and how is it meant to work? | The specifications: design decisions, terms, concepts, and diagrams, each stated once |
+| What does a term mean, why does a system exist, what does it depend on, and what must stay true across systems? | The specifications, each stated once |
+| How exactly does a rule work, e.g. its formula, its conditions, or its place in the order of steps? | The code and tests of the Implementation |
 | What is a value, e.g. a cost or a rate? | The game data under `content/`; a specification says what a property means and never repeats its value |
-| What happens where the specifications say nothing? | The code and tests of the Implementation |
 | How does a screen look? | The Implementation; a [Screenshot](../../design/ui/visual-design.md#glossary) generated from it shows the screen in its specification |
 | What does a generated view say, e.g. the derived glossary or the Compendium preview? | Whatever it is generated from; a file under `docs/derived/` is never edited and never cited |
 | What was the intent behind the design? | The [game design brief](../../../game-design-brief.md), which decides no rule |
@@ -44,44 +44,44 @@ When two artifacts disagree, the source of truth for the question stands and the
 | A Screenshot and the Implementation show different things    | The Screenshot, once it is more than 72 hours old   |
 | The specifications are silent                                | Nothing: the code decides, and it may change freely |
 
-The answer to a question the specifications are silent on is added to them only when it is a decision, i.e. when the Game designer would object to the code doing it differently, e.g. a rule the Player plans around. It is then stated once, in the specification that owns its subject.
+The answer to a question the specifications are silent on is added to them only when it is [something a Design specification states](../conventions/design-spec-conventions.md#what-belongs-in-a-design-specification), e.g. a new term. That the Game designer decided it is not enough: a decision about an exact rule is carried out in the code, whose commit message says what was decided and why.
 
 These artifacts take part in the Development loop:
 
 | Artifact | What it holds | Who changes it |
 | --- | --- | --- |
 | Governance specifications | How every specification is written, under [Specification Conventions](../conventions/spec-conventions.md), and how the Development loop runs | An LLM at the Game designer's request, or the Game designer |
-| [Design specifications](../conventions/spec-conventions.md#specifications) | The game: its concepts, rules, content, user interfaces, and [Autopilot AIs](../../design/foundation/engine-contract.md#principals-and-access) | An LLM at the Game designer's request, or the Game designer |
+| [Design specifications](../conventions/spec-conventions.md#specifications) | The game in outline: its terms, its concepts, what each system, user interface, and [Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access) is for, and the meaning of its game data | An LLM at the Game designer's request, or the Game designer |
 | Implementation specifications | How the one Implementation is placed, tested, licensed, and published | An LLM at the Game designer's request, or the Game designer |
-| Implementation | Code and tests that follow the specifications and decide what they do not state, together with its copies of the game data and assets | An LLM at the Game designer's request |
+| Implementation | Code and tests that hold the exact rules, within what the specifications state, together with its copies of the game data and assets | An LLM at the Game designer's request |
 
 # Rounds of the Development loop
 
 Development proceeds in rounds, each starting from something the Game designer wants and ending with the game changed. A round takes these steps, in this order:
 
 1. **Say what should change:** the Game designer names a new feature, a design change, or Designer feedback on the game as played.
-2. **Change the specifications**, when a decision changes or a new one is made; a change that touches no decision skips this step.
-3. **Change the Implementation:** its code and tests follow the changed decisions, and its commit names the commit of the [Spec repo](../../implementation/mandatory/implementation-placement.md#glossary) that it now follows.
+2. **Change the specifications**, when the change adds, removes, or redefines a term, a system, a dependency, an invariant, or a property of the game data; every other change skips this step.
+3. **Change the Implementation:** its code and tests carry out the change, and its commit names the commit of the [Spec repo](../../implementation/mandatory/implementation-placement.md#glossary) that it now follows.
 4. **Play and review:** the Game designer plays the Implementation, which forms the next Designer feedback.
 
-![The Development loop: the Game designer says what should change; the apply skill changes the specifications when a design decision changes, and then the code and tests of the Implementation; the Game designer plays the Implementation, which forms the next Designer feedback](../../../images/diagrams/development-loop.svg)
+![The Development loop: the Game designer says what should change; the apply skill changes the specifications when a term, a system, or a dependency changes, and then the code and tests of the Implementation; the Game designer plays the Implementation, which forms the next Designer feedback](../../../images/diagrams/development-loop.svg)
 
 ## Designer feedback
 
-Designer feedback is the Game designer's judgement of the game as played, and it enters the Development loop like every other change: through the specifications. What the Game designer's observation changes depends on what the specifications already say about it:
+Designer feedback is the Game designer's judgement of the game as played. What the Game designer's observation changes depends on what the specifications already say about it:
 
 - **The specifications say otherwise:** the Implementation does not conform. The specifications stay as they are and the Implementation is brought back into conformance with them. When ambiguous wording invited the mistake, the wording is also clarified.
 - **The specifications say what the Implementation does:** the Implementation is right and the design is not what the Game designer wants. The Game designer changes the specifications, and an update follows.
-- **The specifications are silent,** so the code decided: the Game designer either makes it a decision, which is written into the specifications and an update follows, or has the code changed and leaves the specifications silent.
+- **The specifications are silent,** so the code decided, as it does for every exact rule: the code changes, and the specifications stay silent, unless the change brings in something [a Design specification states](../conventions/design-spec-conventions.md#what-belongs-in-a-design-specification).
 
-One observation usually involves several Families of the Design specifications at once, e.g. a missing [Mission site](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) involves the rule that creates it, the [GDR](../../design/foundation/core-concepts.md#game-build-and-content) that supplies it, and the screen that shows it. The case is therefore decided for each [Family](../conventions/spec-conventions.md#specifications) involved, and a specification change goes to the Family that falls short, not to the first one found. The Implementation is a conformance defect only when every Family involved already specifies what the Game designer expects, e.g. the rule and its GDR are both present and the Implementation still leaves the feature out. Otherwise this table decides what changes:
+One observation usually involves several Families of the Design specifications at once, e.g. a missing [Mission site](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) involves the rule that creates it, the [GDR](../../design/foundation/core-concepts.md#game-build-and-content) that supplies it, and the screen that shows it. The case is therefore decided for each [Family](../conventions/spec-conventions.md#specifications) involved, and a change goes to the Family that falls short, not to the first one found. This table says where a change that the specifications must follow goes:
 
 | Where the specifications fall short | What changes |
 | --- | --- |
-| The feature is not specified, so no [GDR](../../design/foundation/core-concepts.md#game-build-and-content) can supply it | Foundation or Mechanics first, then Content for the GDRs the new rule reads |
-| The feature is specified, but its GDR is missing or has the wrong values | Content only |
-| What a user interface shows, how it arranges it, or how it looks, while the engine API already allows it | UI, including its visual design |
-| How an [Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access) chooses its [Player actions](../../design/foundation/engine-contract.md#player-actions-and-turns) | Autopilot AIs |
+| The game has a new system, concept, or dependency, or a [GDR](../../design/foundation/core-concepts.md#game-build-and-content) has a new property | Foundation or Mechanics first, then Content for the GDRs the new rule reads |
+| The rule exists, but its GDR is missing or has the wrong values | Content only |
+| A screen is added, removed, or serves another purpose, or the visual language that several screens share changes | UI, including its visual design |
+| What an [Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access) pursues changes | Autopilot AIs |
 
 # LLM skills and workflows
 
@@ -89,11 +89,11 @@ Several tasks of the Development loop recur, and each needs the same few specifi
 
 | LLM skill | Task |
 | --- | --- |
-| `apply` | Carries one change through a round: [sorts it as Designer feedback](#designer-feedback), changes the specifications when a decision changes, changes the Implementation, and publishes both. |
+| `apply` | Carries one change through a round: [sorts it as Designer feedback](#designer-feedback), changes the specifications when a term, a system, or a dependency changes, changes the Implementation, and publishes both. |
 | `spec-review` | Checks specifications against Specification Conventions and against each other. |
 | `add-new-music-track` | Puts the music tracks the Game designer added in order, completing their records and backup, and deploys them through `apply`. |
 
-A change to the game is one run of `apply`. A change to the specifications alone, e.g. a rewording that changes no decision, is checked with `spec-review` and needs no change to the Implementation; the next run of `apply` reads the commits the Implementation has not followed yet and carries over whatever they decided.
+A change to the game is one run of `apply`. A change to the specifications alone, e.g. a rewording that changes no decision, is checked with `spec-review` and needs no change to the Implementation; the next run of `apply` reads the commits the Implementation has not followed yet and carries over whatever they changed about the game.
 
 # Appendix: Rationale
 
@@ -101,12 +101,14 @@ This appendix is informative.
 
 ## How much to delegate
 
-The Game designer faces one guiding question: how much of the work to hand to an LLM. Delegating nothing means doing everything by hand, which is too slow and wastes what LLMs do well. Delegating everything beyond a short prompt means the game is whatever the LLM produces, which offers no unique value and is no fun to make for long. The Development loop puts the line between the two in one place: every design decision is written in the specifications, where the Game designer decides it, and everything that only carries a decision out is delegated.
+The Game designer faces one guiding question: how much of the work to hand to an LLM. Delegating nothing means doing everything by hand, which is too slow and wastes what LLMs do well. Delegating everything beyond a short prompt means the game is whatever the LLM produces, which offers no unique value and is no fun to make for long. The Development loop puts the line between the two in one place: the Game designer decides what the game is and judges it by playing it, the specifications keep the ideas that make it coherent, and everything that only carries them out is delegated.
 
 ## Why each part exists
 
-**Why does the Implementation live outside the Spec repo?** To make the line between the decisions and the code that carries them out physical. No design decision may have its only record in an [Implementation repo](../../implementation/mandatory/implementation-placement.md#glossary): when the code holds a decision that no specification states, nobody can tell it from an accident of the code.
+**Why does the Implementation live outside the Spec repo?** To make the line between the ideas and the code that carries them out physical, so that a reader finds the ideas without meeting the code.
 
-**Why do the specifications not describe everything the Implementation does?** Specifications complete enough to rebuild the Implementation grow larger than the code, make every change twice, and come to contradict themselves through their restatements.
+**How is a decision told from an accident of the code?** By its tests, by the comment that says why a rule is as it is, by the commit that brought it in, and, where several rules must work together, by an [invariant](../conventions/design-spec-conventions.md#invariants). Where none of them answers, the Game designer does.
+
+**Why do the specifications not state the exact rules?** Because they did, and it did not pay. They grew larger than the code that carries the rules out, every change was made twice, and they still could not be trusted, because the code and its description were published hours apart. A rule limited to what the Game designer would object to did not hold them back either, since the Game designer would object to nearly every change of what they asked for.
 
 **Why are there Specification Conventions?** Because the Game designer delegates writing the specifications too, and an LLM must be taught to write them well. The same conventions serve the readers: a predictable layout, one term for each concept, and explicit marks for what is left open make the specifications unambiguous to the LLMs that implement them, and let a command check part of them mechanically.

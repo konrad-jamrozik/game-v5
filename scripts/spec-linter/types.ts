@@ -23,6 +23,8 @@ export interface WordBudgets {
    * that reject repetition skip these documents; their budgets still stop them from growing.
    */
   readonly awaitingCut: readonly string[]
+  /** Paths of Design documents that may state a formula, because the Game designer asked for it to be specified. */
+  readonly mayStateFormulas?: readonly string[]
 }
 
 export interface LintInput {

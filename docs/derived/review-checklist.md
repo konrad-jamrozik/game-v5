@@ -70,16 +70,15 @@ Applies to every specification.
 
 Applies to Design specifications.
 
-- [What belongs in a Design specification](../specs/governance/conventions/design-spec-conventions.md#what-belongs-in-a-design-specification)
-  - [Non-behavioural Design specifications](../specs/governance/conventions/design-spec-conventions.md#non-behavioural-design-specifications)
-- [Specifying a game concept](../specs/governance/conventions/design-spec-conventions.md#specifying-a-game-concept)
-- [Writing exact rules](../specs/governance/conventions/design-spec-conventions.md#writing-exact-rules)
-  - [Formula and state machine notations](../specs/governance/conventions/design-spec-conventions.md#formula-and-state-machine-notations)
-  - [Formulas and uncertainty](../specs/governance/conventions/design-spec-conventions.md#formulas-and-uncertainty)
-  - [Contracts and game data](../specs/governance/conventions/design-spec-conventions.md#contracts-and-game-data)
+- [What belongs in a Design specification](../specs/governance/conventions/design-spec-conventions.md#what-belongs-in-a-design-specification) — **linted**
+  - [When it is not clear](../specs/governance/conventions/design-spec-conventions.md#when-it-is-not-clear)
+- [Writing an outline](../specs/governance/conventions/design-spec-conventions.md#writing-an-outline)
+  - [Structure of a game concept](../specs/governance/conventions/design-spec-conventions.md#structure-of-a-game-concept)
+  - [Invariants](../specs/governance/conventions/design-spec-conventions.md#invariants)
+- [Writing the meaning of game data](../specs/governance/conventions/design-spec-conventions.md#writing-the-meaning-of-game-data)
+- [User interfaces and AIs](../specs/governance/conventions/design-spec-conventions.md#user-interfaces-and-ais)
 - [Scope exclusions](../specs/governance/conventions/design-spec-conventions.md#scope-exclusions)
-- [Examples, conformance, and evidence](../specs/governance/conventions/design-spec-conventions.md#examples-conformance-and-evidence)
-  - [Consistency of rules and examples](../specs/governance/conventions/design-spec-conventions.md#consistency-of-rules-and-examples)
+- [Examples and conformance](../specs/governance/conventions/design-spec-conventions.md#examples-and-conformance)
 
 ## Implementation Specification Conventions
 

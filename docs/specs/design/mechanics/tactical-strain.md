@@ -5,7 +5,7 @@
 | Spec ID | TSTRAIN |
 | Family | Mechanics |
 | Audience | Engine designer, Content designer, Implementer |
-| Owns | What a Tactical combat does to a Combatant besides wounding it: what it carries and what that costs; its Energy and the exhaustion that exertion brings; the Suppression of incoming fire; its Morale, the Nerve check, and what it does when it loses its nerve; its Stun; and the TacticalStrainParameters GDR. |
+| Owns | Why a Tactical combat wears on a Combatant besides wounding it, what its load, its Energy, its exhaustion, Suppression, Morale, and Stun do to it, what raises and lowers each of them, and what the TacticalStrainParameters GDR means. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -46,175 +46,99 @@ What presses on the mind of a Combatant, and what it does when that is too much.
 
 # Load
 
-What a Combatant carries makes every exertion cost more. It carries its Weapon, its armor, and its [Explosives](tactical-combat.md#blasts): the `weight` of its [Weapon handling](tactical-combat.md#shots), `armor_weight` for each point of its [effective armor](agents-spec.md#combatant-attributes), and the `weight` of each Explosive it has left.
-
-```text
-Relative Load = Round down to hundredths(weight carried / (carrying_capacity × Attribute factor of its strength))
-```
-
-E.g., with a `carrying_capacity` of 40 and an `armor_weight` of 0.3, a Combatant with a `strength` of 100, a Weapon of 4, an effective armor of 20, and two Explosives of 0.5 carries 4 + 6 + 1 = 11 and has a Relative Load of 0.27.
+What a Combatant carries makes every exertion cost more. It carries its Weapon, its armor, which weighs the more the better it protects, and the [Explosives](tactical-combat.md#blasts) it has left. A Combatant of high `strength` carries more with ease, so the same things give it a smaller Relative Load.
 
 # Energy
 
-Running takes more than a Combatant gets back meanwhile, and going slowly takes less, so nobody runs all the time. At Begin a Combatant has as much Energy as its Energy capacity:
+Running takes more than a Combatant gets back meanwhile, and going slowly takes less, so nobody runs all the time. Every [Step](tactical-combat.md#position-and-sight) takes Energy, the more the faster its [Step type](tactical-combat.md#position-and-sight), and so do a throw and a [Blow](tactical-combat.md#shots), each the more the greater the Relative Load. Energy comes back all the while, whatever the Combatant does. A high `endurance` gives a Combatant both more of it and a faster Energy recovery.
 
-```text
-Energy capacity = Round down to hundredths(energy_capacity × Attribute factor of its endurance)
-Energy recovery = Round down to hundredths(energy_recovery × Attribute factor of its endurance × (1 − recovery_loss × max(0, exhaustion − exhaustion_free)))
-Energy taken    = Round down to hundredths(Energy of the exertion × (1 + Relative Load))
-```
+A Combatant with too little Energy left for another [Sprint step](tactical-combat.md#position-and-sight) is [Winded](tactical-combat.md#state-of-a-combatant), until it has regained a good part of what it can have.
 
-- **Exertion:** a [Tactical action](tactical-combat.md#play) takes Energy when it takes effect: a straight [Step](tactical-combat.md#position-and-sight) the `cautious_energy`, the `standard_energy`, or the `sprint_energy` of its [Step type](tactical-combat.md#position-and-sight), a diagonal Step that times its `diagonal_step_time` / `step_time`, a [Release](tactical-combat.md#blasts) of a `thrown` Explosive `throw_energy`, and a [Blow](tactical-combat.md#shots) `blow_energy`. It takes no more than the Combatant has.
-- **Rest:** once in each Time Unit, whatever the Combatant does, it regains its Energy recovery, up to its Energy capacity.
-- **Out of breath:** a Combatant is [Winded](tactical-combat.md#state-of-a-combatant) from the [Tick](tactical-combat.md#play) in which its Energy falls below what a straight [Sprint step](tactical-combat.md#position-and-sight) would take from it until its Energy is at least that much again and at least `winded_share` × its Energy capacity.
-
-E.g., with a `sprint_energy` of 2, an `energy_recovery` of 0.16, and a `step_time` of 26 for the Sprint step, a rested Combatant with every Attribute at 100 and a Relative Load of 0.25 loses 2.5 with each straight Sprint step and regains 0.16 in each of its 2.6 Time Units.
+Energy, the [exhaustion](agents-spec.md#combatant-attributes) of a fight, Suppression, Morale, and Stun are each a [Decimal quantity](../foundation/numbers.md#glossary), since all of them change little by little.
 
 # Exhaustion of a fight
 
-What a fight takes out of a Combatant does not come back before it ends. In a [Tactical combat](tactical-combat.md#combat-map) the [exhaustion](agents-spec.md#combatant-attributes) of a Combatant is a [Decimal quantity](../foundation/numbers.md#glossary) that starts at the one it was supplied with. It rises by `exertion_exhaustion` for each point of Energy taken from the Combatant, [Round down](../foundation/numbers.md#glossary) to hundredths, and by `fight_exhaustion` in each Time Unit.
-
-Exhaustion weakens two things directly, the Energy recovery and the Maximum Morale of the Combatant, and it makes no shot and no [Blow](tactical-combat.md#shots) worse. A Combatant whose exhaustion comes to be at least `collapse_exhaustion` drops from it, i.e. it is [Incapacitated](tactical-combat.md#combatants-out-of-the-fight).
+What a fight takes out of a Combatant does not come back before it ends. Its [exhaustion](agents-spec.md#combatant-attributes) rises slowly as time passes, and faster with all the Energy it spends. A little of it costs nothing. More of it lowers both the Energy recovery and the Maximum Morale of the Combatant, and through these alone it makes a tired Combatant fight worse: no shot and no Blow is the worse for it directly. One that has too much of it drops, i.e. it is [Incapacitated](combat.md#combatant-condition-in-a-combat) until the fight ends.
 
 # Suppression
 
-Bullets that pass close keep a head down, whether they hit or not. A Combatant [Able to fight](combat.md#combatant-condition-in-a-combat) gains Suppression from each shot of an opponent that passes near it and from each [Blast](tactical-combat.md#blasts) near it, of either side:
+Bullets that pass close keep a head down, whether they hit or not. Each shot of an opponent that passes near a Combatant adds to its Suppression, the more the closer it passes and the more harm it would do. So does each [Blast](tactical-combat.md#blasts) near it, of either side. A high `composure` makes all of that count for less. Suppression fades quickly once the fire stops.
 
-```text
-Suppression of a shot  = Round down to hundredths(shot_suppression × damage of the shot × nearness / composure factor)
-Suppression of a Blast = Round down to hundredths(blast_suppression × nearness / composure factor)
-nearness               = 1 − distance / reach
-```
-
-- **Damage of the shot:** the [effective weapon damage](agents-spec.md#combatant-attributes) of the shooter, divided by the `pellets` of its Weapon handling where it has them.
-- **Distance and reach of a shot:** the least distance, along the ground, from the middle of the [Tile](tactical-combat.md#combat-map) of the Combatant to the way of the shot from the weapon to where it ended, and a reach of `suppression_radius`. The distance to a Combatant that the shot hits is 0.
-- **Distance and reach of a Blast:** the distance, along the ground, from its [Blast point](tactical-combat.md#blasts) to the middle of the Tile of the Combatant, and a reach of `blast_reach` × the `blast_radius` of the Explosive.
-- **Too far:** nothing that passes or bursts beyond its reach adds Suppression.
-- **Composure factor:** the [Attribute factor](tactical-combat.md#state-of-a-combatant) of the `composure` of the Combatant.
-
-Suppression is at most 100, and it falls by `suppression_fade` in each Time Unit, down to 0. While it lasts, the Combatant shoots and goes worse:
-
-```text
-Spread factor = 1 + suppression_spread × Suppression / 100
-Step factor   = 1 + suppression_slowdown × Suppression / 100
-```
-
-A Combatant is [Ducking](tactical-combat.md#state-of-a-combatant) from the Tick in which its Suppression comes to be at least `ducking_start` until its Suppression is at most `ducking_end`.
-
-E.g., with a `shot_suppression` of 0.6 and a `suppression_radius` of 1.5, a shot with an effective weapon damage of 14 that passes 0.5 Tiles from a Combatant with a `composure` of 100 adds 0.6 × 14 × (1 − 0.5 / 1.5) = 5.60. Where the Attribute factor of its `composure` is 1.5, it adds 3.73.
+While it lasts, the shots of the Combatant stray farther and its Steps take longer. Much of it leaves the Combatant [Ducking](tactical-combat.md#state-of-a-combatant), until most of it has faded.
 
 # Morale
 
-Morale answers to what happens and to nothing else: it neither grows nor falls by itself as time passes. At Begin a Combatant has its Maximum Morale:
+Morale answers to what happens and to nothing else: it neither grows nor falls by itself as time passes. A Combatant starts a fight with all the Morale it can have, and its exhaustion lowers how much that is. Then these events change it, the first three only for a Combatant that is there to see them, where a Combatant falls when it is no longer [Able to fight](combat.md#combatant-condition-in-a-combat):
 
-```text
-Maximum Morale = max(0, 100 − morale_loss × max(0, exhaustion − exhaustion_free))
-```
+| Event | Morale |
+| --- | --- |
+| Another Combatant of its side falls | Falls, less on a large side than on a small one |
+| An opponent that is [Spotted](tactical-combat.md#position-and-sight) falls | Rises, less against a large side than against a small one |
+| An opponent is Spotted for the first time | Falls by the `terror` of that opponent |
+| The Combatant itself is wounded | Falls, the more the greater the share of its `health` it loses |
 
-It is Round down to hundredths, and Morale above it falls to it. These events change the Morale of a Combatant Able to fight that is there to see them, i.e. whose Tile would have in sight the Tile of the Combatant to which the event happens. A fall weighs less on a large side, so each shared amount is divided by the number of Combatants that the side of the one that fell had at Begin:
-
-| Event | Who | Change of its Morale |
-| --- | --- | --- |
-| A Combatant ceases to be Able to fight. | The others of its side | − `fall_morale`, shared, at most `fall_morale_most` |
-| A [Spotted](tactical-combat.md#position-and-sight) Combatant ceases to be Able to fight. | Its opponents | + `win_morale`, shared, at most `win_morale_most` |
-| A Combatant is Spotted for the first time. | Its opponents | − its `terror` |
-| A Combatant loses health. | That Combatant | − `wound_morale` × [Health removed](combat.md#combat-rounds-and-results) / its `health` |
-
-A loss is divided by the Attribute factor of the `willpower` of the Combatant that has it. Each change is Round down to hundredths. Those of one Tick are added up first, and Morale then stays from 0 to the Maximum Morale.
-
-E.g., with a `fall_morale` of 160 and a `fall_morale_most` of 20, each of the others of a side of 8 that sees one of them fall loses 20, one whose `willpower` has the Attribute factor 1.6 loses 12.50, and on a side of 40 each loses 4.
+A high `willpower` makes every loss smaller.
 
 # Losing one's nerve
 
-A Combatant with little Morale may lose control of itself, and the less it has, the likelier that is. After each Tick whose events, as [Morale](#morale) lists them, left a Combatant with less Morale than it had and with less than `nerve_morale`, it makes a Nerve check, unless it is Unnerved or not Able to fight. With this [Probability](../foundation/numbers.md#glossary) it loses its nerve, and otherwise nothing happens:
+A Combatant with little Morale may lose control of itself, and the less it has, the likelier that is. So whenever it loses Morale and little is left, it makes a Nerve check. One that fails it is [Unnerved](tactical-combat.md#state-of-a-combatant) for a while, and chance decides whether it is Freezing, Fleeing, or Firing wildly. A Combatant that has fled all the way back goes on to be Freezing there.
 
-```text
-Probability = (nerve_morale − Morale) / nerve_morale
-```
-
-One that loses its nerve is Unnerved for `unnerved_time`, and a second random outcome settles what it does: Freezing, Fleeing, or Firing wildly, with Probabilities in proportion to `freezing_weight`, `fleeing_weight`, and `firing_wildly_weight`.
-
-- **Freezing:** it has no [Tactical order](tactical-combat.md#play) and is Ducking, whatever its Suppression.
-- **Fleeing:** it has a [Go to](tactical-combat.md#play), with the Sprint step, to the Tile of the [Starting area](tactical-combat.md#combat-map) of its side to which a [Path](tactical-combat.md#position-and-sight) of the least time leads, of several the northernmost, and of those the westernmost. Once it is on a Tile of that Starting area, or where no such Path leads there, it is Freezing.
-- **Firing wildly:** it has one [Shoot](tactical-combat.md#play) after another at the nearest opponent of which its side has a [Contact](tactical-combat.md#position-and-sight) and to which it has a [Line of fire](tactical-combat.md#shots), by the [Shot type](tactical-combat.md#shots) of its Weapon handling with the most [Fires](tactical-combat.md#shots), and of several the one with the shortest [Aim](tactical-combat.md#shots). While it has a Line of fire to none, it does as one that is Freezing, and is not Ducking.
-
-Once `unnerved_time` has passed the Combatant has its wits again: it is Unnerved no more and has no Tactical order, and Morale below `rally_morale` rises to that, or to its Maximum Morale where that is less.
-
-E.g., with a `nerve_morale` of 50, a Combatant whose Morale falls from 60 to 40 loses its nerve with the Probability 10 / 50, and one whose Morale falls on from 40 to 10 with 40 / 50.
+Once that time has passed the Combatant has its wits again, and at least a little Morale to go on with.
 
 # Stun
 
-A Combatant can be put out of the fight without being wounded. Two things add to its Stun:
+A Combatant can be put out of the fight without being wounded. The Blast of some Explosives adds to its Stun, the more the nearer it bursts and the more of the body it reaches, whatever armor the Combatant has, and so does every Blow that hits it. Stun fades slowly.
 
-- **Blast:** one of an Explosive with a `stun` adds Round down(`stun` × (1 − distance / `blast_radius`) × [Voxels](tactical-combat.md#combat-map) reached / Voxels of its body), where the distance and the Voxels reached are those of its [harm](tactical-combat.md#blast), whatever armor the Combatant has.
-- **Blow:** one that hits adds `blow_stun`.
-
-Stun falls by `stun_fade` in each Time Unit, down to 0. A Combatant is [Unconscious](tactical-combat.md#state-of-a-combatant) from the Tick that leaves it alive with a Stun of at least its [current health](agents-spec.md#combatant-attributes). It comes to once its Stun is at most `waking_share` × its current health, no other Combatant stands on its Tile or is making a Step to it, and neither its wounds nor its exhaustion leave it [Incapacitated](combat.md#combatant-condition-in-a-combat).
-
-E.g., with a `waking_share` of 0.5 and a `stun_fade` of 0.1, a Combatant with a current health of 20 and a Stun of 24 is Unconscious until its Stun is 10, i.e. for 140 Time Units. A wound makes it easier to knock out, since its Stun is measured against the health it has left.
-
-# Strain in the state and the Tactical log
-
-What a fight has done to each Combatant is part of the state. The state holds, for each Combatant, its Energy, its exhaustion, its Suppression, its Morale, and its Stun, whether it is Winded, Ducking, or Unconscious, and, while it is Unnerved, what it does and until when. Each of the five is a Decimal quantity. The [Tactical log](tactical-combat.md#play) holds, each with its time, every Nerve check with its Probability and its outcome, and each time a Combatant falls Unconscious, comes to, or is left [Incapacitated](combat.md#combatant-condition-in-a-combat) by its exhaustion.
-
-What these rules have happen in each Time Unit happens to each Combatant that is Able to fight or Unconscious. Nothing of them changes one that is [invincible](tactical-combat.md#combatants): it has all its Energy and Morale throughout, and no Suppression and no Stun.
+A Combatant whose Stun comes to be as great as its [current health](agents-spec.md#combatant-attributes) is [Unconscious](tactical-combat.md#state-of-a-combatant), and it comes to once its Stun has faded well below that. So a wound makes a Combatant easier to knock out, since its Stun is measured against the health it has left.
 
 # TacticalStrainParameters
 
-How hard a fight is on those who fight it is content, so that it is tuned without a change of rule. One [GDR](../foundation/core-concepts.md#game-build-and-content) of [Type](../foundation/core-concepts.md#data-modeling) TacticalStrainParameters, in `tactical_strain_parameters.yaml`, bundles these numbers. It serves the [Calculation parameter purpose](../foundation/game-data-records.md#gdr-purpose-calculation-parameter). Each number has at most two digits after the decimal point and is at least 0, unless its row says otherwise.
+How hard a fight is on those who fight it is content, so that it is tuned without a change of rule. One [GDR](../foundation/core-concepts.md#game-build-and-content) of [Type](../foundation/core-concepts.md#data-modeling) TacticalStrainParameters, in `tactical_strain_parameters.yaml`, bundles these numbers. It serves the [Calculation parameter purpose](../foundation/game-data-records.md#gdr-purpose-calculation-parameter). Where a number depends on an [Attribute](attributes.md#glossary) of the Combatant, it is given for one whose [Attribute factor](tactical-combat.md#state-of-a-combatant) is 1.
 
-| Property | Meaning | Read by |
-| --- | --- | --- |
-| `carrying_capacity` | The weight, in kilograms, that a Combatant with a `strength` of 100 carries with ease: more than 0. | [Load](#load) |
-| `armor_weight` | The weight, in kilograms, of each point of effective armor. | [Load](#load) |
-| `energy_capacity` | The Energy capacity of a Combatant with an `endurance` of 100: more than 0. | [Energy](#energy) |
-| `energy_recovery` | The Energy recovery of such a Combatant that is rested. | [Energy](#energy) |
-| `cautious_energy` | The Energy of a straight [Cautious step](tactical-combat.md#position-and-sight). | [Energy](#energy) |
-| `standard_energy` | The Energy of a straight [Standard step](tactical-combat.md#position-and-sight), at least `cautious_energy`. | [Energy](#energy) |
-| `sprint_energy` | The Energy of a straight Sprint step, at least `standard_energy`. | [Energy](#energy) |
-| `throw_energy` | The Energy of a throw. | [Energy](#energy) |
-| `blow_energy` | The Energy of a Blow. | [Energy](#energy) |
-| `winded_share` | The share of its Energy capacity at which a Winded Combatant has its breath back, from 0 to 1. | [Energy](#energy) |
-| `exertion_exhaustion` | The exhaustion that each point of Energy taken adds. | [Exhaustion of a fight](#exhaustion-of-a-fight) |
-| `fight_exhaustion` | The exhaustion that each Time Unit adds. | [Exhaustion of a fight](#exhaustion-of-a-fight) |
-| `exhaustion_free` | The exhaustion up to which neither Energy recovery nor Maximum Morale suffers: a whole number. | [Energy](#energy), [Morale](#morale) |
-| `recovery_loss` | The share of its Energy recovery that each point of exhaustion above `exhaustion_free` takes, at most 1. Where they take all of it, the Combatant regains none. | [Energy](#energy) |
-| `morale_loss` | The Maximum Morale that each such point takes. | [Morale](#morale) |
-| `collapse_exhaustion` | The exhaustion from which on a Combatant is Incapacitated: a whole number of at least 1. | [Exhaustion of a fight](#exhaustion-of-a-fight) |
-| `shot_suppression` | The Suppression that a shot which passes at no distance adds for each point of its damage. | [Suppression](#suppression) |
-| `suppression_radius` | The distance, in Tiles, beyond which a shot adds no Suppression: more than 0. | [Suppression](#suppression) |
-| `blast_suppression` | The Suppression that a Blast adds at its Blast point. | [Suppression](#suppression) |
-| `blast_reach` | How many times the `blast_radius` of an Explosive the Suppression of its Blast reaches: more than 0. | [Suppression](#suppression) |
-| `suppression_fade` | The Suppression that a Combatant loses in each Time Unit. | [Suppression](#suppression) |
-| `suppression_spread` | How much a Suppression of 100 adds to the [Spread factor](tactical-combat.md#state-of-a-combatant). | [Suppression](#suppression) |
-| `suppression_slowdown` | How much a Suppression of 100 adds to the [Step factor](tactical-combat.md#state-of-a-combatant). | [Suppression](#suppression) |
-| `ducking_start` | The Suppression at which a Combatant starts Ducking: more than 0 and at most 100. | [Suppression](#suppression) |
-| `ducking_end` | The Suppression at which it ceases to, less than `ducking_start`. | [Suppression](#suppression) |
-| `fall_morale` | The Morale that a side loses with one of its Combatants, shared among as many as it had at Begin. | [Morale](#morale) |
-| `fall_morale_most` | The most of it that one Combatant loses. | [Morale](#morale) |
-| `win_morale` | The Morale that a side gains with the fall of an opponent, shared among as many as the other side had at Begin. | [Morale](#morale) |
-| `win_morale_most` | The most of it that one Combatant gains. | [Morale](#morale) |
-| `wound_morale` | The Morale that a Combatant would lose with all its health. | [Morale](#morale) |
-| `nerve_morale` | The Morale below which a loss brings a Nerve check: more than 0 and at most 100. | [Losing one's nerve](#losing-ones-nerve) |
-| `unnerved_time` | How long a Combatant is Unnerved: a whole number of Ticks of at least 1. | [Losing one's nerve](#losing-ones-nerve) |
-| `rally_morale` | The least Morale with which it has its wits again, at most 100. | [Losing one's nerve](#losing-ones-nerve) |
-| `freezing_weight` | How likely Freezing is against the two others: a whole number. | [Losing one's nerve](#losing-ones-nerve) |
-| `fleeing_weight` | How likely Fleeing is: a whole number. | [Losing one's nerve](#losing-ones-nerve) |
-| `firing_wildly_weight` | How likely Firing wildly is: a whole number. At least one of the three is above 0. | [Losing one's nerve](#losing-ones-nerve) |
-| `blow_stun` | The Stun of a Blow that hits: a whole number. | [Stun](#stun) |
-| `stun_fade` | The Stun that a Combatant loses in each Time Unit. | [Stun](#stun) |
-| `waking_share` | The share of its current health down to which its Stun falls before an Unconscious Combatant comes to, from 0 to 1. | [Stun](#stun) |
-
-# Tactical Strain in the Session API
-
-Strain needs no operation to act: it builds up as the Ticks of `advanceTacticalCombat` pass. These operations of `session.combatSimulator` serve whoever starts a Tactical combat and whoever watches one:
-
-- **`getTacticalStrainParameters()`** returns the TacticalStrainParameters of the [Game build](../foundation/core-concepts.md#game-build-and-content) with all its properties, as a Tactical combat holds them.
-- **`startTacticalCombat(setup)`**: the setup may hold TacticalStrainParameters as a value with all its properties, which stand for that Tactical combat in place of those of the Game build.
-- **`getTacticalStrain(state)`** returns, for each Combatant, what follows from these rules and the state does not hold: the weight it carries, its Relative Load, its Energy capacity, its Energy recovery, its Maximum Morale, its Spread factor, and its Step factor.
+| Property | Meaning |
+| --- | --- |
+| `carrying_capacity` | The weight, in kilograms, that a Combatant carries with ease, i.e. with a Relative Load of 1. A higher `strength` raises it. |
+| `armor_weight` | The weight, in kilograms, of each point of [effective armor](agents-spec.md#combatant-attributes). |
+| `energy_capacity` | The Energy capacity of a Combatant. A higher `endurance` raises it. |
+| `energy_recovery` | The Energy recovery of a rested Combatant, i.e. how much Energy it regains in each [Time Unit](tactical-combat.md#play). A higher `endurance` raises it. |
+| `cautious_energy` | The Energy that a straight [Cautious step](tactical-combat.md#position-and-sight) takes from a Combatant that carries nothing. A diagonal one takes more. |
+| `standard_energy` | The same for a [Standard step](tactical-combat.md#position-and-sight), at least `cautious_energy`. |
+| `sprint_energy` | The same for a Sprint step, at least `standard_energy`. Raise it, and Combatants are Winded sooner. |
+| `throw_energy` | The Energy that throwing an Explosive takes from a Combatant that carries nothing. |
+| `blow_energy` | The same for a Blow. |
+| `winded_share` | The share of its Energy capacity that a Winded Combatant regains before it has its breath back, from 0 to 1. |
+| `exertion_exhaustion` | The exhaustion that each point of Energy spent adds. |
+| `fight_exhaustion` | The exhaustion that each Time Unit of the fight adds, whatever the Combatant does. |
+| `exhaustion_free` | The exhaustion up to which neither Energy recovery nor Maximum Morale suffers. |
+| `recovery_loss` | The share of its Energy recovery that each point of exhaustion above `exhaustion_free` takes from a Combatant, from 0 to 1. Where they take all of it, the Combatant regains none. |
+| `morale_loss` | The Maximum Morale that each such point takes. |
+| `collapse_exhaustion` | The exhaustion from which on a Combatant is Incapacitated. |
+| `shot_suppression` | The Suppression that a shot which passes at no distance adds for each point of damage it would do. |
+| `suppression_radius` | The distance, in [Tiles](tactical-combat.md#combat-map), at which a shot that passes adds no Suppression any more. It adds evenly less up to there. |
+| `blast_suppression` | The Suppression that a Blast adds to a Combatant at its [Blast point](tactical-combat.md#blasts). |
+| `blast_reach` | How far the Suppression of a Blast reaches, as a multiple of the `blast_radius` of its Explosive. Above 1 it reaches Combatants that the Blast does not harm. |
+| `suppression_fade` | The Suppression that a Combatant loses in each Time Unit. |
+| `suppression_spread` | How much a Suppression of 100 adds to the [Spread factor](tactical-combat.md#state-of-a-combatant), which is 1 without any. Raise it, and fire that misses spoils the aim of an opponent more. |
+| `suppression_slowdown` | How much a Suppression of 100 adds to the [Step factor](tactical-combat.md#state-of-a-combatant), which is 1 without any. Raise it, and fire that misses slows an opponent more. |
+| `ducking_start` | The Suppression at which a Combatant starts Ducking, at most 100. |
+| `ducking_end` | The Suppression down to which it goes on Ducking, less than `ducking_start`. |
+| `fall_morale` | The Morale that a side loses with each of its Combatants that falls, shared among as many as it had at the start of the fight. |
+| `fall_morale_most` | The most Morale that one Combatant loses by one such fall, however small its side is. |
+| `win_morale` | The Morale that a side gains with each opponent that falls, shared among as many as the other side had at the start of the fight. |
+| `win_morale_most` | The most Morale that one Combatant gains by one such fall, however small the other side is. |
+| `wound_morale` | The Morale that a Combatant would lose by losing all its `health`. It loses a part of that with each wound. |
+| `nerve_morale` | The Morale below which a loss of Morale brings a Nerve check, at most 100. Raise it, and Combatants lose their nerve sooner and more often. |
+| `unnerved_time` | How long a Combatant is Unnerved, in [Ticks](tactical-combat.md#play). |
+| `rally_morale` | The least Morale with which a Combatant that was Unnerved has its wits again, as far as its Maximum Morale allows. |
+| `freezing_weight` | How likely Freezing is, against `fleeing_weight` and `firing_wildly_weight`. |
+| `fleeing_weight` | How likely Fleeing is, against the other two. |
+| `firing_wildly_weight` | How likely Firing wildly is, against the other two. At least one of the three is above 0. |
+| `blow_stun` | The Stun that a Blow which hits adds. |
+| `stun_fade` | The Stun that a Combatant loses in each Time Unit. |
+| `waking_share` | The share of its current health down to which its Stun fades before an Unconscious Combatant comes to, from 0 to 1. Lower it, and Combatants stay Unconscious longer. |
 
 # TODOs
 
 - TODO (later): Morale that an objective reached and the arrival of others of the side raise.
-- TODO (later): What exhaustion and Morale a Tactical combat leaves an [Agent](domain-model.md#agency-and-agents) of a [Campaign](../foundation/core-concepts.md#campaign-and-session) with.
+- TODO (later): What exhaustion and Morale a [Tactical combat](tactical-combat.md#combat-map) leaves an [Agent](domain-model.md#agency-and-agents) of a [Campaign](../foundation/core-concepts.md#campaign-and-session) with.
 - TODO (later): What becomes of an Unconscious [Enemy](domain-model.md#combat) that the Agents leave with.

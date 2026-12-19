@@ -5,110 +5,99 @@
 | Spec ID | DCONV |
 | Family | Conventions |
 | Audience | Engine designer, Content designer, UI designer, AI designer, Implementer |
-| Owns | What a Design specification may state, and how exactly it states rules, formulas, game data, and examples. |
+| Owns | What a Design specification may state, what is left to the code and the game data, and how outlines, invariants, game data, and examples are written. |
 | Conventions | [Specification Conventions](spec-conventions.md) |
 
 # Overview
 
-A [Design specification](spec-conventions.md#specifications) records what the [Game designer](spec-conventions.md#participants) decided about the game: its terms, its concepts, its rules, and the diagrams that explain them. It states each decision once. It does not describe everything the game does: where it is silent, the code and tests of the [Implementation](spec-conventions.md#artifacts) decide, and they may change without any specification changing.
+A [Design specification](spec-conventions.md#specifications) says what the code cannot: what the words of the game mean, why a system exists, what it depends on, and what must stay true however the code is arranged. The exact rules live in one place, the code of the [Implementation](spec-conventions.md#artifacts), and their values in the game data files. A second copy of them in prose would make every change twice and would be wrong whenever one of the two is late.
 
-One test decides what belongs: would the Game designer object if the code did this differently? What passes is stated exactly, with its formula, its thresholds, and its rounding. What fails is left out, however easy it is to observe. Design Specification Conventions builds on Specification Conventions: Specification Conventions says how any specification is written, and Design Specification Conventions says what a Design specification states and how precisely.
+So a Design specification is short, and it changes only when a system, a term, or a dependency changes. Tuning a value, rearranging code, or moving a button leaves it as it is. Whoever needs an exact rule reads the code, or asks an LLM to explain it from the code.
+
+Design Specification Conventions builds on Specification Conventions: Specification Conventions says how any specification is written, and Design Specification Conventions says what a Design specification states.
 
 # What belongs in a Design specification
 
-A [Design specification](spec-conventions.md#specifications) holds the decisions about the game and what is needed to state them; the code of the [Implementation](spec-conventions.md#artifacts) holds everything else. A statement belongs in a Design specification only when it is one of these:
+One question decides what belongs: could a reader recover it from the code or the game data? What they could recover is left out, however important it is.
 
-1. **A decision:** a rule, a behaviour, or the meaning of a piece of game data that the [Game designer](spec-conventions.md#participants) chose. The test is whether the Game designer would object if the code did it differently; e.g., a threshold a player plans around passes the test, and the order of two effects that no player can tell apart fails it.
-2. **An invariant:** something the Game designer requires to hold however the rules that produce it are arranged, e.g. that an Order placed in one pass over the Orders is not also shipped in that pass. It is stated once, by the [specification](spec-conventions.md#specifications) that owns the arrangement, even while the present arrangement already implies it, because it is the check that a rearrangement must still pass.
-3. **Vocabulary:** a term, a concept, or a structure needed to state decisions.
-4. **An explanation:** a diagram or an example that shows what a decision or a concept means.
+A statement belongs in a [Design specification](spec-conventions.md#specifications) when it is one of these:
 
-That a test could observe a behaviour does not make it a decision. Where the Design specifications are silent, the code and its tests decide, and they may change without a [specification](spec-conventions.md#specifications) changing. A Design specification therefore never states any of the following:
+1. **A term:** the name and the definition of a concept of the game, in a Glossary.
+2. **A reason:** why a system exists, or why it works the way it does.
+3. **The outline of a system:** what it does, what it depends on, and in which direction, e.g. that a heavier parcel costs more to send and a regular customer pays less.
+4. **An invariant:** something the [Player](spec-conventions.md#participants) would notice if it broke, that holds only because several rules work together, and that the [Game designer](spec-conventions.md#participants) has confirmed. [Invariants](#invariants) says how each condition is meant.
+5. **The meaning of a property of game data:** what it is, its unit, what raising it does, and any limit on it that carries meaning. A reader must be able to author a game data file without opening the code.
+6. **The structure of the game:** its layers, its core concepts, and the diagrams and worked examples that explain them.
 
-- **What the code does on its own account**, e.g. internal ordering, code structure, storage layout, and how a malformed call or malformed game data is rejected.
-- **A proof.** A specification states rules and does not argue that they hold: it does not show that a value stays within a range, that a process ends, or that a state cannot be reached, and it does not describe a case that its rules make impossible.
-- **A consequence of another rule.** What follows from a rule is not written down, neither in the specification that owns the rule nor in one that relies on it. An invariant is the exception, and it is stated in one place only: a specification that relies on it links it and does not repeat it.
-- **A value of game data.** A specification says what a property means; its value lives only in the game data files.
+A statement is left to the code, or to the game data files, when it is one of these:
 
-A rule about game data that expresses meaning, e.g. that one property is allowed only together with another, is a decision and is stated with the property. Steering for implementers, e.g. architecture or code-quality advice, belongs only in an [Implementation specification](implementation-spec-conventions.md#what-belongs-in-an-implementation-specification).
+1. **Arithmetic:** a formula, its rounding, its thresholds, and its tie-breaks.
+2. **Procedure:** the order of steps, the exact conditions under which something happens, and how an AI decides.
+3. **A value:** it lives in the game data file that holds it.
+4. **The details of a screen:** its controls, keys, layout, and wording.
+5. **Technical shape:** how state is stored, the operations of the engine API, and how errors are reported.
 
-## Non-behavioural Design specifications
+## When it is not clear
 
-Some Design specifications describe how the engine API is used rather than how the game behaves, so that a user interface or an AI that plays the game can be designed without changing any rule.
+Specifications grow back one reasonable sentence at a time, so doubt is settled against the sentence.
 
-UI specifications are non-behavioural. They guide how a user interface presents the engine API to the [Player](spec-conventions.md#participants), e.g. which screens exist, what each shows by default, and how the graphical user interface looks, but they add no gameplay information, engine API operation, or game data. What a user interface may show and call remains owned by the Foundation specifications that define the engine API and by the specification that owns each value. Where a picture of a screen accompanies its specification, the text does not list what the picture shows: it states what a picture cannot, e.g. behaviour, the states a screen passes through, and the values several screens share.
+- **Leave it out.** That the Game designer asked for something is no reason to specify it: what they ask for goes into the code, and into a [specification](spec-conventions.md#specifications) only when it is one of the six kinds above.
+- **The edit test:** when tuning a value or rearranging code would force an edit of the statement, the statement is too detailed.
+- **The Game designer may overrule this** for one rule by asking for it to be specified. Only then does a formula or an exact condition go into a Design specification.
 
-Autopilot AIs specifications describe how an AI that plays the game chooses its actions, e.g. which goals it pursues and in what order, but they add no engine API operation, rule of the game, or game data. What every such AI receives and may call remains owned by the Foundation specifications that define the engine API.
+# Writing an outline
 
-# Specifying a game concept
+An outline lets a reader predict how a system behaves without working anything out. It opens with the reason the system exists, then says what the system does, and then what it depends on, naming for each influence whether more of it helps or hurts. It stands in the Overview when it fits there, and otherwise in topic sections, each a paragraph or two on one part of the system.
 
-A game concept is read by everyone who designs or implements the game, so its description must leave no structural question open.
+An outline names influences, not numbers, and consequences, not conditions. E.g., write "Sending a parcel costs more the heavier it is and the farther it goes, and a regular customer pays less", not the formula of the price, the weight from which it applies, or the step in which it is charged.
 
-When specifying a game concept, state its applicable modeling role and mutability. Use prose, property tables, and diagrams for conceptual descriptions; a programming-language declaration is not required. State multiplicity with an explicit scope, the conditions under which it comes into existence, its lifecycle states when it has any, which of its values are stored and which are computed from others, and which values affect current gameplay versus serve only historical explanation. Classify properties separately when these dimensions differ within one modeled thing. Link to the owning specification for details; explicitly retain unresolved decisions rather than filling them with assumptions.
+## Structure of a game concept
 
-# Writing exact rules
+Some facts about a concept are part of its outline although they look technical, because every other specification builds on them: how many of it there are and in what scope, when it comes into existence, which states it passes through, and which other concepts it belongs to. State them in prose, a table, or a diagram, once, in the specification that owns the concept.
 
-A decision is stated exactly, so that nobody has to guess what was decided, and once, so that it cannot come to disagree with itself.
+The states of a concept and the transitions between them may be given as a transition table or a diagram, e.g. that an Order is placed, then paid, then shipped. The exact condition of a transition is left to the code.
 
-A rule states its trigger, its inputs, and its outcome. It states the thresholds, inclusivity, caps, floors, and tie-breaks that were decided, in the topic section of the rule they bound. Use a transition table or pseudocode where prose would conceal ordering. A rule names the point at which it applies and nothing more about timing: the one specification that owns the order in which rules apply states that order and the invariants every order must keep.
+## Invariants
 
-## Formula and state machine notations
+An invariant guards what no single rule guarantees, so that a rearrangement of the rules can be checked against it. All three conditions hold for every invariant a Design specification states:
 
-A specification may use either of the following notations where it fits the behavior being described. They are notations, not a classification: a specification is not required to label its statements, and behavior that fits neither is described in ordinary prose.
+- **The Player would notice if it broke.** It is about the game, and not about the data of the code.
+- **It depends on several rules together.** Someone could change one of them and break it without noticing. What a single rule guarantees is left to that rule.
+- **The Game designer confirmed it.** An LLM may propose an invariant and never adds one on its own.
 
-A **formula** computes one value from other values. It states its expression, and where rounding occurs with which rounding operation. A cap or a floor is part of the expression. Each input is named by the term or the game data property that defines it; an input that nothing else defines is defined at the formula, with its unit. A formula does not restate the definition of an input, and it states neither the range of its result nor the absence of rounding.
+E.g., "an Order placed in one pass over the Orders is not also shipped in that pass" is an invariant, because it depends on how placing, paying, and shipping are ordered. "A price is never negative" is none, because the one rule that computes the price guarantees it.
 
-E.g., "The total price equals the unit price multiplied by the quantity, rounded down to a whole number of cents."
+An invariant is stated once, by the [specification](spec-conventions.md#specifications) that owns the arrangement of the rules, even while the present arrangement already implies it.
 
-A **state machine** describes something that is in exactly one of a fixed set of states at a time. It is described once: as a transition table that gives each transition its source state, target state, trigger, and condition, or as prose, and never as both. A diagram may accompany either. A transition table holds every transition, so a transition it does not hold cannot happen.
+# Writing the meaning of game data
 
-E.g., a door is Open, Closed, or Locked, and these are its transitions:
+Game data exists twice, as a meaning and as values. A Design specification holds only the meaning, in a table of the properties that its subject reads, and the values stay in the game data files.
 
-| Source state | Target state | Trigger | Condition                   |
-| ------------ | ------------ | ------- | --------------------------- |
-| Open         | Closed       | Close   | Nothing blocks the doorway. |
-| Closed       | Open         | Open    | Always permitted.           |
-| Closed       | Locked       | Lock    | The opener holds the key.   |
-| Locked       | Closed       | Unlock  | The opener holds the key.   |
+Each row stands alone: it says what the property is, its unit, and what raising it does when the name does not already say so, e.g. "Over how many kilometres beyond `free_distance` the price of sending rises to its full rate. Raise it, and far customers pay less." It names no formula, and it does not name the rule that reads it. A limit is stated when it carries meaning, e.g. that one property is allowed only together with another, or that one must not be below another. What merely rejects a malformed file is left to the code.
 
-## Formulas and uncertainty
+A table never states the value of a property, a count of records, or a list of record identifiers. A name or a number that appears only inside an example is not implied game data.
 
-A formula is evaluated by a machine and a random rule is tested by fixing its outcomes, so both state what a reader could otherwise only assume.
+# User interfaces and AIs
 
-Show evaluation order and rounding points; link common numeric rules rather than assuming real-number arithmetic equals runtime arithmetic.
+Some Design specifications describe how the engine API is used rather than how the game behaves, so that a user interface or an AI that plays the game can be designed without changing any rule. They add no gameplay information, engine API operation, or game data.
 
-For random rules, state every random outcome as a distinct, named outcome: what it belongs to, its possible values, and its distribution, including interval boundaries and the success comparison. E.g., "each delivery has one delay outcome, late or on time, and each late delivery has one lateness outcome, a whole number of days from 1 to 10". A reader must be able to tell how many distinct random outcomes a rule has, because a named random outcome is what an example or a test fixes when it relies on a random result. Also state which state each random outcome may depend on and which information is hidden. Do not state when or in which order random values are drawn.
-
-Distinguish the true probability, conditional probability, cumulative probability, and displayed estimate whenever relevant. Define what information an estimate conditions on, including previous outcomes.
-
-Give a formula one worked numerical example, with invented numbers rather than the present values of game data, which change. A specification of the Foundation [Family](spec-conventions.md#specifications) may show one rule through several examples, each from a different angle, because other specifications build on its concepts. Equations, prose, pseudocode, and examples must agree. An unexplained "chance increases over time" or "diminishing returns" is not a complete rule.
-
-## Contracts and game data
-
-Game data and the engine API both exist twice, as a design and as files or code, and a specification holds only the design.
-
-A specification says what each property of game data means, its unit, and which rule reads it. It never states the value of a property, a count of records, or a list of record identifiers: those live only in the game data files, where they change without the specification changing. A name or a number appearing only inside an example is not implied game data.
-
-A specification describes the engine API by its operations, who may call them, and what they guarantee. Exact names, types, argument shapes, and error representations are stated only where the [Game designer](spec-conventions.md#participants) decided them. Conceptual domain specifications need not mirror implementation storage layouts.
+- **A screen:** its specification says what the screen is for, which questions of the Player it answers or which decisions it serves, and how it relates to the other screens, and it holds the terms the screen introduces. A picture of the screen, where there is one, shows the rest.
+- **An AI:** its specification says what the AI pursues, what it weighs against what, and where it is meant to be strong or weak, and it holds the terms and the meaning of the values it is tuned by. How it decides is left to the code.
 
 # Scope exclusions
 
-Something is out of scope when it is not part of the game and there is no plan to specify it. State it only where a reader would otherwise expect the missing rule, in the topic section where they would look for it, as one sentence. Do not collect exclusions in Overview or in a list. Something that will be specified later is not out of scope; it is a [TODO](spec-conventions.md#kinds-of-unspecified-content).
+Something is out of scope when it is not part of the game and there is no plan to add it. State it only where a reader would otherwise expect it, in the topic section where they would look for it, as one sentence. Do not collect exclusions in Overview or in a list. Something that is planned for later is not out of scope; it is a [TODO](spec-conventions.md#kinds-of-unspecified-content).
 
 Name each exclusion with its [canonical term](terminology-conventions.md#glossary), or with the title of the specification or section that owns it. Do not [coin a descriptive phrase](terminology-conventions.md#canonical-terminology) for an exclusion; an exclusion that no defined term or owning section names is rarely worth stating.
 
 E.g., the section on placing an Order says in one sentence that gift wrapping is out of scope. The Overview of that specification says nothing about what the specification does not cover.
 
-# Examples, conformance, and evidence
+# Examples and conformance
 
-An example shows that a rule means what its author intended; the rule alone decides what is required. A specification may explain its rules through worked examples alongside the concepts they illustrate. Worked examples introduce no rules and need not be organized as test fixtures or command sequences. An example that relies on a random result fixes each random outcome it relies on by the name its rule gives it, and never states a result that depends on a particular seed.
+An example shows what a concept or an outline means. It introduces no rule, uses invented numbers rather than the present values of game data, and stays in the specification whose concept it illustrates. A specification of the Foundation [Family](spec-conventions.md#specifications) may show one concept through several examples, each from a different angle, because other specifications build on its concepts.
 
-Examples of one specification's rules stay in that specification. An example of an interaction between several game systems belongs to the specification that owns that interaction, e.g. the specification that owns the order of same-turn effects, and links the rules of the other specifications it exercises.
+When the code or a test disagrees with what a Design specification states, the code or the test is wrong. Do not rewrite a specification merely to bless existing behaviour. Where the specifications are silent there is nothing to disagree with: the code decides, and its tests keep what it decided.
 
-When the code or a test disagrees with a decision a specification states, the code or the test is wrong. Do not rewrite a specification merely to bless existing behavior. Where the specifications are silent there is nothing to disagree with: a test of such behaviour records what the code does, so that a change to it is noticed, and the test changes when the behaviour is changed on purpose.
+Every statement of a Design specification is normative unless it is labelled **Informative rationale** or stands in a section or appendix that declares itself informative. A statement carries no label of its own, and in particular none that records where it came from or whether it has been reviewed.
 
-Every statement of a Design specification is normative unless it is labelled **Informative rationale** or stands in a section or appendix that declares itself informative. A rule carries no label of its own, and in particular none that records where it came from or whether it has been reviewed.
-
-## Consistency of rules and examples
-
-A rule and its examples are written together and must stay together. When a decision changes, its examples, the game data that it reads, and the specifications that link to it change in the same change.
+When a concept changes, its outline, its examples, the meaning of the game data it reads, and the specifications that link to it change in the same change.

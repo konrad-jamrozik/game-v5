@@ -2,7 +2,7 @@
 
 A local page for finding a Combat rating formula that predicts who wins. Every Mission site's Enemies fight Agent teams that a candidate formula sizes to a set share of the site's rating, e.g. 100%, 120%, and 150%. A good formula gives every team sized to one share the same win rate whatever its skill and gear, e.g. a few Agents of base skill 500 and many of base skill 100 alike. That win rate need not be 50%: e.g. 87% for every team sized to 100% serves as well, because only a consistent win rate makes the rating predict the fight.
 
-It is a tool for the Game designer, not a specification and not part of any Implementation. It writes nothing to the repository: a formula found with it is applied to the specifications by hand or by an agent, and the page prints it as text to copy.
+It is a tool for the Game designer, not a specification and not part of any Implementation. It writes nothing to the repository: a formula found with it is applied to the code of the Implementation by hand or by an agent, and the page prints it as text to copy.
 
 ## Run it
 

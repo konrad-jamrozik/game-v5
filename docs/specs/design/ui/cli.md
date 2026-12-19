@@ -5,7 +5,7 @@
 | Spec ID | CLI |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | Guidance on the command-line interface, the headless interface that makes the whole engine API playable from a terminal. |
+| Owns | What the command-line interface is for, and how far it reaches. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -16,18 +16,8 @@ Because it adds no presentation of its own, the CLI is headless: it shows what t
 
 # Reach of the CLI
 
-Every [Session API](../foundation/engine-contract.md#api-surfaces) and [Player API](../foundation/engine-contract.md#api-surfaces) operation of the [API hierarchy](../foundation/engine-contract.md#api-hierarchy) is reachable through the CLI, and so is every [Developer API](../foundation/engine-contract.md#api-surfaces) operation while [Dev mode](../foundation/engine-contract.md#principals-and-access) is enabled.
+Every operation of the [engine API](../foundation/engine-contract.md#api-surfaces) is reachable through the CLI, those of [Developer API](../foundation/engine-contract.md#api-surfaces) only while [Dev mode](../foundation/engine-contract.md#principals-and-access) is enabled.
 
 # Output forms
 
-The CLI reports the result of each operation in two forms, each complete on its own:
-
-- **Readable output:** text that a human can read in a terminal.
-- **Structured output:** a machine-readable form of the same result, for a script or an LLM-based agent.
-
-Both forms carry [exactly what the engine API returns](../foundation/player-api.md#information-boundary), so a caller never needs the other form to learn more. E.g., a Compendium article is reported in its [resolved form](../mechanics/compendium.md#article-resolution), so both forms give the text, the inserted values, and the Article links that the graphical user interface shows.
-
-# TODOs
-
-- TODO: State how the CLI names [the operations it reaches](#reach-of-the-cli) and their arguments, and how a caller discovers the available ones.
-- TODO: State how a caller chooses between [readable and structured output](#output-forms), and what the structured output looks like.
+The CLI reports every result in one of two forms, because its callers read differently: readable output for a human, and structured output for a script or an LLM-based agent. Each is complete on its own and carries [exactly what the engine API returns](../foundation/player-api.md#information-boundary), so a caller never needs the other form to learn more.

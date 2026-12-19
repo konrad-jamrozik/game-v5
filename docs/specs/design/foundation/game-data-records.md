@@ -5,7 +5,7 @@
 | Spec ID | GDR |
 | Family | Foundation |
 | Audience | Engine designer, Content designer, Implementer |
-| Owns | The purposes a GDR can serve relative to the Game rules and Campaign state, with a worked example of each. |
+| Owns | What a GDR can be used for relative to the Game rules and Campaign state, with a worked example of each purpose, how an author writes a GDR, and what becomes of one that is cut. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -39,33 +39,33 @@ GDRs can serve seven purposes. The purposes can overlap; they do not define sepa
 
 # GDR authoring format
 
-GDRs are authored as YAML files that the [Game build](core-concepts.md#game-build-and-content) supplies. YAML is the authoring format only, not the form in which a Game build packages, loads, or represents GDRs while the game runs. Each GDR states an identifier, a Type, and the values of that Type's properties, as the YAML of each worked example shows.
+GDRs are authored as YAML files that the [Game build](core-concepts.md#game-build-and-content) supplies. YAML is the authoring format only, not the form in which a Game build packages, loads, or represents GDRs while the game runs.
 
-The key order of a mapping in a GDR file, as authored, is significant: it is preserved when the GDR is read, and a specification may rely on it. E.g., [Missions](../mechanics/missions.md) relies on the authored order of the `enemies` mapping of a MissionSiteArchetype for the fixed order of the Enemies of a [Combat](../mechanics/domain-model.md#combat). A decimal value in a GDR file is read as the [exact decimal number it is written as](numbers.md#decimal-quantities), never as a binary floating-point approximation.
+Each GDR states its identifier as `id`, its Type as `type`, and then the values of that Type's properties, as the YAML of each worked example shows. An identifier and the name of a property are lowercase words joined by underscores, and no two GDRs of one Type have the same identifier.
+
+The order in which an author writes the keys of a mapping can carry meaning: it is preserved, and a specification may rely on it. E.g., the order in which a MissionSiteArchetype lists its `enemies` is the order of the Enemies in a [Combat](../mechanics/domain-model.md#combat). A decimal value is read as [exactly the number it is written as](numbers.md#exact-evaluation).
 
 ## GDR file layout
 
-GDR files are authored under the `content/` directory at the repository root, outside its `content/cut/` directory, which holds Cut content. The layout of the files follows these rules:
+GDR files are authored under the `content/` directory at the repository root, outside its `content/cut/` directory, which holds Cut content. The layout lets an author find every GDR from its Type or its identifier alone:
 
-- **One file per Type:** each file holds every GDR of one Type and no GDR of another Type, unless the Type has a directory of one file per GDR, as the last rule states. The order of the GDRs in a file, as authored, is significant: it is preserved when the file is read, and a specification may rely on it, e.g. to fix the order in which Campaign instances are created from them.
+- **One file per Type:** each file holds every GDR of one Type and no GDR of another Type, unless the Type has a directory of one file per GDR, as the last rule states. The order of the GDRs in a file can carry meaning as well, e.g. the order in which Campaign instances are created from them.
 - **Directory of the Type owner:** the file lies in the directory named after the file name of the specification that owns its Type, without the `.md` extension or a `-spec` suffix, e.g. `content/combat/` for Combat.
 - **File named after the Type:** the file name is the Type's name in lowercase words joined by underscores, in the plural, e.g. `faction_activity_levels.yaml` for FactionActivityLevel.
-- **One YAML document per GDR:** documents are separated by `---`, and each states one GDR, including its identifier and its Type.
-- **Directory of one file per GDR:** a Type with many GDRs, or with GDRs too long to read together in one file, may have a directory in place of its file. The directory lies where the file would lie and is named as the file would be, without the `.yaml` extension, e.g. `content/compendium/compendium_articles/` for CompendiumArticle. It holds one file for each GDR of the Type and nothing else. Each file holds exactly one YAML document and is named after the identifier of its GDR, followed by `.yaml`, e.g. `mechanics_combat.yaml`, so that a GDR is found by its identifier. A Type has either a file or a directory, never both. The order of the GDRs of such a Type is the ascending order of their identifiers, compared character by character by Unicode code point; a specification whose rules need another order states it by a property instead.
+- **One YAML document per GDR:** documents are separated by `---`, and each states one GDR.
+- **Directory of one file per GDR:** a Type with many GDRs, or with GDRs too long to read together in one file, may have a directory in place of its file, named as the file would be but without the `.yaml` extension, e.g. `content/compendium/compendium_articles/` for CompendiumArticle. Each file in it holds one GDR and is named after its identifier, e.g. `mechanics_combat.yaml`. The GDRs of such a Type are ordered by their identifiers; where a specification needs another order, a property states it.
 
 ## Cut content
 
 A GDR removed from the Game build, e.g. a MissionSiteArchetype the content no longer offers, is not deleted but becomes Cut content, so that its values and text stay at hand when it is restored or reworked. Cut content follows these rules:
 
-- **Mirrored layout:** the `content/cut/` directory mirrors the layout of `content/`: a cut GDR lies at the path its GDR file has under `content/`, with `content/` replaced by `content/cut/`, e.g. a cut MissionSiteArchetype in `content/cut/missions/mission_site_archetypes.yaml` and a cut CompendiumArticle in `content/cut/compendium/compendium_articles/`. A file or directory under `content/cut/` exists only while it holds at least one GDR.
-- **Moved unchanged:** cutting a GDR moves its YAML document from its file under `content/` to the mirrored file, unchanged; a GDR left in the Game build that named the cut GDR is changed so that it no longer does. Restoring a GDR moves it back.
-- **Outside the Game build:** no Game build contains Cut content, and no Implementation, repository check, or tool reads it as game data. [GDR validation](#data-defects) of every kind applies to the Game build alone, so a cut GDR may name a GDR that is itself cut or that no longer exists, and an identifier of Cut content may equal one in the Game build.
+- **Mirrored layout:** a cut GDR lies at the path it had under `content/`, with `content/` replaced by `content/cut/`, e.g. in `content/cut/missions/mission_site_archetypes.yaml`.
+- **Moved unchanged:** cutting a GDR moves its YAML document as it is; a GDR left in the Game build that named the cut GDR is changed so that it no longer does. Restoring a GDR moves it back.
+- **Outside the Game build:** no Game build contains Cut content, and nothing reads or checks it as game data. So a cut GDR may name a GDR that is itself cut or that no longer exists, and its identifier may be used again.
 
 ## Data defects
 
-A GDR is authored by hand and fixed before any Campaign exists, so a mistake in one must stop a Campaign from starting rather than quietly change how it plays.
-
-The specification that owns a Type states what the GDRs of that Type must satisfy, e.g. the range of a property's value, which properties go together, or that a reference names a GDR the Game build supplies. A Game build in which any GDR does not conform to its Type, or breaks any other rule that a specification states for GDRs, is defective: no Campaign is created from it, and the violation is [reported as a data defect](engine-contract.md#world-state-integrity), never repaired into different gameplay. E.g., a Game build whose ContractingRate GDR has the value -2, where the Type describes a nonnegative amount, creates no Campaign; the engine does not read the value as 0 or as 2.
+A GDR is authored by hand and fixed before any Campaign exists, so a mistake in one must stop a Campaign from starting rather than quietly change how it plays. A Game build in which any GDR breaks what its Type allows is defective: it creates no Campaign and says [what is wrong](engine-contract.md#world-state-integrity). E.g., a Game build whose ContractingRate GDR has the value -2, where the Type describes a nonnegative amount, creates no Campaign; the engine does not read the value as 0 or as 2.
 
 # GDR purpose: campaign instance initialization
 
@@ -360,7 +360,7 @@ The [Combat](../mechanics/domain-model.md#combat) specification reads Thug's bas
 Display content follows these requirements:
 
 - **No gameplay dependence:** The Game rules never read a value that serves the Display content purpose. Changing Display content in a Game build changes only what the player sees; equal initial Campaign state and the same ordered committed [Player actions](engine-contract.md#player-actions-and-turns) still produce equal Campaign state.
-- **Visibility:** The engine exposes Display content only as Player-visible information. Display content describing something hidden from the player stays hidden until it becomes Player-visible. The specification that owns the value described [states when it becomes Player-visible](player-api.md#player-visible-information).
+- **Visibility:** The engine exposes Display content only as Player-visible information. Display content describing something hidden from the player stays hidden until that becomes [Player-visible](player-api.md#player-visible-information).
 - **No inference:** Relationships and gameplay facts are [never inferred](campaign-instances.md#references) from Display content. E.g., the Thug article identifies its subject through its reference to the Thug GDR, not through its identifier or its text.
 - **Media:** A reference to an image or other media is a value in the GDR; the referenced media is part of the Game build.
 
@@ -374,8 +374,3 @@ flowchart LR
     Article -->|article when Player-visible| PlayerAPI
     PlayerAPI --> UserInterface["A user interface renders it for the player"]
 ```
-
-# TODOs
-
-- TODO: Decide the GDR identifier format: the permitted characters and casing of a GDR identifier, and the scope within which it is unique. Affects [GDR authoring format](#gdr-authoring-format) and every reference to a GDR.
-- TODO: Decide the YAML property naming: how a GDR states its identifier and its Type, and the casing of property names. Affects [GDR authoring format](#gdr-authoring-format) and the snippets in every GDR purpose section.

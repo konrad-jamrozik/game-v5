@@ -43,7 +43,7 @@ The targets say when slowness is a defect rather than a cost of a large Campaign
 | Interaction | Suggested target |
 | --- | --- |
 | A Player action in the GUI, from the click to the updated screen | 100 ms |
-| A control that closes or opens without a Player action, e.g. the [Equipment picker](../../design/ui/screens/agents-view.md#equipment-picker) | One frame, before any Player action it starts |
+| A control that closes or opens without a Player action, e.g. the [Equipment picker](../../design/ui/screens/agents-view.md#equip-table) | One frame, before any Player action it starts |
 | One Turn played by the [Basic Autopilot AI](../../design/autopilot-ais/basic-autopilot-ai.md) | 100 ms |
 | One [Tick](../../design/mechanics/tactical-combat.md#play) of a [Tactical combat](../../design/mechanics/tactical-combat.md#combat-map) of the Tactical combat benchmark on `compound` or `town_block`, so that a frame of the [Combat simulator V2](../../design/ui/screens/combat-simulator-v2.md#glossary) at the Speed 1× is never held up | 30 ms at the slowest |
 | One [Time Unit](../../design/mechanics/tactical-combat.md#play) of the large fight of the Tactical combat benchmark, so that it keeps the Speed 1× | 50 ms on average, and 100 ms at the slowest |

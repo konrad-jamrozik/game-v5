@@ -2,7 +2,7 @@
 
 # 1. Purpose and core concepts
 
-This document defines the intended gameplay, strategic trade-offs, and foundational constraints for Game v5. It guides the detailed specifications, which define exact rules, formulas, Game Data Records (GDRs), and interfaces. Adapt the strategic ideas from [game-ts](https://github.com/konrad-jamrozik/game-ts/); exact formulas, balance, GDRs, and framework choices remain open.
+This document defines the intended gameplay, strategic trade-offs, and foundational constraints for Game v5. It guides the specifications, which define the terms of the game and outline its systems; the exact rules are in the code of the Implementation and their values in the Game Data Records (GDRs). Adapt the strategic ideas from [game-ts](https://github.com/konrad-jamrozik/game-ts/); exact formulas, balance, GDRs, and framework choices remain open.
 
 The game is a **turn-based agency-management strategy game**, with primary inspiration coming from the OG X-COM and presentation inspiration from [A Dark Room](https://adarkroom.doublespeakgames.com/) and [Universal Paperclips](https://www.decisionproblem.com/paperclips/index2.html).
 
@@ -117,7 +117,7 @@ Experienced agents are both powerful and valuable. Deploying them improves immed
 
 **Attempting and failing must differ materially from ignoring a mission.** Damage inflicted on the enemy should provide a meaningful benefit even when the agency ultimately retreats or loses.
 
-This is a v5 requirement rather than an inherited reward rule: existing mission rewards are conditioned on victory. Later specifications will define how inflicted damage translates into reduced consequences or other benefits. The principle is that useful resistance matters; merely showing up should not automatically neutralize an operation.
+This is a v5 requirement rather than an inherited reward rule: existing mission rewards are conditioned on victory. How inflicted damage translates into reduced consequences or other benefits is left to the design of Missions. The principle is that useful resistance matters; merely showing up should not automatically neutralize an operation.
 
 ## G. Preparation matters more than tactical retries
 

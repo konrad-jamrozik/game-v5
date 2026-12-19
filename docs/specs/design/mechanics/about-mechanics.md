@@ -4,13 +4,13 @@
 
 # What this family is for
 
-Mechanics specifications own the player-facing game systems: their rules, transitions, formulas, and effects. [Domain Model](domain-model.md) defines the game's concepts and how they relate, and each other one details part of it with what its concepts have and the detailed behavior of one system, using [Numbers](../foundation/numbers.md) for arithmetic. Each one owns the distributions of its own random outcomes. Exact balance values and catalogs are Game Data Records (GDRs); [Turn Advancement](turn-advancement.md) states when each rule applies during Advance turn, and which values it uses.
+Mechanics specifications say what each system of the game is for, how it behaves in outline, and what its game data means. [Domain Model](domain-model.md) defines the game's concepts and how they relate, and each other specification details one system built on them. The values are Game Data Records (GDRs), and [Turn Advancement](turn-advancement.md) says in which order the systems act during Advance turn.
 
 # Documents
 
 ## Domain Model
 
-[Domain Model](domain-model.md) answers _what exists in this game?_ It defines each concept briefly and states the rules that span several concepts; each other Mechanics specification details one concept.
+[Domain Model](domain-model.md) answers _what exists in this game?_ It defines each concept briefly and says how the concepts relate; each other Mechanics specification details one of them.
 
 ## Panic and Endings
 
@@ -116,9 +116,9 @@ _Generated from the links between the specifications by `npm run docs:generate`;
 
 # Why these boundaries
 
-- **Agents versus the documents that change an Agent:** Agents is the complete list of what an Agent has and which values can be modified, so no Agent property is introduced by a higher document.
+- **Agents versus the documents that change an Agent:** what an Agent is and has is told in Agents alone, so no higher document gives it anything more.
 - **Combat versus Missions:** a Combat's resolution is kept separate from its Consequences, so Combat can be tested and tuned without the Campaign around it.
-- **Leads and Progression versus Investigations:** what is available is separated from how the player pursues it, so the progression graph can change without touching investigation mathematics.
+- **Leads and Progression versus Investigations:** what is available is separated from how the player pursues it, so the progression graph can change without touching how an Investigation progresses.
 - **Panic and Endings versus the rest:** campaign-wide state (panic and the ending predicates) belongs to no single system.
 - **Domain Model versus the other Mechanics documents:** Domain Model holds each concept's definition and the rules relating one concept to another; what a single concept has and does on its own belongs to the Mechanics document that details it. E.g., that an Agent's Assignment places the Agent in a Current team is in Domain Model, and the Agent statuses are in Agents. A statement belongs where the first of these questions that answers yes places it:
   1. Does it say what a word means? It is a Glossary definition in Domain Model, unless the word is about a single concept only.
@@ -126,5 +126,5 @@ _Generated from the links between the specifications by `npm run docs:generate`;
   3. Does it say which concept references which, how many, and whether the reference can change? It is a row of the How concepts relate table in Domain Model.
   4. Is it about the Campaign as a whole, with no single concept to own it? It is a short section of Domain Model, e.g. Campaign instance identity scope.
   5. Anything else describes one concept on its own and belongs to the Mechanics document that details that concept.
-- **Turn Advancement versus the rest:** Advance turn applies rules from many Mechanics documents, and the order in which they apply changes outcomes. Turn Advancement states that order canonically and depends on every document whose rules it orders; those documents only point to it, keep the formulas and effects of their own rules, and are corrected when they contradict the order.
-- **Formulas versus values:** each document owns formulas and meanings; the numbers are GDRs, so balancing does not change behavior specifications.
+- **Turn Advancement versus the rest:** many systems act during Advance turn, and the order in which they do changes outcomes. Turn Advancement states that order and why it is so, and depends on every document whose system it orders; those documents only point to it, and are corrected when they contradict it.
+- **Meanings versus values:** each document says what a property of its game data means; the numbers are GDRs, so balancing changes no specification.

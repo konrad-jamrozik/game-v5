@@ -5,7 +5,7 @@
 | Spec ID | DOM |
 | Family | Mechanics |
 | Audience | Engine designer, Content designer, AI designer, Implementer |
-| Owns | Game concepts, how they relate, and the structural invariants that span several concepts. |
+| Owns | The concepts of the game, how many of each there are, how they relate, and which Effect kinds and Condition kinds game data can use. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -14,7 +14,7 @@ The game is a [Campaign](../foundation/core-concepts.md#campaign-and-session) in
 
 The concepts are arranged around where the Agency's work comes from and where it leads. The Agency finds work by investigating Leads, and the Factions create work through their operations. Either can lead to a Mission site, a place where Enemies are present for a limited time. Deploying a team of Agents to a Mission site creates a Mission, in which they fight those Enemies.
 
-Every concept is modeled with the vocabulary of [Campaign State](../foundation/campaign-state.md). Domain Model says how the concepts connect, which every concept must agree on; how each one behaves is refined separately, e.g. by [Agents](agents-spec.md), so that one concept's rules can change without touching the others.
+Every concept is modeled with the vocabulary of [Campaign State](../foundation/campaign-state.md). Domain Model says how the concepts connect, which every concept must agree on; how each one behaves is refined separately, e.g. by [Agents](agents-spec.md), so that one concept can change without touching the others.
 
 # Glossary
 
@@ -97,7 +97,7 @@ The stages of Advance turn. [Turn Advancement](turn-advancement.md) states every
 
 # Game concepts
 
-Each game concept has the following modeling role and multiplicity.
+Some concepts come into being and change during a Campaign, some are game data that every Campaign shares, and some are only facts about another concept. Each has the following modeling role and multiplicity.
 
 | Concept | Modeling role | Multiplicity within one Campaign | Detailed in |
 | --- | --- | --- | --- |
@@ -127,7 +127,7 @@ Each game concept has the following modeling role and multiplicity.
 | CompendiumArticle GDRs | GDRs serving the Display content purpose | Not Campaign instances | [CompendiumArticle](compendium.md#compendiumarticle) in Compendium |
 | Archetypes of the seven Campaign instance Types | GDRs serving the [Archetype](../foundation/core-concepts.md#campaign-instances) purpose | Not Campaign instances; sharing an Archetype does not limit how many Campaign instances exist | The specification that details each Campaign instance Type |
 
-Every Campaign instance of the seven Campaign instance Types has the [four properties of a Campaign instance](../foundation/campaign-instances.md#campaign-instance-structure). A concept can include facts hidden from the player. Being a property of a concept does not determine whether a value is an [Authoritative value](../foundation/core-concepts.md#value-classification) or a [Derived value](../foundation/core-concepts.md#value-classification); e.g., an Agent's career statistics may be Derived values calculated from retained facts.
+A repeated Investigation of one Lead, or a second Mission site with the same Archetype, is a distinct Campaign instance, and so are a Mission and its Mission site. A concept can include facts hidden from the player.
 
 ```mermaid
 flowchart TD
@@ -156,7 +156,7 @@ Arrows show the labelled relationships, not inheritance.
 
 ## How concepts relate
 
-Campaign instances reference each other as follows. Every row holds in every [World state](../foundation/engine-contract.md#player-actions-and-turns). Each concept has further references, listed with its properties.
+Campaign instances reference each other as follows. Every row holds in every [World state](../foundation/engine-contract.md#player-actions-and-turns).
 
 | From | To | How many | Reference |
 | --- | --- | --- | --- |
@@ -173,31 +173,24 @@ A Mission site is either an Initiative Mission site or a Response Mission site, 
 
 # Effect kinds
 
-Game data changes a Campaign through [Effect lists](../foundation/effect-lists.md#glossary), and each [Effect kind](../foundation/effect-lists.md#glossary) is defined once, by the Mechanics specification that details the concept it changes.
+Game data changes a Campaign through [Effect lists](../foundation/effect-lists.md#glossary), so that a new reward or penalty needs no new rule. Each [Effect](../foundation/effect-lists.md#glossary) of an Effect list names one of these [Effect kinds](../foundation/effect-lists.md#glossary) and gives it a value.
 
-The game has the following Effect kinds.
-
-| Effect kind | What an Effect of it changes | Defined under |
+| Effect kind | What an Effect of it does | Defined under |
 | --- | --- | --- |
-| `money` | The Agency's money. | [Money and funding Effect kinds](economy-and-upgrades.md#money-and-funding-effect-kinds) in Economy and Upgrades |
-| `funding` | The Agency's funding. | [Money and funding Effect kinds](economy-and-upgrades.md#money-and-funding-effect-kinds) in Economy and Upgrades |
-| `panic` | Panic. | [Panic Effect kind](panic-and-endings.md#panic-effect-kind) in Panic and Endings |
-| `eliminate_faction` | Whether a Faction is Eliminated. | [Elimination](factions.md#elimination) in Factions |
-| `unlock_contracting` | Whether the Agency may hire its Agents out for money. | [Contracting Effect kind](economy-and-upgrades.md#contracting-effect-kind) in Economy and Upgrades |
-| `defeat` | Whether the Campaign is lost in this Advance turn. | [Defeat Effect kind](panic-and-endings.md#defeat-effect-kind) in Panic and Endings |
-| `win_campaign` | Whether the Campaign is won in this Advance turn. | [Victory Effect kind](panic-and-endings.md#victory-effect-kind) in Panic and Endings |
-| `create_mission_site` | It creates one Initiative Mission site. | [Mission site Effect kind](missions.md#mission-site-effect-kind) in Missions |
+| `money` | Gives the Agency money or takes it away. | [Money and funding Effect kinds](economy-and-upgrades.md#money-and-funding-effect-kinds) in Economy and Upgrades |
+| `funding` | Raises or lowers the Agency's funding. | [Money and funding Effect kinds](economy-and-upgrades.md#money-and-funding-effect-kinds) in Economy and Upgrades |
+| `panic` | Raises or lowers Panic. | [Panic Effect kind](panic-and-endings.md#panic-effect-kind) in Panic and Endings |
+| `eliminate_faction` | Makes a Faction Eliminated. | [Elimination](factions.md#elimination) in Factions |
+| `unlock_contracting` | Lets the Agency hire its Agents out for money. | [Contracting Effect kind](economy-and-upgrades.md#contracting-effect-kind) in Economy and Upgrades |
+| `defeat` | Loses the Campaign in this Advance turn. | [Defeat Effect kind](panic-and-endings.md#defeat-effect-kind) in Panic and Endings |
+| `win_campaign` | Wins the Campaign in this Advance turn. | [Victory Effect kind](panic-and-endings.md#victory-effect-kind) in Panic and Endings |
+| `create_mission_site` | Creates one Initiative Mission site. | [Mission site Effect kind](missions.md#mission-site-effect-kind) in Missions |
 
-The following GDR properties hold an Effect list, and the specification named for each says when it is applied and which Effect kinds it may hold.
+An Effect list stands where the Agency has achieved something or failed to: in the `on_completion` of a Lead, in the `on_win` of a MissionSiteArchetype or a FactionOperationLevel, and in the `on_ignored_or_lost` of a FactionOperationLevel. Each of these properties takes only some of the Effect kinds, e.g. only completing a Lead can win the Campaign.
 
-| GDR property | Applied when | Stated under |
-| --- | --- | --- |
-| `on_completion` of a Lead | An Investigation of the Lead completes. | [Completion effect](leads-and-progression.md#completion-effect) in Leads and Progression |
-| `on_win` of a MissionSiteArchetype | A Mission at an Initiative Mission site is Won. | [Consequences](missions.md#consequences) in Missions |
-| `on_win` of a FactionOperationLevel | A Mission at a Response Mission site is Won. | [Consequences](missions.md#consequences) in Missions |
-| `on_ignored_or_lost` of a FactionOperationLevel | A Mission at a Response Mission site is Lost, or the Response Mission site is Expired. | [Consequences](missions.md#consequences) in Missions |
+# Condition kinds
 
-Game data also asks questions about a Campaign through [Conditions](../foundation/conditions.md#glossary), and each [Condition kind](../foundation/conditions.md#glossary) is defined once in the same way. The game has the following Condition kinds.
+Game data also asks questions about a Campaign through [Conditions](../foundation/conditions.md#glossary), so that one thing can open the way to the next. Each [Condition](../foundation/conditions.md#glossary) asks a question of one of these [Condition kinds](../foundation/conditions.md#glossary) or combines several.
 
 | Condition kind | What a Condition of it asks | Defined under |
 | --- | --- | --- |
@@ -205,35 +198,26 @@ Game data also asks questions about a Campaign through [Conditions](../foundatio
 | `mission_won_with_enemy` | Whether a Mission at a Mission site holding an Enemy of one kind, targeting one Faction, has been Won. | [Mission won with Enemy Condition kind](missions.md#mission-won-with-enemy-condition-kind) in Missions |
 | `lead_completed` | Whether an Investigation of one Lead has been Completed. | [Lead completed Condition kind](leads-and-progression.md#lead-completed-condition-kind) in Leads and Progression |
 
-The following GDR properties hold a [Condition](../foundation/conditions.md#glossary).
-
-| GDR property | What the Condition decides | Stated under |
-| --- | --- | --- |
-| `discovered_when` of a Lead | When the Lead becomes discovered. | [Lead discovery](leads-and-progression.md#lead-discovery) in Leads and Progression |
-| `can_exist_when` of a MissionSiteArchetype | Whether an Initiative Mission site of that kind can exist. | [Whether a Mission site can exist](missions.md#whether-a-mission-site-can-exist) in Missions |
+A Condition decides e.g. when a Lead becomes discovered, as its `discovered_when`; whether an Initiative Mission site of one kind can exist, as the `can_exist_when` of its MissionSiteArchetype; and when an article of the Compendium can be read, as the `visible_when` of its CompendiumArticle.
 
 # Campaign and Agency
 
-A Campaign contains one Agency, the current [Turn](../foundation/engine-contract.md#player-actions-and-turns), Panic and the Campaign ending, Agents, Factions, Investigations, Mission sites, and Missions. Campaign-wide properties, e.g. the current Turn and Panic, belong directly to Campaign state, not to the Agency.
+A Campaign contains one Agency, the current [Turn](../foundation/engine-contract.md#player-actions-and-turns), Panic and the Campaign ending, Agents, Factions, Investigations, Mission sites, and Missions. What concerns the Campaign as a whole, e.g. the current Turn and Panic, belongs directly to [Campaign state](../foundation/core-concepts.md#campaign-and-session), not to the Agency.
 
 ## Agency per Campaign
 
-Campaign state must contain exactly one Agency, because a Campaign has [exactly one player](../foundation/engine-contract.md#single-player-scope). Trading between Campaigns is out of scope.
+Campaign state contains exactly one Agency, because a Campaign has exactly one player. Trading between Campaigns is out of scope.
 
 ## Initial Campaign state
 
-Everything a new Campaign starts with is either game data, supplied as GDRs by the Game build, or the [Game rules](../foundation/core-concepts.md#game-build-and-content), stated in specifications. Among GDRs, only those serving the [Campaign configuration preset](../foundation/configuration.md#glossary) purpose can be overridden by the player before creation; every other GDR is fixed, e.g. a Faction's Archetype.
+The initial Campaign state holds exactly one Agency, its first Agents, and one Faction for each FactionArchetype the [Game build](../foundation/core-concepts.md#game-build-and-content) supplies. It holds no Mission sites, and therefore no Missions and no Enemies.
 
-Which Campaign instances the initial Campaign state contains is the same for every new Campaign. No GDR serving the [Campaign configuration preset](../foundation/game-data-records.md#glossary) [purpose](../foundation/game-data-records.md#gdr-purpose-campaign-configuration-preset) adds, removes, or selects an initial Campaign instance; e.g., no preset changes the initial roster of Agents, the initial Factions, or the absence of initial Mission sites. A [Campaign configuration](../foundation/campaign-state.md#glossary) value can still supply an initial value of an initial Campaign instance, e.g. starting money becomes the Agency's initial money, and can influence which Campaign instances come into existence during play, e.g. a multiplier of how often Mission sites appear.
-
-The initial Campaign state contains [exactly one Agency](#agency-per-campaign), exactly one Faction for each FactionArchetype the Game build supplies, and no Mission sites, and therefore no Missions and no Enemies. For each Campaign instance Type, the rule determining the initial Campaign instances of that Type and [the source of each of their initial values](../foundation/campaign-instances.md#campaign-instance-creation) is in the Mechanics specification that details it; e.g., [Initial Factions](factions.md#initial-factions) gives which values each initial Faction takes from its FactionArchetype.
-
-## Campaign instance identity scope
-
-Agency, Agent, Investigation, Mission site, Mission, Enemy, and Faction share one Instance ID scope, as [Campaign instance identity](../foundation/campaign-instances.md#campaign-instance-identity) requires: Instance IDs must be unique across all seven Types within one Campaign. A repeated Investigation of one Lead, or a second Mission site with the same Archetype, is therefore a distinct Campaign instance with its own Instance ID. A Mission and its Mission site have different Instance IDs. Each of the seven Types numbers its own Instance IDs, e.g. when a new Campaign starts with four Agents, they are agent-1 to agent-4 and its first Mission site is mission-site-1. The next Agent hired is agent-5, even after agent-2 dies, and when that hire is undone and an Agent is hired again, the new Agent is again agent-5.
+Which [Campaign instances](../foundation/core-concepts.md#campaign-instances) these are is the same for every new Campaign. Of the game data, the player can change only a [Campaign configuration preset](../foundation/configuration.md#glossary) before the Campaign is created. A preset tunes values, e.g. the money the Agency starts with, and never adds or removes an initial Campaign instance.
 
 # Current versus historical teams
 
-The Current team of an Investigation or Mission must agree with Assignments: an Agent whose Assignment references Investigation I belongs to the Current team of I, and an Agent whose Assignment references Mission M belongs to the Current team of M, whatever its Agent status, e.g. an Agent still In transit to an Investigation belongs to its Current team. An Agent cannot belong to more than one Current team. In every World state, the Agent-side and team-side views of Current team membership agree, and no Assignment references an Investigation that is no longer Active or a Mission that is Won or Lost.
+Who works on something now and who once did are two different facts, and each can be read from the Agent or from the Investigation or Mission.
 
-Participation history describes the same relationship for the past: an Agent's Participation history and the past participants of an Investigation or Mission are one relationship seen from opposite sides. Agents recorded in Participation history are not members of the Current team, and Participation history neither assigns nor reserves an Agent; e.g., a Won Mission retains an Agent's Participation history after that Agent is assigned elsewhere.
+The Current team of an Investigation or Mission is exactly the Agents whose Assignment is that Investigation or Mission, whatever their Agent status, e.g. an Agent still In transit to an Investigation belongs to its Current team. So an Agent never belongs to more than one Current team, and no Assignment names an Investigation or a Mission that is over.
+
+Participation history describes the same relationship for the past. It neither assigns nor reserves an Agent, e.g. a Won Mission stays in an Agent's Participation history after that Agent is assigned elsewhere.

@@ -31,7 +31,7 @@ export function updateWordBudgets(
     if (command === 'cut') awaitingCut.delete(path)
     budgets[path] = budgetFor(countWords(document.content), awaitingCut.has(path))
   }
-  return { awaitingCut: [...awaitingCut], budgets }
+  return { ...current, awaitingCut: [...awaitingCut], budgets }
 }
 
 async function main(): Promise<void> {

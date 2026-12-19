@@ -5,7 +5,7 @@
 | Spec ID | CSTATE |
 | Family | Foundation |
 | Audience | Engine designer, Content designer, Implementer |
-| Owns | What Campaign state is made of, what the Game rules read of it, and how Campaign initialization produces it. |
+| Owns | What Campaign state is made of, which parts of it the Game rules read, and what a new Campaign starts with. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -48,31 +48,24 @@ World state
 └── Retired world state
 ```
 
-The following table states where each component is specified.
+[Timeline](timeline.md) says how the first two parts let the player undo, [History and Turn Report](world-history.md) what the History and the Turn report keep, and [Configuration](configuration.md) where the Campaign configuration comes from.
 
-| Component | Specified in |
-| --- | --- |
-| Timeline and [Timeline pointer](engine-contract.md#persisted-data) | [Timeline structure](timeline.md#timeline-structure) and [Action navigation](timeline.md#action-navigation) in [Timeline](engine-contract.md#persisted-data) |
-| History | [Turn series](world-history.md#turn-series) and [Turn report and history](world-history.md#turn-report-and-history) in History and Turn Report |
-| Campaign configuration | [Configuration](configuration.md) |
-| Turn report | [Turn report and history](world-history.md#turn-report-and-history) in History and Turn Report |
-
-Every Campaign instance is part of a World state, never of the History or of Campaign configuration. Every other value of the simulated world is part of the Live world state too, e.g. the [Campaign seed](determinism-and-randomness.md#campaign-seed). The hierarchy is conceptual and requires no storage layout; e.g., an implementation need not store a full copy of each World state the Timeline holds.
+Every [Campaign instance](core-concepts.md#campaign-instances) is part of a World state, never of the History or of Campaign configuration. Every other value of the simulated world is part of the Live world state too, e.g. the [Campaign seed](determinism-and-randomness.md#campaign-seed). The hierarchy is conceptual and requires no storage layout; e.g., the engine need not store a full copy of each World state the Timeline holds.
 
 # What the Game rules read
 
-Every outcome of the Game rules, i.e. whether a [Player action](engine-contract.md#player-actions-and-turns) is permitted, what it changes, and what Advance turn does, depends only on the [Current world state](engine-contract.md#player-actions-and-turns), the History, the Campaign configuration, and the [GDRs](core-concepts.md#game-build-and-content) of the [Game build](core-concepts.md#game-build-and-content). The Game rules read no other World state the Timeline holds, and neither the Timeline pointer nor the Turn report affects an outcome. [Queries](world-history.md#current-world-state-turn-report-and-history) read the same data, and also report the Turn report and what the Timeline holds of the current Turn.
+Every outcome of the [Game rules](core-concepts.md#game-build-and-content), i.e. whether a [Player action](engine-contract.md#player-actions-and-turns) is permitted and what it changes, depends only on the [Current world state](engine-contract.md#player-actions-and-turns), the History, the Campaign configuration, and the [GDRs](core-concepts.md#game-build-and-content) of the [Game build](core-concepts.md#game-build-and-content). What the player has undone therefore never affects what happens next, and neither does the Turn report, which only tells the player what happened.
 
 # World state and History
 
-A World state and the History divide the Campaign's world by when it can change:
+A World state and the History divide the Campaign's world by when it can change. Whatever can change during a Turn belongs to the World state, so that undo reaches it; the History holds only what the end of a Turn writes, so undo within a Turn never has to.
 
-- **Leaving play:** A Campaign instance that leaves play moves from the Live world state to the Retired world state of the World state that its Player action or Advance turn produces, and it stays in the Retired world state of every later World state. It never moves into the History. Undo therefore brings back a Campaign instance that a Player action of the current Turn took out of play, e.g. a Dismissed Agent, because the World state before that Player action still holds it in the Live world state. The specification owning each Campaign instance [Type](core-concepts.md#data-modeling) states when its Campaign instances leave play.
-- **Facts that change during a Turn:** A value that the Game rules read and that can change during a Turn is part of the World state, not of the History, so that undo returns it to its earlier value; e.g., an Agent's Participation history, which grows when the player recalls the Agent from an Investigation.
-- **The History changes only at the end of a Turn:** The History holds only what the end of a Turn writes. Only [Advance turn changes it](world-history.md#turn-report-and-history), so undo and redo within a Turn never reach it, and the History needs no pointer of its own.
+- **Leaving play:** A Campaign instance that leaves play moves from the Live world state to the Retired world state, and it stays there in every later World state. It never moves into the History. Undo therefore brings back a Campaign instance that a Player action of the current Turn took out of play, e.g. a Dismissed Agent.
+- **Facts that change during a Turn:** A value that the Game rules read and that can change during a Turn is part of the World state even when it is about the past; e.g., an Agent's Participation history, which grows when the player recalls the Agent from an Investigation.
+- **The History changes only at the end of a Turn:** Only [Advance turn changes it](world-history.md#turn-report-and-history), so the History needs no pointer of its own.
 
 # Campaign initialization
 
-Every [Campaign](core-concepts.md#campaign-and-session) starts from data the [Game build](core-concepts.md#game-build-and-content) supplies and choices made before creation, and nothing else. Campaign initialization receives setup inputs and the Game Data Records ([GDRs](core-concepts.md#game-build-and-content)) supplied by the Game build, and produces the initial Campaign state from them as the specifications owning campaign creation describe, including [which Campaign instances the initial World state contains](campaign-instances.md#campaign-instance-creation). A [GDR](core-concepts.md#game-build-and-content) is data, not Game rules: the engine performs every operation, reading GDRs and carrying out the specified Game rules.
+Every [Campaign](core-concepts.md#campaign-and-session) starts from data the [Game build](core-concepts.md#game-build-and-content) supplies and choices made before creation, and nothing else. The GDRs are only data: it is the Game rules that make the first World state from them.
 
-The initial Campaign state has a Timeline holding only the [Turn-start state](engine-contract.md#player-actions-and-turns) of the first Turn, with the Timeline pointer on it, an empty History, the Campaign configuration that campaign creation resolved, and no Turn report.
+A new Campaign stands at the start of its first Turn: its [Timeline](engine-contract.md#persisted-data) holds only the [Turn-start state](engine-contract.md#player-actions-and-turns), its History is empty, its Campaign configuration is settled, and it has no Turn report.

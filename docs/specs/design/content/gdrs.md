@@ -5,14 +5,16 @@
 | Spec ID | GDRS |
 | Family | Content |
 | Audience | Engine designer, Content designer, Implementer |
-| Owns | The intent that shapes the Game Data Records (GDRs) a Game build supplies for a complete Campaign, the files they are authored in, the properties exempt from Compendium coverage, and how those GDRs form the Victory path. |
+| Owns | The intent that shapes the Game Data Records (GDRs) a Game build supplies for a complete Campaign, how they form the Victory path, what their authors follow, the files they are authored in, and the properties exempt from Compendium coverage. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
 
-A [Campaign](../foundation/core-concepts.md#campaign-and-session) cannot be played without content, e.g. Agents to hire and a [Faction](../mechanics/domain-model.md#factions) to fight. The GDRs are the Game Data Records ([GDRs](../foundation/core-concepts.md#game-build-and-content)) that a [Game build](../foundation/core-concepts.md#game-build-and-content) supplies for a complete Campaign, from its creation to its ending. They supply every kind of GDR that the [Domain Model](../mechanics/domain-model.md) requires.
+A [Campaign](../foundation/core-concepts.md#campaign-and-session) cannot be played without content, e.g. Agents to hire and a [Faction](../mechanics/domain-model.md#factions) to fight. The GDRs are the Game Data Records ([GDRs](../foundation/core-concepts.md#game-build-and-content)) that a [Game build](../foundation/core-concepts.md#game-build-and-content) supplies for a complete Campaign, from its creation to its ending.
 
-The content offers one way to win and three ways to lose. Each of the three Factions, Red Dawn, Exalt, and Black Lotus, has a chain of 14 [Leads](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), six of which each create one [Initiative Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), and the last of which makes that Faction [Eliminated](../mechanics/domain-model.md#factions). Once all three are Eliminated, completing the Lead Peace on Earth wins the Campaign. Meanwhile, every Faction not yet Eliminated creates [Response Mission sites](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). One that is Expired, or whose [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) is Lost, raises [Panic](../mechanics/domain-model.md#campaign-standing), and the Campaign is lost when Panic reaches its limit, when the Agency's money falls below zero, or when an existential Faction operation is not stopped.
+The content offers one way to win and three ways to lose. Each of the three Factions, Red Dawn, Exalt, and Black Lotus, has a chain of [Leads](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) that takes the [Agency](../mechanics/domain-model.md#agency-and-agents) ever deeper into it and ends by making it [Eliminated](../mechanics/domain-model.md#factions). Once all three are Eliminated, one last Lead wins the Campaign.
+
+Meanwhile, every Faction not yet Eliminated creates [Response Mission sites](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), and each one ignored or lost raises [Panic](../mechanics/domain-model.md#campaign-standing). The Campaign is lost when Panic reaches its limit, when the Agency's money falls below zero, or when an existential Faction operation is not stopped.
 
 # Glossary
 
@@ -44,14 +46,14 @@ The specification that owns a Type says what each of its properties means, and t
 
 ## Agents GDRs
 
-Nine [Agent](../mechanics/domain-model.md#agency-and-agents) names in ten are men's: `female_name_percent` is 10.
+Most [Agent](../mechanics/domain-model.md#agency-and-agents) names are men's.
 
-The 82 NameLists are the agent name lists of [The X-Com Files](https://github.com/SolariusScorch/XComFiles), a mod for OpenXcom by Solarius Scorch and its contributors, in its `AgentName` directory at commit `e43a98a7c235a8bd49bb2392e7dff144d332cde7`, used under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), the [Game license](../../implementation/mandatory/implementation-license.md#glossary). Each NameList is one `.nam` file, its `name` the file's name with a space between its words, e.g. "New Zealander" for `NewZealander.nam`, and its `weight` the file's `globalWeight`, so that nationalities keep the shares the mod gives them. Each list keeps the order of its names and every repeated entry, e.g. the eight "Nguyen" of the Vietnamese male first names, which make the most common family name as common as the mod meant. The Chinese and Vietnamese first names are family names and their last names given names, as in the mod, so those Agent names read family name first. The NameLists differ from the source in these ways only:
+The NameLists are the agent name lists of [The X-Com Files](https://github.com/SolariusScorch/XComFiles), a mod for OpenXcom by Solarius Scorch and its contributors, in its `AgentName` directory at commit `e43a98a7c235a8bd49bb2392e7dff144d332cde7`, used under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), the [Game license](../../implementation/mandatory/implementation-license.md#glossary). Each NameList is one `.nam` file, its `name` the file's name with a space between its words, e.g. "New Zealander" for `NewZealander.nam`, and its `weight` the file's `globalWeight`, so that nationalities keep the shares the mod gives them. Each list keeps the order of its names and every repeated entry, e.g. each "Nguyen" of the Vietnamese male first names, which make the most common family name as common as the mod meant. The Chinese and Vietnamese first names are family names and their last names given names, as in the mod, so those Agent names read family name first. The NameLists differ from the source in these ways only:
 
 - **Format:** each file is one YAML document of `name_lists.yaml`, whose comment at the top credits the source.
 - **Look:** the files' `lookWeights`, which choose an OpenXcom soldier's appearance, are left out.
-- **Blank names:** a last name that is only spaces, e.g. one of the 34 that give an Indonesian one name only, is the empty last name, and a space that ends a name is dropped, e.g. in the Tajik and Uzbek "Aliddin".
-- **Too long:** four female first names of `Spanish.nam` are left out, because some last name of that list makes an Agent name of more than [30 characters](../mechanics/agents-spec.md#namelist) with each: "María de los Ángeles", "María de la Concepción", "María de las Mercedes", and "María de la Victoria".
+- **Blank names:** a last name that is only spaces, e.g. one of those that give an Indonesian one name only, is the empty last name, and a space that ends a name is dropped, e.g. in the Tajik and Uzbek "Aliddin".
+- **Too long:** a few female first names of `Spanish.nam`, e.g. "María de los Ángeles", are left out, because some last name of that list makes an [Agent name that is too long](../mechanics/agents-spec.md#namelist) with each.
 
 ## Economy and Upgrades GDRs
 
@@ -65,7 +67,7 @@ The Agency's gear climbs the same ladder as its opponents: each [Item](../mechan
 
 Every Lead but one lies on the Victory path. The exception is discovered from campaign creation and concerns no Faction, and its completion unlocks [Contracting](../mechanics/agents-spec.md#assignments).
 
-Every locate Lead of tiers 1 to 5 has `investigate_again` `always`, so the Agency can win a [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) from it any number of times. Every other Lead keeps the default, so a Faction's headquarters, the Mission site of tier 6, is won only once.
+The Agency can win a [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) from a locate Lead any number of times, because these Leads have `investigate_again` `always`. The exception is the locate Lead of the last tier: a Faction's headquarters is won only once. Every Lead that creates no Mission site is completed once.
 
 ## Missions GDRs
 
@@ -73,7 +75,7 @@ The three Factions share every MissionSiteArchetype, and each supplies only its 
 
 Only a Terminate Lead makes a Faction Eliminated: no `on_win` of a MissionSiteArchetype holds an `eliminate_faction` [Effect](../foundation/effect-lists.md#glossary).
 
-One ScheduledMissionSite opens every Campaign with a Foil recruitment push of Red Dawn that is Active in [Turn](../foundation/engine-contract.md#player-actions-and-turns) 3, so that the Player meets a [Response Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) early and on a known Turn, before Red Dawn's first [Faction operation occurrence](../mechanics/domain-model.md#factions) can come.
+One ScheduledMissionSite opens every Campaign with a Foil recruitment push of Red Dawn, so that the Player meets a [Response Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) early and on a known [Turn](../foundation/engine-contract.md#player-actions-and-turns), before Red Dawn's first [Faction operation occurrence](../mechanics/domain-model.md#factions) can come.
 
 ## Combat GDRs
 
@@ -97,7 +99,7 @@ Each [Faction operation level](../mechanics/factions.md#glossary), the existenti
 
 Every AgentArchetype, EnemyArchetype, Weapon, Armor, AmmoType, Upgrade, FactionArchetype, Lead, and MissionSiteArchetype of the GDRs has a [Subject article](../mechanics/compendium.md#glossary). Each mechanic the Player meets has one Mechanics article, with the formulas of that mechanic.
 
-Only the Subject articles about a FactionArchetype and the Mechanics article about Contracting have `visible_when`: the article of a Faction waits until its profile Lead is completed, and the Contracting article until the Lead that unlocks Contracting is.
+An article has `visible_when` only where it would otherwise come before its subject: the article of a Faction waits until its profile Lead is completed, and the Contracting article until the Lead that unlocks Contracting is.
 
 The identifier of a [Guide article](../mechanics/compendium.md#glossary) starts with `guide_`, that of a Mechanics article with `mechanics_`, and that of a Subject article is the identifier of its subject followed by `_article`, so that no article's identifier equals that of another GDR. The identifiers carry no meaning beyond that.
 
@@ -134,7 +136,7 @@ The GDRs are authored in YAML files under the `content/` directory at the reposi
 
 # Compendium coverage
 
-The [coverage of parameter GDRs](../mechanics/compendium.md#coverage-of-parameter-gdrs) counts every property of a parameter GDR other than `id` and `type`, and a Placeholder with an index names the list property it indexes. The following properties are exempt, because none of them is part of a mechanic the Player plays with, and a Placeholder must not name an exempt property.
+Every property of a parameter GDR is either [explained by a Compendium article](../mechanics/compendium.md#coverage-of-parameter-gdrs) or exempt from that. The following properties are exempt, because none of them is part of a mechanic the Player plays with, and a Placeholder must not name an exempt property.
 
 | GDR | Property | Why it is exempt |
 | --- | --- | --- |
@@ -291,7 +293,7 @@ The [coverage of parameter GDRs](../mechanics/compendium.md#coverage-of-paramete
 | `tactical_strain_parameters` | `stun_fade` | As for `cautious_step`. |
 | `tactical_strain_parameters` | `waking_share` | As for `cautious_step`. |
 
-The repository check `npm run compendium:check` reads the exemptions from this table, so a property added to a parameter GDR fails the check until an article explains the property or the table exempts it.
+So whoever adds a property to a parameter GDR also has an article explain it or exempts it here; `npm run compendium:check` reads the exemptions from this table.
 
 # TODOs
 

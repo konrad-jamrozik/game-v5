@@ -5,7 +5,7 @@
 | Spec ID | ATTR |
 | Family | Mechanics |
 | Audience | Engine designer, Content designer, Implementer |
-| Owns | The twelve Attributes of a Combatant, and what each says of it; the CombatantArchetype GDRs, which hold the kinds of Combatant that fight a Tactical combat; and the TacticalCombatTeam GDRs, which hold teams of them. |
+| Owns | The twelve Attributes of a Combatant, and what each says of it, and what the CombatantArchetype GDRs, the kinds of Combatant that fight a Tactical combat, and the TacticalCombatTeam GDRs, teams of them, mean. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -48,13 +48,13 @@ The twelve are four physical ones, four of what a Combatant has learned for a fi
 
 # CombatantArchetype
 
-Which kinds of Combatant there are is content, so that one is added or tuned without a change of rule. Each Combatant archetype is one [GDR](../foundation/core-concepts.md#game-build-and-content) of [Type](../foundation/core-concepts.md#data-modeling) CombatantArchetype, in `combatant_archetypes.yaml`, which serves the [Calculation parameter purpose](../foundation/game-data-records.md#gdr-purpose-calculation-parameter). It is complete by itself and takes nothing from an [AgentArchetype](agents-spec.md#agentarchetype) or an [EnemyArchetype](combat.md#enemyarchetype), so that a kind is tried in a [Tactical combat](tactical-combat.md) without a change to any [Campaign](../foundation/core-concepts.md#campaign-and-session). Both sides have the one Type, so that an [Agent](domain-model.md#agency-and-agents) and an [Enemy](domain-model.md#combat) are measured alike.
+Which kinds of Combatant there are is content, so that one is added or tuned without a change of rule. Each Combatant archetype is one [GDR](../foundation/core-concepts.md#game-build-and-content) of [Type](../foundation/core-concepts.md#data-modeling) CombatantArchetype, in `combatant_archetypes.yaml`. It is complete by itself and takes nothing from an [AgentArchetype](agents-spec.md#agentarchetype) or an [EnemyArchetype](combat.md#enemyarchetype), so that a kind is tried in a [Tactical combat](tactical-combat.md) without a change to any [Campaign](../foundation/core-concepts.md#campaign-and-session). Both sides have the one Type, so that an [Agent](domain-model.md#agency-and-agents) and an [Enemy](domain-model.md#combat) are measured alike.
 
 | Property | Meaning |
 | --- | --- |
-| `name` | The display name of the Combatant archetype, e.g. "Heavy infantry". It is non-empty text, and no two have the same. |
-| `description` | One line on what sets the Combatant archetype apart. It is non-empty text. |
-| `side` | The side it is made for, `agents` or `enemies`. Each side has at least one, and no rule keeps a Combatant archetype from the other side. |
+| `name` | The display name of the Combatant archetype, e.g. "Heavy infantry", which no other has. |
+| `description` | One line on what sets the Combatant archetype apart. |
+| `side` | The side it is made for, `agents` or `enemies`. No rule keeps a Combatant archetype from the other side. |
 | `health`, `strength`, `speed`, `endurance`, `shooting_accuracy`, `throwing_accuracy`, `melee_skill`, `stealth`, `composure`, `willpower`, `reflexes`, `perception` | Each the Attribute of that name. |
 | `terror` | Optional: how much the first sight of such a [Combatant](domain-model.md#combat) frightens an opponent: a whole number from 0 to 100, and 0 when absent. |
 | `weapon` | A reference to the [Weapon](combat.md#weapon) it carries, one that a [WeaponHandling](tactical-combat.md#weaponhandling) names. |
@@ -63,12 +63,12 @@ Which kinds of Combatant there are is content, so that one is added or tuned wit
 
 # TacticalCombatTeam
 
-Teams worth setting against each other are content too, so that a fight is tried at once. Each is one GDR of Type TacticalCombatTeam, in `tactical_combat_teams.yaml`, which serves the [Display content purpose](../foundation/game-data-records.md#gdr-purpose-display-content): no rule reads it.
+Teams worth setting against each other are content too, so that a fight is tried at once. Each is one GDR of Type TacticalCombatTeam, in `tactical_combat_teams.yaml`, and serves only to be picked: no rule reads it.
 
 | Property | Meaning |
 | --- | --- |
-| `name` | The display name of the team, e.g. "Patrol". It is non-empty text, and no two teams of one side have the same. |
-| `side` | The side it is a team of, `agents` or `enemies`. Each side has at least one. |
+| `name` | The display name of the team, e.g. "Patrol", which no other team of its side has. |
+| `side` | The side it is a team of, `agents` or `enemies`. |
 | `combatants` | Who is in the team, in the order of its side: a mapping from the identifier of each Combatant archetype, whose `side` is that of the team, to how many of it there are, a whole number of at least 1. |
 
 # TODOs

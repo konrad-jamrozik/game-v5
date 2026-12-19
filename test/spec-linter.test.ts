@@ -21,7 +21,13 @@ import {
   kindOverviewPath,
   kindOverviewTitle,
 } from '../scripts/spec-linter/overviews.ts'
-import type { LintInput, SourceFile, SpecificationFamily, SpecificationKind } from '../scripts/spec-linter/types.ts'
+import type {
+  LintInput,
+  SourceFile,
+  SpecificationFamily,
+  SpecificationKind,
+  WordBudgets,
+} from '../scripts/spec-linter/types.ts'
 import { budgetFor, countWords, formatWordBudgets, parseWordBudgets } from '../scripts/spec-linter/word-budgets.ts'
 import { updateWordBudgets } from '../scripts/word-budgets.ts'
 
@@ -962,6 +968,40 @@ describe('specification linter', () => {
     })
   })
 
+  describe('what is left to the code', () => {
+    const alpha = 'docs/specs/design/foundation/alpha.md'
+
+    test.each([
+      ['a formula in a code block', '```text\nprice = weight × rate\n```'],
+      ['a formula in a code span', 'It costs `price = weight × rate`.'],
+      ['a call of an operation', 'The player calls `undoAction()`.'],
+      ['a path of an operation', 'The player reads `session.saves.list`.'],
+    ])('rejects %s in a Design specification', (_name, text) => {
+      expect(diagnosticCodes(mutate(validCorpus(), alpha, 'Contract.', `Contract.\n\n${text}`))).toEqual(['SPEC615'])
+    })
+
+    test.each([
+      ['a property', 'Raise `free_distance`, and far customers pay less.'],
+      ['a Placeholder', 'Write `{subject.name}`.'],
+      ['a diagram', '```mermaid\nflowchart TD\n  A["x = 1"]\n```'],
+      ['a game data file', '```yaml\nid: parcel # weight = 1\n```'],
+      ['a comparison', 'It holds while `weight >= 1`.'],
+    ])('accepts %s', (_name, text) => {
+      expect(diagnosticCodes(mutate(validCorpus(), alpha, 'Contract.', `Contract.\n\n${text}`))).toEqual([])
+    })
+
+    test('accepts a formula that the Game designer asked for, and any formula outside the Design specifications', () => {
+      const formula = 'It costs `price = weight × rate`.'
+      const files = mutate(validCorpus(), alpha, 'Contract.', formula)
+      const codesFor = (wordBudgets: WordBudgets): readonly string[] =>
+        lintSpecifications({ files, wordBudgets }).map((diagnostic) => diagnostic.code)
+      expect(codesFor({ awaitingCut: [], budgets: {} })).toContain('SPEC615')
+      expect(codesFor({ awaitingCut: [], mayStateFormulas: [alpha], budgets: {} })).not.toContain('SPEC615')
+      const conventions = 'docs/specs/governance/conventions/spec-conventions.md'
+      expect(diagnosticCodes(mutate(validCorpus(), conventions, 'The implicit inventory.', formula))).toEqual([])
+    })
+  })
+
   describe('word budgets', () => {
     const alpha = 'docs/specs/design/foundation/alpha.md'
 
@@ -1023,6 +1063,8 @@ describe('specification linter', () => {
       )
       expect(parseWordBudgets(text)).toEqual({ awaitingCut: ['a.md', 'b.md'], budgets: { 'a.md': 1, 'b.md': 2 } })
       expect(() => parseWordBudgets('{"budgets": {"a.md": "many"}, "awaitingCut": []}')).toThrow('whole number')
+      const withFormulas = { awaitingCut: [], mayStateFormulas: ['a.md'], budgets: { 'a.md': 1 } }
+      expect(parseWordBudgets(formatWordBudgets(withFormulas))).toEqual(withFormulas)
       expect(() => parseWordBudgets('[]')).toThrow('must hold an object')
     })
   })

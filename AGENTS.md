@@ -34,7 +34,7 @@ Several T3 Code threads may work in these clones at once. Whenever any request, 
 
 When changing the Implementation, follow every specification in `docs/specs/implementation/mandatory/`, e.g. [Implementation Placement](docs/specs/implementation/mandatory/implementation-placement.md) and [Campaign Tests](docs/specs/implementation/mandatory/campaign-tests.md). No other instruction waives them.
 
-To change the game, use the `apply` skill: it settles the change in the specifications when it is a design decision, changes the Implementation, and publishes both. Which artifact is the truth for which question is stated under [Sources of truth](docs/specs/governance/process/development-loop.md#sources-of-truth).
+To change the game, use the `apply` skill: it changes the specifications when a term, a system, or a dependency changes, changes the Implementation, and publishes both. The exact rules of the game are in the code and nowhere else, as [What belongs in a Design specification](docs/specs/governance/conventions/design-spec-conventions.md#what-belongs-in-a-design-specification) says. Which artifact is the truth for which question is stated under [Sources of truth](docs/specs/governance/process/development-loop.md#sources-of-truth).
 
 To benchmark, compare, tune, or investigate the Autopilot AI or the game's balance, e.g. "is the new AI better?" or "find good values for the Combat margin", run the Autopilot Lab as [Run a study](tools/autopilot-lab/README.md#run-a-study) directs. To improve the Autopilot AI or evaluate a change to it, use the `improve-autopilot-ai` skill.
 

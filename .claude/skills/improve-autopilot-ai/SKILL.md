@@ -53,7 +53,7 @@ For each root cause, from the most consequential, or for each variant of the nam
 3. **Keep it only when it helps** on that measure beyond the spread and makes nothing else clearly worse. Otherwise reject it: `git revert` its commit, so the branch keeps it for reading, and record why. A kept change becomes the baseline of the next one, played as variant A with `--impl <worktree>`.
 4. **Stop** once the question is answered: for the general question, once Campaigns are won reliably, once the remaining defeats come from the game rather than from the AI, or once further changes stop helping.
 
-The tip of the Implementation study branch is then the proposed AI, and its diff from `origin/main` is what `apply` will land. Change no specification other than the study: a proposal that changes how the AI decides is a design decision of [Basic Autopilot AI](../../../docs/specs/design/autopilot-ais/basic-autopilot-ai.md), which `apply` settles when the Game designer accepts it.
+The tip of the Implementation study branch is then the proposed AI, and its diff from `origin/main` is what `apply` will land. Change no specification other than the study: `apply` lands a proposal when the Game designer accepts it, and changes [Basic Autopilot AI](../../../docs/specs/design/autopilot-ais/basic-autopilot-ai.md) when the proposal changes what the AI pursues.
 
 ## 5. Game balance
 
@@ -71,7 +71,7 @@ Always write the study as a new document of the Autopilot Studies family in the 
 
 1. **Review of current performance:** the answers of step 2, with spreads.
 2. **Flaws and root causes:** each mechanism with its evidence and seeds; then always a "Top losses by Combat rating ratio" table of the five Combats of step 3.5, each with its ratio, Campaign seed, Turn, Mission site, Agents against Enemies, outcome, Combat setup seed, and suspected root cause; and, for a named question, a short "Noticed, out of scope" list.
-3. **Improvements:** every change tried, in the order tried, with its measure before and after on the same seeds; then the rejected ones, each with why; then the proposed ones, each with the decision it would make in Basic Autopilot AI. A study may propose nothing, e.g. when more Agents per Mission win more but cost more than they save.
+3. **Improvements:** every change tried, in the order tried, with its measure before and after on the same seeds; then the rejected ones, each with why; then the proposed ones, each with what it would change in how the AI decides. A study may propose nothing, e.g. when more Agents per Mission win more but cost more than they save.
 4. **Experimental results:** the proposed AI against the baseline on the questions of step 2, and against the [Autopilot AI Expectations](../../../docs/specs/design/autopilot-ais/autopilot-ai-expectations.md).
 5. **Game balance remarks:** each with its evidence and recommended values.
 

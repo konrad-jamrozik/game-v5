@@ -5,12 +5,12 @@
 | Spec ID | SITP |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | What the Situation panel of the Campaign screen shows. |
+| Owns | What the Situation panel of the Campaign screen keeps in the Player's view, and why. |
 | Conventions | [Specification Conventions](../../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
 
-The Situation panel keeps the work under way and the work waiting for the Player in view, so that nothing needs searching for. It is compact by design: each item says only what it is and the one thing the Player must know about it now, and every other detail is in the Detail view that the item opens. It sits in the [Side panel](../gui.md#glossary) of the [Campaign Screen](campaign-screen.md) and is styled as a [panel that lists groups](../visual-design.md#panels-and-cards).
+The Situation panel keeps the work under way and the work waiting for the Player in view, so that nothing needs searching for. It is compact by design: each item says only what it is and the one thing the Player must know about it now, and every other detail is in the Detail view that the item opens. It sits in the [Side panel](../gui.md#glossary) of the [Campaign Screen](campaign-screen.md).
 
 # Glossary
 
@@ -20,20 +20,15 @@ The Situation panel keeps the work under way and the work waiting for the Player
 
 # Groups
 
-The Situation panel shows the following groups, each with the number of its items. A group with nothing to show is left out, and when every group is left out the panel says that nothing needs attention. Each item is one line, with its value at the line's right end, as wide as that value and no wider; a name too long for the rest of the line wraps onto a second line and is never cut short.
+The Situation panel answers three questions, each with a group of its own. A group with nothing to show is left out.
 
-1. **Agents:** one line with the number of [Serving](../../mechanics/agents-spec.md#agent-statuses) [Agents](../../mechanics/domain-model.md#agency-and-agents) [Rested](../../mechanics/agents-spec.md#combatant-attributes), i.e. ready for the hardest work, the same number as the Rested [row filter](agents-view.md#row-filters) of the Agents View counts, and after it the number of [Training](../../mechanics/agents-spec.md#assignments) spots, i.e. the [Training cap](../../mechanics/economy-and-upgrades.md#glossary) minus the Agents counted against it, e.g. "2 Rested · 2 Training spots". Each of the two parts is left out when its number is 0, and the group is left out when both are; the count of the group is the number of Serving Agents.
-2. **[Mission sites](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions):** first each [Active](../../mechanics/missions.md#mission-site-lifecycle) Mission site, soonest to expire first, with its [MissionSiteArchetype](../../mechanics/missions.md#missionsitearchetype)'s `name` and its [Turns until expiration](../../mechanics/missions.md#mission-site-properties), e.g. "Foil sabotage 3 T left"; then each Mission site that [became Expired or Cancelled](../../mechanics/missions.md#turn-report) in the most recent Advance turn, with its MissionSiteArchetype's `name` and the lifecycle state it reached, e.g. "Foil sabotage Expired". The count of the group is the number of Active Mission sites, because only they wait for a decision. The items are coloured by their [urgency](#mission-site-urgency).
-3. **Active Investigations:** one item for each [Active](../../mechanics/investigations.md#investigation-lifecycle) [Investigation](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), with its [Lead](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions)'s `name`, its [Progress circle](../gui.md#glossary), and its [Completion estimate](../gui.md#glossary), e.g. "Apprehend Red Dawn member ◔ ETA 3–5 T".
-
-Selecting an item opens the [Detail view](../gui.md#glossary) that details it with that item selected: a Mission site opens [Missions](missions-view.md#mission-site-list), an Investigation opens Leads, and the Agents line opens Agents.
+- **Who can work?** How many [Agents](../../mechanics/domain-model.md#agency-and-agents) are [Rested](../../mechanics/agents-spec.md#combatant-attributes), i.e. ready for the hardest work, and how many places for [Training](../../mechanics/agents-spec.md#assignments) are free.
+- **What must be answered?** The [Mission sites](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) to which the Player can still deploy, with how long each will be there. The group counts only these, because only they wait for a decision.
+- **What is under way?** The Active [Investigations](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), each with its [Progress circle](../gui.md#glossary) and its [Completion estimate](../gui.md#glossary).
 
 ## Mission site urgency
 
-A Mission site about to be lost and one just lost stand out from the rest of the group, so that the Player sees the first in time to deploy to it, and learns of the second here, because an Expired Mission site alone [opens no Turn summary](turn-summary.md#summary-events).
-
-- **Expires next:** an Active Mission site whose [Turns](../../foundation/engine-contract.md#player-actions-and-turns) until expiration is 1 is in [Warning](../visual-design.md#colours), with the warning-triangle icon of [Agent condition](../visual-design.md#agent-condition) before its Turns until expiration, e.g. "Foil sabotage ⚠ 1 T left".
-- **Just lost:** a Mission site that became Expired or Cancelled in the most recent [Advance turn](../../foundation/engine-contract.md#player-actions-and-turns) is in Danger deep and struck through, name and lifecycle state alike, with a prohibition icon outlined in Danger in place of the warning triangle, e.g. "~~Foil sabotage~~ 🚫 ~~Expired~~".
+A [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) about to expire and one just lost both stand out from the others. The Player sees the first in time to deploy to it, and learns of the second here, because an Expired Mission site alone [opens no Turn summary](turn-summary.md#summary-events). So a lost Mission site stays in the Situation panel until the next [Advance turn](../../foundation/engine-contract.md#player-actions-and-turns).
 
 # Screenshot
 

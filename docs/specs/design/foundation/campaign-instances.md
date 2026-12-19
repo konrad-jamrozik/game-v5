@@ -5,7 +5,7 @@
 | Spec ID | CINST |
 | Family | Foundation |
 | Audience | Engine designer, Content designer, Implementer |
-| Owns | How every thing in a Campaign's world is modeled as a Campaign instance. |
+| Owns | How every thing in a Campaign's world is modeled as a Campaign instance, what identifies it, and what a Role Type adds to it. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -18,7 +18,7 @@ Because every thing has this one shape, any of them can be created, referenced, 
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Instance ID | The identifier of one [Campaign instance](core-concepts.md#campaign-instances), unique within a declared identity scope and stable for the Campaign instance's lifetime, [formed](#campaign-instance-identity) from its Campaign instance [Type](core-concepts.md#data-modeling) and that Type's creation count. It is a [Campaign-scoped identifier](determinism-and-randomness.md#glossary). | ID; Entity ID. GDR identifiers, Spec IDs, and other identifiers keep their own names. |
+| Instance ID | The identifier of one [Campaign instance](core-concepts.md#campaign-instances), unique within a declared identity scope and stable for the Campaign instance's lifetime, [made](#campaign-instance-identity) from its Campaign instance [Type](core-concepts.md#data-modeling) and the order of creation. It is a [Campaign-scoped identifier](determinism-and-randomness.md#glossary). | ID; Entity ID. GDR identifiers, Spec IDs, and other identifiers keep their own names. |
 | Role Type | A [Type](core-concepts.md#data-modeling) that Campaign instance Types can adopt. It states the properties a Campaign instance Type must have to adopt it, and the properties its Campaign instances gain for a stated duration. |  |
 
 # Campaign instance structure
@@ -27,30 +27,24 @@ Every thing in a [Campaign](core-concepts.md#campaign-and-session)'s world is de
 
 The four-property shape is the ubiquitous language for Campaign instances, chosen for uniformity and ease of reasoning. It is a design decision, and it must not be removed or weakened as an implementation detail.
 
-[Developer Access](developer-access.md#inspection-contract) owns how full [Campaign state](core-concepts.md#campaign-and-session) inspection presents each Campaign instance.
-
 # Campaign instance creation
 
-The specification that owns a creating behavior, at Campaign initialization or during play, states when a Campaign instance is created, its Type, and the initial value of its Archetype reference, its Constants and its State, with the source of each; e.g., a source can be its Archetype, another GDR, or a value of Campaign state. When one behavior creates several Campaign instances of one Type at once, that specification also states the order in which they are created, because [the order decides their Instance IDs](#campaign-instance-identity).
+A Campaign instance comes into being when its Campaign is created or during play, e.g. when the player hires an Agent. Its Instance ID, its Archetype, and its Constants are settled then for good, and its State receives its initial values. Each of these values has a source, e.g. its Archetype, another [GDR](core-concepts.md#game-build-and-content), or a value of [Campaign state](core-concepts.md#campaign-and-session).
 
 # Campaign instance identity
 
-A Campaign instance must stay recognizable as the same thing for its whole life, including when play is undone and redone. Restoration, including undo/redo, preserves identity and immutable facts; uniqueness applies within the Campaign’s current timeline, excluding discarded futures.
+A Campaign instance must stay recognizable as the same thing for its whole life, including when play is undone and redone.
 
-An Instance ID names its Campaign instance Type and counts within it, so that it reads well wherever it is shown. It is the Type's name in lowercase with each space replaced by a hyphen, then a hyphen, then a number. Each Campaign instance Type numbers its Campaign instances from 1 in the order they are created, and never reuses a number within the Campaign's current timeline, but an undone creation is a discarded future and frees its number. E.g., the first three Campaign instances of a Type named Field unit are field-unit-1 to field-unit-3, and the fourth is field-unit-4 even when field-unit-2 no longer takes part in play. When the creation of field-unit-4 is undone and another Field unit is created, it is again field-unit-4.
+An Instance ID names its Campaign instance Type and counts within it, in the order of creation, so that it reads well wherever it is shown. A number is not given again after its Campaign instance has left play, but an undone creation never happened, so it frees its number. E.g., the first three Campaign instances of a Type named Field unit are field-unit-1 to field-unit-3, and the fourth is field-unit-4 even when field-unit-2 no longer takes part in play. When the creation of field-unit-4 is undone and another Field unit is created, it is again field-unit-4.
 
 # Role Types
 
-A Role Type describes a capability that several Campaign instance Types share; e.g., a Role Type for taking part in combat, adopted by every Campaign instance Type whose Campaign instances can fight. The specification declaring a Role Type states all of the following:
+A Role Type describes a capability that several Campaign instance Types share; e.g., a Role Type for taking part in combat, adopted by every Campaign instance Type whose Campaign instances can fight. It says which properties a Type must have to adopt it, and which properties each Campaign instance of that Type gains for a while, e.g. as long as a fight lasts.
 
-- **Adoption condition:** the exhaustive set of properties a Campaign instance Type must have to adopt the Role Type.
-- **Adopters:** the exhaustive set of Campaign instance Types that adopt it.
-- **Gained properties:** the properties that every Campaign instance of an adopting Campaign instance Type gains for a stated duration, when the Role Type has any, and when that duration begins and ends.
-
-Adopting a Role Type creates no Campaign instance and no Instance ID, and adds no fifth property to the [four-property shape](#campaign-instance-structure). The properties named by the adoption condition are ordinary properties of the adopting Campaign instance Type and persist like any other. Gained properties belong to the Campaign instance that gains them and exist only for the stated duration. A Role Type has no Campaign instances of its own, so nothing references a Role Type's occurrence; references target the adopting Campaign instance.
+Adopting a Role Type keeps the [four-property shape](#campaign-instance-structure): it adds no fifth property and creates no Campaign instance. A Role Type has no Campaign instances of its own, so a reference always names the Campaign instance that adopted it.
 
 # References
 
-Campaign instances can point at one another and at [GDRs](core-concepts.md#game-build-and-content), e.g. an [Investigation](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) at its [Lead](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). Every reference names a target of its expected Type. In every [World state](engine-contract.md#player-actions-and-turns), Campaign instance references resolve within the same Campaign, and [GDR](core-concepts.md#game-build-and-content) references resolve against the current [Game build](core-concepts.md#game-build-and-content). Required [historical references](world-history.md#historical-fact-preservation) remain resolvable. Relationships must not be inferred from display names or identifier text.
+Campaign instances can point at one another and at [GDRs](core-concepts.md#game-build-and-content), e.g. an [Investigation](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) at its [Lead](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). A reference that can change belongs in State, and a fixed one in Constants.
 
-References that can change belong in State; fixed references belong in Constants.
+In every [World state](engine-contract.md#player-actions-and-turns), every reference leads to a target of its expected Type: a Campaign instance of the same Campaign, also one that has left play, or a [GDR](core-concepts.md#game-build-and-content) of the current [Game build](core-concepts.md#game-build-and-content). A relationship must not be inferred from a display name or from the text of an identifier.

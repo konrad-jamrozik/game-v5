@@ -5,7 +5,7 @@
 | Spec ID | CRPLAY |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | How the Combat replay opens from the Turn Report View and covers its screen, how it draws the Combatants and their attacks on the Battlefield, and how the Player steps and plays it. |
+| Owns | What the Combat replay is for and where the Player reaches it, how it draws the Combatants and their attacks on the Battlefield, and what each way of playing it serves. |
 | Conventions | [Specification Conventions](../../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -24,7 +24,7 @@ It shows only what the Combat report holds and fights nothing again, so in a Cam
 
 # Watch Combat replay button
 
-The Player reaches the Combat replay from wherever a [Combat](../../mechanics/domain-model.md#combat) is summed up. A neutral button labelled "Watch Combat replay" stands beside each [Combat report](../../mechanics/domain-model.md#combat) button, i.e. on a row of the Missions section of the Turn Report View and in the title row of a Combat report, and the Watch Combat replay button of a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) in the [Turn summary](turn-summary.md#links) does the same. It opens the Turn Report View with that Mission's Combat replay shown in place of its content, as a Follow, and the Combat replay then covers the [whole screen](#whole-screen).
+The Player reaches the Combat replay from wherever a [Combat](../../mechanics/domain-model.md#combat) is summed up, i.e. from each [Combat report](../../mechanics/domain-model.md#combat) and its row in the Turn Report View, and from the [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) in the [Turn summary](turn-summary.md).
 
 # Battlefield layout
 
@@ -114,73 +114,32 @@ Within one shot, the streak of a round is the longer and a beam the thicker the 
 
 # Whole screen
 
-The Battlefield needs all the room there is, so while the Combat replay is shown it covers the whole screen it was opened on: on the [Campaign screen](campaign-screen.md#regions) the status bar, the [Side panel](../gui.md#glossary), and the [Globe stage](../gui.md#glossary), and on the [Combat simulator](combat-simulator.md#layout) its Teams pane. Its title row holds the title "Combat replay", what Combat it shows, a Copy setup seed button, which copies the [Combat setup seed](../../mechanics/combat.md#combat-setup-seed) of that Combat, from which the Combat can be fought again on its own, and at its right end a Combat report button, which opens the [Combat report](turn-report-view.md#combat-report) of the Combat it shows as a [Follow](campaign-screen.md#view-trail), so that the Player can read the numbers behind what it watches, then the [Back control](../gui.md#glossary), when there is one, before a [close control](../visual-design.md#close-controls).
+The Battlefield needs all the room there is, so the Combat replay covers the whole screen it was opened on, on the [Campaign](../../foundation/core-concepts.md#campaign-and-session) screen as on the screen of [Combat Simulator](combat-simulator.md). On the Campaign screen it stays a place of the [View trail](campaign-screen.md#view-trail) all the same, so the Player goes back from it as from any other. But for going back, the Campaign screen takes no keyboard shortcut while the Combat replay is shown, because the Player would not see what the key did.
 
-On the [Campaign](../../foundation/core-concepts.md#campaign-and-session) screen the Combat replay stays a place of the [View trail](campaign-screen.md#view-trail): the Back control, the close control, and the Escape key do what they do in the Turn Report View. The Campaign screen takes no other keyboard shortcut while the Combat replay is shown, because the Player would not see what the key did.
+The Combat report of the same Combat is one step away, so that the Player can read the numbers behind what it watches. The [Combat setup seed](../../mechanics/combat.md#combat-rounds-and-results) of the Combat can be copied, so that the same Combat can be fought again on its own.
 
 # Playback
 
-The Player sets the pace: one attack at a time to study a Combat, or all of it at a chosen pace to see how it went. Beside the Battlefield stand, from the top, the [Combat ratings and the attack being played](#attack-being-played) side by side, the [transport buttons](#transport-buttons), the [Rewind, Repeat, and Options buttons](#rewind-repeat-and-options-buttons), the [Options](#options) while shown, and [the slider and the Combat log](#slider-and-combat-log).
+The Player sets the pace: one attack at a time to study a Combat, or all of it at a chosen pace to see how it went. These ways of playing stand side by side:
 
-## Transport buttons
-
-The transport buttons look like the keys of a tape player, so each shows a symbol and no label, and its name is its tooltip and its accessible name. They stand in one row, in this order:
-
-| Button | Symbol | What it does |
-| --- | --- | --- |
-| Pause | Two upright bars | Stops the playing where it is. It is disabled while nothing plays. |
-| [Combat turn](../../mechanics/combat.md#combat-rounds-and-results) | The digit 1 | Plays the next attack alone, with the Speed and the Aim lines of the Options. A [Combat turn](../../mechanics/combat.md#combat-rounds-and-results) in which a Combatant made no attack is not in the Combat log and is not a step. |
-| Slow | One arrow | Plays at the Slow pace. |
-| Medium | Two arrows | Plays at the Medium pace. |
-| Fast | Three arrows | Plays at the Fast pace. |
-| Very fast | Four arrows | Plays at the Very fast pace. |
-
-Every arrow points right. A pace button plays to the end of the Combat with the values of its pace, from Combat start when the Combat replay is at the end of the Combat, and leaves the Options as they are, so that each pace always plays the same way and the Options keep what the Player set for the step buttons. A pace button pressed with [Ctrl](../gui.md#glossary) held plays nothing and only sets the Options to the values of its pace, leaving the playing as it is, so that the step buttons can take up a pace in one press; its tooltip says so after its name. The other transport buttons do the same with Ctrl held as without it, since they have no values to give the Options. While the Combat replay plays at a pace, that pace's button is shown pressed.
-
-| Pace      | Speed | Overlap | Delay  | Instant | Aim lines |
-| --------- | ----- | ------- | ------ | ------- | --------- |
-| Slow      | 2 s   | Off     | None   | Off     | On        |
-| Medium    | 1.5 s | On      | 1 s    | Off     | On        |
-| Fast      | 1 s   | On      | 0.25 s | Off     | Off       |
-| Very fast | 2 s   | Off     | None   | On      | Off       |
-
-When the Combat replay is opened, its Options have the values of the Medium pace.
-
-## Rewind, Repeat, and Options buttons
-
-A second row holds what the Player needs less often:
-
-- **Rewind:** a button showing the rewind symbol of a tape player and no label. It returns to Combat start.
-- **Back one:** a button showing a left-pointing arrow before the digit 1, the mirror of the Combat turn button. It goes back one attack as the [slider](#slider-and-combat-log) does: it shows the Combat right before the previous attack and plays that attack again, so that the Combat stands where it was before the last attack. It is disabled at Combat start.
-- **Repeat:** a button showing a circling arrow and no label. It plays again the last step the Player took, i.e. with the Combat turn button, its twin among the Options, the Phase button, the [Combat round](../../mechanics/combat.md#combat-rounds-and-results) button, or the Combat button, or the last attack the Player picked with the slider, a row of the Combat log, or the Back one button: it returns to where that step began and plays the same attacks once more, e.g. the same Combat round after the Combat round button, or the picked attack with its aim line, so that the Player can watch a step as often as needed. After a pace button, the last step is the last one that pace started, i.e. one attack or, with Instant on, a phase, and Repeat plays it again with the values of that pace rather than the Options, e.g. one Combat turn at the Medium pace after Medium was paused. It is disabled until a step has been taken. The R key presses it. While the Combat replay is shown on the [Campaign screen](campaign-screen.md#undo-and-redo), the R key therefore does not press the Redo button.
-- **Options:** a button labelled "Options", which shows the Options and hides them again.
+- **At a pace:** a few fixed paces, from slow to very fast, play the Combat to its end. A pace always plays the same way, whatever the Options are, and leaves them as they are, so that the Options keep what the Player set for the steps.
+- **Step by step:** one attack, one phase, one [Combat round](../../mechanics/combat.md#combat-rounds-and-results), or the whole Combat is played at a time, as the Options say. A step can be played again as often as needed, and attacks can be gone back over one by one.
+- **From any attack:** the Player picks an attack by a slider or in the [Combat log](../../mechanics/combat.md#combat-rounds-and-results). The Combat is then shown as it stood right before that attack, and the attack is played, so that the Player sees the shot and not only its result.
 
 ## Options
 
-The Options are how the step buttons play, i.e. the four buttons at their end, and how the slider and the Combat log play an attack; the pace buttons never read them or change them, except the Attacker mark. They are set once and then left alone, so they stay hidden until asked for, and the Battlefield and everything beside it share one screen of the [Reference window](../visual-design.md#reference-window) with them shown or hidden. Whether they are shown is the [Global configuration](../../foundation/configuration.md#global-configuration) setting Combat replay Options shown, off by default, so it stays as the Player last left it in every later [Session](../../foundation/core-concepts.md#campaign-and-session). Each is named by one or two words and explained nowhere on the screen, so that all of them take few rows:
+The Options say how the steps play, e.g. how long one attack takes. They are set once and then left alone, so they stay hidden until asked for, and whether they are shown stays as the Player last left it. Each is named by one or two words and explained nowhere on the screen, so that all of them take little room. They also say how attacks follow one another and what is drawn around them:
 
-- **Speed:** how long one attack takes to play: from 6 s down to 2 s in steps of 0.5 s, then down to 0.25 s in steps of 0.25 s, or 0.1 s.
-- **Overlap:** when on, the next attack starts a Delay after the last one started, whether or not that one has finished, and keeps doing so across phases and Combat rounds.
-- **Delay:** from 2 s down to 0.25 s in steps of 0.25 s, or 0.1 s, independent of the Speed. With Instant on, the Delay runs from the start of one phase to the start of the next.
-- **Instant:** when on, all attacks of a phase play at the same time, so a step of the playing is a phase, and several hits on one defender show their damage outcomes as one sum.
-- **Aim lines:** when on, a faint dashed line joins each attacker to its defender, for every attack being played and, at rest, for the step last played. Turning them off helps e.g. in a Combat of many Combatants in which they hide the shots. Whoever moves the slider or selects a row of the Combat log looks for who attacked whom, so the attack it plays has its line even with Aim lines off.
-- **Attacker mark:** a checkbox; when on, each attack begins with the ring around its attacker. Turning it off also drops the wait that the ring fills: each attack starts just before its shot first shows, e.g. a gun's flash, the brackets of the `sighted_rifle`, a laser's gathering light, or a blade's lunge, so it takes that much less than the Speed, and without Overlap the next attack follows that much sooner. In a step of several attacks, e.g. with Instant on, the step starts just before the first of its shots shows. It holds for all playing, the pace buttons too, and no pace changes it, since it is a matter of taste rather than of pace. It is the [Global configuration](../../foundation/configuration.md#global-configuration) setting Combat replay Attacker mark, on by default, so it stays as the Player last left it.
-- **Steps:** four buttons in one row, each labelled with its step and a filled right-pointing arrow, e.g. "Turn ▶", "Phase ▶", "Round ▶", and "Combat ▶". The first plays the next attack, as the Combat turn button does, also with Instant on; the Phase button plays to the end of the current Agents' phase or [Enemies' phase](../../mechanics/combat.md#combat-rounds-and-results), and the Combat round button to the end of the current [Combat round](../../mechanics/combat.md#combat-rounds-and-results). The Combat button plays the whole Combat with the Options, from Combat start wherever the Combat replay stands, so that the Player can watch all of it at the pace the Options set.
-
-## Slider and Combat log
-
-Under the buttons, a slider returns to any attack, and the Combat log is listed below it, one short row per attack. Moving the slider to an attack, or selecting its row, shows the Combat right before that attack and plays the attack alone, with the Options as they are, so that the Player sees the shot and not only its result. The slider at 0 shows Combat start.
+- **Overlap:** the next attack starts without waiting for the last one to finish.
+- **Instant:** all attacks of a phase play at the same time, and several hits on one defender show their damage outcomes as one sum.
+- **Aim lines:** they show who attacks whom, and can be turned off because in a Combat of many Combatants they hide the shots. Whoever picks an attack looks for who attacked whom, so that attack has its line even with the Aim lines off.
+- **Attacker mark:** each attack begins with the ring around its attacker. With it off, an attack does not wait for the ring either. It holds for every way of playing, and no pace changes it, since it is a matter of taste rather than of pace, and it too stays as the Player last left it.
 
 ## Attack being played
 
-Above the buttons, the Combat replay names the attack being played, i.e. its Combat round and phase, attacker, defender, [Hit chance](../../mechanics/combat.md#combat-rounds-and-results), and result, and at the end the [Combat outcome](../../mechanics/combat.md#combat-rounds-and-results). It keeps the height of its longest content, with a result that wraps onto a second line shown whole, so that the buttons below it never move and never cover its text as the attacks are played.
+The attack being played is told in words as well, from its attacker and its defender to its result, and so is the [Combat outcome](../../mechanics/combat.md#combat-rounds-and-results) at the end. The result says what a hit took from the defender, and how narrowly the attack hit or missed, as its margin: the difference between its [Hit chance](../../mechanics/combat.md#combat-rounds-and-results) and its [Hit roll](../../mechanics/combat.md#combat-rounds-and-results). Nothing on the screen explains the margin. These words never move the controls below them as the attacks are played.
 
-The result says how narrowly the attack hit or missed, as its margin: the difference between its Hit chance and its [Hit roll](../../mechanics/combat.md#hit-outcome), shown like a Hit chance, as a percentage with one decimal place. Nothing on the screen explains the margin.
-
-- **Miss:** the margin alone, e.g. "Miss by 5.2%" for the Hit chance 11.6% and the Hit roll 168.
-- **Hit:** the margin, the damage outcome, and the defender's [current health](../../mechanics/agents-spec.md#combatant-attributes) before and after the attack, e.g. "Hit with 9.0% margin, for 8 damage, health 20 → 12". When the defender had current armor before the hit, the [armor removed](../../mechanics/combat.md#combat-rounds-and-results) and the defender's current armor before and after the attack stand between the damage outcome and the health, e.g. "Hit with 9.0% margin, for 15 damage, 8 absorbed, armor 8 → 0, health 31 → 23".
-
-Before the attack being played, on its left, a pie chart compares the [Combat ratings](../../mechanics/combat.md#combatant-condition-in-a-combat) of the two sides as of the last Combat round completed, the Agents' share in Positive and the Enemies' in Danger, so that it takes no height from the Battlefield. Under it stand the two Combat ratings, the Agents' first, e.g. "115 : 100", and under them the Agents' Combat rating as a percentage of the Enemies', rounded to a whole percent, e.g. "115%", or "–" when the Enemies' Combat rating is 0. The pointer resting on a figure shows the values of its Combatant.
+Beside the attack stand the [Combat ratings](../../mechanics/combat.md#combatant-condition-in-a-combat) of the two sides as of the last Combat round completed.
 
 # Screenshot
 

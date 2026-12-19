@@ -4,19 +4,19 @@
 
 # What this family is for
 
-The UI family gives the Implementer guidance on how to design the game's user interfaces (UIs): which screens the Player needs, what each screen shows by default, and what it keeps one step away. It describes how a UI presents what the engine API already offers. It adds no gameplay information and no engine API operation: what a UI may show and which operations it may call stay owned by [Engine Contract](../foundation/engine-contract.md) and the specification that owns each value.
+The UI family says what the game's user interfaces (UIs) are for: which screens the Player needs, which questions of the Player each one answers, and why it answers them as it does. The controls, the layout, and the wording of a screen are left to the code, and its Screenshot shows them. A UI only presents what the engine API already offers, so the family adds no gameplay information.
 
-The guidance states what the Player is expected to be able to do comfortably and how the graphical user interface looks, so that every Implementation of it has the same visual direction. E.g. the family is expected to say that deploying Agents on a mission has a dedicated screen for choosing which Agents exactly to deploy. By default, that screen lists only the Agents most relevant for deployment, i.e. those ready to go on that mission. The Player can ask the screen to also show the other Agents, e.g. to open the detailed view of an Agent that is recovering.
+It also says how the graphical user interface looks as a whole, so that a new screen fits beside the others.
 
 # Documents
 
 ## Command-Line Interface
 
-[Command-Line Interface](cli.md) answers _how is the whole game played from a terminal, without graphics?_ It owns the guidance for the game's headless interface to the engine API, with readable and structured output.
+[Command-Line Interface](cli.md) answers _how is the whole game played from a terminal, without graphics?_ It serves a person at a terminal and a program that plays the game alike.
 
 ## Graphical User Interface
 
-[Graphical User Interface](gui.md) answers _which screens does the graphical user interface have, and what do they share?_ It lists the screens and owns the Progress bar and the confirmations and warnings that span them.
+[Graphical User Interface](gui.md) answers _which screens does the graphical user interface have, and what do they share?_ It lists the screens and holds what they share, e.g. the Progress bar and how numbers are shown.
 
 ## Visual Design
 
@@ -24,19 +24,19 @@ The guidance states what the Player is expected to be able to do comfortably and
 
 ## Music
 
-[Music](music.md) answers _what does the graphical user interface sound like?_ It owns the Soundtrack, how it is played, and the settings and controls that turn it off and set its volume.
+[Music](music.md) answers _what does the graphical user interface sound like?_ It says what the Soundtrack is meant to feel like and when it plays.
 
 ## Sounds
 
-[Sounds](sounds.md) answers _how does the graphical user interface answer the Player's clicks?_ It owns the Sound set, which Player inputs play which Sound, the Sounds of the attacks of the Combat replay, and the settings that turn Sounds off and set their volume.
+[Sounds](sounds.md) answers _how does the graphical user interface answer the Player's clicks?_ It says what each Sound tells the Player, and when a Sound is worth playing.
 
 ## Tutorials
 
-[Tutorials](tutorials.md) answers _how does the graphical user interface teach the Player?_ It owns the Tutorial intro before the first Turn, the Tutorial bubbles that explain parts of the screens, and the settings and progress that decide which of them are shown.
+[Tutorials](tutorials.md) answers _how does the graphical user interface teach the Player?_ It says what the Tutorial intro and the Tutorial bubbles are for and what game data they are made from.
 
 ## Screens
 
-The `screens/` directory groups one specification per screen, panel, or dialog of the graphical user interface, so that each answers _what does this part show by default, and which operations does it offer?_ next to its Screenshot. The [Main Menu](screens/main-menu.md) is where the GUI opens, and the [Campaign Screen](screens/campaign-screen.md) is where a Campaign is played. The parts of the Campaign screen that need more than a line have their own: the [Situation Panel](screens/situation-panel.md), the [Turn Summary](screens/turn-summary.md), and each Detail view, i.e. the [Missions View](screens/missions-view.md), [Leads View](screens/leads-view.md), [Agents View](screens/agents-view.md), [Storage View](screens/storage-view.md), and [Upgrades View](screens/upgrades-view.md), in which the Player acts, and the [Turn Report View](screens/turn-report-view.md), [History View](screens/history-view.md), [Charts View](screens/charts-view.md), and [Compendium View](screens/compendium-view.md), in which the Player reads what has happened and how the game works, and the [Combat Replay](screens/combat-replay.md), which plays a Combat of the Turn Report View back. The [Combat Simulator](screens/combat-simulator.md) is a screen for the Game designer, on which teams of any making fight a Combat, and the [Combat Simulator V2](screens/combat-simulator-v2.md) is the one on which a Combat map is seen in three dimensions and, with the [Combat Map Editor](screens/combat-map-editor.md), drawn, and on which the [Piece Catalogue](screens/piece-catalogue.md) shows each kind of Piece for review. The [Shooting Simulator](screens/shooting-simulator.md) is the one on which the shots of one shooter at one target are measured and tuned, and the [Tactics Simulator](screens/tactics-simulator.md) the one on which the Tactical AI of each side is watched in small situations, forced, and read back.
+The `screens/` directory groups one specification per screen, panel, or dialog of the graphical user interface, so that each answers _what is this part for, and why is it as it is?_ next to its Screenshot. The [Main Menu](screens/main-menu.md) is where the GUI opens, and the [Campaign Screen](screens/campaign-screen.md) is where a Campaign is played. The parts of the Campaign screen that need more than a line have their own: the [Situation Panel](screens/situation-panel.md), the [Turn Summary](screens/turn-summary.md), and each Detail view, i.e. the [Missions View](screens/missions-view.md), [Leads View](screens/leads-view.md), [Agents View](screens/agents-view.md), [Storage View](screens/storage-view.md), and [Upgrades View](screens/upgrades-view.md), in which the Player acts, and the [Turn Report View](screens/turn-report-view.md), [History View](screens/history-view.md), [Charts View](screens/charts-view.md), and [Compendium View](screens/compendium-view.md), in which the Player reads what has happened and how the game works, and the [Combat Replay](screens/combat-replay.md), which plays a Combat of the Turn Report View back. The [Combat Simulator](screens/combat-simulator.md) is a screen for the Game designer, on which teams of any making fight a Combat, and the [Combat Simulator V2](screens/combat-simulator-v2.md) is the one on which a Combat map is seen in three dimensions and, with the [Combat Map Editor](screens/combat-map-editor.md), drawn, and on which the [Piece Catalogue](screens/piece-catalogue.md) shows each kind of Piece for review. The [Shooting Simulator](screens/shooting-simulator.md) is the one on which the shots of one shooter at one target are measured and tuned, and the [Tactics Simulator](screens/tactics-simulator.md) the one on which the Tactical AI of each side is watched in small situations, forced, and read back.
 
 # How they relate
 
@@ -58,4 +58,4 @@ _Generated from the links between the specifications by `npm run docs:generate`;
 
 # Why these boundaries
 
-UI guidance is kept apart from Foundation and Mechanics so that changing how the game is presented never changes the Game rules. E.g. which Agents are ready for a mission is owned by [Agents](../mechanics/agents-spec.md) and [Missions](../mechanics/missions.md); a UI specification only decides how prominently each Agent appears.
+UI guidance is kept apart from Foundation and Mechanics so that changing how the game is presented never changes the Game rules. E.g., Agents and Missions say which Agents are ready for a Mission; a UI specification only says what helps the Player choose among them.

@@ -5,7 +5,7 @@
 | Spec ID | DETERM |
 | Family | Foundation |
 | Audience | Engine designer, AI designer, Implementer |
-| Owns | The determinism guarantee, the Campaign seed, rules for every random outcome, and unique identifiers under replay. |
+| Owns | The guarantee that a Campaign can be replayed exactly, how far it reaches, and what chance and unique identifiers are under it. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -24,45 +24,29 @@ The game still has chance, e.g. whether an attack hits. Chance stays reproducibl
 
 # Determinism
 
-Given the same [Game build](core-concepts.md#game-build-and-content), the same initial [Campaign configuration](campaign-state.md#glossary), the same Campaign seed, and the same ordered Player actions, with the same changes of Campaign configuration between them, exactly the same things must happen: Campaign state is [equal](engine-contract.md#derived-value-consistency) after every Player action. This holds whenever and in whichever [Session](core-concepts.md#campaign-and-session) each Campaign is created and played. The Game build includes its Game Data Records ([GDRs](core-concepts.md#game-build-and-content)), and the Player actions are those of the Session controller and of the [Autopilot AI](engine-contract.md#principals-and-access) alike.
+Given the same [Game build](core-concepts.md#game-build-and-content), the same initial [Campaign configuration](campaign-state.md#glossary), the same Campaign seed, and the same ordered Player actions, with the same changes of Campaign configuration between them, exactly the same things must happen. This holds whenever and in whichever [Session](core-concepts.md#campaign-and-session) each [Campaign](core-concepts.md#campaign-and-session) is played, and whether the Player actions are those of the [Session controller](engine-contract.md#principals-and-access) or of the [Autopilot AI](engine-contract.md#principals-and-access).
 
-The guarantee has two parts:
-
-- **Creation:** The same Game build, initial Campaign configuration, and Campaign seed must produce equal initial Campaign state.
-- **Play:** For equal Campaign state, the same Game build, and the same ordered Player actions, with the same changes of Campaign configuration between them, execution must produce equal resulting Campaign state.
-
-A query, the computing of a [Derived value](core-concepts.md#value-classification), a rejected action, and an action with no effect never change a later outcome, and neither do undo and redo. Outcomes after undo, redo, or load therefore equal those of uninterrupted play while the Campaign configuration is the one uninterrupted play would have had. A change of Campaign configuration is not undone with the Player actions it followed, so it is the one exception: e.g., a Turn played again after undo under a different difficulty may unfold differently.
+Looking at something, a rejected action, undo, and redo never change a later outcome by themselves, so play after undo, redo, or load goes on exactly as uninterrupted play would have. A change of Campaign configuration is the one exception, because it is not undone with the Player actions it followed: e.g., a Turn played again after undo under a different difficulty may unfold differently.
 
 ## Scope of the guarantee
 
-Determinism is required within one implementation and Game build, not across different implementations of the specifications or different Game builds. Within one implementation and Game build it is required across machines: no outcome may depend on the machine, operating system, or runtime that executes the Game build. E.g., a Campaign save made on one machine and loaded on another continues exactly as it would have on the first, given the same Player actions.
+Determinism is required across machines: no outcome may depend on the machine, operating system, or runtime that executes the Game build. E.g., a Campaign save made on one machine and loaded on another continues exactly as it would have on the first, given the same Player actions. It is not required across different Game builds, nor across different implementations of the game.
 
 # Campaign seed
 
-The Campaign seed is what lets the Session controller recreate a Campaign: creating another Campaign with the same Campaign seed and new-Campaign setup, then making the same Player actions, gives the same Campaign.
+The Campaign seed is what lets a Campaign be created again: another Campaign with the same Campaign seed and the same new-Campaign setup, given the same Player actions, is the same Campaign. The Session controller may supply one, as short text that a person can type, and the engine chooses one otherwise. That choice is the only one the engine makes that need not be reproducible.
 
-- **Supplied:** The Session controller may supply the Campaign seed in `session.campaign.create(options)`. A supplied value that is not a permitted Campaign seed fails creation.
-- **Permitted values:** A permitted Campaign seed is text of 1 to 64 characters, each a printable ASCII character, i.e. one with a code from 32, the space, to 126, the tilde, inclusive. Two Campaign seeds are the same exactly when their texts are equal character for character; e.g., `abc` and `ABC` are different Campaign seeds, and so are `run 3` and `run  3`. A supplied value that is empty, longer than 64 characters, or contains any other character, e.g. `é` or a tab, is not a permitted Campaign seed.
-- **Chosen:** When none is supplied, the engine chooses a permitted Campaign seed of exactly 10 characters. Its choice need not be reproducible; it is the only engine decision exempt from the guarantee of [Determinism](#determinism).
-- **Readable:** `session.getStatus()` reports the Campaign seed of the [Current campaign](core-concepts.md#campaign-and-session) to the Session controller, in every [Dev mode](engine-contract.md#principals-and-access) setting and whether it was supplied or chosen, in a form `create(options)` accepts; e.g., the Session controller can share it or create another Campaign with it.
-- **Hidden from the player:** Together with the Game build, the Campaign seed determines facts hidden from the player, which is why it is not Player-visible information and an Autopilot AI never receives it.
+The Session controller can always read the Campaign seed, e.g. to share it. It is hidden from play all the same: together with the Game build it determines facts that the player may not know yet, so it is not [Player-visible information](engine-contract.md#api-surfaces), and an Autopilot AI never receives it.
 
 # Random outcomes
 
-Chance in a Campaign must behave like real chance to the player while staying reproducible for the engine. Every random outcome of a Campaign obeys the following rules:
+Chance in a Campaign must behave like real chance to the player while staying reproducible for the engine. Every random outcome of a Campaign therefore has these qualities:
 
-- **Sole source of randomness:** Every random outcome of a Campaign derives from its Campaign seed. No outcome depends on anything outside Campaign state; e.g., not on wall-clock time, on a second seed, or on a random source that differs from one run to another.
-- **Stated distributions:** Among Campaigns that differ only in their Campaign seed, every random outcome takes each of its possible values as often as the distribution in its rule states. E.g., an outcome whose rule states a 60% probability occurs in 60% of such Campaigns, not in all of them or in none.
-- **Independent outcomes:** Random outcomes are independent of one another unless a rule states otherwise: the value of one says nothing about the value of any other. E.g., two attacks that each hit with probability 60% both hit with probability 36%; an implementation in which they always hit or miss together does not conform. A rule states a dependence explicitly, e.g. that a damage outcome exists only when the attack hits.
-- **Different Player actions, different outcomes:** Only the same ordered Player actions guarantee the same outcomes. After a different Player action, any later random outcome may differ, even one whose rule does not involve what that Player action changed. E.g., an attack misses; the Session controller loads the earlier Campaign save, hires an [Agent](../mechanics/domain-model.md#agency-and-agents), and commits the same attack, which may now hit.
+- **One source:** It derives from the Campaign seed, and from nothing outside Campaign state, e.g. not from the clock.
+- **True to its stated chance:** Among Campaigns that differ only in their Campaign seed, it takes each of its possible values as often as the game says. E.g., an outcome with a stated chance of 60% occurs in 60% of such Campaigns, not in all of them or in none.
+- **Independent:** The value of one random outcome says nothing about the value of another, unless the game makes one depend on the other on purpose, e.g. that only an attack that hits does damage. E.g., two attacks that each hit with a chance of 60% both hit with a chance of 36%, and do not always hit or miss together.
+- **Bound to the Player actions:** Only the same ordered Player actions guarantee the same outcomes. After a different Player action, any later random outcome may differ, even one that has nothing to do with it. E.g., an attack misses; the player goes back, hires an [Agent](../mechanics/domain-model.md#agency-and-agents), and makes the same attack, which may now hit.
 
 # Unique identifiers
 
-Some identifiers name things inside the simulated world and must survive replay; others name things outside it, e.g. stored records, and need not. Every specification that introduces a unique identifier must classify it as a Campaign-scoped identifier or an Independent identifier. The test is whether replaying the same Player actions from the same Campaign state, including through undo and redo, must reproduce the same identifier.
-
-| Kind | Replay reproduces it | Examples |
-| --- | --- | --- |
-| Campaign-scoped identifier | Yes | E.g., [Instance IDs](campaign-instances.md#glossary). |
-| Independent identifier | No | E.g., [Campaign IDs and Campaign save IDs](saves.md#identifiers). |
-
-The specification that introduces a Campaign-scoped identifier states its format and its sequence; e.g., [Campaign instance identity](campaign-instances.md#campaign-instance-identity) in Campaign Instances does so for an Instance ID.
+Some identifiers name things inside the simulated world and must survive replay; others name things outside it, e.g. stored records, and need not. The test is whether replaying the same Player actions from the same Campaign state, including through undo and redo, must give the same identifier again. E.g., an [Instance ID](campaign-instances.md#glossary) is a Campaign-scoped identifier, because an Agent created again is the same Agent, while a [Campaign save ID](saves.md#identifiers) is an Independent identifier.

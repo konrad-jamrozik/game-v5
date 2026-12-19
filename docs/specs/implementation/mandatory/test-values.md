@@ -21,9 +21,9 @@ The Game designer retunes the game often, e.g. by changing the hire cost of an A
 
 # Expected values
 
-The following rules bind every automated test of the [Implementation repo](implementation-placement.md#glossary). A number written in the text of a rule, e.g. a boundary or a limit that the rule itself gives, is not a Retunable value, and a test may write it as a literal.
+The following rules bind every automated test of the [Implementation repo](implementation-placement.md#glossary). A number that belongs to a rule, e.g. a boundary or a limit that the rule itself sets in the code, is not a Retunable value, and a test may write it as a literal.
 
 - **Retunable values from the Game build:** A test must take each Retunable value that what it expects depends on from where the Game build under test holds it, e.g. by reading the GDR, or set it as a Fixture value. It must not write a Retunable value of the Game build as a literal, e.g. an expected cost of 150 copied from a GDR file, and a change to the Implementation must not replace a value a test reads from the Game build with such a literal, also not to repair a test that a retune broke.
-- **Expected values from the rule:** A test must derive each value it expects from the rule it checks, e.g. by applying the formula of the specification that owns the rule to the values above, and must not copy it from the output of the code under test.
+- **Expected values from the rule:** A test must derive each value it expects from what the rule it checks is meant to do, e.g. by working the formula out for the values above, and must not copy it from the output of the code under test.
 - **Content checked by structure:** A test that checks the content of the Game build must check its structure, e.g. that every Lead chain reaches its Terminate Lead, and must not check a count of it, e.g. how many GDRs or Compendium articles it holds.
 - **Worked examples from their own inputs:** A test that checks a worked example of a specification must set the example's inputs as Fixture values, so that the example's result follows from the example rather than from the content of the day.

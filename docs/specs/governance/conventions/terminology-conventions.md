@@ -51,7 +51,7 @@ A Non-term needs no glossary entry, is never capitalized as a formal term, and m
 | --- | --- | --- |
 | rule; rules | Context-dependent | The usual meaning: a statement of how the game behaves or of what must hold. A validation rule in these conventions is also a rule. A rule about the game takes one of five shapes: a calculation, i.e. a formula that produces a value; an eligibility condition, deciding whether an action is permitted; an effect, changing the game's data; a creation, stating when new data comes into existence and with which initial values; or an invariant, something that must always hold. The shapes describe usage only: a specification never labels a rule with its shape, and no obligation attaches to a shape. |
 | rule set; ruleset | Context-dependent | Another way of saying "rules": the rules that apply in some context, taken together. It has no separate meaning. |
-| modeling role | Context-dependent | Which modeling concept an element is or exemplifies; e.g., the "Modeling role" column of a worked-example table. Also used [when specifying a game concept](design-spec-conventions.md#specifying-a-game-concept). |
+| modeling role | Context-dependent | Which modeling concept an element is or exemplifies; e.g., the "Modeling role" column of a worked-example table. Also used when describing the [structure of a game concept](design-spec-conventions.md#structure-of-a-game-concept). |
 | playthrough | Defines a term | One play of the game; a [Design specification](spec-conventions.md#specifications) may use it to define a term. |
 
 # Prohibited synonyms

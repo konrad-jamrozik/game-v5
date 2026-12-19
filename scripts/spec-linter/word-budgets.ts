@@ -35,11 +35,16 @@ export function parseWordBudgets(content: string): WordBudgets {
     }
     budgets[path] = budget
   }
-  const awaitingCut = data['awaitingCut'].map((path: unknown) => {
-    if (typeof path !== 'string') throw new Error(`${WORD_BUDGETS_PATH}: "awaitingCut" must list paths.`)
-    return path
-  })
-  return { awaitingCut, budgets }
+  const awaitingCut = parsePaths('awaitingCut', data['awaitingCut'])
+  if (data['mayStateFormulas'] === undefined) return { awaitingCut, budgets }
+  return { awaitingCut, mayStateFormulas: parsePaths('mayStateFormulas', data['mayStateFormulas']), budgets }
+}
+
+function parsePaths(key: string, value: unknown): readonly string[] {
+  if (!Array.isArray(value) || !value.every((path) => typeof path === 'string')) {
+    throw new Error(`${WORD_BUDGETS_PATH}: "${key}" must list paths.`)
+  }
+  return value
 }
 
 function compare(left: string, right: string): number {
@@ -51,5 +56,7 @@ export function formatWordBudgets(wordBudgets: WordBudgets): string {
   const budgets = Object.fromEntries(
     Object.entries(wordBudgets.budgets).toSorted(([left], [right]) => compare(left, right)),
   )
-  return `${JSON.stringify({ awaitingCut: wordBudgets.awaitingCut.toSorted(compare), budgets }, null, 2)}\n`
+  const awaitingCut = wordBudgets.awaitingCut.toSorted(compare)
+  const mayStateFormulas = wordBudgets.mayStateFormulas?.toSorted(compare)
+  return `${JSON.stringify({ awaitingCut, ...(mayStateFormulas && { mayStateFormulas }), budgets }, null, 2)}\n`
 }

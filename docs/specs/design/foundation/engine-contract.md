@@ -5,7 +5,7 @@
 | Spec ID | ENG |
 | Family | Foundation |
 | Audience | Engine designer, UI designer, AI designer, Implementer |
-| Owns | The engine as a whole: how it divides, who may call what, and the guarantees every engine subsystem keeps. |
+| Owns | The engine as a whole: how it divides, who may ask what of it, which data it keeps and for how long, and what every part of it can be relied on for. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -23,7 +23,7 @@ The [parts of the engine](#engine-subsystems) that each have one owning specific
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
 | Engine subsystem | A part of the engine whose behavior exactly one specification owns, where that specification owns no other engine subsystem; e.g., Saves. Every engine subsystem is an API subsystem or a Supporting subsystem. |  |
-| API subsystem | An engine subsystem that callers reach through Engine API operations no other engine subsystem owns; e.g., Timeline, reached through `session.timeline`. |  |
+| API subsystem | An engine subsystem that callers reach through Engine API operations no other engine subsystem owns; e.g., Timeline, reached through the operations of undo and redo. |  |
 | Supporting subsystem | An engine subsystem with no Engine API operations of its own, which other engine subsystems and gameplay rely on; e.g., Numbers. |  |
 
 ## Principals and access
@@ -92,98 +92,49 @@ The engine API is the source of truth for execution and access behavior. Every u
 
 Every user interface is equivalent to the engine API it adapts: an action taken through any user interface has exactly the result that the same operation called directly through the engine API has, and no user interface shows gameplay information that the engine API does not return; e.g., graphics never add information that Player API withholds. E.g., assigning the same Agents to the same mission through the command-line interface, the graphical interface, and the engine API produces equal Campaign state and equal query results.
 
-The engine API has exactly three namespaces: `session`, `player`, and `developer`. The following tree shows their operations. Under `player` and `developer` it shows only some of them: gameplay and developer operations beyond those shown belong under the same ownership rules, e.g. a further gameplay action under `player.actions`. The names declare conceptual API operations and fix no signature, argument [Type](core-concepts.md#data-modeling), or result, except that each `player.actions` operation [returns what it changed](player-api.md#action-results).
+The engine API has exactly three parts, one for each API surface, and each part divides by what its operations concern.
 
 ```text
 Engine API
-├── session
-│   ├── getStatus()
-│   ├── globalConfiguration
-│   │   ├── get()
-│   │   ├── set(setting, value)
-│   │   └── reset(setting)
-│   ├── campaign
-│   │   ├── create(options)
-│   │   └── close()
-│   ├── saves
-│   │   ├── list()
-│   │   ├── load(save)
-│   │   ├── save()
-│   │   ├── delete(save)
-│   │   └── deleteCampaign(campaign)
-│   ├── newCampaignSetup
-│   │   ├── listPresets()
-│   │   ├── getPreset(preset)
-│   │   ├── getSetup()
-│   │   ├── selectPreset(preset)
-│   │   ├── setPresetEdit(preset, value)
-│   │   └── removePresetEdit(preset, value)
-│   ├── campaignConfiguration
-│   │   └── set(values)
-│   ├── timeline
-│   │   ├── getStatus()
-│   │   ├── undoAction()
-│   │   ├── redoAction()
-│   │   ├── undoAllActions()
-│   │   ├── redoAllActions()
-│   │   ├── getAutosaveStatus()
-│   │   ├── undoToAutosave()
-│   │   └── redoToAutosave()
-│   ├── developer
-│   │   ├── enable()
-│   │   └── disable()
-│   ├── autopilot
-│   │   ├── listAutopilotAis()
-│   │   ├── engage(autopilotAiId, limit)
-│   │   ├── getStatus(engagementId)
-│   │   └── disengage(engagementId)
-│   └── combatSimulator
-│       ├── getContent()
-│       └── fightCombat(setup)
-├── player
-│   ├── queries
-│   │   ├── getCurrentLiveWorldState()
-│   │   ├── getCurrentRetiredWorldState()
-│   │   ├── getCampaignConfiguration()
-│   │   ├── getTurnReport()
-│   │   ├── getHistory()
-│   │   ├── getAvailableActions()
-│   │   └── previewAction(action)
-│   └── actions
-│       ├── assignAgents(...)
-│       ├── purchaseUpgrade(...)
-│       └── advanceTurn()
-└── developer
-    ├── queries
-    │   ├── getCampaignState()
-    │   └── getInitiativeOperationLevels()
-    ├── actions
-    │   ├── addMoney(amount)
-    │   └── addAgents(...)
-    └── tools
-        ├── fightCombat(setup)
-        └── fightCombatBatch(setup, count, stop)
+├── Session API: managing play, with no gameplay action of its own
+│   ├── Session status
+│   ├── Global configuration
+│   ├── Choice of the Current campaign
+│   ├── Campaign saves
+│   ├── New-Campaign setup
+│   ├── Adjustment of the Current campaign
+│   ├── Timeline
+│   ├── Dev mode
+│   ├── Autopilot
+│   └── Running a part of the Game rules outside a Campaign
+├── Player API: playing, as an ordinary player can
+│   ├── Queries
+│   └── Gameplay actions, including Advance turn
+└── Developer API: what ordinary play does not allow
+    ├── Queries
+    ├── Player cheat actions
+    └── Developer tools
 ```
 
-The following table holds the namespace placement rules. For each namespace it names what the namespace owns and where the behavior of its operations is specified. Every namespace below `session` belongs to exactly one [Engine subsystem](#engine-subsystems).
+The following table says what belongs in each part, so that a new operation has one place to go, and where that subject is specified. Every part of Session API belongs to exactly one [Engine subsystem](#engine-subsystems).
 
-| Namespace | Owns | Specified in |
+| Part | What belongs there | Specified in |
 | --- | --- | --- |
-| `session` | Session management and execution authority; it does not implement gameplay actions. Its own `getStatus()` reports the Session's Current campaign, access, and Autopilot status. | [Session lifecycle](campaign-lifecycle.md#session-lifecycle) in Campaign Lifecycle |
-| `session.globalConfiguration` | Reading, setting, and resetting Global configuration settings. | [Global configuration](configuration.md#global-configuration) in Configuration |
-| `session.campaign` | Creating a Campaign from the new-Campaign setup as the Current campaign, and closing the Current campaign. | [Campaign selection](campaign-lifecycle.md#campaign-selection) in Campaign Lifecycle |
-| `session.saves` | Listing the Campaign saves in Game storage, loading a Campaign save as the Current campaign, saving the Current campaign, and deleting Campaign saves. | [Listing Campaign saves](saves.md#listing-campaign-saves), [Saving](saves.md#saving), [Loading](saves.md#loading), and [Deleting Campaign saves](saves.md#deleting-campaign-saves) in Saves |
-| `session.newCampaignSetup` | Reading and changing the new-Campaign setup, and creating a Campaign from it as the Current campaign. | [Campaign selection](campaign-lifecycle.md#campaign-selection) in Campaign Lifecycle for `create`; [Preset selection and edits](configuration.md#preset-selection-and-edits) in Configuration |
-| `session.campaignConfiguration` | Adjusting the Current campaign during play, other than through a Player action. | [Changing Campaign configuration during play](configuration.md#changing-campaign-configuration-during-play) in Configuration |
-| `session.timeline` | Timeline status, undo and redo of Player actions within the current Turn, and undo and redo across Turns. | [Action navigation](timeline.md#action-navigation) and [Autosave navigation](timeline.md#autosave-navigation) in Timeline |
-| `session.developer` | Enabling and disabling Dev mode. | [Dev mode](developer-access.md#dev-mode) in Developer Access |
-| `session.autopilot` | Listing the Autopilot AIs available for engagement, engaging Autopilot, reporting an Autopilot engagement's status, and disengaging it. | [Available Autopilot AIs](autopilot.md#available-autopilot-ais) and [Autopilot lifecycle and concurrency](autopilot.md#autopilot-lifecycle-and-concurrency) in Autopilot |
-| `session.combatSimulator` | Running one part of the Game rules on inputs the caller supplies, as a Developer tool does, but with or without a Current campaign and whatever the Dev mode setting is, because its operations read only the Game build and change nothing. | The Mechanics specification owning that part of the Game rules |
-| `player.queries` | Read-only Player-visible information and ordinary action discovery: the Current world state, both what is in play and what has left play, the Campaign's settings, what happened in past Turns, the available actions, and whether a given gameplay action would succeed. | [Player-visible information](player-api.md#player-visible-information) and [Action preview](player-api.md#action-preview) in Player API, [Current world state, Turn report, and history](world-history.md#current-world-state-turn-report-and-history) in History and Turn Report, and the specification owning each value |
-| `player.actions` | Normal gameplay mutations, including Advance turn. | [Gameplay actions](player-api.md#gameplay-actions) in Player API, and the Mechanics specification owning each action; [Turn Advancement](../mechanics/turn-advancement.md) for Advance turn |
-| `developer.queries` | Read-only inspection of full Campaign state and of values derived from the Game build that are not Player-visible. Its `getCampaignState()` returns Campaign state in full; every other operation is owned by the Mechanics specification that defines the values it returns, e.g. `getInitiativeOperationLevels()`. | [Inspection contract](developer-access.md#inspection-contract) in Developer Access, and the Mechanics specification owning each value |
-| `developer.actions` | Validated, recorded Player cheat actions; e.g., adding money or adding Agents. | [Player cheat actions](developer-access.md#player-cheat-actions) in Developer Access, and the Mechanics specification owning each Player cheat action |
-| `developer.tools` | Developer tools: running one part of the Game rules on inputs the caller supplies, for analysis outside play, e.g. `fightCombat(setup)` for balancing. | [Developer tools](developer-access.md#developer-tools) in Developer Access, and the Mechanics specification owning the part of the Game rules each runs |
+| Session status | Which Campaign is current, and which access and Autopilot status the Session has. | [Session lifecycle](campaign-lifecycle.md#session-lifecycle) in Campaign Lifecycle |
+| Global configuration | Reading, setting, and resetting Global configuration settings. | [Global configuration](configuration.md#global-configuration) in Configuration |
+| Choice of the Current campaign | Creating a Campaign from the new-Campaign setup as the Current campaign, and closing the Current campaign. | [Campaign selection](campaign-lifecycle.md#campaign-selection) in Campaign Lifecycle |
+| Campaign saves | Finding the Campaign saves in Game storage, loading one as the Current campaign, saving the Current campaign, and deleting Campaign saves. | [Saves](saves.md) |
+| New-Campaign setup | Choosing and editing what a new Campaign starts with. | [Preset selection and edits](configuration.md#preset-selection-and-edits) in Configuration |
+| Adjustment of the Current campaign | Changing its settings during play, other than through a Player action. | [Changing Campaign configuration during play](configuration.md#changing-campaign-configuration-during-play) in Configuration |
+| Timeline | Undo and redo of Player actions within the current Turn, and undo and redo across Turns. | [Action navigation](timeline.md#action-navigation) and [Autosave navigation](timeline.md#autosave-navigation) in Timeline |
+| Dev mode | Enabling and disabling Dev mode. | [Dev mode](developer-access.md#dev-mode) in Developer Access |
+| Autopilot | Finding the Autopilot AIs that are available, engaging Autopilot, watching an Autopilot engagement, and disengaging it. | [Autopilot lifecycle and concurrency](autopilot.md#autopilot-lifecycle-and-concurrency) in Autopilot |
+| Running a part of the Game rules outside a Campaign | Trying out that part on inputs the caller supplies, as a Developer tool does, but with or without a Current campaign and whatever the Dev mode setting is, because it reads only the Game build and changes nothing. | [Developer tools](developer-access.md#developer-tools) in Developer Access |
+| Player API queries | Player-visible information, including which actions are available and whether a given gameplay action would succeed. | [Player API](player-api.md) and [History and Turn Report](world-history.md) |
+| Gameplay actions | Everything a player can do in the game. | [Gameplay actions](player-api.md#gameplay-actions) in Player API, and the Mechanics specification owning each action; [Turn Advancement](../mechanics/turn-advancement.md) for Advance turn |
+| Developer API queries | Inspection of full Campaign state, and of values derived from the Game build that are not Player-visible. | [Inspection contract](developer-access.md#inspection-contract) in Developer Access |
+| Player cheat actions | Player actions that ordinary play does not allow; e.g., adding money or adding Agents. | [Player cheat actions](developer-access.md#player-cheat-actions) in Developer Access |
+| Developer tools | Running one part of the Game rules on inputs the caller supplies, for analysis outside play, e.g. for balancing. | [Developer tools](developer-access.md#developer-tools) in Developer Access |
 
 The Principal access matrix states which Principal may use each API surface, and when:
 
@@ -231,7 +182,7 @@ Session (runtime)
 | Session | [Session lifecycle](campaign-lifecycle.md#session-lifecycle) in Campaign Lifecycle |
 | Current campaign | [Campaign selection](campaign-lifecycle.md#campaign-selection) in Campaign Lifecycle |
 | Dev mode | [Dev mode](developer-access.md#dev-mode) in Developer Access |
-| Active Autopilot engagement | [What an Autopilot engagement holds](autopilot.md#what-an-autopilot-engagement-holds) in Autopilot |
+| Active Autopilot engagement | [Autopilot limits](autopilot.md#autopilot-limits) in Autopilot |
 | New-Campaign setup | [Preset selection and edits](configuration.md#preset-selection-and-edits) in Configuration |
 
 Campaign state holds everything the Game rules read, e.g. the [Campaign seed](determinism-and-randomness.md#campaign-seed), and the Timeline, which continuing to control a Campaign needs although the Game rules read only its Current world state. It excludes everything else a Session holds, e.g. Dev mode, and Global configuration, e.g. interface preferences.
@@ -242,7 +193,7 @@ Nothing else a Session holds is persisted, e.g. Dev mode and an active Autopilot
 
 # Engine subsystems
 
-Engine Contract specifies no Engine subsystem; it states only the guarantees that hold across all of them. The following table names each Engine subsystem, its kind, the specification that owns it, and what it provides.
+The engine divides into Engine subsystems, so that every question about one of them has one place where it is answered. The following table names each Engine subsystem, its kind, the specification that owns it, and what it provides.
 
 | Engine subsystem | Kind | Owner | What it provides |
 | --- | --- | --- | --- |
@@ -251,10 +202,10 @@ Engine Contract specifies no Engine subsystem; it states only the guarantees tha
 | Timeline | API subsystem | [Timeline](timeline.md) | Undo and redo of the Player actions of the current Turn, and undo and redo across Turns. |
 | Configuration | API subsystem | [Configuration](configuration.md) | Global configuration, the new-Campaign setup a new Campaign starts from, and [adjusting the Current campaign during play](configuration.md#changing-campaign-configuration-during-play). |
 | Autopilot | API subsystem | [Autopilot](autopilot.md) | Bounded play by an Autopilot AI. |
-| Developer access | API subsystem | [Developer Access](developer-access.md) | Dev mode, full Campaign state inspection, and validated Player cheat actions for the Session controller. |
-| Turn advancement | API subsystem | [Turn Advancement](../mechanics/turn-advancement.md) | The canonical order of everything Advance turn applies, and which values each part uses. |
+| Developer access | API subsystem | [Developer Access](developer-access.md) | Dev mode, full Campaign state inspection, and Player cheat actions for the Session controller. |
+| Turn advancement | API subsystem | [Turn Advancement](../mechanics/turn-advancement.md) | Everything that happens in the world when a Turn ends. |
 | Determinism and randomness | Supporting subsystem | [Determinism and Randomness](determinism-and-randomness.md) | Reproducible Campaigns, random outcomes, and unique identifiers. |
-| Numbers | Supporting subsystem | [Numbers](numbers.md) | Which quantities are whole numbers, the precision of the rest, and rounding. |
+| Numbers | Supporting subsystem | [Numbers](numbers.md) | Quantities, percentages, and chances that come out the same everywhere. |
 
 # Single-player scope
 
@@ -262,9 +213,7 @@ The game is single-player; multiplayer in any form is out of scope. A Campaign h
 
 # Player actions
 
-A player may commit any sequence of eligible Player API actions during a Turn.
-
-`player.actions.advanceTurn()` is itself one Player action, applied atomically: no intermediate result is separately committed. [Turn Advancement](../mechanics/turn-advancement.md) owns what it applies and in which order.
+A player may commit any sequence of eligible Player actions during a Turn. Advance turn is itself one Player action: however much happens when a Turn ends, it happens as a whole, and nobody sees the world halfway through it. [Turn Advancement](../mechanics/turn-advancement.md) owns what it applies.
 
 # Derived value consistency
 
@@ -274,6 +223,8 @@ After any action, undo, redo, or load, every query result and all other Player-v
 
 # World state integrity
 
-Every World state satisfies every invariant that a specification states. A specification stating an invariant states its condition and its scope; e.g., [References](campaign-instances.md#references) in Campaign Instances states that every reference in every World state resolves. Campaign creation and committed Player actions therefore each produce a World state that satisfies them, and undo, redo, and load only make current a World state that was produced that way.
+Every World state satisfies every invariant that a specification states. Campaign creation and committed Player actions each produce a World state that satisfies them, and undo, redo, and load only make current a World state that was produced that way.
 
-Rejected requests leave Campaign state unchanged. This covers every rejection, e.g. no Current campaign, an unavailable Timeline navigation target, or an unauthorized call. The values of intermediate processing are not a World state and must never be exposed; e.g., values computed partway through Advance turn are never returned. Returned views are detached: no value returned through any API surface is a mutable reference into Campaign state. Failed Timeline navigation or load preserves the entire prior Session. Broken references or internal invariants are reported as engine/data defects rather than silently repaired into different gameplay outcomes.
+A rejected request leaves Campaign state unchanged, whatever the reason for the rejection, and a load or an undo across Turns that fails leaves the whole Session as it was. The values of intermediate processing are not a World state and must never be exposed; e.g., values computed partway through Advance turn are never returned. Whatever a caller receives is a copy, so that only the Game rules can change Campaign state.
+
+A broken reference or a violated invariant is reported as a defect of the engine or of its data. It must not be silently repaired, because the repair would change how the game plays without anybody noticing.

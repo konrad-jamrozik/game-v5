@@ -10,7 +10,7 @@
 
 # Overview
 
-Specifications are the authority for what was decided about the game: where a specification states something, code and tests follow it. They do not describe everything the game does, and what no specification states is decided by the code. The [game design brief](../../../game-design-brief.md) explains intent and strategic tensions; the specifications resolve those ideas into precise rules.
+Specifications hold what the code cannot say about the game: what its words mean, why its systems exist, and what must stay true however the code is arranged. Where a specification states something, code and tests follow it; the exact rules, and everything else no specification states, are decided by the code. The [game design brief](../../../game-design-brief.md) explains intent and strategic tensions; the specifications turn those ideas into named concepts and outlined systems.
 
 Every specification is written the same way, so a reader who knows one can find their way in any other: the same layout, one statement of every rule, exact wording, and visible marks for what is not settled. What a specification may contain differs by Specification kind, and further conventions add detail on terminology, Glossaries, Overviews, and each Specification kind.
 
@@ -65,7 +65,7 @@ Every registered specification declares exactly one of these Families in metadat
 | Governance | Conventions | `governance/conventions/` | How specifications are written, registered, and related | Nothing |
 | Governance | Process | `governance/process/` | How the game is developed, and how work on the specifications is planned and tracked | Nothing |
 | Design | Foundation | `design/foundation/` | Cross-cutting vocabulary, modeling, engine execution, numeric, undo and redo, and save contracts | Nothing |
-| Design | Mechanics | `design/mechanics/` | Game concepts, player-facing game-system rules, transitions, formulas, and effects, and the order in which they apply when a turn ends | Foundation |
+| Design | Mechanics | `design/mechanics/` | Game concepts, the outline of each game system, the meaning of the game data it reads, and the invariants that hold across systems | Foundation |
 | Design | Content | `design/content/` | Versioned game data, named parameters, catalogs, and starting configurations | Foundation, Mechanics |
 | Design | UI | `design/ui/` | Non-behavioural guidance on how user interfaces present the engine API to the Player | Foundation, Mechanics |
 | Design | Autopilot AIs | `design/autopilot-ais/` | The goals and priorities of each AI that plays the game for the player | Foundation, Mechanics |
@@ -120,7 +120,7 @@ Each specification has a stable Spec ID, Family, title, Audience, Owns summary, 
 
 ## One owner per rule
 
-A rule, formula, parameter value, or API field is stated once, in the specification that owns its subject. Nothing states it a second time: not another specification, not another section of the same specification, not a summary of what a section said, and not a copy that agrees with it. A copy that agrees today disagrees after the next change to one of the two.
+A definition, an outline, an invariant, or the meaning of a property is stated once, in the specification that owns its subject. Nothing states it a second time: not another specification, not another section of the same specification, not a summary of what a section said, and not a copy that agrees with it. A copy that agrees today disagrees after the next change to one of the two.
 
 What follows from a rule is not written down either. A specification that relies on a rule uses the rule's term, or links the words that rely on it, and leaves the consequence to the reader.
 
@@ -194,7 +194,7 @@ Part of a specification's quality can be checked by a machine and the rest only 
 
 A rule against repeating needs judgement to apply, so a count backs it: a specification cannot grow unnoticed.
 
-Every document under `docs/specs` has a word budget, recorded in `docs/specs/word-budgets.json`, and the linter rejects a document that exceeds its budget. A budget is the size of the document when the budget was last set, plus one tenth, so a correction fits and a new section does not. Words are added to a specification only to record a decision. When they do not fit, raise the budget in the same change with `npm run specs:budget -- raise <path>`, so that the growth is one visible line of that change. A new document receives its budget with `npm run specs:budget -- cut <path>`.
+Every document under `docs/specs` has a word budget, recorded in `docs/specs/word-budgets.json`, and the linter rejects a document that exceeds its budget. A budget is the size of the document when the budget was last set, plus one tenth, so a correction fits and a new section does not. Words are added to a specification only to state what [its Specification kind admits](#what-belongs-in-a-specification). When they do not fit, raise the budget in the same change with `npm run specs:budget -- raise <path>`, so that the growth is one visible line of that change. A new document receives its budget with `npm run specs:budget -- cut <path>`.
 
 A document that the budgets file lists as awaiting its cut was written before the rules against repetition. The linter does not apply those rules to it, and its budget allows almost no growth. Once it is rewritten to follow them, `npm run specs:budget -- cut <path>` removes it from the list.
 
@@ -210,6 +210,7 @@ Run `npm run lint:specs` to validate the complete registered specification corpu
 - Objectively prohibited terminology and the shape of the [Prohibited synonyms column](glossary-conventions.md#prohibited-synonyms-column).
 - The length limit of the [Overview](overview-conventions.md#specification-overview), the phrases that describe the document in [any section](#subject-before-document), and a [Glossary that opens with anything but its terms](glossary-conventions.md#glossary-groups).
 - [Word budgets](#word-budgets).
+- A formula or an operation of the engine API in a Design specification, which [belong in the code](design-spec-conventions.md#what-belongs-in-a-design-specification). The word budgets file lists the documents exempt from this check, e.g. one for which the Game designer asked that a formula be specified.
 - Repetition: the removed closing section for boundary cases, a phrase that claims a list is whole or that nothing happens, a clause that only names a section, and a sentence of twelve words or more that another place already holds.
 
 It performs no network access and offers no automatic fixes.
@@ -222,7 +223,7 @@ A specification marks something as unspecified in one of two ways. Silence is no
 
 | Kind | Meaning | Where it is written | How it is marked |
 | --- | --- | --- | --- |
-| TODO | It will be specified, but is not yet. | Only in the closing `# TODOs` section, one list item per TODO. Each item links the section it affects, when that section exists. | `TODO:` when the specification cannot be implemented without it; `TODO (later):` when the specification is complete without it and the feature is to be added later. |
+| TODO | It will be specified, but is not yet. | Only in the closing `# TODOs` section, one list item per TODO. Each item links the section it affects, when that section exists. | `TODO:` when the game cannot be built without the decision it asks for; `TODO (later):` when the specification is complete without it and the feature is to be added later. |
 | Out of scope | It is not part of the game, and there is no plan to specify it. | Nowhere, unless a reader would expect the rule; then [one sentence in the topic section](design-spec-conventions.md#scope-exclusions). | The words "out of scope". |
 
 No TODO text appears outside the TODOs section. A specification may omit a section whose content is not written yet, and the TODO item names the section to be written. A `TODO:` item marks content without which the section it affects cannot be implemented. A `TODO (later):` item does not: without it, the specification is a complete contract for the game as it is now.

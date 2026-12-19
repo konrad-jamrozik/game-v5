@@ -5,7 +5,7 @@
 | Spec ID | AIEXPECT |
 | Family | Autopilot AIs |
 | Audience | Game designer, AI designer, Implementer |
-| Owns | How well the Basic Autopilot AI must play, the Required rating share it must decide by, and the Expectations run that checks both. |
+| Owns | How well the Basic Autopilot AI must play and why, the share of the Enemies' strength that the game promises the player is enough, and how the Game designer judges both. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -35,4 +35,4 @@ Expectation 3 fixes the [Game designer values](basic-autopilot-ai.md#game-design
 
 # Checking the Expectations
 
-The Game designer judges the Expectations from Expectations runs, which an agent makes only when the Game designer asks for one. Each Expectation is read from the run's summary: Expectation 1 from the Campaign endings, Expectation 2 from the Loss shares of the Campaigns that end in Victory, and Expectation 3 from the Basic Autopilot AI's Tuning parameters and the [Ready ratings](autopilot-lab.md#glossary) of the Mission sites it deployed to and left. A failed Expectation is reported with the [Campaign setup seed](../foundation/configuration.md#glossary) of Campaigns that show it, so that the Game designer can play them again.
+The Game designer judges the Expectations from Expectations runs, which an agent makes only when the Game designer asks for one. A failed Expectation is reported with the [Campaign setup seed](../foundation/configuration.md#glossary) of Campaigns that show it, so that the Game designer can play them again. Whether the Basic Autopilot AI decides by the Promised rating share shows in the [Ready ratings](autopilot-lab.md#glossary) of the Mission sites it deployed to and of those it left.

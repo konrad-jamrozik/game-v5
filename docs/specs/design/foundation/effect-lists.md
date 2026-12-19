@@ -5,7 +5,7 @@
 | Spec ID | EFFECT |
 | Family | Foundation |
 | Audience | Engine designer, Content designer, Implementer |
-| Owns | How game data declares the changes the Game rules make on one occasion: Effects, Effect kinds, and Effect lists. |
+| Owns | How game data declares the changes made on one occasion: what an Effect list is, how it is written, and what an Effect kind means. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -29,7 +29,7 @@ An Effect list is deliberately plain. It holds no Effect inside another and no c
 An Effect list is written in the same way in every [GDR](core-concepts.md#game-build-and-content), so that a Content designer who has written one can write any other.
 
 - **A list of Effects:** An Effect list is the value of one [Property](core-concepts.md#data-modeling) of a GDR. It is a list, possibly empty, and each of its entries is one Effect.
-- **One Effect kind and one value:** Each Effect is a map with exactly one key. The key is the name of its Effect kind, and the value of that key is the Effect's value. An entry with no key or with more than one key is [invalid](game-data-records.md#data-defects).
+- **One Effect kind and one value:** Each Effect is a map with exactly one key. The key is the name of its Effect kind, and the value of that key is the Effect's value.
 - **At most one Effect of each Effect kind:** No two Effects of one Effect list have the same Effect kind.
 - **Order has no meaning:** Two Effect lists that hold the same Effects in a different order are the same Effect list.
 - **Nothing else:** An Effect holds no Effect list, no other Effect, and no condition under which it applies.
@@ -44,31 +44,16 @@ on_victory:
 
 # Effect kinds
 
-An Effect kind belongs with the value it changes, so that one specification answers every question about how that value changes.
+An Effect kind belongs with the value it changes, so that one specification answers every question about how that value changes. The specification that owns the value names the Effect kind as an Effect list writes it, e.g. `money`, and says what the value of such an Effect is, e.g. a whole number that may be negative, and what applying it changes.
 
-The specification that owns the value, or the [Campaign instance](core-concepts.md#campaign-instances), that an Effect kind changes defines that Effect kind, and no other specification does. The definition states:
+Some changes need more than the value an author writes, e.g. which participant of a battle gains the money. The rule that applies the Effect list supplies it, so the author does not write it.
 
-1. **Name:** the name of the Effect kind as an Effect list writes it, e.g. `money`. No two Effect kinds have the same name.
-2. **Value:** the shape and range of the value an Effect of the kind may have, e.g. a whole number that may be negative.
-3. **Change:** exactly what applying one Effect of the kind changes, and when the change takes place.
-4. **Supplied inputs:** anything the change needs that the Effect's value does not give, which the rule that applies the Effect supplies, e.g. which participant of a battle gains the money.
-5. **Combined result:** the result when several Effects of the kind are applied to the same value within one [Player action](engine-contract.md#player-actions-and-turns), or within one of the parts into which the [Game rules](core-concepts.md#game-build-and-content) divide an [Advance turn](engine-contract.md#player-actions-and-turns). The result must not depend on the order in which the Effects are applied.
+Several Effects can change the same value at once, e.g. when two battles are won in one [Turn](engine-contract.md#player-actions-and-turns). Every Effect kind is made so that the result is the same in whichever order they are applied, and the game data alone shows what it will be.
 
-Game data cannot add an Effect kind: the Effect kinds of a [Game build](core-concepts.md#game-build-and-content) are those its specifications define, and an Effect whose key is not the name of one is invalid.
+Game data cannot add an Effect kind: a new one is a change of the [Game rules](core-concepts.md#game-build-and-content).
 
 # Applying an Effect list
 
-An Effect list changes nothing by being authored. A rule applies it, and that rule belongs to the specification that owns the GDR property holding the Effect list.
+An Effect list changes nothing by being authored. The specification that owns the GDR property holding it says on which occasion it is applied, e.g. when a battle is won, and which Effect kinds it may hold. An omitted Effect list is an empty one.
 
-That specification states:
-
-1. **Occasion:** which rule applies the Effect list, and when, e.g. the rule that resolves a battle, for the winner's side.
-2. **Permitted Effect kinds:** which Effect kinds the Effect list may hold, and any range of their values that is narrower than the Effect kind's own, e.g. that a reward's `money` Effect has a value of at least 0.
-3. **Omission:** whether a GDR may omit the property. An omitted Effect list is an empty Effect list.
-4. **Supplied inputs:** what the applying rule supplies to each permitted Effect kind that needs a supplied input.
-
-Applying an Effect list has these results:
-
-- **Each Effect once:** Each Effect of the list is applied exactly once, as its Effect kind's definition states. An empty Effect list changes nothing.
-- **Nothing besides its Effects:** Applying an Effect list changes nothing except what its Effects change.
-- **Order independence:** When several Effect lists whose combined result their Effect kinds define are applied, the result does not depend on the order in which they are applied.
+On that occasion each Effect of the list is applied once, and the Effect list changes nothing besides what its Effects declare.

@@ -58,7 +58,7 @@ The specifications are listed in reading order; Numbers is read as needed.
 
 ## Determinism and Randomness
 
-[Determinism and Randomness](determinism-and-randomness.md) answers _what makes a Campaign reproducible?_ Each Mechanics specification still owns the distributions of its own random outcomes.
+[Determinism and Randomness](determinism-and-randomness.md) answers _what makes a Campaign reproducible?_
 
 ## Saves
 
@@ -108,7 +108,7 @@ _Generated from the links between the specifications by `npm run docs:generate`;
 - **Campaign State versus Game Data Records:** the first holds the rules for data that changes during a Campaign; the second holds the uses of data that never changes during one.
 - **Game Data Records versus Effect Lists:** the first holds the uses a GDR can serve as a whole; the second holds one shape that a property of a GDR can have, which many Types share. E.g., a new Effect kind changes one Mechanics specification and neither of these two.
 - **Effect Lists versus Conditions:** an Effect changes a Campaign and a Condition only asks about one. Because asking changes nothing, Conditions may combine to any depth, while an Effect list stays a plain list, so the two have different rules and change for different reasons.
-- **Engine Contract versus the engine subsystem specifications:** Engine Contract holds only what is true across all engine subsystems, and each engine subsystem has exactly one owning specification, which owns no other. E.g., the rule for which World state `undoAction()` makes current is stated once, in Timeline.
+- **Engine Contract versus the engine subsystem specifications:** Engine Contract holds only what is true across all engine subsystems, and each engine subsystem has exactly one owning specification, which owns no other. E.g., what undo gives back is told once, in Timeline.
 - **Saves versus Timeline:** Saves holds what most games have: saving, loading, and the Autosaves the engine writes. It needs nothing from Timeline. Timeline holds all undo and redo and builds on Saves. Undo and redo within a Turn work without any Campaign save; undo and redo across Turns load Autosaves, so Timeline uses Saves rather than the reverse.
-- **Numbers:** several Mechanics documents depend on the same arithmetic, e.g. the same rounding operations, so it does not belong inside a single mechanic.
-- **Determinism and Randomness versus Engine Contract:** determinism, the Campaign seed, random outcomes, and unique identifiers share one test, whether replay must reproduce a result, and change together, so one document holds them in detail. Each Mechanics document owns the distributions of its own random outcomes, and how a random rule is written is owned by Specification Conventions.
+- **Numbers:** every mechanic counts in the same exact numbers, so what they are does not belong inside a single one.
+- **Determinism and Randomness versus Engine Contract:** determinism, the Campaign seed, random outcomes, and unique identifiers share one test, whether replay must reproduce a result, and change together, so one document holds them in detail.

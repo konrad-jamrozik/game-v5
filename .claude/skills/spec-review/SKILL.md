@@ -5,7 +5,7 @@ description: Review repository specifications, either all of them or a named sub
 
 # Specification review
 
-The point of a review is the semantic check: finding statements that conflict, repeat, drift out of date, or record no decision. Deterministic checks come first only as a preflight, so the semantic review never spends effort on problems a command can find.
+The point of a review is the semantic check: finding statements that conflict, repeat, drift out of date, or belong in the code. Deterministic checks come first only as a preflight, so the semantic review never spends effort on problems a command can find.
 
 The conventions are the authority for every rule this skill applies: [Specification Conventions](../../../docs/specs/governance/conventions/spec-conventions.md) and the specifications that build on it, all in `docs/specs/governance/conventions/`. Read the ones each Target follows, under [Following the conventions](../../../docs/specs/governance/conventions/spec-conventions.md#following-the-conventions), before reviewing; every rule in them is a review check. The generated [Specification Review Checklist](../../../docs/derived/review-checklist.md) lists every rule section of the conventions and marks those the linter already checks. The repository commands are the single executable authority for deterministic checks; do not copy the linter into this skill.
 
@@ -53,8 +53,8 @@ The semantic review looks for the anti-patterns below. Review every Target again
 4. **Forbidden terms:** a Prohibited synonym used for the concept of its canonical term, e.g. "entry" for a GDR; a near-synonym or shortened form of a defined term, e.g. "instance" for Campaign instance; or a Non-term treated as a defined term. Each causes inconsistency because readers cannot tell whether two words mean one concept or two. A likely synonym that the owning Glossary does not record as a Prohibited synonym is also a finding.
 5. **Meta documentation:** text about the document instead of its subject, as prohibited by Subject before document, e.g. "This section defines…", "X owns Y", or "This document details Z by specifying A, B, and C". This includes Overviews that inventory facts instead of orienting the reader, and topic sections without a lead sentence.
 6. **Verbosity:** text that can be shortened or removed without losing a rule, definition, or explanation the reader needs, e.g. a paragraph that restates its own heading, or rationale padding inside a normative rule. Do not flag multi-angle worked examples of foundational or complex concepts; the project owner wants them kept. Do flag verbosity in ordinary rules and in examples of simple concepts.
-7. **Text that records no decision:** statements that [the conventions of the Target's Specification kind do not admit](../../../docs/specs/governance/conventions/spec-conventions.md#what-belongs-in-a-specification). In a Design specification the test is whether the Game designer would object if the code did it differently. What fails it goes, e.g. a proof that a value stays in range, a description of a case the rules make impossible, a statement that a list is whole, how malformed input is rejected, and internal ordering or code structure.
-8. **Missing decisions:** a decision the Game designer has made, or must make before a rule can be relied on, that no specification states, e.g. a `TODO:` item whose missing answer a rule in the Target already relies on. Silence alone is not a finding: where no decision is at stake, the code decides and the specification says nothing.
+7. **Text that belongs in the code:** statements that [the conventions of the Target's Specification kind do not admit](../../../docs/specs/governance/conventions/spec-conventions.md#what-belongs-in-a-specification). In a Design specification the test is whether a reader could recover the statement from the code or the game data. What they could recover goes, e.g. a formula, an exact condition, the order of steps, a value, a control of a screen, or an operation of the engine API. The documents and sections that the [Work Plan](../../../docs/specs/governance/process/work-plan.md#write-one-art-bible-for-images-sounds-and-music) names as quarantined are left as they are.
+8. **Missing terms, reasons, or meanings:** a concept of the game without a definition, a system whose reason no specification gives, or a property of the game data whose meaning no specification states. Silence on an exact rule is never a finding: the code decides it.
 
 ### Structural checks
 
@@ -65,8 +65,9 @@ These are semantic checks the linter deliberately cannot prove:
 - each section, rule, and term sits in the specification that should own it, and a topic that has outgrown its specification is split;
 - each Glossary group's name and description cover its terms;
 - every example is introduced with "e.g." or sits under an explicit Examples label, and every illustrative enumeration has at most three items;
-- formulas are precise and correct, and worked examples agree with the rules they illustrate;
-- every sentence a change adds records a decision, a term, a concept, or an explanation, and a raised [word budget](../../../docs/specs/governance/conventions/spec-conventions.md#word-budgets) is matched by a decision the change names.
+- an outline names every influence and its direction, agrees with the code, and worked examples agree with what they illustrate;
+- an invariant meets all three conditions of [Invariants](../../../docs/specs/governance/conventions/design-spec-conventions.md#invariants), apart from the [Same-turn interactions](../../../docs/specs/design/mechanics/turn-advancement.md#same-turn-interactions), which the Game designer keeps as they are;
+- every sentence a change adds is of one of the six kinds that belong in a Design specification, and a raised [word budget](../../../docs/specs/governance/conventions/spec-conventions.md#word-budgets) is matched by what the change adds.
 
 ## Severity
 
