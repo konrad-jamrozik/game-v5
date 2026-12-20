@@ -20,11 +20,13 @@ recovery_loss: 0.01
 morale_loss: 0.5
 collapse_exhaustion: 100 # and here a Combatant drops
 # Suppression: how hard fire presses on those it is aimed at.
-shot_suppression: 0.6 # for each point of damage of a shot that passes at no distance: 8.4 for a Rifle
+shot_suppression: 1.2 # for each point of damage of a shot that passes at no distance: 16.8 for a Rifle, so that two Combatants keep an opponent down
 suppression_radius: 1.5 # in Tiles
 blast_suppression: 80
 blast_reach: 2 # in blast_radius of the Explosive
-suppression_fade: 0.8 # in each Time Unit: from 100 to nothing in 125
+suppression_fade: 2 # in each Time Unit: from 100 to nothing in 50
+previous_shot_suppression: 0.6 # the shot_suppression and the suppression_fade of a fight in which neither side has Plans
+previous_suppression_fade: 0.8
 suppression_spread: 1 # at 100 the Spread is twice as wide
 suppression_slowdown: 0.5 # and a Step takes half as long again
 ducking_start: 50

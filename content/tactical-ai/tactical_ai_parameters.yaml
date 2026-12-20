@@ -57,3 +57,16 @@ flank_look_time: 100 # how often the Tactician looks for a way round for each Fi
 least_explosive_tokens: 2 # the fewest Explosive tokens a side holds at Begin
 combatants_per_explosive_token: 8 # beyond those, a side holds one Explosive token for each 8 of its Combatants: 4 for a side of 30
 explosive_token_time: 3000 # how long after its Release an Explosive token comes back: 300 Time Units
+plan_team_size: 8 # about how many Combatants a Fire team has with Plans: a side of 30 has 4 of them
+plan_opponents: 8 # the most opponents a Plan reckons with one by one, i.e. the nearest
+plan_places: 9 # how many places with a shot are weighed for each Combatant
+plan_caution: 1.1 # what the fall of one of its own counts for, where that of an opponent counts for 1
+plan_bold_caution: 0.7 # and what it counts for after plan_patience without a fight, so that a side comes on in the end
+plan_patience: 1000 # how long a Fire team that does not fight takes to grow that bold: 100 Time Units
+plan_margin: 0.25 # how much better another Plan must come out than the present one, where 1 is the fall of one opponent, and less and less over plan_patience
+plan_wait_time: 600 # the longest that the Combatants of a Plan wait for one another: 60 Time Units
+watched_ground_weight: 60 # how much longer a Step counts for each point of health that it would cost: as 1.5 straight Steps
+search_reach: 320 # how far ahead of those that help them the others go in a search: 8 straight Steps
+search_listen_time: 100 # how long a Fire team that searches stands and listens until the next of it go on
+lost_contact_time: 600 # how long after it was last seen or heard an opponent is fought, before its side searches for it
+blind_fire_time: 100 # how long after it was last seen or heard an opponent out of sight is still shot at

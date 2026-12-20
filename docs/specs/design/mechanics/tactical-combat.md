@@ -67,6 +67,7 @@ How a Tactical combat goes from its start, as its time passes.
 | Use explosive | The Tactical order to send one Explosive to one Tile. | Bomb, naming a Tactical order; throw, naming a Tactical order; grenade, naming a Tactical order |
 | Tactical input | One thing that whoever plays a Tactical combat does to it from outside, e.g. giving a Combatant a Tactical order. | Player action, naming a Tactical input |
 | Tactical log | The list of what happened in one Tactical combat that is worth reading back, each with the time at which it happened. | Combat log, naming a Tactical log |
+| Earlier rules | The rules by which a Tactical combat goes where whoever starts it asks for them: fire presses less on a Combatant, and for longer, and nobody is ever Lying low. | Old rules; legacy rules |
 
 ## Position and sight
 
@@ -103,6 +104,7 @@ What tells one Combatant from another, and what a fight keeps one from doing for
 | Step factor | What the time of the Steps of a Combatant is multiplied by for what the fight has done to it, at least 1. |  |
 | Winded | Of a Combatant: out of breath, so that it makes no Sprint step. | Exhausted; tired |
 | Ducking | Of a Combatant: with its head down because of the shots that pass near it, so that it neither looks over or past its cover nor aims. | Suppressed, naming a Combatant; cowering |
+| Lying low | Of a Combatant: Ducking and Kneeling, and so close to the ground that what it kneels behind hides nearly all of it. | Prone; hugging the ground |
 | Unnerved | Of a Combatant: not in control of itself for a while, so that nobody gives it a Tactical order. | Panicked; broken |
 | Unconscious | Of a Combatant: Incapacitated by what stunned it, until it comes to. | Knocked out; stunned |
 
@@ -257,6 +259,10 @@ Whoever starts a Tactical combat supplies its Combatants, so that it needs no [C
 
 A Combatant may be made invincible, e.g. so that a shot at a target that stays is measured again and again: it is hit like any other, and nothing that happens to it wears it down.
 
+## Earlier rules
+
+Going round an opponent pays only where others can keep it down meanwhile. So few shots are enough to keep an opponent Ducking, it recovers soon after they stop, and behind cover it is Lying low until then. Whoever starts a Tactical combat may ask for the Earlier rules instead, so that a fight goes as it did before these rules and the two are compared.
+
 ## Attribute factors
 
 Attributes lie far apart, e.g. the `willpower` of a recruit and that of a fanatic. So what counts of one is not the Attribute itself but its Attribute factor, which rises more slowly than the Attribute does and keeps one high Attribute from deciding every fight. Where an Attribute is `reference_attribute`, the factor is 1 and every number of the content holds as it is authored.
@@ -295,7 +301,7 @@ A Combatant makes itself small, or reaches past what shields it, and both take t
 
 A shot is stopped by what stands in its way and hits what it reaches, so a Combatant has a body with a shape, and a weapon at one place of it. The body is the Voxels that the figure by which the Combatant is drawn fills, without the weapon itself. So what is seen of a Combatant is what a shot hits, and a shot passes between its legs, past its head, and between its arm and its side as it would.
 
-The body follows from the Facing of the Combatant, from whether it is Kneeling and has a Lean, from its Weapon and whether that is raised, and from its Armor: one with more [effective armor](agents-spec.md#combatant-attributes) wears more, so that it is the easier to hit. Kneeling makes it low enough for Sandbags to hide half of it. Beside a Piece that a Kneeling Combatant would otherwise not see over, e.g. a Half-wall, it kneels up, i.e. it rises just far enough to look over that Piece.
+The body follows from the Facing of the Combatant, from whether it is Kneeling and has a Lean, from its Weapon and whether that is raised, and from its Armor: one with more [effective armor](agents-spec.md#combatant-attributes) wears more, so that it is the easier to hit. Kneeling makes it low enough for Sandbags to hide half of it. Beside a Piece that a Kneeling Combatant would otherwise not see over, e.g. a Half-wall, it kneels up, i.e. it rises just far enough to look over that Piece. One that is Lying low is the lowest of all.
 
 The Weapon voxel is the Voxel from which a Combatant sees its target and from which its shots leave. It stands over the middle of its Tile, nearer the ground while it is Kneeling, and with a Lean over the next Tile.
 
@@ -319,7 +325,7 @@ Each side acts on what it knows, and it knows of its opponents only what its Com
 
 While a Combatant is Spotted, the Contact of it shows at every moment what is so. Once it is Spotted no more, its Contact keeps what it showed last, until the Contact ends or the Combatant is noticed again. What lasts throughout a fight is known with it, e.g. its Weapon.
 
-Whatever a side decides, aims at, or plans about its opponents rests on its Contacts alone, and a Combatant of which it has none changes nothing in it. The shot itself hits what truly stands in its way.
+Whatever a side decides, aims at, or expects of its opponents rests on its Contacts alone, and a Combatant of which it has none changes nothing in it. The shot itself hits what truly stands in its way.
 
 E.g., a Combatant runs behind a house and is out of sight from its second Step on. The other side goes on with a Contact of it on the first Tile behind the house, where it was seen to go, while the Combatant is already at the far end of it.
 
@@ -418,7 +424,7 @@ A Combatant has at most one Tactical order, and one that has none waits. A new o
 A fight can keep a Combatant from what it would otherwise do, for a while and in four ways, by [what it has gone through](tactical-strain.md):
 
 - **Winded:** it makes Standard steps where it was to make Sprint steps.
-- **Ducking:** it keeps as low as it can behind its cover and does not aim, though it still goes where it is told to. Its Shoot or Face goes on once it is Ducking no more.
+- **Ducking:** it keeps as low as it can behind its cover and does not aim, though it still goes where it is told to. Its Shoot or Face goes on once it is Ducking no more. While it is Lying low hardly a shot over its cover hits it, so whoever wants to hit it has to come round. It looks up now and then, so its opponents still see it and aim at it as at any other that is Kneeling.
 - **Unnerved:** it drops its Tactical order and takes none. What it does instead is its own.
 - **Unconscious:** it is [out of the fight](#combatants-out-of-the-fight) until it comes to on the Tile on which it lies, Kneeling, with its weapon lowered and no Tactical order.
 

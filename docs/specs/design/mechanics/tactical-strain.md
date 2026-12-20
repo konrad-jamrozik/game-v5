@@ -64,7 +64,7 @@ What a fight takes out of a Combatant does not come back before it ends. Its [ex
 
 Bullets that pass close keep a head down, whether they hit or not. Each shot of an opponent that passes near a Combatant adds to its Suppression, the more the closer it passes and the more harm it would do. So does each [Blast](tactical-combat.md#blasts) near it, of either side. A high `composure` makes all of that count for less. Suppression fades quickly once the fire stops.
 
-While it lasts, the shots of the Combatant stray farther and its Steps take longer. Much of it leaves the Combatant [Ducking](tactical-combat.md#state-of-a-combatant), until most of it has faded.
+While it lasts, the shots of the Combatant stray farther and its Steps take longer. Much of it leaves the Combatant [Ducking](tactical-combat.md#state-of-a-combatant), until most of it has faded, so two who shoot at one opponent keep it down while a third goes round it.
 
 # Morale
 
@@ -118,6 +118,8 @@ How hard a fight is on those who fight it is content, so that it is tuned withou
 | `blast_suppression` | The Suppression that a Blast adds to a Combatant at its [Blast point](tactical-combat.md#blasts). |
 | `blast_reach` | How far the Suppression of a Blast reaches, as a multiple of the `blast_radius` of its Explosive. Above 1 it reaches Combatants that the Blast does not harm. |
 | `suppression_fade` | The Suppression that a Combatant loses in each Time Unit. |
+| `previous_shot_suppression` | The `shot_suppression` by the [Earlier rules](tactical-combat.md#earlier-rules). |
+| `previous_suppression_fade` | The `suppression_fade` by the [Earlier rules](tactical-combat.md#play). |
 | `suppression_spread` | How much a Suppression of 100 adds to the [Spread factor](tactical-combat.md#state-of-a-combatant), which is 1 without any. Raise it, and fire that misses spoils the aim of an opponent more. |
 | `suppression_slowdown` | How much a Suppression of 100 adds to the [Step factor](tactical-combat.md#state-of-a-combatant), which is 1 without any. Raise it, and fire that misses slows an opponent more. |
 | `ducking_start` | The Suppression at which a Combatant starts Ducking, at most 100. |

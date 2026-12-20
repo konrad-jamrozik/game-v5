@@ -10,7 +10,7 @@
 
 # Overview
 
-How a side fights is decided by its Tactician and by the Tile score of each Combatant, and in a large fight on a busy Combat map the two are hard to tell apart: why a Fire team bounds where it does, why a side never flanks, and why one Combatant falls back while another holds. The Tactics simulator is the screen on which the Game designer sets up one situation at a time on small ground built for it, lets both sides decide or forces them by Stances and orders, and reads back each decision, with the Tiles it weighed and why it settled where it did.
+How a side fights is decided by its Tactician and, with Tile scores, by each Combatant, and in a large fight on a busy Combat map it is hard to tell why: why a Fire team waits where it does, why a side never flanks, and why one Combatant goes back while another holds. The Tactics simulator is the screen on which the Game designer sets up one situation at a time on small ground built for it, lets both sides decide or forces them by Stances and orders, and reads back each decision, with the Tiles it weighed and why it settled where it did.
 
 It is the [Combat simulator V2](combat-simulator-v2.md) itself, with a Drill in place of the setup and of the choice of a Combat map, and with the Tactics panel in place of the Combat panel, so every control and every mark of that screen works here as it does there. What it adds tells what the Tactical AI settled and why.
 
@@ -36,7 +36,7 @@ The Game designer watches the [Tactical AI](../../mechanics/tactical-ai.md#decid
 
 A Drill is built by the screen and is not content. It is chosen for what it shows: most Drills isolate one behaviour of a side, e.g. the way round a [Wall](../../mechanics/tactical-combat.md#pieces) or what [Suppression](../../mechanics/tactical-strain.md#the-nerve) does, and the others set up a larger fight in which several come together.
 
-Everything that a Drill is not about is kept plain, so that what differs is what the Drill is for. Like fights like, i.e. the Combatants of both sides are of an ordinary [Combatant archetype](../../mechanics/attributes.md#glossary) unless another is the point of the Drill, and nobody wears armor or carries an [Explosive](../../mechanics/tactical-combat.md#blasts). A Drill that isolates a behaviour which does not depend on what a side knows opens in Plain view, so that nothing hides that behaviour.
+Everything that a Drill is not about is kept plain, so that what differs is what the Drill is for. Like fights like, i.e. the Combatants of both sides are of an ordinary [Combatant archetype](../../mechanics/attributes.md#glossary) unless another is the point of the Drill, and nobody wears armor or carries an [Explosive](../../mechanics/tactical-combat.md#blasts). A Drill that isolates a behaviour which does not depend on what a side knows opens in Plain view, so that nothing hides that behaviour. Each side has the [Tactical AI version](../../mechanics/tactical-ai.md#tactical-ai-versions) that the Game designer gives it, so that the same situation is seen with both.
 
 # Tactics panel
 
@@ -44,11 +44,11 @@ The Tactics panel goes through the same stages of a [Tactical combat](../../mech
 
 ## Tactician
 
-What each [Tactician](../../mechanics/tactical-ai.md#tactician) has settled, and what it is about to settle, is told for each side as the fight or its replay goes on: which [Fire teams](../../mechanics/tactical-ai.md#tactician) make the [Bound](../../mechanics/tactical-ai.md#tactician) and whom they wait for, which opponents are [Under fire](../../mechanics/tactical-ai.md#tactician), who goes round whom, and toward which Tile the side goes. Where something has not begun yet, it says what is still missing, e.g. how near a [Contact](../../mechanics/tactical-combat.md#position-and-sight) must be. A whole Fire team can be selected there, so that it is given a Stance or an order as one.
+What each [Tactician](../../mechanics/tactical-ai.md#tactician) has settled, and what it is about to settle, is told for each side as the fight or its replay goes on. With [Plans](../../mechanics/tactical-ai.md#plan), that is the [Plan](../../mechanics/tactical-ai.md#plan) of each [Fire team](../../mechanics/tactical-ai.md#tactician), which of its Combatants goes where, and who waits for the others on the way. With [Tile scores](../../mechanics/tactical-ai.md#tile-score), it is which Fire teams make the [Bound](../../mechanics/tactical-ai.md#tactician) and whom they wait for, which opponents are [Under fire](../../mechanics/tactical-ai.md#tactician), and who goes round whom. Either way it tells toward which Tile a side goes that searches. Where something has not begun yet, it says what is still missing, e.g. how near a [Contact](../../mechanics/tactical-combat.md#position-and-sight) must be. A whole Fire team can be selected there, so that it is given a Stance or an order as one.
 
 ## Decisions
 
-Why a Combatant went to a Tile is read from the decision that sent it there. Each decision of the Decision trace is listed with why it fell due, how many Tiles it weighed, what it settled on, and the [Tactical order](../../mechanics/tactical-combat.md#play) it gave. The one picked is explained: in one sentence, why it settled where it did rather than on its present Tile, and side by side, the [Tile scores](../../mechanics/tactical-ai.md#tile-score) of the Tiles it weighed best, term by term. The Decision marks show the same on the ground.
+With Tile scores, why a Combatant went to a Tile is read from the decision that sent it there. Each decision of the Decision trace is listed with why it fell due, how many Tiles it weighed, what it settled on, and the [Tactical order](../../mechanics/tactical-combat.md#play) it gave. The one picked is explained: in one sentence, why it settled where it did rather than on its present Tile, and side by side, the [Tile scores](../../mechanics/tactical-ai.md#tile-score) of the Tiles it weighed best, term by term. The Decision marks show the same on the ground. With Plans nobody decides for itself, so each new Plan is listed among what the Tacticians settled instead.
 
 ## Values
 
