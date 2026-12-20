@@ -38,7 +38,7 @@ The Escape key never closes the screen, since it empties the Selection and may b
 
 # Layout
 
-The ground is what is judged, so the Map view has the screen, and everything else takes as little of it as it can. The Combat panel can be made narrow or hidden, and what runs a fight and switches the marks of the Map view stands apart from it, so that a fight is run and read with the Combat panel hidden. A legend names what stands on the Combat map, and what is marked on it, beside its colour.
+The ground is what is judged, so the Map view has the screen, and everything else takes as little of it as it can. The Combat panel can be made narrow or hidden, and what runs a fight and switches the marks of the Map view stands apart from it, so that a fight is run and read with the Combat panel hidden. A legend names what is marked on the Combat map beside its colour, and no Piece, since what a Piece is shows on the Map view.
 
 The Game designer also tries the screen at the size of the [Reference window](../visual-design.md#glossary) without leaving it, by the [Screen limit](../visual-design.md#glossary).
 
