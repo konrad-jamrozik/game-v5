@@ -130,7 +130,7 @@ Each side acts on its Contacts and not on where its opponents are, so a fight is
 
 ## End and replay
 
-A Tactical combat that has ended is worth watching again: why a side lost shows in how the fight went. So its end offers a replay, moved by a slider, in which the Map view and the Combat panel show the fight as it stood at any moment and answer the same questions as in the fight. The replay can be moved by as little as a [Tick](../../mechanics/tactical-combat.md#play), so that what takes less than a [Time Unit](../../mechanics/tactical-combat.md#play) is seen, e.g. the flight of a round.
+A Tactical combat is worth watching again, at its end and while it is still fought: why a side lost, or is losing, shows in how the fight went. So the fight and its end offer a replay, moved by a slider, in which the Map view and the Combat panel show the fight as it stood at any moment so far and answer the same questions as in the fight. A fight that has not ended is steered only at its latest moment: while an earlier one shows, no [Tactical input](../../mechanics/tactical-combat.md#play) is made, since what has happened stays as it was, and the replay stops at the latest moment, so that the fight goes on only when it is told to. The replay can be moved by as little as a [Tick](../../mechanics/tactical-combat.md#play), so that what takes less than a [Time Unit](../../mechanics/tactical-combat.md#play) is seen, e.g. the flight of a round.
 
 The end does not cut the fight off: the Map view plays on for a moment, so that what the last [Fire](../../mechanics/tactical-combat.md#shots) brought is seen, e.g. a Combatant collapsing. During the fight and at its end, the same Tactical combat can be begun again as it stood right after Placement, so that the same fight is watched or steered again, or with another seed, so that the same Combatants fight from the same Tiles and it goes otherwise.
 
@@ -180,7 +180,7 @@ A Blast changes the ground, so it must be seen to: where it burst, how far it re
 - **Harm:** a Blast or a burn that takes armor or health makes the figure flash as a hit does.
 - **Flames:** flames stand over each [Burning Tile](../../mechanics/tactical-combat.md#blasts), with smoke and embers rising from them and a light that flickers on what is near. They die down over the last 15 Time Units for which the Tile burns, and the floor stays scorched.
 
-At the end of a Tactical combat the Map view shows the Pieces, the rubble, the scorch, the Explosives under way, and the flames as they stood at the time of the slider.
+In the [replay](#end-and-replay) of a Tactical combat the Map view shows the Pieces, the rubble, the scorch, the Explosives under way, and the flames as they stood at the time of the slider.
 
 ## Fight on the Map view
 
