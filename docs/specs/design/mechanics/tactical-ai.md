@@ -192,7 +192,7 @@ What a place is worth depends on who else goes where: four who come into view to
 
 It starts from a few Plans that differ widely, e.g. everybody where they have a shot, everybody out of sight, or half of them round one side, with the present one among them, and changes one Combatant at a time for as long as that helps. So it finds a good Plan, e.g. an attack that pays only because all come at once, and not always the best.
 
-A Fire team that does not fight grows bolder: what it may lose counts for less and less, so that two sides that watch the same ground do not wait for each other for good. While it searches it grows no bolder, since there is nobody yet that it waits for.
+A Fire team that does not fight grows bolder: what it may lose counts for less and less, so that two sides that watch the same ground do not wait for each other for good. While it searches it grows no bolder, since there is nobody yet that it waits for. The Agents came to fight: until the first Fire, [Blow](tactical-combat.md#shots), or [Release](tactical-combat.md#blasts) of the Tactical combat, each of their Fire teams is as bold as one that has long waited.
 
 ## Timing
 
@@ -214,7 +214,7 @@ Meanwhile a Combatant keeps to its Job, and does by itself only what cannot wait
 
 ## Search with Plans
 
-Nobody knows who watches the ground round a Search Tile, so nobody goes on there alone. One half of a Fire team goes on from cover to cover, no further ahead than the others can help it, while those look out, each another way. Then, after a moment to listen, the others go on past them.
+Nobody knows who watches the ground round a Search Tile, so nobody goes on there alone. One half of a Fire team goes on from cover to cover, no further ahead than the others can help it, while those look out, each another way. Then, after a moment to listen, the others go on past them. Far from the Search Tile, where whoever may be there sees nobody yet, the whole Fire team goes on.
 
 Nobody walks blindly into a room: before anybody goes through a Doorway, somebody leans past its edge and looks in. One that finds its way closed, e.g. by an opponent right behind a Door, gives way, so that the Door may open from the other side.
 
