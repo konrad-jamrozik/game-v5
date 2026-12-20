@@ -370,3 +370,32 @@ In the browser, the two runs of the fight had no late frame. Of four runs of the
 | Only Tiles that give [Shelter](../../design/mechanics/tactical-ai.md#tile-score) as Candidate Tiles | Tactical AI | Rejected, 2026-12-16 | The same Tile as when every Tile is weighed in only 67% to 80% of decisions, and one whose Tile score is at least 0.2 less in 9% to 27% on the larger fights | Not applied |
 | Tiles that give Shelter, and every fourth column and row between them, as Candidate Tiles | Tactical AI | Rejected, 2026-12-16 | On the large fight the same Tile in 72% of decisions, and one whose Tile score is at least 0.2 less in 21% | Not applied |
 | Two states compared by going through their properties with `for…in` | Tactical combat | Rejected, 2026-12-16 | Six times slower than by the lists of their keys | Not applied |
+
+# Plans investigation, 2026-12-20
+
+The Game designer asked for a second [Tactical AI version](../../design/mechanics/tactical-ai.md#deciding), [Plans](../../design/mechanics/tactical-ai.md#plan), and whether the largest fights became slower or faster with it. Its first form held up the game: a Tick took up to 101 ms on `town_block`, and a Time Unit of the large fight up to 401 ms. The changes below brought it within every target. The version before it, Tile scores, still ends all 18 fights in the states in which the published game ended them.
+
+- **T3 thread:** Squad AI Flanking and Player Commands, `52798d9b-753d-4257-a0e6-929f28d55f00`, 2026-12-20.
+- **Benchmark:** the whole Tactical combat benchmark, three runs of each version, interleaved, on the fast cores of the machine alone, which ran at a Machine speed of 0.59 to 0.90. Tile scores as published before: `2026-12-20-0331-tactical-0c87285`, `2026-12-20-0334-tactical-0c87285`, and `2026-12-20-0337-tactical-0c87285`. Plans: `2026-12-20-0332-tactical-0c87285-changed`, `2026-12-20-0335-tactical-0c87285-changed`, and `2026-12-20-0338-tactical-0c87285-changed`. Every Tick counts with the median of its three times.
+
+| Measured                             | Tile scores | Plans   | Target |
+| ------------------------------------ | ----------- | ------- | ------ |
+| Mean of a Time Unit, `compound`      | 1.41 ms     | 1.11 ms | None   |
+| Mean of a Time Unit, `town_block`    | 1.85 ms     | 1.25 ms | None   |
+| Mean of a Time Unit, the large fight | 31.1 ms     | 13.0 ms | 50 ms  |
+| The same for a Machine speed of 1    | 26.6 ms     | 8.9 ms  | None   |
+| Slowest Time Unit of the large fight | 95.7 ms     | 96.5 ms | 100 ms |
+| Slowest Tick on `compound`           | 34.3 ms     | 27.5 ms | 30 ms  |
+| Slowest Tick on `town_block`         | 9.1 ms      | 29.1 ms | 30 ms  |
+| Work for the whole large fight       | 10.6 s      | 12.3 s  | None   |
+
+A fight with Plans lasts longer, and much of it is spent waiting and searching, so its work is spread over more Time Units. The work comes in bursts, whenever a [Tactician](../../design/mechanics/tactical-ai.md#tactician) weighs new Plans, which is what makes the slowest Ticks. In single runs on the slowed machine, the slowest Time Unit of the large fight took 106 to 131 ms with either version. What the large fight keeps in memory fell from about 210 MB to 84 MB.
+
+| Performance change | Subsystem | Status | Reason | Observed gain |
+| --- | --- | --- | --- | --- |
+| What is kept for each Tile, i.e. its Cover table and how far it lies open, handed on when a Piece breaks or a Door opens | Tactical AI | Applied, 2026-12-20, in [`a6043ea`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/a6043ea2e969fe80ec5aa2e3f6127ebda4a08a56) | Exact; only the Tiles near the change are worked out again. Working out all of them took 39% of the time of the ten slowest Plans | The slowest Tick on `town_block` from 75.9 ms to 29.3 ms, and the mean of its Time Unit from 1.56 ms to 1.10 ms |
+| Whether an opponent is [Masked](../../design/mechanics/tactical-ai.md#tile-score) no more looked for only where it moved, or one that stood in the way of a shot at it did | Tactical AI | Applied, 2026-12-20, in [`a6043ea`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/a6043ea2e969fe80ec5aa2e3f6127ebda4a08a56) | Exact | From 29% of the large fight to 1% |
+| What one place sees of another kept until a Piece near the line between them changes, and what each Plan weighed came to kept as well | Tactical AI | Applied, 2026-12-20, in [`a6043ea`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/a6043ea2e969fe80ec5aa2e3f6127ebda4a08a56) | Exact | With the two changes above, the mean of a Time Unit of the large fight from 17.2 ms to 12.4 ms |
+| Two places looked at by a [Forecast](../../design/mechanics/tactical-ai.md#plan) only where a Tile of one has a Tile of the other in sight | Tactical AI | Applied, 2026-12-20, in [`a6043ea`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/a6043ea2e969fe80ec5aa2e3f6127ebda4a08a56) | Changes the rules a little: 88% of the looks had no such Tiles, and 98% of those saw nothing | Measured together with the next change |
+| A Combatant that goes round another one in its way comes back to the way it had, in place of searching the whole Combat map for a new one | Tactical AI | Applied, 2026-12-20, in [`a6043ea`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/a6043ea2e969fe80ec5aa2e3f6127ebda4a08a56) | Changes the rules: it was so for half of the [Steps](../../design/mechanics/tactical-combat.md#position-and-sight) of the large fight | With the change above, the mean of a Time Unit of the large fight from 12.4 ms to 10.2 ms |
+| One Plan of a side made every third Tick, and those of the two sides in different Ticks | Tactical AI | Applied, 2026-12-20, in [`a6043ea`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/a6043ea2e969fe80ec5aa2e3f6127ebda4a08a56) | Changes the rules: the Fire teams of a side that all want a new Plan get it over several Ticks | The slowest Time Unit of the large fight from 133.9 ms to 74.8 ms, at a Machine speed of 0.9 |
