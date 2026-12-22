@@ -236,6 +236,8 @@ Every property of a parameter GDR is either [explained by a Compendium article](
 | `tactical_ai_parameters` | `suppression_value` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `stun_weight` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `plan_team_size` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `plan_team_distance` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `plan_spacing` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `plan_opponents` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `plan_places` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `plan_caution` | As for `cautious_step`. |

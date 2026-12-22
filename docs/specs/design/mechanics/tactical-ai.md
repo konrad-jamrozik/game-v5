@@ -63,7 +63,7 @@ What makes the Combatants of one side fight together.
 | Flank Tile | A Tile that Flanking Combatants go toward: one from which they would see an opponent in range whose cover does not shelter it against them, off to the side of where those that have it Under fire stand. | Flank point; Flank position |
 | Explosive token | One of the few that a side holds, each of which lets the Tactical AI give one Tactical order that sends an Explosive; one that is spent comes back a while later. | Explosive charge, naming an Explosive token |
 | Pathfinder | The Combatant of a side by whose way forward every Advancing, Bounding, and Overwatching Combatant of that side is drawn. | Lead, naming the Pathfinder; leader, naming the Pathfinder; point man |
-| Search Tile | The Tile that a side goes toward while it knows of no opponent: the nearest one to where an opponent was last known, or may have come from, that the side has not yet had in sight. | Waypoint; patrol point |
+| Search Tile | The Tile toward which a side searches while it knows of no opponent: the nearest one to where an opponent was last known, or may have come from, that the side has not yet had in sight. | Waypoint; patrol point |
 | Sheltered Tile | A Tile on which a Combatant has cover against every opponent that would see it there, and against the nearest one where that one is near, and from which it sees enough of the ground the opponents would come over. | Safe Tile; covered Tile |
 
 ## Plan
@@ -73,7 +73,8 @@ What the Tactician of a side with Plans settles before its Combatants move, and 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
 | Plan | What a Tactician has the Combatants of one Fire team do together: a Job for each of them, and a Timing. | Strategy; tactic, naming a Plan |
-| Plan kind | What a Plan is about: Search, Hold, Attack, Flank, or Fall back. | Plan type |
+| Plan kind | What a Plan is about: Search, Move up, Hold, Attack, Flank, or Fall back. | Plan type |
+| Goal Tile | The Tile toward which a Fire team goes while it has nobody to fight, away from those of the other Fire teams. | Objective, naming a Goal Tile; destination, naming a Goal Tile |
 | Job | What a Plan has one Combatant do: which Tile to take and by which way, how to hold itself there, and where on the way to wait for the others. | Assignment; role, naming a Job |
 | Timing | When those Combatants of a Plan that wait for one another go on: Alone, Together, or Covered. | Synchronization |
 | Forecast | What a Tactician expects a Plan to come to, found by playing it ahead in a fight far rougher than the real one. | Prediction; simulation, naming a Forecast |
@@ -99,7 +100,7 @@ The number that compares Candidate Tiles, and what it is made of.
 | Travel | What getting to a Candidate Tile takes from its Tile score. | Path cost |
 | Pull | What a Candidate Tile gains for lying nearer to what the Task of the Combatant draws it toward. | Attraction |
 | Concealed way | The way between two Tiles in which each [Step](tactical-combat.md#position-and-sight) counts for more the more opponents would have the Tile it goes to in sight, so that a side goes forward, round, and back where the opponents see it least. | Covered route; safe path |
-| Spacing | What a Candidate Tile loses for each Combatant of the same side near it. | Crowding |
+| Spacing | What a Tile loses, where it is weighed for a Combatant, for each of the others of its side near it. | Crowding |
 | Shelter | What a Candidate Tile gains for the cover it has against the opponents. | Cover bonus |
 | Approach Tile | A Tile over which an opponent could come at a Combatant on a given Tile: one near that Tile and nearer than it to the nearest opponent. | Front, naming an Approach Tile |
 | Field of fire | The share of the Approach Tiles of a Tile that a Combatant on it would see. | Sector; view, naming a Field of fire |
@@ -158,7 +159,7 @@ A few Combatants that keep together help each other and leave room for the rest,
 
 A side that knows of no opponent must find one, and it looks first where one is likeliest to be: where its last Contact ended, or, while it has had none, where the other side started. Its Search Tile is the nearest Tile to that place that nobody of the side has looked at yet, so the search spreads from there over the [Combat map](tactical-combat.md#combat-map), and starts anew when it has found nobody anywhere.
 
-With Plans a Fire team goes toward the Search Tile in [two parts that help each other](#search-with-plans). With Tile scores the side goes toward it as if an opponent stood on it: together, from cover to cover, and one half at a time once it comes near. While it waits, the Combatants of a Fire team look every way between them.
+With Plans one Fire team goes toward the Search Tile and each of the others toward a [Goal Tile](#goal-tiles) of its own, all in [two parts that help each other](#search-with-plans). With Tile scores the side goes toward it as if an opponent stood on it: together, from cover to cover, and one half at a time once it comes near. While it waits, the Combatants of a Fire team look every way between them.
 
 ## Explosive tokens
 
@@ -171,6 +172,7 @@ Combatants that each go when it suits them come into view one by one, and are sh
 | Plan kind | What the Fire team does |
 | --- | --- |
 | Search | It looks for an opponent, since its side knows of none or has long lost sight of it. |
+| Move up | It goes nearer to the fight of its side, in which it has no part yet. |
 | Hold | It stays, or goes out of sight, and shoots at whom it can. |
 | Attack | Some of it go to where they have a shot. |
 | Flank | Some of it go to where the cover of an opponent does not shelter it, while others shoot at it from its front. |
@@ -178,9 +180,16 @@ Combatants that each go when it suits them come into view one by one, and are sh
 
 ## Places
 
-A fight is won from a few places, e.g. behind the wall that looks down the road, or beside the [Doorway](tactical-combat.md#pieces). So the Tactician weighs for each Combatant only a few that it can reach and has a shot from, each on another side of the opponents, at another distance, or past a corner where it has a [Lean](tactical-combat.md#position-and-sight), and with them the nearest ones that no opponent sees and one further on toward the opponents, to which it gets from cover to cover for little harm. Of places alike in all else it takes the one that lies less open, since there may be an opponent that nobody has found. Nobody waits right beside a closed [Door](tactical-combat.md#pieces): whoever opens it finds that one first, and while somebody stands behind it nobody can step through it at all.
+A fight is won from a few places, e.g. behind the wall that looks down the road, or beside the [Doorway](tactical-combat.md#pieces). So the Tactician weighs for each Combatant only a few that it can reach and has a shot from, each on another side of the opponents, at another distance, or past a corner where it has a [Lean](tactical-combat.md#position-and-sight), and with them the nearest ones that no opponent sees and one further on toward the opponents, to which it gets from cover to cover for little harm. Of places alike in all else it takes the one that lies less open, since there may be an opponent that nobody has found. Spacing counts too: those who stand together are shot at together and all see the same, so a place is worth less the nearer others of the side are to it. Nobody waits right beside a closed [Door](tactical-combat.md#pieces): whoever opens it finds that one first, and while somebody stands behind it nobody can step through it at all.
 
 An opponent that has gone out of sight may have stayed or may be coming. The Tactician reckons with both, and the less with the first the longer ago that was, so that waiting where one looks over its way is something a Plan can do.
+
+## Goal Tiles
+
+A side whose Fire teams all go the shortest way to the same place stands there in one heap: it sees little, leaves the rest of the [Combat map](tactical-combat.md#combat-map) empty, and shoots only at the cover that faces it. So each Fire team has a Goal Tile of its own while it has nobody to fight, and the Fire teams keep as far apart as the Combat map has room for, but near enough to help each other.
+
+- **While its side searches,** its Goal Tile lies on ground that nobody of the side has looked at yet, so that the side comes on a broad front and looks at much of the Combat map at once. One Fire team goes to the Search Tile itself.
+- **While others of its side fight,** its Goal Tile lies near the opponents, out of their sight where it can, and on a side of them where no other Fire team is. The Fire team moves up to it round the Watched ground rather than wait far behind, until an opponent comes into view. So a side that has room comes at its opponents from several sides, and their cover shelters them against few of it.
 
 ## Watched ground
 
@@ -340,7 +349,7 @@ A Combatant with nobody to shoot at kneels with its weapon raised, and looks tow
 
 ## Step type of a Go to
 
-How a Combatant goes says how much it expects on the way. A side that searches does not run, so that it neither tires nor is heard from afar. With Plans everybody else runs, since each way is chosen to be short where it is watched. With Tile scores a Combatant creeps a Tile or two with its weapon raised while no opponent is in sight, runs in a Bound, on a way round, when it is Falling back, and wherever it would be shot at, and otherwise jogs.
+How a Combatant goes says how much it expects on the way. A side that searches does not run, so that it neither tires nor is heard from afar, and nor does a Fire team that moves up. With Plans everybody else runs, since each way is chosen to be short where it is watched. With Tile scores a Combatant creeps a Tile or two with its weapon raised while no opponent is in sight, runs in a Bound, on a way round, when it is Falling back, and wherever it would be shot at, and otherwise jogs.
 
 ## Held Fire
 
@@ -352,11 +361,11 @@ Agents that are losing leave the fight by themselves, on the terms on which they
 
 # Strengths and weaknesses
 
-The Tactical AI is strong by fighting together and not by knowing more than the other side. With Plans a Fire team comes into view as one, keeps opponents down while others go round them, stays out of the sight of those it knows of, and waits where it looks over the way by which they would come. With Tile scores a side needs several Fire teams for that: then some keep opponents down while others move, or go round cover that cannot be shot past.
+The Tactical AI is strong by fighting together and not by knowing more than the other side. With Plans a Fire team comes into view as one, keeps opponents down while others go round them, stays out of the sight of those it knows of, and waits where it looks over the way by which they would come. A side of several Fire teams spreads out and comes from several sides. With Tile scores a side needs several Fire teams for that: then some keep opponents down while others move, or go round cover that cannot be shot past.
 
 It is weak against whoever stays unseen. It believes what its side last saw or heard, so an opponent that moved on is still looked for where it was, and one that comes from the side or from behind has more time before it is answered. No Combatant holds its fire until an opponent is near. And it weighs an Explosive by where everyone stands when it is sent, so one that is slow to burst may miss opponents that moved on, or harm its own side.
 
-With Plans each Fire team thinks for itself, so two of them seldom strike at the same moment, and no Plan counts on an Explosive. A Forecast is rough besides: a shot that it counts on may turn out to be hidden, e.g. by one of its own side. With Tile scores nobody thinks for the others: each goes where its own Tile looks best, whether or not the rest is ready.
+With Plans each Fire team thinks for itself, so two of them seldom strike at the same moment, one that has gone far round has little help when it meets many opponents, and no Plan counts on an Explosive. A Forecast is rough besides: a shot that it counts on may turn out to be hidden, e.g. by one of its own side. With Tile scores nobody thinks for the others: each goes where its own Tile looks best, whether or not the rest is ready.
 
 # TacticalAiParameters
 
@@ -392,6 +401,8 @@ What the Tactician of a side with Plans foresees, risks, and waits for.
 | Property | Meaning |
 | --- | --- |
 | `plan_team_size` | About how many Combatants a Fire team has. Raise it, and a side thinks in fewer and larger groups. |
+| `plan_team_distance` | How far apart, in Tiles, the Goal Tiles of a side lie where the Combat map has room for that. Raise it, and a side spreads out more, and its Fire teams help each other less. |
+| `plan_spacing` | The distance, in Tiles, beyond which another Combatant of the same side takes nothing from a place. Raise it, and Combatants stand further apart. |
 | `plan_opponents` | The most opponents whom a Plan reckons with one by one, i.e. the nearest; the others only make Watched ground. Raise it, and a Plan foresees more of a large fight and takes more work. |
 | `plan_places` | How many places with a shot the Tactician weighs for each Combatant. Raise it, and Plans get better and take more work. |
 | `plan_caution` | What the fall of one of its own counts for in a Forecast, where that of an opponent counts for 1. Raise it, and a side risks less. |

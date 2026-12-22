@@ -58,6 +58,8 @@ least_explosive_tokens: 2 # the fewest Explosive tokens a side holds at Begin
 combatants_per_explosive_token: 8 # beyond those, a side holds one Explosive token for each 8 of its Combatants: 4 for a side of 30
 explosive_token_time: 3000 # how long after its Release an Explosive token comes back: 300 Time Units
 plan_team_size: 8 # about how many Combatants a Fire team has with Plans: a side of 30 has 4 of them
+plan_team_distance: 24 # how far apart, in Tiles, the Goal Tiles of the Fire teams of a side lie where the Combat map has room for that: less than the 30 Tiles that most Combatants see
+plan_spacing: 5 # beyond this distance, in Tiles, another Combatant of its side takes nothing from a place
 plan_opponents: 8 # the most opponents a Plan reckons with one by one, i.e. the nearest
 plan_places: 9 # how many places with a shot are weighed for each Combatant
 plan_caution: 1.1 # what the fall of one of its own counts for, where that of an opponent counts for 1
