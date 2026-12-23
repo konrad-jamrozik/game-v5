@@ -46,7 +46,7 @@ The Game designer also tries the screen at the size of the [Reference window](..
 
 A mark on the Map view is recognized by its look, so the Help dialog shows each mark as the Map view draws it, with what it tells beside it, rather than describe its look in words. A mark of several colours is shown in each, and one that changes its colour with a value at several values from the least to the greatest. Beside each stands what shows it, so that nobody who sees a mark there has to search for its control. What is done with the pointer and the keys is told there too, so that no other part of the screen spends a line on them.
 
-The question what a mark means comes up over one mark, and the whole Help dialog is much to search for the answer, so the help of one mark can be opened alone. For two marks that help also answers why a Combatant does what it does: that of the [Tile scores](../../mechanics/tactical-ai.md#tile-score) says how a Combatant comes from all the Tiles in its reach to the one it chooses, and that of the symbols of the [Tasks](../../mechanics/tactical-ai.md#deciding) when a Combatant has each Task.
+The question what a mark means comes up over one mark, and the whole Help dialog is much to search for the answer, so the help of one mark can be opened alone. The help of the symbols of the [Tasks](../../mechanics/tactical-ai.md#deciding) also says when a Combatant has each Task.
 
 A Tactical combat that runs is paused while the Help dialog is open, since nobody sees it.
 
@@ -64,7 +64,7 @@ The Game designer judges a fight by its ground, and reads the ground soonest whe
 
 - **Textured:** each [Piece](../../mechanics/tactical-combat.md#pieces) is drawn in the shapes of the parts of its [PieceKind](../../mechanics/tactical-combat.md#piecekind), a `box` with flat sides and a `cylinder` and an `ellipsoid` round, so that nothing round is drawn in steps, e.g. the wheel of a car, a barrel, or the crown of a tree. Each part shows the `pattern` of its [PieceMaterial](../../mechanics/tactical-combat.md#piecematerial) in its `color`, e.g. courses of red brick. The ground of each [Tile](../../mechanics/tactical-combat.md#combat-map) shows the PieceMaterial that the `ground` of the [CombatMap](../../mechanics/tactical-combat.md#combatmap) gives it, which blends into the ground beside it, and buildings have roofs.
 - **Flat colours:** each Piece is drawn as the [Voxels](../../mechanics/tactical-combat.md#combat-map) that `getPieceVoxels` returns for its kind, each in the plain `color` of its PieceMaterial, and the ground of a Tile in the plain `color` of its own, with no pattern and no roof. So the Game designer compares what is drawn with what stops a shot.
-- **Mono colours:** each Piece is drawn in the shapes of the textured look, all in Mono piece, and the ground of every Tile in Mono ground, with no pattern and no roof. Only the light of the sun tells one side of a Piece from another. So nothing on the ground competes with what the screen marks on it, e.g. the [Line of sight](#sight) shade, the [Tile scores](#tile-scores), and the [Go to marks](#symbols), and the figures stand out in their Side colours.
+- **Mono colours:** each Piece is drawn in the shapes of the textured look, all in Mono piece, and the ground of every Tile in Mono ground, with no pattern and no roof. Only the light of the sun tells one side of a Piece from another. So nothing on the ground competes with what the screen marks on it, e.g. the [Line of sight](#sight) shade and the [Go to marks](#symbols), and the figures stand out in their Side colours.
 
 In every look the variant of a Piece puts its PieceMaterials in place, a PieceMaterial whose `pattern` is `glass`, `window`, or `wire_mesh` is seen through, bare ground is a plain floor, one sun and the sky light the Combat map, the sun casts soft shadows on the floor, and the floor shows the grid of Tiles as thin lines while the Grid checkbox is on.
 
@@ -73,7 +73,7 @@ In every look the variant of a Piece puts its PieceMaterials in place, a PieceMa
 | Roof | A `flat` roof is a slab over its Tiles with a low rim, and a `gable` roof two slopes that meet in a ridge along its longer side. Each lies on top of the walls under it, in the `pattern` and the `color` of its PieceMaterial. A roof is drawn in the textured look, while roofs are shown and [walls are not cut down](#walls-cut-down). |
 | Crown | Drawn in every look while Crowns are shown. While they are hidden, neither it nor its shadow is drawn, and the rest of its Piece stands as it is, e.g. the whole trunk of a tree, so that the floor and the Combatants under the trees are seen. |
 | [Open Door](../../mechanics/tactical-combat.md#position-and-sight) | The Voxels of the kind it is once opened, and its leaf swung open against the [Edge piece](../../mechanics/tactical-combat.md#pieces) beside it. |
-| [Starting area](../../mechanics/tactical-combat.md#combat-map) | Diagonal stripes on the floor of its Tiles, in a grey slightly tinted with the Side colour of its side, so that it is taken for no tint of [Tile scores](#tile-scores): one for the Agents' side and another for the [Enemies' side](../../mechanics/combat.md#combatant-condition-in-a-combat). |
+| [Starting area](../../mechanics/tactical-combat.md#combat-map) | Diagonal stripes on the floor of its Tiles, in a grey slightly tinted with the Side colour of its side, so that it is taken for no other tint: one for the Agents' side and another for the [Enemies' side](../../mechanics/combat.md#combatant-condition-in-a-combat). |
 
 The Map view draws the rules to scale: a Voxel is a cube of one fifteenth of a metre, a figure is as high as the 27 Voxels of a standing [body](../../mechanics/tactical-combat.md#bodies), and a shot ends at the point at which the rules end it. So a shot is seen to pass what it passes, e.g. under a table, and to end on what it hits.
 
@@ -97,7 +97,7 @@ Who fights is set before where they stand. Each Combatant of either side is of o
 
 What a kind of Combatant is good at is tried for all of that kind at once, so that the Game designer tunes a Combatant archetype and not one Combatant. The changed values hold for each Tactical combat started from then on, and not for one under way. They can be copied as the text of a [GDR](../../foundation/core-concepts.md#game-build-and-content) file, so that a Combatant archetype found right becomes content.
 
-One seed gives one fight: it decides where the Combatants start and how the fight goes. The seed moves on after each Tactical combat, so that the next one starts from other Tiles and goes otherwise. The Game designer may also have a Tactical combat in [Plain view](../../mechanics/tactical-detection.md#glossary), and gives each side its [Tactical AI version](../../mechanics/tactical-ai.md#tactical-ai-versions), so that the two versions are pitted against each other.
+One seed gives one fight: it decides where the Combatants start and how the fight goes. The seed moves on after each Tactical combat, so that the next one starts from other Tiles and goes otherwise. The Game designer may also have a Tactical combat in [Plain view](../../mechanics/tactical-detection.md#glossary).
 
 ## Placement
 
@@ -117,7 +117,7 @@ Most of what is worth a look in a fight is a question that the ground answers, s
 
 | Question | What answers it |
 | --- | --- |
-| Why does a Combatant go where it goes? | With [Plans](../../mechanics/tactical-ai.md#plan), what its [Fire team](../../mechanics/tactical-ai.md#tactician) is about, the whole way of its [Job](../../mechanics/tactical-ai.md#plan), and where on it the Combatant waits for the others. With Tile scores, the Tile score of each Tile in its reach, the whole of it or one of its terms, with the Tiles it weighs and the one it would choose. |
+| Why does a Combatant go where it goes? | What its [Fire team](../../mechanics/tactical-ai.md#tactician) is about, the whole way of its [Job](../../mechanics/tactical-ai.md#plan), and where on it the Combatant waits for the others. |
 | Whom can a Combatant aim at, and who can aim at it? | Its [Line of sight](../../mechanics/tactical-combat.md#position-and-sight) and its [Sight lines](../../mechanics/tactical-combat.md#position-and-sight). |
 | What does a shot meet? | The outline of every [Voxel](../../mechanics/tactical-combat.md#combat-map) of the Pieces and of the Combatants, as the [Shooting simulator](shooting-simulator.md#layout) draws it. |
 | Is its next shot worth making? | How wide the shot may go, drawn on the ground, and the PoV view, in which it shows how much of the target stands out of cover how much of that the [Spread](../../mechanics/tactical-combat.md#shots) covers, and how much the [Aim](../../mechanics/tactical-combat.md#shots) has gained and has still to gain. |
@@ -196,19 +196,11 @@ What is selected and what an order would bring is marked on the ground before th
 - **Outlook:** on the Tile under the pointer, each side of the Tile on which a Piece stands that [stops a shot](../../mechanics/tactical-combat.md#pieces) is marked by a bar along its [Edge](../../mechanics/tactical-combat.md#combat-map), as high as the [top](../../mechanics/tactical-combat.md#pieces) of that Piece, and no higher than a standing body.
 - **Blast:** while an Explosive is to be sent, a ring on the floor around the [Blast point](../../mechanics/tactical-combat.md#blasts) marks the `breach_radius` in Accent, and a thinner one the `blast_radius` in Danger. Each [Voxel column](../../mechanics/tactical-combat.md#combat-map) that would break is tinted in Danger, and each Tile that would burn in Warning.
 
-### Tile scores
-
-The [Tile score](../../mechanics/tactical-ai.md#tile-score) of each Tile in the reach of the selected Combatant is shown as a tint, the whole of it or one of its terms, also on the Tiles it does not weigh:
-
-- **Tint:** each Tile is tinted by the value selected, in Positive where the value adds to the Tile score and in Danger where it takes from it, the stronger the greater the value is beside the greatest among these Tiles. A value of 0 has no tint.
-- **[Candidate Tiles](../../mechanics/tactical-ai.md#deciding):** where some of these Tiles is no [Candidate Tile](../../mechanics/tactical-ai.md#deciding), each Candidate Tile is framed in Text, thinner and fainter than the outline of the Choice, so that the Tiles the Combatant weighs are told from the rest.
-- **Choice:** the Tile that a decision would have the Combatant keep or take is outlined on the floor in Text.
-
 ### Sight
 
 Whom a Combatant can aim at, and who can aim at it, starts with who has whom in sight, so the Line of sight is a shade on the ground and a Sight line a line between two Combatants.
 
-Only the Tiles in sight are shaded: what lies behind a Combatant, and what a Piece hides from it, have no shade. The shade is in Sight, over whatever else the floor shows, and it must stand out on every floor of the [textured look](#drawing-of-the-pieces), so a black line runs along each Edge between a shaded Tile and one that is not. The shade looks the same whatever else the Map view shows, so that the tint of the Tile scores is read through it.
+Only the Tiles in sight are shaded: what lies behind a Combatant, and what a Piece hides from it, have no shade. The shade is in Sight, over whatever else the floor shows, and it must stand out on every floor of the [textured look](#drawing-of-the-pieces), so a black line runs along each Edge between a shaded Tile and one that is not. The shade looks the same whatever else the Map view shows, so that any other tint is read through it.
 
 | Whose Line of sight | Tiles shaded |
 | --- | --- |
@@ -262,18 +254,17 @@ A fight wears on a Combatant in more ways than its health tells. So thin bars of
 
 The name of a Combatant stands under its figure, below its bars where it has any, on a dark ground, turned to the camera and seen through walls, so that who is who is read off the Map view.
 
-The symbol of its [Task](../../mechanics/tactical-ai.md#deciding) stands over the head of each Combatant, on a dark disc, turned to the camera and seen through walls. The colour of the symbol tells what the Combatant does with its weapon: Text while its weapon is lowered, Warning while its weapon is raised and it attacks no one, and Accent while it shoots or strikes, i.e. over its Aim, its Fire, its Recover, and its [Blow](../../mechanics/tactical-combat.md#shots). The symbol of a [Bounding](../../mechanics/tactical-ai.md#deciding) Combatant that has made its move of the [Bound](../../mechanics/tactical-ai.md#tactician) is at half its opacity, since that Combatant keeps its Tile until the Bound ends.
+The symbol of its [Task](../../mechanics/tactical-ai.md#deciding) stands over the head of each Combatant, on a dark disc, turned to the camera and seen through walls. The colour of the symbol tells what the Combatant does with its weapon: Text while its weapon is lowered, Warning while its weapon is raised and it attacks no one, and Accent while it shoots or strikes, i.e. over its Aim, its Fire, its Recover, and its [Blow](../../mechanics/tactical-combat.md#shots).
 
 | Task                                                    | Symbol                                 |
 | ------------------------------------------------------- | -------------------------------------- |
 | Advancing                                               | An arrow.                              |
-| Bounding                                                | Two chevrons.                          |
 | Overwatching                                            | An eye.                                |
 | Flanking                                                | An arrow that bends round to one side. |
 | Holding                                                 | A shield.                              |
 | [Falling back](../../mechanics/tactical-ai.md#deciding) | An arrow that points back.             |
 
-Where every Combatant of a side Able to fight has the same [Stance](../../mechanics/tactical-ai.md#deciding), the line above the Map view names it beside a symbol: the symbol of [Advance](../../mechanics/tactical-ai.md#deciding) is that of [Advancing](../../mechanics/tactical-ai.md#deciding), the symbol of [Flank](../../mechanics/tactical-ai.md#deciding) that of [Flanking](../../mechanics/tactical-ai.md#deciding), the symbol of [Hold position](../../mechanics/tactical-ai.md#deciding) that of [Holding](../../mechanics/tactical-ai.md#deciding), and the symbol of [Fall back](../../mechanics/tactical-ai.md#deciding) that of Falling back. Once the side is in [Bounding overwatch](../../mechanics/tactical-ai.md#tactician), the symbol of Bounding stands there too. With Plans the line also names each Plan kind that its Fire teams have, with the Timing where they wait for one another.
+Where every Combatant of a side Able to fight has the same [Stance](../../mechanics/tactical-ai.md#deciding), the line above the Map view names it beside a symbol: the symbol of [Advance](../../mechanics/tactical-ai.md#deciding) is that of [Advancing](../../mechanics/tactical-ai.md#deciding), the symbol of [Flank](../../mechanics/tactical-ai.md#deciding) that of [Flanking](../../mechanics/tactical-ai.md#deciding), the symbol of [Hold position](../../mechanics/tactical-ai.md#deciding) that of [Holding](../../mechanics/tactical-ai.md#deciding), and the symbol of [Fall back](../../mechanics/tactical-ai.md#deciding) that of Falling back. The line also names each Plan kind that its Fire teams have, with the Timing where they wait for one another.
 
 What holds a Combatant back says more of it than its Task, so another symbol stands in the place of that of its Task while it is [Ducking](../../mechanics/tactical-combat.md#state-of-a-combatant), [Unnerved](../../mechanics/tactical-combat.md#state-of-a-combatant), or Unconscious. One that is Unnerved has the symbol of what it does:
 
@@ -285,9 +276,9 @@ What holds a Combatant back says more of it than its Task, so another symbol sta
 | [Firing wildly](../../mechanics/tactical-strain.md#the-nerve) | Strokes to every side.                 | Danger  |
 | Unconscious                                                   | Two letters Z.                         | Text    |
 
-A triangle stands beside the place of the Task symbol for the [Exposure](../../mechanics/tactical-ai.md#tile-score) of each Combatant on the Tile it stands on. Its severity is the share of the current health of the Combatant that the Exposure would take in 20 Time Units, at most 100%. The triangle has the colour of that severity on the [Danger scale](../visual-design.md#glossary), and its opacity runs from 40% at a severity of 0% to 100% at a severity of 100%. A Combatant with an Exposure of 0 has none.
+A triangle stands beside the place of the Task symbol for the [Exposure](../../mechanics/tactical-ai.md#harm) of each Combatant on the Tile it stands on. Its severity is the share of the current health of the Combatant that the [Exposure](../../mechanics/tactical-ai.md#harm) would take in 20 Time Units, at most 100%. The triangle has the colour of that severity on the [Danger scale](../visual-design.md#glossary), and its opacity runs from 40% at a severity of 0% to 100% at a severity of 100%. A Combatant with an Exposure of 0 has none.
 
-The Tile that the Go to of each Combatant names is marked on the floor in the Side colour of its side, fully opaque and outlined in black, so that it stands out on every floor of the textured look. The Path from the Combatant to that Tile is a thin line on the floor in the same colour. With Plans the mark stands on the Tile of its [Job](../../mechanics/tactical-ai.md#plan), the line follows the way of the Job, and the Tile on which it waits for the others is outlined in that colour until they go on. The mark of the Go to of each Combatant of the Selection stays in Accent.
+The Tile that the Go to of each Combatant names is marked on the floor in the Side colour of its side, fully opaque and outlined in black, so that it stands out on every floor of the textured look. The Path from the Combatant to that Tile is a thin line on the floor in the same colour. Where the Combatant follows its Job, the mark stands on the Tile of its [Job](../../mechanics/tactical-ai.md#plan), the line follows the way of the Job, and the Tile on which it waits for the others is outlined in that colour until they go on. The mark of the Go to of each Combatant of the Selection stays in Accent.
 
 With the whole Combat map in view a figure is small, and a tree or a wall may hide it or look much like its clothes. So a bright outline runs around the figure and the weapon of each Combatant Able to fight, in Agents' outline for the Agents' side and in Enemies' outline for the [Enemies' side](../../mechanics/combat.md#combatant-condition-in-a-combat), two [colours](../visual-design.md#colours) that nothing else on the Map view has. The outline is as wide on the screen at every zoom, has a thin black rim, and is seen through walls, roofs, and trees, where it alone shows the figure. The figure that stands for a Contact has one too. The [PoV view](#pov-view) draws none, since it shows what its Combatant could see.
 

@@ -67,7 +67,6 @@ How a Tactical combat goes from its start, as its time passes.
 | Use explosive | The Tactical order to send one Explosive to one Tile. | Bomb, naming a Tactical order; throw, naming a Tactical order; grenade, naming a Tactical order |
 | Tactical input | One thing that whoever plays a Tactical combat does to it from outside, e.g. giving a Combatant a Tactical order. | Player action, naming a Tactical input |
 | Tactical log | The list of what happened in one Tactical combat that is worth reading back, each with the time at which it happened. | Combat log, naming a Tactical log |
-| Earlier rules | The rules by which a Tactical combat goes where whoever starts it asks for them: fire presses less on a Combatant, and for longer, and nobody is ever Lying low. | Old rules; legacy rules |
 
 ## Position and sight
 
@@ -258,10 +257,6 @@ Each Tactical combat passes once through Placement, then the fight, then [its en
 Whoever starts a Tactical combat supplies its Combatants, so that it needs no [Campaign](../foundation/core-concepts.md#campaign-and-session). They are Combatants of its own, and nothing of them comes from an [Agent](domain-model.md#agency-and-agents) or an [Enemy](domain-model.md#combat) of a Campaign, although one of the Agents' side is still called an Agent, and one of the Enemies' side an Enemy. Each side has at least one, and a Tile holds at most one that is [Able to fight](combat.md#combatant-condition-in-a-combat). A Combatant has its [Attributes](attributes.md#the-twelve-attributes), a Weapon for which there is a Weapon handling, an Armor, and the Explosives it carries, and it may come into the fight wounded or exhausted.
 
 A Combatant may be made invincible, e.g. so that a shot at a target that stays is measured again and again: it is hit like any other, and nothing that happens to it wears it down.
-
-## Earlier rules
-
-Going round an opponent pays only where others can keep it down meanwhile. So few shots are enough to keep an opponent Ducking, it recovers soon after they stop, and behind cover it is Lying low until then. Whoever starts a Tactical combat may ask for the Earlier rules instead, so that a fight goes as it did before these rules and the two are compared.
 
 ## Attribute factors
 

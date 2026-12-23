@@ -65,7 +65,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 11 | CRPLAY Combat Replay | AGENT, COMBAT, CORE, DOM, GUI |
 | 11 | CVIEW Charts View | AGENT, COMBAT, CORE, DOM, ECON, ENDING, GUI |
 | 11 | SITP Situation Panel | AGENT, CORE, DOM, ENG, GUI |
-| 11 | TAI Tactical AI | AGENT, ATTR, COMBAT, CORE, DOM, TCOMBAT, TSTRAIN |
+| 11 | TAI Tactical AI | ATTR, COMBAT, CORE, DOM, TCOMBAT, TSTRAIN |
 | 12 | CSIM Combat Simulator | AGENT, COMBAT, CORE, CRPLAY, DOM, ENG, LIFE |
 | 12 | MVIEW Missions View | AGENT, AVIEW, COMBAT, DOM, ENG, EQUIP, MISSION |
 | 12 | TSUM Turn Summary | AGENT, CORE, CRPLAY, CSTATE, DOM, ENG, GUI |

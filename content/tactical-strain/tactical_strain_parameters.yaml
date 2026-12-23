@@ -25,8 +25,6 @@ suppression_radius: 1.5 # in Tiles
 blast_suppression: 80
 blast_reach: 2 # in blast_radius of the Explosive
 suppression_fade: 2 # in each Time Unit: from 100 to nothing in 50
-previous_shot_suppression: 0.6 # the shot_suppression and the suppression_fade of a fight in which neither side has Plans
-previous_suppression_fade: 0.8
 suppression_spread: 1 # at 100 the Spread is twice as wide
 suppression_slowdown: 0.5 # and a Step takes half as long again
 ducking_start: 50
