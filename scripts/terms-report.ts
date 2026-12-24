@@ -1,7 +1,7 @@
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { collectMarkdownFiles } from './lint-specs.ts'
+import { collectDocumentationFiles } from './lint-specs.ts'
 import { termMentions } from './spec-linter/linter.ts'
 import type { TermMention } from './spec-linter/term-mentions.ts'
 
@@ -36,7 +36,7 @@ export function formatTermMentions(mentions: readonly TermMention[], path: strin
 
 async function main(): Promise<void> {
   const root = process.cwd()
-  const files = await collectMarkdownFiles(root, resolve(root, 'docs'))
+  const files = await collectDocumentationFiles(root, resolve(root, 'docs'))
   console.log(formatTermMentions(termMentions({ files }), process.argv[2]))
 }
 

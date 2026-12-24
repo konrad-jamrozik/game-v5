@@ -9,7 +9,7 @@ import {
   loadGameData,
   renderCompendiumPreview,
 } from './compendium/compendium.ts'
-import { collectMarkdownFiles, readWordBudgets } from './lint-specs.ts'
+import { collectDocumentationFiles, readWordBudgets } from './lint-specs.ts'
 import {
   isGeneratedDiagramFilePath,
   renderDerivedDiagramFiles,
@@ -274,7 +274,7 @@ async function main(): Promise<void> {
   const docsDirectory = resolve(root, 'docs')
   const outputDirectory = resolve(root, 'docs', 'derived')
   const [files, contentFiles, derivedOutputs, diagramOutputs, formatterConfig] = await Promise.all([
-    collectMarkdownFiles(root, docsDirectory),
+    collectDocumentationFiles(root, docsDirectory),
     collectContentFiles(root),
     collectOutputFiles(root, outputDirectory),
     collectOutputFiles(root, resolve(docsDirectory, 'images', 'diagrams'), isGeneratedDiagramFilePath),

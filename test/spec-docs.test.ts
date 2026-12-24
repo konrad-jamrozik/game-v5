@@ -2,7 +2,7 @@ import { resolve } from 'node:path'
 
 import { describe, expect, test } from 'vitest'
 
-import { collectMarkdownFiles, readWordBudgets } from '../scripts/lint-specs.ts'
+import { collectDocumentationFiles, readWordBudgets } from '../scripts/lint-specs.ts'
 import {
   renderDerivedDiagramFiles,
   renderDerivedDocumentation,
@@ -103,7 +103,7 @@ function outputObject(outputs: ReadonlyMap<string, string>): Readonly<Record<str
 
 async function currentFiles(): Promise<readonly SourceFile[]> {
   const root = process.cwd()
-  return collectMarkdownFiles(root, resolve(root, 'docs'))
+  return collectDocumentationFiles(root, resolve(root, 'docs'))
 }
 
 describe('derived specification renderer', () => {

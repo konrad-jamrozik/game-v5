@@ -1479,6 +1479,14 @@ describe('family overviews', () => {
     expect(rawCodes(files)).toEqual(['SPEC706'])
   })
 
+  test('accepts a link to an HTML page that exists', () => {
+    const files = replaceOverview(withOverviews(validCorpus()), foundationOverview, (content) =>
+      content.replace('Reasons.', '[Page](../../../page.html)'),
+    )
+    expect(rawCodes(files)).toEqual(['SPEC303'])
+    expect(rawCodes([...files, { path: 'docs/page.html', content: '<!doctype html>' }])).toEqual([])
+  })
+
   test('checks overview links', () => {
     const files = replaceOverview(withOverviews(validCorpus()), foundationOverview, (content) =>
       content.replace('Reasons.', '[Missing](missing.md)'),

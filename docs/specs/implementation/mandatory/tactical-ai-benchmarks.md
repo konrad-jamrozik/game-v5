@@ -59,6 +59,16 @@ Each Benchmark tier needs what the one before it asks for, so a failure in one m
 
 No Tactical AI can flank where the fire is over before anybody could have gone round. So what fails in the first Benchmark tier must be put right in the rules and values of shooting and of [Suppression](../../design/mechanics/tactical-strain.md#the-nerve), and what fails in any other in the Tactical AI, unless the fight shows that a rule leaves it no choice.
 
+## The benchmarks in pictures
+
+![Every Tactical AI benchmark seen from above, by Benchmark tier](../../../images/tactical-ai-benchmarks.svg)
+
+Each benchmark is seen from above, with the Agents in blue, the Enemies in orange, their shots, and the ways that they went from the open circles. [Tactical AI benchmarks in pictures](../../../tactical-ai-benchmarks.html), a page to be opened in a browser, draws them larger and beside the Normal maps, and tells what each shows, its Benchmark expectations, and the limit of every kind of Nonsense.
+
+- **An example:** the ways are those of one fight, so they show what a benchmark is about, and not whether the Tactical AI passes it.
+- **Generated:** `npm run ai:benchmark:draw` in the [Implementation repo](implementation-placement.md#glossary) writes the picture and the page from the benchmarks themselves, and neither must be edited by hand.
+- **When:** both must be generated again in the change that adds or changes a benchmark, a Normal map, or a limit of Nonsense.
+
 # Benchmark run
 
 The [Implementation repo](implementation-placement.md#glossary) holds one command that makes a Benchmark run, `npm run ai:benchmark -- --mode turnBased` or `--mode simultaneous`. It takes about a minute, and it belongs to no automated test, since it judges how well the Tactical AI fights, and not whether a rule holds or how fast the Tactical AI is.
@@ -87,7 +97,7 @@ A Tactical AI that passes every Benchmark run may still play badly, and that is 
 3. **See it fail:** the present Tactical AI must fail the new benchmark for the reason that was named. One that it passes does not show the mistake, and is written anew.
 4. **Put it right:** change the Tactical AI, or a rule, until the new benchmark is passed. The Tactical AI must not be changed for the mistake before this.
 5. **Lose nothing:** make the whole Benchmark run, which must be passed as before.
-6. **Publish both together,** and tell the Game designer which benchmark was added.
+6. **Publish both together,** with [the benchmarks in pictures](#the-benchmarks-in-pictures) generated again, and tell the Game designer which benchmark was added.
 
 # Loosening a benchmark
 

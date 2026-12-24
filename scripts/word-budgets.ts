@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
-import { collectMarkdownFiles, readWordBudgets } from './lint-specs.ts'
+import { collectDocumentationFiles, readWordBudgets } from './lint-specs.ts'
 import type { SourceFile, WordBudgets } from './spec-linter/types.ts'
 import { budgetFor, countWords, formatWordBudgets, WORD_BUDGETS_PATH } from './spec-linter/word-budgets.ts'
 
@@ -38,7 +38,7 @@ async function main(): Promise<void> {
   const root = process.cwd()
   const [command, ...rawPaths] = process.argv.slice(2)
   const paths = rawPaths.map((path) => path.replace(/\\/g, '/'))
-  const documents = (await collectMarkdownFiles(root, resolve(root, 'docs'))).filter((file) =>
+  const documents = (await collectDocumentationFiles(root, resolve(root, 'docs'))).filter((file) =>
     file.path.startsWith(SPECIFICATION_ROOT),
   )
   const target = resolve(root, WORD_BUDGETS_PATH)

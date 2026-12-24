@@ -952,6 +952,8 @@ function validateLinks(parsed: ParsedInput, diagnostics: Diagnostic[]): void {
       const destinationPath = decodedPath ? resolvePath(specification.path, decodedPath) : specification.path
       const destination = parsed.allDocuments.get(destinationPath)
       if (!destination) {
+        // A file that is not Markdown, e.g. a generated HTML page, has no headings to check a fragment against.
+        if (parsed.exactPaths.has(destinationPath)) return
         const actual = parsed.casePaths.get(destinationPath.toLowerCase())
         addDiagnostic(
           diagnostics,

@@ -2,7 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { posix, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { collectMarkdownFiles } from './lint-specs.ts'
+import { collectDocumentationFiles } from './lint-specs.ts'
 import { termMentions } from './spec-linter/linter.ts'
 import type { TermMention } from './spec-linter/term-mentions.ts'
 import type { SourceFile } from './spec-linter/types.ts'
@@ -63,7 +63,7 @@ export function linkTerms(files: readonly SourceFile[]): readonly SourceFile[] {
 
 async function main(): Promise<void> {
   const root = process.cwd()
-  const files = await collectMarkdownFiles(root, resolve(root, 'docs'))
+  const files = await collectDocumentationFiles(root, resolve(root, 'docs'))
   const changed = linkTerms(files)
   for (const file of changed) {
     const path = resolve(root, file.path)
