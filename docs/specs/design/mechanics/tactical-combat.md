@@ -296,9 +296,9 @@ A Combatant keeps its Time left until its side acts again, for Reaction shots al
 
 ## Reaction shots
 
-If nobody could answer in the Phase of the other side, whoever acts could walk past every weapon. So after each Tactical action by which a Combatant shows itself or threatens, e.g. a Step or a Volley, an opponent that sees it may answer with a Reaction shot, at the Shot cost of that Volley. It comes to that the sooner, the more Time left the opponent has and the higher its `reflexes` are, against the Time left and the `reflexes` of the Combatant itself. So those who go first in a Phase pass more safely than those who have spent most of their time, and holding time back is a choice against using it.
+If nobody could answer in the Phase of the other side, whoever acts could walk past every weapon. So after each Tactical action by which a Combatant shows itself or threatens, e.g. a Step or a Volley, an opponent that sees it may answer with a Reaction shot, at the Shot cost of that Volley. It comes to that only where the opponent is clearly ahead of the Combatant itself in its Time left and its `reflexes` together, and each opponent answers one Tactical action at most once. So those who go first in a Phase pass more safely than those who have spent most of their time, and holding time back is a choice against using it.
 
-One that looks away, is Ducking, or is Unnerved makes none, so a side gets past its opponents by coming from where they do not look, or by keeping their heads down. Nobody answers a Reaction shot.
+One that looks away, is Ducking, or is Unnerved makes none, so a side gets past its opponents by coming from where they do not look, or by keeping their heads down. Nobody answers a Reaction shot, nor what one does that is Ducking already.
 
 ## What is shown of a Phase
 
@@ -447,7 +447,7 @@ A Combatant has at most one Tactical order, and one that has none waits. A new o
 A fight can keep a Combatant from what it would otherwise do, for a while and in four ways, by [what it has gone through](tactical-strain.md):
 
 - **Winded:** it makes Standard steps where it was to make Sprint steps.
-- **Ducking:** it keeps as low as it can behind its cover and does not aim, though it still goes where it is told to. Its Shoot or Face goes on once it is Ducking no more. While it is Lying low hardly a shot over its cover hits it, so whoever wants to hit it has to come round. It looks up now and then, so its opponents still see it and aim at it as at any other that is Kneeling. In a Turn-based Tactical combat it pays with its time instead: once the fire of its opponents has it Ducking it loses its Time left, so that it makes no Reaction shot, and in the next Phase of its side it has only a part of its time, all of which it uses as it likes. Fire that it comes under in the Phase of its own side, i.e. Reaction shots, has it Ducking only once that Phase ends.
+- **Ducking:** it keeps as low as it can behind its cover and does not aim, though it still goes where it is told to. Its Shoot or Face goes on once it is Ducking no more. While it is Lying low hardly a shot over its cover hits it, so whoever wants to hit it has to come round. It looks up now and then, so its opponents still see it and aim at it as at any other that is Kneeling. In a Turn-based Tactical combat it pays with its time instead: the moment the fire of its opponents has it Ducking, in whichever Phase that is, it gets down where it is and loses its Time left, so that it neither goes on nor makes a Reaction shot. In the next Phase of its side it has only a part of its time, all of which it uses as it likes, and it goes on Ducking until it does something with it.
 - **Unnerved:** it drops its Tactical order and takes none. What it does instead is its own.
 - **Unconscious:** it is [out of the fight](#combatants-out-of-the-fight) until it comes to on the Tile on which it lies, Kneeling, with its weapon lowered and no Tactical order.
 
@@ -549,6 +549,7 @@ How long a Tactical action lasts, what widens and narrows a Spread whatever the 
 | `phase_time` | How much time each Combatant has in a Phase. Raise it, and everybody goes farther and shoots more often before the other side acts. |
 | `burn_rounds` | For how many [Combat rounds](combat.md#combat-rounds-and-results) flames burn in a Turn-based Tactical combat, with the Phase in which they start as the first Phase of them. |
 | `ducking_time_share` | The share of `phase_time` that a Combatant which was Ducking has in the next Phase of its side, from 0 to 1. Lower it, and covering fire takes more from whoever it is aimed at. |
+| `reaction_lead` | How many times the Time left of the Combatant that acts an opponent must have to answer it with a Reaction shot, each weighed by `reflexes`: at least 1. Raise it, and whoever acts gets further before anybody answers. |
 | `time_limit` | The time at which a Tactical combat ends whatever its state. Each Phase counts for its `phase_time`. |
 
 Each of `cautious_step`, `standard_step`, and `sprint_step` has these properties:

@@ -5,7 +5,7 @@
 | Spec ID | TSIM |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | What the Tactics simulator is for, what a Drill keeps simple so that one behaviour shows, what can be read back of the Tacticians, and how its Map view marks that. |
+| Owns | What the Tactics simulator is for, what a Drill keeps simple so that one behaviour shows, and what can be read back of the Tacticians. |
 | Conventions | [Specification Conventions](../../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -35,7 +35,9 @@ The Game designer watches the [Tactical AI](../../mechanics/tactical-ai.md#decid
 
 A Drill is built by the screen and is not content. It is chosen for what it shows: most Drills isolate one behaviour of a side, e.g. the way round a [Wall](../../mechanics/tactical-combat.md#pieces) or what [Suppression](../../mechanics/tactical-strain.md#the-nerve) does, and the others set up a larger fight in which several come together.
 
-Everything that a Drill is not about is kept plain, so that what differs is what the Drill is for. Like fights like, i.e. the Combatants of both sides are of an ordinary [Combatant archetype](../../mechanics/attributes.md#glossary) unless another is the point of the Drill, and nobody wears armor or carries an [Explosive](../../mechanics/tactical-combat.md#blasts). A Drill that isolates a behaviour which does not depend on what a side knows opens in Plain view, so that nothing hides that behaviour. Every Drill is a [Simultaneous](../../mechanics/tactical-combat.md#play) Tactical combat, since the [Plans](../../mechanics/tactical-ai.md#plan) that are read back here are made in no other.
+Everything that a Drill is not about is kept plain, so that what differs is what the Drill is for. Like fights like, i.e. the Combatants of both sides are of an ordinary [Combatant archetype](../../mechanics/attributes.md#glossary) unless another is the point of the Drill, and nobody wears armor or carries an [Explosive](../../mechanics/tactical-combat.md#blasts). A Drill that isolates a behaviour which does not depend on what a side knows opens in Plain view, so that nothing hides that behaviour. Each is fought in either [Combat mode](../../mechanics/tactical-combat.md#play), so that how the Tactical AI does in one is held against how it does in the other.
+
+Some Drills are there to judge the Tactical AI: something must come of each of them, e.g. that one Combatant comes in by the back [Door](../../mechanics/tactical-combat.md#pieces) while another keeps shooting from the front. What must come of it is told beside it, and these Drills stand in the order in which the Tactical AI has to get through them. The same Drill with the same seed is the same fight wherever it is fought, so whatever is found wrong elsewhere is watched here.
 
 # Tactics panel
 
@@ -43,18 +45,11 @@ The Tactics panel goes through the same stages of a [Tactical combat](../../mech
 
 ## Tactician
 
-What each [Tactician](../../mechanics/tactical-ai.md#tactician) has settled is told for each side as the fight or its replay goes on: the [Plan](../../mechanics/tactical-ai.md#plan) of each [Fire team](../../mechanics/tactical-ai.md#tactician), which of its Combatants goes where, who waits for the others on the way, and toward which Tile a side goes that searches. Each new Plan is listed as well, from the [Decision trace](../../mechanics/tactical-ai.md#deciding), so that a change of mind is found after it happened. A whole Fire team can be selected there, so that it is given a Stance or an order as one.
+What each [Tactician](../../mechanics/tactical-ai.md#tactician) has settled is told for each side as the fight or its replay goes on: the [Plan](../../mechanics/tactical-ai.md#plan) of each [Fire team](../../mechanics/tactical-ai.md#tactician), the [Job](../../mechanics/tactical-ai.md#plan) of each of its Combatants, who waits for the others on the way, and toward which Tile a side goes that searches. Each new Plan and each new Job is listed as well, from the [Decision trace](../../mechanics/tactical-ai.md#deciding), so that a change of mind is found after it happened. A whole Fire team can be selected there, so that it is given a Stance or an order as one.
 
 ## Values
 
 The Game designer tries other numbers for how a side decides, what it notices, and what a fight does to its Combatants before they become content, as the [Shooting simulator](shooting-simulator.md#values) does for shooting. What each kind of Combatant is good at is tried here too, as on the Combat simulator V2, and what is changed on one of the two screens changes nothing on the other. The Tactics values stand for each Tactical combat started from then on, and not for one under way.
-
-# Map view marks
-
-The [Map view](combat-simulator-v2.md#glossary) also marks what the Tacticians settle, so that who goes with whom, and where to, is seen on the ground:
-
-- **Fire team lines:** a line on the floor runs from each Combatant [Able to fight](../../mechanics/combat.md#combatant-condition-in-a-combat) to the [Team leader](../../mechanics/tactical-ai.md#tactician) of its Fire team, in its [Side colour](combat-simulator-v2.md#glossary).
-- **Tactician marks:** the [Goal Tile](../../mechanics/tactical-ai.md#plan) of each Fire team that has one, and the [Search Tile](../../mechanics/tactical-ai.md#tactician) of a side that searches, are outlined in the Side colour of the side.
 
 # TODOs
 

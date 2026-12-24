@@ -180,6 +180,7 @@ Every property of a parameter GDR is either [explained by a Compendium article](
 | `tactical_combat_parameters` | `phase_time` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `burn_rounds` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `ducking_time_share` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `reaction_lead` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `time_limit` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `reaction_delay` | As for `cautious_step`. |
 | `tactical_ai_parameters` | `unseen_reaction_delay` | As for `cautious_step`. |

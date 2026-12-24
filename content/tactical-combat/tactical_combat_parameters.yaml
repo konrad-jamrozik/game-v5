@@ -40,4 +40,5 @@ door_burn_time: 220 # how long a Tile burns before a Door on one of its Edges bu
 phase_time: 500 # in a Turn-based Tactical combat, how much time each Combatant has in a Phase: 50 Time Units, i.e. 12 Standard steps, or an Aimed shot of a Rifle and 5 of them
 burn_rounds: 2 # in one, flames burn through this many Combat rounds, the one in which they start included
 ducking_time_share: 0.5 # and a Combatant that opponents had Ducking has half its time once its side acts
+reaction_lead: 1.4 # one with all of its time does the first of what it does before anybody answers, e.g. it leans round a corner and shoots
 time_limit: 60000 # the time at which a Tactical combat ends as Retreated, whatever its state

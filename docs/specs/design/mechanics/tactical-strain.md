@@ -66,7 +66,7 @@ Bullets that pass close keep a head down, whether they hit or not. Each shot of 
 
 While it lasts, the shots of the Combatant stray farther and its Steps take longer. Much of it leaves the Combatant [Ducking](tactical-combat.md#state-of-a-combatant), until most of it has faded, so two who shoot at one opponent keep it down while a third goes round it. Few shots are enough for that, since going round an opponent pays only where others can keep it down meanwhile, and it recovers soon after they stop.
 
-In a Turn-based Tactical combat nobody would feel how Suppression fades, since the fire comes in one Phase and the Combatant acts in the next. So there it does one thing only: enough of it since the last Phase of its side leaves the Combatant Ducking, which [costs it its time](tactical-combat.md#held-back). When its side acts again, all its Suppression is gone.
+In a Turn-based Tactical combat nobody would feel how Suppression fades, since the fire comes in one Phase and the Combatant acts in the next. So there it does one thing only: enough of it leaves the Combatant Ducking at once, which [costs it its time](tactical-combat.md#held-back). It lasts until the side of the Combatant acts again, so that whoever was kept down stays down while others go round it, and then all of it is gone.
 
 # Morale
 

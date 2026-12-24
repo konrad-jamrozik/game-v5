@@ -5,14 +5,14 @@
 | Spec ID | TAI |
 | Family | Mechanics |
 | Audience | Engine designer, Content designer, Implementer |
-| Owns | What the Tactical AI pursues and weighs when it decides for the Combatants of a Tactical combat, how the work is divided between the Tactician of a side and each Combatant, what it may know, where it is strong and weak, the terms for all of these, and what the TacticalAiParameters GDR means. |
+| Owns | What the Tactical AI pursues and weighs when it decides for the Combatants of a Tactical combat, how the work is divided between the Tactician of a side, its Team leaders, and each Combatant, what it may know, where it is strong and weak, the terms for all of these, and what the TacticalAiParameters GDR means. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
 
 A [Tactical combat](tactical-combat.md#combat-map) has more Combatants than anybody cares to tell what to do, and where both sides act at the same time nobody could. The Tactical AI does, for both sides and by the same rules. Whoever plays the Tactical combat steers by the Stance of a Combatant, and overrides the Tactical AI where they give a Tactical order.
 
-Combatants that each decide alone do not fight as one, so each side has a Tactician, which does the thinking: it finds the places worth having and the ways there that the opponents do not watch, plays several Plans ahead before anybody moves, and gives each Combatant its Job in the best one. In a [Phase](#phases) the opponents stay where they are, so there each Combatant decides by what those before it have really brought about.
+Combatants that each decide alone do not fight as one, so a side decides in three layers. Its Tactician says what each Fire team is to do, e.g. to go round the opponents by the left. In the Plan of its Fire team each Combatant then has a Job, e.g. to keep the opponent at a window down. How it does that Job, it decides by itself, e.g. whether to go through a Doorway now or to look past its edge first.
 
 The Tactical AI chooses only among what [Tactical Combat](tactical-combat.md) lets a Combatant do, and decides only by what its side knows of the other. It takes time to react, so it can be surprised.
 
@@ -39,7 +39,7 @@ Who decides for a [Combatant](domain-model.md#combat), and what steers the decis
 | Open to | Of an opponent: that a Combatant would [deal enough](#open-shot) to it from the Tile on which it stands, and that the Tile of the opponent does not shelter it against that Combatant. | Exposed to, of an opponent; vulnerable |
 | Open shot | What a Combatant has at an opponent that is Open to it and that looks away from it or is near, so that it [shoots at once](#open-shot), as it stands. | Clear shot; clean shot |
 | Held Fire | A [Fire](tactical-combat.md#shots) that a Combatant does not make, since its shot would endanger one of the others of its side for too little. | Checked fire; withheld shot |
-| Decision trace | The record that a Tactical combat keeps, where whoever starts it asks for one, of each Plan that its Tacticians settle on, so that the Tactical AI is read after it acted. No rule reads it. | AI log; debug log |
+| Decision trace | The record that a Tactical combat keeps, where whoever starts it asks for one, of each Plan that its Tacticians settle on and of the Jobs in it, so that the Tactical AI is read after it acted. No rule reads it. | AI log; debug log |
 
 ## Tactician
 
@@ -49,20 +49,21 @@ What makes the Combatants of one side fight together.
 | --- | --- | --- |
 | Tactician | What settles, for one side of a Tactical combat, how its Combatants fight together: the Plan of each Fire team, where to search, and how many [Explosives](tactical-combat.md#blasts) the Tactical AI may send. | Commander, naming the Tactician; squad leader |
 | Fire team | One of the small groups into which a Tactician divides the Combatants of its side. | Element; squad, naming a Fire team |
-| Team leader | The first Combatant of a Fire team, in the order of its side, that is [Able to fight](combat.md#combatant-condition-in-a-combat). | Team lead; point, naming a Team leader |
+| Team leader | The Combatant that leads a Fire team, i.e. the first one of it, in the order of its side, that is [Able to fight](combat.md#combatant-condition-in-a-combat). In a [Phase](combat.md#combat-rounds-and-results) it settles the Jobs of the Fire team. | Team lead; point, naming a Team leader |
 | Explosive token | One of the few that a side holds, each of which lets the Tactical AI give one Tactical order that sends an Explosive; one that is spent comes back a while later. | Explosive charge, naming an Explosive token |
 | Search Tile | The Tile toward which a side searches while it knows of no opponent: the nearest one to where an opponent was last known, or may have come from, that the side has not yet had in sight. | Waypoint; patrol point |
 
 ## Plan
 
-What the Tactician of a side settles before its Combatants move, and what it reads the ground by.
+What a Fire team is to do together, the part of each of its Combatants in that, and what the ground is read by for it.
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Plan | What a Tactician has the Combatants of one Fire team do together: a Job for each of them, and a Timing. | Strategy; tactic, naming a Plan |
+| Plan | What the Combatants of one Fire team are to do together: its Plan kind, a Job for each of them, and a Timing. | Strategy; tactic, naming a Plan |
 | Plan kind | What a Plan is about: Search, Move up, Hold, Attack, Flank, or Fall back. | Plan type |
 | Goal Tile | The Tile toward which a Fire team goes while it has nobody to fight, away from those of the other Fire teams. | Objective, naming a Goal Tile; destination, naming a Goal Tile |
-| Job | What a Plan has one Combatant do: which Tile to take and by which way, how to hold itself there, and where on the way to wait for the others. | Assignment; role, naming a Job |
+| Job | What a Plan has one Combatant do: its Job kind and the opponent that it is about, which Tile to take and by which way, how to hold itself there, and where on the way to wait for the others. | Assignment; role, naming a Job |
+| Job kind | What a Job is there for: Attack, Pin, Go round, Go in, Watch, Hold, Move up, Search, or Fall back. | Job type; duty |
 | Timing | When those Combatants of a Plan that wait for one another go on: Alone, Together, or Covered. | Synchronization |
 | Forecast | What a Tactician expects a Plan to come to, found by playing it ahead in a fight far rougher than the real one. | Prediction; simulation, naming a Forecast |
 | Watched ground | The Tiles on which an opponent that a side knows of could shoot at a Combatant, each with the harm that the Combatant would take there. | Danger zone; kill zone |
@@ -87,11 +88,23 @@ The Tactical AI and whoever plays a [Tactical combat](tactical-combat.md#combat-
 
 The Tactical AI of a side knows what the side knows, and nothing that a side does not know changes what its Combatants do. It reckons with each opponent as the [Contact](tactical-combat.md#position-and-sight) that its side has of it shows it: where that opponent was last seen or heard, which way it then faced, and how badly hurt it was. An opponent that nobody has noticed or heard counts for nothing, however near it is.
 
+# Layers of command
+
+Nobody can weigh every [Step](tactical-combat.md#position-and-sight) of a hundred Combatants at once, and no Combatant sees by itself what the whole side needs. So each layer says to the one below it what is to be done, and leaves how to whoever is nearer to it:
+
+| Layer | Who decides | What it settles |
+| --- | --- | --- |
+| The side | The Tactician | The [Plan kind](#plans) of each Fire team, e.g. that one faces the opponents while another goes round them by the left. |
+| The Fire team | The Tactician in a [Simultaneous](tactical-combat.md#play) Tactical combat, and the Team leader in a [Turn-based](tactical-combat.md#play) one | The [Job](#jobs) of each of its Combatants, e.g. who pins which opponent and who goes round it. |
+| The Combatant | Itself | How it does its Job: from which Tile it shoots and when, how it holds itself, and whether it looks before it goes on. |
+
+The commands of a side read alike in both [Combat modes](tactical-combat.md#play), and how they come about differs. While both sides act at once everything has to be foreseen, so the Tactician settles the first two layers together, in Plans that it plays ahead before anybody moves. In a [Phase](#phases) each layer decides as the fight then stands.
+
 # Stance and Task
 
 A Stance is the command a Combatant has, and its Task is what it does right now to carry that command out. The two differ, e.g. a Combatant with Advance is Overwatching while others of its side go on. Each Combatant has exactly one Stance and one Task at any moment of the fight.
 
-Every Combatant has Advance unless its Stance was set, and every [Agent](domain-model.md#agency-and-agents) has Fall back while the [Agents' side is retreating](tactical-combat.md#end-of-a-tactical-combat). Its Task follows from its Stance and from what the Tactician of its side has settled:
+Every Combatant has Advance unless its Stance was set, and every [Agent](domain-model.md#agency-and-agents) has Fall back while the [Agents' side is retreating](tactical-combat.md#end-of-a-tactical-combat). Its Task follows from its Stance and from its Job:
 
 | Task         | The Combatant that has it                                                   |
 | ------------ | --------------------------------------------------------------------------- |
@@ -113,7 +126,7 @@ Advance to a Tile and Flank are errands, so each ends by itself: once the Combat
 
 # Tactician of a side
 
-A side fights as one only when something settles who goes with whom, by which way, who goes round, and who stays and shoots meanwhile. The Tactician of a side settles these, and how many Explosives the Tactical AI may send.
+A side fights as one only when something settles who goes with whom, which of these groups faces the opponents, and which goes round them. The Tactician of a side settles this, and how many Explosives the Tactical AI may send.
 
 ## Fire teams
 
@@ -131,16 +144,32 @@ A side that sends all its Explosives at once has none left when they would count
 
 # Plans
 
-Combatants that each go when it suits them come into view one by one, and are shot down one by one. So the Tactician thinks for a whole Fire team before anybody moves: which places are worth having, by which ways nobody sees it come, and who waits for whom. What it settles on is a Plan, and each Combatant carries out its Job in it until the Tactician settles on another.
+Combatants that each go when it suits them come into view one by one, and are shot down one by one. So a whole Fire team is thought for before anybody of it moves: which places are worth having, by which ways nobody sees it come, and who helps whom. What is settled is a Plan, and each Combatant carries out its Job in it until there is another.
 
 | Plan kind | What the Fire team does |
 | --- | --- |
 | Search | It looks for an opponent, since its side knows of none or has long lost sight of it. |
 | Move up | It goes nearer to the fight of its side, in which it has no part yet. |
 | Hold | It stays, or goes out of sight, and shoots at whom it can. |
-| Attack | Some of it go to where they have a shot. |
-| Flank | Some of it go to where the cover of an opponent does not shelter it, while others shoot at it from its front. |
-| Fall back | It leaves the fight with the rest of the Agents' side. |
+| Attack | It faces the opponents and shoots at them, and some of it go to where they have a shot. |
+| Flank | It goes round an opponent, to where the cover of that one does not shelter it, while others shoot at that one from its front. |
+| Fall back | It goes back, e.g. since the Agents' side is retreating. |
+
+## Jobs
+
+What a Fire team does together is done by its Combatants one by one, so each has a part of its own in the Plan, which its Job kind names:
+
+| Job kind | What the Combatant is there for |
+| --- | --- |
+| Attack | It shoots at whom it can harm most, and goes to where it has such a shot. |
+| Pin | It keeps shooting at an opponent from the front, so that this one keeps its head down while others go round it. |
+| Go round | It goes to where the cover of an opponent does not shelter it. |
+| Go in | It is nearly there, and comes at the opponent, e.g. through the back [Door](tactical-combat.md#pieces) of a house. |
+| Watch | It looks out for the others while they go on. |
+| Hold | It stays where it is, and shoots at whom it can. |
+| Move up | It goes nearer to the fight of its side. |
+| Search | It goes to look where an opponent may be. |
+| Fall back | It goes back. |
 
 ## Places
 
@@ -233,19 +262,38 @@ One of the others of its side may come into the line of a shot after it was sett
 
 # Phases
 
-A Plan foresees what may happen while everybody moves. In a [Phase](combat.md#combat-rounds-and-results) only one side moves, and what a Tactical order comes to is known before the next one is given. So no Forecast is made there, nobody waits by a Timing, and nobody is slow to answer. The Tactical AI gives one Tactical order at a time, to whichever Combatant is best placed for it, sees what it came to, and thinks again. When nobody has anything left that is worth doing, it ends the Phase.
+A Plan foresees what may happen while everybody moves. In a [Phase](combat.md#combat-rounds-and-results) only one side moves, and what a Tactical order comes to is known before the next one is given. So no Forecast is made there, nobody waits by a Timing, and nobody is slow to answer. Each [layer](#layers-of-command) settles its part as the fight stands, and settles it anew as soon as the side comes to know of other opponents than before.
 
-For one Combatant it weighs every Tile that the [Time left](tactical-combat.md#play) allows, with every way to hold itself there, by what comes of being there:
+## Which Fire team goes round
 
-- **What it does to the opponents:** what its shots from there are worth, or a Strike or an Explosive from where it stands, the more the nearer they bring an opponent to its fall. No side holds its Explosives back as a whole.
+A side that shoots at its opponents only from where they expect it gets nowhere against good cover. So the Tactician has one Fire team face them, the nearest one, and has the others go round them, on both sides where there are enough of them. Whatever shelters an opponent from the one does not shelter it from the others. A Fire team that goes round keeps to its side of the opponents [Phase](combat.md#combat-rounds-and-results) after Phase, since one that changes its mind on the way arrives nowhere. One that is too far off to fight moves up to its Goal Tile, and while nobody is known of, every one searches.
+
+## Who pins and who goes round
+
+The Team leader asks first whether its Fire team can put an opponent out of the fight from where it stands. If so, all of it attacks. If the cover of that opponent is too good, about half of the Fire team goes round it, by a way on which few see them, and the rest pin it. While another Fire team goes round, one that faces the opponents only pins them.
+
+- **Nobody turns back halfway:** whoever goes round an opponent keeps to its way until that opponent is out of the fight, however little is left of it, and only then takes on another.
+- **Nobody chases:** nobody goes a long way round an opponent that is on the move, since it would be elsewhere by then.
+- **The badly hurt stay:** whoever is hurt far more than the others keeps its place and covers them from there.
+- **Back by turns:** those who fall back while opponents have them in sight go by turns. Those with the longest way go, and of the others, whoever has an opponent in sight pins it, so that in the next Phase it is mostly the others who go.
+
+## How a Combatant does its Job
+
+For one Combatant the Tactical AI weighs every Tile that the [Time left](tactical-combat.md#play) allows, with every way to hold itself there, by what comes of being there:
+
+- **What it does to the opponents:** what its shots from there are worth, or a Strike or an Explosive from where it stands, the more the nearer they bring an opponent to its fall. That an opponent comes to be Ducking counts as well, since it then does nothing to the others. No side holds its Explosives back as a whole.
 - **What the way there costs:** the [Reaction shots](tactical-combat.md#shots) that it draws. Who watches which ground, and who has enough Time left to answer, is known, so a Combatant goes round the ground that is watched, and crosses it once those who watch it have spent their time.
 - **What becomes of it afterwards:** what the opponents could do to it in their next Phase. So a Combatant keeps enough of its time to step back behind its cover once it has shot.
-- **What it can do next:** how near it has come to a place from which it fights well, e.g. one on a side on which the cover of an opponent does not shelter that one, and how well it is spread out from the others of its side.
+- **What its Job asks of it:** how much nearer it comes to where it is to go, and how well it is spread out from the others of its side. One that has a good place from which to pin or to hold stays about there.
 - **What it keeps:** enough Time left for a Reaction shot.
 
-Those who can fight from where they stand go first, and those who have to go somewhere follow, the nearest to the opponents first. So whoever goes knows who still stands and who can still answer, and no shot waits to be shown until somebody has gone a long way.
+Nobody knows who waits where nobody has looked yet, so such ground counts as danger too, and most of all right beside a Doorway. Where much of it comes into view on the way, e.g. as a Combatant opens a Door, it stops, looks about, and only then weighs how to go on. What one Combatant has looked at in a Phase, the whole side keeps in mind until the Phase ends.
 
-A Fire team with nobody to fight goes to its Goal Tile. A side grows bolder with each Phase in which nobody is harmed, since two sides that watch the same ground would otherwise wait for each other for good.
+## Who acts first
+
+Those who pin act first, then those who attack, and only then those who go in or round, who so find the opponents Ducking and without the time to answer. Each does all that it has settled on in one go, e.g. it goes, gets down, and shoots, and weighs anew only after a shot or where something happens on which it did not count. So nobody goes back on itself, and the Phase ends when nobody has anything left that is worth doing.
+
+A side grows bolder with each Phase in which nobody is harmed, since two sides that watch the same ground would otherwise wait for each other for good.
 
 # Retreat of the Agents' side
 
@@ -259,7 +307,7 @@ It is weak against whoever stays unseen. It believes what its side last saw or h
 
 Each Fire team thinks for itself, so two of them seldom strike at the same moment, one that has gone far round has little help when it meets many opponents, and no Plan counts on an Explosive. A Forecast is rough besides: a shot that it counts on may turn out to be hidden, e.g. by one of its own side.
 
-In a Phase it is stronger, since it has the time to weigh every Tile and need not guess. A Combatant steps out, shoots, and is back behind its cover in one Phase, and its way leads past the opponents that can still answer. What it lacks there is a common purpose: each Combatant does what is best for itself as things stand, so none goes ahead to draw the Reaction shots away from the others, and none opens the cover of an opponent so that the next one has a shot.
+In a Phase it is stronger, since it has the time to weigh every Tile and need not guess. A Combatant steps out, shoots, and is back behind its cover in one Phase, and it goes past the opponents while others keep these down. What it lacks there is foresight: it weighs this Phase and what the opponents may do in their next one, and nothing after that. So those who go round arrive one by one and not at the same moment, none goes ahead to draw the Reaction shots away from the others, and none opens the cover of an opponent so that the next one has a shot.
 
 # TacticalAiParameters
 
@@ -312,7 +360,8 @@ What the Tactician of a side foresees, risks, and waits for. In a Phase only tho
 
 # TODOs
 
-- TODO (later): Plans of several Fire teams that are made for each other, e.g. one that shoots while another goes round, or two that go in at the same moment.
+- TODO (later): Plans of several Fire teams that are made for each other in a Simultaneous Tactical combat too, e.g. one that shoots while another goes round, and in both Combat modes two that go in at the same moment.
+- TODO (later): A command that whoever plays gives to a whole Fire team, e.g. to go round by the left, and for which its Team leader then settles the Jobs.
 - TODO (later): An [Explosive](tactical-combat.md#blasts) that a Plan counts on, e.g. one that goes into a room before the Fire team does, and a Plan in which nobody stands in the line of a shot of its own side.
 - TODO (later): A personality of the Tactician of a side, which shapes the Stances of its Combatants and how boldly the side goes forward.
 - TODO (later): A Stance that engages from long range.

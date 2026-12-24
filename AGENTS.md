@@ -36,6 +36,8 @@ When changing the Implementation, follow every specification in `docs/specs/impl
 
 To change the game, use the `apply` skill: it changes the specifications when a term, a system, or a dependency changes, changes the Implementation, and publishes both. The exact rules of the game are in the code and nowhere else, as [What belongs in a Design specification](docs/specs/governance/conventions/design-spec-conventions.md#what-belongs-in-a-design-specification) says. Which artifact is the truth for which question is stated under [Sources of truth](docs/specs/governance/process/development-loop.md#sources-of-truth).
 
+To change the Tactical AI of a Tactical combat, i.e. of combat v2, or a rule or a value on which the course of such a fight depends, follow [Tactical AI Benchmarks](docs/specs/implementation/mandatory/tactical-ai-benchmarks.md). Judge it by the Benchmark run alone, e.g. `npm run ai:benchmark -- --mode turnBased` in `game-v5-impl-web`, before any fight on a normal Combat map, and never by fights made up for the purpose. When the Game designer reports that the Tactical AI plays badly, first add a benchmark that shows it and see it fail, and only then change the Tactical AI.
+
 To benchmark, compare, tune, or investigate the Autopilot AI or the game's balance, e.g. "is the new AI better?" or "find good values for the Combat margin", run the Autopilot Lab as [Run a study](tools/autopilot-lab/README.md#run-a-study) directs. To improve the Autopilot AI or evaluate a change to it, use the `improve-autopilot-ai` skill.
 
 ## Setting work aside

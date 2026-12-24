@@ -84,7 +84,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 15 | SSIM Shooting Simulator | COMBAT, CORE, CRPLAY, CSIM2, DOM, ENG, NUMBERS, TCOMBAT |
 | 16 | PCAT Piece Catalogue | CORE, CSIM2, MAPED, TCOMBAT |
 | 16 | PLACE Implementation Placement | CORE, MUSIC, SOUNDS, VIS |
-| 16 | TSIM Tactics Simulator | ATTR, COMBAT, CORE, CSIM2, DOM, ENG, MAPED, TAI, TCOMBAT, TDETECT, VIS |
+| 16 | TSIM Tactics Simulator | ATTR, CORE, CSIM2, DOM, ENG, MAPED, TAI, TCOMBAT, TDETECT, VIS |
 | 16 | WORKPLAN Work Plan | COMBAT, CORE, CRPLAY, CSIM2, CSTATE, DETERM, DOM, ENG, GUI, MUSIC, SOUNDS, TCOMBAT, TSUM, VIS |
 | 17 | CTEST Campaign Tests | BASICAI, CORE, DOM, ENG, PLACE |
 | 17 | GLOBE Globe Integration | CORE, ENG, GUI, PLACE |
@@ -93,6 +93,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 17 | MENU Main Menu | CONFIG, CORE, CSIM, CSIM2, DETERM, ENG, LIFE, SSIM, TSIM |
 | 17 | PERF Implementation Performance | AGENT, ATTR, CORE, CSIM2, CSTATE, DOM, ENG, PLACE, SAVES, TAI, TCOMBAT |
 | 17 | REUSE Rule Reuse | COMBAT, CORE, DOM, ENG, PLACE |
+| 17 | TBENCH Tactical AI Benchmarks | COMBAT, CORE, CSIM2, DOM, PLACE, TAI, TCOMBAT, TSIM, TSTRAIN |
 | 17 | TESTVAL Test Values | CORE, PLACE |
 | 17 | TSCOPE Test Scope | PLACE |
 | 18 | GDRS GDRs | AGENT, ATTR, COMBAT, COMP, CORE, DOM, ECON, EFFECT, ENG, EQUIP, FACTION, GDR, LEAD, LICENSE, MAPGEN, MUSIC, TCOMBAT, TSUM, VIS |

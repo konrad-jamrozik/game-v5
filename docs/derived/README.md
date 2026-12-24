@@ -19,7 +19,7 @@ These informative views are derived from the registered Markdown specifications.
 | Design             | Content           | 1              |
 | Design             | UI                | 26             |
 | Design             | Autopilot AIs     | 3              |
-| Implementation     | Mandatory         | 6              |
+| Implementation     | Mandatory         | 7              |
 | Implementation     | Guidance          | 6              |
 | Implementation     | Recipes           | 2              |
 | Implementation     | Autopilot Studies | 2              |
@@ -85,7 +85,7 @@ These informative views are derived from the registered Markdown specifications.
 | MAPGEN | [Map Generation](../specs/design/mechanics/map-generation.md) | What the Map generator is for, what the Generation methods and the Parcel kinds are each meant to be like, what makes a Combat map good to fight on, how part of one is remade, and what the Biome GDRs mean. |
 | MISSION | [Missions](../specs/design/mechanics/missions.md) | Where a Mission site comes from, when it can exist, the lifecycles of the Mission site and the Mission, who can be deployed, what a Mission leaves behind, the Consequences of winning, losing, and ignoring, and what the Mission GDRs mean. |
 | RECOVER | [Agent Recovery](../specs/design/mechanics/agent-recovery.md) | How wounded and worn-down Agents recover current health and lose exhaustion, where they must be for it, why it takes the time it takes, and what the RecoveryParameters GDR means. |
-| TAI | [Tactical AI](../specs/design/mechanics/tactical-ai.md) | What the Tactical AI pursues and weighs when it decides for the Combatants of a Tactical combat, how the work is divided between the Tactician of a side and each Combatant, what it may know, where it is strong and weak, the terms for all of these, and what the TacticalAiParameters GDR means. |
+| TAI | [Tactical AI](../specs/design/mechanics/tactical-ai.md) | What the Tactical AI pursues and weighs when it decides for the Combatants of a Tactical combat, how the work is divided between the Tactician of a side, its Team leaders, and each Combatant, what it may know, where it is strong and weak, the terms for all of these, and what the TacticalAiParameters GDR means. |
 | TCOMBAT | [Tactical Combat](../specs/design/mechanics/tactical-combat.md) | What a Tactical combat is and why it goes as it does, from the ground of its Combat map to its end, and what the PieceKind, PieceMaterial, CombatMap, WeaponHandling, Explosive, and TacticalCombatParameters GDRs mean. |
 | TDETECT | [Tactical Detection](../specs/design/mechanics/tactical-detection.md) | How one side of a Tactical combat comes to know of the Combatants of the other, by sight and by hearing, how that knowledge grows old, and what the TacticalDetectionParameters GDR means. |
 | TSTRAIN | [Tactical Strain](../specs/design/mechanics/tactical-strain.md) | Why a Tactical combat wears on a Combatant besides wounding it, what its load, its Energy, its exhaustion, Suppression, Morale, and Stun do to it, what raises and lowers each of them, and what the TacticalStrainParameters GDR means. |
@@ -122,7 +122,7 @@ These informative views are derived from the registered Markdown specifications.
 | SSIM | [Shooting Simulator](../specs/design/ui/screens/shooting-simulator.md) | What the Shooting simulator is for, what it keeps the same so that shots compare, which questions about the Spread and the Hit chance each of its parts answers, and how tuned values become content. |
 | STVIEW | [Storage View](../specs/design/ui/screens/storage-view.md) | What the Storage View of the Campaign screen is for, why it hides some Items, and why buying and selling are one trade. |
 | TRVIEW | [Turn Report View](../specs/design/ui/screens/turn-report-view.md) | What the Turn Report View of the Campaign screen is for, why it orders what an Advance turn did the way it does, and what its colours of a Combat tell. |
-| TSIM | [Tactics Simulator](../specs/design/ui/screens/tactics-simulator.md) | What the Tactics simulator is for, what a Drill keeps simple so that one behaviour shows, what can be read back of the Tacticians, and how its Map view marks that. |
+| TSIM | [Tactics Simulator](../specs/design/ui/screens/tactics-simulator.md) | What the Tactics simulator is for, what a Drill keeps simple so that one behaviour shows, and what can be read back of the Tacticians. |
 | TSUM | [Turn Summary](../specs/design/ui/screens/turn-summary.md) | What the Turn summary dialog of the Campaign screen is for, what a Summary event is, when the Turn summary is shown and why, and what the Special events are for and what the SpecialEvent GDRs mean. |
 | TUTOR | [Tutorials](../specs/design/ui/tutorials.md) | How and why the graphical user interface teaches the Player: what the Tutorial intro and the Tutorial bubbles are for and how they should feel, when a Tutorial bubble is there, what the TutorialBubble GDRs mean, and where one may stand. |
 | UVIEW | [Upgrades View](../specs/design/ui/screens/upgrades-view.md) | What the Upgrades View of the Campaign screen is for, and what it tells the Player of an Upgrade. |
@@ -144,6 +144,7 @@ These informative views are derived from the registered Markdown specifications.
 | LICENSE | [Implementation License](../specs/implementation/mandatory/implementation-license.md) | The license under which each Implementation is published, and the files that state it. |
 | PLACE | [Implementation Placement](../specs/implementation/mandatory/implementation-placement.md) | Where each implementation and everything it needs reside, relative to the Spec repo. |
 | REUSE | [Rule Reuse](../specs/implementation/mandatory/rule-reuse.md) | That each Developer tool runs the code that play runs, that a rule which another rule reads runs as one implementation, and the tests that show it. |
+| TBENCH | [Tactical AI Benchmarks](../specs/implementation/mandatory/tactical-ai-benchmarks.md) | How the Tactical AI of an Implementation is judged: by which fights, in which order, when, and how a fight is added once the Tactical AI does something wrong that none of them shows. |
 | TESTVAL | [Test Values](../specs/implementation/mandatory/test-values.md) | Where an automated test of an Implementation takes the values it checks against. |
 | TSCOPE | [Test Scope](../specs/implementation/mandatory/test-scope.md) | Which automated tests an Implementation keeps, and what becomes of a test that a change makes fail. |
 

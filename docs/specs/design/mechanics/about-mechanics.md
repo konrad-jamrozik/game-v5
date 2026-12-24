@@ -62,7 +62,7 @@ Mechanics specifications say what each system of the game is for, how it behaves
 
 ## Tactical AI
 
-[Tactical AI](tactical-ai.md) answers _what does a Combatant of a Tactical combat do when nobody tells it?_ It chooses only among what Tactical Combat lets a Combatant do.
+[Tactical AI](tactical-ai.md) answers _what does a Combatant of a Tactical combat do when nobody tells it?_ A side decides in three layers, from what all of it is to do down to each Combatant, and chooses only among what Tactical Combat lets a Combatant do.
 
 ## Map Generation
 

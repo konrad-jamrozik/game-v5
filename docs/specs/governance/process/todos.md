@@ -80,6 +80,6 @@ Finished when Tactical Combat says what makes a shot cheaper and the Implementat
 - T3 thread: Turn-based vs real-time AI
 - T3 thread ID: `e507a598-b2c6-440c-add3-4ea6fde69552`
 
-Tune the values of a Turn-based Tactical combat once the Game designer has played it on the Combat simulator V2. They were set so that its systems make sense together, and not so that a fight is balanced: how much harm a shot does, how much Suppression it brings, and how much Energy a Step takes are the same as in a Simultaneous one. The values to look at first are `phase_time` in `tactical_combat_parameters.yaml` and the `shot_costs` of each Weapon in `weapon_handlings.yaml`.
+Tune the values of a Turn-based Tactical combat once the Game designer has played it on the Combat simulator V2. They were set so that its systems make sense together, and not so that a fight is balanced: how much harm a shot does, how much Suppression it brings, and how much Energy a Step takes are the same as in a Simultaneous one. The values to look at first are `phase_time` and `reaction_lead` in `tactical_combat_parameters.yaml` and the `shot_costs` of each Weapon in `weapon_handlings.yaml`. The Tactical AI must still pass its Benchmark run with whatever they become.
 
 Finished when the Game designer is content with how a Turn-based Tactical combat plays, with the values in the game data.

@@ -20,7 +20,7 @@ recovery_loss: 0.01
 morale_loss: 0.5
 collapse_exhaustion: 100 # and here a Combatant drops
 # Suppression: how hard fire presses on those it is aimed at.
-shot_suppression: 1.2 # for each point of damage of a shot that passes at no distance: 16.8 for a Rifle, so that two Combatants keep an opponent down
+shot_suppression: 2 # for each point of damage of a shot that passes at no distance: 28 for a Rifle, so that one Combatant keeps an opponent down while another goes round it
 suppression_radius: 1.5 # in Tiles
 blast_suppression: 80
 blast_reach: 2 # in blast_radius of the Explosive

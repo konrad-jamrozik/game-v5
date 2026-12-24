@@ -119,13 +119,14 @@ Most of what is worth a look in a fight is a question that the ground answers, s
 
 | Question | What answers it |
 | --- | --- |
-| Why does a Combatant go where it goes? | What its [Fire team](../../mechanics/tactical-ai.md#tactician) is about, the whole way of its [Job](../../mechanics/tactical-ai.md#plan), and where on it the Combatant waits for the others. |
+| Why does a Combatant go where it goes? | What its [Fire team](../../mechanics/tactical-ai.md#tactician) is about, what its [Job](../../mechanics/tactical-ai.md#plan) in that is, the whole way of the Job, and where on it the Combatant waits for the others. |
 | Whom can a Combatant aim at, and who can aim at it? | Its [Line of sight](../../mechanics/tactical-combat.md#position-and-sight) and its [Sight lines](../../mechanics/tactical-combat.md#position-and-sight). |
 | What does a shot meet? | The outline of every [Voxel](../../mechanics/tactical-combat.md#combat-map) of the Pieces and of the Combatants, as the [Shooting simulator](shooting-simulator.md#layout) draws it. |
 | Is its next shot worth making? | How wide the shot may go, drawn on the ground, and the PoV view, in which it shows how much of the target stands out of cover how much of that the [Spread](../../mechanics/tactical-combat.md#shots) covers, and how much the [Aim](../../mechanics/tactical-combat.md#shots) has gained and has still to gain. |
 | What does each side know of the other? | The [Contacts](../../mechanics/tactical-combat.md#position-and-sight) of both sides beside where their opponents are, or the fight as one side knows it. |
 | What is each Combatant about, and what has the fight done to it? | The symbols over it and the bars under it. |
-| What is a side as a whole about? | The Stance of each side, above the Map view, and the [Plan kinds](../../mechanics/tactical-ai.md#plan) and the [Timings](../../mechanics/tactical-ai.md#plan) of its Fire teams. |
+| What is a side as a whole about? | The Stance of each side and the [Plan](../../mechanics/tactical-ai.md#plan) of each of its Fire teams, above the Map view. |
+| Who was told to do what? | The [Plans and Jobs](#plans-and-jobs) marked on the ground, from what a whole side is to do down to each of its Combatants. |
 | What has happened? | The [Tactical log](../../mechanics/tactical-combat.md#play), which stays readable while the fight goes on, and from which the Combatants of an entry are found on the Map view. |
 
 Each side acts on its Contacts and not on where its opponents are, so a fight is understood only where both are seen, and the Combat panel always tells everything. A side sees what an opponent does and not what it is about to do. So while the Map view shows what one side knows, it shows nothing of an opponent that only the side of that opponent could know, e.g. where it is going or how much [Morale](../../mechanics/tactical-strain.md#the-nerve) it has left. Shots and Blasts are shown whoever made them. The PoV view shows each opponent as the side of its Combatant knows it, whatever the Map view shows, since the Combatant acts on nothing else.
@@ -270,7 +271,7 @@ The symbol of its [Task](../../mechanics/tactical-ai.md#deciding) stands over th
 | Holding                                                 | A shield.                              |
 | [Falling back](../../mechanics/tactical-ai.md#deciding) | An arrow that points back.             |
 
-Where every Combatant of a side Able to fight has the same [Stance](../../mechanics/tactical-ai.md#deciding), the line above the Map view names it beside a symbol: the symbol of [Advance](../../mechanics/tactical-ai.md#deciding) is that of [Advancing](../../mechanics/tactical-ai.md#deciding), the symbol of [Flank](../../mechanics/tactical-ai.md#deciding) that of [Flanking](../../mechanics/tactical-ai.md#deciding), the symbol of [Hold position](../../mechanics/tactical-ai.md#deciding) that of [Holding](../../mechanics/tactical-ai.md#deciding), and the symbol of [Fall back](../../mechanics/tactical-ai.md#deciding) that of Falling back. The line also names each Plan kind that its Fire teams have, with the Timing where they wait for one another.
+Where every Combatant of a side Able to fight has the same [Stance](../../mechanics/tactical-ai.md#deciding), the line above the Map view names it beside a symbol: the symbol of [Advance](../../mechanics/tactical-ai.md#deciding) is that of [Advancing](../../mechanics/tactical-ai.md#deciding), the symbol of [Flank](../../mechanics/tactical-ai.md#deciding) that of [Flanking](../../mechanics/tactical-ai.md#deciding), the symbol of [Hold position](../../mechanics/tactical-ai.md#deciding) that of [Holding](../../mechanics/tactical-ai.md#deciding), and the symbol of [Fall back](../../mechanics/tactical-ai.md#deciding) that of Falling back. The line also names the [Plan kind](../../mechanics/tactical-ai.md#plan) of each of its Fire teams, with the side by which one goes round its opponents, and with the [Timing](../../mechanics/tactical-ai.md#plan) where its Combatants wait for one another.
 
 What holds a Combatant back says more of it than its Task, so another symbol stands in the place of that of its Task while it is [Ducking](../../mechanics/tactical-combat.md#state-of-a-combatant), [Unnerved](../../mechanics/tactical-combat.md#state-of-a-combatant), or Unconscious. One that is Unnerved has the symbol of what it does:
 
@@ -289,6 +290,16 @@ The Tile that the Go to of each Combatant names is marked on the floor in the Si
 With the whole Combat map in view a figure is small, and a tree or a wall may hide it or look much like its clothes. So a bright outline runs around the figure and the weapon of each Combatant Able to fight, in Agents' outline for the Agents' side and in Enemies' outline for the [Enemies' side](../../mechanics/combat.md#combatant-condition-in-a-combat), two [colours](../visual-design.md#colours) that nothing else on the Map view has. The outline is as wide on the screen at every zoom, has a thin black rim, and is seen through walls, roofs, and trees, where it alone shows the figure. The figure that stands for a Contact has one too. The [PoV view](#pov-view) draws none, since it shows what its Combatant could see.
 
 The Combatants that a chosen entry of the Tactical log names are marked, e.g. the shooter and the target of a Fire: four corners of a frame in Accent stand around the figure of each, turned to the camera and seen through walls, and pulse, and its name stands under it.
+
+### Plans and Jobs
+
+A side that goes about its opponents together looks like a crowd in which each runs somewhere, unless it is seen who was told to do what. So what each [layer of command](../../mechanics/tactical-ai.md#layers-of-command) has settled is marked on the ground, in the Side colour of the side:
+
+- **Jobs:** under each Combatant stands what it is there for, by its [Job kind](../../mechanics/tactical-ai.md#plan), and under each [Team leader](../../mechanics/tactical-ai.md#tactician) also the Plan of its Fire team. A dashed line leads from one that pins an opponent to that opponent. One that goes round an opponent has its way drawn as a line, and the Tile at the end of it outlined.
+- **Fire team lines:** a line on the floor runs from each Combatant Able to fight to the Team leader of its Fire team.
+- **Tactician marks:** the [Goal Tile](../../mechanics/tactical-ai.md#plan) of each Fire team that has one, and the [Search Tile](../../mechanics/tactical-ai.md#tactician) of a side that searches, are outlined.
+
+Each of the three is shown and hidden by itself. While the Map view shows only what one side knows, it shows none of the other side.
 
 # TODOs
 

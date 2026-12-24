@@ -32,9 +32,13 @@ The Development loop needs a few things from the Implementation that no play of 
 
 [Test Scope](test-scope.md) answers _which tests does an implementation keep?_ Each test checks something that a specification states and that no other test checks, never how the game is drawn or worded, and a change deletes the tests it makes pointless instead of porting them.
 
+## Tactical AI Benchmarks
+
+[Tactical AI Benchmarks](tactical-ai-benchmarks.md) answers _is this Tactical AI good enough to publish?_ Small fights, each about one thing, are gone through in the same order by the same run every time, before any fight on a Combat map of the Game build, and whatever the Tactical AI is found to do wrong later becomes one more of them.
+
 # How they relate
 
-Implementation Placement is the base: every other Mandatory specification constrains files or tests of the Implementation repo it defines. Each Mandatory specification otherwise draws on the Design specifications whose files or rules it concerns, e.g. Rule Reuse on Developer Access and Combat.
+Implementation Placement is the base: every other Mandatory specification constrains files or tests of the Implementation repo it defines. Each Mandatory specification otherwise draws on the Design specifications whose files or rules it concerns, e.g. Rule Reuse on Developer Access and Combat. Campaign Tests and Tactical AI Benchmarks both limit how play is simulated to judge an AI: the first keeps such play out of the tests of a Campaign, and the second says which play judges the AI of a Tactical combat.
 
 <!-- generated:family-diagram:start -->
 
@@ -52,4 +56,4 @@ _Generated from the links between the specifications by `npm run docs:generate`;
 
 # Why these boundaries
 
-Mandatory specifications are kept to constraints that a check of the repository can enforce, so that an Implementation can be updated from changes to the specifications and shared on known terms. Each covers one kind of file or test an implementation keeps, so a change to one never forces a change to the others.
+Mandatory specifications are kept to constraints that a check of the repository can enforce, so that an Implementation can be updated from changes to the specifications and shared on known terms. Each covers one kind of file, test, or run an implementation keeps, so a change to one never forces a change to the others.
