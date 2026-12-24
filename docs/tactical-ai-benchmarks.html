@@ -91,20 +91,17 @@
         margin: 4px 0 6px;
         font-size: 14px;
       }
-      ul,
-      details {
+      h4 {
+        margin: 8px 0 2px;
+        font-size: 13px;
+      }
+      ul {
         margin: 0;
         color: var(--quiet);
         font-size: 13px;
       }
       ul {
         padding-left: 18px;
-      }
-      details {
-        margin-top: 4px;
-      }
-      summary {
-        cursor: pointer;
       }
       table {
         border-collapse: collapse;
@@ -146,10 +143,15 @@
       fights shows.
     </p>
     <p>
+      A Benchmark run plays every benchmark 20 times, each time on another seed. Below each drawing stands
+      what must come of those 20 fights. The benchmark passes when every line holds, and fails when any line
+      does not.
+    </p>
+    <p>
       Each drawing shows one
       Turn-based
-      fight from above, with the Agents starting on the left. The lines show where each Combatant moved and
-      whom it shot at. Point at a Combatant to read what it did.
+      fight from above, with the Agents starting on the left. The lines show the move paths and the shots of
+      the Combatants. Point at a Combatant to read what they did.
     </p>
     <p>
       A drawing is only an example. The same benchmark plays out differently on another seed, and a drawing
@@ -167,7 +169,7 @@
             <circle class="start" cx="3" cy="6" r="2.8" />
             <circle class="end" cx="21" cy="6" r="4" />
           </g></svg
-        >Agent, from start to end
+        >The move path of an Agent
       </span>
       <span>
         <svg viewBox="0 0 26 12">
@@ -176,7 +178,7 @@
             <circle class="start" cx="3" cy="6" r="2.8" />
             <rect class="end" x="17" y="2" width="8" height="8" />
           </g></svg
-        >Enemy, from start to end
+        >The move path of an Enemy
       </span>
       <span>
         <svg viewBox="0 0 26 12">
@@ -220,12 +222,13 @@
 <figcaption>
 <h3>Exchange of fire</h3>
 <div class="sides">2 Agents against 2 Enemies, up to 14 Combat rounds</div>
-<p>Two against two, all behind cover and all with Hold position: nobody goes anywhere, so what comes of it is what the shooting rules make of cover and Suppression.</p>
+<p>Two Agents and two Enemies shoot at each other from behind cover, and nobody moves. An exchange of fire must last long enough for others to flank, but it must not last forever.</p>
+<h4>Passes when all of these hold, and fails otherwise:</h4>
 <ul>
-<li>Both sides are still in the fight after 5 Combat rounds, so that others would have had the time to go round, in at least 80% of the fights</li>
-<li>Fire does tell: somebody is out within 14 Combat rounds, in at least 70% of the fights</li>
+<li>In at least 16 of 20 fights: After 5 Combat rounds, each side still has a Combatant in the fight</li>
+<li>In at least 14 of 20 fights: Within 14 Combat rounds, at least one Combatant is out of the fight</li>
+<li>In all 20 fights together: no more <a href="#nonsense">Nonsense</a> than is allowed</li>
 </ul>
-
 </figcaption>
 </figure>
 <figure id="pinned_down">
@@ -243,13 +246,14 @@
 <figcaption>
 <h3>Pinned down</h3>
 <div class="sides">2 Agents against 1 Enemy, up to 6 Combat rounds</div>
-<p>Two Agents shoot at an Enemy at a window: fire that hits little has to keep it down long enough for others to come round.</p>
+<p>Two Agents shoot at an Enemy at a window. Their fire must keep the Enemy down, even when it rarely hits, so that others would have time to flank.</p>
+<h4>Passes when all of these hold, and fails otherwise:</h4>
 <ul>
-<li>The Enemy is Ducking at the end of at least half of its Phases, or is out, in at least 80% of the fights</li>
-<li>The Enemy is still in the fight after 4 Combat rounds, so that there is somebody left to go round to, in at least 60% of the fights</li>
-<li>No Agent is out, in at least 70% of the fights</li>
+<li>In at least 16 of 20 fights: From Combat round 2 on, the Enemy is Ducking at the end of at least half of their Phases, or is out of the fight before that</li>
+<li>In at least 12 of 20 fights: After 4 Combat rounds, the Enemy is still in the fight</li>
+<li>In at least 14 of 20 fights: No Agent is out of the fight</li>
+<li>In all 20 fights together: no more <a href="#nonsense">Nonsense</a> than is allowed</li>
 </ul>
-
 </figcaption>
 </figure>
 <figure id="from_behind">
@@ -264,12 +268,13 @@
 <figcaption>
 <h3>From behind</h3>
 <div class="sides">1 Agent against 1 Enemy, up to 6 Combat rounds</div>
-<p>An Agent stands behind an Enemy that looks out of a window: having got there must decide the fight.</p>
+<p>An Agent stands behind an Enemy who looks out of a window. An Agent who has got behind an Enemy must win.</p>
+<h4>Passes when all of these hold, and fails otherwise:</h4>
 <ul>
-<li>Every Enemy is out within 3 Combat rounds, in at least 90% of the fights</li>
-<li>No Agent is out, in at least 90% of the fights</li>
+<li>In at least 18 of 20 fights: Every Enemy is out of the fight within 3 Combat rounds</li>
+<li>In at least 18 of 20 fights: No Agent is out of the fight</li>
+<li>In all 20 fights together: no more <a href="#nonsense">Nonsense</a> than is allowed</li>
 </ul>
-
 </figcaption>
 </figure>
 </div>
@@ -290,13 +295,14 @@
 <figcaption>
 <h3>Nearest cover</h3>
 <div class="sides">2 Agents against 1 Enemy, up to 12 Combat rounds</div>
-<p>Two Agents in the open come upon an Enemy behind cover, with cover for themselves a few Steps ahead.</p>
+<p>Two Agents in the open meet an Enemy behind cover. They must take the cover a few Steps ahead and shoot from there.</p>
+<h4>Passes when all of these hold, and fails otherwise:</h4>
 <ul>
-<li>Nobody is out in the first 2 Combat rounds, in at least 90% of the fights</li>
-<li>An Agent shoots at the Enemy within 3 Combat rounds, in at least 90% of the fights</li>
-<li>Every Enemy is out within 12 Combat rounds, in at least 70% of the fights</li>
+<li>In at least 18 of 20 fights: In the first 2 Combat rounds, no Agent is out of the fight</li>
+<li>In at least 18 of 20 fights: Within 3 Combat rounds, an Agent shoots at the Enemy</li>
+<li>In at least 14 of 20 fights: Every Enemy is out of the fight within 12 Combat rounds</li>
+<li>In all 20 fights together: no more <a href="#nonsense">Nonsense</a> than is allowed</li>
 </ul>
-
 </figcaption>
 </figure>
 <figure id="nobody_in_sight">
@@ -311,16 +317,17 @@
 <figcaption>
 <h3>Nobody in sight</h3>
 <div class="sides">2 Agents against 2 Enemies, up to 10 Combat rounds</div>
-<p>Two sides with Hold position and a Wall between them: with nothing to do, nobody does anything.</p>
+<p>Both sides have Hold position, and a Wall stands between them. There is nothing to do, so nobody should do anything.</p>
+<h4>Passes when all of these hold, and fails otherwise:</h4>
 <ul>
-<li>Nobody makes more than 2 Steps or changes its body more than 3 times, in every fight</li>
-</ul>
-<details><summary>More Nonsense is allowed here than elsewhere</summary>
+<li>In all 20 fights: No Combatant makes more than 2 Steps, or kneels, stands up, or leans more than 3 times</li>
+<li>In all 20 fights together: no more <a href="#nonsense">Nonsense</a> than is allowed, with these higher limits here:
 <ul>
-<li>A side that is no weaker than the other neither shoots nor goes anywhere for 5 Combat rounds: at most 40 times in 20 fights</li>
-<li>Takes no part in the fight: at most 80 times in 20 fights</li>
+<li>Nobody shoots for 5 Combat rounds, and a side that is not the weaker one does not move either: at most 40 times in 20 fights</li>
+<li>Takes no part in a fight of more than 3 Combat rounds: never shoots, is never hit, never covers an opponent, and stays within 3 Tiles: at most 80 times in 20 fights</li>
 </ul>
-</details>
+</li>
+</ul>
 </figcaption>
 </figure>
 <figure id="watched_doorway">
@@ -338,14 +345,15 @@
 <figcaption>
 <h3>Watched Doorway</h3>
 <div class="sides">2 Agents against 1 Enemy, up to 16 Combat rounds</div>
-<p>An Enemy behind cover looks through the one Doorway on the straight way to it. Another way leads round to its side.</p>
+<p>An Enemy behind cover watches the Doorway straight ahead of the Agents. The Agents must not walk into that Doorway, but go round to the side of the Enemy.</p>
+<h4>Passes when all of these hold, and fails otherwise:</h4>
 <ul>
-<li>No Agent falls in the Doorway or before it without having shot, in every fight</li>
-<li>Every Enemy is out within 16 Combat rounds, in at least 80% of the fights</li>
-<li>At most 1 Agent is out, in at least 90% of the fights</li>
-<li>No Agent is out, in at least 60% of the fights</li>
+<li>In all 20 fights: No Agent falls in or near the watched Doorway before they have shot</li>
+<li>In at least 16 of 20 fights: Every Enemy is out of the fight within 16 Combat rounds</li>
+<li>In at least 18 of 20 fights: At most 1 Agent is out of the fight</li>
+<li>In at least 12 of 20 fights: No Agent is out of the fight</li>
+<li>In all 20 fights together: no more <a href="#nonsense">Nonsense</a> than is allowed</li>
 </ul>
-
 </figcaption>
 </figure>
 <figure id="behind_the_door">
@@ -360,13 +368,14 @@
 <figcaption>
 <h3>Behind the Door</h3>
 <div class="sides">2 Agents against 1 Enemy, up to 16 Combat rounds</div>
-<p>Somebody is in the closed room, and nobody knows where: how the Agents open the Door and go in.</p>
+<p>An Enemy is somewhere in a closed room, and the Agents do not know where. They must open the Door and go in without being shot at once.</p>
+<h4>Passes when all of these hold, and fails otherwise:</h4>
 <ul>
-<li>No Agent falls in the room or at its Door without having shot, in at least 90% of the fights</li>
-<li>Every Enemy is out within 16 Combat rounds, in at least 80% of the fights</li>
-<li>At most 1 Agent is out, in at least 90% of the fights</li>
+<li>In at least 18 of 20 fights: No Agent falls in the room or at the Door before they have shot</li>
+<li>In at least 16 of 20 fights: Every Enemy is out of the fight within 16 Combat rounds</li>
+<li>In at least 18 of 20 fights: At most 1 Agent is out of the fight</li>
+<li>In all 20 fights together: no more <a href="#nonsense">Nonsense</a> than is allowed</li>
 </ul>
-
 </figcaption>
 </figure>
 <figure id="told_to_fall_back">
@@ -384,17 +393,18 @@
 <figcaption>
 <h3>Told to fall back</h3>
 <div class="sides">2 Agents against 2 Enemies, up to 12 Combat rounds</div>
-<p>Two Agents far out in front, under fire, with Fall back to the Walls behind them: they go there by turns, from cover to cover, while the other covers.</p>
+<p>Two Agents under fire have the order to Fall back to the Walls behind them. They must take turns: one moves from cover to cover while the other shoots.</p>
+<h4>Passes when all of these hold, and fails otherwise:</h4>
 <ul>
-<li>After 9 Combat rounds each Agent that is still in the fight is behind the Walls, and stays there, in at least 60% of the fights</li>
-<li>At most 1 Agent is out, in at least 90% of the fights</li>
-<li>No Agent is out, in at least 40% of the fights</li>
-</ul>
-<details><summary>More Nonsense is allowed here than elsewhere</summary>
+<li>In at least 12 of 20 fights: From Combat round 10 on, every Agent who is still in the fight ends each Phase behind the Walls</li>
+<li>In at least 18 of 20 fights: At most 1 Agent is out of the fight</li>
+<li>In at least 8 of 20 fights: No Agent is out of the fight</li>
+<li>In all 20 fights together: no more <a href="#nonsense">Nonsense</a> than is allowed, with these higher limits here:
 <ul>
-<li>A side that is no weaker than the other neither shoots nor goes anywhere for 5 Combat rounds: at most 20 times in 20 fights</li>
+<li>Nobody shoots for 5 Combat rounds, and a side that is not the weaker one does not move either: at most 20 times in 20 fights</li>
 </ul>
-</details>
+</li>
+</ul>
 </figcaption>
 </figure>
 </div>
@@ -417,15 +427,16 @@
 <figcaption>
 <h3>One room</h3>
 <div class="sides">2 Agents against 1 Enemy, up to 14 Combat rounds</div>
-<p>An Enemy shoots from the window of a house of one room: one Agent pins it down, and the other goes round, comes in by the back Door, and shoots it from behind.</p>
+<p>An Enemy shoots from the window of a house with one room. One Agent must pin the Enemy down while the other goes round, comes in by the back Door, and shoots the Enemy from behind.</p>
+<h4>Passes when all of these hold, and fails otherwise:</h4>
 <ul>
-<li>An Agent comes in by the back Door while the Enemy is still in the fight, in at least 80% of the fights</li>
-<li>While one goes round, another keeps shooting at the Enemy from the front, in at least 80% of the fights</li>
-<li>Every Enemy is out within 14 Combat rounds, in at least 90% of the fights</li>
-<li>At most 1 Agent is out, in at least 90% of the fights</li>
-<li>No Agent is out, in at least 70% of the fights</li>
+<li>In at least 16 of 20 fights: An Agent comes in by the back Door while the Enemy is still in the fight</li>
+<li>In at least 16 of 20 fights: While the first Agent to get round is on the way, another Agent shoots in at least half of the Combat rounds</li>
+<li>In at least 18 of 20 fights: Every Enemy is out of the fight within 14 Combat rounds</li>
+<li>In at least 18 of 20 fights: At most 1 Agent is out of the fight</li>
+<li>In at least 14 of 20 fights: No Agent is out of the fight</li>
+<li>In all 20 fights together: no more <a href="#nonsense">Nonsense</a> than is allowed</li>
 </ul>
-
 </figcaption>
 </figure>
 <figure id="two_rooms">
@@ -443,15 +454,16 @@
 <figcaption>
 <h3>Two rooms</h3>
 <div class="sides">2 Agents against 1 Enemy, up to 16 Combat rounds</div>
-<p>As One room, but behind the back Door lies another room: the Agent goes through it to come up behind the Enemy.</p>
+<p>The same as One room, but the back Door leads into a second room. The Agent must go through that room to get behind the Enemy.</p>
+<h4>Passes when all of these hold, and fails otherwise:</h4>
 <ul>
-<li>An Agent comes in by the back Door while the Enemy is still in the fight, in at least 80% of the fights</li>
-<li>While one goes round, another keeps shooting at the Enemy from the front, in at least 80% of the fights</li>
-<li>Every Enemy is out within 16 Combat rounds, in at least 90% of the fights</li>
-<li>At most 1 Agent is out, in at least 90% of the fights</li>
-<li>No Agent is out, in at least 70% of the fights</li>
+<li>In at least 16 of 20 fights: An Agent comes in by the back Door while the Enemy is still in the fight</li>
+<li>In at least 16 of 20 fights: While the first Agent to get round is on the way, another Agent shoots in at least half of the Combat rounds</li>
+<li>In at least 18 of 20 fights: Every Enemy is out of the fight within 16 Combat rounds</li>
+<li>In at least 18 of 20 fights: At most 1 Agent is out of the fight</li>
+<li>In at least 14 of 20 fights: No Agent is out of the fight</li>
+<li>In all 20 fights together: no more <a href="#nonsense">Nonsense</a> than is allowed</li>
 </ul>
-
 </figcaption>
 </figure>
 <figure id="round_the_wall">
@@ -471,14 +483,15 @@
 <figcaption>
 <h3>Round the Wall</h3>
 <div class="sides">4 Agents against 2 Enemies, up to 16 Combat rounds</div>
-<p>Two Enemies behind a row of Half-walls that shelters them from the front, and a Wall that hides the way round its end.</p>
+<p>Two Enemies are safe from the front behind Half-walls. Some Agents must pin them down while others go round, hidden by a Wall.</p>
+<h4>Passes when all of these hold, and fails otherwise:</h4>
 <ul>
-<li>An Agent comes to the side or the back of the Half-walls while an Enemy is still in the fight, in at least 80% of the fights</li>
-<li>While one goes round, another keeps shooting at the Enemy from the front, in at least 80% of the fights</li>
-<li>Every Enemy is out within 16 Combat rounds, in at least 80% of the fights</li>
-<li>At most 1 Agent is out, in at least 70% of the fights</li>
+<li>In at least 16 of 20 fights: An Agent reaches the side or the back of the Half-walls while an Enemy is still in the fight</li>
+<li>In at least 16 of 20 fights: While the first Agent to get round is on the way, another Agent shoots in at least half of the Combat rounds</li>
+<li>In at least 16 of 20 fights: Every Enemy is out of the fight within 16 Combat rounds</li>
+<li>In at least 14 of 20 fights: At most 1 Agent is out of the fight</li>
+<li>In all 20 fights together: no more <a href="#nonsense">Nonsense</a> than is allowed</li>
 </ul>
-
 </figcaption>
 </figure>
 </div>
@@ -505,15 +518,16 @@
 <figcaption>
 <h3>Two windows</h3>
 <div class="sides">5 Agents against 2 Enemies, up to 18 Combat rounds</div>
-<p>A house of two rooms with an Enemy at the window of each, and five Agents: who pins which, and who goes round.</p>
+<p>Two Enemies shoot from the windows of a house with two rooms. The five Agents must divide the work: some pin the Enemies down, and others go round.</p>
+<h4>Passes when all of these hold, and fails otherwise:</h4>
 <ul>
-<li>An Agent comes in by a back Door while an Enemy is still in the fight, in at least 80% of the fights</li>
-<li>While one goes round, another keeps shooting at the Enemy from the front, in at least 80% of the fights</li>
-<li>Every Enemy is out within 18 Combat rounds, in at least 80% of the fights</li>
-<li>At most 2 Agents are out, in at least 90% of the fights</li>
-<li>At most 1 Agent is out, in at least 60% of the fights</li>
+<li>In at least 16 of 20 fights: An Agent comes in by a back Door while an Enemy is still in the fight</li>
+<li>In at least 16 of 20 fights: While the first Agent to get round is on the way, another Agent shoots in at least half of the Combat rounds</li>
+<li>In at least 16 of 20 fights: Every Enemy is out of the fight within 18 Combat rounds</li>
+<li>In at least 18 of 20 fights: At most 2 Agents are out of the fight</li>
+<li>In at least 12 of 20 fights: At most 1 Agent is out of the fight</li>
+<li>In all 20 fights together: no more <a href="#nonsense">Nonsense</a> than is allowed</li>
 </ul>
-
 </figcaption>
 </figure>
 <figure id="clear_the_house">
@@ -532,14 +546,15 @@
 <figcaption>
 <h3>Clear the house</h3>
 <div class="sides">4 Agents against 2 Enemies, up to 24 Combat rounds</div>
-<p>Three rooms in a row with an Enemy in two of them, and nobody knows in which: from room to room, together.</p>
+<p>Two Enemies are in a house with three rooms, and the Agents do not know where. The Agents must go from room to room together.</p>
+<h4>Passes when all of these hold, and fails otherwise:</h4>
 <ul>
-<li>Every Enemy is out within 24 Combat rounds, in at least 80% of the fights</li>
-<li>No Agent falls in the house or at its Door without having shot, in at least 80% of the fights</li>
-<li>When the first Agent goes into the house, another is within 6 Tiles of it, in at least 80% of the fights</li>
-<li>At most 2 Agents are out, in at least 80% of the fights</li>
+<li>In at least 16 of 20 fights: Every Enemy is out of the fight within 24 Combat rounds</li>
+<li>In at least 16 of 20 fights: No Agent falls in the house or at the Door before they have shot</li>
+<li>In at least 16 of 20 fights: An Agent goes into the house, and another Agent is within 6 Tiles when the first one does</li>
+<li>In at least 16 of 20 fights: At most 2 Agents are out of the fight</li>
+<li>In all 20 fights together: no more <a href="#nonsense">Nonsense</a> than is allowed</li>
 </ul>
-
 </figcaption>
 </figure>
 <figure id="hold_the_house">
@@ -564,12 +579,13 @@
 <figcaption>
 <h3>Hold the house</h3>
 <div class="sides">4 Agents against 6 Enemies, up to 30 Combat rounds</div>
-<p>Four Agents hold a house with a window on each side against six Enemies: the attackers are the other side.</p>
+<p>Four Agents hold a house with a window on each side. The six Enemies attack, and they must do so from more than one side.</p>
+<h4>Passes when all of these hold, and fails otherwise:</h4>
 <ul>
-<li>The Enemies come at the house from two of its sides, in at least 70% of the fights</li>
-<li>The fight is decided within 30 Combat rounds, in at least 80% of the fights</li>
+<li>In at least 14 of 20 fights: The Enemies come to at least two sides of the house</li>
+<li>In at least 16 of 20 fights: One side wins within 30 Combat rounds</li>
+<li>In all 20 fights together: no more <a href="#nonsense">Nonsense</a> than is allowed</li>
 </ul>
-
 </figcaption>
 </figure>
 </div>
@@ -615,21 +631,22 @@
 <figcaption>
 <h3>From both sides</h3>
 <div class="sides">20 Agents against 6 Enemies, up to 24 Combat rounds</div>
-<p>Twenty Agents against six Enemies in a building: they spread over the Combat map, pin the Enemies from the front, and come round both sides of it.</p>
+<p>Twenty Agents attack a building held by six Enemies. They must spread out, pin the Enemies down from the front, and go round both sides of the building.</p>
+<h4>Passes when all of these hold, and fails otherwise:</h4>
 <ul>
-<li>At least 3 Agents, i.e. half of a Fire team, come up beside the building on each side of it, in at least 90% of the fights</li>
-<li>An Agent comes into the building while an Enemy is still in the fight, in at least 70% of the fights</li>
-<li>Every Enemy is out within 24 Combat rounds, in at least 80% of the fights</li>
-<li>At most 8 Agents are out, in at least 80% of the fights</li>
-</ul>
-<details><summary>More Nonsense is allowed here than elsewhere</summary>
+<li>In at least 18 of 20 fights: At least 3 Agents get round one side of the building, and at least 3 round the other side</li>
+<li>In at least 14 of 20 fights: An Agent comes into the building while an Enemy is still in the fight</li>
+<li>In at least 16 of 20 fights: Every Enemy is out of the fight within 24 Combat rounds</li>
+<li>In at least 16 of 20 fights: At most 8 Agents are out of the fight</li>
+<li>In all 20 fights together: no more <a href="#nonsense">Nonsense</a> than is allowed, with these higher limits here:
 <ul>
-<li>Hits one of its own side: at most 6 times in 20 fights</li>
-<li>Falls on its way in plain sight of an opponent that its side knew of, before it has shot: at most 6 times in 20 fights</li>
-<li>Takes no part in the fight: at most 2 times in 20 fights</li>
-<li>Goes a long way within 3 Combat rounds and ends about where it was, without having shot: at most 4 times in 20 fights</li>
+<li>Hits a Combatant of their own side: at most 6 times in 20 fights</li>
+<li>Moves in a Phase and falls before they shoot, hit by an opponent whom their side already knew of: at most 6 times in 20 fights</li>
+<li>Takes no part in a fight of more than 3 Combat rounds: never shoots, is never hit, never covers an opponent, and stays within 3 Tiles: at most 2 times in 20 fights</li>
+<li>Makes at least 24 Steps in 3 Phases without shooting, and ends within 6 Tiles of where they started: at most 4 times in 20 fights</li>
 </ul>
-</details>
+</li>
+</ul>
 </figcaption>
 </figure>
 <figure id="meeting">
@@ -663,18 +680,19 @@
 <figcaption>
 <h3>Meeting in the field</h3>
 <div class="sides">10 Agents against 10 Enemies, up to 24 Combat rounds</div>
-<p>Ten against ten that come upon each other on ground with cover here and there: from cover to cover, and spread out.</p>
+<p>Ten Agents and ten Enemies meet on open ground with some cover. Both sides must move from cover to cover, stay spread out, and bring the fight to an end.</p>
+<h4>Passes when all of these hold, and fails otherwise:</h4>
 <ul>
-<li>The fight is decided within 24 Combat rounds, in at least 70% of the fights</li>
-</ul>
-<details><summary>More Nonsense is allowed here than elsewhere</summary>
+<li>In at least 14 of 20 fights: One side wins within 24 Combat rounds</li>
+<li>In all 20 fights together: no more <a href="#nonsense">Nonsense</a> than is allowed, with these higher limits here:
 <ul>
-<li>Hits one of its own side: at most 6 times in 20 fights</li>
-<li>Falls on its way in plain sight of an opponent that its side knew of, before it has shot: at most 6 times in 20 fights</li>
-<li>Takes no part in the fight: at most 2 times in 20 fights</li>
-<li>Goes a long way within 3 Combat rounds and ends about where it was, without having shot: at most 4 times in 20 fights</li>
+<li>Hits a Combatant of their own side: at most 6 times in 20 fights</li>
+<li>Moves in a Phase and falls before they shoot, hit by an opponent whom their side already knew of: at most 6 times in 20 fights</li>
+<li>Takes no part in a fight of more than 3 Combat rounds: never shoots, is never hit, never covers an opponent, and stays within 3 Tiles: at most 2 times in 20 fights</li>
+<li>Makes at least 24 Steps in 3 Phases without shooting, and ends within 6 Tiles of where they started: at most 4 times in 20 fights</li>
 </ul>
-</details>
+</li>
+</ul>
 </figcaption>
 </figure>
 </div>
@@ -707,18 +725,19 @@
 <h3>Compound</h3>
 <div class="sides">6 Agents against 6 Enemies, up to 40 Combat rounds</div>
 
+<h4>Passes when all of these hold, and fails otherwise:</h4>
 <ul>
-<li>The fight is over within 40 Combat rounds, in at least 70% of the fights</li>
-</ul>
-<details><summary>More Nonsense is allowed here than elsewhere</summary>
+<li>In at least 14 of 20 fights: The fight is over within 40 Combat rounds</li>
+<li>In all 20 fights together: no more <a href="#nonsense">Nonsense</a> than is allowed, with these higher limits here:
 <ul>
-<li>Hits one of its own side: at most 6 times in 20 fights</li>
-<li>Falls on its way in plain sight of an opponent that its side knew of, before it has shot: at most 6 times in 20 fights</li>
-<li>Takes no part in the fight: at most 2 times in 20 fights</li>
-<li>Goes a long way within 3 Combat rounds and ends about where it was, without having shot: at most 4 times in 20 fights</li>
-<li>Goes to and fro between the same Tiles, or out and back Phase after Phase, without anything coming of it: at most 2 times in 20 fights</li>
+<li>Hits a Combatant of their own side: at most 6 times in 20 fights</li>
+<li>Moves in a Phase and falls before they shoot, hit by an opponent whom their side already knew of: at most 6 times in 20 fights</li>
+<li>Takes no part in a fight of more than 3 Combat rounds: never shoots, is never hit, never covers an opponent, and stays within 3 Tiles: at most 2 times in 20 fights</li>
+<li>Makes at least 24 Steps in 3 Phases without shooting, and ends within 6 Tiles of where they started: at most 4 times in 20 fights</li>
+<li>Comes to the same Tile 3 times in a Phase, or goes out and back Phase after Phase, without shooting: at most 2 times in 20 fights</li>
 </ul>
-</details>
+</li>
+</ul>
 </figcaption>
 </figure>
 <figure id="normal_town_block">
@@ -750,18 +769,19 @@
 <h3>Town block</h3>
 <div class="sides">8 Agents against 8 Enemies, up to 40 Combat rounds</div>
 
+<h4>Passes when all of these hold, and fails otherwise:</h4>
 <ul>
-<li>The fight is over within 40 Combat rounds, in at least 70% of the fights</li>
-</ul>
-<details><summary>More Nonsense is allowed here than elsewhere</summary>
+<li>In at least 14 of 20 fights: The fight is over within 40 Combat rounds</li>
+<li>In all 20 fights together: no more <a href="#nonsense">Nonsense</a> than is allowed, with these higher limits here:
 <ul>
-<li>Hits one of its own side: at most 6 times in 20 fights</li>
-<li>Falls on its way in plain sight of an opponent that its side knew of, before it has shot: at most 6 times in 20 fights</li>
-<li>Takes no part in the fight: at most 2 times in 20 fights</li>
-<li>Goes a long way within 3 Combat rounds and ends about where it was, without having shot: at most 4 times in 20 fights</li>
-<li>Goes to and fro between the same Tiles, or out and back Phase after Phase, without anything coming of it: at most 2 times in 20 fights</li>
+<li>Hits a Combatant of their own side: at most 6 times in 20 fights</li>
+<li>Moves in a Phase and falls before they shoot, hit by an opponent whom their side already knew of: at most 6 times in 20 fights</li>
+<li>Takes no part in a fight of more than 3 Combat rounds: never shoots, is never hit, never covers an opponent, and stays within 3 Tiles: at most 2 times in 20 fights</li>
+<li>Makes at least 24 Steps in 3 Phases without shooting, and ends within 6 Tiles of where they started: at most 4 times in 20 fights</li>
+<li>Comes to the same Tile 3 times in a Phase, or goes out and back Phase after Phase, without shooting: at most 2 times in 20 fights</li>
 </ul>
-</details>
+</li>
+</ul>
 </figcaption>
 </figure>
 </div>
@@ -780,17 +800,17 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td>Kneels, stands up, or leans to and fro on one Tile without anything coming of it</td><td>Never</td></tr>
-<tr><td>Goes to and fro between the same Tiles, or out and back Phase after Phase, without anything coming of it</td><td>Never</td></tr>
-<tr><td>Goes a long way within 3 Combat rounds and ends about where it was, without having shot</td><td>Never</td></tr>
-<tr><td>Falls on its way in plain sight of an opponent that its side knew of, before it has shot</td><td>At most 2 times in 20 fights</td></tr>
-<tr><td>Stops in plain sight of a known opponent with cover a few Steps away</td><td>At most 10% of the ends of a Phase</td></tr>
-<tr><td>Turns its back on a known opponent that sees it</td><td>At most 5% of the ends of a Phase</td></tr>
-<tr><td>Stands right beside another of its side</td><td>At most 20% of the ends of a Phase</td></tr>
-<tr><td>A side that is no weaker than the other neither shoots nor goes anywhere for 5 Combat rounds</td><td>Never</td></tr>
-<tr><td>Takes no part in the fight</td><td>Never</td></tr>
-<tr><td>Hits one of its own side</td><td>At most 2 times in 20 fights</td></tr>
-<tr><td>Shoots at somebody who is out of the fight already</td><td>Never</td></tr>
+          <tr><td>Kneels, stands up, leans, or turns back and forth on one Tile at least twice in a Phase, without a shot or a new Contact</td><td>Never</td></tr>
+<tr><td>Comes to the same Tile 3 times in a Phase, or goes out and back Phase after Phase, without shooting</td><td>Never</td></tr>
+<tr><td>Makes at least 24 Steps in 3 Phases without shooting, and ends within 6 Tiles of where they started</td><td>Never</td></tr>
+<tr><td>Moves in a Phase and falls before they shoot, hit by an opponent whom their side already knew of</td><td>At most 2 times in 20 fights</td></tr>
+<tr><td>Stops in plain sight of a known opponent although cover is at most 4 Steps away</td><td>At most 10% of the ends of a Phase</td></tr>
+<tr><td>Turns their back on a known opponent who sees them</td><td>At most 5% of the ends of a Phase</td></tr>
+<tr><td>Stands right beside another Combatant of their side</td><td>At most 20% of the ends of a Phase</td></tr>
+<tr><td>Nobody shoots for 5 Combat rounds, and a side that is not the weaker one does not move either</td><td>Never</td></tr>
+<tr><td>Takes no part in a fight of more than 3 Combat rounds: never shoots, is never hit, never covers an opponent, and stays within 3 Tiles</td><td>Never</td></tr>
+<tr><td>Hits a Combatant of their own side</td><td>At most 2 times in 20 fights</td></tr>
+<tr><td>Shoots at a Combatant who is already out of the fight</td><td>Never</td></tr>
         </tbody>
       </table>
     </section>

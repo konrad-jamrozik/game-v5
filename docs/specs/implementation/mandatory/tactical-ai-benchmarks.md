@@ -37,6 +37,8 @@ A Tactical AI benchmark shows one thing and leaves out whatever else could go wr
 
 ## Benchmark expectations
 
+A benchmark passes when each of its Benchmark expectations holds in the stated number of its fights, and when these fights show no more Nonsense than is allowed. Otherwise it fails. This pass condition must be shown in full, with its numbers, wherever the benchmark is explained, and each Benchmark expectation must say exactly what is checked.
+
 Who wins a small fight may be luck, so a Benchmark expectation says first of all what must be done in it. E.g., a Combatant comes in by the back Door while the opponent is still in the fight, and another keeps shooting at that opponent meanwhile.
 
 Where chance has no say, it must hold in every fight. Where a good side may be unlucky, it must hold in a stated share of the fights, which is what the Game designer would accept of a good side and never what the present Tactical AI happens to reach.
@@ -63,7 +65,7 @@ No Tactical AI can flank where the fire is over before anybody could have gone r
 
 ![Every Tactical AI benchmark seen from above, by Benchmark tier](../../../images/tactical-ai-benchmarks.svg)
 
-Each benchmark is drawn from above, with the Agents in blue and the Enemies in orange. The lines show where each Combatant moved, from its open circle, and whom it shot at. A page to be opened in a browser, [Tactical AI benchmarks in pictures](../../../tactical-ai-benchmarks.html), also explains each benchmark, lists its Benchmark expectations and the limits of Nonsense, and draws the Normal maps.
+Each benchmark is drawn from above, with the Agents in blue and the Enemies in orange. The lines show the move paths of the Combatants, each from an open circle, and their shots. A page to be opened in a browser, [Tactical AI benchmarks in pictures](../../../tactical-ai-benchmarks.html), also explains each benchmark, states when it passes, lists the limits of Nonsense, and draws the Normal maps.
 
 - **An example:** each drawing shows one fight, and the same benchmark plays out differently on another seed. A drawing does not tell whether the Tactical AI passes the benchmark.
 - **Generated:** `npm run ai:benchmark:draw` in the [Implementation repo](implementation-placement.md#glossary) writes the picture and the page from the benchmarks themselves, and neither must be edited by hand.

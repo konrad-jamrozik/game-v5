@@ -50,7 +50,7 @@ In every document and in chat, introduce every example with "e.g.", as defined i
 
 ## Terminology
 
-Be extremely precise about terminology and never use synonyms, as [Terminology Conventions](docs/specs/governance/conventions/terminology-conventions.md#canonical-terminology) defines. In every document, in the game's text, e.g. a heading, label, or Compendium section, and in chat, name a concept of the game only by the term that a specification Glossary defines for it, and never by a Prohibited synonym. Never coin a phrase that sounds like a term of the game, e.g. "Agent strength" when no Glossary defines it. When a new term is needed, check that no defined term already names the concept, so that the new one is not a synonym, and add it to the Glossary of the specification that owns the concept before using it.
+Be extremely precise about terminology and never use synonyms, as [Terminology Conventions](docs/specs/governance/conventions/terminology-conventions.md#canonical-terminology) defines. In every document, in the game's text, e.g. a heading, label, or Compendium section, and in chat, name a concept of the game only by the term that a specification Glossary defines for it, and never by a Prohibited synonym. Never coin a phrase that sounds like a term of the game, e.g. "Agent strength" when no Glossary defines it. Refer to a person of the game, e.g. an Agent, an Enemy, or a Combatant, as they/them/their and "who", never as "it" or "its". When a new term is needed, check that no defined term already names the concept, so that the new one is not a synonym, and add it to the Glossary of the specification that owns the concept before using it.
 
 ## Reply markers
 
