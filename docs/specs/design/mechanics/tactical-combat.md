@@ -293,7 +293,7 @@ In a Turn-based Tactical combat the sides act by turns, the Agents' side first. 
 
 Every Combatant has the same time in each Side turn, so that none does twice as much as another. What it does takes as long as in a Simultaneous Tactical combat, so a Combatant of high `speed` goes farther, since each of its Steps takes less, and one that the strain of the fight slows goes less far. Only shots differ. A Volley takes its Shot cost, which stands for the Raise, the whole Aim, and the Recover together, so that a narrower Spread is simply dearer and nobody has to watch it narrow. Each Volley is aimed anew, and to raise or lower the weapon takes nothing by itself.
 
-A Combatant keeps its Time left until its side acts again, for Reaction shots alone. Meanwhile it rests or wears on as in any other time, e.g. it gets its breath back.
+A Combatant keeps its Time left until its side acts again, for Reaction shots alone. A Side turn of each side together stand for one span of time, so a Combatant rests and wears on only in those of its own side, e.g. the fire that presses on it still does so when its side acts.
 
 ## Reaction shots
 
@@ -425,7 +425,7 @@ How an Explosive gets to where it bursts is its `delivery`, and each of the thre
 
 Nobody throws exactly, so a thrown Explosive has a Throw scatter: the farther it is thrown, the farther off it may come down, and the higher the `throwing_accuracy` of the Combatant, the nearer it stays.
 
-Once released, an Explosive is under way: it flies, its fuse burns, and nothing moves it, stops it, or sets it off sooner, whatever becomes of the Combatant that sent it. In a Side turn it bursts before anybody does anything else, so that nobody runs away from it.
+Once released, an Explosive is under way: it flies, its fuse burns, and nothing moves it, stops it, or sets it off sooner, whatever becomes of the Combatant that sent it. In a Side turn a Combatant makes at most one Release, and the Explosive bursts before anybody does anything else, so that nobody runs away from it.
 
 ## Blast
 
