@@ -63,9 +63,9 @@ No Tactical AI can flank where the fire is over before anybody could have gone r
 
 ![Every Tactical AI benchmark seen from above, by Benchmark tier](../../../images/tactical-ai-benchmarks.svg)
 
-Each benchmark is seen from above, with the Agents in blue, the Enemies in orange, their shots, and the ways that they went from the open circles. [Tactical AI benchmarks in pictures](../../../tactical-ai-benchmarks.html), a page to be opened in a browser, draws them larger and beside the Normal maps, and tells what each shows, its Benchmark expectations, and the limit of every kind of Nonsense.
+Each benchmark is drawn from above, with the Agents in blue and the Enemies in orange. The lines show where each Combatant moved, from its open circle, and whom it shot at. A page to be opened in a browser, [Tactical AI benchmarks in pictures](../../../tactical-ai-benchmarks.html), also explains each benchmark, lists its Benchmark expectations and the limits of Nonsense, and draws the Normal maps.
 
-- **An example:** the ways are those of one fight, so they show what a benchmark is about, and not whether the Tactical AI passes it.
+- **An example:** each drawing shows one fight, and the same benchmark plays out differently on another seed. A drawing does not tell whether the Tactical AI passes the benchmark.
 - **Generated:** `npm run ai:benchmark:draw` in the [Implementation repo](implementation-placement.md#glossary) writes the picture and the page from the benchmarks themselves, and neither must be edited by hand.
 - **When:** both must be generated again in the change that adds or changes a benchmark, a Normal map, or a limit of Nonsense.
 

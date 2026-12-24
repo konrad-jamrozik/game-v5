@@ -138,20 +138,26 @@
   <body>
     <h1>Tactical AI benchmarks in pictures</h1>
     <p>
-      The Tactical AI of a Tactical combat is judged by these fights, always in this order. Each Benchmark
-      tier needs what the one before it asks for, so a run stops after the first that is not passed whole, and
-      the Normal maps come last.
-      <a href="specs/implementation/mandatory/tactical-ai-benchmarks.md">Tactical AI Benchmarks</a> says how a
-      run is made, and what to do once the Tactical AI does something wrong that none of these fights shows.
+      These fights judge the Tactical AI of a Tactical combat, from the simplest to the hardest. A Benchmark
+      run goes through them in this order and stops after the first Benchmark tier in which something fails.
+      The Normal maps come last.
+      <a href="specs/implementation/mandatory/tactical-ai-benchmarks.md">Tactical AI Benchmarks</a> describes
+      how to make a Benchmark run, and what to do when the Tactical AI makes a mistake that none of these
+      fights shows.
     </p>
     <p>
-      Each fight is seen from above and turned so that the Agents come from the left. The ways are those of
-      one
+      Each drawing shows one
       Turn-based
-      fight on seed
-      1, as an example of what the benchmark is about: they do not say whether it is passed. Point
-      at a Combatant to read what it did. The same fight can be watched in the
-      <a href="https://konrad-jamrozik.github.io/game-v5-impl-web/?tactics-simulator">Tactics simulator</a>.
+      fight from above, with the Agents starting on the left. The lines show where each Combatant moved and
+      whom it shot at. Point at a Combatant to read what it did.
+    </p>
+    <p>
+      A drawing is only an example. The same benchmark plays out differently on another seed, and a drawing
+      does not tell whether the Tactical AI passes the benchmark. To watch the fight that is drawn, open the
+      benchmark in the
+      <a href="https://konrad-jamrozik.github.io/game-v5-impl-web/?tactics-simulator">Tactics simulator</a>
+      in the same Combat mode, with seed
+      1.
     </p>
     <div class="key">
       <span>
@@ -161,7 +167,7 @@
             <circle class="start" cx="3" cy="6" r="2.8" />
             <circle class="end" cx="21" cy="6" r="4" />
           </g></svg
-        >Agent and its way
+        >Agent, from start to end
       </span>
       <span>
         <svg viewBox="0 0 26 12">
@@ -170,7 +176,7 @@
             <circle class="start" cx="3" cy="6" r="2.8" />
             <rect class="end" x="17" y="2" width="8" height="8" />
           </g></svg
-        >Enemy and its way
+        >Enemy, from start to end
       </span>
       <span>
         <svg viewBox="0 0 26 12">
@@ -309,7 +315,7 @@
 <ul>
 <li>Nobody makes more than 2 Steps or changes its body more than 3 times, in every fight</li>
 </ul>
-<details><summary>More Nonsense passes here than elsewhere</summary>
+<details><summary>More Nonsense is allowed here than elsewhere</summary>
 <ul>
 <li>A side that is no weaker than the other neither shoots nor goes anywhere for 5 Combat rounds: at most 40 times in 20 fights</li>
 <li>Takes no part in the fight: at most 80 times in 20 fights</li>
@@ -384,7 +390,7 @@
 <li>At most 1 Agent is out, in at least 90% of the fights</li>
 <li>No Agent is out, in at least 40% of the fights</li>
 </ul>
-<details><summary>More Nonsense passes here than elsewhere</summary>
+<details><summary>More Nonsense is allowed here than elsewhere</summary>
 <ul>
 <li>A side that is no weaker than the other neither shoots nor goes anywhere for 5 Combat rounds: at most 20 times in 20 fights</li>
 </ul>
@@ -616,7 +622,7 @@
 <li>Every Enemy is out within 24 Combat rounds, in at least 80% of the fights</li>
 <li>At most 8 Agents are out, in at least 80% of the fights</li>
 </ul>
-<details><summary>More Nonsense passes here than elsewhere</summary>
+<details><summary>More Nonsense is allowed here than elsewhere</summary>
 <ul>
 <li>Hits one of its own side: at most 6 times in 20 fights</li>
 <li>Falls on its way in plain sight of an opponent that its side knew of, before it has shot: at most 6 times in 20 fights</li>
@@ -661,7 +667,7 @@
 <ul>
 <li>The fight is decided within 24 Combat rounds, in at least 70% of the fights</li>
 </ul>
-<details><summary>More Nonsense passes here than elsewhere</summary>
+<details><summary>More Nonsense is allowed here than elsewhere</summary>
 <ul>
 <li>Hits one of its own side: at most 6 times in 20 fights</li>
 <li>Falls on its way in plain sight of an opponent that its side knew of, before it has shot: at most 6 times in 20 fights</li>
@@ -704,7 +710,7 @@
 <ul>
 <li>The fight is over within 40 Combat rounds, in at least 70% of the fights</li>
 </ul>
-<details><summary>More Nonsense passes here than elsewhere</summary>
+<details><summary>More Nonsense is allowed here than elsewhere</summary>
 <ul>
 <li>Hits one of its own side: at most 6 times in 20 fights</li>
 <li>Falls on its way in plain sight of an opponent that its side knew of, before it has shot: at most 6 times in 20 fights</li>
@@ -747,7 +753,7 @@
 <ul>
 <li>The fight is over within 40 Combat rounds, in at least 70% of the fights</li>
 </ul>
-<details><summary>More Nonsense passes here than elsewhere</summary>
+<details><summary>More Nonsense is allowed here than elsewhere</summary>
 <ul>
 <li>Hits one of its own side: at most 6 times in 20 fights</li>
 <li>Falls on its way in plain sight of an opponent that its side knew of, before it has shot: at most 6 times in 20 fights</li>
@@ -763,28 +769,28 @@
     <section id="nonsense">
       <h2>Nonsense</h2>
       <p>
-        Every one of these fights is also searched for what no fight can call for. A run is not passed where
-        there is more:
+        Some behaviour is wrong in every fight. A Benchmark run looks for it in all the fights above, and
+        fails when it finds more than this table allows.
       </p>
       <table>
         <thead>
           <tr>
             <th>What a Combatant or a side does</th>
-            <th>How much passes</th>
+            <th>Allowed</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>Kneels, stands up, or leans to and fro on one Tile without anything coming of it</td><td>Nothing</td></tr>
-<tr><td>Goes to and fro between the same Tiles, or out and back Phase after Phase, without anything coming of it</td><td>Nothing</td></tr>
-<tr><td>Goes a long way within 3 Combat rounds and ends about where it was, without having shot</td><td>Nothing</td></tr>
+          <tr><td>Kneels, stands up, or leans to and fro on one Tile without anything coming of it</td><td>Never</td></tr>
+<tr><td>Goes to and fro between the same Tiles, or out and back Phase after Phase, without anything coming of it</td><td>Never</td></tr>
+<tr><td>Goes a long way within 3 Combat rounds and ends about where it was, without having shot</td><td>Never</td></tr>
 <tr><td>Falls on its way in plain sight of an opponent that its side knew of, before it has shot</td><td>At most 2 times in 20 fights</td></tr>
 <tr><td>Stops in plain sight of a known opponent with cover a few Steps away</td><td>At most 10% of the ends of a Phase</td></tr>
 <tr><td>Turns its back on a known opponent that sees it</td><td>At most 5% of the ends of a Phase</td></tr>
 <tr><td>Stands right beside another of its side</td><td>At most 20% of the ends of a Phase</td></tr>
-<tr><td>A side that is no weaker than the other neither shoots nor goes anywhere for 5 Combat rounds</td><td>Nothing</td></tr>
-<tr><td>Takes no part in the fight</td><td>Nothing</td></tr>
+<tr><td>A side that is no weaker than the other neither shoots nor goes anywhere for 5 Combat rounds</td><td>Never</td></tr>
+<tr><td>Takes no part in the fight</td><td>Never</td></tr>
 <tr><td>Hits one of its own side</td><td>At most 2 times in 20 fights</td></tr>
-<tr><td>Shoots at somebody who is out of the fight already</td><td>Nothing</td></tr>
+<tr><td>Shoots at somebody who is out of the fight already</td><td>Never</td></tr>
         </tbody>
       </table>
     </section>
