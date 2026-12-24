@@ -12,7 +12,7 @@
 
 A [Tactical combat](tactical-combat.md#combat-map) has more Combatants than anybody cares to tell what to do, and where both sides act at the same time nobody could. The Tactical AI does, for both sides and by the same rules. Whoever plays the Tactical combat steers by the Stance of a Combatant, and overrides the Tactical AI where they give a Tactical order.
 
-Combatants that each decide alone do not fight as one, so each side has a Tactician, which does the thinking: it finds the places worth having and the ways there that the opponents do not watch, plays several Plans ahead before anybody moves, and gives each Combatant its Job in the best one. In a [Side turn](#side-turns) the opponents stay where they are, so there each Combatant decides by what those before it have really brought about.
+Combatants that each decide alone do not fight as one, so each side has a Tactician, which does the thinking: it finds the places worth having and the ways there that the opponents do not watch, plays several Plans ahead before anybody moves, and gives each Combatant its Job in the best one. In a [Phase](#phases) the opponents stay where they are, so there each Combatant decides by what those before it have really brought about.
 
 The Tactical AI chooses only among what [Tactical Combat](tactical-combat.md) lets a Combatant do, and decides only by what its side knows of the other. It takes time to react, so it can be surprised.
 
@@ -127,7 +127,7 @@ One Fire team goes toward the Search Tile and each of the others toward a [Goal 
 
 ## Explosive tokens
 
-A side that sends all its Explosives at once has none left when they would count, so the Tactician spreads them over the fight by Explosive tokens, of which a large side holds more. A Tactical order given by hand neither needs nor spends one.
+A side that sends all its Explosives at once has none left when they would count, so the Tactician spreads them over the fight by Explosive tokens, of which a large side holds more. A Tactical order given by hand neither needs nor spends one. In a [Turn-based](tactical-combat.md#play) Tactical combat there are none: each Combatant judges by itself whether an Explosive is worth sending, at most one in each [Phase](combat.md#combat-rounds-and-results).
 
 # Plans
 
@@ -231,21 +231,21 @@ How a Combatant goes says how much it expects on the way. A side that searches d
 
 One of the others of its side may come into the line of a shot after it was settled on, e.g. between two Fires of a [Burst](tactical-combat.md#shots). So the shot is weighed once more as it is made, and where it would endanger its own side for too little, it is a Held Fire. A shot ordered by hand is made all the same.
 
-# Side turns
+# Phases
 
-A Plan foresees what may happen while everybody moves. In a [Side turn](tactical-combat.md#play) only one side moves, and what a Tactical order comes to is known before the next one is given. So no Forecast is made there, nobody waits by a Timing, and nobody is slow to answer. The Tactical AI gives one Tactical order at a time, to whichever Combatant is best placed for it, sees what it came to, and thinks again. When nobody has anything left that is worth doing, it ends the Side turn.
+A Plan foresees what may happen while everybody moves. In a [Phase](combat.md#combat-rounds-and-results) only one side moves, and what a Tactical order comes to is known before the next one is given. So no Forecast is made there, nobody waits by a Timing, and nobody is slow to answer. The Tactical AI gives one Tactical order at a time, to whichever Combatant is best placed for it, sees what it came to, and thinks again. When nobody has anything left that is worth doing, it ends the Phase.
 
 For one Combatant it weighs every Tile that the [Time left](tactical-combat.md#play) allows, with every way to hold itself there, by what comes of being there:
 
-- **What it does to the opponents:** what its shots from there are worth, or a Strike or an Explosive from where it stands, the more the nearer they bring an opponent to its fall.
+- **What it does to the opponents:** what its shots from there are worth, or a Strike or an Explosive from where it stands, the more the nearer they bring an opponent to its fall. No side holds its Explosives back as a whole.
 - **What the way there costs:** the [Reaction shots](tactical-combat.md#shots) that it draws. Who watches which ground, and who has enough Time left to answer, is known, so a Combatant goes round the ground that is watched, and crosses it once those who watch it have spent their time.
-- **What becomes of it afterwards:** what the opponents could do to it in their next Side turn. So a Combatant keeps enough of its time to step back behind its cover once it has shot.
+- **What becomes of it afterwards:** what the opponents could do to it in their next Phase. So a Combatant keeps enough of its time to step back behind its cover once it has shot.
 - **What it can do next:** how near it has come to a place from which it fights well, e.g. one on a side on which the cover of an opponent does not shelter that one, and how well it is spread out from the others of its side.
 - **What it keeps:** enough Time left for a Reaction shot.
 
 Those who can fight from where they stand go first, and those who have to go somewhere follow, the nearest to the opponents first. So whoever goes knows who still stands and who can still answer, and no shot waits to be shown until somebody has gone a long way.
 
-A Fire team with nobody to fight goes to its Goal Tile. A side grows bolder with each Side turn in which nobody is harmed, since two sides that watch the same ground would otherwise wait for each other for good.
+A Fire team with nobody to fight goes to its Goal Tile. A side grows bolder with each Phase in which nobody is harmed, since two sides that watch the same ground would otherwise wait for each other for good.
 
 # Retreat of the Agents' side
 
@@ -259,7 +259,7 @@ It is weak against whoever stays unseen. It believes what its side last saw or h
 
 Each Fire team thinks for itself, so two of them seldom strike at the same moment, one that has gone far round has little help when it meets many opponents, and no Plan counts on an Explosive. A Forecast is rough besides: a shot that it counts on may turn out to be hidden, e.g. by one of its own side.
 
-In a Side turn it is stronger, since it has the time to weigh every Tile and need not guess. A Combatant steps out, shoots, and is back behind its cover in one Side turn, and its way leads past the opponents that can still answer. What it lacks there is a common purpose: each Combatant does what is best for itself as things stand, so none goes ahead to draw the Reaction shots away from the others, and none opens the cover of an opponent so that the next one has a shot.
+In a Phase it is stronger, since it has the time to weigh every Tile and need not guess. A Combatant steps out, shoots, and is back behind its cover in one Phase, and its way leads past the opponents that can still answer. What it lacks there is a common purpose: each Combatant does what is best for itself as things stand, so none goes ahead to draw the Reaction shots away from the others, and none opens the cover of an opponent so that the next one has a shot.
 
 # TacticalAiParameters
 
@@ -290,7 +290,7 @@ How fast a Combatant answers, and what it makes of a shot, a [Blow](tactical-com
 
 ## Values of a Plan
 
-What the Tactician of a side foresees, risks, and waits for. In a Side turn only those of the Fire teams, of their Goal Tiles, and of an opponent out of sight count.
+What the Tactician of a side foresees, risks, and waits for. In a Phase only those of the Fire teams, of their Goal Tiles, and of an opponent out of sight count.
 
 | Property | Meaning |
 | --- | --- |

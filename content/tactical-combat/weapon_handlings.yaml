@@ -11,7 +11,7 @@ kick: 1 # what each Fire widens the Spread by
 tracking: 6 # a target that crosses the view at this many degrees a Time Unit halves the pace of the Aim
 range: 12 # the distance, in Tiles, within which the Tactical AI brings the Weapon to bear
 shot_types: [hip_shot, snap_shot, aimed_shot]
-shot_costs: [75, 125, 200] # in a Turn-based Tactical combat, what each of these Shot types costs of a Side turn, from raising the weapon to the next shot
+shot_costs: [75, 125, 200] # in a Turn-based Tactical combat, what each of these Shot types costs of a Phase, from raising the weapon to the next shot
 weight: 1 # in kilograms, with its magazines
 ---
 id: combat_pistol_handling
@@ -43,7 +43,7 @@ kick: 1
 tracking: 3 # and it follows a crossing target worse
 range: 22
 shot_types: [hip_shot, snap_shot, aimed_shot, burst]
-shot_costs: [125, 175, 300, 225] # an Aimed shot takes 60% of a Side turn
+shot_costs: [125, 175, 300, 225] # an Aimed shot takes 60% of a Phase
 weight: 4.5
 ---
 id: augmented_rifle_handling
@@ -125,7 +125,7 @@ kick: 3
 tracking: 1 # and nearly unable to follow a target that crosses the view
 range: 48 # as far as the best of eyes see, so each sniper shoots from as far off as its own do
 shot_types: [hip_shot, snap_shot, aimed_shot, scoped_shot]
-shot_costs: [175, 250, 375, 440] # a Scoped shot leaves just enough of a Side turn for a Stand up or a Kneel, and a Rotation by 180 degrees
+shot_costs: [175, 250, 375, 440] # a Scoped shot leaves just enough of a Phase for a Stand up or a Kneel, and a Rotation by 180 degrees
 weight: 7
 ---
 id: laser_pistol_handling

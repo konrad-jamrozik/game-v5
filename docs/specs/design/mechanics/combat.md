@@ -31,11 +31,12 @@ How a [Combat](domain-model.md#combat) is divided, and how it ends.
 | Detached Combat | A Combat fought on [Combatants](domain-model.md#combat) and values that [its caller supplies](#detached-combat), outside every [World state](../foundation/engine-contract.md#player-actions-and-turns), whose outputs are returned and applied to nothing. | Simulated Combat; test Combat |
 | Combat setup seed | One line of text from which a Detached Combat fights again exactly the Combat it was taken from: it holds both sides as they were when that Combat began, and everything else that decides how it goes. |  |
 | Combat start | The moment a Combat begins, before its first Combat round. At this moment it is settled which Combatants are able to fight, and a Combat in which one side has none ends here, after 0 Combat rounds. | Combat initialization |
-| Combat round | One pass of a Combat in which every [Combatant](domain-model.md#combat) able to fight attacks once, unless the Combat ends first. | Round, naming a pass of a Combat |
-| Agents' phase | The first part of a Combat round, in which each [Agent](domain-model.md#agency-and-agents) of the Agents' side takes one Combat turn, in the Phase order of its side. |  |
-| Enemies' phase | The second part of a Combat round, in which each [Enemy](domain-model.md#combat) of the Enemies' side takes one Combat turn, in the Phase order of its side. |  |
-| Phase order | The order in which the Combatants of one side take their Combat turns in one phase: from the highest to the lowest [effective skill](agents-spec.md#combatant-attributes). | Initiative, naming the order of Combat turns |
-| Combat turn | One Combatant's part in a phase: it attacks once if it is able to fight, and otherwise does nothing. | Turn, naming a Combatant's part in a phase |
+| Combat round | One pass of a fight, made of the Agents' phase and then the Enemies' phase. In a Combat every [Combatant](domain-model.md#combat) able to fight attacks once in it, unless the Combat ends first. | Round, naming a pass of a Combat |
+| Phase | The part of a Combat round in which the Combatants of one side act: the Agents' phase or the Enemies' phase. | Turn, naming a Phase; Side turn |
+| Agents' phase | The first Phase of a Combat round, that of the Agents' side. In a Combat each [Agent](domain-model.md#agency-and-agents) of it takes one Combat turn, in the Phase order of its side. |  |
+| Enemies' phase | The second Phase of a Combat round, that of the Enemies' side. In a Combat each [Enemy](domain-model.md#combat) of it takes one Combat turn, in the Phase order of its side. |  |
+| Phase order | The order in which the Combatants of one side take their Combat turns in one Phase: from the highest to the lowest [effective skill](agents-spec.md#combatant-attributes). | Initiative, naming the order of Combat turns |
+| Combat turn | One Combatant's part in a Phase of a Combat: it attacks once if it is able to fight, and otherwise does nothing. | Turn, naming a Combatant's part in a Phase |
 | Hit chance | The chance that one attack hits, shown to the player as a percentage. It is never 0% and never 100%, so that no attack is settled before it is made. |  |
 | Hit roll | The number that the Combat log holds for one attack beside its hit chance, which says how narrowly the attack hit or missed: it is less than the hit chance exactly when the attack hits. |  |
 | Selection weight | How strongly an attacker is drawn to one opponent able to fight; an attacker picks the opponent it attacks at random, in proportion to these weights. |  |

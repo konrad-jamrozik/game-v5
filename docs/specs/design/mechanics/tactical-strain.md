@@ -50,7 +50,7 @@ What a Combatant carries makes every exertion cost more. It carries its Weapon, 
 
 # Energy
 
-Running takes more than a Combatant gets back meanwhile, and going slowly takes less, so nobody runs all the time. Every [Step](tactical-combat.md#position-and-sight) takes Energy, the more the faster its [Step type](tactical-combat.md#position-and-sight), and so do a throw and a [Blow](tactical-combat.md#shots), each the more the greater the Relative Load. Energy comes back all the while, whatever the Combatant does. A high `endurance` gives a Combatant both more of it and a faster Energy recovery.
+Running takes more than a Combatant gets back meanwhile, and going slowly takes less, so nobody runs all the time. Every [Step](tactical-combat.md#position-and-sight) takes Energy, the more the faster its [Step type](tactical-combat.md#position-and-sight), and so do a throw and a [Blow](tactical-combat.md#shots), each the more the greater the Relative Load. Energy comes back all the while, whatever the Combatant does, and in a [Turn-based](tactical-combat.md#play) [Tactical combat](tactical-combat.md#combat-map) all at once when the [Phase](combat.md#combat-rounds-and-results) of its side ends. A high `endurance` gives a Combatant both more of it and a faster Energy recovery.
 
 A Combatant with too little Energy left for another [Sprint step](tactical-combat.md#position-and-sight) is [Winded](tactical-combat.md#state-of-a-combatant), until it has regained a good part of what it can have.
 
@@ -65,6 +65,8 @@ What a fight takes out of a Combatant does not come back before it ends. Its [ex
 Bullets that pass close keep a head down, whether they hit or not. Each shot of an opponent that passes near a Combatant adds to its Suppression, the more the closer it passes and the more harm it would do. So does each [Blast](tactical-combat.md#blasts) near it, of either side. A high `composure` makes all of that count for less. Suppression fades quickly once the fire stops.
 
 While it lasts, the shots of the Combatant stray farther and its Steps take longer. Much of it leaves the Combatant [Ducking](tactical-combat.md#state-of-a-combatant), until most of it has faded, so two who shoot at one opponent keep it down while a third goes round it. Few shots are enough for that, since going round an opponent pays only where others can keep it down meanwhile, and it recovers soon after they stop.
+
+In a Turn-based Tactical combat nobody would feel how Suppression fades, since the fire comes in one Phase and the Combatant acts in the next. So there it does one thing only: enough of it since the last Phase of its side leaves the Combatant Ducking, which [costs it its time](tactical-combat.md#held-back). When its side acts again, all its Suppression is gone.
 
 # Morale
 
@@ -117,7 +119,7 @@ How hard a fight is on those who fight it is content, so that it is tuned withou
 | `suppression_radius` | The distance, in [Tiles](tactical-combat.md#combat-map), at which a shot that passes adds no Suppression any more. It adds evenly less up to there. |
 | `blast_suppression` | The Suppression that a Blast adds to a Combatant at its [Blast point](tactical-combat.md#blasts). |
 | `blast_reach` | How far the Suppression of a Blast reaches, as a multiple of the `blast_radius` of its Explosive. Above 1 it reaches Combatants that the Blast does not harm. |
-| `suppression_fade` | The Suppression that a Combatant loses in each Time Unit. |
+| `suppression_fade` | The Suppression that a Combatant loses in each Time Unit. This property, the next two, and `ducking_end` count only in a [Simultaneous](tactical-combat.md#play) Tactical combat. |
 | `suppression_spread` | How much a Suppression of 100 adds to the [Spread factor](tactical-combat.md#state-of-a-combatant), which is 1 without any. Raise it, and fire that misses spoils the aim of an opponent more. |
 | `suppression_slowdown` | How much a Suppression of 100 adds to the [Step factor](tactical-combat.md#state-of-a-combatant), which is 1 without any. Raise it, and fire that misses slows an opponent more. |
 | `ducking_start` | The Suppression at which a Combatant starts Ducking, at most 100. |

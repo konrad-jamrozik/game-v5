@@ -65,7 +65,7 @@ Finished when Factions specifies the mechanic with its GDR values, the Implement
 - T3 thread: Turn-based vs real-time AI
 - T3 thread ID: `e507a598-b2c6-440c-add3-4ea6fde69552`
 
-Let a Combatant that is very good at fast shooting pay less for its shots in a Turn-based Tactical combat, e.g. a Shot cost 10% smaller, and perhaps raise its weapon or aim sooner. In a Side turn every Combatant has the same time, and today only its Steps take less when it is quick: a Shot cost depends on the Weapon and the Shot type alone. The Game designer postponed this because it was not clear whether there is an Attribute for it.
+Let a Combatant that is very good at fast shooting pay less for its shots in a Turn-based Tactical combat, e.g. a Shot cost 10% smaller, and perhaps raise its weapon or aim sooner. In a Phase every Combatant has the same time, and today only its Steps take less when it is quick: a Shot cost depends on the Weapon and the Shot type alone. The Game designer postponed this because it was not clear whether there is an Attribute for it.
 
 Open questions:
 
@@ -80,6 +80,6 @@ Finished when Tactical Combat says what makes a shot cheaper and the Implementat
 - T3 thread: Turn-based vs real-time AI
 - T3 thread ID: `e507a598-b2c6-440c-add3-4ea6fde69552`
 
-Tune the values of a Turn-based Tactical combat once the Game designer has played it on the Combat simulator V2. They were set so that its systems make sense together, and not so that a fight is balanced: how much harm a shot does, how fast Suppression fades, and how much Energy a Step takes are the same as in a Simultaneous one. The values to look at first are `side_turn_time` in `tactical_combat_parameters.yaml` and the `shot_costs` of each Weapon in `weapon_handlings.yaml`.
+Tune the values of a Turn-based Tactical combat once the Game designer has played it on the Combat simulator V2. They were set so that its systems make sense together, and not so that a fight is balanced: how much harm a shot does, how much Suppression it brings, and how much Energy a Step takes are the same as in a Simultaneous one. The values to look at first are `phase_time` in `tactical_combat_parameters.yaml` and the `shot_costs` of each Weapon in `weapon_handlings.yaml`.
 
 Finished when the Game designer is content with how a Turn-based Tactical combat plays, with the values in the game data.

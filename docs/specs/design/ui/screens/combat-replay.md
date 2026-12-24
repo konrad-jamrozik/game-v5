@@ -123,7 +123,7 @@ The Combat report of the same Combat is one step away, so that the Player can re
 The Player sets the pace: one attack at a time to study a Combat, or all of it at a chosen pace to see how it went. These ways of playing stand side by side:
 
 - **At a pace:** a few fixed paces, from slow to very fast, play the Combat to its end. A pace always plays the same way, whatever the Options are, and leaves them as they are, so that the Options keep what the Player set for the steps.
-- **Step by step:** one attack, one phase, one [Combat round](../../mechanics/combat.md#combat-rounds-and-results), or the whole Combat is played at a time, as the Options say. A step can be played again as often as needed, and attacks can be gone back over one by one.
+- **Step by step:** one attack, one [Phase](../../mechanics/combat.md#combat-rounds-and-results), one [Combat round](../../mechanics/combat.md#combat-rounds-and-results), or the whole Combat is played at a time, as the Options say. A step can be played again as often as needed, and attacks can be gone back over one by one.
 - **From any attack:** the Player picks an attack by a slider or in the [Combat log](../../mechanics/combat.md#combat-rounds-and-results). The Combat is then shown as it stood right before that attack, and the attack is played, so that the Player sees the shot and not only its result.
 
 ## Options
@@ -131,7 +131,7 @@ The Player sets the pace: one attack at a time to study a Combat, or all of it a
 The Options say how the steps play, e.g. how long one attack takes. They are set once and then left alone, so they stay hidden until asked for, and whether they are shown stays as the Player last left it. Each is named by one or two words and explained nowhere on the screen, so that all of them take little room. They also say how attacks follow one another and what is drawn around them:
 
 - **Overlap:** the next attack starts without waiting for the last one to finish.
-- **Instant:** all attacks of a phase play at the same time, and several hits on one defender show their damage outcomes as one sum.
+- **Instant:** all attacks of a Phase play at the same time, and several hits on one defender show their damage outcomes as one sum.
 - **Aim lines:** they show who attacks whom, and can be turned off because in a Combat of many Combatants they hide the shots. Whoever picks an attack looks for who attacked whom, so that attack has its line even with the Aim lines off.
 - **Attacker mark:** each attack begins with the ring around its attacker. With it off, an attack does not wait for the ring either. It holds for every way of playing, and no pace changes it, since it is a matter of taste rather than of pace, and it too stays as the Player last left it.
 
