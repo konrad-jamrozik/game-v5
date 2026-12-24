@@ -58,3 +58,28 @@ Open questions for the specification:
 - How it interacts with the Basic Autopilot AI, which already farms Won rungs to lower Panic, and with Operation level spacing, which already keeps level 5 operations 20 Turns apart.
 
 Finished when Factions specifies the mechanic with its GDR values, the Implementation follows it, and an Autopilot Lab run shows whether existential defeats near Turn 150 fall.
+
+# Let a quick shooter pay a smaller Shot cost
+
+- Added: 2026-12-23 18:54 PST
+- T3 thread: Turn-based vs real-time AI
+- T3 thread ID: `e507a598-b2c6-440c-add3-4ea6fde69552`
+
+Let a Combatant that is very good at fast shooting pay less for its shots in a Turn-based Tactical combat, e.g. a Shot cost 10% smaller, and perhaps raise its weapon or aim sooner. In a Side turn every Combatant has the same time, and today only its Steps take less when it is quick: a Shot cost depends on the Weapon and the Shot type alone. The Game designer postponed this because it was not clear whether there is an Attribute for it.
+
+Open questions:
+
+- Which Attribute makes a shot cheaper. E.g., `shooting_accuracy` already narrows the Spread and `reflexes` already decides who makes a Reaction shot, so either would count twice, and a new Attribute would be the thirteenth.
+- Whether the whole Shot cost shrinks, or only a part of it that stands for raising the weapon or for the Aim. The game data holds only the whole.
+
+Finished when Tactical Combat says what makes a shot cheaper and the Implementation follows it.
+
+# Tune the Turn-based Tactical combat
+
+- Added: 2026-12-23 18:54 PST
+- T3 thread: Turn-based vs real-time AI
+- T3 thread ID: `e507a598-b2c6-440c-add3-4ea6fde69552`
+
+Tune the values of a Turn-based Tactical combat once the Game designer has played it on the Combat simulator V2. They were set so that its systems make sense together, and not so that a fight is balanced: how much harm a shot does, how fast Suppression fades, and how much Energy a Step takes are the same as in a Simultaneous one. The values to look at first are `side_turn_time` in `tactical_combat_parameters.yaml` and the `shot_costs` of each Weapon in `weapon_handlings.yaml`.
+
+Finished when the Game designer is content with how a Turn-based Tactical combat plays, with the values in the game data.

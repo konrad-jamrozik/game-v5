@@ -12,7 +12,7 @@
 
 In a [Combat](domain-model.md#combat), where a Combatant stands means nothing: every Combatant can attack every opponent. A Tactical combat gives the clash a place, a Combat map, where the ground decides whom a Combatant can reach, what it sees, and what shields it.
 
-A Combat map is a grid of square Tiles, and everything that shapes the ground is a Piece, which stands on the Edge between two Tiles, as a Wall does, or on a Tile, as Sandbags do. On it both sides act at the same time. Everything a Combatant does is a Tactical action that takes time, so that whoever is ready first shoots first. A shot is a straight line that strays while the weapon is unsettled and hits the first thing in its way, and the Blast of an Explosive harms whom no shot reaches. Neither side sees everything: each knows of its opponents only what its Combatants have come to notice.
+A Combat map is a grid of square Tiles, and everything that shapes the ground is a Piece, which stands on the Edge between two Tiles, as a Wall does, or on a Tile, as Sandbags do. Everything a Combatant does is a Tactical action that takes time, and the two sides act at the same time or by turns, as the Combat mode says. A shot is a straight line that strays while the weapon is unsettled and hits the first thing in its way, and the Blast of an Explosive harms whom no shot reaches. Neither side sees everything: each knows of its opponents only what its Combatants have come to notice.
 
 Tactical combat stands beside Combat, and decides no [Mission](domain-model.md#leads-investigations-mission-sites-and-missions). A hit means the same in both, but its Combatants are its own, each with twelve [Attributes](attributes.md) in place of one skill. It is being built in a tool of the Game designer.
 
@@ -56,6 +56,11 @@ How a Tactical combat goes from its start, as its time passes.
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
 | Placement | The opening part of a Tactical combat, before its time starts, in which the Combatants of each side are put on Tiles of the Starting area of their side. | Deployment, naming Placement |
+| Combat mode | How the two sides of a Tactical combat share its time: Simultaneous or Turn-based. | Game mode, naming a Combat mode |
+| Simultaneous | The Combat mode in which both sides act at the same time. | Real-time |
+| Turn-based | The Combat mode in which only one side acts at a time, each in its Side turns. |  |
+| Side turn | The part of a Turn-based Tactical combat in which the Combatants of one side act, until that side ends it. | Turn, naming a Side turn; phase, naming a Side turn; round, naming a Side turn |
+| Time left | What a Combatant has not yet spent of the time that the last Side turn of its side gave it. | Action points; remaining Time Units |
 | Time Unit | Ten Ticks: the unit in which a time of a Tactical combat is shown where whole Time Units tell enough; its abbreviation is TU. | Action point; AP |
 | Tick | The unit in which the time of a Tactical combat is counted, and its smallest span. | Frame; turn, naming a Tick |
 | Tactical action | One thing a Combatant does in a Tactical combat, which takes time, e.g. a Step. |  |
@@ -122,6 +127,8 @@ The weapon a shot is made with, the ways it is made, its parts, and where it goe
 | Burst | The Shot type with a short Aim and a few shots in a row. | Burst fire; salvo |
 | Full auto | The Shot type with a short Aim and many shots in a row. | Automatic fire; spray |
 | Volley | One Aim of a Shot type and the Fires and the Recover that follow it. | Fire sequence; string of fire |
+| Shot cost | What a Combatant spends of its Time left on one Volley of a Shot type. | Shot price |
+| Reaction shot | The Volley with which a Combatant answers what an opponent does in the Side turn of that opponent. | Reaction fire; overwatch shot; opportunity fire; interrupt |
 | Raise | The Tactical action by which a Combatant brings its lowered weapon up, as an Aim and a Cautious step need it. | Presentation; mount; ready position, naming a raised or a lowered weapon |
 | Aim | The Tactical action by which a Combatant settles its raised weapon on the Combatant it is to hit, which narrows the Spread, and which a Fire follows. | Sight picture; sight alignment |
 | Fire | The Tactical action in which a shot is made: the shot leaves the weapon and hits the first thing in its way. | Shot break; discharge |
@@ -248,7 +255,7 @@ E.g., on a Combat map 3 Tiles wide and 2 high, with `edge_pieces` in which `W` s
 
 # Course of a Tactical combat
 
-A Tactical combat runs by itself: once it has begun, its time passes, each Combatant carries out the Tactical order it has, and nothing waits for a decision. Whoever plays it steers it from outside, by Tactical inputs, so that the same rules serve a hand that plays it and a replay. After Placement, a Tactical input gives a Combatant a Tactical order or takes away the one it has, or it starts or cancels the retreat of the Agents' side.
+A Tactical combat runs by itself: once it has begun, its time passes, each Combatant carries out the Tactical order it has, and nothing waits for a decision but a Side turn that is played by hand. Whoever plays it steers it from outside, by Tactical inputs, so that the same rules serve a hand that plays it and a replay. After Placement, a Tactical input gives a Combatant a Tactical order or takes away the one it has, starts or cancels the retreat of the Agents' side, or ends a Side turn.
 
 Each Tactical combat passes once through Placement, then the fight, then [its end](#end-of-a-tactical-combat). Whoever plays it sees all of it, while each side of it acts only on [what it knows](#contacts). Whoever starts it may supply a Combat map and numbers of their own in place of the content, so that a value is tried before it becomes content.
 
@@ -272,9 +279,31 @@ Whoever plays may then rearrange the Combatants of both sides within their Start
 
 # Time
 
-Both sides act at once, so time is cut into spans too short for either side to gain by going first. These are the Ticks, which are counted from the start of the fight. Every duration is a whole number of them, and a Time Unit, which is ten, only makes a time easier to read.
+The time of a Tactical combat is counted in Ticks from the start of the fight. Every duration is a whole number of them, and a Time Unit, which is ten, only makes a time easier to read.
 
-Within a Tick, too, nobody goes first. Whatever starts in a Tick starts by the state the Tick found, and everything that takes effect in a Tick takes effect together. E.g., two Combatants whose Fires fall in one Tick both make their shot, though each shot leaves the other shooter dead.
+Whoever starts a Tactical combat chooses its Combat mode. The ground, the shots, the Blasts, and what wears on a Combatant are the same in both, and only who acts when differs. A Simultaneous one is a rush, in which nobody stops to think. A Turn-based one gives whoever plays a side, and the [Tactical AI](tactical-ai.md) as well, the time to think of all its Combatants together, against opponents that stay where they are meanwhile.
+
+## Both sides at once
+
+In a Simultaneous Tactical combat time is cut into spans too short for either side to gain by going first. Within such a Tick, too, nobody goes first. Whatever starts in a Tick starts by the state the Tick found, and everything that takes effect in a Tick takes effect together. E.g., two Combatants whose Fires fall in one Tick both make their shot, though each shot leaves the other shooter dead.
+
+## Side turns
+
+In a Turn-based Tactical combat the sides act by turns, the Agents' side first. One Tactical order after another is carried out whole, by the state in which those before it left the fight, so a side also chooses which of its Combatants goes first. E.g., the second of two that shoot at one opponent knows whether the first has brought it down.
+
+Every Combatant has the same time in each Side turn, so that none does twice as much as another. What it does takes as long as in a Simultaneous Tactical combat, so a Combatant of high `speed` goes farther, since each of its Steps takes less, and one that the strain of the fight slows goes less far. Only shots differ. A Volley takes its Shot cost, which stands for the Raise, the whole Aim, and the Recover together, so that a narrower Spread is simply dearer and nobody has to watch it narrow. Each Volley is aimed anew, and to raise or lower the weapon takes nothing by itself.
+
+A Combatant keeps its Time left until its side acts again, for Reaction shots alone. Meanwhile it rests or wears on as in any other time, e.g. it gets its breath back.
+
+## Reaction shots
+
+If nobody could answer in the Side turn of the other side, whoever acts could walk past every weapon. So after each Tactical action by which a Combatant shows itself or threatens, e.g. a Step or a Volley, an opponent that sees it may answer with a Reaction shot, at the Shot cost of that Volley. It comes to that the sooner, the more Time left the opponent has and the higher its `reflexes` are, against the Time left and the `reflexes` of the Combatant itself. So those who go first in a Side turn pass more safely than those who have spent most of their time, and holding time back is a choice against using it.
+
+One that looks away, is Ducking, or is Unnerved makes none, so a side gets past its opponents by coming from where they do not look, or by keeping their heads down. Nobody answers a Reaction shot.
+
+## What is shown of a Side turn
+
+A side of a hundred Combatants that went one after another would take minutes to watch. So whatever does not depend on each other is shown at the same time, e.g. two Combatants that walk through different rooms, and only what depends on something else waits until that has been shown. What is shown never contradicts the order in which it came about, e.g. an opponent that the second of two shooters brings down is not seen to fall before the shot of the first, however far the first had to go for it.
 
 # Tactical actions
 
@@ -396,7 +425,7 @@ How an Explosive gets to where it bursts is its `delivery`, and each of the thre
 
 Nobody throws exactly, so a thrown Explosive has a Throw scatter: the farther it is thrown, the farther off it may come down, and the higher the `throwing_accuracy` of the Combatant, the nearer it stays.
 
-Once released, an Explosive is under way: it flies, its fuse burns, and nothing moves it, stops it, or sets it off sooner, whatever becomes of the Combatant that sent it.
+Once released, an Explosive is under way: it flies, its fuse burns, and nothing moves it, stops it, or sets it off sooner, whatever becomes of the Combatant that sent it. In a Side turn it bursts before anybody does anything else, so that nobody runs away from it.
 
 ## Blast
 
@@ -452,6 +481,7 @@ How a Weapon handles in a Tactical combat is content of its own, apart from what
 | `tracking` | How well the Weapon follows a target that crosses the view: how fast, in degrees for each Time Unit, the target crosses when an Aim narrows the Spread at half its pace. Raise it, and the Weapon follows faster targets. |
 | `range` | The distance, in Tiles, within which the [Tactical AI](tactical-ai.md) brings the Weapon to bear. It limits no shot. |
 | `shot_types` | The Shot types the Weapon offers: a list of at least one of `hip_shot`, `snap_shot`, `aimed_shot`, `scoped_shot`, `burst`, and `full_auto`. |
+| `shot_costs` | Optional: the Shot cost of a Volley of each of the `shot_types`, in their order. Raise one, and fewer such Volleys fit into a Side turn. Without it, a Volley costs what its Aim, its Fires, and its Recover last. |
 | `weight` | What the Weapon weighs with what goes with it, in kilograms. |
 | `pellets` | Optional: how many shots one Fire of the Weapon makes, which share its damage, at least 2. Without it, a Fire makes one. |
 | `pellet_spread` | Present exactly when `pellets` is: the least Spread, in degrees, of each of those shots, however long the Aim. |
@@ -517,7 +547,8 @@ How long a Tactical action lasts, what widens and narrows a Spread whatever the 
 | `burn_interval` | The time from one burn of a Combatant on a Burning Tile to the next. Raise it, and flames do less harm. |
 | `burn_damage` | The damage of one burn, in health points before any armor. |
 | `door_burn_time` | How long a Tile burns before a closed Door on one of its Edges burns through. |
-| `time_limit` | The time at which a Tactical combat ends whatever its state. |
+| `side_turn_time` | How much time each Combatant has in a Side turn. Raise it, and everybody goes farther and shoots more often before the other side acts. |
+| `time_limit` | The time at which a Tactical combat ends whatever its state. Each Side turn counts for its `side_turn_time`. |
 
 Each of `cautious_step`, `standard_step`, and `sprint_step` has these properties:
 

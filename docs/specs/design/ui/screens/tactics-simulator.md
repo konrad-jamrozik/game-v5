@@ -35,7 +35,7 @@ The Game designer watches the [Tactical AI](../../mechanics/tactical-ai.md#decid
 
 A Drill is built by the screen and is not content. It is chosen for what it shows: most Drills isolate one behaviour of a side, e.g. the way round a [Wall](../../mechanics/tactical-combat.md#pieces) or what [Suppression](../../mechanics/tactical-strain.md#the-nerve) does, and the others set up a larger fight in which several come together.
 
-Everything that a Drill is not about is kept plain, so that what differs is what the Drill is for. Like fights like, i.e. the Combatants of both sides are of an ordinary [Combatant archetype](../../mechanics/attributes.md#glossary) unless another is the point of the Drill, and nobody wears armor or carries an [Explosive](../../mechanics/tactical-combat.md#blasts). A Drill that isolates a behaviour which does not depend on what a side knows opens in Plain view, so that nothing hides that behaviour.
+Everything that a Drill is not about is kept plain, so that what differs is what the Drill is for. Like fights like, i.e. the Combatants of both sides are of an ordinary [Combatant archetype](../../mechanics/attributes.md#glossary) unless another is the point of the Drill, and nobody wears armor or carries an [Explosive](../../mechanics/tactical-combat.md#blasts). A Drill that isolates a behaviour which does not depend on what a side knows opens in Plain view, so that nothing hides that behaviour. Every Drill is a [Simultaneous](../../mechanics/tactical-combat.md#play) Tactical combat, since the [Plans](../../mechanics/tactical-ai.md#plan) that are read back here are made in no other.
 
 # Tactics panel
 
