@@ -28,7 +28,7 @@ It is an unfinished tool of the Game designer, so it stays hidden until it is as
 | Selection | The [Combatants](../../mechanics/domain-model.md#combat) of one side who are selected together and are given an [order by pointer](#fight) together; one of them is the selected Combatant, of whom the screen shows more than of the others. |
 | PoV view | The drawing of the Tactical combat from the point of view of the selected Combatant, [over their weapon](#pov-view), with the [Spread](../../mechanics/tactical-combat.md#shots) of the shot they aim. |
 | Help dialog | The dialog that explains the screen in words and [in pictures](#help-dialog), as a whole or for one mark of the Map view alone. |
-| Combatant menu | The menu that a click of the secondary mouse button on a Combatant opens, and from which their [PoV view](#pov-view) is opened. |
+| Combatant menu | The menu that a click of the secondary mouse button on a Combatant opens. It tells what holds them back and what they do in a [Phase](../../mechanics/combat.md#combat-rounds-and-results), and opens their [PoV view](#pov-view). |
 
 # Opening the Combat simulator V2
 
@@ -125,11 +125,12 @@ Most of what is worth a look in a fight is a question that the ground answers, s
 | Is a Combatant's next shot worth making? | How wide the shot may go, drawn on the ground, and the PoV view, in which it shows how much of the target stands out of cover how much of that the [Spread](../../mechanics/tactical-combat.md#shots) covers, and how much the [Aim](../../mechanics/tactical-combat.md#shots) has gained and has still to gain. |
 | What does each side know of the other? | The [Contacts](../../mechanics/tactical-combat.md#position-and-sight) of both sides beside where their opponents are, or the fight as one side knows it. |
 | What is each Combatant about, and what has the fight done to them? | The symbols over them and the bars under them. |
+| What does a Combatant spend their Time left on? | Their Combatant menu, which lists all they do with the time that the last Phase of their side gave them, what each part of it costs, and what of it is still to come. |
 | What is a side as a whole about? | The Stance of each side and the [Plan](../../mechanics/tactical-ai.md#plan) of each of its Fire teams, above the Map view. |
 | Who was told to do what? | The [Plans and Jobs](#plans-and-jobs) marked on the ground, from what a whole side is to do down to each of its Combatants. |
 | What has happened? | The [Tactical log](../../mechanics/tactical-combat.md#play), which stays readable while the fight goes on, and from which the Combatants of an entry are found on the Map view. |
 
-Each side acts on its Contacts and not on where its opponents are, so a fight is understood only where both are seen, and the Combat panel always tells everything. A side sees what an opponent does and not what they are about to do. So while the Map view shows what one side knows, it shows nothing of an opponent that only the side of that opponent could know, e.g. where they are going or how much [Morale](../../mechanics/tactical-strain.md#the-nerve) they have left. Shots and Blasts are shown whoever made them. The PoV view shows each opponent as the side of its Combatant knows it, whatever the Map view shows, since the Combatant acts on nothing else.
+Each side acts on its Contacts and not on where its opponents are, so a fight is understood only where both are seen, and the Combat panel and the Combatant menu always tell everything. A side sees what an opponent does and not what they are about to do. So while the Map view shows what one side knows, it shows nothing of an opponent that only the side of that opponent could know, e.g. where they are going or how much [Morale](../../mechanics/tactical-strain.md#the-nerve) they have left. Shots and Blasts are shown whoever made them. The PoV view shows each opponent as the side of its Combatant knows it, whatever the Map view shows, since the Combatant acts on nothing else.
 
 ## End and replay
 
