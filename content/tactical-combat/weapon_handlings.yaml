@@ -12,6 +12,8 @@ tracking: 6 # a target who crosses the view at this many degrees a Time Unit hal
 range: 12 # the distance, in Tiles, within which the Tactical AI brings the Weapon to bear
 shot_types: [hip_shot, snap_shot, aimed_shot]
 shot_costs: [75, 125, 200] # in a Turn-based Tactical combat, what each of these Shot types costs of a Phase, from raising the weapon to the next shot
+magazine: 12 # how many Fires a full one holds
+refill_time: 280 # about 2.5 seconds, at about 11 Time Units to a second: a trained shooter needs 2 to 5 for a pistol
 weight: 1 # in kilograms, with its magazines
 ---
 id: combat_pistol_handling
@@ -28,6 +30,8 @@ tracking: 6
 range: 14
 shot_types: [hip_shot, snap_shot, aimed_shot]
 shot_costs: [75, 125, 225]
+magazine: 17
+refill_time: 280
 weight: 1.3
 ---
 id: rifle_handling
@@ -44,6 +48,8 @@ tracking: 3 # and it follows a crossing target worse
 range: 22
 shot_types: [hip_shot, snap_shot, aimed_shot, burst]
 shot_costs: [125, 175, 300, 225] # an Aimed shot takes 60% of a Phase
+magazine: 30
+refill_time: 400 # about 3.5 seconds, as a trained soldier needs under fire, so that no shot of the same Phase fits in beside it
 weight: 4.5
 ---
 id: augmented_rifle_handling
@@ -60,6 +66,8 @@ tracking: 3
 range: 24
 shot_types: [hip_shot, snap_shot, aimed_shot, scoped_shot, burst]
 shot_costs: [125, 175, 275, 425, 225]
+magazine: 30
+refill_time: 400
 weight: 5
 ---
 id: machine_gun_handling
@@ -76,6 +84,8 @@ tracking: 2
 range: 20
 shot_types: [hip_shot, snap_shot, burst, full_auto] # it has no Aimed shot
 shot_costs: [175, 225, 250, 325]
+magazine: 100 # one belt
+refill_time: 900 # about 8 seconds, nearly two Phases: the cover is opened, the belt laid in, and the cover closed
 weight: 10 # with a belt or two
 ---
 id: submachine_gun_handling
@@ -92,6 +102,8 @@ tracking: 6
 range: 12
 shot_types: [hip_shot, snap_shot, aimed_shot, burst, full_auto]
 shot_costs: [75, 125, 225, 150, 225]
+magazine: 30
+refill_time: 400
 weight: 3
 ---
 id: shotgun_handling
@@ -108,6 +120,9 @@ tracking: 8 # the best there is at a target who runs past
 range: 8
 shot_types: [hip_shot, snap_shot]
 shot_costs: [100, 175]
+magazine: 8
+refill_time: 115 # about a second for each shell, so four shells in a Phase
+refill_fires: 1 # it is loaded shell by shell
 weight: 4
 pellets: 8 # each Fire throws this many shots, which share the damage of the Weapon
 pellet_spread: 2 # and no Aim brings them closer together than this
@@ -126,6 +141,8 @@ tracking: 1 # and nearly unable to follow a target who crosses the view
 range: 48 # as far as the best of eyes see, so each sniper shoots from as far off as their own do
 shot_types: [hip_shot, snap_shot, aimed_shot, scoped_shot]
 shot_costs: [175, 250, 375, 440] # a Scoped shot leaves just enough of a Phase for a Stand up or a Kneel, and a Rotation by 180 degrees
+magazine: 5
+refill_time: 440 # its bolt has to be worked as well
 weight: 7
 ---
 id: laser_pistol_handling
@@ -142,6 +159,8 @@ tracking: 6
 range: 16
 shot_types: [hip_shot, snap_shot, aimed_shot]
 shot_costs: [75, 125, 225]
+magazine: 20 # an energy weapon shoots from a battery, which is changed as a magazine is
+refill_time: 280
 weight: 1.5
 ---
 id: laser_rifle_handling
@@ -158,6 +177,8 @@ tracking: 3
 range: 26
 shot_types: [hip_shot, snap_shot, aimed_shot]
 shot_costs: [125, 175, 300]
+magazine: 30
+refill_time: 400
 weight: 5
 ---
 id: augmented_laser_rifle_handling
@@ -174,4 +195,6 @@ tracking: 3
 range: 28
 shot_types: [hip_shot, snap_shot, aimed_shot, scoped_shot]
 shot_costs: [125, 175, 275, 425]
+magazine: 30
+refill_time: 400
 weight: 5.5

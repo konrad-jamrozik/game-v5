@@ -63,10 +63,11 @@ How a Tactical combat goes from its start, as its time passes.
 | Time Unit | Ten Ticks: the unit in which a time of a Tactical combat is shown where whole Time Units tell enough; its abbreviation is TU. | Action point; AP |
 | Tick | The unit in which the time of a Tactical combat is counted, and its smallest span. | Frame; turn, naming a Tick |
 | Tactical action | One thing a Combatant does in a Tactical combat, which takes time, e.g. a Step. |  |
-| Tactical order | What a Combatant has set out to do, which they carry out as one Tactical action after another: a Go to, a Shoot, a Strike, a Face, or a Use explosive. | Command; task |
+| Tactical order | What a Combatant has set out to do, which they carry out as one Tactical action after another: a Go to, a Shoot, a Strike, a Reload, a Face, or a Use explosive. | Command; task |
 | Go to | The Tactical order to reach one Tile. | Move, naming a Tactical order |
 | Shoot | The Tactical order to shoot at one Combatant of the other side by one Shot type. | Attack, naming a Tactical order |
 | Strike | The Tactical order to hit one Combatant of the other side hand to hand, on a Tile beside the striker. | Melee attack; hit, naming a Tactical order |
+| Reload | The Tactical order to fill the Magazine of the weapon again. | Load, naming a Tactical order |
 | Face | The Tactical order to take one Facing, to be Kneeling or not, and to have one Lean or none, with the weapon raised. | Overwatch; guard |
 | Use explosive | The Tactical order to send one Explosive to one Tile. | Bomb, naming a Tactical order; throw, naming a Tactical order; grenade, naming a Tactical order |
 | Tactical input | One thing that whoever plays a Tactical combat does to it from outside, e.g. giving a Combatant a Tactical order. | Player action, naming a Tactical input |
@@ -117,7 +118,7 @@ The weapon a shot is made with, the ways it is made, its parts, and where it goe
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Weapon handling | What a Tactical combat reads of one [Weapon](domain-model.md#combat): one WeaponHandling [GDR](../foundation/core-concepts.md#game-build-and-content), which says how long the parts of a shot with the Weapon take, how far its shots stray, and which Shot types it offers. | Tactical weapon |
+| Weapon handling | What a Tactical combat reads of one [Weapon](domain-model.md#combat): one WeaponHandling [GDR](../foundation/core-concepts.md#game-build-and-content), which says how long the parts of a shot with the Weapon take, how far its shots stray, which Shot types it offers, and how soon and for how long its Magazine has to be refilled. | Tactical weapon |
 | Shot type | One of the six ways a Combatant shoots: the Hip shot, the Snap shot, the Aimed shot, the Scoped shot, the Burst, or the Full auto. | Fire mode |
 | Hip shot | The Shot type made with the weapon at the hip and with no time spent on its Aim. | Point shot; unaimed shot; hip fire |
 | Snap shot | The Shot type with a short Aim and one shot. | Standard shot; quick shot |
@@ -126,13 +127,15 @@ The weapon a shot is made with, the ways it is made, its parts, and where it goe
 | Burst | The Shot type with a short Aim and a few shots in a row. | Burst fire; salvo |
 | Full auto | The Shot type with a short Aim and many shots in a row. | Automatic fire; spray |
 | Volley | One Aim of a Shot type and the Fires and the Recover that follow it. | Fire sequence; string of fire |
+| Magazine | What a weapon shoots from until it is reloaded, counted in the Fires that it still holds, e.g. the magazine of a rifle, the belt of a machine gun, or the battery of a laser rifle. | Clip; Ammo, naming a Magazine |
 | Shot cost | What a Combatant spends of their Time left on one Volley of a Shot type. | Shot price |
 | Reaction shot | The Volley with which a Combatant answers what an opponent does in the Phase of that opponent. | Reaction fire; overwatch shot; opportunity fire; interrupt |
-| Raise | The Tactical action by which a Combatant brings their weapon up: to the hip for a Hip shot, and before their eyes for every other shot and for a Cautious step. | Presentation; mount; aiming down the sights; bracing, naming a Raise; ready position, naming a raised or a lowered weapon |
+| Raise | The Tactical action by which a Combatant brings their weapon up: to the hip for a Hip shot or a Refill, and before their eyes for every other shot and for a Cautious step. | Presentation; mount; aiming down the sights; bracing, naming a Raise; ready position, naming a raised or a lowered weapon |
 | Aim | The Tactical action by which a Combatant settles their weapon on the Combatant they are to hit, which narrows the Spread, and which a Fire follows. | Sight picture; sight alignment |
 | Fire | The Tactical action in which a shot is made: the shot leaves the weapon and hits the first thing in its way. | Shot break; discharge |
 | Recover | The Tactical action that follows the last Fire of a Shot type, by which a Combatant brings their weapon back from the recoil. | Follow-through; recoil management; recoil recovery |
-| Lower | The Tactical action by which a Combatant brings their weapon down: from before their eyes to the hip for a Hip shot, and all the way for a Standard step, a Sprint step, and a Release. | Return to ready |
+| Refill | The Tactical action of a Reload, by which a Combatant puts into the Magazine what it lacks, all of it at once or one Fire after another, as the weapon asks. | Magazine change; tactical reload |
+| Lower | The Tactical action by which a Combatant brings their weapon down: from before their eyes to the hip for a Hip shot or a Refill, and all the way for a Standard step, a Sprint step, and a Release. | Return to ready |
 | Line of fire | What a Combatant has to another Combatant when a straight line from their own weapon reaches the body of the other with nothing in its way. | Clear shot; firing line |
 | Aim point | The point a shot is aimed at: the point of what the shooter sees of the body of the Combatant they are to hit at which a shot of its Spread is likeliest to hit. | Point of aim; crosshair |
 | Spread | The angle, in degrees, by which a shot may stray to any side of the line from the weapon to the Aim point. | Dispersion; accuracy, naming a Spread; cone of fire |
@@ -298,7 +301,7 @@ A Combatant keeps their Time left until their side acts again, for Reaction shot
 
 If nobody could answer in the Phase of the other side, whoever acts could walk past every weapon. So after each Tactical action by which a Combatant shows themselves or threatens, e.g. a Step or a Volley, an opponent who sees them may answer with a Reaction shot, at the Shot cost of that Volley. It comes to that only where the opponent is clearly ahead of the Combatant themselves in their Time left and their `reflexes` together, and each opponent answers one Tactical action at most once. So those who go first in a Phase pass more safely than those who have spent most of their time, and holding time back is a choice against using it.
 
-One who looks away, is Ducking, or is Unnerved makes none, so a side gets past its opponents by coming from where they do not look, or by keeping their heads down. Nobody answers a Reaction shot, nor what one does who is Ducking already.
+One who looks away, is Ducking, is Unnerved, or has an empty Magazine makes none, so a side gets past its opponents by coming from where they do not look, by keeping their heads down, or while they reload. Nobody answers a Reaction shot, nor what one does who is Ducking already.
 
 ## What is shown of a Phase
 
@@ -308,7 +311,7 @@ A side of a hundred Combatants who went one after another would take minutes to 
 
 Everything a Combatant does takes time, so that who is ready first matters. A Combatant Able to fight makes one Tactical action at a time, or waits. A Tactical action lasts a set time and takes effect when that time has passed. Some may be broken off, e.g. an Aim, and the time spent on them is lost, while others, e.g. a Step and a Fire, always run to their end.
 
-The weapon of a Combatant is lowered, at the hip, or raised, and this sets being ready to shoot against everything else. A Hip shot needs it at the hip, every other shot and a Cautious step need it raised, and the faster Steps and a Release need it lowered. A Raise and a Lower both take time, and less of it where they start or end at the hip. E.g., a Combatant who stands with their weapon raised and has a Doorway in sight needs only the Aim for a shot at a Combatant who steps into the Doorway, while that Combatant needs a Raise and an Aim after a Standard step, and only the Aim after a Cautious step.
+The weapon of a Combatant is lowered, at the hip, or raised, and this sets being ready to shoot against everything else. A Hip shot and a Refill need it at the hip, every other shot and a Cautious step need it raised, and the faster Steps and a Release need it lowered. A Raise and a Lower both take time, and less of it where they start or end at the hip. E.g., a Combatant who stands with their weapon raised and has a Doorway in sight needs only the Aim for a shot at a Combatant who steps into the Doorway, while that Combatant needs a Raise and an Aim after a Standard step, and only the Aim after a Cautious step.
 
 ## Step
 
@@ -363,6 +366,14 @@ A Combatant aims only at a target in front of them of whom their side has a [Con
 A Shot type trades time for a narrower Spread, or one Aim for several shots. They differ in how long the Aim lasts and how many Fires follow it, and the Hip shot also in where it is made from. The Aim is measured by how fast the Weapon settles, so a Shot type takes longer with an unwieldy Weapon than with a handy one. A Weapon handling names the Shot types its Weapon offers.
 
 A Hip shot is the soonest made of all, since the weapon comes up only to the hip and no time goes into an Aim. It pays for that twice. An Aim made before it gains nothing for it, and it leaves lower than every other shot, so that cover which the shooter looks over may stop it. E.g., a Combatant who kneels behind a Half-wall may make a Snap shot, an Aimed shot, or a Burst over it, but no Hip shot, since the Half-wall stands before their hip.
+
+## Magazine
+
+Nobody shoots without end. Each Fire takes one from the Magazine, a Volley stops with the last one that the Magazine holds, and a Combatant whose Magazine is empty makes no shot before they have refilled it. So Combatants who are to keep an opponent Ducking have to take turns, and whoever reloads where opponents see them pays for it.
+
+A Refill takes as long as a trained soldier needs for it under fire, by the scale of the other Tactical actions. With a rifle that is most of a Phase, so that whoever reloads hardly shoots in the same one. A Refill fills the whole Magazine, except that a shotgun is loaded shell by shell, so that each of its Refills adds one Fire. A Refill that is broken off is not lost: the next one goes on from where it stopped, unless the Combatant has made a Fire in between. So what does not fit into one Phase goes on in the next.
+
+Keeping one's head down keeps nobody from reloading. A Combatant with an empty Magazine who is given a Shoot reloads first. No Combatant runs out of magazines, and no side knows how full those of its opponents are.
 
 ## Spread
 
@@ -449,7 +460,7 @@ A Combatant has at most one Tactical order, and one who has none waits. A new on
 A fight can keep a Combatant from what they would otherwise do, for a while and in four ways, by [what they have gone through](tactical-strain.md):
 
 - **Winded:** they make Standard steps where they were to make Sprint steps.
-- **Ducking:** they keep as low as they can behind their cover and do not aim, though they still go where they are told to. Their Shoot or Face goes on once they are Ducking no more. While they are Lying low hardly a shot over their cover hits them, so whoever wants to hit them has to come round. The Combatant looks up now and then, so their opponents still see them and aim at them as at any other who is Kneeling. In a Turn-based Tactical combat they pay with their time instead: the moment the fire of their opponents has them Ducking, in whichever Phase that is, the Combatant gets down where they are and loses their Time left, so that they neither go on nor make a Reaction shot. In the next Phase of their side they have only a part of their time, all of which they use as they like, and they go on Ducking until they do something with it.
+- **Ducking:** they keep as low as they can behind their cover and do not aim, though they still go where they are told to and reload. Their Shoot or Face goes on once they are Ducking no more. While they are Lying low hardly a shot over their cover hits them, so whoever wants to hit them has to come round. The Combatant looks up now and then, so their opponents still see them and aim at them as at any other who is Kneeling. In a Turn-based Tactical combat they pay with their time instead: the moment the fire of their opponents has them Ducking, in whichever Phase that is, the Combatant gets down where they are and loses their Time left, so that they neither go on nor make a Reaction shot. In the next Phase of their side they have only a part of their time, all of which they use as they like, and they go on Ducking until they do something else with it than reload.
 - **Unnerved:** they drop their Tactical order and take none. What they do instead is their own.
 - **Unconscious:** they are [out of the fight](#combatants-out-of-the-fight) until they come to on the Tile on which they lie, Kneeling, with their weapon lowered and no Tactical order.
 
@@ -483,6 +494,9 @@ How a Weapon handles in a Tactical combat is content of its own, apart from what
 | `range` | The distance, in Tiles, within which the [Tactical AI](tactical-ai.md) brings the Weapon to bear. It limits no shot. |
 | `shot_types` | The Shot types the Weapon offers: a list of at least one of `hip_shot`, `snap_shot`, `aimed_shot`, `scoped_shot`, `burst`, and `full_auto`. |
 | `shot_costs` | Optional: the Shot cost of a Volley of each of the `shot_types`, in their order. Raise one, and fewer such Volleys fit into a Phase. Without it, a Volley costs what its Aim, its Fires, and its Recover last. |
+| `magazine` | How many Fires a full Magazine of the Weapon holds. Lower it, and whoever shoots a lot reloads more often. |
+| `refill_time` | How long a Refill of the Weapon lasts. Raise it, and nobody shoots for longer when a Magazine is empty. |
+| `refill_fires` | Optional: how many Fires one Refill adds to the Magazine, for a Weapon that is loaded piece by piece. Without it, a Refill fills the whole Magazine. |
 | `weight` | What the Weapon weighs with what goes with it, in kilograms. |
 | `pellets` | Optional: how many shots one Fire of the Weapon makes, which share its damage, at least 2. Without it, a Fire makes one. |
 | `pellet_spread` | Present exactly when `pellets` is: the least Spread, in degrees, of each of those shots, however long the Aim. |
@@ -574,7 +588,7 @@ Each of `hip_shot`, `snap_shot`, `aimed_shot`, `scoped_shot`, `burst`, and `full
 
 - TODO (later): What becomes of an Incapacitated Agent when the Agents retreat.
 - TODO (later): A Combatant whose Weapon has no Weapon handling, e.g. one armed with a knife alone, and a Blow that is as good as their Weapon.
-- TODO (later): Ammo that the shots of a Tactical combat spend.
+- TODO (later): How many magazines a Combatant carries, and the Ammo that the shots of a Tactical combat spend.
 - TODO (later): A Combatant who lies prone.
 - TODO (later): A shot that goes through a Piece or a body, and a Voxel column that a shot breaks, e.g. the shot of a rail gun.
 - TODO (later): Tactical combat in a Campaign.

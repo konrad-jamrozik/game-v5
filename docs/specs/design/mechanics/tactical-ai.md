@@ -246,7 +246,7 @@ Where the Combatant should be is settled by their Job, and what they do there by
 - **A [Strike](tactical-combat.md#play)** at an opponent within reach comes first where the Combatant is Ducking and so could not aim.
 - **An [Explosive](tactical-combat.md#blasts)** is also worth the [Stun](tactical-strain.md#the-body) and the burns it brings, and the cover it breaks, since an opponent whose cover falls can be shot at at once. None is sent whose [Blast](tactical-combat.md#blasts) would harm one of its own side, or at an opponent whom another Explosive of the side is already about to reach.
 
-A Combatant with nobody to shoot at kneels with their weapon raised, and looks toward where the nearest opponent would come from, round a corner where there is one.
+A Combatant with nobody to shoot at reloads where their [Magazine](tactical-combat.md#shots) has run low, since one who waits until it is empty reloads just when their side needs them. Then they kneel with their weapon raised, and look toward where the nearest opponent would come from, round a corner where there is one.
 
 ## Open shot
 
@@ -285,7 +285,7 @@ For one Combatant the Tactical AI weighs every Tile that the [Time left](tactica
 - **What the way there costs:** the [Reaction shots](tactical-combat.md#shots) that it draws. Who watches which ground, and who has enough Time left to answer, is known, so a Combatant goes round the ground that is watched, and crosses it once those who watch it have spent their time.
 - **What becomes of the Combatant afterwards:** what the opponents could do to them in their next Phase. So a Combatant keeps enough of their time to step back behind their cover once they have shot.
 - **What the Combatant's Job asks of them:** how much nearer they come to where they are to go, and how well they are spread out from the others of their side. One who has a good place from which to pin or to hold stays about there.
-- **What the Combatant keeps:** enough Time left for a Reaction shot.
+- **What the Combatant keeps:** enough Time left for a Reaction shot, or else a fuller [Magazine](tactical-combat.md#shots), where they reload with that time. So a Combatant reloads while they are not needed, best of all while they are Ducking or out of sight.
 
 Nobody knows who waits where nobody has looked yet, so such ground counts as danger too, and most of all right beside a Doorway. Where much of it comes into view on the way, e.g. as a Combatant opens a Door, they stop, look about, and only then weigh how to go on. What one Combatant has looked at in a Phase, the whole side keeps in mind until the Phase ends.
 
