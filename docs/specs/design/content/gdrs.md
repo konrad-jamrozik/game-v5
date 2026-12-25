@@ -151,6 +151,7 @@ Every property of a parameter GDR is either [explained by a Compendium article](
 | `tactical_combat_parameters` | `kneel_time` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `stand_up_time` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `lean_time` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `hip_raise_share` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `hip_shot` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `snap_shot` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `aimed_shot` | As for `cautious_step`. |

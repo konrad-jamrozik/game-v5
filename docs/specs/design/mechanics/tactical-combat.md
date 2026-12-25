@@ -119,7 +119,7 @@ The weapon a shot is made with, the ways it is made, its parts, and where it goe
 | --- | --- | --- |
 | Weapon handling | What a Tactical combat reads of one [Weapon](domain-model.md#combat): one WeaponHandling [GDR](../foundation/core-concepts.md#game-build-and-content), which says how long the parts of a shot with the Weapon take, how far its shots stray, and which Shot types it offers. | Tactical weapon |
 | Shot type | One of the six ways a Combatant shoots: the Hip shot, the Snap shot, the Aimed shot, the Scoped shot, the Burst, or the Full auto. | Fire mode |
-| Hip shot | The Shot type with no time spent on its Aim: the weapon is fired as it comes to bear. | Point shot; unaimed shot |
+| Hip shot | The Shot type made with the weapon at the hip and with no time spent on its Aim. | Point shot; unaimed shot; hip fire |
 | Snap shot | The Shot type with a short Aim and one shot. | Standard shot; quick shot |
 | Aimed shot | The Shot type with a long Aim and one shot. | Careful shot |
 | Scoped shot | The Shot type with the longest Aim and one shot, made through a sight that narrows the Line of sight. | Sniper shot; sighted shot |
@@ -128,11 +128,11 @@ The weapon a shot is made with, the ways it is made, its parts, and where it goe
 | Volley | One Aim of a Shot type and the Fires and the Recover that follow it. | Fire sequence; string of fire |
 | Shot cost | What a Combatant spends of their Time left on one Volley of a Shot type. | Shot price |
 | Reaction shot | The Volley with which a Combatant answers what an opponent does in the Phase of that opponent. | Reaction fire; overwatch shot; opportunity fire; interrupt |
-| Raise | The Tactical action by which a Combatant brings their lowered weapon up, as an Aim and a Cautious step need it. | Presentation; mount; ready position, naming a raised or a lowered weapon |
-| Aim | The Tactical action by which a Combatant settles their raised weapon on the Combatant they are to hit, which narrows the Spread, and which a Fire follows. | Sight picture; sight alignment |
+| Raise | The Tactical action by which a Combatant brings their weapon up: to the hip for a Hip shot, and before their eyes for every other shot and for a Cautious step. | Presentation; mount; aiming down the sights; bracing, naming a Raise; ready position, naming a raised or a lowered weapon |
+| Aim | The Tactical action by which a Combatant settles their weapon on the Combatant they are to hit, which narrows the Spread, and which a Fire follows. | Sight picture; sight alignment |
 | Fire | The Tactical action in which a shot is made: the shot leaves the weapon and hits the first thing in its way. | Shot break; discharge |
 | Recover | The Tactical action that follows the last Fire of a Shot type, by which a Combatant brings their weapon back from the recoil. | Follow-through; recoil management; recoil recovery |
-| Lower | The Tactical action by which a Combatant brings their raised weapon down, as a Standard step and a Sprint step need it. | Return to ready |
+| Lower | The Tactical action by which a Combatant brings their weapon down: from before their eyes to the hip for a Hip shot, and all the way for a Standard step, a Sprint step, and a Release. | Return to ready |
 | Line of fire | What a Combatant has to another Combatant when a straight line from their own weapon reaches the body of the other with nothing in its way. | Clear shot; firing line |
 | Aim point | The point a shot is aimed at: the point of what the shooter sees of the body of the Combatant they are to hit at which a shot of its Spread is likeliest to hit. | Point of aim; crosshair |
 | Spread | The angle, in degrees, by which a shot may stray to any side of the line from the weapon to the Aim point. | Dispersion; accuracy, naming a Spread; cone of fire |
@@ -308,7 +308,7 @@ A side of a hundred Combatants who went one after another would take minutes to 
 
 Everything a Combatant does takes time, so that who is ready first matters. A Combatant Able to fight makes one Tactical action at a time, or waits. A Tactical action lasts a set time and takes effect when that time has passed. Some may be broken off, e.g. an Aim, and the time spent on them is lost, while others, e.g. a Step and a Fire, always run to their end.
 
-The weapon of a Combatant is raised or lowered, and this sets being ready to shoot against everything else. An Aim and a Cautious step need it raised, the faster Steps and a Release need it lowered, and a Raise and a Lower both take time. E.g., a Combatant who stands with their weapon raised and has a Doorway in sight needs only the Aim for a shot at a Combatant who steps into the Doorway, while that Combatant needs a Raise and an Aim after a Standard step, and only the Aim after a Cautious step.
+The weapon of a Combatant is lowered, at the hip, or raised, and this sets being ready to shoot against everything else. A Hip shot needs it at the hip, every other shot and a Cautious step need it raised, and the faster Steps and a Release need it lowered. A Raise and a Lower both take time, and less of it where they start or end at the hip. E.g., a Combatant who stands with their weapon raised and has a Doorway in sight needs only the Aim for a shot at a Combatant who steps into the Doorway, while that Combatant needs a Raise and an Aim after a Standard step, and only the Aim after a Cautious step.
 
 ## Step
 
@@ -324,9 +324,9 @@ A Combatant makes themselves small, or reaches past what shields them, and both 
 
 A shot is stopped by what stands in its way and hits what it reaches, so a Combatant has a body with a shape, and a weapon at one place of it. The body is the Voxels that the figure by which the Combatant is drawn fills, without the weapon itself. So what is seen of a Combatant is what a shot hits, and a shot passes between their legs, past their head, and between their arm and their side as it would.
 
-The body follows from the Facing of the Combatant, from whether they are Kneeling and have a Lean, from their Weapon and whether that is raised, and from their Armor: one with more [effective armor](agents-spec.md#combatant-attributes) wears more, so that they are the easier to hit. Kneeling makes them low enough for Sandbags to hide half of them. Beside a Piece that a Kneeling Combatant would otherwise not see over, e.g. a Half-wall, they kneel up, i.e. they rise just far enough to look over that Piece. One who is Lying low is the lowest of all.
+The body follows from the Facing of the Combatant, from whether they are Kneeling and have a Lean, from their Weapon and how high they hold it, and from their Armor: one with more [effective armor](agents-spec.md#combatant-attributes) wears more, so that they are the easier to hit. Kneeling makes them low enough for Sandbags to hide half of them. Beside a Piece that a Kneeling Combatant would otherwise not see over, e.g. a Half-wall, they kneel up, i.e. they rise just far enough to look over that Piece. One who is Lying low is the lowest of all.
 
-The Weapon voxel is the Voxel from which a Combatant sees their target and from which their shots leave. It stands over the middle of the Combatant's Tile, nearer the ground while they are Kneeling, and with a Lean over the next Tile.
+The Weapon voxel is the Voxel from which a Combatant sees their target and from which their shots leave. It stands over the middle of the Combatant's Tile, nearer the ground while they are Kneeling, and with a Lean over the next Tile. A Hip shot leaves from a Weapon voxel of its own, which is as low as the hip and goes less far out with a Lean.
 
 # Line of sight
 
@@ -360,7 +360,9 @@ A Combatant aims only at a target in front of them of whom their side has a [Con
 
 ## Shot types
 
-A Shot type trades time for a narrower Spread, or one Aim for several shots. They differ only in how long the Aim lasts and how many Fires follow it. The Aim is measured by how fast the Weapon settles, so a Shot type takes longer with an unwieldy Weapon than with a handy one. A Weapon handling names the Shot types its Weapon offers.
+A Shot type trades time for a narrower Spread, or one Aim for several shots. They differ in how long the Aim lasts and how many Fires follow it, and the Hip shot also in where it is made from. The Aim is measured by how fast the Weapon settles, so a Shot type takes longer with an unwieldy Weapon than with a handy one. A Weapon handling names the Shot types its Weapon offers.
+
+A Hip shot is the soonest made of all, since the weapon comes up only to the hip and no time goes into an Aim. It pays for that twice. An Aim made before it gains nothing for it, and it leaves lower than every other shot, so that cover which the shooter looks over may stop it. E.g., a Combatant who kneels behind a Half-wall may make a Snap shot, an Aimed shot, or a Burst over it, but no Hip shot, since the Half-wall stands before their hip.
 
 ## Spread
 
@@ -520,6 +522,7 @@ How long a Tactical action lasts, what widens and narrows a Spread whatever the 
 | `kneel_time` | How long a Combatant takes to come to be Kneeling. |
 | `stand_up_time` | How long a Kneeling Combatant takes to stand up. |
 | `lean_time` | How long a Combatant takes to lean out, and to lean back. |
+| `hip_raise_share` | The share of a whole Raise that brings a lowered weapon to the hip, from 0 to 1. Raise it, and a Hip shot comes later from a lowered weapon and sooner from a raised one. |
 | `hip_shot` | How long the Hip shot is aimed and how many shots it makes. |
 | `snap_shot` | The same of the Snap shot. |
 | `aimed_shot` | The same of the Aimed shot. |

@@ -10,6 +10,7 @@ rotation_time: 10 # each 45 degrees of a Rotation
 kneel_time: 15 # a Kneel
 stand_up_time: 20 # a Stand up
 lean_time: 12 # a Lean out, and a Lean back
+hip_raise_share: 0.5 # a Hip shot needs its weapon only this share of the way up, so it is the sooner made
 # The six Shot types: the Aim, in aim_half_times of the Weapon handling, and the Fires that follow it.
 hip_shot: { aim: 0, fires: 1 }
 snap_shot: { aim: 1, fires: 1 }
