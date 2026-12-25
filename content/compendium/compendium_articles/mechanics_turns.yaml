@@ -26,7 +26,7 @@ formulas:
   - label: '8. Rest'
     text: 'Agents on Recovery heal, and Agents on Standby or Recovery lose exhaustion'
   - label: '9. Arrivals'
-    text: 'Agents that were in transit when the turn was advanced arrive'
+    text: 'Agents who were in transit when the turn was advanced arrive'
   - label: '10. Panic'
     text: 'Every change to Panic of this turn is applied at once'
   - label: '11. Ending'

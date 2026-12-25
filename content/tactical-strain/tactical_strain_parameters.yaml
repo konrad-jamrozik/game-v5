@@ -20,7 +20,7 @@ recovery_loss: 0.01
 morale_loss: 0.5
 collapse_exhaustion: 100 # and here a Combatant drops
 # Suppression: how hard fire presses on those it is aimed at.
-shot_suppression: 2 # for each point of damage of a shot that passes at no distance: 28 for a Rifle, so that one Combatant keeps an opponent down while another goes round it
+shot_suppression: 2 # for each point of damage of a shot that passes at no distance: 28 for a Rifle, so that one Combatant keeps an opponent down while another goes round them
 suppression_radius: 1.5 # in Tiles
 blast_suppression: 80
 blast_reach: 2 # in blast_radius of the Explosive
@@ -29,7 +29,7 @@ suppression_spread: 1 # at 100 the Spread is twice as wide
 suppression_slowdown: 0.5 # and a Step takes half as long again
 ducking_start: 50
 ducking_end: 25
-# Morale: what happens around a Combatant, and what it does when it has little left.
+# Morale: what happens around a Combatant, and what they do when they have little left.
 fall_morale: 160 # shared by the side: 20 each on a side of 8, and 4 each on one of 40
 fall_morale_most: 20
 win_morale: 80
@@ -42,6 +42,6 @@ freezing_weight: 2
 fleeing_weight: 2
 firing_wildly_weight: 1
 # Stun
-blow_stun: 25 # one Blow that hits knocks out whoever wears no armor, and two one that does
+blow_stun: 25 # one Blow that hits knocks out whoever wears no armor, and two one who does
 stun_fade: 0.1 # in each Time Unit
 waking_share: 0.5

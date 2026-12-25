@@ -5,7 +5,7 @@ listed_under: AgentArchetype
 title: In base Agent
 terms: [In base Agent, In base Agents, in base]
 body: >-
-  An In base Agent is at your Agency's base, whatever its health and exhaustion. Every serving Agent is either an In
+  An In base Agent is at your Agency's base, whatever their health and exhaustion. Every serving Agent is either an In
   base Agent or an Away Agent.
 formulas:
   - label: 'In base'

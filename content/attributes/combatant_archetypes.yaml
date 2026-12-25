@@ -64,7 +64,7 @@ explosives: { frag_grenade: 1, stun_grenade: 1 }
 id: lightweight_scout_archetype
 type: CombatantArchetype
 name: Lightweight scout
-description: Sees first and goes unseen, and runs far as long as it carries little.
+description: Sees first and goes unseen, and runs far as long as they carry little.
 side: agents
 health: 26
 strength: 70
@@ -79,7 +79,7 @@ willpower: 90
 reflexes: 130
 perception: 200
 weapon: submachine_gun
-armor: standard_uniform # any armor would weigh it down
+armor: standard_uniform # any armor would weigh them down
 explosives: { stun_grenade: 1 }
 ---
 id: explosive_runner_archetype
@@ -167,7 +167,7 @@ armor: padded_jacket
 id: grenadier_archetype
 type: CombatantArchetype
 name: Grenadier
-description: Throws far and to where it means to, and carries a rocket for a wall.
+description: Throws far and to where they mean to, and carries a rocket for a wall.
 side: agents
 health: 30
 strength: 160
@@ -250,7 +250,7 @@ explosives: { stun_grenade: 1 }
 id: zealot_archetype
 type: CombatantArchetype
 name: Zealot
-description: Shoots badly and comes on through any fire, because no loss shakes it.
+description: Shoots badly and comes on through any fire, because no loss shakes them.
 side: enemies
 health: 30
 strength: 110
@@ -293,7 +293,7 @@ explosives: { frag_grenade: 1 }
 id: gunner_archetype
 type: CombatantArchetype
 name: Gunner
-description: Holds the ground in front of a machine gun, and is slow to leave its place.
+description: Holds the ground in front of a machine gun, and is slow to leave their place.
 side: enemies
 health: 34
 strength: 180
@@ -354,7 +354,7 @@ armor: basic_clothing
 id: lieutenant_archetype
 type: CombatantArchetype
 name: Lieutenant
-description: Leads soldiers, and keeps its head when they lose theirs.
+description: Leads soldiers, and keeps their head when the soldiers lose theirs.
 side: enemies
 health: 32
 strength: 110
@@ -441,7 +441,7 @@ explosives: { frag_grenade: 2 }
 id: cult_leader_archetype
 type: CombatantArchetype
 name: Cult leader
-description: Thinks that nothing can happen to it, and the sight of it shakes everybody else.
+description: Thinks that nothing can happen to them, and the sight of them shakes everybody else.
 side: enemies
 health: 60
 strength: 200

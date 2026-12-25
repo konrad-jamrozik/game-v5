@@ -21,7 +21,7 @@ formulas:
   - label: 'Starting Contracting, Training, or an Investigation'
     text: 'Needs full health and exhaustion of at most {agent_parameters.exhaustion_work_start_max}'
   - label: 'Dismissing'
-    text: 'Only an Agent on Standby that is not in transit'
+    text: 'Only an Agent on Standby who is not in transit'
 see_also:
   [
     mechanics_contracting,

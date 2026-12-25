@@ -6,9 +6,9 @@ listed_under: AgentArchetype
 section: Agent mechanics
 terms: [exhaustion, exhausted, tired]
 body: >-
-  Exhaustion measures how tired an Agent is. Work and fighting raise it, and only rest on Standby or Recovery lowers
-  it. A tired Agent works and fights worse, one that is too tired cannot start new work, and one that works on
-  regardless is sent back to rest.
+  Exhaustion measures how tired an Agent is. Work and fighting raise it, and only rest on Standby or Recovery lowers it.
+  A tired Agent works and fights worse, one who is too tired cannot start new work, and one who works on regardless is
+  sent back to rest.
 formulas:
   - label: 'Each turn of Contracting'
     text: '+{agent_parameters.exhaustion_per_contracting_turn}'

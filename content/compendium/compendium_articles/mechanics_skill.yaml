@@ -6,9 +6,9 @@ listed_under: AgentArchetype
 section: Agent mechanics
 terms: [skill, effective skill]
 body: >-
-  Skill is how good an Agent is at everything it does: earning money, investigating, and fighting. Training and
-  Missions raise it for good, and nothing lowers it. Lost health and exhaustion reduce how much of its skill an Agent
-  can use, until it has healed and rested; what is left is its effective skill.
+  Skill is how good an Agent is at everything they do: earning money, investigating, and fighting. Training and Missions
+  raise it for good, and nothing lowers it. Lost health and exhaustion reduce how much of their skill an Agent can use,
+  until they have healed and rested; what is left is their effective skill.
 formulas:
   - label: 'Effective skill'
     text: 'Skill × (health ÷ max health) × exhaustion factor, rounded down'

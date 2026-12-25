@@ -8,7 +8,7 @@ flight_time: 8 # for each Tile of the distance it flies
 fuse: 60 # it lands, hops once, and bursts
 breach_radius: 1.15 # every radius is in Tiles: within this one its Blast breaks the Voxel columns of Pieces
 blast_radius: 3.5 # and within this one it harms Combatants, the more the nearer they are
-damage: 40 # the damage outcome of a Combatant at the Blast point that the Blast reaches whole
+damage: 40 # the damage outcome of a Combatant at the Blast point whom the Blast reaches whole
 stun: 10 # and how much it dazes that Combatant
 weight: 0.4 # in kilograms
 blast: frag # how its flight and its Blast look and sound

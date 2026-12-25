@@ -102,7 +102,7 @@
     "docs/specs/implementation/mandatory/implementation-license.md": 400,
     "docs/specs/implementation/mandatory/implementation-placement.md": 1150,
     "docs/specs/implementation/mandatory/rule-reuse.md": 1050,
-    "docs/specs/implementation/mandatory/tactical-ai-benchmarks.md": 2150,
+    "docs/specs/implementation/mandatory/tactical-ai-tests.md": 2150,
     "docs/specs/implementation/mandatory/test-scope.md": 890,
     "docs/specs/implementation/mandatory/test-values.md": 520,
     "docs/specs/implementation/recipes/about-recipes.md": 330,

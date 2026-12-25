@@ -9,14 +9,14 @@ body: >-
   Agents and Enemies fight by the same rules, with a few differences: only Agents spend rounds of ammo and choose whom
   they attack, and only Agents can recover afterwards.
 formulas:
-  - label: 'What it fights with'
-    text: 'Its effective skill, its health, the weapon damage of its weapon, and the armor it wears'
+  - label: 'What they fight with'
+    text: 'Their effective skill, their health, the weapon damage of their weapon, and the armor they wear'
   - label: 'Effective skill'
-    text: 'Falls as it loses health and tires, so a worn-down Combatant hits less often and is hit more often'
+    text: 'Falls as they lose health and tire, so a worn-down Combatant hits less often and is hit more often'
   - label: 'Armor'
-    text: 'Starts each Combat whole and absorbs the damage of hits before its health does'
+    text: 'Starts each Combat whole and absorbs the damage of hits before their health does'
   - label: 'Leaving the Combat'
-    text: 'Killed when its health reaches 0, or Incapacitated while still alive'
+    text: 'Killed when their health reaches 0, or Incapacitated while still alive'
   - label: 'An Enemy'
-    text: 'Belongs to its Mission site, never runs out of ammo, and never recovers'
+    text: 'Belongs to their Mission site, never runs out of ammo, and never recovers'
 see_also: [mechanics_able_to_fight, mechanics_combat, mechanics_damage, mechanics_skill, mechanics_health]

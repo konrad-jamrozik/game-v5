@@ -53,12 +53,12 @@ The Player picks the team where they can also equip it, so choosing a team opens
 
 The best [Items](../../mechanics/equipment.md#glossary) of the [Agency](../../mechanics/domain-model.md#agency-and-agents) should go to the Agents it sends, so what can be put on an Agent here reaches beyond [Storage](../../mechanics/equipment.md#glossary):
 
-- **In the Deploy table,** an Item worn by an Agent that the table does not show counts as available, e.g. by one away on an [Investigation](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). An Item worn by an Agent it does show never moves unless the Player moves it, because the Player sees that Agent and equips it by hand.
+- **In the Deploy table,** an Item worn by an Agent whom the table does not show counts as available, e.g. by one away on an [Investigation](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). An Item worn by an Agent it does show never moves unless the Player moves it, because the Player sees that Agent and equips them by hand.
 - **In the Deploy grid,** the team comes first: an Item that any Agent outside the team wears counts as available to the team, so that the Player need not first strip the others. With Best kit, the most skilled members of the team choose first.
 
 The Agent from whom an Item is taken wears in its place what the team member took off.
 
-Picking a team weighs how fit and how able each Agent is, so the Deploy grid can order the Agents by either, and it shows how far apart they are and not only their order. It shows only Agents that can be deployed.
+Picking a team weighs how fit and how able each Agent is, so the Deploy grid can order the Agents by either, and it shows how far apart they are and not only their order. It shows only Agents who can be deployed.
 
 # Screenshots
 

@@ -5,8 +5,8 @@ listed_under: combat
 title: Enemy target selection
 terms: [Enemy target selection]
 body: >-
-  Enemies have no such judgement as your Agents: an Enemy strikes at whichever Agent is in reach, so its attacks spread
-  evenly over your team. A larger team shares the Enemies' attacks among more Agents.
+  Enemies have no such judgement as your Agents: an Enemy strikes at whichever Agent is in reach, so the Enemy's attacks
+  spread evenly over your team. A larger team shares the Enemies' attacks among more Agents.
 formulas:
   - label: 'Candidates'
     text: 'Every Agent of your team able to fight at that moment'

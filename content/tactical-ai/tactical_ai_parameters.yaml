@@ -1,24 +1,24 @@
 id: tactical_ai_parameters
 type: TacticalAiParameters
 reaction_delay: 20 # from something happening to the decision it brings, with reflexes of 100; every time is in Ticks, of which a Time Unit has 10
-unseen_reaction_delay: 80 # and when the opponent that brought it stands on a Tile that does not lie in front of the Combatant
+unseen_reaction_delay: 80 # and when the opponent who brought it stands on a Tile that does not lie in front of the Combatant
 rethink_time: 200 # the longest a Combatant goes without deciding again
-hold_radius: 3 # how far, in Tiles, a Holding Combatant goes from where it came to have that Task
-open_shot_offence: 0.2 # an opponent is Open to a Combatant that would deal at least this much health to it in each Time Unit
-unspotted_weight: 0.35 # how much hitting an opponent counts where it is only thought to be
+hold_radius: 3 # how far, in Tiles, a Holding Combatant goes from where they came to have that Task
+open_shot_offence: 0.2 # an opponent is Open to a Combatant who would deal at least this much health to them in each Time Unit
+unspotted_weight: 0.35 # how much hitting an opponent counts where they are only thought to be
 suppression_value: 0.03 # what each point of Suppression that a shot brings counts for, as health
 stun_weight: 0.6 # and each point of Stun
-focus_bonus: 15 # percent by which a target that another Combatant of its side has a Shoot at counts for more
-friendly_fire_weight: 3 # how much the chance of a shot to hit one of its own side weighs against its Hit chance
-expected_burns: 3 # how many burns a decision counts for an opponent that the flames of an Explosive would catch
+focus_bonus: 15 # percent by which a target whom another Combatant of the shooter's side has a Shoot at counts for more
+friendly_fire_weight: 3 # how much the chance of a shot to hit one of the shooter's own side weighs against its Hit chance
+expected_burns: 3 # how many burns a decision counts for an opponent whom the flames of an Explosive would catch
 cover_value: 10 # what a decision counts, as health, for an opponent whose cover the Blast of an Explosive would bring down
-open_shot_distance: 12 # a Combatant with an opponent Open to it this near, in Tiles, shoots before it sees to its own cover
+open_shot_distance: 12 # a Combatant with an opponent Open to them this near, in Tiles, shoots before they see to their own cover
 least_explosive_tokens: 2 # the fewest Explosive tokens a side holds at Begin
 combatants_per_explosive_token: 8 # beyond those, a side holds one Explosive token for each 8 of its Combatants: 4 for a side of 30
 explosive_token_time: 3000 # how long after its Release an Explosive token comes back: 300 Time Units
 plan_team_size: 8 # about how many Combatants a Fire team has: a side of 30 has 4 of them
 plan_team_distance: 24 # how far apart, in Tiles, the Goal Tiles of the Fire teams of a side lie where the Combat map has room for that: less than the 30 Tiles that most Combatants see
-plan_spacing: 5 # beyond this distance, in Tiles, another Combatant of its side takes nothing from a place
+plan_spacing: 5 # beyond this distance, in Tiles, another Combatant of the same side takes nothing from a place
 plan_opponents: 8 # the most opponents a Plan reckons with one by one, i.e. the nearest
 plan_places: 9 # how many places with a shot are weighed for each Combatant
 plan_caution: 1.1 # what the fall of one of its own counts for, where that of an opponent counts for 1
@@ -27,7 +27,7 @@ plan_patience: 1000 # how long a Fire team that does not fight takes to grow tha
 plan_margin: 0.25 # how much better another Plan must come out than the present one, where 1 is the fall of one opponent, and less and less over plan_patience
 plan_wait_time: 600 # the longest that the Combatants of a Plan wait for one another: 60 Time Units
 watched_ground_weight: 60 # how much longer a Step counts for each point of health that it would cost: as 1.5 straight Steps
-search_reach: 320 # how far ahead of those that help them the others go in a search: 8 straight Steps
+search_reach: 320 # how far ahead of those who help them the others go in a search: 8 straight Steps
 search_listen_time: 100 # how long a Fire team that searches stands and listens until the next of it go on
-lost_contact_time: 600 # how long after it was last seen or heard an opponent is fought, before its side searches for it
-blind_fire_time: 100 # how long after it was last seen or heard an opponent out of sight is still shot at
+lost_contact_time: 600 # how long after they were last seen or heard an opponent is fought, before the other side searches for them
+blind_fire_time: 100 # how long after they were last seen or heard an opponent out of sight is still shot at

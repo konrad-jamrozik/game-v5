@@ -23,14 +23,14 @@ sight_range: 30 # the farthest, in Tiles, that a Combatant with a perception of 
 reference_attribute: 100 # the Attribute at which every number of the content holds as authored, e.g. the Spreads of a Weapon handling
 attribute_exponent: 0.5 # an Attribute of 4 times that counts for twice as much, and one of a quarter for half
 incapacitated_health_share: 0.1 # a Combatant with a health of 30 fights on at 4 and is out of the fight at 3
-kneeling_aim_factor: 1.5 # a Kneeling shooter settles its weapon half again as fast
+kneeling_aim_factor: 1.5 # a Kneeling shooter settles their weapon half again as fast
 kneeling_kick_factor: 0.7 # and a Fire widens its Spread less
 unseen_attacker_spread: 0.85 # what the Spread of the shot of an Unseen attacker is multiplied by
 unspotted_spread: 1.5 # and that of a shot at where an opponent is only thought to be
 unsteadiness_half_time: 30 # in which the part of an Unsteadiness above 1 halves
 blow_time: 25 # a Blow: about as quick as a shot from the hip
 blow_damage: 10 # about what a round of a pistol does, whatever the Weapon
-strike_chance: 0.5 # against one that fights hand to hand as well
+strike_chance: 0.5 # against one who fights hand to hand as well
 least_strike_chance: 0.05
 greatest_strike_chance: 0.95
 throw_scatter: 0.1 # a throw of 10 Tiles comes down at most 1 Tile off
@@ -39,6 +39,6 @@ burn_damage: 4 # the damage outcome of a burn
 door_burn_time: 220 # how long a Tile burns before a Door on one of its Edges burns through
 phase_time: 500 # in a Turn-based Tactical combat, how much time each Combatant has in a Phase: 50 Time Units, i.e. 12 Standard steps, or an Aimed shot of a Rifle and 5 of them
 burn_rounds: 2 # in one, flames burn through this many Combat rounds, the one in which they start included
-ducking_time_share: 0.5 # and a Combatant that opponents had Ducking has half its time once its side acts
-reaction_lead: 1.4 # one with all of its time does the first of what it does before anybody answers, e.g. it leans round a corner and shoots
+ducking_time_share: 0.5 # and a Combatant whom opponents had Ducking has half their time once their side acts
+reaction_lead: 1.4 # one with all of their time does the first of what they do before anybody answers, e.g. they lean round a corner and shoot
 time_limit: 60000 # the time at which a Tactical combat ends as Retreated, whatever its state

@@ -15,7 +15,7 @@ formulas:
   - label: 'A hired Agent'
     text: 'Starts on Standby, armed with only a {combat_parameters.fallback_weapon}, and arrives next turn'
   - label: 'Killed or dismissed'
-    text: 'The Agent is gone for good, and its skill with it'
+    text: 'The Agent is gone for good, and their skill with them'
 see_also:
   [
     mechanics_skill,

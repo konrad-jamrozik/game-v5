@@ -22,12 +22,12 @@ Missions builds on [Factions](factions.md): Factions says when a Faction operati
 | --- | --- |
 | Final Mission site state | A [lifecycle state](#mission-site-lifecycle) of a [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) that no transition leaves: Concluded, Expired, or Cancelled. A Mission site reaches one once its outcome is settled; its [Consequences](domain-model.md#leads-investigations-mission-sites-and-missions) then apply and it is [Retired](../foundation/world-history.md#glossary). |
 | Unfinished Mission site | A Mission site whose lifecycle state is not a Final Mission site state, i.e. Active or [Deployed](agents-spec.md#assignments). |
-| Health-adjusted base skill | Of an [Enemy](domain-model.md#combat) at the end of a [Combat](domain-model.md#combat): its [base skill](agents-spec.md#combatant-attributes), reduced by the share of its health that it has lost. Its [exhaustion](agents-spec.md#combatant-attributes) and [effective skill](agents-spec.md#combatant-attributes) do not count. |
+| Health-adjusted base skill | Of an [Enemy](domain-model.md#combat) at the end of a [Combat](domain-model.md#combat): their [base skill](agents-spec.md#combatant-attributes), reduced by the share of their health that they have lost. Their [exhaustion](agents-spec.md#combatant-attributes) and [effective skill](agents-spec.md#combatant-attributes) do not count. |
 | Loss severity | Of a Lost [Mission](domain-model.md#leads-investigations-mission-sites-and-missions): how much of its Enemies' strength still stands when its [Combat ends](combat.md#combat-rounds-and-results), i.e. the Health-adjusted base skill of its Enemies still [able to fight](combat.md#combatant-condition-in-a-combat), as a share of the base skill of all its Enemies. It is above 0 and at most 1. |
-| Capable for deployment | Of an [Agent](domain-model.md#agency-and-agents): neither too weakened nor too exhausted to fight, so that it would not be [Incapacitated](combat.md#combatant-condition-in-a-combat) as soon as its Combat begins. |
+| Capable for deployment | Of an [Agent](domain-model.md#agency-and-agents): neither too weakened nor too exhausted to fight, so that they would not be [Incapacitated](combat.md#combatant-condition-in-a-combat) as soon as their Combat begins. |
 | Scheduled Mission site | A [Response Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) that a ScheduledMissionSite creates at a fixed turn number, rather than a [Faction operation occurrence](domain-model.md#factions), so that the story can bring a [Faction](domain-model.md#factions)'s operation at a set moment of every [Campaign](../foundation/core-concepts.md#campaign-and-session). |
 | Scheduled origin | The origin of a Scheduled Mission site: its ScheduledMissionSite, together with the FactionOperationLevel that its MissionSiteArchetype serves. |
-| Deployable Agent | A [Serving](agents-spec.md#agent-statuses) Agent that the player could [deploy](#deploying-agents) now while the [Transport cap](domain-model.md#agency-and-agents) has a place left: it is [In base](agents-spec.md#agent-statuses), can take orders, and is Capable for deployment. A [Recovering](agents-spec.md#agent-statuses) Agent is In base but cannot take orders, so it is never a Deployable Agent. |
+| Deployable Agent | A [Serving](agents-spec.md#agent-statuses) Agent whom the player could [deploy](#deploying-agents) now while the [Transport cap](domain-model.md#agency-and-agents) has a place left: they are [In base](agents-spec.md#agent-statuses), can take orders, and are Capable for deployment. A [Recovering](agents-spec.md#agent-statuses) Agent is In base but cannot take orders, so they are never a Deployable Agent. |
 
 # Mission GDRs
 
@@ -77,7 +77,7 @@ The stakes of a Response Mission site come from its [Faction operation level](fa
 
 # Mission site creation
 
-A Mission site comes into existence only during an Advance turn, and with it its Enemies, which belong to it alone. It targets one Faction, whose Enemies these are. It remembers where it came from and the [Combat rating](combat.md#combatant-condition-in-a-combat) its Enemies had at first, so that how strong it was stays known after a Combat has changed them. It is created in one of three ways:
+A Mission site comes into existence only during an Advance turn, and with it its Enemies, who belong to it alone. It targets one Faction, whose Enemies these are. It remembers where it came from and the [Combat rating](combat.md#combatant-condition-in-a-combat) its Enemies had at first, so that how strong it was stays known after a Combat has changed them. It is created in one of three ways:
 
 - **From a completed [Investigation](domain-model.md#leads-investigations-mission-sites-and-missions):** completing a [Lead](domain-model.md#leads-investigations-mission-sites-and-missions) can create an Initiative Mission site, which targets the Faction of the Lead.
 - **From a Faction operation occurrence:** each one creates one Response Mission site.
@@ -105,7 +105,7 @@ The [Condition kind](../foundation/conditions.md#glossary) `mission_won` asks wh
 
 ## Mission won with Enemy Condition kind
 
-The Condition kind `mission_won_with_enemy` asks whether the Agency has won a Mission against the Faction where one kind of Enemy stood. Its value is the identifier of an EnemyArchetype. What follows from facing that Enemy, e.g. questioning what it knew, thus opens wherever the Agency faced it, whether at a Mission site it sought out or at one that a Faction operation brought. What became of the Enemy in the Combat plays no part.
+The Condition kind `mission_won_with_enemy` asks whether the Agency has won a Mission against the Faction where one kind of Enemy stood. Its value is the identifier of an EnemyArchetype. What follows from facing that Enemy, e.g. questioning what they knew, thus opens wherever the Agency faced them, whether at a Mission site it sought out or at one that a Faction operation brought. What became of the Enemy in the Combat plays no part.
 
 # Mission site lifecycle
 
@@ -135,7 +135,7 @@ A Mission is a [Campaign instance](../foundation/core-concepts.md#campaign-insta
 
 The player deploys one team to an Active Mission site, at once and for good: nobody joins it later, and nobody can be called back. Only Agents on a [Base Assignment](agents-spec.md#assignments), i.e. on [Standby](agents-spec.md#assignments) or [Training](agents-spec.md#assignments), can go, so an Agent at work elsewhere must be recalled first. How many can be out on all Missions together is limited by the [Transport cap](domain-model.md#agency-and-agents).
 
-A tired Agent can still be deployed, even one that is not [Fit to start work](agents-spec.md#assignments), because sending a tired team may be the only way to answer a Mission site. Only an Agent that would take no part in the Combat, i.e. one that is not Capable for deployment, is never sent.
+A tired Agent can still be deployed, even one who is not [Fit to start work](agents-spec.md#assignments), because sending a tired team may be the only way to answer a Mission site. Only an Agent who would take no part in the Combat, i.e. one who is not Capable for deployment, is never sent.
 
 # Mission resolution
 

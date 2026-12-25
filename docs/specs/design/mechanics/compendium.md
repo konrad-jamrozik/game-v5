@@ -134,7 +134,7 @@ An article that the Player cannot read yet is absent, never shown as missing: no
 
 The Player may know the values of every kind of [Enemy](domain-model.md#combat), Weapon, Armor, and [Ammo](combat.md#ammo) at any time, so that a [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) or a [Combat report](domain-model.md#combat) can always name them. An article about each of them from the first [Turn](../foundation/engine-contract.md#player-actions-and-turns) would still tell too much, e.g. which Enemy, with which Weapon and Armor, waits at the end of the Campaign.
 
-So the article about one waits until the Player has met its subject. An Enemy is met once the Player knows of a kind of Mission site where it stands. A Weapon or an Armor is met once a met Enemy carries it, or once the [Agency](domain-model.md#agency-and-agents) can buy it or has one, while those of a new [Agent](domain-model.md#agency-and-agents), the [Fallback Weapon](combat.md#ammo), and the [Fallback Armor](equipment.md#glossary) are met from the start. Ammo is met with a Weapon that fires it.
+So the article about one waits until the Player has met its subject. An Enemy is met once the Player knows of a kind of Mission site where they stand. A Weapon or an Armor is met once a met Enemy carries it, or once the [Agency](domain-model.md#agency-and-agents) can buy it or has one, while those of a new [Agent](domain-model.md#agency-and-agents), the [Fallback Weapon](combat.md#ammo), and the [Fallback Armor](equipment.md#glossary) are met from the start. Ammo is met with a Weapon that fires it.
 
 # Article links
 

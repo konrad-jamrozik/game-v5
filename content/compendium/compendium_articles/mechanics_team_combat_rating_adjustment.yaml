@@ -6,8 +6,8 @@ title: Team Combat rating adjustment
 terms: [Team Combat rating adjustment, team size factor, skill evenness factor]
 body: >-
   A side is worth more than the sum of its Combatants, because more Combatants share the other side's attacks. Your team
-  is also worth less when a few skilled Agents carry it, because every Agent dies to the same harm whatever its skill, so
-  such a team loses most of its strength with its first few dead. The Team Combat rating adjustment multiplies the
+  is also worth less when a few skilled Agents carry it, because every Agent dies to the same harm whatever their skill,
+  so such a team loses most of its strength with its first few dead. The Team Combat rating adjustment multiplies the
   Combat rating of a side by both.
 formulas:
   - label: 'Team size factor'

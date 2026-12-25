@@ -27,7 +27,7 @@ What a Turn leaves behind is written once, when Advance turn ends it, into the [
 
 # Historical fact preservation
 
-A past value cannot always be recovered from its current replacement. E.g., once enemy-1 has lost 3 of its 10 health, its current health of 7 does not tell that it began the fight with 10. So whatever the [Game rules](core-concepts.md#game-build-and-content) or the player will need of the past must be kept as it was, and must not be overwritten with current calculations. A past calculation kept this way is an [Authoritative value](core-concepts.md#value-classification).
+A past value cannot always be recovered from its current replacement. E.g., once enemy-1 has lost 3 of their 10 health, their current health of 7 does not tell that they began the fight with 10. So whatever the [Game rules](core-concepts.md#game-build-and-content) or the player will need of the past must be kept as it was, and must not be overwritten with current calculations. A past calculation kept this way is an [Authoritative value](core-concepts.md#value-classification).
 
 Not everything is worth keeping, e.g. not every intermediate result of a calculation. What is kept is decided value by value, e.g. a value whose past the player wants to see in a chart has a [Turn series](#turn-series). Whatever a kept record refers to is kept as well; e.g., once enemy-1 is Retired after the [Combat](../mechanics/domain-model.md#combat) of its [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), a [Combat report](../mechanics/domain-model.md#combat) that names enemy-1 still leads to it.
 

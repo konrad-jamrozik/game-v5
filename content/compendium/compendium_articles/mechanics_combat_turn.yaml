@@ -5,11 +5,11 @@ listed_under: combat
 title: Combat turn
 terms: [Combat turn, Combat turns]
 body: >-
-  A Combat turn is one Combatant's part in a phase: it picks a target and attacks it once. A Combat turn is not a turn
-  of the Campaign: a whole Combat, with all its rounds, is fought within one turn.
+  A Combat turn is one Combatant's part in a phase: they pick a target and attack that target once. A Combat turn is not
+  a turn of the Campaign: a whole Combat, with all its rounds, is fought within one turn.
 formulas:
   - label: 'Able to fight'
-    text: 'Selects a target among the Combatants of the other side able to fight, and attacks it once'
+    text: 'Selects a target among the Combatants of the other side able to fight, and attacks them once'
   - label: 'Not able to fight'
     text: 'Does nothing'
   - label: 'The attack'

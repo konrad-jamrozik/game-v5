@@ -1,10 +1,10 @@
 id: tactical_detection_parameters
 type: TacticalDetectionParameters
-# How far and how wide a Combatant notices an opponent of its own measure that makes a Standard step in the open.
+# How far and how wide a Combatant notices an opponent of their own measure who makes a Standard step in the open.
 certain_distance: 20 # for certain up to so many Tiles straight ahead
 distance_fade: 10 # and 10% less with each Tile after that, so nothing at 30
 certain_angle: 45 # for certain up to so many degrees to either side
-angle_fade: 15 # and nothing at 60, where its Line of sight ends
+angle_fade: 15 # and nothing at 60, where their Line of sight ends
 # What the motion of the opponent multiplies both by.
 cautious_detection: 0.8 # a Cautious step, or none
 standard_detection: 1 # and a throw
@@ -22,4 +22,4 @@ standard_noise: 5
 cautious_noise: 1 # who creeps is heard by nobody but a neighbour
 door_noise: 8
 blow_noise: 6
-contact_time: 6000 # how long a side keeps a Contact of an opponent that it neither sees nor hears: 600 Time Units
+contact_time: 6000 # how long a side keeps a Contact of an opponent whom it neither sees nor hears: 600 Time Units

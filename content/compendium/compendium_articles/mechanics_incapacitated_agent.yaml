@@ -5,8 +5,8 @@ listed_under: AgentArchetype
 title: Incapacitated Agent
 terms: [Incapacitated Agent, Incapacitated Agents, incapacitated]
 body: >-
-  An Incapacitated Agent is alive but too weakened or too worn down to fight on in a Combat. It takes no further part
-  in it and is no longer attacked. An Agent that would be incapacitated the moment a Combat starts cannot be deployed.
+  An Incapacitated Agent is alive but too weakened or too worn down to fight on in a Combat. They take no further part
+  in it and are no longer attacked. An Agent who would be incapacitated the moment a Combat starts cannot be deployed.
 formulas:
   - label: 'Too weakened'
     text: 'Effective skill at or below {combat_parameters.incapacitation_skill_fraction} × skill'

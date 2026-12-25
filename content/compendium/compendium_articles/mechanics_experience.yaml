@@ -6,10 +6,10 @@ listed_under: AgentArchetype
 section: Agent mechanics
 terms: [Experience]
 body: >-
-  Agents gain Experience by living through Missions. In a Combat an Agent earns Experience from every attack it makes
-  and from every attack made on it, and it earns more for surviving the Mission, most of all the first few times. An
-  Agent killed in the Combat keeps nothing. Every point of Experience an Agent gains raises its skill by one point; see
-  Skill gain.
+  Agents gain Experience by living through Missions. In a Combat an Agent earns Experience from every attack they make
+  and from every attack made on them, and they earn more for surviving the Mission, most of all the first few times. An
+  Agent killed in the Combat keeps nothing. Every point of Experience an Agent gains raises their skill by one point;
+  see Skill gain.
 formulas:
   - label: 'Each attack made that hits'
     text: '+{agent_parameters.experience_per_attack_hit}'

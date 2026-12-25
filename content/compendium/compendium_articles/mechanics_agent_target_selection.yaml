@@ -5,9 +5,10 @@ listed_under: combat
 title: Agent target selection
 terms: [Agent target selection, selection weight]
 body: >-
-  An Agent picks its target at random, but it is drawn to an Enemy it is likely but not certain to hit, and away from an
-  Enemy with so little health and armor left that much of a hit would be wasted on it. So it neither wastes attacks on
-  long shots nor spends them all finishing off the weakest Enemy. Every Enemy able to fight can still be its target.
+  An Agent picks their target at random, but is drawn to an Enemy they are likely but not certain to hit, and away from
+  an Enemy with so little health and armor left that much of a hit would be wasted on them. So the Agent neither wastes
+  attacks on long shots nor spends them all finishing off the weakest Enemy. Every Enemy able to fight can still be the
+  Agent's target.
 formulas:
   - label: 'Candidates'
     text: 'Every Enemy able to fight at that moment'

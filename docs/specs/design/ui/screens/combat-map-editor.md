@@ -85,4 +85,4 @@ A Custom Combat map becomes content as a CombatMap [GDR](../../foundation/core-c
 
 # Try it
 
-Whether a Combat map works shows only when it is fought on, so the way from drawing to fighting is one step: a Tactical combat of the [Combatants](../../mechanics/domain-model.md#combat) that are set up in the Combat panel starts at once on the Combat map shown, if it is a valid one.
+Whether a Combat map works shows only when it is fought on, so the way from drawing to fighting is one step: a Tactical combat of the [Combatants](../../mechanics/domain-model.md#combat) who are set up in the Combat panel starts at once on the Combat map shown, if it is a valid one.

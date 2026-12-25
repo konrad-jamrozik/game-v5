@@ -24,7 +24,7 @@ A completed Investigation delivers what its Lead promises, e.g. an [Initiative M
 | Actual required progress | The progress points an Investigation must reach to complete, drawn when it starts. It is hidden from the player. |
 | Assessed | Whether an Investigation's progress has ever reached the [assessment threshold](#assessment) of its Lead. |
 | Assessed Lead | A Lead with at least one Assessed Investigation. Its Required progress and Required progress range are Player-visible. |
-| Working member | In an [Advance turn](../foundation/engine-contract.md#player-actions-and-turns): a member of an Investigation's [Current team](domain-model.md#leads-investigations-mission-sites-and-missions) that is a [Working Agent](agents-spec.md#assignments), i.e. that is already [At assignment](domain-model.md#agency-and-agents) on the Investigation. A member [In transit](domain-model.md#agency-and-agents) to the Investigation is not a Working member. |
+| Working member | In an [Advance turn](../foundation/engine-contract.md#player-actions-and-turns): a member of an Investigation's [Current team](domain-model.md#leads-investigations-mission-sites-and-missions) who is a [Working Agent](agents-spec.md#assignments), i.e. who is already [At assignment](domain-model.md#agency-and-agents) on the Investigation. A member [In transit](domain-model.md#agency-and-agents) to the Investigation is not a Working member. |
 
 # Investigation GDRs
 
@@ -76,13 +76,13 @@ Assessment is how the player learns how much work a Lead takes. Once an Investig
 
 ## Completion
 
-A completed Investigation applies the [completion effect](leads-and-progression.md#completion-effect) of its Lead and gives its Agents back: every member of its [Current team](domain-model.md#leads-investigations-mission-sites-and-missions), even one that is still travelling to it, returns to [Standby](agents-spec.md#assignments).
+A completed Investigation applies the [completion effect](leads-and-progression.md#completion-effect) of its Lead and gives its Agents back: every member of its [Current team](domain-model.md#leads-investigations-mission-sites-and-missions), even one who is still travelling to it, returns to [Standby](agents-spec.md#assignments).
 
 # Leaving an Investigation
 
-The members carry the current context of the work, and the most skilled carry the most, so taking members away from an Active Investigation costs progress in proportion to the effective skill that leaves with them. A member leaves when the player recalls it or when it has a [Forced return](agents-spec.md#assignments).
+The members carry the current context of the work, and the most skilled carry the most, so taking members away from an Active Investigation costs progress in proportion to the effective skill that leaves with them. A member leaves when the player recalls them or when they have a [Forced return](agents-spec.md#assignments).
 
-A member still [In transit](domain-model.md#agency-and-agents) to the Investigation carries none of the work yet. So an Investigation whose Working members all leave loses its whole progress, although a newcomer on its way keeps it Active.
+A member still [In transit](domain-model.md#agency-and-agents) to the Investigation carries none of the work yet. So an Investigation whose Working members all leave loses its whole progress, although a newcomer on their way keeps it Active.
 
 An Investigation that has lost its whole team has nobody left who knows the work, so it becomes Abandoned.
 

@@ -8,7 +8,7 @@ start_spread: 4.5 # every Spread is in degrees, for a shooter with a shooting_ac
 best_spread: 3.2 # a short weapon comes to bear at once and never gets precise, so it hits little past 15 Tiles
 aim_half_time: 15 # and it settles fast
 kick: 1 # what each Fire widens the Spread by
-tracking: 6 # a target that crosses the view at this many degrees a Time Unit halves the pace of the Aim
+tracking: 6 # a target who crosses the view at this many degrees a Time Unit halves the pace of the Aim
 range: 12 # the distance, in Tiles, within which the Tactical AI brings the Weapon to bear
 shot_types: [hip_shot, snap_shot, aimed_shot]
 shot_costs: [75, 125, 200] # in a Turn-based Tactical combat, what each of these Shot types costs of a Phase, from raising the weapon to the next shot
@@ -104,7 +104,7 @@ start_spread: 3
 best_spread: 1
 aim_half_time: 12
 kick: 2
-tracking: 8 # the best there is at a target that runs past
+tracking: 8 # the best there is at a target who runs past
 range: 8
 shot_types: [hip_shot, snap_shot]
 shot_costs: [100, 175]
@@ -122,8 +122,8 @@ start_spread: 7.7
 best_spread: 0.2
 aim_half_time: 35
 kick: 3
-tracking: 1 # and nearly unable to follow a target that crosses the view
-range: 48 # as far as the best of eyes see, so each sniper shoots from as far off as its own do
+tracking: 1 # and nearly unable to follow a target who crosses the view
+range: 48 # as far as the best of eyes see, so each sniper shoots from as far off as their own do
 shot_types: [hip_shot, snap_shot, aimed_shot, scoped_shot]
 shot_costs: [175, 250, 375, 440] # a Scoped shot leaves just enough of a Phase for a Stand up or a Kneel, and a Rotation by 180 degrees
 weight: 7

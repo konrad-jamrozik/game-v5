@@ -5,7 +5,7 @@ listed_under: AgentArchetype
 title: Away Agent
 terms: [Away Agent, Away Agents]
 body: >-
-  An Away Agent is not at your Agency's base, whatever its health and exhaustion. Every serving Agent is either an
+  An Away Agent is not at your Agency's base, whatever their health and exhaustion. Every serving Agent is either an
   Away Agent or an In base Agent.
 formulas:
   - label: 'Away'

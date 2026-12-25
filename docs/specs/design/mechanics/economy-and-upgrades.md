@@ -127,15 +127,15 @@ The Agency's income is its funding and what each Agent working on Contracting br
 
 ## Upkeep
 
-Every Serving Agent costs the same in each Advance turn, whether or not it is working. Upkeep is always paid in full, even when the Agency cannot afford it.
+Every Serving Agent costs the same in each Advance turn, whether or not they are working. Upkeep is always paid in full, even when the Agency cannot afford it.
 
 # Hiring Agents
 
-Hiring turns money into Agents at a fixed price for each, up to the Agent cap. A hired Agent costs upkeep from the next Advance turn on, before it has done any work, because it must first [travel](agents-spec.md#transit-rule) to the Agency's base.
+Hiring turns money into Agents at a fixed price for each, up to the Agent cap. A hired Agent costs upkeep from the next Advance turn on, before they have done any work, because they must first [travel](agents-spec.md#transit-rule) to the Agency's base.
 
 # Dismissing Agents
 
-Dismissing an Agent ends its service, and with it its upkeep. Only an Agent that has arrived on [Standby](agents-spec.md#assignments) can be [Dismissed](agents-spec.md#agent-statuses), and it brings no money back. The player may dismiss every Agent: an Agency that employs none is valid.
+Dismissing an Agent ends their service, and with it their upkeep. Only an Agent who has arrived on [Standby](agents-spec.md#assignments) can be [Dismissed](agents-spec.md#agent-statuses), and this brings no money back. The player may dismiss every Agent: an Agency that employs none is valid.
 
 # Upgrades
 
@@ -143,7 +143,7 @@ Upgrades let the Agency spend money on lasting improvements instead of on more A
 
 ## Upgrade effects
 
-Every Upgrade improves exactly one value, which its `effect` names, for the whole Agency and from the moment it is bought. No Upgrade raises an Agent's weapon damage or armor: its [equipment](equipment.md#equipping-agents) gives them.
+Every Upgrade improves exactly one value, which its `effect` names, for the whole Agency and from the moment it is bought. No Upgrade raises an Agent's weapon damage or armor: the Agent's [equipment](equipment.md#equipping-agents) gives them.
 
 | Effect identifier | Kind | The value one acquisition raises by the Upgrade's Increment |
 | --- | --- | --- |
@@ -153,7 +153,7 @@ Every Upgrade improves exactly one value, which its `effect` names, for the whol
 | `agent_max_health` | Max health Upgrade | The [effective max health](agents-spec.md#combatant-attributes) of every Serving Agent, and with it the Agent's [current health](agents-spec.md#combatant-attributes). |
 | `training_skill_gain` | Rate Upgrade | The [training skill gain](agents-spec.md#growth): how much [base skill](agents-spec.md#combatant-attributes) an Agent gains at a time on Training. |
 | `exhaustion_recovery` | Rate Upgrade | The [exhaustion](agents-spec.md#combatant-attributes) an Agent loses in each Advance turn of rest. |
-| `health_recovery` | Rate Upgrade | The percent of its effective max health that an Agent on [Recovery](agents-spec.md#assignments) regains in each Advance turn. |
+| `health_recovery` | Rate Upgrade | The percent of their effective max health that an Agent on [Recovery](agents-spec.md#assignments) regains in each Advance turn. |
 
 An Upgrade that improves the Agents improves all of them alike, those hired after the purchase included.
 

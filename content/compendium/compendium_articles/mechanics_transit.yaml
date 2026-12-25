@@ -7,7 +7,7 @@ section: Assignments
 terms: [transit, in transit]
 body: >-
   Agents need time to travel. An Agent sent away from base, recalled to it, newly hired, or returning from a Mission is
-  in transit for one turn. In transit it does nothing and cannot be given orders, but it still costs upkeep.
+  in transit for one turn. In transit they do nothing and cannot be given orders, but they still cost upkeep.
 formulas:
   - label: 'Length'
     text: 'Always one turn'

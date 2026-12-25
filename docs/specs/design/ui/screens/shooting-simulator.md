@@ -10,7 +10,7 @@
 
 # Overview
 
-How a [Weapon handling](../../mechanics/tactical-combat.md#shots) shoots is a few numbers, and whether they are right shows only at a distance and behind cover: whether a pistol is good at once and poor far off, whether a sniper rifle hits as far as a [Combatant](../../mechanics/domain-model.md#combat) sees, what Sandbags take from a shot, and whether a shot passes over one of its own side that kneels in front. The Shooting simulator is the screen on which the Game designer puts one shooter at any distance from one target that never falls, sees on the ground and through its sights where its shots would go, and changes the numbers until they are right.
+How a [Weapon handling](../../mechanics/tactical-combat.md#shots) shoots is a few numbers, and whether they are right shows only at a distance and behind cover: whether a pistol is good at once and poor far off, whether a sniper rifle hits as far as a [Combatant](../../mechanics/domain-model.md#combat) sees, what Sandbags take from a shot, and whether a shot passes over one of its own side who kneels in front. The Shooting simulator is the screen on which the Game designer puts one shooter at any distance from one target who never falls, sees on the ground and through the shooter's sights where their shots would go, and changes the numbers until they are right.
 
 Everything it shows is what a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) would do, because it is one: the screen builds its ground as a Combat map, places the Combatants on it, and has the rules of Tactical combat work out every [Spread](../../mechanics/tactical-combat.md#shots) and every [Hit chance](../../mechanics/combat.md#combat-rounds-and-results). Only Fire mode lets its time pass.
 
@@ -20,9 +20,9 @@ It stands beside the [Combat simulator V2](combat-simulator-v2.md): that one sho
 
 | Term | Definition |
 | --- | --- |
-| Shooting simulator | The screen of the GUI on which the Game designer measures the shots of one [Combatant](../../mechanics/domain-model.md#combat) at another that stays, on ground of a few [Pieces](../../mechanics/tactical-combat.md#pieces), and tunes the values of shooting. |
-| Sights view | The part of the Shooting simulator that draws what the shooter sees from its [Weapon voxel](../../mechanics/tactical-combat.md#bodies) toward the [Aim point](../../mechanics/tactical-combat.md#shots), with the [Spread](../../mechanics/tactical-combat.md#shots) over it. |
-| Second Agent | The Combatant of the side of the shooter that the Shooting simulator places, where the Game designer asks for it, to stand in the way of a shot. |
+| Shooting simulator | The screen of the GUI on which the Game designer measures the shots of one [Combatant](../../mechanics/domain-model.md#combat) at another who stays, on ground of a few [Pieces](../../mechanics/tactical-combat.md#pieces), and tunes the values of shooting. |
+| Sights view | The part of the Shooting simulator that draws what the shooter sees from their [Weapon voxel](../../mechanics/tactical-combat.md#bodies) toward the [Aim point](../../mechanics/tactical-combat.md#shots), with the [Spread](../../mechanics/tactical-combat.md#shots) over it. |
+| Second Agent | The Combatant of the side of the shooter whom the Shooting simulator places, where the Game designer asks for it, to stand in the way of a shot. |
 | Shooting values | The [Weapon handlings](../../mechanics/tactical-combat.md#weaponhandling) and the [TacticalCombatParameters](../../mechanics/tactical-combat.md#tacticalcombatparameters) by which the Shooting simulator measures: those of the [Game build](../../foundation/core-concepts.md#game-build-and-content), with the Game designer's edits in place of the values they change. |
 | Hit count | How many of the shots of one [Volley](../../mechanics/tactical-combat.md#shots) hit the Combatant shot at. |
 | Volley playback | The playing of one Volley of the [Shot type](../../mechanics/tactical-combat.md#shots) on the Shooting simulator's views, from a lowered weapon, as its Spread narrows and its [Fires](../../mechanics/tactical-combat.md#shots) follow, without any time of the [Tactical combat](../../mechanics/tactical-combat.md#combat-map) passing. |
@@ -35,19 +35,19 @@ The Shooting simulator is a tool of the Game designer, as the [Combat simulator 
 
 The shot is judged by how it looks and by its numbers at once, so the [Map view](combat-simulator-v2.md#glossary) of the [Combat simulator V2](combat-simulator-v2.md#glossary), the Sights view, and the controls of the shot stand side by side, and the Sights view stays in sight while the numbers change. Either view can be made the large one, and the controls can take most of the screen, so that all charts or all values are seen at once.
 
-On request both views draw the outline of every [Voxel](../../mechanics/tactical-combat.md#combat-map) over each Piece and over each Combatant, in its [Side colour](combat-simulator-v2.md#glossary), so that the Game designer sees what a shot meets.
+On request both views draw the outline of every [Voxel](../../mechanics/tactical-combat.md#combat-map) over each Piece and over each Combatant, in their [Side colour](combat-simulator-v2.md#glossary), so that the Game designer sees what a shot meets.
 
 # Ground
 
-The ground is a bare floor that the screen builds and that is not content, with room for the shooter near and far, in front of the target and to its side. It is drawn as a floor and nothing more. The Game designer puts cover round the target, e.g. [Sandbags](../../mechanics/tactical-combat.md#pieces) or a [Wall](../../mechanics/tactical-combat.md#pieces) past which it leans, so that what cover takes from a shot is measured.
+The ground is a bare floor that the screen builds and that is not content, with room for the shooter near and far, in front of the target and to their side. It is drawn as a floor and nothing more. The Game designer puts cover round the target, e.g. [Sandbags](../../mechanics/tactical-combat.md#pieces) or a [Wall](../../mechanics/tactical-combat.md#pieces) past which the target leans, so that what cover takes from a shot is measured.
 
 # Shooter, target, and Second Agent
 
-Two shots differ only by what the Game designer sets. The Combatants have full health, no armor, and the [Attributes](../../mechanics/attributes.md#glossary) of a trained soldier, but for those that a control sets. The target is [invincible](../../mechanics/tactical-combat.md#combatants), so that it is shot at again and again, and nothing hides it from the shooter but what stands between them.
+Two shots differ only by what the Game designer sets. The Combatants have full health, no armor, and the [Attributes](../../mechanics/attributes.md#glossary) of a trained soldier, but for those that a control sets. The target is [invincible](../../mechanics/tactical-combat.md#combatants), so that they are shot at again and again, and nothing hides them from the shooter but what stands between the two.
 
-What is set is what the rules read of a shot: the Weapon and the [Shot type](../../mechanics/tactical-combat.md#shots), how well the shooter shoots and how it last moved, how each of the two holds itself, and where they stand. The target may be taken to cross the line of the shot. That sets only what the Spreads are measured for: the target never leaves its [Tile](../../mechanics/tactical-combat.md#combat-map), and its figure walks on the spot in the gait of its [Step type](../../mechanics/tactical-combat.md#position-and-sight).
+What is set is what the rules read of a shot: the Weapon and the [Shot type](../../mechanics/tactical-combat.md#shots), how well the shooter shoots and how they last moved, how each of the two holds themselves, and where they stand. The target may be taken to cross the line of the shot. That sets only what the Spreads are measured for: the target never leaves their [Tile](../../mechanics/tactical-combat.md#combat-map), and their figure walks on the spot in the gait of their [Step type](../../mechanics/tactical-combat.md#position-and-sight).
 
-The Second Agent shows what one of its own side in the way takes from a shot, e.g. how far ahead of a shooter that is not [Kneeling](../../mechanics/tactical-combat.md#position-and-sight) it may kneel and still be shot over. It is invincible too, and it changes no Spread.
+The Second Agent shows what one of the shooter's own side in the way takes from a shot, e.g. how far ahead of a shooter who is not [Kneeling](../../mechanics/tactical-combat.md#position-and-sight) the Second Agent may kneel and still be shot over. They are invincible too, and they change no Spread.
 
 # Spread and Hit chance
 

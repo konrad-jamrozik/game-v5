@@ -10,7 +10,7 @@
 
 # Overview
 
-The game is a [Campaign](../foundation/core-concepts.md#campaign-and-session) in which the player runs one Agency against the Factions that oppose it. Everything the Agency does, its Agents do: each Agent is an operative who does one thing at a time, so sending it to one task always means taking it from another.
+The game is a [Campaign](../foundation/core-concepts.md#campaign-and-session) in which the player runs one Agency against the Factions that oppose it. Everything the Agency does, its Agents do: each Agent is an operative who does one thing at a time, so sending them to one task always means taking them from another.
 
 The concepts are arranged around where the Agency's work comes from and where it leads. The Agency finds work by investigating Leads, and the Factions create work through their operations. Either can lead to a Mission site, a place where Enemies are present for a limited time. Deploying a team of Agents to a Mission site creates a Mission, in which they fight those Enemies.
 
@@ -26,10 +26,10 @@ The player-controlled organization, its Agents, what each Agent is doing, and wh
 | --- | --- | --- |
 | Agency | The organization the player controls in a [Campaign](../foundation/core-concepts.md#campaign-and-session). It holds the money, funding, upgrades, and the Weapons, Armors, and rounds it [keeps in store](equipment.md#storage), and employs the Agents. |  |
 | Agent | An operative employed by the Agency, whom the player assigns to Investigations and Missions. |  |
-| Assignment | What an Agent is currently assigned to do, e.g. take part in a particular Investigation or Mission. | Current assignment. Assignable, of an Agent, because it names no Assignment: an Agent instead e.g. [can take orders](agents-spec.md#agents-that-can-take-orders), is [Fit to start work](agents-spec.md#glossary), or is a [Deployable Agent](missions.md#glossary). |
-| Agent status | Where an Agent stands with respect to its Assignment and its employment, e.g. still travelling to its Assignment or no longer serving. [Agents](agents-spec.md) states the other Agent statuses. | Task phase; Agent lifecycle state |
-| At assignment | The Agent status of an Agent carrying out its Assignment. |  |
-| In transit | The Agent status of an Agent still travelling to its Assignment. |  |
+| Assignment | What an Agent is currently assigned to do, e.g. take part in a particular Investigation or Mission. | Current assignment. Assignable, of an Agent, because it names no Assignment: an Agent instead e.g. [can take orders](agents-spec.md#agents-who-can-take-orders), is [Fit to start work](agents-spec.md#glossary), or is a [Deployable Agent](missions.md#glossary). |
+| Agent status | Where an Agent stands with respect to their Assignment and their employment, e.g. still travelling to their Assignment or no longer serving. [Agents](agents-spec.md) states the other Agent statuses. | Task phase; Agent lifecycle state |
+| At assignment | The Agent status of an Agent carrying out their Assignment. |  |
+| In transit | The Agent status of an Agent still travelling to their Assignment. |  |
 | Participation history | The permanent record of which Agents took part in which past Investigations and Missions. | Participation; agent history; past participation |
 | Upgrade | A permanent improvement the Agency buys with money, any number of times. |  |
 | Agent cap | The most Agents the Agency can employ when it hires another one. |  |
@@ -63,7 +63,7 @@ A Combat, its participants, and its [retained](../foundation/world-history.md#gl
 | --- | --- | --- |
 | Combat | One armed clash between the Agents deployed to a Mission site and the Enemies there, fought in full within one [Advance turn](../foundation/engine-contract.md#player-actions-and-turns), or the same clash fought for a developer tool on Agents and Enemies it supplies. | Battle; skirmish; fight, as a noun. Ordinary verbs, e.g. "Agents fight Enemies", remain valid. |
 | Combatant | An Agent or an Enemy as a participant in a Combat, or one of those who fight a [Tactical combat](tactical-combat.md). |  |
-| Combatant Role Type | What an Agent or an Enemy must have in order to be a Combatant, and what it gains while a Combat lasts. |  |
+| Combatant Role Type | What an Agent or an Enemy must have in order to be a Combatant, and what they gain while a Combat lasts. |  |
 | Enemy | An opponent present at one Mission site, whom the Agency's Agents fight in a Combat. |  |
 | Combat report | The record of how a Combat went, kept as part of the [Turn report](../foundation/campaign-state.md#glossary) of the Advance turn that fought it and used to determine its Mission's Consequences. | Battle result |
 
@@ -161,13 +161,13 @@ Campaign instances reference each other as follows. Every row holds in every [Wo
 | From | To | How many | Reference |
 | --- | --- | --- | --- |
 | Agent | The Agency | Exactly one | Immutable reference |
-| Agent, through its Assignment | An Investigation, or a Mission | At most one | Mutable reference |
+| Agent, through their Assignment | An Investigation, or a Mission | At most one | Mutable reference |
 | Investigation | The Lead GDR it investigates | Exactly one | Immutable reference |
 | Mission site | The Faction it targets | Exactly one | Immutable reference |
 | Initiative Mission site | Its origin: the Investigation whose completion created it | Exactly one | Immutable reference |
 | Response Mission site | Its origin: the Faction operation occurrence that created it, which identifies the initiating Faction, or, for one that game data creates at a fixed turn number, the GDR that creates it | Exactly one; each Faction operation occurrence creates exactly one Response Mission site | Immutable reference |
 | Mission | The Mission site at which it takes place | Exactly one; a Mission site has at most one Mission | Immutable reference |
-| Enemy | The Mission site at which it is present | Exactly one | Immutable reference |
+| Enemy | The Mission site at which they are present | Exactly one | Immutable reference |
 
 A Mission site is either an Initiative Mission site or a Response Mission site, so every Mission site has exactly one origin. An Initiative Mission site identifies, through its origin Investigation, the Lead that created it. A Faction operation occurrence that spans several Mission sites, or that has no Response Mission site, is out of scope.
 

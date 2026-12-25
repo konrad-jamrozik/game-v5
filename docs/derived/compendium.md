@@ -52,7 +52,7 @@ See also: [Panic](#panic) · [Faction operations](#faction-operations) · [Winni
 
 Source: `content/compendium/compendium_articles/guide_agents.yaml`
 
-Every [Agent](#agents) has one [Assignment](#assignments) at a time. On Standby it rests and waits for orders, [Contracting](#contracting) earns [money](#money-and-funding), [Training](#training) raises [skill](#skill), an [Investigation](#investigations) follows a [Lead](#leads), and a [Mission](#missions) fights at a [Mission site](#mission-sites). [Wounded](#recovery) Agents go to Recovery until they have healed. Sending an Agent away from base or calling it back costs a [turn](#turns) [in transit](#transit), so change Assignments with care, and let Agents rest before their [exhaustion](#exhaustion) builds up.
+Every [Agent](#agents) has one [Assignment](#assignments) at a time. On Standby they rest and wait for orders, [Contracting](#contracting) earns [money](#money-and-funding), [Training](#training) raises [skill](#skill), an [Investigation](#investigations) follows a [Lead](#leads), and a [Mission](#missions) fights at a [Mission site](#mission-sites). [Wounded](#recovery) Agents go to Recovery until they have healed. Sending an Agent away from base or calling them back costs a [turn](#turns) [in transit](#transit), so change Assignments with care, and let Agents rest before their [exhaustion](#exhaustion) builds up.
 
 See also: [Assignments](#assignments) · [Transit](#transit) · [Exhaustion](#exhaustion)
 
@@ -62,7 +62,7 @@ See also: [Assignments](#assignments) · [Transit](#transit) · [Exhaustion](#ex
 
 Source: `content/compendium/compendium_articles/mechanics_able_to_fight.yaml`
 
-A [Combatant](#combatant) able to fight is alive and not [Incapacitated](#incapacitated-agent): it still attacks on its [Combat turn](#combat-turn), and it can still be attacked. A side that has no Combatant able to fight has lost the [Combat](#combat). An Incapacitated Combatant is alive, so an Incapacitated Agent survives the Combat.
+A [Combatant](#combatant) able to fight is alive and not [Incapacitated](#incapacitated-agent): they still attack on their [Combat turn](#combat-turn), and they can still be attacked. A side that has no Combatant able to fight has lost the [Combat](#combat). An Incapacitated Combatant is alive, so an Incapacitated Agent survives the Combat.
 
 | Formulas |  |
 | --- | --- |
@@ -79,7 +79,7 @@ See also: [Combatant](#combatant) · [Incapacitated Agent](#incapacitated-agent)
 
 Source: `content/compendium/compendium_articles/mechanics_agent_target_selection.yaml`
 
-An [Agent](#agents) picks its target at random, but it is drawn to an Enemy it is likely but not certain to hit, and away from an Enemy with so little [health](#health) and [armor](#damage) left that much of a hit would be wasted on it. So it neither wastes attacks on long shots nor spends them all finishing off the weakest Enemy. Every Enemy [able to fight](#able-to-fight) can still be its target.
+An [Agent](#agents) picks their target at random, but is drawn to an Enemy they are likely but not certain to hit, and away from an Enemy with so little [health](#health) and [armor](#damage) left that much of a hit would be wasted on them. So the Agent neither wastes attacks on long shots nor spends them all finishing off the weakest Enemy. Every Enemy [able to fight](#able-to-fight) can still be the Agent's target.
 
 | Formulas |  |
 | --- | --- |
@@ -102,7 +102,7 @@ Agents are the people of your Agency. Each one has [skill](#skill), [health](#he
 | Starting team       | 8 Agents, ready for orders on the first [turn](#turns), each armed with a Combat pistol |
 | A new Agent         | Skill 100, health 30, no exhaustion                                                     |
 | A hired Agent       | Starts on Standby, armed with only a Knife, and arrives next turn                       |
-| Killed or dismissed | The Agent is gone for good, and its skill with it                                       |
+| Killed or dismissed | The Agent is gone for good, and their skill with them                                   |
 
 See also: [Skill](#skill) · [Health](#health) · [Exhaustion](#exhaustion) · [Assignments](#assignments) · [Hiring and upkeep](#hiring-and-upkeep) · [Deployable Agent](#deployable-agent) · [Fit to start work](#fit-to-start-work) · [In base Agent](#in-base-agent) · [Away Agent](#away-agent) · [Rested Agent](#rested-agent) · [Recovering Agent](#recovering-agent) · [Incapacitated Agent](#incapacitated-agent) · [Field agent](#field-agent)
 
@@ -110,13 +110,13 @@ See also: [Skill](#skill) · [Health](#health) · [Exhaustion](#exhaustion) · [
 
 Source: `content/compendium/compendium_articles/mechanics_ammo_in_combat.yaml`
 
-Your [Agents](#agents) fight with the [rounds](#equipment-and-storage) of ammo the Agency has in Storage. An Agent whose rounds run out fights on with its [knife](#knife) until the [Combat](#combat) ends. Enemies never run out.
+Your [Agents](#agents) fight with the [rounds](#equipment-and-storage) of ammo the Agency has in Storage. An Agent whose rounds run out fights on with their [knife](#knife) until the [Combat](#combat) ends. Enemies never run out.
 
 | Formulas |  |
 | --- | --- |
-| Each attack of an Agent | Spends one round of the ammo its weapon uses, hit or miss |
+| Each attack of an Agent | Spends one round of the ammo their weapon uses, hit or miss |
 | The last round | The attack that spends it still hits with the weapon |
-| Out of ammo | The Agent's [weapon damage](#damage) becomes that of its knife, in its attacks and in its [Combat rating](#combat-rating) |
+| Out of ammo | The Agent's [weapon damage](#damage) becomes that of their knife, in their attacks and in their [Combat rating](#combat-rating) |
 | A weapon without ammo | Spends nothing, e.g. a knife |
 | Shared | Every Agent whose weapon uses one ammo draws on the same rounds |
 
@@ -135,7 +135,7 @@ Every [Agent](#agents) has exactly one Assignment: Standby, [Contracting](#contr
 | From Contracting or an Investigation | Can only be recalled to Standby |
 | In transit, deployed, or on Recovery | Cannot be given orders |
 | Starting Contracting, Training, or an Investigation | Needs full [health](#health) and [exhaustion](#exhaustion) of at most 30 |
-| Dismissing | Only an Agent on Standby that is not in transit |
+| Dismissing | Only an Agent on Standby who is not in transit |
 
 See also: [Contracting](#contracting) · [Training](#training) · [Investigations](#investigations) · [Missions](#missions) · [Recovery](#recovery) · [Transit](#transit)
 
@@ -143,7 +143,7 @@ See also: [Contracting](#contracting) · [Training](#training) · [Investigation
 
 Source: `content/compendium/compendium_articles/mechanics_away_agent.yaml`
 
-An Away Agent is not at your Agency's base, whatever its [health](#health) and [exhaustion](#exhaustion). Every serving [Agent](#agents) is either an Away Agent or an [In base Agent](#in-base-agent).
+An Away Agent is not at your Agency's base, whatever their [health](#health) and [exhaustion](#exhaustion). Every serving [Agent](#agents) is either an Away Agent or an [In base Agent](#in-base-agent).
 
 | Formulas |  |
 | --- | --- |
@@ -188,14 +188,14 @@ See also: [Retreat](#retreat) · [Able to fight](#able-to-fight) · [Missions](#
 
 Source: `content/compendium/compendium_articles/mechanics_combat_phase.yaml`
 
-Each [Combat round](#combat-round) has two phases: the Agents' phase, in which every [Agent](#agents) takes its [Combat turn](#combat-turn), and then the Enemies' phase, in which every Enemy does. Within a phase the most skilled [Combatant](#combatant) goes first, so a strong Agent often strikes before a weaker one is put at risk.
+Each [Combat round](#combat-round) has two phases: the Agents' phase, in which every [Agent](#agents) takes their [Combat turn](#combat-turn), and then the Enemies' phase, in which every Enemy does. Within a phase the most skilled [Combatant](#combatant) goes first, so a strong Agent often strikes before a weaker one is put at risk.
 
 | Formulas          |                                                                                                  |
 | ----------------- | ------------------------------------------------------------------------------------------------ |
 | Agents' phase     | Each Agent of your team takes one Combat turn                                                    |
 | Enemies' phase    | Each Enemy takes one Combat turn                                                                 |
 | Phase order       | From the highest to the lowest [effective skill](#skill) at the start of the phase               |
-| Ties              | The Combatant listed earlier in its side goes first                                              |
+| Ties              | The Combatant listed earlier in their side goes first                                            |
 | Set for the phase | The order does not change within a phase, even when a Combatant is hit and loses effective skill |
 
 See also: [Combat round](#combat-round) · [Combat turn](#combat-turn) · [Skill](#skill)
@@ -204,19 +204,19 @@ See also: [Combat round](#combat-round) · [Combat turn](#combat-turn) · [Skill
 
 Source: `content/compendium/compendium_articles/mechanics_combat_rating.yaml`
 
-A Combat rating measures how strong a side is in a [Combat](#combat), so that you can weigh your team against the Enemies before you [deploy](#missions) it. [Effective skill](#skill) carries most of it, and a rating factor adjusts it for how hard a [Combatant](#combatant) hits, how much harm it can take, and how much its [armor](#damage) absorbs. Your team also weighs it during a Combat, to decide whether to [retreat](#retreat).
+A Combat rating measures how strong a side is in a [Combat](#combat), so that you can weigh your team against the Enemies before you [deploy](#missions) it. [Effective skill](#skill) carries most of it, and a rating factor adjusts it for how hard a [Combatant](#combatant) hits, how much harm they can take, and how much their [armor](#damage) absorbs. Your team also weighs it during a Combat, to decide whether to [retreat](#retreat).
 
 | Formulas |  |
 | --- | --- |
 | Rating factor | Half the sum of weapon damage ÷ 10, [max health](#health) ÷ 30, and armor ÷ 20 |
 | At the rating bases | A Combatant with weapon damage 10, max health 30, and no armor has a rating factor of 1 |
 | [Exhaustion](#exhaustion) factor | 1 up to exhaustion 70; each point above it takes 1/30 of the whole Combat rating, on top of what exhaustion already takes from effective skill |
-| One Combatant | Its effective skill × its rating factor × its exhaustion factor, rounded down |
+| One Combatant | Their effective skill × their rating factor × their exhaustion factor, rounded down |
 | A side | The sum of effective skill × rating factor × exhaustion factor over its Combatants [able to fight](#able-to-fight), × its [Team Combat rating adjustment](#team-combat-rating-adjustment), rounded down once |
 | Enemies: Team Combat rating adjustment | n ^ (1.3 − 1), where n is the number of Combatants able to fight, so that a larger side counts for more than its sum |
 | Your team: Team Combat rating adjustment | The Enemies' adjustment × (1 − 0.25 × the Gini coefficient of your [Agents](#agents)' effective skill), so that a team carried by a few skilled Agents counts for less: four Agents of skill 300 lose nothing, while Agents of skill 900, 100, 100, and 100 have a Gini coefficient of 0.5 |
 | [Incapacitated](#incapacitated-agent) Combatants | Add nothing to the Combat rating of their side |
-| Base Combat rating | An Agent's effective skill alone, shown beside its Combat rating so that you can see how much its [equipment](#equipment-and-storage) and [Upgrades](#upgrades) add |
+| Base Combat rating | An Agent's effective skill alone, shown beside their Combat rating so that you can see how much their [equipment](#equipment-and-storage) and [Upgrades](#upgrades) add |
 
 See also: [Combat](#combat) · [Team Combat rating adjustment](#team-combat-rating-adjustment) · [Retreat](#retreat) · [Damage](#damage) · [Skill](#skill) · [Missions](#missions)
 
@@ -229,7 +229,7 @@ Every [Combat](#combat) leaves a Combat report, a full account from which you ca
 | Formulas |  |
 | --- | --- |
 | Outcome | The [Combat outcome](#combat-outcome) and the number of [rounds](#equipment-and-storage) |
-| Combatants | Each with its values at the start and at the end, the damage it dealt and took, and, for an [Agent](#agents), what it learned |
+| Combatants | Each with their values at the start and at the end, the damage they dealt and took, and, for an [Agent](#agents), what they learned |
 | [Combat ratings](#combat-rating) | Of each side at the start and after every round |
 | Ammo | The rounds at hand at the start and left at the end |
 | Combat log | Every attack, in order |
@@ -257,11 +257,11 @@ See also: [Combat phase](#combat-phase) · [Combat turn](#combat-turn) · [Retre
 
 Source: `content/compendium/compendium_articles/mechanics_combat_turn.yaml`
 
-A Combat turn is one [Combatant](#combatant)'s part in a phase: it picks a target and attacks it once. A Combat turn is not a [turn](#turns) of the Campaign: a whole [Combat](#combat), with all its [rounds](#equipment-and-storage), is fought within one turn.
+A Combat turn is one [Combatant](#combatant)'s part in a phase: they pick a target and attack that target once. A Combat turn is not a [turn](#turns) of the Campaign: a whole [Combat](#combat), with all its [rounds](#equipment-and-storage), is fought within one turn.
 
 | Formulas |  |
 | --- | --- |
-| [Able to fight](#able-to-fight) | Selects a target among the Combatants of the other side able to fight, and attacks it once |
+| [Able to fight](#able-to-fight) | Selects a target among the Combatants of the other side able to fight, and attacks them once |
 | Not able to fight | Does nothing |
 | The attack | Hits with its [hit chance](#hit-chance); a hit deals [damage](#damage), and the attack tires both sides, hit or miss |
 | Ends the Combat | When the attack leaves one side with no Combatant able to fight; no further Combat turn is taken |
@@ -276,11 +276,11 @@ A Combatant is anyone who takes part in a [Combat](#combat): each [Agent](#agent
 
 | Formulas |  |
 | --- | --- |
-| What it fights with | Its [effective skill](#skill), its [health](#health), the [weapon damage](#damage) of its weapon, and the armor it wears |
-| Effective skill | Falls as it loses health and tires, so a worn-down Combatant hits less often and is hit more often |
-| Armor | Starts each Combat whole and absorbs the damage of hits before its health does |
-| Leaving the Combat | Killed when its health reaches 0, or [Incapacitated](#incapacitated-agent) while still alive |
-| An Enemy | Belongs to its Mission site, never [runs out of ammo](#ammo-in-a-combat), and never recovers |
+| What they fight with | Their [effective skill](#skill), their [health](#health), the [weapon damage](#damage) of their weapon, and the armor they wear |
+| Effective skill | Falls as they lose health and tire, so a worn-down Combatant hits less often and is hit more often |
+| Armor | Starts each Combat whole and absorbs the damage of hits before their health does |
+| Leaving the Combat | Killed when their health reaches 0, or [Incapacitated](#incapacitated-agent) while still alive |
+| An Enemy | Belongs to their Mission site, never [runs out of ammo](#ammo-in-a-combat), and never recovers |
 
 See also: [Able to fight](#able-to-fight) · [Combat](#combat) · [Damage](#damage) · [Skill](#skill) · [Health](#health)
 
@@ -288,7 +288,7 @@ See also: [Able to fight](#able-to-fight) · [Combat](#combat) · [Damage](#dama
 
 Source: `content/compendium/compendium_articles/mechanics_contracting.yaml`
 
-Contracting sends an [Agent](#agents) out to work for [money](#money-and-funding). It is your steady income beside funding, and it pays a little more for a skilled Agent and a little less for a [tired](#exhaustion) one. An Agent on Contracting is away from base, so getting it back for a [Mission](#missions) takes a [turn](#turns). Only as many Agents can contract at once as the Contracting cap allows.
+Contracting sends an [Agent](#agents) out to work for [money](#money-and-funding). It is your steady income beside funding, and it pays a little more for a skilled Agent and a little less for a [tired](#exhaustion) one. An Agent on Contracting is away from base, so getting them back for a [Mission](#missions) takes a [turn](#turns). Only as many Agents can contract at once as the Contracting cap allows.
 
 | Formulas |  |
 | --- | --- |
@@ -305,14 +305,14 @@ See also: [Money and funding](#money-and-funding) · [Exhaustion](#exhaustion) �
 
 Source: `content/compendium/compendium_articles/mechanics_damage.yaml`
 
-A hit deals damage to its target. How much depends on the weapon of the attacker, with some luck either way. The armor of the target absorbs the damage first, and only what armor does not absorb removes [health](#health). The weapon and the armor an [Agent](#agents) wears decide both, and an Agent whose [rounds](#equipment-and-storage) run out hits with its [knife](#knife).
+A hit deals damage to its target. How much depends on the weapon of the attacker, with some luck either way. The armor of the target absorbs the damage first, and only what armor does not absorb removes [health](#health). The weapon and the armor an [Agent](#agents) wears decide both, and an Agent whose [rounds](#equipment-and-storage) run out hits with their [knife](#knife).
 
 | Formulas |  |
 | --- | --- |
 | Damage of a hit | A whole number from weapon damage × (1 − 0.5), rounded up, to weapon damage × (1 + 0.5), rounded down; each is equally likely |
-| Weapon damage of an Agent | That of the weapon it wears, or of its knife once its rounds run out |
-| Armor of an Agent | That of the armor it wears |
-| Armor of an Enemy | That of the armor it wears |
+| Weapon damage of an Agent | That of the weapon they wear, or of their knife once their rounds run out |
+| Armor of an Agent | That of the armor they wear |
+| Armor of an Enemy | That of the armor they wear |
 | Armor in a hit | The damage first lowers armor, down to zero; only the rest removes health |
 | Lost armor | Costs no health and no [effective skill](#skill), and is whole again at the start of the next [Combat](#combat) |
 | A miss | No damage |
@@ -327,8 +327,8 @@ A Deployable Agent is one you can send to a [Mission site](#mission-sites) right
 
 | Formulas |  |
 | --- | --- |
-| Where it is | [In base](#in-base-agent), on [Standby](#assignments) or [Training](#training), and not [in transit](#transit) |
-| How worn down it may be | Not so worn down that it would be [incapacitated](#incapacitated-agent) the moment the [Combat](#combat) starts |
+| Where they are | [In base](#in-base-agent), on [Standby](#assignments) or [Training](#training), and not [in transit](#transit) |
+| How worn down they may be | Not so worn down that they would be [incapacitated](#incapacitated-agent) the moment the [Combat](#combat) starts |
 | Never deployable | An [Agent](#agents) in transit, deployed, [recovering](#recovery), on [Contracting](#contracting), or on an [Investigation](#investigations) |
 
 See also: [In base Agent](#in-base-agent) · [Incapacitated Agent](#incapacitated-agent) · [Missions](#missions)
@@ -337,7 +337,7 @@ See also: [In base Agent](#in-base-agent) · [Incapacitated Agent](#incapacitate
 
 Source: `content/compendium/compendium_articles/mechanics_enemy_target_selection.yaml`
 
-Enemies have no such judgement as your [Agents](#agents): an Enemy strikes at whichever Agent is in reach, so its attacks spread evenly over your team. A larger team shares the Enemies' attacks among more Agents.
+Enemies have no such judgement as your [Agents](#agents): an Enemy strikes at whichever Agent is in reach, so the Enemy's attacks spread evenly over your team. A larger team shares the Enemies' attacks among more Agents.
 
 | Formulas            |                                                                         |
 | ------------------- | ----------------------------------------------------------------------- |
@@ -350,14 +350,14 @@ See also: [Agent target selection](#agent-target-selection) · [Combat turn](#co
 
 Source: `content/compendium/compendium_articles/mechanics_equipment.yaml`
 
-The Agency keeps its weapons, [armor](#damage), and rounds in Storage. Each [Agent](#agents) wears one weapon and one armor from it, and you can swap them at any time. Every attack an Agent makes with a gun spends one round from Storage, and every [Mission](#missions) of a [turn](#turns) draws on the same rounds, in the order you deployed them. An Agent whose rounds run out fights on with its [knife](#knife). A won Mission brings back the weapons of the Enemies and a few of their rounds; a lost one can cost your Agents their gear.
+The Agency keeps its weapons, [armor](#damage), and rounds in Storage. Each [Agent](#agents) wears one weapon and one armor from it, and you can swap them at any time. Every attack an Agent makes with a gun spends one round from Storage, and every [Mission](#missions) of a [turn](#turns) draws on the same rounds, in the order you deployed them. An Agent whose rounds run out fights on with their [knife](#knife). A won Mission brings back the weapons of the Enemies and a few of their rounds; a lost one can cost your Agents their gear.
 
 | Formulas |  |
 | --- | --- |
 | Selling | Brings 0.5 of the price, rounded down for the whole sale |
 | Buying | At the full price, once an interrogation has shown where to get it |
-| Running out | An Agent with no round left attacks with its Knife until the [Combat](#combat) ends |
-| No gear | An Agent with no other weapon fights with its Knife, and one with no other armor wears its Standard uniform |
+| Running out | An Agent with no round left attacks with their Knife until the [Combat](#combat) ends |
+| No gear | An Agent with no other weapon fights with their Knife, and one with no other armor wears their Standard uniform |
 | Low on rounds | Fewer than 10 rounds in Storage for each Agent whose weapon uses them |
 | Spoils of war | Every weapon of the Enemies of a won Mission, each with 0 to 4 rounds |
 | [Retreat](#retreat) | The gear of the Agents killed is lost |
@@ -369,7 +369,7 @@ See also: [Knife](#knife) · [Standard uniform](#standard-uniform) · [Combat pi
 
 Source: `content/compendium/compendium_articles/mechanics_exhaustion.yaml`
 
-Exhaustion measures how tired an [Agent](#agents) is. Work and fighting raise it, and only rest on [Standby](#assignments) or [Recovery](#recovery) lowers it. A tired Agent works and fights worse, one that is too tired cannot start new work, and one that works on regardless is sent back to rest.
+Exhaustion measures how tired an [Agent](#agents) is. Work and fighting raise it, and only rest on [Standby](#assignments) or [Recovery](#recovery) lowers it. A tired Agent works and fights worse, one who is too tired cannot start new work, and one who works on regardless is sent back to rest.
 
 | Formulas |  |
 | --- | --- |
@@ -392,7 +392,7 @@ See also: [Recovery](#recovery) · [Skill](#skill) · [Assignments](#assignments
 
 Source: `content/compendium/compendium_articles/mechanics_experience.yaml`
 
-[Agents](#agents) gain Experience by living through [Missions](#missions). In a [Combat](#combat) an Agent earns Experience from every attack it makes and from every attack made on it, and it earns more for surviving the Mission, most of all the first few times. An Agent killed in the Combat keeps nothing. Every point of Experience an Agent gains raises its [skill](#skill) by one point; see [Skill gain](#skill-gain).
+[Agents](#agents) gain Experience by living through [Missions](#missions). In a [Combat](#combat) an Agent earns Experience from every attack they make and from every attack made on them, and they earn more for surviving the Mission, most of all the first few times. An Agent killed in the Combat keeps nothing. Every point of Experience an Agent gains raises their [skill](#skill) by one point; see [Skill gain](#skill-gain).
 
 | Formulas                      |                                                                        |
 | ----------------------------- | ---------------------------------------------------------------------- |
@@ -447,7 +447,7 @@ See also: [Faction operations](#faction-operations) · [Panic](#panic) · [Winni
 
 Source: `content/compendium/compendium_articles/mechanics_fit_to_start_work.yaml`
 
-An [Agent](#agents) that is Fit to start work is [rested](#rested-agent) and healthy enough to begin [Contracting](#contracting), [Training](#training), or an [Investigation](#investigations). An Agent already at work keeps working until it is too [tired](#exhaustion), even once it is no longer fit to start.
+An [Agent](#agents) who is Fit to start work is [rested](#rested-agent) and healthy enough to begin [Contracting](#contracting), [Training](#training), or an [Investigation](#investigations). An Agent already at work keeps working until they are too [tired](#exhaustion), even once they are no longer fit to start.
 
 | Formulas |  |
 | --- | --- |
@@ -461,14 +461,14 @@ See also: [Exhaustion](#exhaustion) · [Health](#health) · [Assignments](#assig
 
 Source: `content/compendium/compendium_articles/mechanics_health.yaml`
 
-Health is how much harm an [Agent](#agents) or an Enemy can still take. Hits in a [Combat](#combat) remove it once [armor](#damage) stops absorbing them, and an Agent whose health reaches zero is killed for good. An Agent that has lost health also fights worse until it has healed.
+Health is how much harm an [Agent](#agents) or an Enemy can still take. Hits in a [Combat](#combat) remove it once [armor](#damage) stops absorbing them, and an Agent whose health reaches zero is killed for good. An Agent who has lost health also fights worse until they have healed.
 
 | Formulas |  |
 | --- | --- |
 | Max health of an Agent | 30 |
 | Health at zero | An Agent is killed; an Enemy is dead |
 | Lost health | Lowers [effective skill](#skill) in proportion: half the health, half the skill |
-| Healing | Only on [Recovery](#recovery), where every Agent that survives a [Mission](#missions) below max health is sent |
+| Healing | Only on [Recovery](#recovery), where every Agent who survives a [Mission](#missions) below max health is sent |
 
 See also: [Recovery](#recovery) · [Damage](#damage) · [Skill](#skill) · [Equipment and Storage](#equipment-and-storage)
 
@@ -476,7 +476,7 @@ See also: [Recovery](#recovery) · [Damage](#damage) · [Skill](#skill) · [Equi
 
 Source: `content/compendium/compendium_articles/mechanics_hiring_and_upkeep.yaml`
 
-Hiring adds an [Agent](#agents) to your Agency for a one-time cost, and every Agent you keep costs upkeep each [turn](#turns), whatever it is doing. The Agent cap limits how many Agents you can have. Dismissing an Agent ends its upkeep and frees its place, with no refund.
+Hiring adds an [Agent](#agents) to your Agency for a one-time cost, and every Agent you keep costs upkeep each [turn](#turns), whatever they are doing. The Agent cap limits how many Agents you can have. Dismissing an Agent ends their upkeep and frees their place, with no refund.
 
 | Formulas |  |
 | --- | --- |
@@ -484,7 +484,7 @@ Hiring adds an [Agent](#agents) to your Agency for a one-time cost, and every Ag
 | Upkeep | 10 money for each Agent each turn, including Agents [in transit](#transit), [deployed](#missions), or on [Recovery](#recovery) |
 | Agent cap | 20 Agents, plus [Upgrades](#upgrades) |
 | A hired Agent | Counts toward the cap and upkeep at once, and arrives on [Standby](#assignments) next turn |
-| Dismissing | Only an Agent on Standby that is not in transit; it never returns |
+| Dismissing | Only an Agent on Standby who is not in transit; they never return |
 
 See also: [Agents](#agents) · [Money and funding](#money-and-funding) · [Agent cap](#agent-cap)
 
@@ -507,7 +507,7 @@ See also: [Damage](#damage) · [Skill](#skill) · [Agent target selection](#agen
 
 Source: `content/compendium/compendium_articles/mechanics_in_base_agent.yaml`
 
-An In base Agent is at your Agency's base, whatever its [health](#health) and [exhaustion](#exhaustion). Every serving [Agent](#agents) is either an In base Agent or an [Away Agent](#away-agent).
+An In base Agent is at your Agency's base, whatever their [health](#health) and [exhaustion](#exhaustion). Every serving [Agent](#agents) is either an In base Agent or an [Away Agent](#away-agent).
 
 | Formulas |  |
 | --- | --- |
@@ -520,7 +520,7 @@ See also: [Away Agent](#away-agent) · [Assignments](#assignments) · [Transit](
 
 Source: `content/compendium/compendium_articles/mechanics_incapacitated_agent.yaml`
 
-An Incapacitated Agent is alive but too weakened or too worn down to fight on in a [Combat](#combat). It takes no further part in it and is no longer attacked. An [Agent](#agents) that would be incapacitated the moment a Combat starts cannot be [deployed](#missions).
+An Incapacitated Agent is alive but too weakened or too worn down to fight on in a [Combat](#combat). They take no further part in it and are no longer attacked. An [Agent](#agents) who would be incapacitated the moment a Combat starts cannot be [deployed](#missions).
 
 | Formulas      |                                                                         |
 | ------------- | ----------------------------------------------------------------------- |
@@ -638,13 +638,13 @@ See also: [Faction operations](#faction-operations) · [Winning and losing](#win
 
 Source: `content/compendium/compendium_articles/mechanics_recovering_agent.yaml`
 
-A Recovering Agent has come home [wounded](#recovery) from a [Mission](#missions) and has arrived on Recovery, where it heals and rests. It is [in base](#in-base-agent), but it cannot be given orders until it is back at [max health](#health).
+A Recovering Agent has come home [wounded](#recovery) from a [Mission](#missions) and has arrived on Recovery, where they heal and rest. They are [in base](#in-base-agent), but they cannot be given orders until they are back at [max health](#health).
 
-| Formulas   |                                                                                     |
-| ---------- | ----------------------------------------------------------------------------------- |
-| Recovering | On Recovery and no longer [in transit](#transit)                                    |
-| Orders     | None: it cannot be deployed, sent away, trained, or [dismissed](#hiring-and-upkeep) |
-| Leaving    | Back on [Standby](#assignments) at once when its health is full                     |
+| Formulas   |                                                                                       |
+| ---------- | ------------------------------------------------------------------------------------- |
+| Recovering | On Recovery and no longer [in transit](#transit)                                      |
+| Orders     | None: they cannot be deployed, sent away, trained, or [dismissed](#hiring-and-upkeep) |
+| Leaving    | Back on [Standby](#assignments) at once when their health is full                     |
 
 See also: [Recovery](#recovery) · [In base Agent](#in-base-agent) · [Health](#health)
 
@@ -652,7 +652,7 @@ See also: [Recovery](#recovery) · [In base Agent](#in-base-agent) · [Health](#
 
 Source: `content/compendium/compendium_articles/mechanics_recovery.yaml`
 
-An [Agent](#agents) that comes back from a [Mission](#missions) with lost [health](#health) goes to Recovery and stays there until it is back at max health. You cannot send an Agent to Recovery or take it off early. A [recovering Agent](#recovering-agent) also rests, so its [exhaustion](#exhaustion) falls.
+An [Agent](#agents) who comes back from a [Mission](#missions) with lost [health](#health) goes to Recovery and stays there until they are back at max health. You cannot send an Agent to Recovery or take them off early. A [recovering Agent](#recovering-agent) also rests, so their [exhaustion](#exhaustion) falls.
 
 | Formulas |  |
 | --- | --- |
@@ -668,13 +668,13 @@ See also: [Health](#health) · [Exhaustion](#exhaustion) · [Health recovery](#h
 
 Source: `content/compendium/compendium_articles/mechanics_rested_agent.yaml`
 
-A Rested Agent has no [exhaustion](#exhaustion) left, so more rest cannot make it any fresher. Its [health](#health) may still be low.
+A Rested Agent has no [exhaustion](#exhaustion) left, so more rest cannot make them any fresher. Their [health](#health) may still be low.
 
 | Formulas |  |
 | --- | --- |
 | Exhaustion | 0 |
 | Getting there | Each [turn](#turns) on [Standby](#assignments) or [Recovery](#recovery) lowers exhaustion by 5, plus [Upgrades](#upgrades) |
-| Max [combat rating](#combat-rating) | The combat rating the [Agent](#agents) would have if it were Rested and had lost no health |
+| Max [combat rating](#combat-rating) | The combat rating the [Agent](#agents) would have if they were Rested and had lost no health |
 
 See also: [Exhaustion](#exhaustion) · [Fit to start work](#fit-to-start-work) · [Combat rating](#combat-rating)
 
@@ -697,7 +697,7 @@ See also: [Combat](#combat) · [Combat outcome](#combat-outcome) · [Missions](#
 
 Source: `content/compendium/compendium_articles/mechanics_skill.yaml`
 
-Skill is how good an [Agent](#agents) is at everything it does: earning [money](#money-and-funding), investigating, and fighting. [Training](#training) and [Missions](#missions) raise it for good, and nothing lowers it. Lost [health](#health) and [exhaustion](#exhaustion) reduce how much of its skill an Agent can use, until it has healed and [rested](#rested-agent); what is left is its effective skill.
+Skill is how good an [Agent](#agents) is at everything they do: earning [money](#money-and-funding), investigating, and fighting. [Training](#training) and [Missions](#missions) raise it for good, and nothing lowers it. Lost [health](#health) and [exhaustion](#exhaustion) reduce how much of their skill an Agent can use, until they have healed and [rested](#rested-agent); what is left is their effective skill.
 
 | Formulas |  |
 | --- | --- |
@@ -712,7 +712,7 @@ See also: [Skill gain](#skill-gain) · [Health](#health) · [Exhaustion](#exhaus
 
 Source: `content/compendium/compendium_articles/mechanics_skill_gain.yaml`
 
-An [Agent](#agents)'s [skill](#skill) rises in two ways: by [Training](#training), and by the [Experience](#experience) it gains from the [Missions](#missions) it survives. Every point of Experience becomes one point of skill.
+An [Agent](#agents)'s [skill](#skill) rises in two ways: by [Training](#training), and by the [Experience](#experience) they gain from the [Missions](#missions) they survive. Every point of Experience becomes one point of skill.
 
 | Formulas                        |                                |
 | ------------------------------- | ------------------------------ |
@@ -725,7 +725,7 @@ See also: [Skill](#skill) · [Training](#training) · [Experience](#experience) 
 
 Source: `content/compendium/compendium_articles/mechanics_team_combat_rating_adjustment.yaml`
 
-A side is worth more than the sum of its [Combatants](#combatant), because more Combatants share the other side's attacks. Your team is also worth less when a few skilled [Agents](#agents) carry it, because every Agent dies to the same harm whatever its [skill](#skill), so such a team loses most of its strength with its first few dead. The Team Combat rating adjustment multiplies the [Combat rating](#combat-rating) of a side by both.
+A side is worth more than the sum of its [Combatants](#combatant), because more Combatants share the other side's attacks. Your team is also worth less when a few skilled [Agents](#agents) carry it, because every Agent dies to the same harm whatever their [skill](#skill), so such a team loses most of its strength with its first few dead. The Team Combat rating adjustment multiplies the [Combat rating](#combat-rating) of a side by both.
 
 | Formulas |  |
 | --- | --- |
@@ -757,7 +757,7 @@ See also: [Skill gain](#skill-gain) · [Exhaustion](#exhaustion) · [Training ca
 
 Source: `content/compendium/compendium_articles/mechanics_transit.yaml`
 
-[Agents](#agents) need time to travel. An Agent sent away from base, recalled to it, newly [hired](#hiring-and-upkeep), or returning from a [Mission](#missions) is in transit for one [turn](#turns). In transit it does nothing and cannot be given orders, but it still costs upkeep.
+[Agents](#agents) need time to travel. An Agent sent away from base, recalled to it, newly [hired](#hiring-and-upkeep), or returning from a [Mission](#missions) is in transit for one [turn](#turns). In transit they do nothing and cannot be given orders, but they still cost upkeep.
 
 | Formulas |  |
 | --- | --- |
@@ -787,7 +787,7 @@ The game is played in turns. During a turn you give orders, and each takes effec
 | 6. [Mission sites](#mission-sites) | Open Mission sites count down, and those out of time expire |
 | 7. [Factions](#factions) | Factions grow more active and carry out [operations](#faction-operations) |
 | 8. Rest | Agents on [Recovery](#recovery) heal, and Agents on [Standby](#assignments) or Recovery lose [exhaustion](#exhaustion) |
-| 9. Arrivals | Agents that were [in transit](#transit) when the turn was advanced arrive |
+| 9. Arrivals | Agents who were [in transit](#transit) when the turn was advanced arrive |
 | 10. [Panic](#panic) | Every change to Panic of this turn is applied at once |
 | 11. Ending | [Victory](#winning-and-losing) and defeat are checked |
 
@@ -831,7 +831,7 @@ See also: [Factions](#factions) · [Panic](#panic) · [Money and funding](#money
 
 Source: `content/compendium/compendium_articles/field_agent_article.yaml`
 
-The backbone of the Agency: a trained [operative](#operative) who can investigate, earn [money](#money-and-funding) on contract, train, or fight. Every [Agent](#agents) you [hire](#hiring-and-upkeep) starts as a Field agent and grows through [Training](#training) and the [Missions](#missions) it survives.
+The backbone of the Agency: a trained [operative](#operative) who can investigate, earn [money](#money-and-funding) on contract, train, or fight. Every [Agent](#agents) you [hire](#hiring-and-upkeep) starts as a Field agent and grows through [Training](#training) and the [Missions](#missions) they survive.
 
 | `field_agent` | AgentArchetype     |
 | ------------- | ------------------ |
@@ -1003,7 +1003,7 @@ A [battle suit](#battle-suit) with extra plating, built to breach a defended pos
 
 Source: `content/compendium/compendium_articles/standard_uniform_article.yaml`
 
-The uniform the Agency issues to every [Agent](#agents), with an [armor](#damage) of 0. An Agent wears it whenever it wears no other armor, and nobody can take it away. In a [Combat](#combat), a hit wears down armor before it removes any [health](#health), and armor is whole again for the next Combat.
+The uniform the Agency issues to every [Agent](#agents), with an [armor](#damage) of 0. An Agent wears it whenever they wear no other armor, and nobody can take it away. In a [Combat](#combat), a hit wears down armor before it removes any [health](#health), and armor is whole again for the next Combat.
 
 | `standard_uniform` | Armor              |
 | ------------------ | ------------------ |

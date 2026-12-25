@@ -30,12 +30,12 @@ The Combat simulator has no [Campaign](../../foundation/core-concepts.md#campaig
 
 # Teams
 
-Every value a Combat reads of a [Combatant](../../mechanics/domain-model.md#combat) can be set, so that any Combat can be tried. A Combatant is first filled from the content, and each of its values can then be changed for it alone:
+Every value a Combat reads of a [Combatant](../../mechanics/domain-model.md#combat) can be set, so that any Combat can be tried. A Combatant is first filled from the content, and each of their values can then be changed for them alone:
 
-- **[Agent](../../mechanics/domain-model.md#agency-and-agents):** its Weapon gives it its [effective weapon damage](../../mechanics/agents-spec.md#combatant-attributes), and its Armor its [effective armor](../../mechanics/agents-spec.md#combatant-attributes).
-- **[Enemy](../../mechanics/domain-model.md#combat):** its EnemyArchetype gives it all its values, as it gives them to a new Enemy of a Campaign.
+- **[Agent](../../mechanics/domain-model.md#agency-and-agents):** their Weapon gives them their [effective weapon damage](../../mechanics/agents-spec.md#combatant-attributes), and their Armor their [effective armor](../../mechanics/agents-spec.md#combatant-attributes).
+- **[Enemy](../../mechanics/domain-model.md#combat):** their EnemyArchetype gives them all their values, as it gives them to a new Enemy of a Campaign.
 
-What a Combatant was filled from also decides how the Combat replay draws it. A whole side is filled at once, too: the Agents' side from a [DetachedCombatTeam](../../mechanics/combat.md#detachedcombatteam), and the [Enemies' side](../../mechanics/combat.md#combatant-condition-in-a-combat) with the Enemies that a new [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of one MissionSiteArchetype would have.
+What a Combatant was filled from also decides how the Combat replay draws it. A whole side is filled at once, too: the Agents' side from a [DetachedCombatTeam](../../mechanics/combat.md#detachedcombatteam), and the [Enemies' side](../../mechanics/combat.md#combatant-condition-in-a-combat) with the Enemies whom a new [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of one MissionSiteArchetype would have.
 
 The setup is a Global configuration setting, so it outlasts the [Session](../../foundation/core-concepts.md#campaign-and-session).
 

@@ -5,7 +5,7 @@
 | Spec ID | LVIEW |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | What the Leads View of the Campaign screen is for, and why it shows Leads and the Agents that may investigate them the way it does. |
+| Owns | What the Leads View of the Campaign screen is for, and why it shows Leads and the Agents who may investigate them the way it does. |
 | Conventions | [Specification Conventions](../../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -24,7 +24,7 @@ For the selected Lead, the Player sees what its completion does, e.g. which [Mis
 
 # Team
 
-The Player staffs the [Investigation](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of the selected [Lead](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) in the same view, adding [Agents](../../mechanics/domain-model.md#agency-and-agents) or recalling them. Only Agents that can start at once are offered. Their [Assignment](../../mechanics/domain-model.md#agency-and-agents) is not shown, because each of them can start the Investigation from the one it has.
+The Player staffs the [Investigation](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of the selected [Lead](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) in the same view, adding [Agents](../../mechanics/domain-model.md#agency-and-agents) or recalling them. Only Agents who can start at once are offered. Their [Assignment](../../mechanics/domain-model.md#agency-and-agents) is not shown, because each of them can start the Investigation from the one they have.
 
 While the Player picks Agents, the view estimates how much progress the whole team would make each [Turn](../../foundation/engine-contract.md#player-actions-and-turns). It leads to the [Agents View](agents-view.md) and back, so that the Player can look an [Agent](../../mechanics/domain-model.md#agency-and-agents) over, or rest or free others, before staffing.
 

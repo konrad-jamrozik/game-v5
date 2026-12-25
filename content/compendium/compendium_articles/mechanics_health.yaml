@@ -7,8 +7,8 @@ section: Agent mechanics
 terms: [health, max health]
 body: >-
   Health is how much harm an Agent or an Enemy can still take. Hits in a Combat remove it once armor stops absorbing
-  them, and an Agent whose health reaches zero is killed for good. An Agent that has lost health also fights worse until
-  it has healed.
+  them, and an Agent whose health reaches zero is killed for good. An Agent who has lost health also fights worse until
+  they have healed.
 formulas:
   - label: 'Max health of an Agent'
     text: '{field_agent.base_health}'
@@ -17,5 +17,5 @@ formulas:
   - label: 'Lost health'
     text: 'Lowers effective skill in proportion: half the health, half the skill'
   - label: 'Healing'
-    text: 'Only on Recovery, where every Agent that survives a Mission below max health is sent'
+    text: 'Only on Recovery, where every Agent who survives a Mission below max health is sent'
 see_also: [mechanics_recovery, mechanics_damage, mechanics_skill, mechanics_equipment]

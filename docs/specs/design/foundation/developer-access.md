@@ -40,7 +40,7 @@ An override is a [Player cheat action](#player-cheat-actions), so [Determinism](
 
 A tool that studies the game, e.g. one that balances [GDR](core-concepts.md#game-build-and-content) values, is only as good as its agreement with play: a result computed by different code than the Campaign runs says nothing about the Campaign. A [Developer tool](engine-contract.md#api-surfaces) therefore runs a part of the [Game rules](core-concepts.md#game-build-and-content) itself, never a copy or an approximation of it, on inputs its caller supplies. Given the inputs that play gave that part, it produces what play produced.
 
-It changes nothing in the Current campaign and uses up none of its chance: the random outcomes it needs derive from a seed of its own. It reads the Current campaign only where its caller asks for that, e.g. to try out a fight with an Agent as it is now.
+It changes nothing in the Current campaign and uses up none of its chance: the random outcomes it needs derive from a seed of its own. It reads the Current campaign only where its caller asks for that, e.g. to try out a fight with an Agent as they are now.
 
 # Revealed presentation
 

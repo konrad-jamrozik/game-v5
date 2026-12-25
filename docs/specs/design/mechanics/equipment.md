@@ -22,7 +22,7 @@ Equipment builds on [Combat](combat.md), which says what a Weapon, an Armor, and
 | --- | --- | --- |
 | Item | A [Weapon](combat.md#weapon) or an [Armor](combat.md#armor) that has a `price`, i.e. one the [Agency](domain-model.md#agency-and-agents) can hold in Storage, buy, and sell. | Inventory item; gear piece |
 | Storage | What the Agency holds and no [Agent](domain-model.md#agency-and-agents) wears: for each Item and each [AmmoType](combat.md#ammotype), a count of at least 0. | Inventory; armory |
-| Fallback Armor | The Armor an Agent wears when it wears no Item Armor, `fallback_armor` of [EquipmentParameters](#equipmentparameters), e.g. a uniform. It is never an Item and cannot be taken away, and neither can the [Fallback Weapon](combat.md#ammo). |  |
+| Fallback Armor | The Armor an Agent wears when they wear no Item Armor, `fallback_armor` of [EquipmentParameters](#equipmentparameters), e.g. a uniform. It is never an Item and cannot be taken away, and neither can the [Fallback Weapon](combat.md#ammo). |  |
 | Equipped count | For one Item, the number of [Serving](agents-spec.md#agent-statuses) Agents wearing it. |  |
 | Owned count | For one Item, its count in Storage plus its Equipped count; for one AmmoType, its count in Storage. |  |
 | Unlocked | Whether the Agency may buy an Item or an AmmoType. |  |
@@ -63,13 +63,13 @@ Being Unlocked governs only buying: the Agency can equip and sell an Item it has
 
 # Equipping Agents
 
-Every [Serving](agents-spec.md#agent-statuses) Agent wears exactly one Weapon and one Armor, each either an Item or the Fallback Weapon or Fallback Armor. The Player may change either at any time, whatever the Agent is doing, even when it is [Deployed](agents-spec.md#assignments) already. An Item that is put on comes out of Storage, and the one it replaces goes back, so gear passes from Agent to Agent without loss.
+Every [Serving](agents-spec.md#agent-statuses) Agent wears exactly one Weapon and one Armor, each either an Item or the Fallback Weapon or Fallback Armor. The Player may change either at any time, whatever the Agent is doing, even when they are [Deployed](agents-spec.md#assignments) already. An Item that is put on comes out of Storage, and the one it replaces goes back, so gear passes from Agent to Agent without loss.
 
 The Fallback Weapon and the Fallback Armor never come from Storage and never run out, so that no Agent is ever without a Weapon and an Armor.
 
 ## Equipment of new and departing Agents
 
-An Agent of the initial roster comes with the Weapon and the Armor of its [AgentArchetype](agents-spec.md#agentarchetype). A hired Agent comes with that Armor but only with the Fallback Weapon, so that the Agency arms the Agents it hires from its own Storage. When an Agent is [Dismissed](agents-spec.md#agent-statuses), every Item it wears goes into Storage.
+An Agent of the initial roster comes with the Weapon and the Armor of their [AgentArchetype](agents-spec.md#agentarchetype). A hired Agent comes with that Armor but only with the Fallback Weapon, so that the Agency arms the Agents it hires from its own Storage. When an Agent is [Dismissed](agents-spec.md#agent-statuses), every Item they wear goes into Storage.
 
 # Buying Items
 
@@ -77,7 +77,7 @@ The Agency buys Unlocked Items and rounds at their `price`, as many as it can pa
 
 # Selling Items
 
-The Agency can sell any Item and any rounds it owns, Unlocked or not, for a share of their `price`. Selling may also take Items off the Agents that wear them, from the least skilled first, and leaves those with the Fallback Weapon or the Fallback Armor.
+The Agency can sell any Item and any rounds it owns, Unlocked or not, for a share of their `price`. Selling may also take Items off the Agents who wear them, from the least skilled first, and leaves those with the Fallback Weapon or the Fallback Armor.
 
 # Ammo short
 
@@ -99,7 +99,7 @@ What becomes of the Items worn by the Agents of the team depends on the [Combat 
 
 ## Spoils of war
 
-A Won Mission brings back what the [Enemies](domain-model.md#combat) carried, except their Armor, which the fight has ruined. For every [Enemy](domain-model.md#combat) of the [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions), whatever became of it, the Agency gains its Weapon, if that is an Item, and a few rounds for it. So Weapons can be won, and Armor only bought.
+A Won Mission brings back what the [Enemies](domain-model.md#combat) carried, except their Armor, which the fight has ruined. For every [Enemy](domain-model.md#combat) of the [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions), whatever became of them, the Agency gains their Weapon, if that is an Item, and a few rounds for it. So Weapons can be won, and Armor only bought.
 
 # TODOs
 

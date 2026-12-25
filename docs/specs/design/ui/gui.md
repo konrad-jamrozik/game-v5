@@ -28,7 +28,7 @@ Its screens follow the life of a [Session](../foundation/core-concepts.md#campai
 | Ctrl | The modifier key that a specification names Ctrl, e.g. in "Ctrl+click": the Ctrl key, and on a Mac also the Command key, so that every action held with Ctrl works with the key a Mac uses in its place. |
 | View trail | The places that the Player came through to reach the one shown, most recent last, which [the Escape key retraces](screens/campaign-screen.md#view-trail). |
 | Back control | The button of the open Detail view that [goes back to the last place of the View trail](screens/campaign-screen.md#view-trail), shown while the View trail is not empty. |
-| Enemy label | The name by which the GUI shows an [Enemy](../mechanics/domain-model.md#combat): its EnemyArchetype's name and [its number](#enemy-labels) among the Enemies of that EnemyArchetype at its [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), e.g. "initiate-2". |
+| Enemy label | The name by which the GUI shows an [Enemy](../mechanics/domain-model.md#combat): their EnemyArchetype's name and [their number](#enemy-labels) among the Enemies of that EnemyArchetype at their [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), e.g. "initiate-2". |
 | Short Enemy label | The [short form](#enemy-labels) of an Enemy label, by the EnemyArchetype's abbreviation, e.g. "init-2", used only where a full one has no room. |
 | Mission site title | The [full name](#mission-site-titles) by which the GUI shows a Mission site wherever it reports what the Mission site's [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) brought, e.g. "Apprehend member · Red Dawn · Initiative · #3". |
 | Rank | The [standing](#ranks) by which the GUI says how skilled an [Agent](../mechanics/domain-model.md#agency-and-agents) is when rested, e.g. "Junior Agent". |
@@ -93,7 +93,7 @@ Every large number has a comma between each group of three digits, wherever the 
 
 # Decimal quantities shown
 
-The rules read whole numbers, so the GUI shows a [Decimal quantity](../foundation/numbers.md#glossary) as a whole number. It is rounded so that it never reads as having reached a threshold it has not reached, and the Player can trust it at a glance: [exhaustion](../mechanics/agents-spec.md#exhaustion-and-exact-exhaustion) is rounded up and everything else down, e.g. so that an Agent still on [Recovery](../mechanics/agents-spec.md#assignments) never reads as having its full health.
+The rules read whole numbers, so the GUI shows a [Decimal quantity](../foundation/numbers.md#glossary) as a whole number. It is rounded so that it never reads as having reached a threshold it has not reached, and the Player can trust it at a glance: [exhaustion](../mechanics/agents-spec.md#exhaustion-and-exact-exhaustion) is rounded up and everything else down, e.g. so that an Agent still on [Recovery](../mechanics/agents-spec.md#assignments) never reads as having their full health.
 
 Decimals are shown only for what the Player watches creep toward the next whole number, because rounding would hide it, e.g. the progress an Investigation gains in one Advance turn, [Panic](../mechanics/domain-model.md#campaign-standing), what one more acquisition of a [Rate Upgrade](../mechanics/economy-and-upgrades.md#glossary) brings, and the skill, health, and exhaustion in the [Agent details](screens/agents-view.md#agent-details).
 
@@ -103,17 +103,17 @@ The Player meets the same few kinds of Enemy everywhere, so the GUI lists them i
 
 # Agent shown by name
 
-The Player knows Agents as people, so the GUI names every [Agent](../mechanics/domain-model.md#agency-and-agents) by its [Agent name](../mechanics/agents-spec.md#agent-names). Because two Agents can share a name, the [Instance ID](../foundation/campaign-instances.md#glossary) of an Agent is shown where the Player needs to be certain which one is meant, i.e. in its [Agent details](screens/agents-view.md#agent-details) and before it is dismissed, and nowhere else.
+The Player knows Agents as people, so the GUI names every [Agent](../mechanics/domain-model.md#agency-and-agents) by its [Agent name](../mechanics/agents-spec.md#agent-names). Because two Agents can share a name, the [Instance ID](../foundation/campaign-instances.md#glossary) of an Agent is shown where the Player needs to be certain which one is meant, i.e. in their [Agent details](screens/agents-view.md#agent-details) and before they are dismissed, and nowhere else.
 
 # Enemy labels
 
-The Player meets Enemies only a few at a time, at one [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), and tells them apart by what they are. So the GUI shows every Enemy by its Enemy label, never by its [Instance ID](../foundation/campaign-instances.md#glossary), e.g. "soldier-2" for the second Soldier of its Mission site. An Enemy label is unique only within its Mission site, so wherever an Enemy is named outside the context of its Mission site, its Mission site is named beside it.
+The Player meets Enemies only a few at a time, at one [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), and tells them apart by what they are. So the GUI shows every Enemy by their Enemy label, never by their [Instance ID](../foundation/campaign-instances.md#glossary), e.g. "soldier-2" for the second Soldier of their Mission site. An Enemy label is unique only within its Mission site, so wherever an Enemy is named outside the context of their Mission site, their Mission site is named beside them.
 
 # Ranks
 
 A Rank lets the Player pick out the veterans among the Agents without reading numbers, so it must not change as an Agent is worn down. It therefore follows from the Agent's [base skill](../mechanics/agents-spec.md#combatant-attributes) alone, which neither wounds nor [exhaustion](../mechanics/agents-spec.md#combatant-attributes) lower. An Enemy has no Rank.
 
-Which base skill earns which Rank is content rather than design, so the Ranks come from the Rank [GDRs](../foundation/core-concepts.md#game-build-and-content). An Agent has the highest Rank that its base skill earns, or none when it earns no Rank.
+Which base skill earns which Rank is content rather than design, so the Ranks come from the Rank [GDRs](../foundation/core-concepts.md#game-build-and-content). An Agent has the highest Rank that their base skill earns, or none when it earns no Rank.
 
 | Property | Meaning |
 | --- | --- |

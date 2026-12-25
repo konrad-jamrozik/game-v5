@@ -18,7 +18,7 @@ Mechanics specifications say what each system of the game is for, how it behaves
 
 ## Agents
 
-[Agents](agents-spec.md) answers _what does an Agent have, and what can it be assigned to do?_
+[Agents](agents-spec.md) answers _what does an Agent have, and what can they be assigned to do?_
 
 ## Agent Recovery
 
@@ -58,11 +58,11 @@ Mechanics specifications say what each system of the game is for, how it behaves
 
 ## Tactical Strain
 
-[Tactical Strain](tactical-strain.md) answers _what does a Tactical combat do to a Combatant besides wounding it?_
+[Tactical Strain](tactical-strain.md) answers _what does a Tactical combat do to a Combatant besides wounding them?_
 
 ## Tactical AI
 
-[Tactical AI](tactical-ai.md) answers _what does a Combatant of a Tactical combat do when nobody tells it?_ A side decides in three layers, from what all of it is to do down to each Combatant, and chooses only among what Tactical Combat lets a Combatant do.
+[Tactical AI](tactical-ai.md) answers _what does a Combatant of a Tactical combat do when nobody tells them?_ A side decides in three layers, from what all of it is to do down to each Combatant, and chooses only among what Tactical Combat lets a Combatant do.
 
 ## Map Generation
 
@@ -116,7 +116,7 @@ _Generated from the links between the specifications by `npm run docs:generate`;
 
 # Why these boundaries
 
-- **Agents versus the documents that change an Agent:** what an Agent is and has is told in Agents alone, so no higher document gives it anything more.
+- **Agents versus the documents that change an Agent:** what an Agent is and has is told in Agents alone, so no higher document gives an Agent anything more.
 - **Combat versus Missions:** a Combat's resolution is kept separate from its Consequences, so Combat can be tested and tuned without the Campaign around it.
 - **Leads and Progression versus Investigations:** what is available is separated from how the player pursues it, so the progression graph can change without touching how an Investigation progresses.
 - **Panic and Endings versus the rest:** campaign-wide state (panic and the ending predicates) belongs to no single system.

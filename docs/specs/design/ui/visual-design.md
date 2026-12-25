@@ -91,7 +91,7 @@ Each colour has one role, so that the same colour always means the same thing ac
 | Positive bright | `#5FE08A` | A figure comfortably past what the Player needs, brighter than Positive, e.g. the Combat rating of a [deployment](screens/missions-view.md#deployment) well above the Enemies' one. |
 | Danger | `#FF7F78` | Losses, destructive actions, and limits, e.g. upkeep, Delete, the [Panic limit](../mechanics/panic-and-endings.md#glossary), and a hit by an Enemy in the Combat log. |
 | Danger border | `#5E2A26` | The border of a destructive button. |
-| Warning | `#E3C14B` | Values that need watching before they become a problem, e.g. an Agent's [exhaustion at which it can no longer start work](#agent-condition), or a Mission site that [Expires in the next Advance turn](screens/situation-panel.md#mission-site-urgency); and the outline and text of a weighty button. |
+| Warning | `#E3C14B` | Values that need watching before they become a problem, e.g. an Agent's [exhaustion at which they can no longer start work](#agent-condition), or a Mission site that [Expires in the next Advance turn](screens/situation-panel.md#mission-site-urgency); and the outline and text of a weighty button. |
 | Danger deep | `#A3271F` | The far end of the [Danger scale](#danger-scale), e.g. an [Agent](../mechanics/domain-model.md#agency-and-agents) close to death; and a [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) [lost in the most recent Advance turn](screens/situation-panel.md#mission-site-urgency), struck through. |
 | Investigation | `#A77BDB` | An [Investigation](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) completed among the [Summary events](screens/turn-summary.md#summary-events) of the [Turn summary](screens/turn-summary.md#glossary). |
 | Special | `#5CC8B4` | A [Special event](screens/turn-summary.md#special-events), in its eyebrow and the placeholder of its [Event art](screens/turn-summary.md#glossary). |
@@ -323,7 +323,7 @@ A table whose column headers sort it remembers up to four sort tiers, so that a 
 
 E.g., after sorting the [Agent table](screens/agents-view.md) by effective skill and then by Assignment, the rows are ordered by Assignment, and the rows of one Assignment by effective skill.
 
-A view may lock a tier above the four, which need not be a column, e.g. the Agent table puts the Agents that can be selected first while an [Assignment filter](screens/agents-view.md#glossary) is on. Pressing the header of a locked tier that is a column changes nothing, and pressing any other header changes the tiers under it as above.
+A view may lock a tier above the four, which need not be a column, e.g. the Agent table puts the Agents who can be selected first while an [Assignment filter](screens/agents-view.md#glossary) is on. Pressing the header of a locked tier that is a column changes nothing, and pressing any other header changes the tiers under it as above.
 
 Only the header of the column of the first tier shows its direction, as ▲ for ascending or ▼ for descending, after its label, in the header's own colour, so that the table names one sort and stays quiet. The first tier is the first column tier, so a locked tier that is no column passes the arrow to the tier under it. The lower tiers still order the rows but show no arrow. A header is never cut short: each column's width holds its header's label together with that arrow.
 
@@ -331,7 +331,7 @@ A table whose rows stand in groups, each under a group row, e.g. the Weapons, Ar
 
 ## Agent condition
 
-Wherever a table shows an [Agent](../mechanics/domain-model.md#agency-and-agents)'s [exhaustion](../mechanics/agents-spec.md#combatant-attributes) or [current health](../mechanics/agents-spec.md#combatant-attributes), its colour tells the Player at a glance how worn down the Agent is, so that a tired or hurt Agent stands out before it is sent anywhere. The outcome of an attack in a Combat log is the one exception: its colour says [whom the attack favours](screens/turn-report-view.md#combat-log-colours).
+Wherever a table shows an [Agent](../mechanics/domain-model.md#agency-and-agents)'s [exhaustion](../mechanics/agents-spec.md#combatant-attributes) or [current health](../mechanics/agents-spec.md#combatant-attributes), its colour tells the Player at a glance how worn down the Agent is, so that a tired or hurt Agent stands out before they are sent anywhere. The outcome of an attack in a Combat log is the one exception: its colour says [whom the attack favours](screens/turn-report-view.md#combat-log-colours).
 
 - **Exhaustion:** Text up to [`exhaustion_work_start_max`](../mechanics/agents-spec.md#agentparameters); Warning above it; Accent text from the midpoint of `exhaustion_work_start_max` and `exhaustion_work_limit`, rounded up; and Danger from `exhaustion_work_limit`, with a warning-triangle icon before the value. E.g., with thresholds of 25 and 60, exhaustion 25 is in Text, 26 in Warning, 43 in Accent text, and 60 in Danger with the triangle.
 - **Current health:** the [Danger scale](#danger-scale), with the share of [effective max health](../mechanics/agents-spec.md#combatant-attributes) that current health falls short of as its severity. E.g., 30 of 30 is in Text, 15 of 30 in Accent text, and 1 of 30 almost in Danger deep. The share is taken from the exact current health, e.g. 29.40 of 30 is 98%.
@@ -341,7 +341,7 @@ Wherever a table shows an [Agent](../mechanics/domain-model.md#agency-and-agents
 An icon stands for a state, alone wherever words would widen a column and after the words where the room is spare, and the pointer resting on it shows its name.
 
 - **Damage icon, Armor icon, and Health icon:** a sword, a shield, and a heart, drawn as outlines in the colour of the text they mark, standing before a damage outcome, a [current armor](../mechanics/agents-spec.md#combatant-attributes), and a current health, e.g. in the [Combat log](screens/turn-report-view.md#combat-report), and the sword and the shield also after a weapon damage and an armor, e.g. in the [Equip table](screens/agents-view.md#equip-table).
-- **Out of [Ammo](../mechanics/combat.md#ammo) icon:** an empty cartridge struck through, in Warning, marking an Agent that attacks with the [Fallback Weapon](../mechanics/combat.md#ammo) because its [Ammo](../mechanics/combat.md#ammo) has run out; its tooltip names the Fallback Weapon and the AmmoType that ran out.
+- **Out of [Ammo](../mechanics/combat.md#ammo) icon:** an empty cartridge struck through, in Warning, marking an Agent who attacks with the [Fallback Weapon](../mechanics/combat.md#ammo) because their [Ammo](../mechanics/combat.md#ammo) has run out; its tooltip names the Fallback Weapon and the AmmoType that ran out.
 - **In transit icon:** a flying airplane, "✈", in the colour of the text it follows, marking an Agent [In transit](../mechanics/domain-model.md#agency-and-agents). In an [Assignment](../mechanics/domain-model.md#agency-and-agents) column it follows the [Assignment](../mechanics/domain-model.md#agency-and-agents) without the words "In transit".
 
 ## Consequences

@@ -6,9 +6,9 @@ listed_under: AgentArchetype
 section: Agent mechanics
 terms: [Recovery, recovering, wounded]
 body: >-
-  An Agent that comes back from a Mission with lost health goes to Recovery and stays there until it is back at max
-  health. You cannot send an Agent to Recovery or take it off early. A recovering Agent also rests, so its exhaustion
-  falls.
+  An Agent who comes back from a Mission with lost health goes to Recovery and stays there until they are back at max
+  health. You cannot send an Agent to Recovery or take them off early. A recovering Agent also rests, so their
+  exhaustion falls.
 formulas:
   - label: 'Health regained each turn'
     text: '{recovery.health_recovery_pct_per_turn}% of max health, plus Upgrades, rounded up to hundredths'

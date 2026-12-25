@@ -5,9 +5,9 @@ listed_under: combat
 title: Able to fight
 terms: [able to fight, unable to fight]
 body: >-
-  A Combatant able to fight is alive and not Incapacitated: it still attacks on its Combat turn, and it can still be
-  attacked. A side that has no Combatant able to fight has lost the Combat. An Incapacitated Combatant is alive, so an
-  Incapacitated Agent survives the Combat.
+  A Combatant able to fight is alive and not Incapacitated: they still attack on their Combat turn, and they can still
+  be attacked. A side that has no Combatant able to fight has lost the Combat. An Incapacitated Combatant is alive, so
+  an Incapacitated Agent survives the Combat.
 formulas:
   - label: 'Able to fight'
     text: 'Health above 0, and neither of the two conditions below'

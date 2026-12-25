@@ -6,12 +6,6 @@
   "printWidth": 120,
   "endOfLine": "lf",
   "sortPackageJson": false,
-  "ignorePatterns": [
-    "dist/",
-    "coverage/",
-    "package-lock.json",
-    ".claude/worktrees/",
-    "docs/tactical-ai-benchmarks.html"
-  ],
+  "ignorePatterns": ["dist/", "coverage/", "package-lock.json", ".claude/worktrees/", "docs/tactical-ai-tests.html"],
   "overrides": [{ "files": ["**/*.md"], "options": { "proseWrap": "never" } }]
 }

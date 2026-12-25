@@ -6,7 +6,7 @@ listed_under: AgentArchetype
 section: Agent mechanics
 terms: [skill gain]
 body: >-
-  An Agent's skill rises in two ways: by Training, and by the Experience it gains from the Missions it survives. Every
+  An Agent's skill rises in two ways: by Training, and by the Experience they gain from the Missions they survive. Every
   point of Experience becomes one point of skill.
 formulas:
   - label: 'Each turn of Training'

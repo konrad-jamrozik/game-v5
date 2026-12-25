@@ -5,7 +5,7 @@
 | Spec ID | ATTR |
 | Family | Mechanics |
 | Audience | Engine designer, Content designer, Implementer |
-| Owns | The twelve Attributes of a Combatant, and what each says of it, and what the CombatantArchetype GDRs, the kinds of Combatant that fight a Tactical combat, and the TacticalCombatTeam GDRs, teams of them, mean. |
+| Owns | The twelve Attributes of a Combatant, and what each says of the Combatant, and what the CombatantArchetype GDRs, the kinds of Combatant that fight a Tactical combat, and the TacticalCombatTeam GDRs, teams of them, mean. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -22,27 +22,27 @@ Today only a [Tactical combat](tactical-combat.md) reads any of this, and those 
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Attribute | One of twelve lasting numbers that each say how good a [Combatant](domain-model.md#combat) is at one thing, e.g. how fast it goes. | Stat; characteristic |
+| Attribute | One of twelve lasting numbers that each say how good a [Combatant](domain-model.md#combat) is at one thing, e.g. how fast they go. | Stat; characteristic |
 | Combatant archetype | One kind of Combatant of a [Tactical combat](tactical-combat.md), told by its Attributes and by what it carries: one CombatantArchetype [GDR](../foundation/core-concepts.md#game-build-and-content). | Class, naming a Combatant archetype; build; Attribute profile |
 
 # The twelve Attributes
 
-The twelve are four physical ones, four of what a Combatant has learned for a fight, and four of its mind and its senses. Each is a whole number from 1 to 1,000. `health` counts the harm a Combatant takes before it dies, in the measure of the damage of a [Weapon](combat.md#weapon), e.g. three hits that each take 10 kill one with a `health` of 30. Each other Attribute is measured against 100, which is what a trained soldier has.
+The twelve are four physical ones, four of what a Combatant has learned for a fight, and four of their mind and their senses. Each is a whole number from 1 to 1,000. `health` counts the harm a Combatant takes before they die, in the measure of the damage of a [Weapon](combat.md#weapon), e.g. three hits that each take 10 kill one with a `health` of 30. Each other Attribute is measured against 100, which is what a trained soldier has.
 
 | Category | Attribute | Property | What it says of a Combatant |
 | --- | --- | --- | --- |
-| Physical | Health | `health` | How much harm it takes before it falls, and how much it takes to knock it out. |
-| Physical | Strength | `strength` | How much it carries with ease, and how far it throws. |
-| Physical | Speed | `speed` | How fast it goes. |
-| Physical | Endurance | `endurance` | How long it keeps up hard exertion, and how soon it has its breath back. |
-| Fighting | Shooting accuracy | `shooting_accuracy` | How near to where it aims its shots go, and how fast it settles its weapon. |
-| Fighting | Throwing accuracy | `throwing_accuracy` | How near to where it throws something that comes down. |
-| Fighting | Melee skill | `melee_skill` | How well it strikes hand to hand, and how well it wards off such a strike. |
-| Fighting | Stealth | `stealth` | How long it goes unnoticed. |
-| Mental and sensory | Composure | `composure` | How little the fire of its opponents holds it down. |
-| Mental and sensory | Willpower | `willpower` | How little its own wounds and the fall of others shake its will to fight on. |
-| Mental and sensory | Reflexes | `reflexes` | How soon it reacts to what happens around it. |
-| Mental and sensory | Perception | `perception` | How soon it notices an opponent. |
+| Physical | Health | `health` | How much harm they take before they fall, and how much it takes to knock them out. |
+| Physical | Strength | `strength` | How much they carry with ease, and how far they throw. |
+| Physical | Speed | `speed` | How fast they go. |
+| Physical | Endurance | `endurance` | How long they keep up hard exertion, and how soon they have their breath back. |
+| Fighting | Shooting accuracy | `shooting_accuracy` | How near to where they aim their shots go, and how fast they settle their weapon. |
+| Fighting | Throwing accuracy | `throwing_accuracy` | How near to where they throw something that comes down. |
+| Fighting | Melee skill | `melee_skill` | How well they strike hand to hand, and how well they ward off such a strike. |
+| Fighting | Stealth | `stealth` | How long they go unnoticed. |
+| Mental and sensory | Composure | `composure` | How little the fire of their opponents holds them down. |
+| Mental and sensory | Willpower | `willpower` | How little their own wounds and the fall of others shake their will to fight on. |
+| Mental and sensory | Reflexes | `reflexes` | How soon they react to what happens around them. |
+| Mental and sensory | Perception | `perception` | How soon they notice an opponent. |
 
 **Informative rationale:** Composure and Willpower are two Attributes because a fight presses on a person in two ways. One who keeps calm when shot at may still lose heart when friends fall, and one who would never give up may still keep their head down while bullets fly.
 

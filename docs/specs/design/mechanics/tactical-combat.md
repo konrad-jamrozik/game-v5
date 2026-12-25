@@ -10,7 +10,7 @@
 
 # Overview
 
-In a [Combat](domain-model.md#combat), where a Combatant stands means nothing: every Combatant can attack every opponent. A Tactical combat gives the clash a place, a Combat map, where the ground decides whom a Combatant can reach, what it sees, and what shields it.
+In a [Combat](domain-model.md#combat), where a Combatant stands means nothing: every Combatant can attack every opponent. A Tactical combat gives the clash a place, a Combat map, where the ground decides whom a Combatant can reach, what they see, and what shields them.
 
 A Combat map is a grid of square Tiles, and everything that shapes the ground is a Piece, which stands on the Edge between two Tiles, as a Wall does, or on a Tile, as Sandbags do. Everything a Combatant does is a Tactical action that takes time, and the two sides act at the same time or by turns, as the Combat mode says. A shot is a straight line that strays while the weapon is unsettled and hits the first thing in its way, and the Blast of an Explosive harms whom no shot reaches. Neither side sees everything: each knows of its opponents only what its Combatants have come to notice.
 
@@ -24,7 +24,7 @@ The ground of a Tactical combat and its parts.
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Tactical combat | An armed clash between the Agents' side and the [Enemies' side](combat.md#combatant-condition-in-a-combat) on a Combat map, in which where each [Combatant](domain-model.md#combat) stands decides what it can do and what protects it. | Combat V2; positional Combat |
+| Tactical combat | An armed clash between the Agents' side and the [Enemies' side](combat.md#combatant-condition-in-a-combat) on a Combat map, in which where each [Combatant](domain-model.md#combat) stands decides what they can do and what protects them. | Combat V2; positional Combat |
 | Combat map | The ground a Tactical combat is fought on: a rectangle of Tiles, the Pieces that stand on it, and one Starting area for each side. | Battle map; level |
 | Tile | One square of a Combat map, 1 metre on a side. | Cell; square, naming a Tile |
 | Edge | One side of a Tile: the line between two neighbouring Tiles, or between a Tile and the rim of the Combat map. | Boundary or border, naming an Edge |
@@ -59,11 +59,11 @@ How a Tactical combat goes from its start, as its time passes.
 | Combat mode | How the two sides of a Tactical combat share its time: Simultaneous or Turn-based. | Game mode, naming a Combat mode |
 | Simultaneous | The Combat mode in which both sides act at the same time. | Real-time |
 | Turn-based | The Combat mode in which only one side acts at a time, in the [Phases](combat.md#combat-rounds-and-results) of one [Combat round](combat.md#combat-rounds-and-results) after another. |  |
-| Time left | What a Combatant has not yet spent of the time that the last Phase of its side gave it. | Action points; remaining Time Units |
+| Time left | What a Combatant has not yet spent of the time that the last Phase of their side gave them. | Action points; remaining Time Units |
 | Time Unit | Ten Ticks: the unit in which a time of a Tactical combat is shown where whole Time Units tell enough; its abbreviation is TU. | Action point; AP |
 | Tick | The unit in which the time of a Tactical combat is counted, and its smallest span. | Frame; turn, naming a Tick |
 | Tactical action | One thing a Combatant does in a Tactical combat, which takes time, e.g. a Step. |  |
-| Tactical order | What a Combatant has set out to do, which it carries out as one Tactical action after another: a Go to, a Shoot, a Strike, a Face, or a Use explosive. | Command; task |
+| Tactical order | What a Combatant has set out to do, which they carry out as one Tactical action after another: a Go to, a Shoot, a Strike, a Face, or a Use explosive. | Command; task |
 | Go to | The Tactical order to reach one Tile. | Move, naming a Tactical order |
 | Shoot | The Tactical order to shoot at one Combatant of the other side by one Shot type. | Attack, naming a Tactical order |
 | Strike | The Tactical order to hit one Combatant of the other side hand to hand, on a Tile beside the striker. | Melee attack; hit, naming a Tactical order |
@@ -74,27 +74,27 @@ How a Tactical combat goes from its start, as its time passes.
 
 ## Position and sight
 
-Where a Combatant stands, where it goes, and what it sees.
+Where a Combatant stands, where they go, and what they see.
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
 | Facing | The direction a Combatant looks toward: north, north-east, east, south-east, south, south-west, west, or north-west. | Heading; orientation |
-| Step | The Tactical action by which a Combatant goes from its Tile to one of the eight Tiles around it: a straight Step to a Tile that shares an Edge with it, or a diagonal Step to a Tile that shares only a corner with it. |  |
+| Step | The Tactical action by which a Combatant goes from their Tile to one of the eight Tiles around it: a straight Step to a Tile that shares an Edge with it, or a diagonal Step to a Tile that shares only a corner with it. |  |
 | Step type | One of the three ways a Step is made: the Cautious step, the Standard step, or the Sprint step. | Move mode; movement mode |
-| Cautious step | The slowest Step type, which a Combatant makes with its weapon raised. | Careful step; slow step |
-| Standard step | The Step type of middling speed, which a Combatant makes with its weapon lowered. | Normal step; default step |
-| Sprint step | The fastest Step type, which a Combatant makes with its weapon lowered. | Dash; charge |
+| Cautious step | The slowest Step type, which a Combatant makes with their weapon raised. | Careful step; slow step |
+| Standard step | The Step type of middling speed, which a Combatant makes with their weapon lowered. | Normal step; default step |
+| Sprint step | The fastest Step type, which a Combatant makes with their weapon lowered. | Dash; charge |
 | Path | A sequence of Steps of one Step type, each from the Tile that the Step before it reached. | Route |
-| Rotation | The Tactical action by which a Combatant takes the Facing 45° to the left or to the right of the one it has. | Turn, naming a Rotation |
-| Kneeling | What a Combatant is while it is down on one knee: lower and steadier than otherwise, and unable to make a Step. | Crouched; crouching; prone |
-| Lean | What a Combatant has while it bends out past one Edge of its Tile, toward north, east, south, or west, so that it sees and shoots past a Piece beside it. | Peek; sidestep, naming a Lean |
+| Rotation | The Tactical action by which a Combatant takes the Facing 45° to the left or to the right of the one they have. | Turn, naming a Rotation |
+| Kneeling | What a Combatant is while they are down on one knee: lower and steadier than otherwise, and unable to make a Step. | Crouched; crouching; prone |
+| Lean | What a Combatant has while they bend out past one Edge of their Tile, toward north, east, south, or west, so that they see and shoot past a Piece beside them. | Peek; sidestep, naming a Lean |
 | Open Door | A Door that a Combatant has stepped through in the Tactical combat. |  |
-| Line of sight | The Tiles a Combatant sees: those in front of it, i.e. within a wide angle around its Facing, and no farther away than its Sight range, that no Piece hides from it. | LOS; Field of view; view cone; FOV; sight line, naming Line of sight |
-| Sight range | How far a Combatant sees: the greatest distance, in Tiles, at which it has a Tile in sight or a Line of fire. | View distance; vision range |
+| Line of sight | The Tiles a Combatant sees: those in front of the Combatant, i.e. within a wide angle around their Facing, and no farther away than their Sight range, that no Piece hides from them. | LOS; Field of view; view cone; FOV; sight line, naming Line of sight |
+| Sight range | How far a Combatant sees: the greatest distance, in Tiles, at which they have a Tile in sight or a Line of fire. | View distance; vision range |
 | Tile in sight | A Tile in the Line of sight of a Combatant. | Watched Tile; visible Tile; seen Tile |
 | Sight line | What joins two Combatants of opposite sides when at least one of them has the Tile the other stands on in sight. | Line of sight, naming a Sight line |
-| Contact | What one side knows of one Combatant of the other: on which Tile it is, how it holds itself, and what a shot can take from it. | Sighting; last known position |
-| Spotted | Of a Combatant: noticed by the other side, so that the Contact which that side has of it shows at every moment what is so. | Detected; revealed; visible, naming a Combatant |
+| Contact | What one side knows of one Combatant of the other: on which Tile they are, how they hold themselves, and what a shot can take from them. | Sighting; last known position |
+| Spotted | Of a Combatant: noticed by the other side, so that the Contact which that side has of them shows at every moment what is so. | Detected; revealed; visible, naming a Combatant |
 
 ## State of a Combatant
 
@@ -103,13 +103,13 @@ What tells one Combatant from another, and what a fight keeps one from doing for
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
 | Attribute factor | What one [Attribute](attributes.md#glossary) of a Combatant counts for in a Tactical combat: 1 for an Attribute of `reference_attribute`, and the more the higher the Attribute. | Skill factor; Attribute modifier |
-| Spread factor | What the Spread of the shots of a Combatant is multiplied by for what the fight has done to it, at least 1. |  |
-| Step factor | What the time of the Steps of a Combatant is multiplied by for what the fight has done to it, at least 1. |  |
-| Winded | Of a Combatant: out of breath, so that it makes no Sprint step. | Exhausted; tired |
-| Ducking | Of a Combatant: with its head down because of the shots that pass near it, so that it neither looks over or past its cover nor aims. | Suppressed, naming a Combatant; cowering |
-| Lying low | Of a Combatant: Ducking and Kneeling, and so close to the ground that what it kneels behind hides nearly all of it. | Prone; hugging the ground |
-| Unnerved | Of a Combatant: not in control of itself for a while, so that nobody gives it a Tactical order. | Panicked; broken |
-| Unconscious | Of a Combatant: Incapacitated by what stunned it, until it comes to. | Knocked out; stunned |
+| Spread factor | What the Spread of the shots of a Combatant is multiplied by for what the fight has done to the Combatant, at least 1. |  |
+| Step factor | What the time of the Steps of a Combatant is multiplied by for what the fight has done to the Combatant, at least 1. |  |
+| Winded | Of a Combatant: out of breath, so that they make no Sprint step. | Exhausted; tired |
+| Ducking | Of a Combatant: with their head down because of the shots that pass near them, so that they neither look over or past their cover nor aim. | Suppressed, naming a Combatant; cowering |
+| Lying low | Of a Combatant: Ducking and Kneeling, and so close to the ground that what they kneel behind hides nearly all of them. | Prone; hugging the ground |
+| Unnerved | Of a Combatant: not in control of themselves for a while, so that nobody gives them a Tactical order. | Panicked; broken |
+| Unconscious | Of a Combatant: Incapacitated by what stunned them, until they come to. | Knocked out; stunned |
 
 ## Shots
 
@@ -126,19 +126,19 @@ The weapon a shot is made with, the ways it is made, its parts, and where it goe
 | Burst | The Shot type with a short Aim and a few shots in a row. | Burst fire; salvo |
 | Full auto | The Shot type with a short Aim and many shots in a row. | Automatic fire; spray |
 | Volley | One Aim of a Shot type and the Fires and the Recover that follow it. | Fire sequence; string of fire |
-| Shot cost | What a Combatant spends of its Time left on one Volley of a Shot type. | Shot price |
+| Shot cost | What a Combatant spends of their Time left on one Volley of a Shot type. | Shot price |
 | Reaction shot | The Volley with which a Combatant answers what an opponent does in the Phase of that opponent. | Reaction fire; overwatch shot; opportunity fire; interrupt |
-| Raise | The Tactical action by which a Combatant brings its lowered weapon up, as an Aim and a Cautious step need it. | Presentation; mount; ready position, naming a raised or a lowered weapon |
-| Aim | The Tactical action by which a Combatant settles its raised weapon on the Combatant it is to hit, which narrows the Spread, and which a Fire follows. | Sight picture; sight alignment |
+| Raise | The Tactical action by which a Combatant brings their lowered weapon up, as an Aim and a Cautious step need it. | Presentation; mount; ready position, naming a raised or a lowered weapon |
+| Aim | The Tactical action by which a Combatant settles their raised weapon on the Combatant they are to hit, which narrows the Spread, and which a Fire follows. | Sight picture; sight alignment |
 | Fire | The Tactical action in which a shot is made: the shot leaves the weapon and hits the first thing in its way. | Shot break; discharge |
-| Recover | The Tactical action that follows the last Fire of a Shot type, by which a Combatant brings its weapon back from the recoil. | Follow-through; recoil management; recoil recovery |
-| Lower | The Tactical action by which a Combatant brings its raised weapon down, as a Standard step and a Sprint step need it. | Return to ready |
-| Line of fire | What a Combatant has to another Combatant when a straight line from its weapon reaches the body of the other with nothing in its way. | Clear shot; firing line |
-| Aim point | The point a shot is aimed at: the point of what the shooter sees of the body of the Combatant it is to hit at which a shot of its Spread is likeliest to hit. | Point of aim; crosshair |
+| Recover | The Tactical action that follows the last Fire of a Shot type, by which a Combatant brings their weapon back from the recoil. | Follow-through; recoil management; recoil recovery |
+| Lower | The Tactical action by which a Combatant brings their raised weapon down, as a Standard step and a Sprint step need it. | Return to ready |
+| Line of fire | What a Combatant has to another Combatant when a straight line from their own weapon reaches the body of the other with nothing in its way. | Clear shot; firing line |
+| Aim point | The point a shot is aimed at: the point of what the shooter sees of the body of the Combatant they are to hit at which a shot of its Spread is likeliest to hit. | Point of aim; crosshair |
 | Spread | The angle, in degrees, by which a shot may stray to any side of the line from the weapon to the Aim point. | Dispersion; accuracy, naming a Spread; cone of fire |
-| Unsteadiness | What a Step leaves a Combatant with: a factor on the Spread of its shots, which falls back to 1 by itself. | Aim debt; movement penalty |
-| Unseen attacker | A Combatant that makes a shot from a Tile that does not lie in front of the Combatant the shot is made at. | Flanker; backstabber |
-| Blow | The Tactical action of a Strike, by which a Combatant hits another one beside it, or misses it. | Punch; stab |
+| Unsteadiness | What a Step leaves a Combatant with: a factor on the Spread of their shots, which falls back to 1 by itself. | Aim debt; movement penalty |
+| Unseen attacker | A Combatant who makes a shot from a Tile that does not lie in front of the Combatant the shot is made at. | Flanker; backstabber |
+| Blow | The Tactical action of a Strike, by which a Combatant hits another one beside them, or misses them. | Punch; stab |
 | Strike chance | The [Probability](../foundation/numbers.md#glossary) that a Blow hits. | Hit chance, naming that of a Blow |
 
 ## Blasts
@@ -147,12 +147,12 @@ What bursts on a Combat map, and what it leaves behind.
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Explosive | Something a Combatant carries besides its Weapon and sends to one Tile, where it bursts, e.g. a grenade: one Explosive GDR. | Bomb, naming an Explosive; ordnance; munition |
+| Explosive | Something a Combatant carries besides their Weapon and sends to one Tile, where it bursts, e.g. a grenade: one Explosive GDR. | Bomb, naming an Explosive; ordnance; munition |
 | Release | The Tactical action by which an Explosive leaves a Combatant: it is thrown, launched, or set down. | Throw, naming every Release; toss |
 | Throw scatter | The random outcome by which a thrown Explosive comes down on a Tile near the one it was thrown at. | Deviation; miss, naming a Throw scatter |
 | Blast | The burst of an Explosive, which breaks the Voxel columns of the Pieces around it and harms the Combatants it reaches. | Explosion; detonation |
 | Blast point | The point at which an Explosive bursts. | Impact point; ground zero |
-| Burning Tile | A Tile on which flames burn for a time: they harm a Combatant that stands on it, and no Combatant steps onto it from a Tile that does not burn. | Fire, naming flames; burning ground |
+| Burning Tile | A Tile on which flames burn for a time: they harm a Combatant who stands on it, and no Combatant steps onto it from a Tile that does not burn. | Fire, naming flames; burning ground |
 
 # Tiles and Edges
 
@@ -254,21 +254,21 @@ E.g., on a Combat map 3 Tiles wide and 2 high, with `edge_pieces` in which `W` s
 
 # Course of a Tactical combat
 
-A Tactical combat runs by itself: once it has begun, its time passes, each Combatant carries out the Tactical order it has, and nothing waits for a decision but a Phase that is played by hand. Whoever plays it steers it from outside, by Tactical inputs, so that the same rules serve a hand that plays it and a replay. After Placement, a Tactical input gives a Combatant a Tactical order or takes away the one it has, starts or cancels the retreat of the Agents' side, or ends a Phase.
+A Tactical combat runs by itself: once it has begun, its time passes, each Combatant carries out the Tactical order they have, and nothing waits for a decision but a Phase that is played by hand. Whoever plays it steers it from outside, by Tactical inputs, so that the same rules serve a hand that plays it and a replay. After Placement, a Tactical input gives a Combatant a Tactical order or takes away the one they have, starts or cancels the retreat of the Agents' side, or ends a Phase.
 
 Each Tactical combat passes once through Placement, then the fight, then [its end](#end-of-a-tactical-combat). Whoever plays it sees all of it, while each side of it acts only on [what it knows](#contacts). Whoever starts it may supply a Combat map and numbers of their own in place of the content, so that a value is tried before it becomes content.
 
 ## Combatants
 
-Whoever starts a Tactical combat supplies its Combatants, so that it needs no [Campaign](../foundation/core-concepts.md#campaign-and-session). They are Combatants of its own, and nothing of them comes from an [Agent](domain-model.md#agency-and-agents) or an [Enemy](domain-model.md#combat) of a Campaign, although one of the Agents' side is still called an Agent, and one of the Enemies' side an Enemy. Each side has at least one, and a Tile holds at most one that is [Able to fight](combat.md#combatant-condition-in-a-combat). A Combatant has its [Attributes](attributes.md#the-twelve-attributes), a Weapon for which there is a Weapon handling, an Armor, and the Explosives it carries, and it may come into the fight wounded or exhausted.
+Whoever starts a Tactical combat supplies its Combatants, so that it needs no [Campaign](../foundation/core-concepts.md#campaign-and-session). They are Combatants of its own, and nothing of them comes from an [Agent](domain-model.md#agency-and-agents) or an [Enemy](domain-model.md#combat) of a Campaign, although one of the Agents' side is still called an Agent, and one of the Enemies' side an Enemy. Each side has at least one, and a Tile holds at most one who is [Able to fight](combat.md#combatant-condition-in-a-combat). A Combatant has their [Attributes](attributes.md#the-twelve-attributes), a Weapon for which there is a Weapon handling, an Armor, and the Explosives they carry, and they may come into the fight wounded or exhausted.
 
-A Combatant may be made invincible, e.g. so that a shot at a target that stays is measured again and again: it is hit like any other, and nothing that happens to it wears it down.
+A Combatant may be made invincible, e.g. so that a shot at a target who stays is measured again and again: they are hit like any other, and nothing that happens to them wears them down.
 
 ## Attribute factors
 
 Attributes lie far apart, e.g. the `willpower` of a recruit and that of a fanatic. So what counts of one is not the Attribute itself but its Attribute factor, which rises more slowly than the Attribute does and keeps one high Attribute from deciding every fight. Where an Attribute is `reference_attribute`, the factor is 1 and every number of the content holds as it is authored.
 
-A wound spoils what takes a steady hand: the less of its `health` a Combatant has left, the less its `shooting_accuracy`, its `throwing_accuracy`, and its `melee_skill` count for.
+A wound spoils what takes a steady hand: the less of their `health` a Combatant has left, the less their `shooting_accuracy`, their `throwing_accuracy`, and their `melee_skill` count for.
 
 ## Placement
 
@@ -280,7 +280,7 @@ Whoever plays may then rearrange the Combatants of both sides within their Start
 
 The time of a Tactical combat is counted in Ticks from the start of the fight. Every duration is a whole number of them, and a Time Unit, which is ten, only makes a time easier to read.
 
-Whoever starts a Tactical combat chooses its Combat mode. The ground, the shots, the Blasts, and what wears on a Combatant are the same in both, and only who acts when differs. A Simultaneous one is a rush, in which nobody stops to think. A Turn-based one gives whoever plays a side, and the [Tactical AI](tactical-ai.md) as well, the time to think of all its Combatants together, against opponents that stay where they are meanwhile.
+Whoever starts a Tactical combat chooses its Combat mode. The ground, the shots, the Blasts, and what wears on a Combatant are the same in both, and only who acts when differs. A Simultaneous one is a rush, in which nobody stops to think. A Turn-based one gives whoever plays a side, and the [Tactical AI](tactical-ai.md) as well, the time to think of all its Combatants together, against opponents who stay where they are meanwhile.
 
 ## Both sides at once
 
@@ -288,75 +288,75 @@ In a Simultaneous Tactical combat time is cut into spans too short for either si
 
 ## Phases
 
-A Turn-based Tactical combat is divided as a [Combat](domain-model.md#combat) is, into Combat rounds of an Agents' phase and an [Enemies' phase](combat.md#combat-rounds-and-results), and each Phase lasts until its side ends it. One Tactical order after another is carried out whole, by the state in which those before it left the fight, so a side also chooses which of its Combatants goes first. E.g., the second of two that shoot at one opponent knows whether the first has brought it down.
+A Turn-based Tactical combat is divided as a [Combat](domain-model.md#combat) is, into Combat rounds of an Agents' phase and an [Enemies' phase](combat.md#combat-rounds-and-results), and each Phase lasts until its side ends it. One Tactical order after another is carried out whole, by the state in which those before it left the fight, so a side also chooses which of its Combatants goes first. E.g., the second of two who shoot at one opponent knows whether the first has brought the opponent down.
 
-Every Combatant has the same time in each Phase, so that none does twice as much as another. What it does takes as long as in a Simultaneous Tactical combat, so a Combatant of high `speed` goes farther, since each of its Steps takes less. Only shots differ. A Volley takes its Shot cost, which stands for the Raise, the whole Aim, and the Recover together, so that a narrower Spread is simply dearer and nobody has to watch it narrow. Each Volley is aimed anew, and to raise or lower the weapon takes nothing by itself.
+Every Combatant has the same time in each Phase, so that none does twice as much as another. What a Combatant does takes as long as in a Simultaneous Tactical combat, so a Combatant of high `speed` goes farther, since each of their Steps takes less. Only shots differ. A Volley takes its Shot cost, which stands for the Raise, the whole Aim, and the Recover together, so that a narrower Spread is simply dearer and nobody has to watch it narrow. Each Volley is aimed anew, and to raise or lower the weapon takes nothing by itself.
 
-A Combatant keeps its Time left until its side acts again, for Reaction shots alone. The two Phases of a Combat round stand for one span of time, so a Combatant rests once in each, when the Phase of its own side ends.
+A Combatant keeps their Time left until their side acts again, for Reaction shots alone. The two Phases of a Combat round stand for one span of time, so a Combatant rests once in each, when the Phase of their own side ends.
 
 ## Reaction shots
 
-If nobody could answer in the Phase of the other side, whoever acts could walk past every weapon. So after each Tactical action by which a Combatant shows itself or threatens, e.g. a Step or a Volley, an opponent that sees it may answer with a Reaction shot, at the Shot cost of that Volley. It comes to that only where the opponent is clearly ahead of the Combatant itself in its Time left and its `reflexes` together, and each opponent answers one Tactical action at most once. So those who go first in a Phase pass more safely than those who have spent most of their time, and holding time back is a choice against using it.
+If nobody could answer in the Phase of the other side, whoever acts could walk past every weapon. So after each Tactical action by which a Combatant shows themselves or threatens, e.g. a Step or a Volley, an opponent who sees them may answer with a Reaction shot, at the Shot cost of that Volley. It comes to that only where the opponent is clearly ahead of the Combatant themselves in their Time left and their `reflexes` together, and each opponent answers one Tactical action at most once. So those who go first in a Phase pass more safely than those who have spent most of their time, and holding time back is a choice against using it.
 
-One that looks away, is Ducking, or is Unnerved makes none, so a side gets past its opponents by coming from where they do not look, or by keeping their heads down. Nobody answers a Reaction shot, nor what one does that is Ducking already.
+One who looks away, is Ducking, or is Unnerved makes none, so a side gets past its opponents by coming from where they do not look, or by keeping their heads down. Nobody answers a Reaction shot, nor what one does who is Ducking already.
 
 ## What is shown of a Phase
 
-A side of a hundred Combatants that went one after another would take minutes to watch. So whatever does not depend on each other is shown at the same time, e.g. two Combatants that walk through different rooms, and only what depends on something else waits until that has been shown. What is shown never contradicts the order in which it came about, e.g. an opponent that the second of two shooters brings down is not seen to fall before the shot of the first, however far the first had to go for it.
+A side of a hundred Combatants who went one after another would take minutes to watch. So whatever does not depend on each other is shown at the same time, e.g. two Combatants who walk through different rooms, and only what depends on something else waits until that has been shown. What is shown never contradicts the order in which it came about, e.g. an opponent whom the second of two shooters brings down is not seen to fall before the shot of the first, however far the first had to go for it.
 
 # Tactical actions
 
 Everything a Combatant does takes time, so that who is ready first matters. A Combatant Able to fight makes one Tactical action at a time, or waits. A Tactical action lasts a set time and takes effect when that time has passed. Some may be broken off, e.g. an Aim, and the time spent on them is lost, while others, e.g. a Step and a Fire, always run to their end.
 
-The weapon of a Combatant is raised or lowered, and this sets being ready to shoot against everything else. An Aim and a Cautious step need it raised, the faster Steps and a Release need it lowered, and a Raise and a Lower both take time. E.g., a Combatant that stands with its weapon raised and has a Doorway in sight needs only the Aim for a shot at a Combatant that steps into the Doorway, while that Combatant needs a Raise and an Aim after a Standard step, and only the Aim after a Cautious step.
+The weapon of a Combatant is raised or lowered, and this sets being ready to shoot against everything else. An Aim and a Cautious step need it raised, the faster Steps and a Release need it lowered, and a Raise and a Lower both take time. E.g., a Combatant who stands with their weapon raised and has a Doorway in sight needs only the Aim for a shot at a Combatant who steps into the Doorway, while that Combatant needs a Raise and an Aim after a Standard step, and only the Aim after a Cautious step.
 
 ## Step
 
-How fast a Combatant goes is a choice: one that hurries is across open ground sooner, and one that goes slowly keeps its weapon up and shoots more steadily afterwards. A higher `speed` shortens its Steps, a Door that it opens lengthens one, and [the strain of the fight](tactical-strain.md) slows them.
+How fast a Combatant goes is a choice: one who hurries is across open ground sooner, and one who goes slowly keeps their weapon up and shoots more steadily afterwards. A higher `speed` shortens their Steps, a Door that they open lengthens one, and [the strain of the fight](tactical-strain.md) slows them.
 
 A Step goes only to a Tile that is free, and a diagonal one only past a corner at which no Piece stands, so that no Combatant cuts the corner of a wall or slips between two Pieces.
 
 ## Kneeling and Lean
 
-A Combatant makes itself small, or reaches past what shields it, and both take time and hold it to its Tile: one that is Kneeling or has a Lean starts no Step until it has stood up and leaned back. A Kneeling one shows less of itself to the other side, settles its weapon faster, and takes up the recoil better. A Lean goes out across one Edge of its Tile, where no Piece is in its way, and has it see and shoot past what stands beside it. It may have both at once.
+A Combatant makes themselves small, or reaches past what shields them, and both take time and hold them to their Tile: one who is Kneeling or has a Lean starts no Step until they have stood up and leaned back. A Kneeling one shows less of themselves to the other side, settles their weapon faster, and takes up the recoil better. A Lean goes out across one Edge of the Combatant's Tile, where no Piece is in its way, and has them see and shoot past what stands beside them. A Combatant may have both at once.
 
 # Bodies
 
-A shot is stopped by what stands in its way and hits what it reaches, so a Combatant has a body with a shape, and a weapon at one place of it. The body is the Voxels that the figure by which the Combatant is drawn fills, without the weapon itself. So what is seen of a Combatant is what a shot hits, and a shot passes between its legs, past its head, and between its arm and its side as it would.
+A shot is stopped by what stands in its way and hits what it reaches, so a Combatant has a body with a shape, and a weapon at one place of it. The body is the Voxels that the figure by which the Combatant is drawn fills, without the weapon itself. So what is seen of a Combatant is what a shot hits, and a shot passes between their legs, past their head, and between their arm and their side as it would.
 
-The body follows from the Facing of the Combatant, from whether it is Kneeling and has a Lean, from its Weapon and whether that is raised, and from its Armor: one with more [effective armor](agents-spec.md#combatant-attributes) wears more, so that it is the easier to hit. Kneeling makes it low enough for Sandbags to hide half of it. Beside a Piece that a Kneeling Combatant would otherwise not see over, e.g. a Half-wall, it kneels up, i.e. it rises just far enough to look over that Piece. One that is Lying low is the lowest of all.
+The body follows from the Facing of the Combatant, from whether they are Kneeling and have a Lean, from their Weapon and whether that is raised, and from their Armor: one with more [effective armor](agents-spec.md#combatant-attributes) wears more, so that they are the easier to hit. Kneeling makes them low enough for Sandbags to hide half of them. Beside a Piece that a Kneeling Combatant would otherwise not see over, e.g. a Half-wall, they kneel up, i.e. they rise just far enough to look over that Piece. One who is Lying low is the lowest of all.
 
-The Weapon voxel is the Voxel from which a Combatant sees its target and from which its shots leave. It stands over the middle of its Tile, nearer the ground while it is Kneeling, and with a Lean over the next Tile.
+The Weapon voxel is the Voxel from which a Combatant sees their target and from which their shots leave. It stands over the middle of the Combatant's Tile, nearer the ground while they are Kneeling, and with a Lean over the next Tile.
 
 # Line of sight
 
-A Combatant sees what lies in front of it and is not hidden from it. It does not see behind itself, and looking another way takes one Rotation after another.
+A Combatant sees what lies in front of them and is not hidden from them. They do not see behind themselves, and looking another way takes one Rotation after another.
 
-Nor does a Combatant see far, so that a fight is joined at the distances at which shots are made and not across a whole Combat map. A trained eye, i.e. a high `perception`, extends its Sight range, and no eye shortens it, so that a sniper may shoot at those who cannot shoot back.
+Nor does a Combatant see far, so that a fight is joined at the distances at which shots are made and not across a whole Combat map. A trained eye, i.e. a high `perception`, extends their Sight range, and no eye shortens it, so that a sniper may shoot at those who cannot shoot back.
 
-Whether a Tile is hidden is a question about the ground alone: a Piece hides what lies behind it where its kind says so, and a Combatant hides nothing. Of two Combatants one may have the other in sight without being seen by it, e.g. because the other is turned away.
+Whether a Tile is hidden is a question about the ground alone: a Piece hides what lies behind it where its kind says so, and a Combatant hides nothing. Of two Combatants one may have the other in sight without being seen by them, e.g. because the other is turned away.
 
 # Line of fire
 
-Whether a shot can reach a Combatant is a question about bodies and not about Tiles: a shooter that leans past a corner reaches what the Tile it stands on does not see, and a target that kneels behind Sandbags shows half of itself. A Combatant has a Line of fire when a straight line from its Weapon voxel reaches some part of the body of the other before anything stops it. The Voxels of a Piece stop it where their PieceMaterial does, and so does the body of any other Combatant Able to fight, of either side.
+Whether a shot can reach a Combatant is a question about bodies and not about Tiles: a shooter who leans past a corner reaches what the Tile they stand on does not see, and a target who kneels behind Sandbags shows half of themselves. A Combatant has a Line of fire when a straight line from their Weapon voxel reaches some part of the body of the other before anything stops it. The Voxels of a Piece stop it where their PieceMaterial does, and so does the body of any other Combatant Able to fight, of either side.
 
-A Line of fire reaches no farther than the Sight range of the Combatant that has it, so that nobody aims at what lies past its sight. It runs one way: e.g., a Combatant that leans past a corner may see the side of a Combatant whose own Weapon voxel sees nothing of it.
+A Line of fire reaches no farther than the Sight range of the Combatant who has it, so that nobody aims at what lies past their sight. It runs one way: e.g., a Combatant who leans past a corner may see the side of a Combatant whose own Weapon voxel sees nothing of the first.
 
 # Contacts
 
 Each side acts on what it knows, and it knows of its opponents only what its Combatants have [noticed or heard](tactical-detection.md). The Combatants of a side tell each other at once what they notice, so a Contact belongs to the whole side, which has at most one of each opponent.
 
-While a Combatant is Spotted, the Contact of it shows at every moment what is so. Once it is Spotted no more, its Contact keeps what it showed last, until the Contact ends or the Combatant is noticed again. What lasts throughout a fight is known with it, e.g. its Weapon.
+While a Combatant is Spotted, the Contact of them shows at every moment what is so. Once they are Spotted no more, their Contact keeps what it showed last, until the Contact ends or the Combatant is noticed again. What lasts throughout a fight is known with it, e.g. their Weapon.
 
-Whatever a side decides, aims at, or expects of its opponents rests on its Contacts alone, and a Combatant of which it has none changes nothing in it. The shot itself hits what truly stands in its way.
+Whatever a side decides, aims at, or expects of its opponents rests on its Contacts alone, and a Combatant of whom it has none changes nothing in it. The shot itself hits what truly stands in its way.
 
-E.g., a Combatant runs behind a house and is out of sight from its second Step on. The other side goes on with a Contact of it on the first Tile behind the house, where it was seen to go, while the Combatant is already at the far end of it.
+E.g., a Combatant runs behind a house and is out of sight from their second Step on. The other side goes on with a Contact of them on the first Tile behind the house, where they were seen to go, while the Combatant is already at the far end of it.
 
 # Shots
 
-A shot is how one Combatant harms another, and it is made in parts, so that a Combatant whose weapon is already up shoots long before one that must bring it up first. A Raise brings the weapon up, an Aim settles it on one target, one or more Fires make the shots, and a Recover follows the last of them, before the Combatant does anything else.
+A shot is how one Combatant harms another, and it is made in parts, so that a Combatant whose weapon is already up shoots long before one who must bring it up first. A Raise brings the weapon up, an Aim settles it on one target, one or more Fires make the shots, and a Recover follows the last of them, before the Combatant does anything else.
 
-A Combatant aims only at a target in front of it of which its side has a [Contact](#contacts) and to which it has a [Line of fire](#line-of-fire). It turns with the target while it aims, and an Aim that loses the target is broken off.
+A Combatant aims only at a target in front of them of whom their side has a [Contact](#contacts) and to whom they have a [Line of fire](#line-of-fire). They turn with the target while they aim, and an Aim that loses the target is broken off.
 
 ## Shot types
 
@@ -372,25 +372,25 @@ Several things change how far the shots of a Combatant stray:
 | --- | --- |
 | A higher `shooting_accuracy` | Less, and the Aim narrows the Spread faster |
 | The shooter is Kneeling | Less, since the Aim narrows the Spread faster and the recoil widens it less |
-| The target crosses the view of the shooter | More, since the Aim follows it and narrows the Spread more slowly |
+| The target crosses the view of the shooter | More, since the Aim follows them and narrows the Spread more slowly |
 | A Step that the shooter has just made | More, by its [Unsteadiness](#unsteadiness) |
-| [The strain of the fight](tactical-strain.md) on the shooter | More, by its Spread factor |
+| [The strain of the fight](tactical-strain.md) on the shooter | More, by their Spread factor |
 | The shooter is an Unseen attacker | Less |
 | The target is not Spotted | More |
 
 ## Unsteadiness
 
-A Combatant that has just run shoots worse, and it steadies by itself, so that none has to aim at nothing in order to shoot well later. A Step leaves an Unsteadiness, the greater the faster its Step type, and it fades at the same pace whatever the Combatant does meanwhile.
+A Combatant who has just run shoots worse, and they steady by themselves, so that none has to aim at nothing in order to shoot well later. A Step leaves an Unsteadiness, the greater the faster its Step type, and it fades at the same pace whatever the Combatant does meanwhile.
 
 ## What a shot hits
 
-A shot is a straight line, and it hits the first thing in its way, whoever that is: a Piece, the ground, or the body of any Combatant Able to fight, of either side. The shooter chooses the Aim point as well as it can, so a wide Spread is aimed where most of the body is, e.g. at the chest, rather than at the middle of a figure seen with its arms and legs apart. By chance it strays from the line to the Aim point, to any side and at most by its Spread, and more often a little than far.
+A shot is a straight line, and it hits the first thing in its way, whoever that is: a Piece, the ground, or the body of any Combatant Able to fight, of either side. The shooter chooses the Aim point as well as they can, so a wide Spread is aimed where most of the body is, e.g. at the chest, rather than at the middle of a figure seen with its arms and legs apart. By chance it strays from the line to the Aim point, to any side and at most by its Spread, and more often a little than far.
 
 The [Hit chance](combat.md#combat-rounds-and-results) of a shot is the [Probability](../foundation/numbers.md#glossary) that it hits its target. Nothing is rolled against it: it follows from the Aim point, the Spread, and what stands in the way, and it tells whoever plays, and the [Tactical AI](tactical-ai.md), what a shot is worth.
 
 A Weapon may throw several shots with each Fire, e.g. a shotgun. Each of them strays by itself and they share the damage of the Weapon, so that near its target most of them hit and far from it few do. No Aim brings them closer together than the Weapon throws them.
 
-E.g., a shot at a target that kneels behind Sandbags is aimed at the half that shows over them. One that strays low ends in the Sandbags. One that strays high or wide flies on, and hits a Combatant that stands behind the target in its way.
+E.g., a shot at a target who kneels behind Sandbags is aimed at the half that shows over them. One that strays low ends in the Sandbags. One that strays high or wide flies on, and hits a Combatant who stands behind the target in its way.
 
 ## Effects of a shot
 
@@ -398,19 +398,19 @@ A hit does to armor and to health what a [hit of an attack](combat.md#attacks) o
 
 ## Combatants out of the fight
 
-A Combatant can be out of a fight that it lives through. It is [Incapacitated](combat.md#combatant-condition-in-a-combat) when its wounds leave it too small a share of its `health`, when it [drops from exhaustion](tactical-strain.md#exhaustion-of-a-fight), or while it is Unconscious, which is the only one of the three that it recovers from before the Tactical combat ends.
+A Combatant can be out of a fight that they live through. They are [Incapacitated](combat.md#combatant-condition-in-a-combat) when their wounds leave them too small a share of their `health`, when they [drop from exhaustion](tactical-strain.md#exhaustion-of-a-fight), or while they are Unconscious, which is the only one of the three that they recover from before the Tactical combat ends.
 
-A Combatant that is dead or Incapacitated drops its Tactical order and what it was doing, and it is neither a target nor in the way of a shot. It holds its Tile no longer, so that no fallen Combatant closes a Doorway.
+A Combatant who is dead or Incapacitated drops their Tactical order and what they were doing, and they are neither a target nor in the way of a shot. They hold their Tile no longer, so that no fallen Combatant closes a Doorway.
 
 # Strikes
 
-Beside an opponent a weapon is as good as a club, and who fights better hand to hand wins. A Strike reaches an opponent on a Tile to which the striker could step, and it is made by a Blow. The Strike chance rises with the `melee_skill` of the striker and falls with that of the target. A target that does not face the striker is hit for certain, since nobody wards off what they do not see coming.
+Beside an opponent a weapon is as good as a club, and who fights better hand to hand wins. A Strike reaches an opponent on a Tile to which the striker could step, and it is made by a Blow. The Strike chance rises with the `melee_skill` of the striker and falls with that of the target. A target who does not face the striker is hit for certain, since nobody wards off what they do not see coming.
 
 Whatever the Weapon of the striker, a Blow does the same harm, and it also [stuns](tactical-strain.md#stun) its target.
 
 # Blasts
 
-A shot reaches only what a straight line reaches, and it leaves the ground as it was. An Explosive does neither: it harms a Combatant behind what shields it, and it takes that shield away. A Combatant sends an Explosive to a Tile by a Release, and the Explosive bursts there in a Blast. Where a thrown Explosive comes down is the only random outcome of it all.
+A shot reaches only what a straight line reaches, and it leaves the ground as it was. An Explosive does neither: it harms a Combatant behind what shields them, and it takes that shield away. A Combatant sends an Explosive to a Tile by a Release, and the Explosive bursts there in a Blast. Where a thrown Explosive comes down is the only random outcome of it all.
 
 ## Release
 
@@ -418,38 +418,38 @@ How an Explosive gets to where it bursts is its `delivery`, and each of the thre
 
 | `delivery` | How it gets there |
 | --- | --- |
-| `thrown` | In an arc high over every Piece, so the Tile need not be in sight of the Combatant, e.g. it is thrown over a Wall into the yard beyond it. The higher the `strength` of the Combatant, the farther it throws. |
+| `thrown` | In an arc high over every Piece, so the Tile need not be in sight of the Combatant, e.g. it is thrown over a Wall into the yard beyond it. The higher the `strength` of the Combatant, the farther they throw. |
 | `launched` | Straight from the weapon, so it bursts at the first thing in its way, a Piece or the body of another Combatant, and otherwise on the ground of the Tile. |
 | `set` | Not at all: it bursts on the Tile on which the Combatant stood. |
 
 Nobody throws exactly, so a thrown Explosive has a Throw scatter: the farther it is thrown, the farther off it may come down, and the higher the `throwing_accuracy` of the Combatant, the nearer it stays.
 
-Once released, an Explosive is under way: it flies, its fuse burns, and nothing moves it, stops it, or sets it off sooner, whatever becomes of the Combatant that sent it. In a Phase a Combatant makes at most one Release, and the Explosive bursts before anybody does anything else, so that nobody runs away from it.
+Once released, an Explosive is under way: it flies, its fuse burns, and nothing moves it, stops it, or sets it off sooner, whatever becomes of the Combatant who sent it. In a Phase a Combatant makes at most one Release, and the Explosive bursts before anybody does anything else, so that nobody runs away from it.
 
 ## Blast
 
-A Blast acts on everything near its Blast point, and near is measured along the ground, so a Blast breaks a Wall from the ground to its top. First it breaks the Voxel columns around it, and a Piece of which most are broken falls. Then it harms each Combatant Able to fight near enough, of either side, the more the nearer it is and the more of its body the Blast reaches past the Pieces that still stand. So a Wall that a Blast brings down shields nobody from it, while a Half-wall that stands takes much of the harm away.
+A Blast acts on everything near its Blast point, and near is measured along the ground, so a Blast breaks a Wall from the ground to its top. First it breaks the Voxel columns around it, and a Piece of which most are broken falls. Then it harms each Combatant Able to fight near enough, of either side, the more the nearer they are and the more of their body the Blast reaches past the Pieces that still stand. So a Wall that a Blast brings down shields nobody from it, while a Half-wall that stands takes much of the harm away.
 
 Some Explosives [stun](tactical-strain.md#stun) as well, and the Blast of some leaves Burning Tiles.
 
 ## Burning Tiles
 
-Flames close ground for a time, which neither a shot nor a Blast does. They spread from the Blast point over the Tiles around it, and stop where a wall would stop them. A Combatant on a Burning Tile is harmed again and again until it leaves. It gets out through the flames, while none walks into them, since a Step goes to a Burning Tile only from a Burning Tile. In a Turn-based Tactical combat flames burn for whole Phases, so that each side finds the same ground closed for as long, e.g. with 2 Combat rounds those of an Agents' phase burn through that Phase, the Enemies' phase after it, and one more of each. A Door that stands closed beside flames burns through.
+Flames close ground for a time, which neither a shot nor a Blast does. They spread from the Blast point over the Tiles around it, and stop where a wall would stop them. A Combatant on a Burning Tile is harmed again and again until they leave. They get out through the flames, while none walks into them, since a Step goes to a Burning Tile only from a Burning Tile. In a Turn-based Tactical combat flames burn for whole Phases, so that each side finds the same ground closed for as long, e.g. with 2 Combat rounds those of an Agents' phase burn through that Phase, the Enemies' phase after it, and one more of each. A Door that stands closed beside flames burns through.
 
 # Tactical orders
 
-A Combatant is told what to achieve and not each thing to do: a Tactical order names an end, and the Combatant makes the Tactical actions that lead there, one after another. E.g., a Combatant given a Shoot turns toward the target and raises its weapon first where it needs to, and one given a Go to looks for the fastest Path anew before each Step.
+A Combatant is told what to achieve and not each thing to do: a Tactical order names an end, and the Combatant makes the Tactical actions that lead there, one after another. E.g., a Combatant given a Shoot turns toward the target and raises their weapon first where they need to, and one given a Go to looks for the fastest Path anew before each Step.
 
-A Combatant has at most one Tactical order, and one that has none waits. A new one takes the place of the one it has. A Tactical order ends when it is carried out, and also when it can be carried out no more, e.g. a Shoot whose target goes behind a Wall.
+A Combatant has at most one Tactical order, and one who has none waits. A new one takes the place of the one they have. A Tactical order ends when it is carried out, and also when it can be carried out no more, e.g. a Shoot whose target goes behind a Wall.
 
 # Held back
 
-A fight can keep a Combatant from what it would otherwise do, for a while and in four ways, by [what it has gone through](tactical-strain.md):
+A fight can keep a Combatant from what they would otherwise do, for a while and in four ways, by [what they have gone through](tactical-strain.md):
 
-- **Winded:** it makes Standard steps where it was to make Sprint steps.
-- **Ducking:** it keeps as low as it can behind its cover and does not aim, though it still goes where it is told to. Its Shoot or Face goes on once it is Ducking no more. While it is Lying low hardly a shot over its cover hits it, so whoever wants to hit it has to come round. It looks up now and then, so its opponents still see it and aim at it as at any other that is Kneeling. In a Turn-based Tactical combat it pays with its time instead: the moment the fire of its opponents has it Ducking, in whichever Phase that is, it gets down where it is and loses its Time left, so that it neither goes on nor makes a Reaction shot. In the next Phase of its side it has only a part of its time, all of which it uses as it likes, and it goes on Ducking until it does something with it.
-- **Unnerved:** it drops its Tactical order and takes none. What it does instead is its own.
-- **Unconscious:** it is [out of the fight](#combatants-out-of-the-fight) until it comes to on the Tile on which it lies, Kneeling, with its weapon lowered and no Tactical order.
+- **Winded:** they make Standard steps where they were to make Sprint steps.
+- **Ducking:** they keep as low as they can behind their cover and do not aim, though they still go where they are told to. Their Shoot or Face goes on once they are Ducking no more. While they are Lying low hardly a shot over their cover hits them, so whoever wants to hit them has to come round. The Combatant looks up now and then, so their opponents still see them and aim at them as at any other who is Kneeling. In a Turn-based Tactical combat they pay with their time instead: the moment the fire of their opponents has them Ducking, in whichever Phase that is, the Combatant gets down where they are and loses their Time left, so that they neither go on nor make a Reaction shot. In the next Phase of their side they have only a part of their time, all of which they use as they like, and they go on Ducking until they do something with it.
+- **Unnerved:** they drop their Tactical order and take none. What they do instead is their own.
+- **Unconscious:** they are [out of the fight](#combatants-out-of-the-fight) until they come to on the Tile on which they lie, Kneeling, with their weapon lowered and no Tactical order.
 
 # End of a Tactical combat
 
@@ -477,7 +477,7 @@ How a Weapon handles in a Tactical combat is content of its own, apart from what
 | `best_spread` | The Spread, in degrees, below which no Aim of such a shooter brings the Weapon: at most `start_spread`. Raise it, and even careful shots stray. |
 | `aim_half_time` | How long an Aim of such a shooter takes to halve the part of the Spread above `best_spread`. Raise it, and the Weapon settles more slowly, and the Aim of every Shot type but the Hip shot lasts longer. |
 | `kick` | By how many degrees a Fire widens the Spread. Raise it, and the later shots of a Burst or a Full auto stray farther. |
-| `tracking` | How well the Weapon follows a target that crosses the view: how fast, in degrees for each Time Unit, the target crosses when an Aim narrows the Spread at half its pace. Raise it, and the Weapon follows faster targets. |
+| `tracking` | How well the Weapon follows a target who crosses the view: how fast, in degrees for each Time Unit, the target crosses when an Aim narrows the Spread at half its pace. Raise it, and the Weapon follows faster targets. |
 | `range` | The distance, in Tiles, within which the [Tactical AI](tactical-ai.md) brings the Weapon to bear. It limits no shot. |
 | `shot_types` | The Shot types the Weapon offers: a list of at least one of `hip_shot`, `snap_shot`, `aimed_shot`, `scoped_shot`, `burst`, and `full_auto`. |
 | `shot_costs` | Optional: the Shot cost of a Volley of each of the `shot_types`, in their order. Raise one, and fewer such Volleys fit into a Phase. Without it, a Volley costs what its Aim, its Fires, and its Recover last. |
@@ -500,7 +500,7 @@ Which Explosives a Game build has, and how far each reaches, is content, so that
 | `breach_radius` | The distance, in Tiles, within which its Blast breaks Voxel columns. |
 | `blast_radius` | The distance, in Tiles, within which its Blast harms Combatants. The harm falls evenly to nothing at that distance. |
 | `damage` | The damage of its Blast, in health points before any armor, to a Combatant at the Blast point whose whole body it reaches. |
-| `stun` | Optional: how much its Blast [stuns](tactical-strain.md#stun) a Combatant at the Blast point whose whole body it reaches, whatever its armor. |
+| `stun` | Optional: how much its Blast [stuns](tactical-strain.md#stun) a Combatant at the Blast point whose whole body it reaches, whatever their armor. |
 | `weight` | What it weighs, in kilograms. |
 | `burn_radius` | Optional: the distance, in Tiles, within which its Blast leaves flames. |
 | `burn_time` | Present exactly when `burn_radius` is: how long those Tiles burn in a Simultaneous Tactical combat. |
@@ -527,29 +527,29 @@ How long a Tactical action lasts, what widens and narrows a Spread whatever the 
 | `burst` | The same of the Burst. |
 | `full_auto` | The same of the Full auto. |
 | `burst_interval` | The time between two Fires of one Volley. Raise it, and a Burst and a Full auto last longer. |
-| `scoped_sight_angle` | How far, in degrees to either side of the direction to its target, a shooter sees during the Aim of a Scoped shot, which is no farther than it sees otherwise. |
+| `scoped_sight_angle` | How far, in degrees to either side of the direction to their target, a shooter sees during the Aim of a Scoped shot, which is no farther than they see otherwise. |
 | `sight_range` | The Sight range, in Tiles, of a Combatant whose `perception` is at most `reference_attribute`. |
 | `reference_attribute` | The Attribute whose Attribute factor is 1, so that every number of the content holds for it as it is authored. |
 | `attribute_exponent` | How much an Attribute above or below `reference_attribute` counts: more than 0 and at most 1. At 1 its Attribute factor grows in proportion to the Attribute, and the smaller this is, the closer every Attribute factor lies to 1. |
-| `incapacitated_health_share` | The share of its `health` at or below which the [current health](agents-spec.md#combatant-attributes) of a Combatant leaves it Incapacitated. At 0 wounds only kill. |
+| `incapacitated_health_share` | The share of their `health` at or below which the [current health](agents-spec.md#combatant-attributes) of a Combatant leaves them Incapacitated. At 0 wounds only kill. |
 | `kneeling_aim_factor` | How many times as fast the Aim of a Kneeling shooter narrows the Spread, at least 1. |
-| `kneeling_kick_factor` | The share of the `kick` of its Weapon that widens the Spread of a Kneeling shooter, from 0 to 1. |
+| `kneeling_kick_factor` | The share of the `kick` of their Weapon that widens the Spread of a Kneeling shooter, from 0 to 1. |
 | `unseen_attacker_spread` | What the Spread of the shot of an Unseen attacker is multiplied by, at most 1. Lower it, and a shot from behind hits more often. |
-| `unspotted_spread` | What the Spread of a shot at a target that is not Spotted is multiplied by, at least 1. |
-| `unsteadiness_half_time` | The time in which half of what a Step left of Unsteadiness fades. Raise it, and a Combatant that has just run takes longer to steady. |
+| `unspotted_spread` | What the Spread of a shot at a target who is not Spotted is multiplied by, at least 1. |
+| `unsteadiness_half_time` | The time in which half of what a Step left of Unsteadiness fades. Raise it, and a Combatant who has just run takes longer to steady. |
 | `blow_time` | How long a Blow lasts. |
-| `blow_damage` | What stands for the [effective weapon damage](agents-spec.md#combatant-attributes) of the striker in a Blow that hits, whatever its Weapon. |
-| `strike_chance` | The Strike chance of a Combatant against one whose `melee_skill` is as high as its own. |
+| `blow_damage` | What stands for the [effective weapon damage](agents-spec.md#combatant-attributes) of the striker in a Blow that hits, whatever their Weapon. |
+| `strike_chance` | The Strike chance of a Combatant against one whose `melee_skill` is as high as their own. |
 | `least_strike_chance` | The least Strike chance, however much better the target fights hand to hand: at most `strike_chance`. |
-| `greatest_strike_chance` | The greatest Strike chance against a target that faces the striker, however much worse it fights hand to hand: at least `strike_chance`. |
+| `greatest_strike_chance` | The greatest Strike chance against a target who faces the striker, however much worse they fight hand to hand: at least `strike_chance`. |
 | `throw_scatter` | How far at the most, in Tiles for each Tile of the distance thrown, a thrown Explosive comes down from where it is thrown, for a `throwing_accuracy` of `reference_attribute`. |
 | `burn_interval` | The time from one burn of a Combatant on a Burning Tile to the next. Raise it, and flames do less harm. |
 | `burn_damage` | The damage of one burn, in health points before any armor. |
 | `door_burn_time` | How long a Tile burns before a closed Door on one of its Edges burns through. |
 | `phase_time` | How much time each Combatant has in a Phase. Raise it, and everybody goes farther and shoots more often before the other side acts. |
 | `burn_rounds` | For how many [Combat rounds](combat.md#combat-rounds-and-results) flames burn in a Turn-based Tactical combat, with the Phase in which they start as the first Phase of them. |
-| `ducking_time_share` | The share of `phase_time` that a Combatant which was Ducking has in the next Phase of its side, from 0 to 1. Lower it, and covering fire takes more from whoever it is aimed at. |
-| `reaction_lead` | How many times the Time left of the Combatant that acts an opponent must have to answer it with a Reaction shot, each weighed by `reflexes`: at least 1. Raise it, and whoever acts gets further before anybody answers. |
+| `ducking_time_share` | The share of `phase_time` that a Combatant who was Ducking has in the next Phase of their side, from 0 to 1. Lower it, and covering fire takes more from whoever it is aimed at. |
+| `reaction_lead` | How many times the Time left of the Combatant who acts an opponent must have to answer them with a Reaction shot, each weighed by `reflexes`: at least 1. Raise it, and whoever acts gets further before anybody answers. |
 | `time_limit` | The time at which a Tactical combat ends whatever its state. Each Phase counts for its `phase_time`. |
 
 Each of `cautious_step`, `standard_step`, and `sprint_step` has these properties:
@@ -570,9 +570,9 @@ Each of `hip_shot`, `snap_shot`, `aimed_shot`, `scoped_shot`, `burst`, and `full
 # TODOs
 
 - TODO (later): What becomes of an Incapacitated Agent when the Agents retreat.
-- TODO (later): A Combatant whose Weapon has no Weapon handling, e.g. one armed with a knife alone, and a Blow that is as good as its Weapon.
+- TODO (later): A Combatant whose Weapon has no Weapon handling, e.g. one armed with a knife alone, and a Blow that is as good as their Weapon.
 - TODO (later): Ammo that the shots of a Tactical combat spend.
-- TODO (later): A Combatant that lies prone.
+- TODO (later): A Combatant who lies prone.
 - TODO (later): A shot that goes through a Piece or a body, and a Voxel column that a shot breaks, e.g. the shot of a rail gun.
 - TODO (later): Tactical combat in a Campaign.
 - TODO (later): The look of a kind of Piece as a 3D model that the Game designer imports from Tripo as a glTF file, drawn over its Voxels.

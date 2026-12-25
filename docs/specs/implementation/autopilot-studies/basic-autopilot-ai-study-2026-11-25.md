@@ -140,7 +140,7 @@ Each row is a variant against the best variant before it; the numbers are Victor
 | --- | --- | --- | --- |
 | The three kept changes of decisions of the first study, without the 200% margin | 0 to 9 | — | Yes |
 | A Strike goal at 150% or 200% of the Threat, deploying still at 110% | 9 or 4 | — | No |
-| A site whose loss is a Defeat gets the strongest Deployable Agents that fit, once a Winning team exists | 11 | — | Yes |
+| A site whose loss is a Defeat gets the strongest Deployable Agents who fit, once a Winning team exists | 11 | — | Yes |
 | Each Response team grows, strongest first, to 150% of the Enemies when it can, else the Winning team goes | 19 | 8 to 10 | Yes |
 | The same to 200% | 16 | — | No |
 | The same growth for Initiative teams | 19 | 10 | No |
