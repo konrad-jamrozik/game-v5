@@ -51,7 +51,7 @@ What makes the Combatants of one side fight together.
 | Fire team | One of the small groups into which a Tactician divides the Combatants of its side. | Element; squad, naming a Fire team |
 | Team leader | The Combatant who leads a Fire team, i.e. the first one of it, in the order of its side, who is [Able to fight](combat.md#combatant-condition-in-a-combat). In a [Phase](combat.md#combat-rounds-and-results) they settle the Jobs of the Fire team. | Team lead; point, naming a Team leader |
 | Explosive token | One of the few that a side holds, each of which lets the Tactical AI give one Tactical order that sends an Explosive; one that is spent comes back a while later. | Explosive charge, naming an Explosive token |
-| Search Tile | The Tile toward which a side searches while it knows of no opponent: the nearest one to where an opponent was last known, or may have come from, that the side has not yet had in sight. | Waypoint; patrol point |
+| Search Tile | The Tile toward which a side searches while it knows of no opponent: one that the side has not yet had in sight, near where an opponent was last known, or may have come from. | Waypoint; patrol point |
 
 ## Plan
 
@@ -134,7 +134,7 @@ A few Combatants who keep together help each other and leave room for the rest, 
 
 ## Search
 
-A side that knows of no opponent must find one, and it looks first where one is likeliest to be: where its last Contact ended, or, while it has had none, where the other side started. Its Search Tile is the nearest Tile to that place that nobody of the side has looked at yet, so the search spreads from there over the [Combat map](tactical-combat.md#combat-map), and starts anew when it has found nobody anywhere.
+A side that knows of no opponent must find one, and it looks first where one is likeliest to be: where its last Contact ended, or, while it has had none, where the other side started. Its Search Tile is one that nobody of the side has looked at yet. It lies near that place, and of several such Tiles the side takes one near itself, so that it does not walk to and fro. So the search spreads from there over the [Combat map](tactical-combat.md#combat-map), and starts anew when it has found nobody anywhere.
 
 One Fire team goes toward the Search Tile and each of the others toward a [Goal Tile](#goal-tiles) of its own, all in [two parts that help each other](#how-a-fire-team-searches).
 
@@ -270,7 +270,7 @@ A side that shoots at its opponents only from where they expect it gets nowhere 
 
 ## Who pins and who goes round
 
-The Team leader asks first whether their Fire team can put an opponent out of the fight from where it stands. If so, all of it attacks. If the cover of that opponent is too good, about half of the Fire team goes round them, by a way on which few see that half, and the rest pin them. While another Fire team goes round, one that faces the opponents only pins them.
+The Team leader asks first whether their Fire team can put an opponent out of the fight from where it stands. If so, all of it attacks. If the cover of that opponent is too good, about half of the Fire team goes round them, by a way on which few see that half, and the rest pin them. While another Fire team goes round, one that faces the opponents only pins them. Whoever finds no place to pin an opponent from is not left standing: they attack.
 
 - **Nobody turns back halfway:** whoever goes round an opponent keeps to their way until that opponent is out of the fight, however little is left of it, and only then takes on another.
 - **Nobody chases:** nobody goes a long way round an opponent who is on the move, since they would be elsewhere by then.
