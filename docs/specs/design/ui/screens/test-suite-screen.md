@@ -51,6 +51,8 @@ A Test run can be made on the screen as well, in either Combat mode, and it stop
 
 A fight goes on for many [Combat rounds](../../mechanics/combat.md#combat-rounds-and-results), and what decides it is over in moments. So the whole of it is shown beside the moment that is watched: who shot when, who fell, and where there was Nonsense. The replay can be taken to any of these. Why a Combatant did something is read from their [Job](../../mechanics/tactical-ai.md#plan) and from the [Decision trace](../../mechanics/tactical-ai.md#deciding), as on the Tactics simulator.
 
+A test that passes on the seeds of the Test run may still have been lucky with them. So the Game designer can have the same test fought on any other seed. Such a fight is played and judged like the others, but it counts for no test.
+
 # TODOs
 
 - TODO (later): A [Screenshot](../visual-design.md#glossary) of the Test suite screen.
