@@ -47,6 +47,7 @@ The others are tools of the Game designer, hidden until the Game designer asks f
 - [Combat Simulator V2](screens/combat-simulator-v2.md): a [Tactical combat](../mechanics/tactical-combat.md#combat-map) is fought on a [Combat map](../mechanics/tactical-combat.md#combat-map) in three dimensions.
 - [Shooting Simulator](screens/shooting-simulator.md): the shots of one shooter at one target are measured and tuned.
 - [Tactics Simulator](screens/tactics-simulator.md): the Game designer watches how the Tactical AI of each side fights in a small situation, and reads why.
+- [Test Suite Screen](screens/test-suite-screen.md): every fight by which the Tactical AI is judged is listed and watched again.
 
 # Settings panel
 

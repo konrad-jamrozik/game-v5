@@ -36,7 +36,7 @@ The Player is not asked for a name: the GUI names each Campaign it creates for t
 
 # Simulators
 
-The simulators are tools of the Game designer, so one button stands for all of them and takes no more room as they grow in number. It opens the Simulators dialog, which offers the [Combat simulator](combat-simulator.md#glossary), the [Combat simulator V2](combat-simulator-v2.md#glossary), the [Shooting simulator](shooting-simulator.md#glossary), and the [Tactics simulator](tactics-simulator.md#glossary), each only while the Game designer has it shown.
+The simulators are tools of the Game designer, so one button stands for all of them and takes no more room as they grow in number. It opens the Simulators dialog, which offers the [Combat simulator](combat-simulator.md#glossary), the [Combat simulator V2](combat-simulator-v2.md#glossary), the [Shooting simulator](shooting-simulator.md#glossary), the [Tactics simulator](tactics-simulator.md#glossary), and the [Test suite screen](test-suite-screen.md#glossary), each only while the Game designer has it shown.
 
 # Screenshot
 

@@ -17,7 +17,7 @@ These informative views are derived from the registered Markdown specifications.
 | Design             | Foundation        | 17             |
 | Design             | Mechanics         | 19             |
 | Design             | Content           | 1              |
-| Design             | UI                | 26             |
+| Design             | UI                | 27             |
 | Design             | Autopilot AIs     | 3              |
 | Implementation     | Mandatory         | 7              |
 | Implementation     | Guidance          | 6              |
@@ -123,6 +123,7 @@ These informative views are derived from the registered Markdown specifications.
 | STVIEW | [Storage View](../specs/design/ui/screens/storage-view.md) | What the Storage View of the Campaign screen is for, why it hides some Items, and why buying and selling are one trade. |
 | TRVIEW | [Turn Report View](../specs/design/ui/screens/turn-report-view.md) | What the Turn Report View of the Campaign screen is for, why it orders what an Advance turn did the way it does, and what its colours of a Combat tell. |
 | TSIM | [Tactics Simulator](../specs/design/ui/screens/tactics-simulator.md) | What the Tactics simulator is for, what a Drill keeps simple so that one behaviour shows, and what can be read back of the Tacticians. |
+| TSUITE | [Test Suite Screen](../specs/design/ui/screens/test-suite-screen.md) | What the Test suite screen is for, what the Tactical AI test suite consists of, and what makes a fight that is watched on the screen the very fight that was judged. |
 | TSUM | [Turn Summary](../specs/design/ui/screens/turn-summary.md) | What the Turn summary dialog of the Campaign screen is for, what a Summary event is, when the Turn summary is shown and why, and what the Special events are for and what the SpecialEvent GDRs mean. |
 | TUTOR | [Tutorials](../specs/design/ui/tutorials.md) | How and why the graphical user interface teaches the Player: what the Tutorial intro and the Tutorial bubbles are for and how they should feel, when a Tutorial bubble is there, what the TutorialBubble GDRs mean, and where one may stand. |
 | UVIEW | [Upgrades View](../specs/design/ui/screens/upgrades-view.md) | What the Upgrades View of the Campaign screen is for, and what it tells the Player of an Upgrade. |

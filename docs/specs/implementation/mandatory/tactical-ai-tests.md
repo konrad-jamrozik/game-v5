@@ -16,29 +16,17 @@ Every judgement is made by the same run, from the simplest fights to the hardest
 
 The fights are also the memory of what the Tactical AI once did wrong. When it plays badly in a way that none of them shows, the missing fight is written first and the Tactical AI is changed afterwards, so that no mistake is made good twice.
 
-# Glossary
-
-| Term | Definition | Prohibited synonyms |
-| --- | --- | --- |
-| Tactical AI test | A small [Tactical combat](../../design/mechanics/tactical-combat.md#combat-map) about one thing that the Tactical AI must do right, on ground of its own, with its [Combatants](../../design/mechanics/domain-model.md#combat) and its Test expectations. | Tactical AI benchmark; scenario, naming a Tactical AI test |
-| Tactical AI test suite | All Tactical AI tests and the Normal maps. | Benchmark suite |
-| Test expectation | One thing that must come of a Tactical AI test or of a Normal map, and in what share of its fights. | Benchmark expectation; pass criterion; assertion, naming a Test expectation |
-| Nonsense | What a Combatant or a side does that no fight can call for, e.g. going to and fro between two Tiles. | Stupid behaviour; weird behaviour |
-| Test tier | One of the groups of Tactical AI tests that are gone through in order, from the simplest to the hardest. | Benchmark tier; test level; stage, naming a Test tier |
-| Normal map | A [Combat map](../../design/mechanics/tactical-combat.md#combat-map) of the [Game build](../../design/foundation/core-concepts.md#game-build-and-content) with two sides that fight on it, on which the Tactical AI is judged once it has passed every Test tier. | Real map; full map |
-| Test run | The one way in which the Tactical AI of a [Combat mode](../../design/mechanics/tactical-combat.md#play) is judged: every Test tier in order, and then the Normal maps. | Benchmark run; tuning run |
-
 # Tactical AI tests
 
-A Tactical AI test shows one thing and leaves out whatever else could go wrong, so that a failure names its own reason. The Implementation holds them all, each with what it shows and what must come of it, and they are fought in both Combat modes.
+A [Tactical AI test](../../design/ui/screens/test-suite-screen.md#glossary) shows one thing and leaves out whatever else could go wrong, so that a failure names its own reason. The Implementation holds them all, each with what it shows and what must come of it, and they are fought in both [Combat modes](../../design/mechanics/tactical-combat.md#play).
 
-- **Small:** its ground must be no larger, and its Combatants no more, than what it shows needs, so that a whole Test tier takes seconds.
+- **Small:** its ground must be no larger, and its [Combatants](../../design/mechanics/domain-model.md#combat) no more, than what it shows needs, so that a whole [Test tier](../../design/ui/screens/test-suite-screen.md#glossary) takes seconds.
 - **Plain:** it is a [Drill](../../design/ui/screens/tactics-simulator.md#glossary), so everything that it is not about is kept plain. The Combatants whom the Tactical AI has to beat stay where the test needs them.
-- **The same every time:** it must be fought on the same seeds in every Test run. Combatants who may go where they want start a little elsewhere on each seed, so that nothing is passed by an arrangement that happens to suit the Tactical AI.
+- **The same every time:** it must be fought on the same seeds in every [Test run](../../design/ui/screens/test-suite-screen.md#glossary). Combatants who may go where they want start a little elsewhere on each seed, so that nothing is passed by an arrangement that happens to suit the Tactical AI.
 
 ## Test expectations
 
-A test passes when each of its Test expectations holds in the stated number of its fights, and when these fights show no more Nonsense than is allowed. Otherwise it fails. This pass condition must be shown in full, with its numbers, wherever the test is explained, and each Test expectation must say exactly what is checked.
+A test passes when each of its [Test expectations](../../design/ui/screens/test-suite-screen.md#glossary) holds in the stated number of its fights, and when these fights show no more [Nonsense](../../design/ui/screens/test-suite-screen.md#glossary) than is allowed. Otherwise it fails. This pass condition must be shown in full, with its numbers, wherever the test is explained, and each Test expectation must say exactly what is checked.
 
 Who wins a small fight may be luck, so a Test expectation says first of all what must be done in it. E.g., a Combatant comes in by the back Door while the opponent is still in the fight, and another keeps shooting at that opponent meanwhile.
 
@@ -58,7 +46,7 @@ Each Test tier needs what the one before it asks for, so a failure in one makes 
 | 2 | The sense of one Combatant: they take cover, keep out of a watched [Doorway](../../design/mechanics/tactical-combat.md#pieces), open a [Door](../../design/mechanics/tactical-combat.md#pieces) with help beside them, fall back by turns with another, and do nothing where there is nothing to do. |
 | 3 | One pins and one goes round: to the back Door of a house of one room, through a second room, and round a [Wall](../../design/mechanics/tactical-combat.md#pieces). |
 | 4 | A [Fire team](../../design/mechanics/tactical-ai.md#tactician) at a building: who pins which window, how rooms are cleared, and how a house is attacked that is held on every side. |
-| 5 | About twenty Combatants: Fire teams that spread over the Combat map and come at a building from both sides, and two large sides that meet in the field. |
+| 5 | About twenty Combatants: Fire teams that spread over the [Combat map](../../design/mechanics/tactical-combat.md#combat-map) and come at a building from both sides, and two large sides that meet in the field. |
 
 No Tactical AI can flank where the fire is over before anybody could have gone round. So what fails in the first Test tier must be put right in the rules and values of shooting and of [Suppression](../../design/mechanics/tactical-strain.md#the-nerve), and what fails in any other in the Tactical AI, unless the fight shows that a rule leaves it no choice.
 
@@ -66,7 +54,7 @@ No Tactical AI can flank where the fire is over before anybody could have gone r
 
 ![Every Tactical AI test seen from above, by Test tier](../../../images/tactical-ai-tests.svg)
 
-Each test is drawn from above, with the Agents in blue and the Enemies in orange. The lines show the move paths of the Combatants, each from an open circle, and their shots. A page to be opened in a browser, [Tactical AI tests in pictures](../../../tactical-ai-tests.html), also explains each test, states when it passes, lists the limits of Nonsense, and draws the Normal maps.
+Each test is drawn from above, with the Agents in blue and the Enemies in orange. The lines show the move paths of the Combatants, each from an open circle, and their shots. A page to be opened in a browser, [Tactical AI tests in pictures](../../../tactical-ai-tests.html), also explains each test, states when it passes, lists the limits of Nonsense, and draws the [Normal maps](../../design/ui/screens/test-suite-screen.md#glossary).
 
 - **An example:** each drawing shows one fight, and the same test plays out differently on another seed. A drawing does not tell whether the Tactical AI passes the test.
 - **Generated:** `npm run ai:test:draw` in the [Implementation repo](implementation-placement.md#glossary) writes the picture and the page from the tests themselves, and neither must be edited by hand.
@@ -76,12 +64,12 @@ Each test is drawn from above, with the Agents in blue and the Enemies in orange
 
 The [Implementation repo](implementation-placement.md#glossary) holds one command that makes a Test run, `npm run ai:test -- --mode turnBased` or `--mode simultaneous`. It takes about a minute, and it is not one of the automated tests that `npm run check` runs, since it judges how well the Tactical AI fights, and not whether a rule holds or how fast the Tactical AI is.
 
-- **When:** a Test run must be made before a change is published that alters how the Tactical AI decides, or a rule or a value on which the course of a Tactical combat depends. It is made in the Combat mode that the change touches, and in both where it touches both.
-- **In order:** the Test tiers must be gone through one after another, and the run must stop after the first that is not passed whole. Nothing after it is played, by the run or by hand, until it is passed.
+- **When:** a Test run must be made before a change is published that alters how the Tactical AI decides, or a rule or a value on which the course of a [Tactical combat](../../design/mechanics/tactical-combat.md#combat-map) depends. It is made in the Combat mode that the change touches, and in both where it touches both.
+- **In order:** the Test tiers must be gone through one after another, and the run must stop after the first that is not passed whole. Whoever changes the Tactical AI must play nothing after it, by the run or by hand, until it is passed.
 - **All of it:** a new Tactical AI must pass every Test tier and every Normal map before it is published, without exception. Where the present one does not yet pass, a change must not make it fail what it passed before.
 - **Nothing else:** the Tactical AI must not be judged by any other fight, seed, or measure, e.g. by a win rate on a few Combat maps chosen for the purpose.
 - **Parts of it:** while the Tactical AI is being changed, the command plays one test, one seed, or the first Test tiers alone, or with another value than that of the content. That finds a mistake, and it judges nothing.
-- **What it found:** the outcome is told to the Game designer in chat, also where it is not passed, and kept nowhere else, as that of a [Balancing run](campaign-tests.md#balancing-runs) is.
+- **What it found:** the outcome is told to the Game designer in chat, also where it is not passed, with a link to the [Test suite screen](../../design/ui/screens/test-suite-screen.md#glossary), so that they can see every fight of the run for themselves. It is kept nowhere else, as that of a [Balancing run](campaign-tests.md#balancing-runs) is.
 
 ## Normal maps
 
@@ -89,7 +77,9 @@ Small fights do not show what comes of many things at once, so a Tactical AI tha
 
 ## Watching a fight again
 
-A Test run names each thing that went wrong, with the test, the seed, and the [Combat round](../../design/mechanics/combat.md#combat-rounds-and-results). The very same fight is then watched in the [Tactics simulator](../../design/ui/screens/tactics-simulator.md#glossary), where each test stands among the Drills with its Test expectations, or for a Normal map in the [Combat simulator V2](../../design/ui/screens/combat-simulator-v2.md#glossary), in the same Combat mode and with the same seed. The [Jobs](../../design/mechanics/tactical-ai.md#plan) marked there and the [Decision trace](../../design/mechanics/tactical-ai.md#deciding) tell what each Combatant was about.
+A Test run names each thing that went wrong, with the test, the seed, and the [Combat round](../../design/mechanics/combat.md#combat-rounds-and-results). The very same fight is then watched on the Test suite screen, where the [Jobs](../../design/mechanics/tactical-ai.md#plan) marked on the ground and the [Decision trace](../../design/mechanics/tactical-ai.md#deciding) tell what each Combatant was about.
+
+To try the fight with other values or orders, a test is opened in the [Tactics simulator](../../design/ui/screens/tactics-simulator.md#glossary), where it stands among the Drills, and a Normal map in the [Combat simulator V2](../../design/ui/screens/combat-simulator-v2.md#glossary), in the same Combat mode and with the same seed.
 
 # A mistake that no test shows
 
