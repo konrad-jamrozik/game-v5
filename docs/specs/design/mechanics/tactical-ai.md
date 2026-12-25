@@ -270,11 +270,11 @@ A side that shoots at its opponents only from where they expect it gets nowhere 
 
 ## Who pins and who goes round
 
-The Team leader asks first whether their Fire team can put an opponent out of the fight from where it stands. If so, all of it attacks. If the cover of that opponent is too good, about half of the Fire team goes round them, by a way on which few see that half, and the rest pin them. While another Fire team goes round, one that faces the opponents only pins them. Whoever finds no place to pin an opponent from is not left standing: they attack.
+The Team leader asks first whether their Fire team can put an opponent out of the fight from where it stands. If so, all of it attacks. If the cover of that opponent is too good, about half of the Fire team goes round them, by a way on which few see that half, and the rest pin them. While another Fire team goes round, one that faces the opponents only pins them. Each pins an opponent whom they soon have in sight, and whoever finds none near by is not left standing: they attack.
 
 - **Nobody turns back halfway:** whoever goes round an opponent keeps to their way until that opponent is out of the fight, however little is left of it, and only then takes on another.
 - **Nobody chases:** nobody goes a long way round an opponent who is on the move, since they would be elsewhere by then.
-- **The badly hurt stay:** whoever is hurt far more than the others keeps their place and covers them from there.
+- **The badly hurt stay:** whoever is hurt far more than the others keeps their place and covers them from there. Where they have no opponent in sight they would cover nobody, so they go on with the others.
 - **Back by turns:** those who fall back while opponents have them in sight go by turns. Those with the longest way go, and of the others, whoever has an opponent in sight pins them, so that in the next Phase it is mostly the others who go.
 
 ## How a Combatant does their Job
@@ -293,7 +293,7 @@ Nobody knows who waits where nobody has looked yet, so such ground counts as dan
 
 Those who pin act first, then those who attack, and only then those who go in or round, who so find the opponents Ducking and without the time to answer. Each does all that they have settled on in one go, e.g. they go, get down, and shoot, and weighs anew only after a shot or where something happens on which they did not count. So nobody goes back on themselves, and the Phase ends when nobody has anything left that is worth doing.
 
-A side grows bolder with each Phase in which nobody is harmed, since two sides that watch the same ground would otherwise wait for each other for good.
+A side grows bolder with each Phase in which nobody is harmed, since two sides that watch the same ground would otherwise wait for each other for good. So does each Combatant who has had nothing to do, whatever the others of their side do meanwhile: after a Phase of that they go on toward the fight, so that nobody stays behind cover for long while others fight.
 
 # Retreat of the Agents' side
 
