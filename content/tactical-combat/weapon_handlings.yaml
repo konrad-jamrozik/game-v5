@@ -13,7 +13,7 @@ range: 12 # the distance, in Tiles, within which the Tactical AI brings the Weap
 shot_types: [hip_shot, snap_shot, aimed_shot]
 shot_costs: [75, 125, 200] # in a Turn-based Tactical combat, what each of these Shot types costs of a Phase, from raising the weapon to the next shot
 magazine: 12 # how many Fires a full one holds
-refill_time: 280 # about 2.5 seconds, at about 11 Time Units to a second: a trained shooter needs 2 to 5 for a pistol
+refill_time: 280 # 2.8 seconds, at 10 Time Units to a second as the fight runs at the Speed 1×: a trained shooter needs 2 to 5 for a pistol
 weight: 1 # in kilograms, with its magazines
 ---
 id: combat_pistol_handling
@@ -49,7 +49,7 @@ range: 22
 shot_types: [hip_shot, snap_shot, aimed_shot, burst]
 shot_costs: [125, 175, 300, 225] # an Aimed shot takes 60% of a Phase
 magazine: 30
-refill_time: 400 # about 3.5 seconds, as a trained soldier needs under fire, so that no shot of the same Phase fits in beside it
+refill_time: 400 # 4 seconds, as a trained soldier needs under fire, so that no shot of the same Phase fits in beside it
 weight: 4.5
 ---
 id: augmented_rifle_handling
@@ -85,7 +85,7 @@ range: 20
 shot_types: [hip_shot, snap_shot, burst, full_auto] # it has no Aimed shot
 shot_costs: [175, 225, 250, 325]
 magazine: 100 # one belt
-refill_time: 900 # about 8 seconds, nearly two Phases: the cover is opened, the belt laid in, and the cover closed
+refill_time: 900 # 9 seconds, nearly two Phases: the cover is opened, the belt laid in, and the cover closed
 weight: 10 # with a belt or two
 ---
 id: submachine_gun_handling
@@ -121,7 +121,7 @@ range: 8
 shot_types: [hip_shot, snap_shot]
 shot_costs: [100, 175]
 magazine: 8
-refill_time: 115 # about a second for each shell, so four shells in a Phase
+refill_time: 115 # a little over a second for each shell, so four shells in a Phase
 refill_fires: 1 # it is loaded shell by shell
 weight: 4
 pellets: 8 # each Fire throws this many shots, which share the damage of the Weapon
