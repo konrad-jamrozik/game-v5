@@ -40,18 +40,18 @@
     "check": "npm run lint:specs && npm run compendium:check && npm run docs:check && npm run format:check && npm run lint:code && npm run test && npm run typecheck"
   },
   "devDependencies": {
-    "@types/node": "26.6.6",
-    "@vitest/coverage-v8": "5.0.0",
-    "@vitest/ui": "5.0.0",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "@vitest/ui": "5.1.2",
     "github-slugger": "2.0.0",
-    "oxfmt": "0.79.0",
-    "oxlint": "1.82.0",
-    "oxlint-tsgolint": "7.0.2001",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
     "remark": "15.0.1",
     "remark-gfm": "4.0.1",
     "typescript": "7.0.2",
-    "vite": "8.3.0",
-    "vitest": "5.0.0",
+    "vite": "8.4.0",
+    "vitest": "5.1.2",
     "yaml": "2.9.1"
   }
 }
