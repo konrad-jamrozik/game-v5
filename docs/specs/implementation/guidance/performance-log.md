@@ -369,3 +369,34 @@ It was not slower in everything: Plans work in bursts, so their slowest Tick on 
 | Fewer slices of a body for each Hit chance | Rejected: 40% less time for each, but wrong by up to 99 percentage points for an accurate shooter |
 
 **How it fought worse.** Nobody thought for the others, so the Combatants came into view one by one. The Game designer saw them run through a [Doorway](../../design/mechanics/tactical-combat.md#pieces) into the fire of whoever watched it, go to and fro between two Tiles, and hardly ever get round an opponent. More terms in the score, each with a value of its own to tune, did not cure that: what a Tile is worth depends on who else goes where, and no score of one Tile tells it.
+
+# One Tactical AI for both Combat modes, 2026-12-26
+
+The first form of [Plans](../../design/mechanics/tactical-ai.md#plan), whose speed is under [Plans investigation](#plans-investigation-2026-12-20), decided for the Combatants of a [Simultaneous](../../design/mechanics/tactical-combat.md#play) [Tactical combat](../../design/mechanics/tactical-combat.md#combat-map) until 2026-12-26. Then the layers of command of the [Turn-based](../../design/mechanics/tactical-combat.md#play) one took its place, so that both [Combat modes](../../design/mechanics/tactical-combat.md#play) have one Tactical AI. This section says why, so that nobody builds the first form again, and what it cost in speed. The last Implementation commit with the first form is [`5ae5f5c`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/5ae5f5c9ea320a6bbd23caddecb07b0e778ef0f0).
+
+- **T3 thread:** Turn-based vs real-time AI, `e507a598-b2c6-440c-add3-4ea6fde69552`, 2026-12-24 to 2026-12-26.
+- **Benchmark:** the whole Tactical combat benchmark in one round for each form, one after the other. The first form is `2026-12-25-2359-tactical-5ae5f5c`, at a [Machine speed](implementation-performance.md#glossary) of 0.36 to 0.62, and the present one `2026-12-25-2352-tactical-5ae5f5c-changed`, at 0.43 to 0.55. The gains below are ratios of two versions that played by turns in one process.
+
+**How the first form worked.** The [Tactician](../../design/mechanics/tactical-ai.md#tactician) picked a few places for each Combatant of a Fire team, made several Plans from them, and played each Plan ahead for the whole Fire team in one [Forecast](../../design/mechanics/tactical-ai.md#deciding). The best Plan told each Combatant where to go, by which way, and when. Until there was another Plan, a Combatant did by themselves only what could not wait, e.g. shoot at whoever came into view.
+
+**How it fought worse.** Nobody but the Tactician could think of something better to do, and it knew only the few places that it had picked. So whoever had nothing to do in a Plan stayed behind cover, and the Game designer saw half of the Enemies of a large fight crouch and do nothing. Nor did anybody look past a corner before they went on, or wait a moment longer for an opponent to be [Ducking](../../design/mechanics/tactical-combat.md#state-of-a-combatant). Now each Combatant weighs every Tile that they reach soon and plays the likeliest of what they may do ahead.
+
+**What it costs.** There is far more to work out, since each Combatant now does it for themselves. A fight of 22 Combatants still keeps the [Speed](../../design/ui/screens/combat-simulator-v2.md#glossary) 1×, but at the Speed 4× it goes at about half of it, where the first form kept that too. In a fight of more than 26 Combatants each of them weighs less, so that it keeps its pace as well. The large fight of 30 against 99 goes at 8 to 10 Time Units a second in the browser, of the 10 that the Speed 1× asks for, and at about 6 for a few seconds where it is thickest. The drawing stays smooth, since the rules are worked out apart from it.
+
+| Measured | First form | Now | [Target](implementation-performance.md#responsiveness-targets) |
+| --- | --- | --- | --- |
+| Mean of a Time Unit, the large fight | 37.3 ms | 85.1 ms |  |
+| The same for a Machine speed of 1 | 13.3 ms | 39.8 ms | 50 ms |
+| Slowest Time Unit of the large fight | 458 ms | 316 ms | 100 ms |
+| Mean of a Time Unit, `town_block`, 8 against 8 | 3.50 ms | 18.8 ms |  |
+| Mean of a Time Unit, `compound`, 6 against 6 | 2.66 ms | 10.1 ms |  |
+| Slowest Tick on `town_block` | 104 ms | 130 ms | 30 ms |
+| Slowest Tick on `compound` | 72.9 ms | 66.2 ms | 30 ms |
+
+| Performance change | Subsystem | Status | Reason | Observed gain |
+| --- | --- | --- | --- | --- |
+| In a Simultaneous Tactical combat that begins with more than 26 Combatants each of them weighs less: only the 5 nearest opponents, fewer places and shots, and no ground that nobody has looked at. They go by the way that their [Team leader](../../design/mechanics/tactical-ai.md#tactician) found, and another [Job](../../design/mechanics/tactical-ai.md#plan) waits until they have done what they settled to do. One of them decides in each Tick in place of two | Tactical AI | Applied, 2026-12-26, in [`a62940e`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/a62940e3c49b0ab7e830e7d4797b7e5739558944) | Changes what Combatants decide, in such a fight alone. No [Tactical AI test](../mandatory/tactical-ai-tests.md) has more than 26 Combatants. Without it the large fight goes at less than half the Speed 1× | 77% less time for a Time Unit of the large fight, and 69% less for its slowest. 75% less for a fight of 20 against 20 on `town_block` |
+| In a Forecast, whoever sees nobody looks again only once somebody has moved or holds themselves in another way, and what they then find is kept | Tactical AI | Applied, 2026-12-26, in [`a62940e`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/a62940e3c49b0ab7e830e7d4797b7e5739558944) | Exact. Before, they looked again at every Time Unit of the Forecast | A fight of the [Tactical AI tests](../../design/ui/screens/test-suite-screen.md#glossary) takes about 30% less time |
+| Only a body near enough to the line of a shot is asked whether it stands in the way; what a Tile has in sight is kept for each state of the ground; and the lists by which what comes into view on a way is worked out are used again | Tactical AI | Applied, 2026-12-26, in [`a62940e`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/a62940e3c49b0ab7e830e7d4797b7e5739558944) | Exact | 5% less time on `compound`, 9% less on `town_block` |
+| A decision in only every second Tick of the large fight | Tactical AI | Rejected, 2026-12-25 | A third of the Combatants then stood about and waited for their decision | A third less time |
+| Everybody as they would be in a Forecast, held in plain objects of one shape | Tactical AI | Rejected, 2026-12-25 | No faster | Not applied |
