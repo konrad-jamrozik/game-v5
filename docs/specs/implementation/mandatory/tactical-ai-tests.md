@@ -66,9 +66,9 @@ The [Implementation repo](implementation-placement.md#glossary) holds one comman
 
 - **When:** a Test run must be made before a change is published that alters how the Tactical AI decides, or a rule or a value on which the course of a [Tactical combat](../../design/mechanics/tactical-combat.md#combat-map) depends. It is made in the Combat mode that the change touches, and in both where it touches both.
 - **In order:** the Test tiers must be gone through one after another, and the run must stop after the first that is not passed whole. Whoever changes the Tactical AI must play nothing after it, by the run or by hand, until it is passed.
-- **All of it:** a new Tactical AI must pass every Test tier and every Normal map before it is published, without exception. Where the present one does not yet pass, a change must not make it fail what it passed before.
+- **All of it:** a new Tactical AI must pass every Test tier and every Normal map before it is published. Only the Game designer may decide that one is published which does not. Where the present one does not yet pass, a change must not make it fail what it passed before.
 - **Nothing else:** the Tactical AI must not be judged by any other fight, seed, or measure, e.g. by a win rate on a few Combat maps chosen for the purpose.
-- **Parts of it:** while the Tactical AI is being changed, the command plays one test, one seed, or the first Test tiers alone, or with another value than that of the content. That finds a mistake, and it judges nothing.
+- **Parts of it:** while the Tactical AI is being changed, the command plays one test, one seed, or the first Test tiers alone, or with another value than that of the content. That finds a mistake, and it judges nothing. [Working on the Tactical AI](#working-on-the-tactical-ai) tells what else helps between two Test runs.
 - **What it found:** the outcome is told to the Game designer in chat, also where it is not passed, with a link to the [Test suite screen](../../design/ui/screens/test-suite-screen.md#glossary), so that they can see every fight of the run for themselves. It is kept nowhere else, as that of a [Balancing run](campaign-tests.md#balancing-runs) is.
 
 ## Normal maps
@@ -80,6 +80,62 @@ Small fights do not show what comes of many things at once, so a Tactical AI tha
 A Test run names each thing that went wrong, with the test, the seed, and the [Combat round](../../design/mechanics/combat.md#combat-rounds-and-results). The very same fight is then watched on the Test suite screen, where the [Jobs](../../design/mechanics/tactical-ai.md#plan) marked on the ground and the [Decision trace](../../design/mechanics/tactical-ai.md#deciding) tell what each Combatant was about.
 
 To try the fight with other values or orders, a test is opened in the [Tactics simulator](../../design/ui/screens/tactics-simulator.md#glossary), where it stands among the Drills, and a Normal map in the [Combat simulator V2](../../design/ui/screens/combat-simulator-v2.md#glossary), in the same Combat mode and with the same seed.
+
+# Working on the Tactical AI
+
+A Test run judges the Tactical AI, but it does not tell why a test fails, and its 20 fights of a test are too few to tell a small improvement from luck. The Implementation repo therefore holds further commands for the work between two Test runs. They find mistakes and compare versions, and they judge nothing.
+
+| Command | The question that it answers |
+| --- | --- |
+| `npm run ai:compare` | Is this version better than that one? It plays the tests with several versions on many seeds, and shows how likely each version passes a Test run. |
+| `npm run ai:film` | Where does this fight go wrong? It draws one fight as a strip of pictures, one for every 50 [Time Units](../../design/mechanics/tactical-combat.md#play). |
+| `npm run ai:look` | Why did this Combatant do that? It lists the decisions in one fight, each with what the Combatant knew, what they weighed, and what they foresaw. |
+| `npm run ai:same` | Did this change alter anything? It plays the tests by the code here and by the code in another folder, in both Combat modes, and names every fight that goes otherwise. |
+| `npm run perf:versus` | Is this version fast enough? It plays the large fight of the Tactical combat benchmark by the code here and by the code in another folder, and compares their times. |
+
+The comment at the top of each script explains its options. E.g., `npm run ai:compare -- --mode simultaneous --seeds 1-200 --tiers 1-4 plain "weigh.way=0.3"` compares the present Tactical AI with one that has another value.
+
+## From a failure to its cause
+
+A failure is followed back, one fight at a time, to the decision that led to it:
+
+1. **Take one fight:** a Test run names the seed and the Combat round in which something went wrong.
+2. **See where it goes wrong:** draw that fight with `ai:film`. This matters most where many Combatants fight.
+3. **See why:** read with `ai:look` what the Combatants decided shortly before. Look for something that they expected and that did not happen, e.g. that an opponent behind cover would surely lean out.
+4. **Correct the cause:** change what a Combatant knows, what they expect, or what they can choose. A value must not be changed only because other seeds fail with it.
+5. **Keep a switch:** while the work goes on, each new behaviour can be turned off by itself. When a test breaks, each is turned off in turn, which shows the one that broke it. The switches are removed before the change is published.
+
+## What to play after a change
+
+Each kind of change tends to break something of its own, so each has a quick run that shows it:
+
+| After | What is played | How long it takes |
+| --- | --- | --- |
+| A change to how the Tactical AI decides | `ai:compare` on 60 seeds, with every test of the Test tiers that were passed so far | 1 minute |
+| A change that looks like an improvement | The same on 200 seeds, beside the code from before the change | 4 minutes |
+| A change to code that both Combat modes share, or one that is meant for one Combat mode alone | `ai:same` on 4 seeds | 1 minute |
+| A cleanup or a speed-up | `ai:same` on 12 seeds, where every fight must go the same | 2 minutes |
+| Several changes | The automated tests of the Tactical AI, i.e. `npx vp test run tests/mechanics/tactical`, and `perf:versus` against the published code | 2 minutes |
+| The last change before publishing | `npm run check`, the browser tests, and the Test run in each Combat mode that is touched | 6 minutes |
+
+It is never enough to play only the test that is being worked on. A change that puts one test right often breaks another, or the other Combat mode, and the longer that stays unseen, the harder it is to find out which change did it.
+
+## Quick runs that can be trusted
+
+Most of the time goes into waiting for fights to be played. What counts is how soon a command gives an answer that can be trusted:
+
+- **One command at a time:** each command plays 12 fights at once, and two commands must not run side by side. The fights slow each other, because they all wait for the memory of the machine: on the Game designer's machine 4 fights at once get 0.9 fights done in a second, 12 get 1.9, and 30 only 2.3. Each fight that is played at once takes about 0.4 GB of memory, so a command with 12 of them takes about 5 GB.
+- **Enough seeds:** 60 seeds show a clear mistake, but it takes about 200 to show an improvement. E.g., the same version may go wrong in 13 fights on one lot of 200 seeds, and in 21 on another.
+- **The chance to pass:** what counts is how likely a whole Test run passes, and not how often something holds. E.g., what holds in 90% of all fights passes "in at least 18 of 20 fights" in only two of three Test runs.
+- **Going on meanwhile:** a command reads the code when it starts, so the next change can be written while it runs. With `--code` it plays the code in another folder, e.g. in a Git worktree of an earlier commit.
+- **Times by turns:** the speed of the machine changes from minute to minute, so two versions are timed by turns, as `perf:versus` does.
+- **The large fight early:** it is timed during the work and not only at its end. No test has nearly as many Combatants, so a Tactical AI that is fast in every test can still be ten times too slow in the large fight. A fight of a size between the two is timed as well, e.g. the HQ garrison against the Raiders.
+- **The pace in the browser:** this is the pace that the Game designer sees, and there the same work takes about half as long again as in a command. So the large fight is also played with `npm run perf:browser` and its `--teams` before a new Tactical AI is published.
+- **Limits of a large fight:** no test has more than 26 Combatants. So what holds only in a larger fight leaves every test as it is, and `ai:same` shows at once that it broke nothing. Such a limit must not make Combatants wait longer for their decision, since whoever waits stands about and does nothing.
+
+## When to stop
+
+A correction is right when a Combatant expects more truly what then happens, or can choose what they could not choose before. When several right corrections in a row no longer bring the Tactical AI nearer to passing, its design is at its limit. More tuning then only changes which seeds fail. The work must stop there, and the Game designer is told what the design lacks and decides what comes next, e.g. another design, or that the Tactical AI is published as it is.
 
 # A mistake that no test shows
 

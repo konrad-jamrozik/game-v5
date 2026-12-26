@@ -74,6 +74,23 @@ Open questions:
 
 Finished when Tactical Combat says what makes a shot cheaper and the Implementation follows it.
 
+# Give the Tactical AI another design for real-time fights
+
+- Added: 2026-12-25 22:45 PST
+- T3 thread: Turn-based vs real-time AI
+- T3 thread ID: `e507a598-b2c6-440c-add3-4ea6fde69552`
+
+Change the design of the Tactical AI so that it passes its whole Test run in the Simultaneous Combat mode as well. On 2026-12-25 the Game designer decided to publish it before it did, since more tuning no longer brought it nearer. The T3 thread "Tactical AI design options" proposes what to change, on the page "Smarter Tactical AI", <https://claude.ai/artifact/A5h2LmAZTPWWrZoK1DMXMi>: above all, the Tactical AI should know the rooms, Doors, and windows of a building as places, and send teams in together.
+
+What was found while the present Tactical AI was built:
+
+- What a Combatant foresees is about right for the next 10 Time Units. For any later time they expect far too little danger.
+- They expect every opponent behind cover to lean out or to get up. Only about a quarter of them do so within the next 60 Time Units.
+- They choose a Strike and a Use explosive by estimates alone, without looking ahead at what comes of it.
+- Each decision looks ahead at many shots, which takes long. So in a fight of more than 26 Combatants each of them weighs much less, and the slowest Time Units of the large fight of the Tactical combat benchmark still take longer than its Responsiveness target allows.
+
+Finished when the Tactical AI passes its whole Test run in both Combat modes and the large fight meets its Responsiveness target.
+
 # Tune the Turn-based Tactical combat
 
 - Added: 2026-12-23 18:54 PST

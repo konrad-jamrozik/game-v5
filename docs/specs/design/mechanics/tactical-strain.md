@@ -62,7 +62,7 @@ What a fight takes out of a Combatant does not come back before it ends. Their [
 
 # Suppression
 
-Bullets that pass close keep a head down, whether they hit or not. Each shot of an opponent that passes near a Combatant adds to their Suppression, the more the closer it passes and the more harm it would do. So does each [Blast](tactical-combat.md#blasts) near them, of either side. A high `composure` makes all of that count for less. Suppression fades quickly once the fire stops.
+Bullets that pass close keep a head down, whether they hit or not. Each shot of an opponent that passes near a Combatant adds to their Suppression, the more the closer it passes and the more harm it would do. So does each [Blast](tactical-combat.md#blasts) near them, of either side. A high `composure` makes all of that count for less. On somebody who is [Ducking](tactical-combat.md#state-of-a-combatant) already each further shot tells far less, since their head is down as it is. Suppression fades within seconds once the fire stops.
 
 While it lasts, the shots of the Combatant stray farther and their Steps take longer. Much of it leaves the Combatant [Ducking](tactical-combat.md#state-of-a-combatant), until most of it has faded, so two who shoot at one opponent keep them down while a third goes round them. Few shots are enough for that, since going round an opponent pays only where others can keep them down meanwhile, and the opponent recovers soon after the others stop.
 
@@ -119,7 +119,8 @@ How hard a fight is on those who fight it is content, so that it is tuned withou
 | `suppression_radius` | The distance, in [Tiles](tactical-combat.md#combat-map), at which a shot that passes adds no Suppression any more. It adds evenly less up to there. |
 | `blast_suppression` | The Suppression that a Blast adds to a Combatant at its [Blast point](tactical-combat.md#blasts). |
 | `blast_reach` | How far the Suppression of a Blast reaches, as a multiple of the `blast_radius` of its Explosive. Above 1 it reaches Combatants whom the Blast does not harm. |
-| `suppression_fade` | The Suppression that a Combatant loses in each Time Unit. This property, the next two, and `ducking_end` count only in a [Simultaneous](tactical-combat.md#play) Tactical combat. |
+| `ducking_suppression` | What of the Suppression that a shot adds counts for a Combatant who is Ducking already, from 0 to 1. Raise it, and steady fire keeps a head down for longer after it stops. This property, the next three, and `ducking_end` count only in a [Simultaneous](tactical-combat.md#play) Tactical combat. |
+| `suppression_fade` | The Suppression that a Combatant loses in each Time Unit. Raise it, and a head comes up sooner after the fire stops. |
 | `suppression_spread` | How much a Suppression of 100 adds to the [Spread factor](tactical-combat.md#state-of-a-combatant), which is 1 without any. Raise it, and fire that misses spoils the aim of an opponent more. |
 | `suppression_slowdown` | How much a Suppression of 100 adds to the [Step factor](tactical-combat.md#state-of-a-combatant), which is 1 without any. Raise it, and fire that misses slows an opponent more. |
 | `ducking_start` | The Suppression at which a Combatant starts Ducking, at most 100. |

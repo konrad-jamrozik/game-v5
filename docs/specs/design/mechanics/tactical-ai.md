@@ -32,12 +32,11 @@ Who decides for a [Combatant](domain-model.md#combat), and what steers the decis
 | Fall back | The Stance that sends a Combatant toward the [Starting area](tactical-combat.md#combat-map) of their side, or back to a Tile that it names. | Withdraw; retreat, naming a Stance |
 | Task | What a Combatant does right now to carry out their Stance: Advancing, Overwatching, Flanking, Holding, or Falling back. | Role, naming a Task; activity, naming a Task |
 | Advancing | The Task of a Combatant with the Stance Advance who goes toward the other side and is not Flanking. | Moving, naming a Task |
-| Overwatching | The Task of a Combatant with the Stance Advance who keeps their Tile, with their weapon raised, while others of their side go on. | Covering, naming a Task; supporting |
+| Overwatching | The Task of a Combatant with the Stance Advance who stays on their Tile, ready to shoot at whoever comes into view. | Covering, naming a Task; supporting |
 | Flanking | The Task of a Combatant who goes round the side of an opponent. | Outflanking; enveloping, naming a Task |
-| Holding | The Task of a Combatant who stays near one Tile, by their Stance or because their whole Fire team stays. | Defending; staying |
+| Holding | The Task of a Combatant who stays near one Tile by their Stance, or who has done all that their [Time left](tactical-combat.md#play) in a [Phase](combat.md#combat-rounds-and-results) allows. | Defending; staying |
 | Falling back | The Task of a Combatant who goes back, toward the Starting area of their side or to a Tile that their Stance names. | Withdrawing; retreating, naming a Task |
-| Open to | Of an opponent: that a Combatant would [deal enough](#open-shot) to them from the Tile on which the Combatant stands, and that the Tile of the opponent does not shelter them against that Combatant. | Exposed to, of an opponent; vulnerable |
-| Open shot | What a Combatant has at an opponent who is Open to them and who looks away from them or is near, so that the Combatant [shoots at once](#open-shot), as they stand. | Clear shot; clean shot |
+| Forecast | What a Combatant expects to come of what they may do next, found by [playing the next seconds ahead](#forecast) in a fight far rougher than the real one. | Prediction; simulation, naming a Forecast |
 | Held Fire | A [Fire](tactical-combat.md#shots) that a Combatant does not make, since their shot would endanger one of the others of their side for too little. | Checked fire; withheld shot |
 | Decision trace | The record that a Tactical combat keeps, where whoever starts it asks for one, of each Plan that its Tacticians settle on and of the Jobs in it, so that the Tactical AI is read after it acted. No rule reads it. | AI log; debug log |
 
@@ -47,9 +46,9 @@ What makes the Combatants of one side fight together.
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Tactician | What settles, for one side of a Tactical combat, how its Combatants fight together: the Plan of each Fire team, where to search, and how many [Explosives](tactical-combat.md#blasts) the Tactical AI may send. | Commander, naming the Tactician; squad leader |
+| Tactician | What settles, for one side of a Tactical combat, how its Combatants fight together: the Plan kind of each Fire team, where to search, and how many [Explosives](tactical-combat.md#blasts) the Tactical AI may send. | Commander, naming the Tactician; squad leader |
 | Fire team | One of the small groups into which a Tactician divides the Combatants of its side. | Element; squad, naming a Fire team |
-| Team leader | The Combatant who leads a Fire team, i.e. the first one of it, in the order of its side, who is [Able to fight](combat.md#combatant-condition-in-a-combat). In a [Phase](combat.md#combat-rounds-and-results) they settle the Jobs of the Fire team. | Team lead; point, naming a Team leader |
+| Team leader | The Combatant who leads a Fire team, i.e. the first one of it, in the order of its side, who is [Able to fight](combat.md#combatant-condition-in-a-combat). They settle the Jobs of the Fire team. | Team lead; point, naming a Team leader |
 | Explosive token | One of the few that a side holds, each of which lets the Tactical AI give one Tactical order that sends an Explosive; one that is spent comes back a while later. | Explosive charge, naming an Explosive token |
 | Search Tile | The Tile toward which a side searches while it knows of no opponent: one that the side has not yet had in sight, near where an opponent was last known, or may have come from. | Waypoint; patrol point |
 
@@ -59,13 +58,11 @@ What a Fire team is to do together, the part of each of its Combatants in that, 
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Plan | What the Combatants of one Fire team are to do together: its Plan kind, a Job for each of them, and a Timing. | Strategy; tactic, naming a Plan |
+| Plan | What the Combatants of one Fire team are to do together: its Plan kind and a Job for each of them. | Strategy; tactic, naming a Plan |
 | Plan kind | What a Plan is about: Search, Move up, Hold, Attack, Flank, or Fall back. | Plan type |
 | Goal Tile | The Tile toward which a Fire team goes while it has nobody to fight, away from those of the other Fire teams. | Objective, naming a Goal Tile; destination, naming a Goal Tile |
-| Job | What a Plan has one Combatant do: its Job kind and the opponent whom it is about, which Tile to take and by which way, how to hold themselves there, and where on the way to wait for the others. | Assignment; role, naming a Job |
+| Job | What a Plan has one Combatant do: its Job kind, the opponent whom it is about, and for one who goes round that opponent, the way. | Assignment; role, naming a Job |
 | Job kind | What a Job is there for: Attack, Pin, Go round, Go in, Watch, Hold, Move up, Search, or Fall back. | Job type; duty |
-| Timing | When those Combatants of a Plan who wait for one another go on: Alone, Together, or Covered. | Synchronization |
-| Forecast | What a Tactician expects a Plan to come to, found by playing it ahead in a fight far rougher than the real one. | Prediction; simulation, naming a Forecast |
 | Watched ground | The Tiles on which an opponent whom a side knows of could shoot at a Combatant, each with the harm that the Combatant would take there. | Danger zone; kill zone |
 
 ## Harm
@@ -95,10 +92,10 @@ Nobody can weigh every [Step](tactical-combat.md#position-and-sight) of a hundre
 | Layer | Who decides | What it settles |
 | --- | --- | --- |
 | The side | The Tactician | The [Plan kind](#plans) of each Fire team, e.g. that one faces the opponents while another goes round them by the left. |
-| The Fire team | The Tactician in a [Simultaneous](tactical-combat.md#play) Tactical combat, and the Team leader in a [Turn-based](tactical-combat.md#play) one | The [Job](#jobs) of each of its Combatants, e.g. who pins which opponent and who goes round them. |
-| The Combatant | Themselves | How they do their Job: from which Tile they shoot and when, how they hold themselves, and whether they look before they go on. |
+| The Fire team | Its Team leader | The [Job](#jobs) of each of its Combatants, e.g. who pins which opponent and who goes round them. |
+| The Combatant | Themselves | [How they do their Job](#how-a-combatant-does-their-job): from which Tile they shoot and when, how they hold themselves, and whether they look before they go on. |
 
-The commands of a side read alike in both [Combat modes](tactical-combat.md#play), and how they come about differs. While both sides act at once everything has to be foreseen, so the Tactician settles the first two layers together, in Plans that it plays ahead before anybody moves. In a [Phase](#phases) each layer decides as the fight then stands.
+The layers are the same in both [Combat modes](tactical-combat.md#play), and each decides as the fight then stands. What differs is how a Combatant finds out what a Step will bring. In a [Phase](#phases) the opponents stand still, so they can weigh each Step as it will turn out. While both sides act at once everybody is on the move, so they first play what they may do next ahead, in a [Forecast](#forecast).
 
 # Stance and Task
 
@@ -106,21 +103,21 @@ A Stance is the command a Combatant has, and their Task is what they do right no
 
 Every Combatant has Advance unless their Stance was set, and every [Agent](domain-model.md#agency-and-agents) has Fall back while the [Agents' side is retreating](tactical-combat.md#end-of-a-tactical-combat). The Task of a Combatant follows from their Stance and from their Job:
 
-| Task         | The Combatant who has it                                                        |
-| ------------ | ------------------------------------------------------------------------------- |
-| Advancing    | One with Advance on their way to the Tile of their Job.                         |
-| Overwatching | One with Advance on the Tile of their Job.                                      |
-| Flanking     | One on their way round an opponent, by their Job or by the Stance Flank.        |
-| Holding      | One with Hold position, or one on their Tile while their whole Fire team stays. |
-| Falling back | One with Fall back.                                                             |
+| Task | The Combatant who has it |
+| --- | --- |
+| Advancing | One with Advance who goes to another Tile. |
+| Overwatching | One with Advance who stays on their Tile and could shoot at whoever comes into view. |
+| Flanking | One on their way round an opponent, by their Job or by the Stance Flank. |
+| Holding | One with Hold position, or one who has too little Time left in a Phase to shoot at whoever comes into view. |
+| Falling back | One with Fall back. |
 
-Nothing sends a wounded Combatant back: they fall sooner, so the Forecast already counts for keeping them out of the fire.
+Nothing sends a wounded Combatant back: they fall sooner, so whatever they weigh already counts for keeping them out of the fire.
 
 ## Stances that say where
 
 Whoever plays says what they want done and leaves how to the Tactical AI, e.g. that these go round by the left, that those hold that house, or that one falls back behind the wall. So a Stance may say where, and may be given to several Combatants at once: Advance, Hold position, and Fall back may name a Tile, and Flank the left or the right, as seen from where the Combatant stands when they are told.
 
-The Tactician then makes the Plan of the whole Fire team around it. A Combatant who was told where to be goes there out of the sight of the opponents where they can, takes the best cover they find there, and shoots from it, and the others help them. What they were told counts for more than their life, but one who is [Ducking](tactical-combat.md#state-of-a-combatant) on their way first saves themselves.
+A Combatant who was told where to be goes there first of all, out of the sight of the opponents where they can. There they take the best cover they find, and shoot from it. What they were told counts for more than their life, but one who is [Ducking](tactical-combat.md#state-of-a-combatant) on their way first saves themselves.
 
 Advance to a Tile and Flank are errands, so each ends by itself: once the Combatant is there, or once their side knows of nobody to go round any more. Hold position and Fall back stand until they are changed.
 
@@ -132,11 +129,15 @@ A side fights as one only when something settles who goes with whom, which of th
 
 A few Combatants who keep together help each other and leave room for the rest, so the Tactician divides its side into Fire teams. Those who stand close together when the fight begins are one Fire team, and each Fire team has a Plan of its own.
 
+## Which Fire team goes round
+
+A side that shoots at its opponents only from where they expect it gets nowhere against good cover. So the Tactician has one Fire team face them, the nearest one, and has the others go round them, on both sides where there are enough of them. Whatever shelters an opponent from the one does not shelter them from the others. A Fire team that goes round keeps to its side of the opponents all the way, since one that changes its mind arrives nowhere. One that is too far off to fight moves up to its Goal Tile, and while nobody is known of, every one searches.
+
 ## Search
 
 A side that knows of no opponent must find one, and it looks first where one is likeliest to be: where its last Contact ended, or, while it has had none, where the other side started. Its Search Tile is one that nobody of the side has looked at yet. It lies near that place, and of several such Tiles the side takes one near itself, so that it does not walk to and fro. So the search spreads from there over the [Combat map](tactical-combat.md#combat-map), and starts anew when it has found nobody anywhere.
 
-One Fire team goes toward the Search Tile and each of the others toward a [Goal Tile](#goal-tiles) of its own, all in [two parts that help each other](#how-a-fire-team-searches).
+One Fire team goes toward the Search Tile and each of the others toward a [Goal Tile](#goal-tiles) of its own.
 
 ## Explosive tokens
 
@@ -144,7 +145,7 @@ A side that sends all its Explosives at once has none left when they would count
 
 # Plans
 
-Combatants who each go when it suits them come into view one by one, and are shot down one by one. So a whole Fire team is thought for before anybody of it moves: which places are worth having, by which ways nobody sees it come, and who helps whom. What is settled is a Plan, and each Combatant carries out their Job in it until there is another.
+Combatants who each do what suits them come into view one by one, and are shot down one by one. So each Fire team has a Plan: what all of it is about, and what each of its Combatants does for that.
 
 | Plan kind | What the Fire team does |
 | --- | --- |
@@ -171,11 +172,14 @@ What a Fire team does together is done by its Combatants one by one, so each has
 | Search | They go to look where an opponent may be. |
 | Fall back | They go back. |
 
-## Places
+## Who pins and who goes round
 
-A fight is won from a few places, e.g. behind the wall that looks down the road, or beside the [Doorway](tactical-combat.md#pieces). So the Tactician weighs for each Combatant only a few that they can reach and have a shot from, each on another side of the opponents, at another distance, or past a corner where they have a [Lean](tactical-combat.md#position-and-sight), and with them the nearest ones that no opponent sees and one further on toward the opponents, to which they get from cover to cover for little harm. Of places alike in all else it takes the one that lies less open, since there may be an opponent whom nobody has found. Spacing counts too: those who stand together are shot at together and all see the same, so a place is worth less the nearer others of the side are to it. Nobody waits right beside a closed [Door](tactical-combat.md#pieces): whoever opens it finds that one first, and while somebody stands behind it nobody can step through it at all.
+The Team leader asks first whether their Fire team can put an opponent out of the fight from where it stands. If so, all of it attacks. If the cover of that opponent is too good, about half of the Fire team goes round them, by a way on which few see that half, and the rest pin them. While another Fire team goes round, one that faces the opponents only pins them. Each pins an opponent whom they soon have in sight, and whoever finds none near by is not left standing: they attack.
 
-An opponent who has gone out of sight may have stayed or may be coming. The Tactician reckons with both, and the less with the first the longer ago that was, so that waiting where one looks over their way is something a Plan can do.
+- **Nobody turns back halfway:** whoever goes round an opponent keeps to their way until that opponent is out of the fight, however little is left of it, and only then takes on another.
+- **Nobody chases:** nobody goes a long way round an opponent who is on the move, since they would be elsewhere by then.
+- **The badly hurt stay:** whoever is hurt far more than the others keeps their place and covers them from there. Where they have no opponent in sight they would cover nobody, so they go on with the others.
+- **Back by turns:** those who fall back while opponents have them in sight go by turns. Those with the longest way go, and of the others, whoever has an opponent in sight pins them. Those who are back behind cover then do the same for the rest.
 
 ## Goal Tiles
 
@@ -188,43 +192,46 @@ A side whose Fire teams all go the shortest way to the same place stands there i
 
 Whoever is shot at on their way never gets to use their place. So a way counts for its time and for the harm that the opponents would do on it, and a Combatant goes along the foot of a wall and not across the yard before it, keeps out of the sight of a [Doorway](tactical-combat.md#pieces) until they stand beside it, and takes another way in where one is watched. The Combatant crosses Watched ground only where every way round is longer than the harm is worth.
 
-## Forecast
-
-What a place is worth depends on who else goes where: four who come into view together fare better than four who come one by one, and one who keeps an opponent Ducking lets the others pass. Nothing that is said of one Tile alone tells that. So the Tactician plays each Plan ahead, in a fight far rougher than the real one, without [Voxels](tactical-combat.md#combat-map) and without random outcomes, in which each Combatant goes their way, takes their place, and shoots at whom they harm most. A Plan is worth the opponents who fall in it, less those of its own who fall.
-
-It starts from a few Plans that differ widely, e.g. everybody where they have a shot, everybody out of sight, or half of them round one side, with the present one among them, and changes one Combatant at a time for as long as that helps. So it finds a good Plan, e.g. an attack that pays only because all come at once, and not always the best.
-
-A Fire team that does not fight grows bolder: what it may lose counts for less and less, so that two sides that watch the same ground do not wait for each other for good. While it searches it grows no bolder, since there is nobody yet whom it waits for. The Agents came to fight: until the first Fire, [Blow](tactical-combat.md#shots), or [Release](tactical-combat.md#blasts) of the Tactical combat, each of their Fire teams is as bold as one that has long waited.
-
-## Timing
-
-Whoever goes first is shot at alone. So the Combatants of a Plan may wait, each on the last Tile of their way that nobody watches, until all who wait are ready. Then they go on by the Timing of the Plan:
-
-| Timing | When they go on |
-| --- | --- |
-| Alone | Each at once, without waiting. |
-| Together | So that all of them are in place and shoot at the same moment. |
-| Covered | First those who only have to come up and shoot, and then the rest, while the opponents keep their heads down. |
-
-Nobody waits for good: once they have waited for long, they go on without those who are still missing.
-
 ## Keeping to a Plan
 
-A side that thinks anew at every chance runs to and fro and gets nowhere. So a Fire team keeps to its Plan while that goes as foreseen. The Tactician weighs others when something happens that the Plan did not count on, e.g. another opponent comes into view or one of its own is hit, and now and then besides, for one Fire team after another, and settles only on one that is clearly better. The longer nobody has fought, the less better it need be, since what keeps a Fire team from running to and fro must not keep it where it is for good.
+A side that thinks anew at every chance runs to and fro and gets nowhere. So a new Plan goes on with the one before it where it can: with the same opponent, on the same side of them, and toward the same Goal Tile. In a [Turn-based](tactical-combat.md#play) Tactical combat a Plan lasts for a Phase, unless the side comes to know of another opponent. In a [Simultaneous](tactical-combat.md#play) one nobody stands still for long, so a Fire team that fights has its Plan settled anew every second or two.
 
-Meanwhile a Combatant keeps to their Job, and does by themselves only what cannot wait: from their place they shoot at whom they can, and on their way they stop for an opponent who comes into view close by rather than run past them. Where another of their side stands in their way, they go round that one and back to their way, since any other may be watched. One who is Ducking on their way is in more trouble than the Plan foresaw, so their Fire team gets another at once, in which they save themselves.
+A side grows bolder the longer nobody is harmed, since two sides that watch the same ground would otherwise wait for each other for good. So does each Combatant who has had nothing to do, whatever the others of their side do meanwhile. They soon go on toward the fight, so that nobody stays behind cover for long while others fight. The Agents came to fight: until the first Fire, [Blow](tactical-combat.md#shots), or [Release](tactical-combat.md#blasts) of the Tactical combat they take less care than the Enemies do.
 
 ## How a Fire team searches
 
-Nobody knows who watches the ground round a Search Tile, so nobody goes on there alone. One half of a Fire team goes on from cover to cover, no further ahead than the others can help it, while those look out, each another way. Then, after a moment to listen, the others go on past them. Far from the Search Tile, where whoever may be there sees nobody yet, the whole Fire team goes on.
+Nobody knows who watches the ground round a Search Tile, and whoever waits there shoots first. So nobody walks blindly round a corner or through a [Doorway](tactical-combat.md#pieces): they lean past its edge and look in, or stop right behind it and look about, and only then go on. Where a look is enough, e.g. through a window, nobody goes in.
 
-Nobody walks blindly into a room: before anybody goes through a Doorway, somebody leans past its edge and looks in. One who finds their way closed, e.g. by an opponent right behind a Door, gives way, so that the Door may open from the other side.
+A closed [Door](tactical-combat.md#pieces) hides whoever waits behind it, and only a Step through it opens it. While both sides act at once whoever opens it stands in front of them all alone, so those of a Fire team who are near do it together. One waits right before the Door until another has their weapon trained on it, from where that one sees past them, and goes in only then.
+
+One who finds their way barred, e.g. by somebody right behind a Door, waits for a moment, goes round where that is short, or thinks of something else.
+
+# How a Combatant does their Job
+
+For one Combatant the Tactical AI weighs every Tile that they reach soon, in a Phase every one that their [Time left](tactical-combat.md#play) allows, with every way to hold themselves there, by what comes of being there:
+
+- **What they do to the opponents:** what their shots from there are worth, or a [Strike](tactical-combat.md#play) or an Explosive from where they stand, the more the nearer those bring an opponent to their fall. That an opponent comes to be Ducking counts as well, since they then do nothing to the others.
+- **What the way there costs:** what the opponents who have it in sight do to them on it, which in a Phase is their [Reaction shots](tactical-combat.md#shots). So a Combatant goes round the ground that is watched, or crosses it while those who watch it cannot shoot, e.g. since they are Ducking.
+- **What becomes of them afterwards:** what the opponents could do to them there next. So a Combatant is soon back behind their cover once they have shot.
+- **What their Job asks of them:** how much nearer they come to where they are to go. One who has a good place from which to pin or to hold stays about there.
+- **What the others of their side do:** Spacing, since those who stand together are shot at together and all see the same. Nobody steps into the line of a shot that another is about to make.
+- **What they keep:** a fuller [Magazine](tactical-combat.md#shots), or in a Phase enough Time left for a Reaction shot. So a Combatant reloads while they are not needed, best of all while they are Ducking or out of sight.
+
+Nobody knows who waits where nobody has looked yet, so such ground counts as danger too, and most of all right beside a Doorway. Where much of it comes into view on the way, e.g. as a Combatant opens a Door, they stop, look about, and only then weigh how to go on. What one Combatant has looked at in a Phase, the whole side keeps in mind until the Phase ends.
+
+## Forecast
+
+What a place is worth depends on what everybody does meanwhile. Whoever comes into view while an opponent is Ducking fares better than one who comes a moment later, and two who come at once fare better than two who come one by one. Nothing that is said of one Tile alone tells that. So in a Simultaneous Tactical combat a Combatant plays the likeliest of what they may do ahead for some seconds, in a fight far rougher than the real one, without [Voxels](tactical-combat.md#combat-map) and without random outcomes. In it the others of their side do what they have settled on, and each opponent does what is likeliest of them.
+
+The Combatant settles on what comes out best, e.g. to shoot first and go then, to wait out of sight until others have the opponent Ducking, or to call another along so that both come into view at the same moment.
 
 # Decisions
 
-What a Combatant does next follows from their Job, which is little to weigh, so they decide at once whenever something may change that, e.g. because they arrived, were shot at, have another Job, or see another opponent, and otherwise now and then. The `reflexes` of a Combatant shorten the delay with which they answer what happens, and an opponent who comes from where the Combatant does not look is answered later.
+A Combatant settles what they do next and does all of it in one go, e.g. they go, get down, and shoot. They weigh anew only then, or when something happens on which they did not count, e.g. another opponent comes into view, they are hit, or they have another Job. The `reflexes` of a Combatant shorten the delay with which they answer what happens, and an opponent who comes from where the Combatant does not look is answered later. In a Phase nobody is slow to answer, since the opponents wait.
 
-A Combatant is not sent straight back to the Tile they came from. Without this, two opponents who come to see each other would both step back and out again without end.
+In a Simultaneous fight of many Combatants each of them weighs less, so that the fight keeps its pace. They weigh only the nearest opponents and fewer places and shots. They do not mind who may wait where nobody has looked yet, and they go by the way that their Team leader found. Another Job waits there until they have done what they settled to do, unless they are to fall back.
+
+Two opponents who come to see each other would both step back and out again without end. So a Combatant is not sent straight back to the Tile they came from, and while nothing new has happened nobody comes to the same Tile, gets down and up, or turns to and fro again and again.
 
 # Harm
 
@@ -232,7 +239,7 @@ What a Combatant deals and what they take are counted in one measure, the Damage
 
 ## Estimated Hit chance
 
-The [Hit chance](combat.md#combat-rounds-and-results) of a shot follows from everything in its way, which is far too much work for every place that a Tactician weighs. So a place is weighed by an Estimated Hit chance, and only a shot about to be given by its true Hit chance. The two may disagree, e.g. where a Piece halfway between the two Combatants hides part of the target.
+The [Hit chance](combat.md#combat-rounds-and-results) of a shot follows from everything in its way, which is far too much work for every place that a Combatant weighs. So a place is weighed by an Estimated Hit chance, and only a shot about to be given by its true Hit chance. The two may disagree, e.g. where a Piece halfway between the two Combatants hides part of the target.
 
 ## Masked opponents
 
@@ -240,21 +247,17 @@ One of the others of the shooter's side who stands in the way of a shot stops it
 
 # Tactical order of a decision
 
-Where the Combatant should be is settled by their Job, and what they do there by their decision. One who stays weighs every way to do harm in one measure, the health it would take from the opponents over the time it needs:
+Every way to do harm is weighed in one measure, by how much nearer it brings the opponents to their fall in the time that it takes:
 
-- **A shot** is worth more at an opponent whom another Combatant of the shooter's side shoots at, so that a side brings its opponents down one at a time, and less the likelier it hits somebody of its own side. The [Suppression](tactical-strain.md#the-nerve) it brings counts too, so that a side keeps down the opponents it can hardly hit.
+- **A shot** is worth less the likelier it hits somebody of its own side. The [Suppression](tactical-strain.md#the-nerve) it brings counts too, so that a side keeps down the opponents it can hardly hit.
 - **A [Strike](tactical-combat.md#play)** at an opponent within reach comes first where the Combatant is Ducking and so could not aim.
 - **An [Explosive](tactical-combat.md#blasts)** is also worth the [Stun](tactical-strain.md#the-body) and the burns it brings, and the cover it breaks, since an opponent whose cover falls can be shot at at once. None is sent whose [Blast](tactical-combat.md#blasts) would harm one of its own side, or at an opponent whom another Explosive of the side is already about to reach.
 
 A Combatant with nobody to shoot at reloads where their [Magazine](tactical-combat.md#shots) has run low, since one who waits until it is empty reloads just when their side needs them. Then they kneel with their weapon raised, and look toward where the nearest opponent would come from, round a corner where there is one.
 
-## Open shot
-
-Whoever comes upon an opponent from behind, or close by, wins by shooting first, and loses by seeing to their own cover first. So a Combatant with an Open shot shoots as they stand, rather than kneel or lean out before.
-
 ## Step type of a Go to
 
-How a Combatant goes says how much they expect on the way. A side that searches does not run, so that it neither tires nor is heard from afar, and nor does a Fire team that moves up. Everybody else runs, since each way is chosen to be short where it is watched.
+How a Combatant goes says how much they expect on the way. Whoever searches or moves up does not run, so that they neither tire nor are heard from afar. Whoever fights runs while they have the breath for it, in a Phase only where they would not get there otherwise, since each way is chosen to be short where it is watched. While both sides act at once, the last Step into the view of an opponent, or of somebody who may well wait there, is a [Cautious step](tactical-combat.md#position-and-sight), so that the Combatant comes with their weapon raised.
 
 ## Held Fire
 
@@ -262,38 +265,9 @@ One of the others of the shooter's side may come into the line of a shot after i
 
 # Phases
 
-A Plan foresees what may happen while everybody moves. In a [Phase](combat.md#combat-rounds-and-results) only one side moves, and what a Tactical order comes to is known before the next one is given. So no Forecast is made there, nobody waits by a Timing, and nobody is slow to answer. Each [layer](#layers-of-command) settles its part as the fight stands, and settles it anew as soon as the side comes to know of other opponents than before.
-
-## Which Fire team goes round
-
-A side that shoots at its opponents only from where they expect it gets nowhere against good cover. So the Tactician has one Fire team face them, the nearest one, and has the others go round them, on both sides where there are enough of them. Whatever shelters an opponent from the one does not shelter them from the others. A Fire team that goes round keeps to its side of the opponents [Phase](combat.md#combat-rounds-and-results) after Phase, since one that changes its mind on the way arrives nowhere. One that is too far off to fight moves up to its Goal Tile, and while nobody is known of, every one searches.
-
-## Who pins and who goes round
-
-The Team leader asks first whether their Fire team can put an opponent out of the fight from where it stands. If so, all of it attacks. If the cover of that opponent is too good, about half of the Fire team goes round them, by a way on which few see that half, and the rest pin them. While another Fire team goes round, one that faces the opponents only pins them. Each pins an opponent whom they soon have in sight, and whoever finds none near by is not left standing: they attack.
-
-- **Nobody turns back halfway:** whoever goes round an opponent keeps to their way until that opponent is out of the fight, however little is left of it, and only then takes on another.
-- **Nobody chases:** nobody goes a long way round an opponent who is on the move, since they would be elsewhere by then.
-- **The badly hurt stay:** whoever is hurt far more than the others keeps their place and covers them from there. Where they have no opponent in sight they would cover nobody, so they go on with the others.
-- **Back by turns:** those who fall back while opponents have them in sight go by turns. Those with the longest way go, and of the others, whoever has an opponent in sight pins them, so that in the next Phase it is mostly the others who go.
-
-## How a Combatant does their Job
-
-For one Combatant the Tactical AI weighs every Tile that the [Time left](tactical-combat.md#play) allows, with every way to hold themselves there, by what comes of being there:
-
-- **What the Combatant does to the opponents:** what their shots from there are worth, or a Strike or an Explosive from where they stand, the more the nearer those bring an opponent to their fall. That an opponent comes to be Ducking counts as well, since they then do nothing to the others. No side holds its Explosives back as a whole.
-- **What the way there costs:** the [Reaction shots](tactical-combat.md#shots) that it draws. Who watches which ground, and who has enough Time left to answer, is known, so a Combatant goes round the ground that is watched, and crosses it once those who watch it have spent their time.
-- **What becomes of the Combatant afterwards:** what the opponents could do to them in their next Phase. So a Combatant keeps enough of their time to step back behind their cover once they have shot.
-- **What the Combatant's Job asks of them:** how much nearer they come to where they are to go, and how well they are spread out from the others of their side. One who has a good place from which to pin or to hold stays about there.
-- **What the Combatant keeps:** enough Time left for a Reaction shot, or else a fuller [Magazine](tactical-combat.md#shots), where they reload with that time. So a Combatant reloads while they are not needed, best of all while they are Ducking or out of sight.
-
-Nobody knows who waits where nobody has looked yet, so such ground counts as danger too, and most of all right beside a Doorway. Where much of it comes into view on the way, e.g. as a Combatant opens a Door, they stop, look about, and only then weigh how to go on. What one Combatant has looked at in a Phase, the whole side keeps in mind until the Phase ends.
-
-## Who acts first
+In a [Phase](combat.md#combat-rounds-and-results) only one side moves, and what a Tactical order comes to is known before the next one is given. So no Forecast is made there, and what is left to settle is who goes first. Each [layer](#layers-of-command) settles its part anew as soon as the side comes to know of other opponents than before.
 
 Those who pin act first, then those who attack, and only then those who go in or round, who so find the opponents Ducking and without the time to answer. Each does all that they have settled on in one go, e.g. they go, get down, and shoot, and weighs anew only after a shot or where something happens on which they did not count. So nobody goes back on themselves, and the Phase ends when nobody has anything left that is worth doing.
-
-A side grows bolder with each Phase in which nobody is harmed, since two sides that watch the same ground would otherwise wait for each other for good. So does each Combatant who has had nothing to do, whatever the others of their side do meanwhile: after a Phase of that they go on toward the fight, so that nobody stays behind cover for long while others fight.
 
 # Retreat of the Agents' side
 
@@ -301,11 +275,11 @@ Agents who are losing leave the fight by themselves, on the terms on which they 
 
 # Strengths and weaknesses
 
-The Tactical AI is strong by fighting together and not by knowing more than the other side. A Fire team comes into view as one, keeps opponents down while others go round them, stays out of the sight of those it knows of, and waits where it looks over the way by which they would come. A side of several Fire teams spreads out and comes from several sides.
+The Tactical AI is strong by fighting together and not by knowing more than the other side. Some of a Fire team keep an opponent down while others go round that one, two of them come into view at the same moment, and nobody goes where an opponent whom they know of watches unless it pays. A side of several Fire teams spreads out and comes from several sides.
 
 It is weak against whoever stays unseen. It believes what its side last saw or heard, so an opponent who moved on is still looked for where they were, and one who comes from the side or from behind has more time before they are answered. No Combatant holds their fire until an opponent is near. And it weighs an Explosive by where everyone stands when it is sent, so one that is slow to burst may miss opponents who moved on, or harm its own side.
 
-Each Fire team thinks for itself, so two of them seldom strike at the same moment, one that has gone far round has little help when it meets many opponents, and no Plan counts on an Explosive. A Forecast is rough besides: a shot that it counts on may turn out to be hidden, e.g. by one of its own side.
+It knows Tiles and opponents, but neither a room, a building, nor a way through one. So a side takes a house corner by corner, and nothing settles who goes in by which Door. Each Fire team thinks for itself besides, so two of them seldom strike at the same moment, one that has gone far round has little help when it meets many opponents, and no Plan counts on an Explosive. A Forecast tells well what the next second brings, and badly what comes after it.
 
 In a Phase it is stronger, since it has the time to weigh every Tile and need not guess. A Combatant steps out, shoots, and is back behind their cover in one Phase, and they go past the opponents while others keep these down. What it lacks there is foresight: it weighs this Phase and what the opponents may do in their next one, and nothing after that. So those who go round arrive one by one and not at the same moment, none goes ahead to draw the Reaction shots away from the others, and none opens the cover of an opponent so that the next one has a shot.
 
@@ -323,12 +297,9 @@ How fast a Combatant answers, and what they make of a shot, a [Blow](tactical-co
 | `unseen_reaction_delay` | The same where the opponent who brought it does not stand [in front](tactical-combat.md#line-of-sight) of the Combatant, at least `reaction_delay`. Raise it, and coming from the side or from behind pays more. |
 | `rethink_time` | The longest time from one decision of a Combatant to their next, and how long they are not sent back to the Tile they just left. Raise it, and Combatants change their minds less often. |
 | `hold_radius` | How far, in Tiles, a Holding Combatant may go from the Tile that they hold, and how near the Tile that a Stance names counts as there. |
-| `open_shot_offence` | The least Damage rate of a Combatant against an opponent for that one to be Open to them. Raise it, and a Combatant sees to their own cover first more often. |
-| `open_shot_distance` | How near, in Tiles, an opponent who is Open to a Combatant must be for an Open shot where that opponent does not look away. Raise it, and Combatants shoot more often before they see to their own cover. |
-| `unspotted_weight` | How much hitting an opponent who is not [Spotted](tactical-combat.md#position-and-sight) counts, from 0 to 1. Raise it, and Combatants shoot more at where an opponent is only thought to be. |
-| `suppression_value` | What each point of Suppression that a shot brings counts for, as health. Raise it, and Combatants shoot more at opponents they can hardly hit. |
+| `unspotted_weight` | How much hitting an opponent who is not [Spotted](tactical-combat.md#position-and-sight) counts, from 0 to 1, for an Explosive, a Reaction shot, or a Held Fire. Raise it, and more Explosives go where an opponent is only thought to be. |
+| `suppression_value` | What each point of Suppression that a Fire brings counts for, as health, where a Combatant weighs whether to make it. Raise it, and fewer Fires at opponents they can hardly hit are Held Fires. |
 | `stun_weight` | What each point of [Stun](tactical-strain.md#the-body) that a Blast or a [Blow](tactical-combat.md#shots) brings counts for, as health. |
-| `focus_bonus` | The percent by which a target counts for more when another Combatant of the same side shoots at them. Raise it, and a side gathers its fire more on one opponent. |
 | `friendly_fire_weight` | How much the chance that a shot hits somebody of the same side weighs against its Hit chance. Raise it, and Combatants shoot less often past each other, and more of their shots are Held Fires. |
 | `cover_value` | What bringing down the cover of an opponent by a Blast counts for, as health. Raise it, and more Explosives are spent on opening cover. |
 | `expected_burns` | How many burns an opponent whom the flames of a Blast would catch is reckoned to take. Raise it, and Explosives that set the ground on fire are preferred. |
@@ -338,31 +309,20 @@ How fast a Combatant answers, and what they make of a shot, a [Blow](tactical-co
 
 ## Values of a Plan
 
-What the Tactician of a side foresees, risks, and waits for. In a Phase only those of the Fire teams, of their Goal Tiles, and of an opponent out of sight count.
+How a side is divided, how far its Fire teams keep apart, and when it gives an opponent out of sight up.
 
 | Property | Meaning |
 | --- | --- |
 | `plan_team_size` | About how many Combatants a Fire team has. Raise it, and a side thinks in fewer and larger groups. |
 | `plan_team_distance` | How far apart, in Tiles, the Goal Tiles of a side lie where the Combat map has room for that. Raise it, and a side spreads out more, and its Fire teams help each other less. |
-| `plan_spacing` | The distance, in Tiles, beyond which another Combatant of the same side takes nothing from a place. Raise it, and Combatants stand further apart. |
-| `plan_opponents` | The most opponents whom a Plan reckons with one by one, i.e. the nearest; the others only make Watched ground. Raise it, and a Plan foresees more of a large fight and takes more work. |
-| `plan_places` | How many places with a shot the Tactician weighs for each Combatant. Raise it, and Plans get better and take more work. |
-| `plan_caution` | What the fall of one of its own counts for in a Forecast, where that of an opponent counts for 1. Raise it, and a side risks less. |
-| `plan_bold_caution` | The same for a Fire team that has not fought for `plan_patience`. Lower it, and a side comes out of good cover the more readily in the end. |
-| `plan_patience` | How long a Fire team that does not fight takes to grow that bold, and to settle on any better Plan. Raise it, and a side waits longer. |
-| `plan_margin` | How much better another Plan must come out than the present one, where 1 is the fall of one opponent, for a Fire team that has just fought. Raise it, and Fire teams keep to their Plans longer. |
-| `plan_wait_time` | The longest that the Combatants of a Plan wait for one another. Raise it, and more of them go on together, and later. |
-| `watched_ground_weight` | How much longer a [Step](tactical-combat.md#position-and-sight) onto Watched ground counts for each point of health that it would cost. Raise it, and Combatants go round by longer ways. |
-| `search_reach` | How far ahead of those who help them the others go in a search, as a way. Raise it, and a side searches faster and less carefully. |
-| `search_listen_time` | How long a Fire team that searches stands and listens until the next of it go on. |
 | `lost_contact_time` | How long after an opponent was last seen or heard a side goes on fighting them, before it searches for them. Raise it, and a side waits longer for one who has gone. |
-| `blind_fire_time` | How long after they were last seen or heard an opponent out of sight is still shot at, where nobody is to pass them meanwhile. Raise it, and more fire goes where nobody is any more, and gives away who shoots. |
 
 # TODOs
 
-- TODO (later): Plans of several Fire teams that are made for each other in a Simultaneous Tactical combat too, e.g. one that shoots while another goes round, and in both Combat modes two that go in at the same moment.
+- TODO (later): Plans of several Fire teams that are made for each other, e.g. so that two of them go in at the same moment.
+- TODO (later): What a building offers, worked out from the Combat map, e.g. its rooms, its Doors, and the places from which each room is held or taken, and Combatants who go in as a team.
 - TODO (later): A command that whoever plays gives to a whole Fire team, e.g. to go round by the left, and for which its Team leader then settles the Jobs.
-- TODO (later): An [Explosive](tactical-combat.md#blasts) that a Plan counts on, e.g. one that goes into a room before the Fire team does, and a Plan in which nobody stands in the line of a shot of its own side.
+- TODO (later): An [Explosive](tactical-combat.md#blasts) that a Plan counts on, e.g. one that goes into a room before the Fire team does.
 - TODO (later): A personality of the Tactician of a side, which shapes the Stances of its Combatants and how boldly the side goes forward.
 - TODO (later): A Stance that engages from long range.
 - TODO (later): A Stance with which a Combatant waits unseen and holds their fire until an opponent is near.

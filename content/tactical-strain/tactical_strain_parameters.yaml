@@ -24,7 +24,8 @@ shot_suppression: 2 # for each point of damage of a shot that passes at no dista
 suppression_radius: 1.5 # in Tiles
 blast_suppression: 80
 blast_reach: 2 # in blast_radius of the Explosive
-suppression_fade: 2 # in each Time Unit: from 100 to nothing in 50
+ducking_suppression: 0.25 # what of that a shot still adds once somebody is Ducking: a Rifle keeps them down for up to 10 Time Units longer with each
+suppression_fade: 0.7 # in each Time Unit: one Burst of a Rifle that passes close has somebody Ducking for about 50
 suppression_spread: 1 # at 100 the Spread is twice as wide
 suppression_slowdown: 0.5 # and a Step takes half as long again
 ducking_start: 50

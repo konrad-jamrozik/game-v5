@@ -45,7 +45,7 @@ The Tactics panel goes through the same stages of a [Tactical combat](../../mech
 
 ## Tactician
 
-What each [Tactician](../../mechanics/tactical-ai.md#tactician) has settled is told for each side as the fight or its replay goes on: the [Plan](../../mechanics/tactical-ai.md#plan) of each [Fire team](../../mechanics/tactical-ai.md#tactician), the [Job](../../mechanics/tactical-ai.md#plan) of each of its Combatants, who waits for the others on the way, and toward which Tile a side goes that searches. Each new Plan and each new Job is listed as well, from the [Decision trace](../../mechanics/tactical-ai.md#deciding), so that a change of mind is found after it happened. A whole Fire team can be selected there, so that it is given a Stance or an order as one.
+What each [Tactician](../../mechanics/tactical-ai.md#tactician) has settled is told for each side as the fight or its replay goes on: the [Plan](../../mechanics/tactical-ai.md#plan) of each [Fire team](../../mechanics/tactical-ai.md#tactician), the [Job](../../mechanics/tactical-ai.md#plan) of each of its Combatants, and toward which Tile a side goes that searches. Each new Plan and each new Job is listed as well, from the [Decision trace](../../mechanics/tactical-ai.md#deciding), so that a change of mind is found after it happened. A whole Fire team can be selected there, so that it is given a Stance or an order as one.
 
 ## Values
 
