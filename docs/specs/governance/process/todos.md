@@ -112,3 +112,15 @@ Change the game so that the Aim point no longer moves with how well the shooter 
 The change touches the definition of the Aim point and the section on what a shot hits in Tactical combat, and `aimOf` in the Implementation's `fire.ts`. It makes some shots hit less often, so the Tactical AI must pass its Test run again.
 
 Finished when the Aim point of the same shot at the same target is the same for every shooter, and the Combat simulator V2 and the Shooting simulator show it so.
+
+# Stop Energy from coming back during a Sprint step
+
+- Added: 2026-12-27 02:18 PST
+- T3 thread: Attribute scale redesign
+- T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
+
+Change the game so that a Combatant regains no Energy while they make a Sprint step. Today their Energy recovery adds to their Energy in every Time Unit, whatever they do. How far they can Sprint before they are Winded then depends only on their Energy capacity, on what they carry, and on what a Sprint step costs, and not on their `speed`. The page "Attribute ladder", <https://claude.ai/artifact/Q5ne29StntJwZa6h4yPk52>, already states it so.
+
+The change touches Tactical strain and `strainOfTimeUnit` in the Implementation's `strain.ts`. The Tactical AI must pass its Test run again.
+
+Finished when a Combatant regains no Energy during a Sprint step, and regains it as before during everything else.
