@@ -100,3 +100,15 @@ Finished when the Tactical AI passes its whole Test run in both Combat modes and
 Tune the values of a Turn-based Tactical combat once the Game designer has played it on the Combat simulator V2. They were set so that its systems make sense together, and not so that a fight is balanced: how much harm a shot does, how much Suppression it brings, and how much Energy a Step takes are the same as in a Simultaneous one. The values to look at first are `phase_time` and `reaction_lead` in `tactical_combat_parameters.yaml` and the `shot_costs` of each Weapon in `weapon_handlings.yaml`. The Tactical AI must still pass its Test run with whatever they become.
 
 Finished when the Game designer is content with how a Turn-based Tactical combat plays, with the values in the game data.
+
+# Keep the Aim point the same however well the shooter shoots
+
+- Added: 2026-12-27 02:13 PST
+- T3 thread: Attribute scale redesign
+- T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
+
+Change the game so that the Aim point no longer moves with how well the shooter shoots. Today a shot is aimed where a shot of its own Spread is likeliest to hit, so two shooters who take the same shot aim at different points of the body. The Game designer wants the Aim point to be the one for the standard Spread, i.e. the Spread the Weapon itself gives for that shot, about the middle of the body, so that a better shooter only has a narrower Spread around the same point. The page "Attribute ladder", <https://claude.ai/artifact/Q5ne29StntJwZa6h4yPk52>, already shows it so, with level 5 of Shooting accuracy as the standard.
+
+The change touches the definition of the Aim point and the section on what a shot hits in Tactical combat, and `aimOf` in the Implementation's `fire.ts`. It makes some shots hit less often, so the Tactical AI must pass its Test run again.
+
+Finished when the Aim point of the same shot at the same target is the same for every shooter, and the Combat simulator V2 and the Shooting simulator show it so.
