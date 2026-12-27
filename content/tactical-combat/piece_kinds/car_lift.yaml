@@ -1,0 +1,43 @@
+id: car_lift
+type: PieceKind
+name: Car lift
+stands_on: tiles
+size: [5, 3]
+sight: open
+shelters: true
+parts: # a car raised between two posts, so that a person works under it; its nose points east
+  - { shape: box, from: [32, 0, 1], to: [45, 1, 44], material: dark_steel } # the plate between the posts
+  - { shape: box, from: [35, 1, 1.4], to: [42, 48, 5.4], material: safety_yellow } # the two posts
+  - { shape: box, from: [34, 20, 1], to: [43, 25, 5.8], material: dark_steel }
+  - { shape: box, from: [35, 1, 39.6], to: [42, 48, 43.6], material: safety_yellow }
+  - { shape: box, from: [34, 20, 39.2], to: [43, 25, 44], material: dark_steel }
+  - { shape: box, from: [35, 48, 1.4], to: [42, 50, 43.6], material: safety_yellow } # the beam over them
+  - { shape: box, from: [18, 22, 5], to: [20.5, 23.6, 14], material: dark_steel } # the arms that hold the car
+  - { shape: box, from: [56, 22, 5], to: [58.5, 23.6, 14], material: dark_steel }
+  - { shape: box, from: [18, 22, 5], to: [58.5, 23.6, 7.5], material: dark_steel }
+  - { shape: box, from: [18, 22, 31], to: [20.5, 23.6, 40], material: dark_steel }
+  - { shape: box, from: [56, 22, 31], to: [58.5, 23.6, 40], material: dark_steel }
+  - { shape: box, from: [18, 22, 37.5], to: [58.5, 23.6, 40], material: dark_steel }
+  - { shape: box, from: [4, 24, 9.5], to: [71, 34, 35.5], taper: [0.98, 0.93], material: car_paint_navy } # the car
+  - { shape: box, from: [2, 24, 10.1], to: [6, 28, 34.9], material: bumper }
+  - { shape: box, from: [69, 24, 10.1], to: [73, 28, 34.9], material: bumper }
+  - { shape: box, from: [17, 34, 10.9], to: [56, 42, 34.1], taper: [0.6, 0.86], material: car_glass }
+  - { shape: box, from: [24.6, 41.4, 12.3], to: [48.4, 43, 32.7], material: car_paint_navy }
+  - { shape: box, from: [69.8, 29.4, 11.1], to: [71.2, 32.4, 16.1], material: head_lamp }
+  - { shape: box, from: [69.8, 29.4, 28.9], to: [71.2, 32.4, 33.9], material: head_lamp }
+  - { shape: box, from: [3.8, 29.4, 11.1], to: [5.2, 32.4, 15.1], material: tail_lamp }
+  - { shape: box, from: [3.8, 29.4, 29.9], to: [5.2, 32.4, 33.9], material: tail_lamp }
+  - { shape: cylinder, axis: w, from: [11, 21, 8.9], to: [21, 31, 12.5], material: tyre }
+  - { shape: cylinder, axis: w, from: [13.4, 23.4, 8.5], to: [18.6, 28.6, 9], material: steel }
+  - { shape: cylinder, axis: w, from: [11, 21, 32.5], to: [21, 31, 36.1], material: tyre }
+  - { shape: cylinder, axis: w, from: [13.4, 23.4, 36], to: [18.6, 28.6, 36.5], material: steel }
+  - { shape: cylinder, axis: w, from: [54, 21, 8.9], to: [64, 31, 12.5], material: tyre }
+  - { shape: cylinder, axis: w, from: [56.4, 23.4, 8.5], to: [61.6, 28.6, 9], material: steel }
+  - { shape: cylinder, axis: w, from: [54, 21, 32.5], to: [64, 31, 36.1], material: tyre }
+  - { shape: cylinder, axis: w, from: [56.4, 23.4, 36], to: [61.6, 28.6, 36.5], material: steel }
+  - { shape: box, from: [12, 0, 18], to: [22, 8, 27], material: red_plastic } # a case of tools and a can under the car
+  - { shape: box, from: [11.8, 3.6, 17.8], to: [22.2, 4.4, 27.2], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [54, 0, 20], to: [59, 7, 25], material: steel_blue }
+variants:
+  - { id: white, name: White, materials: { car_paint_navy: car_paint_white } }
+  - { id: coal, name: Coal, materials: { car_paint_navy: car_paint_coal } }

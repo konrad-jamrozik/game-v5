@@ -29,3 +29,4 @@ variants:
       materials: { weathered_planks: barn_red, corrugated_green: rust_sheet, door_green: door_weathered },
     }
   - { id: white, name: White, materials: { weathered_planks: white_panel, door_green: door_blue } }
+  - { id: snowy, name: Snowy, materials: { corrugated_green: packed_snow, door_green: door_weathered } }

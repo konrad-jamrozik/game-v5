@@ -1,0 +1,116 @@
+id: tram
+type: PieceKind
+name: Tram
+stands_on: tiles
+size: [12, 3]
+sight: blocked
+shelters: true
+parts: # its nose points east; two cars joined by bellows, with two doors to each car on both sides
+  - { shape: box, from: [8, 2, 9], to: [172, 6, 36], material: dark_steel } # the frame under the floor
+  - { shape: cylinder, axis: w, from: [17, 0, 7], to: [27, 10, 10], material: steel } # the wheels
+  - { shape: cylinder, axis: w, from: [17, 0, 35], to: [27, 10, 38], material: steel }
+  - { shape: cylinder, axis: w, from: [33, 0, 7], to: [43, 10, 10], material: steel }
+  - { shape: cylinder, axis: w, from: [33, 0, 35], to: [43, 10, 38], material: steel }
+  - { shape: cylinder, axis: w, from: [137, 0, 7], to: [147, 10, 10], material: steel }
+  - { shape: cylinder, axis: w, from: [137, 0, 35], to: [147, 10, 38], material: steel }
+  - { shape: cylinder, axis: w, from: [153, 0, 7], to: [163, 10, 10], material: steel }
+  - { shape: cylinder, axis: w, from: [153, 0, 35], to: [163, 10, 38], material: steel }
+  - { shape: box, from: [5, 3, 5], to: [86, 17, 40], material: car_paint_red } # each car: its side up to the windows
+  - { shape: box, from: [4.8, 14.6, 4.8], to: [86.2, 16.4, 40.2], material: white_panel }
+  - { shape: box, from: [6.2, 17, 6.2], to: [84.8, 34, 38.8], material: car_interior } # what is seen behind the windows
+  - { shape: box, from: [5.6, 17, 5.6], to: [85.4, 34, 39.4], material: car_glass } # the windows all around
+  - { shape: box, from: [5, 17, 5], to: [8, 34, 7.2], material: white_panel } # the posts between them
+  - { shape: box, from: [5, 17, 37.8], to: [8, 34, 40], material: white_panel }
+  - { shape: box, from: [23, 17, 5], to: [26, 34, 7.2], material: white_panel }
+  - { shape: box, from: [23, 17, 37.8], to: [26, 34, 40], material: white_panel }
+  - { shape: box, from: [37, 17, 5], to: [40, 34, 7.2], material: white_panel }
+  - { shape: box, from: [37, 17, 37.8], to: [40, 34, 40], material: white_panel }
+  - { shape: box, from: [51, 17, 5], to: [54, 34, 7.2], material: white_panel }
+  - { shape: box, from: [51, 17, 37.8], to: [54, 34, 40], material: white_panel }
+  - { shape: box, from: [65, 17, 5], to: [68, 34, 7.2], material: white_panel }
+  - { shape: box, from: [65, 17, 37.8], to: [68, 34, 40], material: white_panel }
+  - { shape: box, from: [83, 17, 5], to: [86, 34, 7.2], material: white_panel }
+  - { shape: box, from: [83, 17, 37.8], to: [86, 34, 40], material: white_panel }
+  - { shape: box, from: [5, 34, 5], to: [86, 40, 40], material: white_panel } # the side over the windows
+  - { shape: box, from: [6, 40, 6], to: [85, 43, 39], taper: [0.99, 0.88], material: white_plastic } # the roof
+  - { shape: box, from: [25, 4, 4.5], to: [38, 33, 6], material: car_interior } # the doors, of glass
+  - { shape: box, from: [25.8, 5, 4.25], to: [31, 32, 6.25], material: car_glass }
+  - { shape: box, from: [32, 5, 4.25], to: [37.2, 32, 6.25], material: car_glass }
+  - { shape: box, from: [25, 4, 39], to: [38, 33, 40.5], material: car_interior }
+  - { shape: box, from: [25.8, 5, 38.75], to: [31, 32, 40.75], material: car_glass }
+  - { shape: box, from: [32, 5, 38.75], to: [37.2, 32, 40.75], material: car_glass }
+  - { shape: box, from: [53, 4, 4.5], to: [66, 33, 6], material: car_interior }
+  - { shape: box, from: [53.8, 5, 4.25], to: [59, 32, 6.25], material: car_glass }
+  - { shape: box, from: [60, 5, 4.25], to: [65.2, 32, 6.25], material: car_glass }
+  - { shape: box, from: [53, 4, 39], to: [66, 33, 40.5], material: car_interior }
+  - { shape: box, from: [53.8, 5, 38.75], to: [59, 32, 40.75], material: car_glass }
+  - { shape: box, from: [60, 5, 38.75], to: [65.2, 32, 40.75], material: car_glass }
+  - { shape: box, from: [94, 3, 5], to: [175, 17, 40], material: car_paint_red }
+  - { shape: box, from: [93.8, 14.6, 4.8], to: [175.2, 16.4, 40.2], material: white_panel }
+  - { shape: box, from: [95.2, 17, 6.2], to: [173.8, 34, 38.8], material: car_interior }
+  - { shape: box, from: [94.6, 17, 5.6], to: [174.4, 34, 39.4], material: car_glass }
+  - { shape: box, from: [94, 17, 5], to: [97, 34, 7.2], material: white_panel }
+  - { shape: box, from: [94, 17, 37.8], to: [97, 34, 40], material: white_panel }
+  - { shape: box, from: [112, 17, 5], to: [115, 34, 7.2], material: white_panel }
+  - { shape: box, from: [112, 17, 37.8], to: [115, 34, 40], material: white_panel }
+  - { shape: box, from: [126, 17, 5], to: [129, 34, 7.2], material: white_panel }
+  - { shape: box, from: [126, 17, 37.8], to: [129, 34, 40], material: white_panel }
+  - { shape: box, from: [140, 17, 5], to: [143, 34, 7.2], material: white_panel }
+  - { shape: box, from: [140, 17, 37.8], to: [143, 34, 40], material: white_panel }
+  - { shape: box, from: [154, 17, 5], to: [157, 34, 7.2], material: white_panel }
+  - { shape: box, from: [154, 17, 37.8], to: [157, 34, 40], material: white_panel }
+  - { shape: box, from: [172, 17, 5], to: [175, 34, 7.2], material: white_panel }
+  - { shape: box, from: [172, 17, 37.8], to: [175, 34, 40], material: white_panel }
+  - { shape: box, from: [94, 34, 5], to: [175, 40, 40], material: white_panel }
+  - { shape: box, from: [95, 40, 6], to: [174, 43, 39], taper: [0.99, 0.88], material: white_plastic }
+  - { shape: box, from: [114, 4, 4.5], to: [127, 33, 6], material: car_interior }
+  - { shape: box, from: [114.8, 5, 4.25], to: [120, 32, 6.25], material: car_glass }
+  - { shape: box, from: [121, 5, 4.25], to: [126.2, 32, 6.25], material: car_glass }
+  - { shape: box, from: [114, 4, 39], to: [127, 33, 40.5], material: car_interior }
+  - { shape: box, from: [114.8, 5, 38.75], to: [120, 32, 40.75], material: car_glass }
+  - { shape: box, from: [121, 5, 38.75], to: [126.2, 32, 40.75], material: car_glass }
+  - { shape: box, from: [142, 4, 4.5], to: [155, 33, 6], material: car_interior }
+  - { shape: box, from: [142.8, 5, 4.25], to: [148, 32, 6.25], material: car_glass }
+  - { shape: box, from: [149, 5, 4.25], to: [154.2, 32, 6.25], material: car_glass }
+  - { shape: box, from: [142, 4, 39], to: [155, 33, 40.5], material: car_interior }
+  - { shape: box, from: [142.8, 5, 38.75], to: [148, 32, 40.75], material: car_glass }
+  - { shape: box, from: [149, 5, 38.75], to: [154.2, 32, 40.75], material: car_glass }
+  - { shape: box, from: [86, 5, 7], to: [94, 39, 38], material: black_plastic } # the bellows between the two cars
+  - { shape: box, from: [87, 4.6, 6.4], to: [87.9, 39.6, 38.6], material: dark_steel }
+  - { shape: box, from: [89.6, 4.6, 6.4], to: [90.5, 39.6, 38.6], material: dark_steel }
+  - { shape: box, from: [92.2, 4.6, 6.4], to: [93.1, 39.6, 38.6], material: dark_steel }
+  - { shape: box, from: [174, 4, 7], to: [178, 16, 38], material: car_paint_red } # the noses, with their lamps and their number
+  - { shape: box, from: [174, 16, 8], to: [177, 33, 37], material: car_glass }
+  - { shape: box, from: [177.8, 7, 9], to: [178.6, 10.4, 14], material: head_lamp }
+  - { shape: box, from: [177.8, 7, 31], to: [178.6, 10.4, 36], material: head_lamp }
+  - { shape: box, from: [174, 33, 9], to: [178, 38, 36], material: black_plastic }
+  - { shape: box, from: [177.8, 34, 15], to: [178.4, 37, 30], material: signal_amber }
+  - { shape: box, from: [177, 2, 9], to: [179, 5, 36], material: bumper }
+  - { shape: box, from: [2, 4, 7], to: [6, 16, 38], material: car_paint_red }
+  - { shape: box, from: [3, 16, 8], to: [6, 33, 37], material: car_glass }
+  - { shape: box, from: [1.4, 7, 9], to: [2.2, 10.4, 14], material: tail_lamp }
+  - { shape: box, from: [1.4, 7, 31], to: [2.2, 10.4, 36], material: tail_lamp }
+  - { shape: box, from: [2, 33, 9], to: [6, 38, 36], material: black_plastic }
+  - { shape: box, from: [1.4, 34, 15], to: [2, 37, 30], material: signal_amber }
+  - { shape: box, from: [1, 2, 9], to: [3, 5, 36], material: bumper }
+  - { shape: box, from: [28, 43, 12], to: [58, 47, 33], material: dark_steel } # the units on the roof
+  - { shape: box, from: [124, 43, 12], to: [152, 47, 33], material: dark_steel }
+  - { shape: box, from: [100, 43, 14], to: [116, 44.6, 31], material: dark_steel } # the arm that takes the current from the wire
+  - { shape: box, from: [114, 44.6, 21.6], to: [116.4, 46, 23.4], material: steel }
+  - { shape: box, from: [101.5, 53, 21.6], to: [104, 54.3, 23.4], material: steel }
+  - { shape: box, from: [112.1, 45.8, 21.6], to: [114.5, 47.2, 23.4], material: steel }
+  - { shape: box, from: [103.2, 54.1, 21.6], to: [105.7, 55.4, 23.4], material: steel }
+  - { shape: box, from: [110.2, 47, 21.6], to: [112.6, 48.4, 23.4], material: steel }
+  - { shape: box, from: [104.9, 55.2, 21.6], to: [107.4, 56.5, 23.4], material: steel }
+  - { shape: box, from: [108.3, 48.2, 21.6], to: [110.7, 49.6, 23.4], material: steel }
+  - { shape: box, from: [106.6, 56.3, 21.6], to: [109.1, 57.6, 23.4], material: steel }
+  - { shape: box, from: [106.4, 49.4, 21.6], to: [108.8, 50.8, 23.4], material: steel }
+  - { shape: box, from: [108.3, 57.4, 21.6], to: [110.8, 58.7, 23.4], material: steel }
+  - { shape: box, from: [104.5, 50.6, 21.6], to: [106.9, 52, 23.4], material: steel }
+  - { shape: box, from: [110, 58.5, 21.6], to: [112.5, 59.8, 23.4], material: steel }
+  - { shape: box, from: [102.6, 51.8, 21.6], to: [105, 53.2, 23.4], material: steel }
+  - { shape: box, from: [111.7, 59.6, 21.6], to: [114.2, 60.9, 23.4], material: steel }
+  - { shape: box, from: [112, 60.6, 10], to: [114.4, 62, 35], material: black_steel }
+variants:
+  - { id: green, name: Green, materials: { car_paint_red: car_paint_green } }
+  - { id: blue, name: Blue, materials: { car_paint_red: car_paint_blue } }

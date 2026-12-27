@@ -24,7 +24,7 @@ Copy a plan of about the same size, e.g. [`plans/motel.ts`](plans/motel.ts), and
 
 - Ground: `paint` for walkers, `pave` where cars drive, `road`, `bays`, `track`, `patch`, and `wild`.
 - Lines: `run` and `ring` stand Edge pieces, and `gate` opens a line or stands gates in it.
-- Buildings: `building` takes the rooms as boxes of Tiles, the Doors between them, and how each room is furnished, by one of the ways in [`rooms.ts`](rooms.ts) or one of the plan's own. A hall is `tall`: its Walls are High walls.
+- Buildings: `building` takes the rooms as boxes of Tiles, the Doors between them, and how each room is furnished, by one of the ways in [`rooms.ts`](rooms.ts) or one of the plan's own. A hall is `tall`: its Walls are High walls. A building has one roof, so a house with a wing is drawn as two. `shopHouse` of [`houses.ts`](houses.ts) stands shops side by side, each with a room for its stock.
 - Tile objects: `put` where one must stand, `fit` where it may, `row`, `car`, and `scatter` for what grows wild.
 - Starting areas: `agents` and `enemies` take boxes, one for each group.
 
@@ -35,16 +35,16 @@ Copy a plan of about the same size, e.g. [`plans/motel.ts`](plans/motel.ts), and
 Everything stands where it does for a reason, and a plan that breaks one of these makes no file:
 
 - Every road leads to the rim, by itself or through the roads that it meets, and cars reach every yard and drive from the rim. A road has at most one bus stop on a side. Cars stand only where cars drive.
-- Every line closes something: it ends only at a gate, at a road, at the rim, or in another line, and goes on at both ends of each Door and gate.
-- Every building is closed all around, has a roof over all of it, and has two ways in. So have a large room, unless it has a window, and closed ground outside.
+- Every line closes something: it ends only at a gate, at a road, at the rim, or in another line, and goes on at both ends of each Door and gate. No line made for the open, e.g. a fence or a hedge, runs through a building.
+- Every building is closed all around, has a roof over all of it, and has two ways in. So have a large room, unless it has a window, and closed ground outside. Nothing under a roof is higher than its ceiling.
 - There is no blind alley, no trash container beside no Wall, and no Sandbags that stand almost alone.
-- Every open Tile is reached from every other.
+- Every open Tile is reached from every other; a run names the first that is not.
 - In a settlement, a place claims its Tiles, so that no two overlap, and two closed places share a line or lie at least 3 Tiles apart.
 
 And of the Starting areas of a place:
 
 - The Agents have a third more Tiles than there may be Agents, and the Enemies between 1.4 and 2.6 Tiles each.
-- Hardly any Tile of the Enemies lies at the rim, unless the plan says that they come from outside.
+- Hardly any Tile of the Enemies lies at the rim.
 - Hardly any Tile of one side has one of the other in its Line of sight, and on a Combat map at least 56 Tiles wide the two sides start at least 20 Tiles apart.
 - At least three ways lead from one side to the other of which no two share a Tile, and one more for every ten Agents above thirty.
 
@@ -55,7 +55,7 @@ It prints the Tile objects for which a plan found no room.
 | File | What it holds |
 | --- | --- |
 | `plans/` | The plan of each Combat map |
-| `draft.ts`, `rooms.ts` | What the plan of a place is drawn with, and the ways to furnish a room |
+| `draft.ts`, `rooms.ts`, `houses.ts` | What the plan of a place is drawn with, the ways to furnish a room, and a house of shops |
 | `settlement.ts`, `places.ts`, `buildings.ts` | What a settlement is made of: its kinds of place, e.g. a house with its garden, and their buildings |
 | `roads.ts` | The roads of a settlement, what lines them, and the wall of a town |
 | `canvas.ts` | The ground all of it is drawn on, and the Frame that turns a part of it |

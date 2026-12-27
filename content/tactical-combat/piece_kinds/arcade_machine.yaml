@@ -1,0 +1,24 @@
+id: arcade_machine
+type: PieceKind
+name: Arcade machine
+stands_on: tiles
+sight: blocked
+shelters: true
+parts: # its back is to the north, and its screen faces south
+  - { shape: box, from: [2.4, 0, 1], to: [12.6, 11.5, 12], material: steel_blue } # the lower half of its case
+  - { shape: box, from: [2.4, 11.5, 1], to: [12.6, 24, 7], material: steel_blue } # and the upper half, further back
+  - { shape: box, from: [1.6, 0, 0.8], to: [2.6, 29, 9.6], material: black_plastic } # its two sides
+  - { shape: box, from: [12.4, 0, 0.8], to: [13.4, 29, 9.6], material: black_plastic }
+  - { shape: box, from: [2.6, 15.5, 6.6], to: [12.4, 23.5, 7.6], material: screen_glow } # the screen
+  - { shape: box, from: [2.6, 24, 1], to: [12.4, 29, 9.2], material: black_plastic } # the sign over it
+  - { shape: box, from: [3.2, 24.8, 9], to: [11.8, 28.2, 9.8], material: signal_amber }
+  - { shape: box, from: [2, 11.5, 6.6], to: [13, 13, 13.4], material: black_plastic } # the board with the stick and the buttons
+  - { shape: cylinder, axis: y, from: [4.6, 13, 10], to: [5.4, 15.4, 10.8], material: steel }
+  - { shape: ellipsoid, from: [4.2, 15, 9.6], to: [5.8, 16.6, 11.2], material: red_plastic }
+  - { shape: cylinder, axis: y, from: [7.4, 13, 9.6], to: [8.6, 13.6, 10.8], material: signal_red }
+  - { shape: cylinder, axis: y, from: [9.2, 13, 9.6], to: [10.4, 13.6, 10.8], material: signal_green }
+  - { shape: cylinder, axis: y, from: [11, 13, 9.6], to: [12.2, 13.6, 10.8], material: signal_red }
+  - { shape: box, from: [5.6, 3, 11.8], to: [9.4, 8, 12.4], material: dark_steel } # the flap for the coins
+variants:
+  - { id: red, name: Red, materials: { steel_blue: car_paint_red } }
+  - { id: green, name: Green, materials: { steel_blue: car_paint_green } }

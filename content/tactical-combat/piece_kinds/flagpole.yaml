@@ -11,7 +11,7 @@ parts: # a pole of steel, 7 metres high, with a flag that hangs toward the east
   - { shape: box, from: [8.2, 86, 7.2], to: [22, 104, 7.8], material: cloth_blue } # the flag, in folds
   - { shape: box, from: [22, 85, 7.8], to: [34, 103, 8.4], material: cloth_blue }
   - { shape: box, from: [34, 84.4, 7.2], to: [41, 102.4, 7.8], material: cloth_blue }
-  - { shape: cylinder, axis: w, from: [18, 91.4, 6.9], to: [24, 97.4, 8.7], material: gilt } # its emblem
+  - { shape: cylinder, axis: w, from: [18, 91.4, 6.9], to: [24, 97.4, 8.7], material: cloth_gold } # its emblem
 variants:
   - { id: red, name: Red, materials: { cloth_blue: cloth_red } }
   - { id: purple, name: Purple, materials: { cloth_blue: cloth_purple } }

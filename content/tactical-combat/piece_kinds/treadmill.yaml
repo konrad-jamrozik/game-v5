@@ -1,0 +1,16 @@
+id: treadmill
+type: PieceKind
+name: Treadmill
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: false
+parts: # a person on it faces east
+  - { shape: box, from: [1.4, 0, 1.6], to: [27, 2.4, 13.4], material: dark_steel } # its bed and its belt
+  - { shape: box, from: [2.4, 2.4, 3], to: [25, 3, 12], material: black_plastic }
+  - { shape: box, from: [23.6, 2.4, 1.8], to: [25.4, 19, 3.2], material: chrome } # the rails and the board
+  - { shape: box, from: [15, 15.4, 1.8], to: [25, 16.6, 3.2], material: black_plastic }
+  - { shape: box, from: [23.6, 2.4, 11.8], to: [25.4, 19, 13.2], material: chrome }
+  - { shape: box, from: [15, 15.4, 11.8], to: [25, 16.6, 13.2], material: black_plastic }
+  - { shape: box, from: [22.6, 17.6, 1.8], to: [26.6, 21, 13.2], material: black_plastic }
+  - { shape: box, from: [22.2, 18.2, 4.6], to: [23, 20.6, 10.4], material: screen_glow }

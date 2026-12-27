@@ -1699,6 +1699,14 @@ color: '#edf2f6'
 pattern: sand
 breaks_as: soft
 ---
+id: packed_snow
+type: PieceMaterial
+name: Packed snow
+stops_shots: true
+color: '#e4eaf0'
+pattern: sand
+breaks_as: soft
+---
 id: snowy_needles
 type: PieceMaterial
 name: Snowy needles
@@ -1757,4 +1765,21 @@ covers: ground
 stops_shots: false
 color: '#8f6a38'
 pattern: leaves
+breaks_as: soft
+---
+id: tram_track
+type: PieceMaterial
+name: Tram track
+covers: ground
+stops_shots: false
+color: '#77756f'
+pattern: tram_rails
+breaks_as: masonry
+---
+id: cloth_gold
+type: PieceMaterial
+name: Gold cloth
+stops_shots: false
+color: '#d9a531'
+pattern: fabric
 breaks_as: soft

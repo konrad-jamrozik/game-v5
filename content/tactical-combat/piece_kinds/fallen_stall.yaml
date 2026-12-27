@@ -1,0 +1,35 @@
+id: fallen_stall
+type: PieceKind
+name: Fallen market stall
+stands_on: tiles
+size: [2, 2]
+sight: open
+shelters: true
+parts: # a stall on its side: its awning on the ground, its counter on edge, and its goods all around
+  - { shape: box, from: [2, 0, 13.6], to: [28, 8.6, 14.8], material: light_wood } # the counter top, which stands on its edge
+  - { shape: box, from: [3, 1.2, 8], to: [4.4, 2.6, 13.6], material: dark_wood } # its legs
+  - { shape: box, from: [3, 6, 8], to: [4.4, 7.4, 13.6], material: dark_wood }
+  - { shape: box, from: [25.6, 1.2, 8], to: [27, 2.6, 13.6], material: dark_wood }
+  - { shape: box, from: [25.6, 6, 8], to: [27, 7.4, 13.6], material: dark_wood }
+  - { shape: box, from: [1.5, 0, 15.4], to: [28.5, 5.4, 18.2], material: awning_red } # the awning, which has come down before it
+  - { shape: box, from: [1.5, 0, 18], to: [28.5, 4.45, 20.8], material: awning_red }
+  - { shape: box, from: [1.5, 0, 20.6], to: [28.5, 3.5, 23.4], material: awning_red }
+  - { shape: box, from: [1.5, 0, 23.2], to: [28.5, 2.55, 26], material: awning_red }
+  - { shape: box, from: [1.5, 0, 25.8], to: [28.5, 1.6, 28.6], material: awning_red }
+  - { shape: cylinder, axis: l, from: [0.6, 4.6, 15], to: [29.4, 6.2, 16.6], material: dark_wood } # a pole across it, and one that has rolled away
+  - { shape: cylinder, axis: l, from: [3, 0, 1.2], to: [27, 1.6, 2.8], material: dark_wood }
+  - { shape: box, from: [4, 0, 4], to: [10.5, 5, 9], material: crate_wood } # a crate that still stands, and one on its side
+  - { shape: box, from: [18, 0, 3.4], to: [23, 6.4, 7.6], material: crate_wood }
+  - { shape: ellipsoid, from: [11.7, 0, 3.7], to: [14.3, 2.6, 6.3], material: hydrant_red } # fruit
+  - { shape: ellipsoid, from: [14.2, 0, 6.2], to: [16.6, 2.4, 8.6], material: hydrant_red }
+  - { shape: ellipsoid, from: [11.4, 0, 8.4], to: [13.8, 2.4, 10.8], material: orange_plastic }
+  - { shape: ellipsoid, from: [14.9, 0, 1.7], to: [17.5, 2.6, 4.3], material: orange_plastic }
+  - { shape: ellipsoid, from: [24.2, 0, 5.2], to: [26.6, 2.4, 7.6], material: hydrant_red }
+  - { shape: ellipsoid, from: [25.7, 0, 8.5], to: [28.3, 2.6, 11.1], material: hydrant_red }
+  - { shape: ellipsoid, from: [20.2, 0, 9.2], to: [22.6, 2.4, 11.6], material: hydrant_red }
+  - { shape: ellipsoid, from: [0.6, 0, 9.8], to: [3, 2.4, 12.2], material: hydrant_red }
+  - { shape: ellipsoid, from: [6.1, 0, 10.1], to: [8.7, 2.6, 12.7], material: hydrant_red }
+  - { shape: ellipsoid, from: [5, 4.2, 4.6], to: [9.6, 7, 8.4], material: orange_plastic }
+variants:
+  - { id: blue, name: Blue, materials: { awning_red: awning_blue } }
+  - { id: green, name: Green, materials: { awning_red: awning_green } }

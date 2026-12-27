@@ -1,0 +1,108 @@
+id: far_north
+type: Biome
+name: Far north
+parcels:
+  - { kind: open_ground, weight: 5 }
+  - { kind: yard, weight: 2 }
+  - { kind: building, weight: 3 }
+road_width: 3
+roadside_width: 1
+ground:
+  - { site: road, material: trodden_snow, weight: 1 }
+  - { site: roadside, material: snow, weight: 1 }
+  - { site: floor, material: floorboards, weight: 3 }
+  - { site: floor, material: dark_floorboards, weight: 2 }
+  - { site: floor, material: sealed_concrete, weight: 1 }
+  - { site: yard, material: trodden_snow, weight: 3 }
+  - { site: yard, material: snow, weight: 1 }
+  - { site: open_ground, material: snow, weight: 8 }
+  - { site: open_ground, material: trodden_snow, weight: 1 }
+  - { site: open_ground, material: ice, weight: 1 }
+  - { site: plaza, material: trodden_snow, weight: 1 }
+walls:
+  - { variant: planks, weight: 3 }
+  - { variant: barn_red, weight: 3 }
+  - { variant: fieldstone, weight: 2 }
+  - { variant: concrete, weight: 1 }
+inner_walls:
+  - { variant: planks, weight: 2 }
+  - { variant: white_plaster, weight: 1 }
+roofs:
+  - { shape: gable, material: roof_snow, weight: 3 }
+  - { shape: flat, material: roof_snow, weight: 1 }
+pieces:
+  - { site: road, kind: pickup, weight: 2 }
+  - { site: road, kind: snowmobile, weight: 4 }
+  - { site: road, kind: military_truck, variant: white, weight: 2 }
+  - { site: road, kind: burnt_car, weight: 1 }
+  - { site: road, kind: snow_drift, weight: 3 }
+  - { site: roadside, kind: snowy_bush, weight: 3 }
+  - { site: roadside, kind: snow_drift, weight: 4 }
+  - { site: roadside, kind: telephone_pole, weight: 3 }
+  - { site: roadside, kind: signpost, variant: wooden, weight: 2 }
+  - { site: roadside, kind: lamp_post, weight: 2 }
+  - { site: roadside, kind: woodpile, weight: 2 }
+  - { site: facade, kind: wall_with_window, weight: 1 }
+  - { site: entrance, kind: door, weight: 3 }
+  - { site: interior, kind: table, weight: 2 }
+  - { site: interior, kind: shelf, weight: 2 }
+  - { site: interior, kind: sofa, weight: 1 }
+  - { site: interior, kind: crate, weight: 1 }
+  - { site: interior, kind: bed, weight: 4 }
+  - { site: interior, kind: bunk_bed, weight: 3 }
+  - { site: interior, kind: wardrobe, weight: 3 }
+  - { site: interior, kind: bookshelf, weight: 2 }
+  - { site: interior, kind: kitchen_counter, weight: 3 }
+  - { site: interior, kind: stove, weight: 3 }
+  - { site: interior, kind: fireplace, weight: 3 }
+  - { site: interior, kind: armchair, weight: 3 }
+  - { site: interior, kind: dining_table, weight: 3 }
+  - { site: interior, kind: workbench, weight: 2 }
+  - { site: interior, kind: crate_stack, weight: 2 }
+  - { site: enclosure, kind: fence, weight: 3 }
+  - { site: enclosure, kind: split_rail_fence, weight: 4 }
+  - { site: enclosure, kind: picket_fence, weight: 2 }
+  - { site: enclosure, kind: stone_wall, variant: granite, weight: 3 }
+  - { site: enclosure, kind: garden_wall, variant: fieldstone, weight: 1 }
+  - { site: enclosure, kind: garden_wall, variant: planks, weight: 1 }
+  - { site: enclosure, kind: barbed_wire, weight: 2 }
+  - { site: gate, kind: gateway, weight: 2 }
+  - { site: gate, kind: wooden_gate, weight: 4 }
+  - { site: yard, kind: crate, weight: 2 }
+  - { site: yard, kind: crate_stack, weight: 2 }
+  - { site: yard, kind: barrels, weight: 2 }
+  - { site: yard, kind: fuel_drums, weight: 3 }
+  - { site: yard, kind: pickup, weight: 1 }
+  - { site: yard, kind: snowmobile, weight: 3 }
+  - { site: yard, kind: military_truck, variant: white, weight: 2 }
+  - { site: yard, kind: military_tent, variant: white, weight: 3 }
+  - { site: yard, kind: woodpile, weight: 4 }
+  - { site: yard, kind: garden_shed, variant: snowy, weight: 2 }
+  - { site: yard, kind: generator, variant: white, weight: 3 }
+  - { site: yard, kind: transformer, weight: 1 }
+  - { site: yard, kind: satellite_dish, weight: 2 }
+  - { site: yard, kind: radar, variant: white, weight: 1 }
+  - { site: yard, kind: storage_tank, variant: grey, weight: 1 }
+  - { site: yard, kind: snow_drift, weight: 3 }
+  - { site: open_ground, kind: snowy_pine, weight: 12 }
+  - { site: open_ground, kind: snowy_bush, weight: 5 }
+  - { site: open_ground, kind: snowy_boulder, weight: 4 }
+  - { site: open_ground, kind: snow_drift, weight: 6 }
+  - { site: open_ground, kind: dead_tree, weight: 3 }
+  - { site: open_ground, kind: tree_stump, weight: 2 }
+  - { site: open_ground, kind: fallen_log, weight: 3 }
+  - { site: open_ground, kind: campfire, weight: 1 }
+  - { site: barricade, kind: sandbag_wall, weight: 4 }
+  - { site: barricade, kind: barbed_wire, weight: 3 }
+  - { site: plaza, kind: snowy_pine, weight: 4 }
+  - { site: plaza, kind: brazier, weight: 3 }
+  - { site: plaza, kind: well, weight: 1 }
+  - { site: plaza, kind: bench, weight: 2 }
+  - { site: plaza, kind: snow_drift, weight: 3 }
+fill:
+  - { site: road, percent: 3 }
+  - { site: roadside, percent: 6 }
+  - { site: interior, percent: 14 }
+  - { site: yard, percent: 8 }
+  - { site: open_ground, percent: 12 }
+  - { site: plaza, percent: 4 }

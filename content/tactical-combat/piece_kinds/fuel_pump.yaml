@@ -1,0 +1,28 @@
+id: fuel_pump
+type: PieceKind
+name: Fuel pump
+stands_on: tiles
+sight: open
+shelters: true
+parts: # its two sides with hoses are the north and the south one
+  - { shape: box, from: [1, 0, 2], to: [14, 1.6, 13], material: concrete } # its foot
+  - { shape: box, from: [2.6, 1.6, 4], to: [12.4, 17, 11], material: white_panel } # the case
+  - { shape: box, from: [2.4, 1.6, 3.8], to: [12.6, 5, 11.2], material: car_paint_red }
+  - { shape: box, from: [2.4, 17, 3.8], to: [12.6, 26, 11.2], material: car_paint_red } # its head, with the figures on both sides
+  - { shape: box, from: [4, 18.6, 3.3], to: [11, 23.6, 4], material: screen_glow }
+  - { shape: box, from: [4.4, 9, 3.3], to: [6.4, 14.6, 4], material: black_plastic }
+  - { shape: box, from: [8.6, 9, 3.3], to: [10.6, 14.6, 4], material: black_plastic }
+  - { shape: box, from: [4, 18.6, 11], to: [11, 23.6, 11.7], material: screen_glow }
+  - { shape: box, from: [4.4, 9, 11], to: [6.4, 14.6, 11.7], material: black_plastic }
+  - { shape: box, from: [8.6, 9, 11], to: [10.6, 14.6, 11.7], material: black_plastic }
+  - { shape: box, from: [5, 8, 2.2], to: [5.9, 16.4, 3.6], material: black_plastic } # the hoses with their nozzles
+  - { shape: box, from: [9.2, 6, 2.2], to: [10.1, 16.4, 3.6], material: black_plastic }
+  - { shape: box, from: [4.6, 12, 1.8], to: [6.3, 14, 4], material: signal_green }
+  - { shape: box, from: [8.8, 12, 1.8], to: [10.5, 14, 4], material: signal_red }
+  - { shape: box, from: [5, 8, 11.4], to: [5.9, 16.4, 12.8], material: black_plastic }
+  - { shape: box, from: [9.2, 6, 11.4], to: [10.1, 16.4, 12.8], material: black_plastic }
+  - { shape: box, from: [4.6, 12, 11], to: [6.3, 14, 13.2], material: signal_green }
+  - { shape: box, from: [8.8, 12, 11], to: [10.5, 14, 13.2], material: signal_red }
+variants:
+  - { id: blue, name: Blue, materials: { car_paint_red: car_paint_blue } }
+  - { id: green, name: Green, materials: { car_paint_red: car_paint_green } }

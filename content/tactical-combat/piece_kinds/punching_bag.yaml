@@ -1,0 +1,17 @@
+id: punching_bag
+type: PieceKind
+name: Punching bag
+stands_on: tiles
+sight: open
+shelters: true
+parts: # a bag on a stand of steel, whose arm comes from the north
+  - { shape: box, from: [2, 0, 1], to: [13, 1.6, 4], material: dark_steel } # the stand, with weights on its foot
+  - { shape: box, from: [6, 0, 1], to: [9, 1.6, 13], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [3, 1.6, 1.2], to: [6, 4.4, 4.2], material: black_steel }
+  - { shape: cylinder, axis: y, from: [9, 1.6, 1.2], to: [12, 4.4, 4.2], material: black_steel }
+  - { shape: box, from: [6.6, 1.6, 1.4], to: [8.4, 33, 3.2], material: dark_steel }
+  - { shape: box, from: [6.6, 31.4, 1.4], to: [8.4, 33, 9.4], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [7.1, 27, 7.8], to: [7.9, 31.6, 8.6], material: chrome }
+  - { shape: cylinder, axis: y, from: [4, 9, 4.8], to: [11, 27, 11.8], material: sofa_red } # the bag
+  - { shape: cylinder, axis: y, from: [3.9, 21.6, 4.7], to: [11.1, 23, 11.9], material: black_plastic }
+  - { shape: cylinder, axis: y, from: [3.9, 12.6, 4.7], to: [11.1, 14, 11.9], material: black_plastic }

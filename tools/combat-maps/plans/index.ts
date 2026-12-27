@@ -2,8 +2,10 @@
 import type { Draft } from '../draft.ts'
 import type { Road } from '../roads.ts'
 import type { Sides } from '../sides.ts'
+import { agencyHeadquarters } from './agency-headquarters.ts'
 import { agencyOffice } from './agency-office.ts'
 import { bankSquare } from './bank-square.ts'
+import { cityCentre } from './city-centre.ts'
 import { communityHall } from './community-hall.ts'
 import { countryHotel } from './country-hotel.ts'
 import { desertAirstrip } from './desert-airstrip.ts'
@@ -54,4 +56,6 @@ export const PLACES: readonly PlaceMapPlan[] = [
   temple,
   prison,
   researchCampus,
+  cityCentre,
+  agencyHeadquarters,
 ]

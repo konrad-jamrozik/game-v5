@@ -306,6 +306,13 @@ objects:
   - { kind: gas_cylinders, x: 70, y: 48 }
   - { kind: crate_stack, x: 73, y: 62 }
   - { kind: crate_stack, x: 74, y: 63 }
+  - { kind: crate_shelving, x: 71, y: 54, variant: grey }
+  - { kind: crate_stack, x: 69, y: 60 }
+  - { kind: crate, x: 69, y: 61 }
+  - { kind: barrels, x: 58, y: 60 }
+  - { kind: barrels, x: 58, y: 61 }
+  - { kind: crate_stack, x: 60, y: 51 }
+  - { kind: pallets, x: 60, y: 52 }
   - { kind: forklift, x: 71, y: 58, turns: 1, variant: green }
   - { kind: missile_crates, x: 76, y: 49 }
   - { kind: missile_crates, x: 76, y: 54 }
