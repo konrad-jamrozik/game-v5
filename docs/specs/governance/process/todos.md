@@ -124,3 +124,13 @@ Change the game so that a Combatant regains no Energy while they make a Sprint s
 The change touches Tactical strain and `strainOfTimeUnit` in the Implementation's `strain.ts`. The Tactical AI must pass its Test run again.
 
 Finished when a Combatant regains no Energy during a Sprint step, and regains it as before during everything else.
+
+# Let Agents grow apart from one another
+
+- Added: 2026-12-27 02:53 PST
+- T3 thread: Attribute scale redesign
+- T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
+
+Make the growth of Agents more interesting once the new Attributes are in the game. On the page "Attribute ladder", <https://claude.ai/artifact/Q5ne29StntJwZa6h4yPk52>, each Mission gives an Agent the same points in each of the twelve Attributes, so all Agents who survived as many Missions are alike. The Game designer accepted this for now. What an Agent does on a Mission could decide what they get better at, e.g. more Shooting accuracy for one who shoots, and Training could do the same.
+
+Finished when two Agents who survived as many Missions can differ in their Attributes because of what they did.
