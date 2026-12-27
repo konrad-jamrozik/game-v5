@@ -8,11 +8,11 @@ shelters: true
 parts: # the round hull around a reactor, on the block of its foot
   - { shape: box, from: [0, 0, 0], to: [165, 24, 165], material: concrete } # the foot
   - { shape: box, from: [-1, 23, -1], to: [166, 26, 166], material: cap_stone }
-  - { shape: cylinder, axis: y, from: [8, 25, 8], to: [157, 80, 157], material: white_plaster } # the hull
-  - { shape: ellipsoid, from: [8, 42, 8], to: [157, 118, 157], material: white_plaster } # the dome
-  - { shape: cylinder, axis: y, from: [7, 34, 7], to: [158, 36, 158], material: concrete } # its bands
+  - { shape: cylinder, axis: y, from: [7, 34, 7], to: [158, 36, 158], material: concrete } # the bands, of which the hull leaves the rims
   - { shape: cylinder, axis: y, from: [7, 56, 7], to: [158, 58, 158], material: concrete }
   - { shape: cylinder, axis: y, from: [7, 78, 7], to: [158, 80, 158], material: concrete }
+  - { shape: cylinder, axis: y, from: [8, 25, 8], to: [157, 80, 157], material: white_plaster } # the hull
+  - { shape: ellipsoid, from: [8, 42, 8], to: [157, 118, 157], material: white_plaster } # the dome
   - { shape: box, from: [2, 25, 70], to: [10, 84, 95], material: concrete } # the four buttresses
   - { shape: box, from: [155, 25, 70], to: [163, 84, 95], material: concrete }
   - { shape: box, from: [70, 25, 2], to: [95, 84, 10], material: concrete }
