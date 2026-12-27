@@ -28,7 +28,7 @@ It is an unfinished tool of the Game designer, so it stays hidden until it is as
 | Selection | The [Combatants](../../mechanics/domain-model.md#combat) of one side who are selected together and are given an [order by pointer](#fight) together; one of them is the selected Combatant, of whom the screen shows more than of the others. |
 | PoV view | The drawing of the Tactical combat from the point of view of the selected Combatant, [over their weapon](#pov-view), with the [Spread](../../mechanics/tactical-combat.md#shots) of the shot they aim. |
 | Help dialog | The dialog that explains the screen in words and [in pictures](#help-dialog), as a whole or for one mark of the Map view alone. |
-| Combatant menu | The menu that a click of the secondary mouse button on a Combatant opens. It tells what holds them back and what they do in a [Phase](../../mechanics/combat.md#combat-rounds-and-results), and opens their [PoV view](#pov-view). |
+| Combatant menu | The menu that a click of the secondary mouse button on a Combatant opens. It tells what they do at the moment and how far they are with it, what their [Job](../../mechanics/tactical-ai.md#plan) is, what they carry, what holds them back, and what they do in a [Phase](../../mechanics/combat.md#combat-rounds-and-results), and opens their [PoV view](#pov-view). |
 
 # Opening the Combat simulator V2
 
