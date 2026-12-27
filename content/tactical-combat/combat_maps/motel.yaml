@@ -1,6 +1,6 @@
 id: motel
 type: CombatMap
-name: 'Motel'
+name: Motel
 width: 32
 height: 24
 edge_pieces:

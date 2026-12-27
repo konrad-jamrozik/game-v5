@@ -1,6 +1,6 @@
 id: stone_fort
 type: CombatMap
-name: 'Stone fort'
+name: Stone fort
 width: 80
 height: 64
 edge_pieces:

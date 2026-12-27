@@ -1,6 +1,6 @@
 id: desert_airstrip
 type: CombatMap
-name: 'Desert airstrip'
+name: Desert airstrip
 width: 80
 height: 64
 edge_pieces:

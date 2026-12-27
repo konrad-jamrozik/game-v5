@@ -1,6 +1,6 @@
 id: bank_square
 type: CombatMap
-name: 'Bank square'
+name: Bank square
 width: 80
 height: 64
 edge_pieces:

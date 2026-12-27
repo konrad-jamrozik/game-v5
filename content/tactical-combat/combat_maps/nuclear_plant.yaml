@@ -1,6 +1,6 @@
 id: nuclear_plant
 type: CombatMap
-name: 'Nuclear power plant'
+name: Nuclear plant
 width: 100
 height: 80
 edge_pieces:

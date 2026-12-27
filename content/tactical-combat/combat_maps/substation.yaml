@@ -1,6 +1,6 @@
 id: substation
 type: CombatMap
-name: 'Substation'
+name: Substation
 width: 40
 height: 32
 edge_pieces:

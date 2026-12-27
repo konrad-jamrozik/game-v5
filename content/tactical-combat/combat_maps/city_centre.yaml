@@ -1,6 +1,6 @@
 id: city_centre
 type: CombatMap
-name: 'City centre'
+name: City centre
 width: 120
 height: 96
 edge_pieces:

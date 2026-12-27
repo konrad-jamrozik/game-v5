@@ -1,6 +1,6 @@
 id: forest_outpost
 type: CombatMap
-name: 'Forest outpost'
+name: Forest outpost
 width: 56
 height: 44
 edge_pieces:

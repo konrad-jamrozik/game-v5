@@ -1,6 +1,6 @@
 id: restaurant_street
 type: CombatMap
-name: 'Restaurant street'
+name: Restaurant street
 width: 40
 height: 32
 edge_pieces:

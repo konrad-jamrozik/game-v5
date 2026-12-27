@@ -32,7 +32,7 @@ const infirmary = (room: Draft): void => {
 
 export const agencyHeadquarters: PlaceMapPlan = {
   id: 'agency_headquarters',
-  name: 'Headquarters of the Agency',
+  name: 'Agency headquarters',
   width: 120,
   height: 96,
   seed: 2121,

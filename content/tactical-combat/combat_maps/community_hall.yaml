@@ -1,6 +1,6 @@
 id: community_hall
 type: CombatMap
-name: 'Community hall'
+name: Community hall
 width: 32
 height: 24
 edge_pieces:

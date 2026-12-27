@@ -11,7 +11,7 @@ import type { PlaceMapPlan } from './index.ts'
 
 export const nuclearPlant: PlaceMapPlan = {
   id: 'nuclear_plant',
-  name: 'Nuclear power plant',
+  name: 'Nuclear plant',
   width: 100,
   height: 80,
   seed: 2115,

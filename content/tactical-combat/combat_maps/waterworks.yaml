@@ -1,6 +1,6 @@
 id: waterworks
 type: CombatMap
-name: 'Waterworks'
+name: Waterworks
 width: 80
 height: 64
 edge_pieces:

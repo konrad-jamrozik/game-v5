@@ -1,6 +1,6 @@
 id: prison
 type: CombatMap
-name: 'Prison'
+name: Prison
 width: 100
 height: 80
 edge_pieces:

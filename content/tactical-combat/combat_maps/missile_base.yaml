@@ -1,6 +1,6 @@
 id: missile_base
 type: CombatMap
-name: 'Missile base'
+name: Missile base
 width: 100
 height: 80
 edge_pieces:

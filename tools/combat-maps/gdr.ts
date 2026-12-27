@@ -14,6 +14,13 @@ function letterAt(place: number, what: string): string {
   return letter
 }
 
+/** The identifier that the Export gives a Combat map with this name. */
+export const identifierOf = (name: string): string => name.toLowerCase().replaceAll(/[^\p{L}\p{N}]+/gu, '_')
+
+/** A name as a value of YAML: in quotes only where it would not be read as this text without them, e.g. for its colon. */
+const nameText = (name: string): string =>
+  /^[A-Za-z]\w*( \w+)*$/.test(name) ? name : `'${name.replaceAll("'", "''")}'`
+
 export function textOf(id: string, name: string, canvas: Canvas): string {
   const { width, height } = canvas
   const letters = new Map<string, string>()
@@ -46,7 +53,7 @@ export function textOf(id: string, name: string, canvas: Canvas): string {
   return [
     `id: ${id}`,
     'type: CombatMap',
-    `name: '${name}'`,
+    `name: ${nameText(name)}`,
     `width: ${width}`,
     `height: ${height}`,
     'edge_pieces:',

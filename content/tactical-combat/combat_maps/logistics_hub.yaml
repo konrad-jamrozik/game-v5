@@ -1,6 +1,6 @@
 id: logistics_hub
 type: CombatMap
-name: 'Logistics hub'
+name: Logistics hub
 width: 80
 height: 64
 edge_pieces:

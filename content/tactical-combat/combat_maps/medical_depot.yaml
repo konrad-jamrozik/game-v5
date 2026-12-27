@@ -1,6 +1,6 @@
 id: medical_depot
 type: CombatMap
-name: 'Medical depot'
+name: Medical depot
 width: 40
 height: 32
 edge_pieces:

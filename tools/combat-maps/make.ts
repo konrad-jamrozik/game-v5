@@ -8,7 +8,7 @@ import { parseArgs } from 'node:util'
 import { BUILDING, Canvas, Frame, SOUTH } from './canvas.ts'
 import { problemsOf } from './check.ts'
 import { Draft } from './draft.ts'
-import { textOf } from './gdr.ts'
+import { identifierOf, textOf } from './gdr.ts'
 import { Kinds } from './kinds.ts'
 import { pictureOf } from './picture.ts'
 import { PLACES, type PlaceMapPlan } from './plans/index.ts'
@@ -50,7 +50,11 @@ for (const plan of plans.filter(({ id }) => positionals.length === 0 || position
     mkdirSync(values.picture, { recursive: true })
     writeFileSync(join(values.picture, `${plan.id}.png`), pictureOf(canvas))
   }
-  const problems = [...problemsOf(canvas, plan.roads ?? []), ...(isPlace ? sideProblems(canvas, plan) : [])]
+  const problems = [
+    ...(plan.id === identifierOf(plan.name) ? [] : [`Its name asks for the identifier ${identifierOf(plan.name)}`]),
+    ...problemsOf(canvas, plan.roads ?? []),
+    ...(isPlace ? sideProblems(canvas, plan) : []),
+  ]
   if (problems.length > 0) {
     process.exitCode = 1
     const shown = problems.slice(0, 40).join('\n  ')

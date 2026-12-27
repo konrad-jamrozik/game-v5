@@ -1,6 +1,6 @@
 id: suburban_house
 type: CombatMap
-name: 'Suburban house'
+name: Suburban house
 width: 40
 height: 32
 edge_pieces:

@@ -1,6 +1,6 @@
 id: temple
 type: CombatMap
-name: 'Temple'
+name: Temple
 width: 100
 height: 80
 edge_pieces:

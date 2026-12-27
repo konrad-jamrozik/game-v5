@@ -22,7 +22,7 @@ A picture from above does not show how high things are or how a room looks from 
 
 ## Draw a place
 
-Copy a plan of about the same size, e.g. [`plans/motel.ts`](plans/motel.ts), and list it in [`plans/index.ts`](plans/index.ts). A plan draws with a [`Draft`](draft.ts), in Tiles from the north-west corner:
+Copy a plan of about the same size, e.g. [`plans/motel.ts`](plans/motel.ts), and list it in [`plans/index.ts`](plans/index.ts). Its identifier follows from its name as in the [Combat Map Editor](../../docs/specs/design/ui/screens/combat-map-editor.md), e.g. `stone_fort` from "Stone fort". A plan draws with a [`Draft`](draft.ts), in Tiles from the north-west corner:
 
 - Ground: `paint` for walkers, `pave` where cars drive, `road`, `bays`, `track`, `patch`, and `wild`.
 - Lines: `run` and `ring` stand Edge pieces, and `gate` opens a line or stands gates in it.
