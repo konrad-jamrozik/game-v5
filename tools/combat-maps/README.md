@@ -18,6 +18,8 @@ npm run maps:make -- motel large_120_frontier --out <dir> --picture <dir>
 
 Without an identifier it makes every Combat map, and without `--out` it writes them over the GDRs. `--picture` also draws each from above as a PNG, with Walls in black, windows in blue, what opens in cyan, fences in orange, other lines in red, and the Starting areas of the Agents in blue and of the Enemies in red. `--anyway` writes a Combat map whatever is wrong with it, to look at a plan that is not done. The same plan always makes the same file. Change a Combat map by changing its plan, never its file, since the next run writes over it.
 
+A picture from above does not show how high things are or how a room looks from its door. To look at a Combat map in 3D, run `npm run maps:pictures` in `game-v5-impl-web`, as its README describes.
+
 ## Draw a place
 
 Copy a plan of about the same size, e.g. [`plans/motel.ts`](plans/motel.ts), and list it in [`plans/index.ts`](plans/index.ts). A plan draws with a [`Draft`](draft.ts), in Tiles from the north-west corner:

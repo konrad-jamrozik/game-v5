@@ -231,6 +231,8 @@ Each side needs ground of its own to stand on before the first attack. A Combat 
 
 A Starting area may be far larger than a side needs, e.g. 4 Tiles deep along a whole side of the Combat map, and a side starts together. So it starts in one Starting location, which reaches farther for a larger side, so that its Combatants have room to spread out.
 
+A Starting area may also lie in several places, e.g. in the rooms of a building and at its gate. When it has little more room than the side needs, the Starting location is all of it. So the side starts in several groups, and the other side finds the whole building held.
+
 # Valid Combat maps
 
 A Combat map that leaves a side nowhere to stand, or walls part of the ground off, cannot be fought on. A Tile is open when it holds no Tile object. A Combat map is valid when both of these hold:
