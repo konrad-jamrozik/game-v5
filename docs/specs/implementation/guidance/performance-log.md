@@ -400,3 +400,29 @@ The first form of [Plans](../../design/mechanics/tactical-ai.md#plan), whose spe
 | Only a body near enough to the line of a shot is asked whether it stands in the way; what a Tile has in sight is kept for each state of the ground; and the lists by which what comes into view on a way is worked out are used again | Tactical AI | Applied, 2026-12-26, in [`a62940e`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/a62940e3c49b0ab7e830e7d4797b7e5739558944) | Exact | 5% less time on `compound`, 9% less on `town_block` |
 | A decision in only every second Tick of the large fight | Tactical AI | Rejected, 2026-12-25 | A third of the Combatants then stood about and waited for their decision | A third less time |
 | Everybody as they would be in a Forecast, held in plain objects of one shape | Tactical AI | Rejected, 2026-12-25 | No faster | Not applied |
+
+# New PieceKinds investigation, 2026-12-27
+
+The 21 CombatMaps of one place each brought 179 new PieceKinds, some of them very large, e.g. a cooling tower of 12 by 12 Tiles. The Game build had 172 PieceKinds before and has 351 now. Whatever was done for all of them at once became slow:
+
+- Before the [Main menu](../../design/foundation/campaign-lifecycle.md#glossary) showed, the page formed the Voxels of every PieceKind, and so did each Web Worker, only to make sure that none is empty. This took nearly 0.5 s, where it had taken 0.1 s.
+- Before the [Piece catalogue](../../design/ui/screens/piece-catalogue.md#glossary) showed, the page drew the small picture of every PieceKind from its Voxels, and before the [Brushes](../../design/ui/screens/combat-map-editor.md#glossary) of the [Tile objects](../../design/mechanics/tactical-combat.md#pieces) showed, that of every Tile object. For all PieceKinds this took 3.6 s.
+
+How it was measured:
+
+- **T3 thread:** Attribute and combat redesign, `560977c0-fe1a-4087-8a3f-21f059983ba4`, in its subagent Maps: a Combat map for each of the 21 Missions, 2026-12-27.
+- **Benchmark:** each version opened in a browser by turns, from the address or the click until the screen or the panel shows, the two screens 9 times and the two panels 5 times, the median kept. A check of 76 fights of the Tactical AI tests, those on the [Normal maps](../../design/ui/screens/test-suite-screen.md#glossary) among them: all went the same.
+- **What disturbs it:** with its power scheme "Balanced", Windows parks up to 28 of the 32 logical cores of this machine for minutes, even while threads wait for one. The two panels were measured in such a time, in which everything takes about 1.6 times as long. The browser tests then run into their time limits, 2 to 7 of the 81 in a run, also without the new PieceKinds. With three of them at a time they pass.
+
+| What is opened              | Before the new PieceKinds | With them | With the Performance changes too |
+| --------------------------- | ------------------------- | --------- | -------------------------------- |
+| Main menu                   | 0.77 s                    | 1.55 s    | 0.75 s                           |
+| Combat simulator V2         | 0.80 s                    | 1.68 s    | 0.79 s                           |
+| Piece catalogue             | 1.29 s                    | 6.80 s    | 0.08 s                           |
+| Brushes of the Tile objects | 1.33 s                    | 6.82 s    | 1.02 s                           |
+
+| Performance change | Subsystem | Status | Reason | Observed gain |
+| --- | --- | --- | --- | --- |
+| The Voxels of a PieceKind formed when they are first asked for, e.g. as a Combat map that holds it is shown. Whether it has a Voxel is seen at the middle of its parts | Tactical combat | Applied, 2026-12-27, in [`18fb8e3`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/18fb8e36ec9a680180b43882aa6221b1c3f3775e) | Exact; a Combat map holds few of the PieceKinds, and the largest take the longest to form | The Main menu shows after 0.75 s in place of 1.55 s |
+| The small picture of a PieceKind drawn once it first comes into view | GUI | Applied, 2026-12-27, in [`dfce4e1`](https://github.com/konrad-jamrozik/game-v5-impl-web/commit/dfce4e1d89096df5be6ad9c08b2bb2ad06189ba4) | Exact; a list shows few of its PieceKinds at a time | The Piece catalogue opens after 0.08 s in place of 6.80 s |
+| Several Voxels side by side drawn as one in the small picture of a large PieceKind, where they fit into one pixel | GUI | Rejected, 2026-12-27 | 17 pictures changed, and thin parts were lost, e.g. the legs of a pylon | The largest picture drawn in a third of the time. Not applied |
