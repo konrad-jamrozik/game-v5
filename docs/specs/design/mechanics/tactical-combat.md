@@ -72,6 +72,7 @@ How a Tactical combat goes from its start, as its time passes.
 | Use explosive | The Tactical order to send one Explosive to one Tile. | Bomb, naming a Tactical order; throw, naming a Tactical order; grenade, naming a Tactical order |
 | Tactical input | One thing that whoever plays a Tactical combat does to it from outside, e.g. giving a Combatant a Tactical order. | Player action, naming a Tactical input |
 | Tactical log | The list of what happened in one Tactical combat that is worth reading back, each with the time at which it happened. | Combat log, naming a Tactical log |
+| Tactical setup seed | One line of text from which a Tactical combat is fought again exactly as the one it was taken from: it holds everything as it was at the start, and every Tactical input with its time. | Combat setup seed, naming a Tactical setup seed |
 
 ## Position and sight
 
@@ -475,6 +476,8 @@ A Tactical combat ends the moment one side can no longer fight, when the Agents 
 # Tactical log
 
 What happened is kept with the Tactical combat, so that it is read back and played again. The Tactical log holds what is worth reading back, and its seed, a short text like a [Campaign seed](../foundation/determinism-and-randomness.md#campaign-seed), decides every random outcome: the same start, the same seed, and the same Tactical inputs at the same times give the same Tactical combat, to the Tick.
+
+So a Tactical combat that somebody has seen can be handed on as one line of text, its Tactical setup seed. The [Combat setup seed](combat.md#combat-setup-seed) does the same for a Combat, but a Tactical combat is steered while it goes on, so its text also tells who did what and when. The text stays short enough for a link in the largest fight too. Another [Game build](../foundation/core-concepts.md#game-build-and-content) may have other rules and make another fight of it, so the text names the Game build it was made in.
 
 # WeaponHandling
 

@@ -153,6 +153,7 @@ This page inventories declared glossary entries. It does not establish terminolo
 | Current world state | The World state the Timeline pointer is on. A Campaign state has exactly one. | [ENG — Engine Contract](../specs/design/foundation/engine-contract.md#glossary) |
 | Custom Combat map | A [Combat map](../specs/design/mechanics/tactical-combat.md#combat-map) that the Game designer made in the Map editor and that [Global configuration](../specs/design/foundation/engine-contract.md#persisted-data) keeps, rather than the [Game build](../specs/design/foundation/core-concepts.md#game-build-and-content). It need not be a [valid Combat map](../specs/design/mechanics/tactical-combat.md#valid-combat-maps). | [MAPED — Combat Map Editor](../specs/design/ui/screens/combat-map-editor.md#glossary) |
 | Cut content | The GDRs removed from the [Game build](../specs/design/foundation/core-concepts.md#game-build-and-content) but kept for reference and possible return, [authored under `content/cut/`](../specs/design/foundation/game-data-records.md#cut-content). No Game build contains them. | [GDR — Game Data Records](../specs/design/foundation/game-data-records.md#glossary) |
+| Cut-out | A [Drill](../specs/design/ui/screens/tactics-simulator.md#glossary) that is made from one moment of a Tactical recording: the ground around that moment, with everybody on it who was then [Able to fight](../specs/design/mechanics/combat.md#combatant-condition-in-a-combat), as they stood. | [TREC — Tactical Recordings](../specs/design/ui/tactical-recordings.md#glossary) |
 | Cycle | A path of Relationships that returns to the artifact it starts from | [REL — Artifact Relationships](../specs/governance/conventions/artifact-relationships.md#glossary) |
 | Damage dealt | The sum of the health removed by every attack one participant made in one Combat. | [COMBAT — Combat](../specs/design/mechanics/combat.md#glossary) |
 | Damage rate | The health that one Combatant would take from another over time, each on a given Tile, in health per [Time Unit](../specs/design/mechanics/tactical-combat.md#play). | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
@@ -242,6 +243,7 @@ This page inventories declared glossary entries. It does not establish terminolo
 | Firing wildly | What an Unnerved Combatant does who shoots at the nearest opponent as fast as they can. | [TSTRAIN — Tactical Strain](../specs/design/mechanics/tactical-strain.md#glossary) |
 | Fit to start work | Of an Agent: unhurt and not too worn down, so that they [may start a Work Assignment](../specs/design/mechanics/agents-spec.md#start-work-gate). | [AGENT — Agents](../specs/design/mechanics/agents-spec.md#glossary) |
 | Fixture value | A value that a test sets in the setup it runs against, e.g. the skill of a Combatant it builds or a GDR it replaces, instead of taking it from the Game build. | [TESTVAL — Test Values](../specs/implementation/mandatory/test-values.md#glossary) |
+| Flag | One moment of a Tactical combat that the Game designer marked in order to come back to it, with their note on it. | [TREC — Tactical Recordings](../specs/design/ui/tactical-recordings.md#glossary) |
 | Flank | The Stance that sends a Combatant round the side of the opponents, to where their cover does not shelter them. | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Flanking | The Task of a Combatant who goes round the side of an opponent. | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Fleeing | What an Unnerved Combatant does who runs back to where their side came from. | [TSTRAIN — Tactical Strain](../specs/design/mechanics/tactical-strain.md#glossary) |
@@ -545,6 +547,8 @@ This page inventories declared glossary entries. It does not establish terminolo
 | Tactical input | One thing that whoever plays a Tactical combat does to it from outside, e.g. giving a Combatant a Tactical order. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Tactical log | The list of what happened in one Tactical combat that is worth reading back, each with the time at which it happened. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Tactical order | What a Combatant has set out to do, which they carry out as one Tactical action after another: a Go to, a Shoot, a Strike, a Reload, a Face, or a Use explosive. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
+| Tactical recording | What the game keeps of one [Tactical combat](../specs/design/mechanics/tactical-combat.md#combat-map) by itself, so that the fight can be watched as it was, and fought again. | [TREC — Tactical Recordings](../specs/design/ui/tactical-recordings.md#glossary) |
+| Tactical setup seed | One line of text from which a Tactical combat is fought again exactly as the one it was taken from: it holds everything as it was at the start, and every Tactical input with its time. | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Tactician | What settles, for one side of a Tactical combat, how its Combatants fight together: the Plan kind of each Fire team, where to search, and how many [Explosives](../specs/design/mechanics/tactical-combat.md#blasts) the Tactical AI may send. | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Tactics panel | The part of the Tactics simulator that stands where the [Combat panel](../specs/design/ui/screens/combat-simulator-v2.md#glossary) of the [Combat simulator V2](../specs/design/ui/screens/combat-simulator-v2.md#glossary) stands, and that holds it in its Fight tab. | [TSIM — Tactics Simulator](../specs/design/ui/screens/tactics-simulator.md#glossary) |
 | Tactics simulator | The screen of the GUI on which the Game designer sets up a Drill, watches how the Tactical AI of each side fights it, steers it, and reads why each [Combatant](../specs/design/mechanics/domain-model.md#combat) went where they went. | [TSIM — Tactics Simulator](../specs/design/ui/screens/tactics-simulator.md#glossary) |
@@ -687,6 +691,7 @@ Each row lists the Prohibited synonyms that the owning Glossary records for a te
 | Armor points | Current armor | [AGENT — Agents](../specs/design/mechanics/agents-spec.md#glossary) |
 | Hit points; hit-point; health, naming a Combatant value. Unqualified health remains valid in its general sense, e.g. Health recovery. | Current health | [AGENT — Agents](../specs/design/mechanics/agents-spec.md#glossary) |
 | current Committed state | Current world state | [ENG — Engine Contract](../specs/design/foundation/engine-contract.md#glossary) |
+| Snippet; excerpt, naming a Cut-out | Cut-out | [TREC — Tactical Recordings](../specs/design/ui/tactical-recordings.md#glossary) |
 | DPS | Damage rate | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | AI log; debug log | Decision trace | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Computed value; calculated value | Derived value | [CORE — Core Concepts](../specs/design/foundation/core-concepts.md#glossary) |
@@ -718,6 +723,7 @@ Each row lists the Prohibited synonyms that the owning Glossary records for a te
 | Shot break; discharge | Fire | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Element; squad, naming a Fire team | Fire team | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Berserk; raging | Firing wildly | [TSTRAIN — Tactical Strain](../specs/design/mechanics/tactical-strain.md#glossary) |
+| Bookmark; marker, naming a Flag | Flag | [TREC — Tactical Recordings](../specs/design/ui/tactical-recordings.md#glossary) |
 | Outflank; envelop | Flank | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Outflanking; enveloping, naming a Task | Flanking | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Routing; running away | Fleeing | [TSTRAIN — Tactical Strain](../specs/design/mechanics/tactical-strain.md#glossary) |
@@ -834,6 +840,8 @@ Each row lists the Prohibited synonyms that the owning Glossary records for a te
 | Player action, naming a Tactical input | Tactical input | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Combat log, naming a Tactical log | Tactical log | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Command; task | Tactical order | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
+| Fight recording; saved fight | Tactical recording | [TREC — Tactical Recordings](../specs/design/ui/tactical-recordings.md#glossary) |
+| Combat setup seed, naming a Tactical setup seed | Tactical setup seed | [TCOMBAT — Tactical Combat](../specs/design/mechanics/tactical-combat.md#glossary) |
 | Commander, naming the Tactician; squad leader | Tactician | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Role, naming a Task; activity, naming a Task | Task | [TAI — Tactical AI](../specs/design/mechanics/tactical-ai.md#glossary) |
 | Team CR adjustment | Team Combat rating adjustment | [COMBAT — Combat](../specs/design/mechanics/combat.md#glossary) |

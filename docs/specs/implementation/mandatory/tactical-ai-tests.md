@@ -89,6 +89,7 @@ A Test run judges the Tactical AI, but it does not tell why a test fails, and it
 | --- | --- |
 | `npm run ai:compare` | Is this version better than that one? It plays the tests with several versions on many seeds, and shows how likely each version passes a Test run. |
 | `npm run ai:film` | Where does this fight go wrong? It draws one fight as a strip of pictures, one for every 50 [Time Units](../../design/mechanics/tactical-combat.md#play). |
+| `npm run ai:flag` | What happened at the moment that the Game designer marked? It lists the [Flags](../../design/ui/tactical-recordings.md#glossary), tells what happened around one of them, and writes that moment as the draft of a Tactical AI test. |
 | `npm run ai:look` | Why did this Combatant do that? It lists the decisions in one fight, each with what the Combatant knew, what they weighed, and what they foresaw. |
 | `npm run ai:same` | Did this change alter anything? It plays the tests by the code here and by the code in another folder, in both Combat modes, and names every fight that goes otherwise. |
 | `npm run perf:versus` | Is this version fast enough? It plays the large fight of the Tactical combat benchmark by the code here and by the code in another folder, and compares their times. |
@@ -139,10 +140,10 @@ A correction is right when a Combatant expects more truly what then happens, or 
 
 # A mistake that no test shows
 
-A Tactical AI that passes every Test run may still play badly, and that is then a gap in the tests as much as a mistake of the Tactical AI. The Game designer names what they saw, e.g. by the Combat map, the seed, and the time, and the gap is closed in this order:
+A Tactical AI that passes every Test run may still play badly, and that is then a gap in the tests as much as a mistake of the Tactical AI. The Game designer marks what they saw with a [Flag](../../design/ui/tactical-recordings.md#glossary), or names it, e.g. by the Combat map, the seed, and the time. `npm run ai:flag` finds the Flag in the [folder](../../design/ui/tactical-recordings.md#folder) on their computer. The gap is closed in this order:
 
 1. **Name it:** say in one sentence what the Combatant or the side did and what they should have done.
-2. **Write it down as a fight:** make the smallest fight that brings it about, with a Test expectation that it breaks, and put it into the Test tier of what it needs. What would be wrong in every fight becomes a kind of Nonsense instead, so that every fight is searched for it.
+2. **Write it down as a fight:** make the smallest fight that brings it about, with a Test expectation that it breaks, and put it into the Test tier of what it needs. What would be wrong in every fight becomes a kind of Nonsense instead, so that every fight is searched for it. With `--cut-out`, `npm run ai:flag` drafts such a fight from the moment of a Flag. The draft still holds everybody who stood near, so whoever has nothing to do with the mistake is left out of it, and so is the ground that it does not need.
 3. **See it fail:** the present Tactical AI must fail the new test for the reason that was named. One that it passes does not show the mistake, and is written anew.
 4. **Put it right:** change the Tactical AI, or a rule, until the new test is passed. The Tactical AI must not be changed for the mistake before this.
 5. **Lose nothing:** make the whole Test run, which must be passed as before.

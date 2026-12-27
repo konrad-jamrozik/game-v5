@@ -17,7 +17,7 @@ These informative views are derived from the registered Markdown specifications.
 | Design             | Foundation        | 17             |
 | Design             | Mechanics         | 19             |
 | Design             | Content           | 1              |
-| Design             | UI                | 27             |
+| Design             | UI                | 28             |
 | Design             | Autopilot AIs     | 3              |
 | Implementation     | Mandatory         | 7              |
 | Implementation     | Guidance          | 6              |
@@ -121,6 +121,7 @@ These informative views are derived from the registered Markdown specifications.
 | SOUNDS | [Sounds](../specs/design/ui/sounds.md) | What the short sounds of the graphical user interface are for and how they should feel, what each Sound of the Sound set means, and when a Sound is worth playing and when not. |
 | SSIM | [Shooting Simulator](../specs/design/ui/screens/shooting-simulator.md) | What the Shooting simulator is for, what it keeps the same so that shots compare, which questions about the Spread and the Hit chance each of its parts answers, and how tuned values become content. |
 | STVIEW | [Storage View](../specs/design/ui/screens/storage-view.md) | What the Storage View of the Campaign screen is for, why it hides some Items, and why buying and selling are one trade. |
+| TREC | [Tactical Recordings](../specs/design/ui/tactical-recordings.md) | What the game keeps of a Tactical combat by itself, what a Flag and a Cut-out are for, and how the Game designer, and whoever works on the Tactical AI for them, come back to one moment of a fight. |
 | TRVIEW | [Turn Report View](../specs/design/ui/screens/turn-report-view.md) | What the Turn Report View of the Campaign screen is for, why it orders what an Advance turn did the way it does, and what its colours of a Combat tell. |
 | TSIM | [Tactics Simulator](../specs/design/ui/screens/tactics-simulator.md) | What the Tactics simulator is for, what a Drill keeps simple so that one behaviour shows, and what can be read back of the Tacticians. |
 | TSUITE | [Test Suite Screen](../specs/design/ui/screens/test-suite-screen.md) | What the Test suite screen is for, what the Tactical AI test suite consists of, and what makes a fight that is watched on the screen the very fight that was judged. |
