@@ -63,7 +63,7 @@ Each Site belongs to one Parcel kind and says what goes where in a Parcel of it:
 | Gate | Yard | The outline of a Yard | Edge pieces that a [Combatant](domain-model.md#combat) passes, e.g. a gate |
 | Yard | Yard | Inside a Yard | Ground; Tile objects, e.g. crates |
 | Open ground | Open ground | All of an Open ground | Ground; Tile objects, e.g. a tree |
-| Barricade | Open ground | Short lines on an Open ground or across a road | Edge pieces, e.g. a sandbag wall |
+| Barricade | Open ground | Short lines on an Open ground or across a road | Edge pieces that people put up on their own, e.g. a sandbag wall, and never a stray length of an Enclosure |
 | Plaza | Plaza | All of a Plaza | Ground; Tile objects, e.g. a fountain |
 
 # Generation methods
@@ -83,7 +83,7 @@ Whatever the Generation method, the [Starting areas](tactical-combat.md#combat-m
 
 A Parcel kind says what one Parcel is for, so that every Generation method fills its Parcels alike and one Biome looks like one place. Each uses the Sites that belong to it:
 
-- **Road:** a way for vehicles, so what stands on its carriageway stands along the edges and is turned along the road, e.g. a parked car, and its Roadsides hold what lines a street, e.g. a lamp post. At times a short Barricade closes half of a wide one.
+- **Road:** a way for vehicles, so it always leads to the rim of the Combat map, by itself or through the roads that it meets, and never ends in between. What stands on its carriageway stands along the edges and is turned along the road, e.g. a parked car, and its Roadsides hold what lines a street, e.g. a lamp post. At times a short Barricade closes half of a wide one.
 - **Building:** a house with rooms, which Combatants enter. Every room is reached from a Door to the outside. That Door faces the nearest road, and a large Building has another on the opposite side. Furniture stands along the Walls of its rooms and clear of the Doors, and one roof covers all of it.
 - **Yard:** ground closed off by an Enclosure, with an opening or two toward the road. What is stored in it stands in rows along the Enclosure and here and there inside.
 - **Open ground:** land with nothing built on it, whose ground changes in patches, with clusters of what grows or lies there, and here and there a short Barricade.

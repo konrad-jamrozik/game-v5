@@ -148,16 +148,8 @@ pieces:
   - { site: open_ground, kind: scarecrow, weight: 1 }
   - { site: open_ground, kind: reeds, weight: 2 }
   - { site: open_ground, kind: bramble, weight: 3 }
-  - { site: barricade, kind: fence, weight: 2 }
-  - { site: barricade, kind: half_wall, weight: 1 }
+  - { site: barricade, kind: sandbag_wall, weight: 4 }
   - { site: barricade, kind: barbed_wire, weight: 3 }
-  - { site: barricade, kind: bund_wall, variant: fieldstone, weight: 3 }
-  - { site: barricade, kind: stone_wall, variant: standard, weight: 4 }
-  - { site: barricade, kind: hedge_bank, weight: 3 }
-  - { site: barricade, kind: garden_wall, variant: fieldstone, weight: 1 }
-  - { site: barricade, kind: garden_wall, variant: planks, weight: 1 }
-  - { site: barricade, kind: garden_wall, variant: barn_red, weight: 1 }
-  - { site: barricade, kind: garden_wall, variant: white_plaster, weight: 1 }
   - { site: plaza, kind: tree, weight: 1 }
   - { site: plaza, kind: oak_tree, weight: 4 }
   - { site: plaza, kind: flower_bed, weight: 3 }
