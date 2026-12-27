@@ -6,11 +6,11 @@ size: [5, 5]
 sight: open
 shelters: true
 parts: # its hatch stands open to the west of the shaft, and the head of a missile looks out
-  - { shape: box, from: [0, 0, 0], to: [75, 6, 75], material: concrete } # the slab around the shaft
+  - { shape: box, from: [0, 0, 0], to: [75, 5.4, 75], material: concrete } # the slab around the shaft
   - { shape: box, from: [-0.4, 5, -0.4], to: [75.4, 6.6, 75.4], material: cap_stone }
-  - { shape: cylinder, axis: y, from: [15, 6, 9], to: [72, 11, 66], material: concrete } # the collar
-  - { shape: cylinder, axis: y, from: [16.6, 10.8, 10.6], to: [70.4, 11.6, 64.4], material: hazard_yellow }
-  - { shape: cylinder, axis: y, from: [21, 11.2, 15], to: [66, 11.9, 60], material: car_interior } # the dark of the shaft
+  - { shape: cylinder, axis: y, from: [15, 6, 9], to: [72, 10, 66], material: concrete } # the collar
+  - { shape: cylinder, axis: y, from: [16.6, 9.6, 10.6], to: [70.4, 10.9, 64.4], material: hazard_yellow }
+  - { shape: cylinder, axis: y, from: [21, 10, 15], to: [66, 11.8, 60], material: car_interior } # the dark of the shaft
   - { shape: cylinder, axis: y, from: [32, 11, 26], to: [55, 30, 49], material: car_paint_white } # the missile
   - { shape: cylinder, axis: y, from: [31.6, 16, 25.6], to: [55.4, 18, 49.4], material: car_paint_coal }
   - { shape: cylinder, axis: y, from: [32, 30, 26], to: [55, 48, 49], taper: [0.3, 0.3], material: signal_red } # its head

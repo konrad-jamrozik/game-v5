@@ -6,7 +6,7 @@ size: [8, 8]
 sight: open
 shelters: true
 parts: # a round basin, with a bridge that turns over its water
-  - { shape: box, from: [0, 0, 0], to: [120, 7, 120], material: concrete } # the block in which it lies
+  - { shape: box, from: [0, 0, 0], to: [120, 6.6, 120], material: concrete } # the block in which it lies
   - { shape: box, from: [0, 6.4, 0], to: [120, 7.6, 120], material: cap_stone }
   - { shape: cylinder, axis: y, from: [2, 7, 2], to: [118, 12.6, 118], material: concrete } # the wall around it
   - { shape: cylinder, axis: y, from: [6, 12.4, 6], to: [114, 12.8, 114], material: dark_steel } # the gutter, and the water

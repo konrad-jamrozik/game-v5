@@ -6,7 +6,7 @@ size: [11, 3]
 sight: blocked
 shelters: true
 parts: # the turbines and, at its east end, the generator that they turn; for a hall of High walls
-  - { shape: box, from: [1, 0, 2], to: [164, 7, 43], material: concrete } # the bed
+  - { shape: box, from: [1, 0, 2], to: [164, 6.4, 43], material: concrete } # the bed
   - { shape: box, from: [1, 6, 2], to: [164, 7.4, 43], material: cap_stone }
   - { shape: cylinder, axis: l, from: [5, 9, 11], to: [28, 33, 34], material: bus_cream } # the first turbine
   - { shape: cylinder, axis: l, from: [3, 14, 16], to: [6, 28, 29], material: steel }

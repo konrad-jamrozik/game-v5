@@ -36,9 +36,9 @@ parts: # its shell stands on legs in a basin of water
   - { shape: cylinder, axis: y, from: [17.8, 44, 17.8], to: [162.2, 74, 162.2], taper: [0.9, 0.9], material: concrete }
   - { shape: cylinder, axis: y, from: [25, 74, 25], to: [155, 98, 155], taper: [0.99, 0.99], material: concrete }
   - { shape: cylinder, axis: y, from: [24.6, 98, 24.6], to: [155.4, 110, 155.4], material: concrete }
-  - { shape: cylinder, axis: y, from: [23, 110, 23], to: [157, 119, 157], material: concrete }
-  - { shape: cylinder, axis: y, from: [22, 116, 22], to: [158, 119.4, 158], material: cap_stone }
-  - { shape: cylinder, axis: y, from: [27, 119, 27], to: [153, 119.8, 153], material: car_interior } # its mouth
+  - { shape: cylinder, axis: y, from: [23, 110, 23], to: [157, 118, 157], material: concrete }
+  - { shape: cylinder, axis: y, from: [22, 116, 22], to: [158, 118.9, 158], material: cap_stone }
+  - { shape: cylinder, axis: y, from: [27, 118, 27], to: [153, 119.8, 153], material: car_interior } # its mouth
   - { shape: box, from: [173.07, 18, 88], to: [176.07, 19, 92], material: safety_yellow } # the rungs up its side
   - { shape: box, from: [170.9, 25, 88], to: [173.9, 26, 92], material: safety_yellow }
   - { shape: box, from: [168.73, 32, 88], to: [171.73, 33, 92], material: safety_yellow }

@@ -7,7 +7,7 @@ sight: blocked
 shelters: true
 parts: # its nose points east, and the doors of its box are at its west end
   - { shape: box, from: [4, 5, 9], to: [112, 9, 36], material: dark_steel } # the chassis
-  - { shape: box, from: [2, 9, 3], to: [86, 47, 42], material: car_paint_white } # the box, 3 metres high
+  - { shape: box, from: [2, 9, 3], to: [86, 46, 42], material: car_paint_white } # the box, 3 metres high
   - { shape: box, from: [1.6, 9, 2.6], to: [86.4, 11, 42.4], material: steel } # its frame
   - { shape: box, from: [1.6, 45.4, 2.6], to: [86.4, 47.4, 42.4], material: steel }
   - { shape: box, from: [10, 24, 2.7], to: [78, 32, 42.3], material: car_paint_blue } # the stripe along its sides

@@ -347,19 +347,21 @@ export const nuclearPlant: PlaceMapPlan = {
     map.put('switchgear', 80, 39)
     map.put('workbench', 88, 46, 2)
 
-    // The switchyard behind its own fence.
+    // The switchyard behind its own fence. The lines leave it over the two fences in the south.
     map.run('fence', [92, 57], [76, 57], [76, 74])
     map.gate([76, 64], [76, 67], 'security_gate')
     map.gate([83, 57], [85, 57], 'security_gate')
-    map.put('pylon', 78, 59)
-    map.put('pylon', 88, 59)
+    map.put('power_transformer/grey', 78, 58, 2)
+    map.put('power_transformer/grey', 85, 58, 2)
     for (const u of [79, 82, 85, 88]) {
-      map.put('busbar_post', u, 63)
-      map.put('busbar_post', u, 68)
+      map.put('busbar_post', u, 62)
+      map.put('busbar_post', u, 67)
     }
     map.row('circuit_breaker', 79, 65, 4, [3, 0])
-    map.put('power_transformer/grey', 78, 70)
-    map.put('power_transformer/grey', 85, 70)
+    for (const v of [71, 77]) {
+      map.put('pylon', 78, v)
+      map.put('pylon', 88, v)
+    }
 
     // The casks of spent fuel behind theirs.
     map.run('fence', [28, 6], [28, 28], [19, 28])
@@ -398,7 +400,7 @@ export const nuclearPlant: PlaceMapPlan = {
     map.put('explosive_charge', 58, 42)
     map.put('explosive_charge', 77, 15)
     map.put('explosive_charge', 77, 30)
-    map.put('explosive_charge', 82, 71)
+    map.put('explosive_charge', 82, 59)
     map.put('explosive_charge', 60, 29)
 
     // The plant's own things in the open.
@@ -411,7 +413,9 @@ export const nuclearPlant: PlaceMapPlan = {
     map.scatter([0, 0, 15, 20], ['oak_tree', 'tree', 'birch_tree', 'bush', 'bush'], 0.13)
     map.scatter([0, 57, 15, 23], ['oak_tree', 'tree', 'birch_tree', 'bush', 'bush'], 0.13)
     map.scatter([15, 0, 85, 3], ['tree', 'bush', 'bush'], 0.1)
-    map.scatter([15, 77, 85, 3], ['tree', 'bush', 'bush'], 0.1)
+    map.scatter([15, 77, 60, 3], ['tree', 'bush', 'bush'], 0.1)
+    map.scatter([75, 77, 18, 3], ['bush'], 0.1)
+    map.scatter([93, 77, 7, 3], ['tree', 'bush', 'bush'], 0.1)
     map.scatter([96, 3, 4, 47], ['tree', 'bush', 'bush'], 0.12)
     map.scatter([96, 55, 4, 22], ['tree', 'bush', 'bush'], 0.12)
 
@@ -423,7 +427,7 @@ export const nuclearPlant: PlaceMapPlan = {
       [38, 36, 5, 2],
       [60, 44, 5, 2],
       [42, 65, 8, 1],
-      [79, 66, 8, 1],
+      [79, 64, 8, 1],
       [75, 31, 2, 4],
       [44, 53, 5, 2],
       [62, 63, 5, 2],

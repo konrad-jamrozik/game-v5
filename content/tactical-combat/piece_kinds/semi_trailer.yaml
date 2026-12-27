@@ -6,7 +6,7 @@ size: [10, 3]
 sight: blocked
 shelters: true
 parts: # a box trailer that stands on its legs; its doors are at its west end, and its wheels under them
-  - { shape: box, from: [2, 15, 3.4], to: [148, 55, 41.6], material: white_panel } # the box, 3.7 metres high
+  - { shape: box, from: [2, 15, 3.4], to: [148, 54, 41.6], material: white_panel } # the box, 3.7 metres high
   - { shape: box, from: [1.4, 15, 3], to: [148.6, 17.4, 42], material: steel } # its frame
   - { shape: box, from: [1.4, 53.4, 3], to: [148.6, 55.6, 42], material: steel }
   - { shape: box, from: [1.4, 15, 3], to: [4, 55, 42], material: steel }

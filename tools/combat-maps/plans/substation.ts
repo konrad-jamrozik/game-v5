@@ -1,7 +1,7 @@
 /**
- * An electrical substation in the fields: three transformers in bays between fire walls, rows of circuit breakers under
- * the busbars, from which the power lines go south, and a switch house, all inside a fence. The Enemies lay charges at
- * the transformers and hold the switch house; the Agents come along the road from the west.
+ * An electrical substation in the fields: the power lines come in from the north, over rows of circuit breakers under the
+ * busbars, to three transformers in bays between fire walls, and beside them stands a switch house, all inside a fence.
+ * The Enemies lay charges at the transformers and hold the switch house; the Agents come along the road from the west.
  */
 import { SOUTH, WEST } from '../canvas.ts'
 import { lined, placed } from '../rooms.ts'
@@ -22,10 +22,10 @@ export const substation: PlaceMapPlan = {
     // The drive from the road to the forecourt of the switch house, and the paths between the rows.
     map.pave([10, 15, 7, 12], 'asphalt')
     map.paint([5, 14, 12, 1], 'concrete_ground')
-    map.paint([17, 9, 17, 1], 'concrete_ground')
-    map.paint([17, 18, 17, 1], 'concrete_ground')
-    map.paint([17, 9, 1, 10], 'concrete_ground')
-    map.paint([33, 9, 1, 10], 'concrete_ground')
+    map.paint([17, 8, 17, 1], 'concrete_ground')
+    map.paint([17, 17, 17, 1], 'concrete_ground')
+    map.paint([17, 8, 1, 10], 'concrete_ground')
+    map.paint([33, 8, 1, 10], 'concrete_ground')
 
     map.building({
       walls: 'tan_brick',
@@ -67,30 +67,30 @@ export const substation: PlaceMapPlan = {
 
     // The transformers in their bays, and in front of each its breakers under the busbars.
     for (const [k, u] of [19, 24, 29].entries()) {
-      map.put(k === 1 ? 'power_transformer/grey' : 'power_transformer', u, 5)
-      map.put('fire_wall', u - 1, 4, 1)
-      for (const v of [10, 15, 20]) {
+      map.put(k === 1 ? 'power_transformer/grey' : 'power_transformer', u, 19, 2)
+      map.put('fire_wall', u - 1, 19, 1)
+      for (const v of [6, 11, 16]) {
         map.put('busbar_post', u + 2, v)
       }
-      map.put('circuit_breaker', u, 12)
+      map.put('circuit_breaker', u, 14)
       map.put('circuit_breaker', u + 2, 13)
-      map.put('circuit_breaker', u, 17)
-      map.put('utility_cabinet', u + 3, 16)
+      map.put('circuit_breaker', u, 9)
+      map.put('utility_cabinet', u + 3, 10)
     }
-    map.put('fire_wall', 33, 4, 1)
-    map.put('explosive_charge', 21, 8)
-    map.put('explosive_charge', 27, 8)
-    map.put('explosive_charge', 30, 8)
+    map.put('fire_wall', 33, 19, 1)
+    map.put('explosive_charge', 21, 18)
+    map.put('explosive_charge', 27, 18)
+    map.put('explosive_charge', 30, 18)
     map.put('explosive_charge', 28, 13)
-    // The lines go south over the road.
-    map.put('pylon', 20, 25)
-    map.put('pylon', 30, 25)
+    // The lines come in over the fence, above ground that is kept free of trees.
+    map.put('pylon', 20, 1)
+    map.put('pylon', 30, 1)
 
     map.ring('security_fence', [5, 3, 30, 21])
     map.gate([11, 24], [16, 24], 'security_gate')
     map.gate([5, 14], [5, 16], 'security_gate')
     map.gate([26, 3], [28, 3])
-    map.gate([35, 19], [35, 20], 'security_gate')
+    map.gate([35, 8], [35, 9], 'security_gate')
 
     map.put('lorry/red', 13, 15, 1)
     map.put('van', 10, 18, 3)
@@ -99,12 +99,12 @@ export const substation: PlaceMapPlan = {
     map.put('cable_spool', 7, 21)
     map.put('crate_stack', 6, 20)
     map.put('pallets', 9, 22)
-    map.put('container', 23, 21)
-    map.put('crate_stack', 18, 22)
-    map.put('barrels', 32, 22)
-    map.put('barrels', 33, 22)
+    map.put('container', 28, 4)
+    map.put('crate_stack', 18, 4)
+    map.put('barrels', 34, 12)
+    map.put('barrels', 34, 13)
     map.put('floodlight_tower', 6, 4)
-    map.put('floodlight_tower', 33, 21)
+    map.put('floodlight_tower', 34, 4)
     map.put('bin', 12, 14, 0)
     map.put('signpost', 9, 25)
     map.put('lamp_post', 17, 25)
@@ -129,11 +129,12 @@ export const substation: PlaceMapPlan = {
     map.row('hedge', 4, 22, 4, [0, 1])
     map.put('sedan/coal', 1, 28, 0)
     map.scatter([0, 0, 5, 26], ['bush', 'tree', 'bramble', 'bush'], 0.14)
-    map.scatter([5, 0, 30, 3], ['bush', 'bramble', 'tree', 'tree_stump'], 0.14)
+    map.scatter([5, 0, 13, 3], ['bush', 'bramble', 'tree', 'tree_stump'], 0.14)
+    map.scatter([18, 0, 17, 3], ['bush', 'bramble', 'tree_stump'], 0.14)
     map.scatter([35, 0, 5, 26], ['bush', 'tree', 'rock', 'fallen_log'], 0.14)
     map.scatter([17, 24, 23, 3], ['bush', 'rock'], 0.08)
 
     map.agents([0, 24, 5, 8])
-    map.enemies([18, 8, 3, 1], [23, 8, 3, 1], [28, 8, 2, 1], [25, 14, 3, 1], [8, 11, 4, 1])
+    map.enemies([18, 18, 3, 1], [23, 18, 3, 1], [28, 18, 2, 1], [25, 12, 3, 1], [8, 11, 4, 1])
   },
 }

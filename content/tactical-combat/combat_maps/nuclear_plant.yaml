@@ -272,9 +272,9 @@ starting_areas:
   - '....................................................................................................'
   - '....................................................................................................'
   - '...............................................................EEEE.................................'
-  - '..............................................................EEEEE.................................'
+  - '..............................................................EEEEE............EEEEEEEE.............'
   - '..........................................EEEEEEEE..................................................'
-  - '...............................................................................EEEEEEEE.............'
+  - '....................................................................................................'
   - '....................................................................................................'
   - '....................................................................................................'
   - '....................................................................................................'
@@ -386,22 +386,24 @@ objects:
   - { kind: pipeline_end, x: 86, y: 44 }
   - { kind: switchgear, x: 80, y: 39 }
   - { kind: workbench, x: 88, y: 46, turns: 2 }
-  - { kind: pylon, x: 78, y: 59 }
-  - { kind: pylon, x: 88, y: 59 }
-  - { kind: busbar_post, x: 79, y: 63 }
-  - { kind: busbar_post, x: 79, y: 68 }
-  - { kind: busbar_post, x: 82, y: 63 }
-  - { kind: busbar_post, x: 82, y: 68 }
-  - { kind: busbar_post, x: 85, y: 63 }
-  - { kind: busbar_post, x: 85, y: 68 }
-  - { kind: busbar_post, x: 88, y: 63 }
-  - { kind: busbar_post, x: 88, y: 68 }
+  - { kind: power_transformer, x: 78, y: 58, turns: 2, variant: grey }
+  - { kind: power_transformer, x: 85, y: 58, turns: 2, variant: grey }
+  - { kind: busbar_post, x: 79, y: 62 }
+  - { kind: busbar_post, x: 79, y: 67 }
+  - { kind: busbar_post, x: 82, y: 62 }
+  - { kind: busbar_post, x: 82, y: 67 }
+  - { kind: busbar_post, x: 85, y: 62 }
+  - { kind: busbar_post, x: 85, y: 67 }
+  - { kind: busbar_post, x: 88, y: 62 }
+  - { kind: busbar_post, x: 88, y: 67 }
   - { kind: circuit_breaker, x: 79, y: 65 }
   - { kind: circuit_breaker, x: 82, y: 65 }
   - { kind: circuit_breaker, x: 85, y: 65 }
   - { kind: circuit_breaker, x: 88, y: 65 }
-  - { kind: power_transformer, x: 78, y: 70, variant: grey }
-  - { kind: power_transformer, x: 85, y: 70, variant: grey }
+  - { kind: pylon, x: 78, y: 71 }
+  - { kind: pylon, x: 88, y: 71 }
+  - { kind: pylon, x: 78, y: 77 }
+  - { kind: pylon, x: 88, y: 77 }
   - { kind: storage_cask, x: 21, y: 8 }
   - { kind: storage_cask, x: 21, y: 12 }
   - { kind: storage_cask, x: 21, y: 16 }
@@ -422,7 +424,7 @@ objects:
   - { kind: explosive_charge, x: 58, y: 42 }
   - { kind: explosive_charge, x: 77, y: 15 }
   - { kind: explosive_charge, x: 77, y: 30 }
-  - { kind: explosive_charge, x: 82, y: 71 }
+  - { kind: explosive_charge, x: 82, y: 59 }
   - { kind: explosive_charge, x: 60, y: 29 }
   - { kind: guard_booth, x: 20, y: 47 }
   - { kind: billboard, x: 1, y: 56 }
@@ -606,66 +608,60 @@ objects:
   - { kind: bush, x: 79, y: 2, turns: 3 }
   - { kind: bush, x: 46, y: 2, turns: 1 }
   - { kind: tree, x: 92, y: 0, turns: 1 }
-  - { kind: bush, x: 41, y: 78, turns: 3 }
-  - { kind: tree, x: 70, y: 78, turns: 2 }
-  - { kind: bush, x: 39, y: 78 }
-  - { kind: bush, x: 96, y: 77, turns: 2 }
-  - { kind: tree, x: 98, y: 78, turns: 1 }
-  - { kind: bush, x: 63, y: 77, turns: 2 }
-  - { kind: bush, x: 90, y: 78, turns: 2 }
-  - { kind: tree, x: 85, y: 79, turns: 3 }
-  - { kind: bush, x: 59, y: 78, turns: 2 }
-  - { kind: bush, x: 98, y: 77, turns: 3 }
-  - { kind: tree, x: 54, y: 78, turns: 3 }
-  - { kind: bush, x: 15, y: 78, turns: 3 }
-  - { kind: bush, x: 80, y: 77, turns: 1 }
-  - { kind: bush, x: 37, y: 78, turns: 1 }
-  - { kind: bush, x: 47, y: 77 }
-  - { kind: bush, x: 23, y: 78, turns: 1 }
-  - { kind: bush, x: 65, y: 78, turns: 1 }
-  - { kind: bush, x: 15, y: 79, turns: 1 }
-  - { kind: bush, x: 90, y: 77, turns: 1 }
-  - { kind: bush, x: 94, y: 78, turns: 2 }
-  - { kind: bush, x: 75, y: 77, turns: 3 }
-  - { kind: bush, x: 64, y: 77, turns: 1 }
-  - { kind: bush, x: 21, y: 79, turns: 1 }
-  - { kind: bush, x: 50, y: 79, turns: 1 }
-  - { kind: tree, x: 57, y: 77, turns: 2 }
-  - { kind: tree, x: 18, y: 77, turns: 2 }
-  - { kind: bush, x: 43, y: 79, turns: 1 }
-  - { kind: bush, x: 51, y: 77 }
-  - { kind: bush, x: 67, y: 77 }
-  - { kind: bush, x: 29, y: 79 }
-  - { kind: tree, x: 32, y: 79 }
-  - { kind: tree, x: 30, y: 77, turns: 3 }
-  - { kind: tree, x: 46, y: 78, turns: 3 }
-  - { kind: bush, x: 98, y: 39, turns: 1 }
-  - { kind: bush, x: 99, y: 32, turns: 2 }
-  - { kind: bush, x: 97, y: 29, turns: 2 }
-  - { kind: bush, x: 96, y: 49, turns: 3 }
-  - { kind: tree, x: 96, y: 17, turns: 2 }
-  - { kind: bush, x: 97, y: 19, turns: 1 }
-  - { kind: bush, x: 99, y: 46, turns: 1 }
-  - { kind: bush, x: 97, y: 25 }
-  - { kind: tree, x: 98, y: 12, turns: 3 }
-  - { kind: bush, x: 97, y: 3, turns: 1 }
-  - { kind: tree, x: 99, y: 38, turns: 3 }
-  - { kind: bush, x: 96, y: 35 }
+  - { kind: bush, x: 42, y: 78 }
+  - { kind: bush, x: 27, y: 78, turns: 3 }
+  - { kind: tree, x: 24, y: 78, turns: 1 }
+  - { kind: bush, x: 36, y: 79 }
+  - { kind: tree, x: 32, y: 77, turns: 3 }
+  - { kind: bush, x: 72, y: 78, turns: 1 }
+  - { kind: bush, x: 43, y: 77, turns: 3 }
+  - { kind: tree, x: 23, y: 79, turns: 2 }
+  - { kind: bush, x: 52, y: 77 }
+  - { kind: bush, x: 50, y: 78, turns: 2 }
+  - { kind: tree, x: 67, y: 78, turns: 1 }
+  - { kind: bush, x: 16, y: 77, turns: 2 }
+  - { kind: bush, x: 49, y: 78, turns: 2 }
+  - { kind: tree, x: 19, y: 77, turns: 3 }
+  - { kind: bush, x: 43, y: 78, turns: 2 }
+  - { kind: tree, x: 68, y: 78, turns: 3 }
+  - { kind: bush, x: 25, y: 78, turns: 3 }
+  - { kind: bush, x: 60, y: 78, turns: 1 }
+  - { kind: bush, x: 40, y: 79, turns: 1 }
+  - { kind: bush, x: 71, y: 79 }
+  - { kind: bush, x: 27, y: 77, turns: 1 }
+  - { kind: bush, x: 83, y: 79, turns: 2 }
+  - { kind: bush, x: 81, y: 77, turns: 1 }
+  - { kind: bush, x: 98, y: 78 }
+  - { kind: bush, x: 93, y: 79 }
+  - { kind: tree, x: 93, y: 77 }
+  - { kind: tree, x: 96, y: 78, turns: 3 }
+  - { kind: tree, x: 94, y: 77, turns: 3 }
+  - { kind: bush, x: 96, y: 8, turns: 1 }
+  - { kind: bush, x: 99, y: 6, turns: 2 }
+  - { kind: bush, x: 96, y: 9, turns: 2 }
+  - { kind: bush, x: 99, y: 44, turns: 3 }
+  - { kind: tree, x: 98, y: 23, turns: 2 }
+  - { kind: bush, x: 97, y: 8, turns: 1 }
+  - { kind: bush, x: 96, y: 37, turns: 1 }
+  - { kind: bush, x: 97, y: 29 }
+  - { kind: tree, x: 98, y: 20, turns: 3 }
   - { kind: bush, x: 97, y: 4, turns: 1 }
-  - { kind: bush, x: 98, y: 37, turns: 1 }
-  - { kind: bush, x: 98, y: 49, turns: 3 }
-  - { kind: bush, x: 96, y: 6, turns: 2 }
-  - { kind: tree, x: 96, y: 22, turns: 1 }
-  - { kind: tree, x: 99, y: 68, turns: 1 }
-  - { kind: bush, x: 99, y: 72, turns: 1 }
-  - { kind: bush, x: 97, y: 56, turns: 2 }
-  - { kind: bush, x: 99, y: 64, turns: 3 }
+  - { kind: tree, x: 96, y: 48, turns: 3 }
+  - { kind: bush, x: 97, y: 21 }
+  - { kind: bush, x: 96, y: 25, turns: 1 }
+  - { kind: bush, x: 99, y: 45, turns: 1 }
+  - { kind: bush, x: 96, y: 11, turns: 3 }
+  - { kind: bush, x: 98, y: 31, turns: 2 }
+  - { kind: bush, x: 99, y: 75, turns: 2 }
+  - { kind: tree, x: 98, y: 67, turns: 1 }
+  - { kind: bush, x: 97, y: 56, turns: 1 }
+  - { kind: bush, x: 99, y: 60, turns: 2 }
+  - { kind: bush, x: 96, y: 70, turns: 3 }
   - { kind: bush, x: 99, y: 55, turns: 2 }
-  - { kind: bush, x: 99, y: 69, turns: 1 }
-  - { kind: bush, x: 96, y: 68 }
-  - { kind: bush, x: 96, y: 76 }
-  - { kind: bush, x: 99, y: 65, turns: 1 }
-  - { kind: bush, x: 97, y: 74, turns: 1 }
+  - { kind: bush, x: 97, y: 65, turns: 1 }
+  - { kind: bush, x: 98, y: 71 }
+  - { kind: bush, x: 96, y: 58 }
+  - { kind: bush, x: 99, y: 61, turns: 1 }
 ground_materials:
   A: grass
   B: gravel

@@ -6,8 +6,8 @@ size: [5, 5]
 sight: blocked
 shelters: true
 parts: # the head of a reactor in its shield; for a hall of High walls
-  - { shape: box, from: [0, 0, 0], to: [75, 8, 75], material: concrete } # the shield
-  - { shape: box, from: [0, 7, 0], to: [75, 9, 75], material: safety_yellow }
+  - { shape: box, from: [0, 0, 0], to: [75, 7.4, 75], material: concrete } # the shield
+  - { shape: box, from: [0, 7, 0], to: [75, 8.4, 75], material: safety_yellow }
   - { shape: box, from: [2.4, 7.4, 2.4], to: [72.6, 9.2, 72.6], material: steel }
   - { shape: cylinder, axis: y, from: [7, 8, 7], to: [68, 15, 68], material: dark_steel } # the ring of bolts
   - { shape: cylinder, axis: y, from: [62.8, 14, 35.8], to: [66.2, 19, 39.2], material: chrome }
