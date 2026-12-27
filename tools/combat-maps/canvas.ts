@@ -379,10 +379,10 @@ export class Canvas {
     this.objects.push({ kind, x, y, turns, variant })
     return true
   }
-  /** The number of open Tiles that the first open Tile does not reach. */
-  cutOff(): number {
-    const open = this.filled.reduce((sum, value) => sum + (value === 0 ? 1 : 0), 0)
-    return open - this.reach(this.filled.indexOf(0), new Set())
+  /** The open Tiles that the first open Tile does not reach. */
+  cutOff(): number[] {
+    this.reach(this.filled.indexOf(0), new Set())
+    return [...this.filled.keys()].filter((index) => this.filled[index] === 0 && this.mark[index] !== this.stamp)
   }
 }
 

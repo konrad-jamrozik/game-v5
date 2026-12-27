@@ -10,7 +10,7 @@ parts: # a slender white trunk under a narrow, tall crown that reaches over the 
   - { shape: ellipsoid, from: [6, 44, -8], to: [22, 68, 9], material: crop_leaves }
   - { shape: ellipsoid, from: [5, 36, 8], to: [21, 56, 23], material: crop_leaves }
   - { shape: ellipsoid, from: [-6, 54, -6], to: [11, 78, 10], material: crop_leaves }
-  - { shape: ellipsoid, from: [2, 68, 2], to: [15, 92, 15], material: crop_leaves }
+  - { shape: ellipsoid, from: [1.4, 68, 1.4], to: [15.6, 92, 15.6], material: crop_leaves } # the top, a little wider than the Tile, so that it hides with the rest of the crown
   - { shape: cylinder, axis: y, from: [5.5, 0, 5.5], to: [9.5, 70, 9.5], taper: [0.5, 0.5], material: birch_bark }
   - { shape: box, from: [6, 4, 6], to: [7, 5, 9], material: bark } # the dark marks of its bark
   - { shape: box, from: [8, 9, 6], to: [9, 10, 8], material: bark }

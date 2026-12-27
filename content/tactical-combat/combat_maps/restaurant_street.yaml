@@ -248,6 +248,13 @@ objects:
   - { kind: washing_machine, x: 6, y: 25, turns: 3 }
   - { kind: steel_table, x: 9, y: 29, turns: 2 }
   - { kind: bench, x: 9, y: 27, turns: 2 }
+  - { kind: bookshelf, x: 20, y: 31, turns: 2 }
+  - { kind: bookshelf, x: 18, y: 31, turns: 2 }
+  - { kind: bookshelf, x: 16, y: 31, turns: 2 }
+  - { kind: bookshelf, x: 14, y: 31, turns: 2 }
+  - { kind: bookshelf, x: 21, y: 28, turns: 1 }
+  - { kind: bookshelf, x: 21, y: 26, turns: 1 }
+  - { kind: bookshelf, x: 21, y: 24, turns: 1 }
   - { kind: bookshelf, x: 17, y: 28 }
   - { kind: bookshelf, x: 17, y: 29, turns: 2 }
   - { kind: bookshelf, x: 14, y: 28 }

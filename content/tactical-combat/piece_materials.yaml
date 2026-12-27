@@ -1740,3 +1740,21 @@ stops_shots: false
 color: '#a9cbd2'
 pattern: window
 breaks_as: glass
+---
+id: ice
+type: PieceMaterial
+name: Ice
+covers: ground
+stops_shots: false
+color: '#a9cbdc'
+pattern: plaster
+breaks_as: glass
+---
+id: fallen_leaves
+type: PieceMaterial
+name: Fallen leaves
+covers: ground
+stops_shots: false
+color: '#8f6a38'
+pattern: leaves
+breaks_as: soft

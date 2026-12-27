@@ -367,6 +367,7 @@ objects:
   - { kind: control_console, x: 43, y: 21 }
   - { kind: control_console, x: 45, y: 21 }
   - { kind: desk, x: 48, y: 21, turns: 1 }
+  - { kind: weapon_rack, x: 48, y: 25, turns: 1 }
   - { kind: ammo_crates, x: 36, y: 59, turns: 1 }
   - { kind: dead_tree, x: 6, y: 47, turns: 1 }
   - { kind: birch_tree, x: 7, y: 6, turns: 3 }

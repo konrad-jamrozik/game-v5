@@ -465,6 +465,7 @@ objects:
   - { kind: police_barrier, x: 19, y: 8 }
   - { kind: police_barrier, x: 22, y: 3, turns: 1 }
   - { kind: shelf, x: 45, y: 15, turns: 3 }
+  - { kind: lockers, x: 45, y: 12, turns: 3 }
   - { kind: crate_stack, x: 55, y: 7 }
   - { kind: deposit_boxes, x: 33, y: 15, turns: 2 }
   - { kind: bench, x: 32, y: 7 }
@@ -479,6 +480,7 @@ objects:
   - { kind: photocopier, x: 28, y: 7 }
   - { kind: potted_plant, x: 29, y: 7 }
   - { kind: desk, x: 27, y: 27 }
+  - { kind: filing_cabinets, x: 30, y: 23, turns: 1 }
   - { kind: potted_plant, x: 24, y: 28, turns: 3 }
   - { kind: armchair, x: 28, y: 25 }
   - { kind: screen_wall, x: 49, y: 16 }
@@ -495,9 +497,9 @@ objects:
   - { kind: mannequin, x: 13, y: 13, turns: 1, variant: green }
   - { kind: checkout, x: 4, y: 17, turns: 3 }
   - { kind: shelf, x: 0, y: 18, turns: 3 }
-  - { kind: shelf, x: 0, y: 16, turns: 3 }
-  - { kind: crate_stack, x: 0, y: 15, turns: 3 }
-  - { kind: crate_stack, x: 3, y: 18, turns: 2 }
+  - { kind: shelf, x: 0, y: 17, turns: 3 }
+  - { kind: crate_stack, x: 0, y: 16, turns: 3 }
+  - { kind: crate_stack, x: 1, y: 18, turns: 2 }
   - { kind: bookshelf, x: 4, y: 11, turns: 3 }
   - { kind: bookshelf, x: 5, y: 12, turns: 2 }
   - { kind: bookshelf, x: 7, y: 12, turns: 2 }
@@ -516,6 +518,8 @@ objects:
   - { kind: desk, x: 2, y: 20, turns: 3 }
   - { kind: photocopier, x: 0, y: 21, turns: 3 }
   - { kind: potted_plant, x: 0, y: 20, turns: 3 }
+  - { kind: filing_cabinets, x: 2, y: 28, turns: 2 }
+  - { kind: filing_cabinets, x: 5, y: 28, turns: 2 }
   - { kind: flower_stall, x: 6, y: 51, turns: 3 }
   - { kind: flower_stall, x: 8, y: 51, turns: 3 }
   - { kind: flower_stall, x: 7, y: 50, turns: 3 }
@@ -528,9 +532,9 @@ objects:
   - { kind: potted_plant, x: 11, y: 49 }
   - { kind: potted_plant, x: 12, y: 53, turns: 2 }
   - { kind: shelf, x: 0, y: 53, turns: 3 }
-  - { kind: shelf, x: 0, y: 51, turns: 3 }
-  - { kind: crate_stack, x: 0, y: 49, turns: 3 }
-  - { kind: crate_stack, x: 3, y: 53, turns: 2 }
+  - { kind: shelf, x: 0, y: 52, turns: 3 }
+  - { kind: crate_stack, x: 0, y: 51, turns: 3 }
+  - { kind: crate_stack, x: 2, y: 53, turns: 2 }
   - { kind: barber_chair, x: 5, y: 47, turns: 2 }
   - { kind: barber_chair, x: 7, y: 47, turns: 2 }
   - { kind: barber_chair, x: 9, y: 47, turns: 2 }
@@ -564,8 +568,8 @@ objects:
   - { kind: steel_table, x: 6, y: 40, turns: 3 }
   - { kind: bench, x: 8, y: 40, turns: 3 }
   - { kind: crate_stack, x: 0, y: 42, turns: 3 }
+  - { kind: shelf, x: 0, y: 41, turns: 3 }
   - { kind: shelf, x: 0, y: 40, turns: 3 }
-  - { kind: shelf, x: 0, y: 38, turns: 3 }
   - { kind: kitchen_counter, x: 2, y: 38 }
   - { kind: fridge, x: 75, y: 8, turns: 1 }
   - { kind: fridge, x: 75, y: 9, turns: 1 }
@@ -585,19 +589,22 @@ objects:
   - { kind: checkout, x: 67, y: 9, turns: 1 }
   - { kind: checkout, x: 67, y: 12, turns: 1, variant: red }
   - { kind: shelf, x: 79, y: 8, turns: 1 }
-  - { kind: shelf, x: 79, y: 10, turns: 1 }
-  - { kind: crate_stack, x: 79, y: 12, turns: 1 }
-  - { kind: crate_stack, x: 76, y: 8 }
+  - { kind: shelf, x: 79, y: 9, turns: 1 }
+  - { kind: crate_stack, x: 79, y: 10, turns: 1 }
+  - { kind: crate_stack, x: 77, y: 8 }
   - { kind: bookshelf, x: 75, y: 18, turns: 1 }
   - { kind: bookshelf, x: 75, y: 20, turns: 1 }
-  - { kind: bookshelf, x: 70, y: 18 }
+  - { kind: bookshelf, x: 73, y: 18 }
+  - { kind: bookshelf, x: 71, y: 18 }
+  - { kind: bookshelf, x: 69, y: 18 }
+  - { kind: bookshelf, x: 67, y: 18 }
   - { kind: bookshelf, x: 72, y: 21, turns: 3 }
   - { kind: bookshelf, x: 73, y: 21, turns: 1 }
   - { kind: checkout, x: 67, y: 19, turns: 1 }
   - { kind: shelf, x: 79, y: 18, turns: 1 }
-  - { kind: shelf, x: 79, y: 20, turns: 1 }
-  - { kind: crate_stack, x: 79, y: 21, turns: 1 }
-  - { kind: crate_stack, x: 76, y: 18 }
+  - { kind: shelf, x: 79, y: 19, turns: 1 }
+  - { kind: crate_stack, x: 79, y: 20, turns: 1 }
+  - { kind: crate_stack, x: 78, y: 18 }
   - { kind: barber_chair, x: 74, y: 25 }
   - { kind: barber_chair, x: 72, y: 25 }
   - { kind: barber_chair, x: 70, y: 25 }
@@ -621,9 +628,9 @@ objects:
   - { kind: restaurant_table, x: 67, y: 42, turns: 1, variant: red }
   - { kind: restaurant_table, x: 67, y: 45, turns: 1, variant: red }
   - { kind: shelf, x: 79, y: 38, turns: 1 }
-  - { kind: shelf, x: 79, y: 40, turns: 1 }
-  - { kind: crate_stack, x: 79, y: 42, turns: 1 }
-  - { kind: crate_stack, x: 76, y: 38 }
+  - { kind: shelf, x: 79, y: 39, turns: 1 }
+  - { kind: crate_stack, x: 79, y: 40, turns: 1 }
+  - { kind: crate_stack, x: 77, y: 38 }
   - { kind: clothes_rack, x: 73, y: 48, turns: 1 }
   - { kind: clothes_rack, x: 73, y: 51, turns: 1 }
   - { kind: clothes_rack, x: 71, y: 48, turns: 1 }

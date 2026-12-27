@@ -4,64 +4,62 @@ name: Snowy pine
 stands_on: tiles
 sight: blocked
 shelters: false
-parts: # three tiers of needles, each with snow on it, which stop no shot, and the trunk, which does
-  - { shape: cylinder, axis: y, from: [-12, 12, -12], to: [27, 42, 27], taper: [0.42, 0.42], material: pine_needles }
+parts: # three tiers of needles with frost and clumps of snow on them, which stop no shot, and the trunk, which does
+  - { shape: cylinder, axis: y, from: [-12, 12, -12], to: [27, 42, 27], taper: [0.41, 0.41], material: pine_needles }
   - {
       shape: cylinder,
       axis: y,
-      from: [-8.75, 22.2, -8.75],
-      to: [23.75, 42.6, 23.75],
-      taper: [0.57, 0.57],
+      from: [-6.37, 28, -6.37],
+      to: [21.37, 42.4, 21.37],
+      taper: [0.6, 0.6],
       material: snowy_needles,
     }
+  - { shape: ellipsoid, from: [16.1, 16.45, 6.43], to: [26.9, 21.42, 17.23], material: snow_cover }
+  - { shape: ellipsoid, from: [4.97, 20.93, 14.72], to: [15.77, 25.9, 25.52], material: snow_cover }
+  - { shape: ellipsoid, from: [-8.65, 16.45, 12.06], to: [2.15, 21.42, 22.86], material: snow_cover }
+  - { shape: ellipsoid, from: [-10.26, 20.93, -1.72], to: [0.54, 25.9, 9.08], material: snow_cover }
+  - { shape: ellipsoid, from: [-1.15, 16.45, -12.19], to: [9.65, 21.42, -1.39], material: snow_cover }
+  - { shape: ellipsoid, from: [11.59, 20.93, -6.69], to: [22.39, 25.9, 4.11], material: snow_cover }
   - {
       shape: cylinder,
       axis: y,
-      from: [-5.08, 33, -5.08],
-      to: [20.08, 43.4, 20.08],
-      taper: [0.73, 0.73],
-      material: snow_cover,
-    }
-  - { shape: cylinder, axis: y, from: [-8, 34, -8], to: [23, 62, 23], taper: [0.38, 0.38], material: pine_needles }
-  - {
-      shape: cylinder,
-      axis: y,
-      from: [-5.33, 43.52, -5.33],
-      to: [20.33, 62.6, 20.33],
-      taper: [0.54, 0.54],
-      material: snowy_needles,
-    }
-  - {
-      shape: cylinder,
-      axis: y,
-      from: [-2.27, 53.6, -2.27],
-      to: [17.27, 63.4, 17.27],
-      taper: [0.71, 0.71],
-      material: snow_cover,
-    }
-  - {
-      shape: cylinder,
-      axis: y,
-      from: [-3.5, 54, -3.5],
-      to: [18.5, 85, 18.5],
-      taper: [0.06, 0.06],
+      from: [-8.3, 33, -8.3],
+      to: [23.3, 63, 23.3],
+      taper: [0.35, 0.35],
       material: pine_needles,
     }
   - {
       shape: cylinder,
       axis: y,
-      from: [-0.58, 64.54, -0.58],
-      to: [15.58, 85.6, 15.58],
-      taper: [0.21, 0.21],
+      from: [-4.04, 47, -4.04],
+      to: [19.04, 63.4, 19.04],
+      taper: [0.52, 0.52],
       material: snowy_needles,
+    }
+  - { shape: ellipsoid, from: [10.03, 36.86, 11.93], to: [19.63, 41.28, 21.53], material: snow_cover }
+  - { shape: ellipsoid, from: [-3.08, 40.78, 11.41], to: [6.52, 45.2, 21.01], material: snow_cover }
+  - { shape: ellipsoid, from: [-8.65, 36.86, -0.46], to: [0.95, 41.28, 9.14], material: snow_cover }
+  - { shape: ellipsoid, from: [2.26, 40.78, -7.74], to: [11.86, 45.2, 1.86], material: snow_cover }
+  - { shape: ellipsoid, from: [13.74, 36.86, -1.41], to: [23.34, 41.28, 8.19], material: snow_cover }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [-3.9, 54, -3.9],
+      to: [18.9, 86, 18.9],
+      taper: [0.07, 0.07],
+      material: pine_needles,
     }
   - {
       shape: cylinder,
       axis: y,
-      from: [2.74, 75.7, 2.74],
-      to: [12.26, 86.4, 12.26],
-      taper: [0.35, 0.35],
-      material: snow_cover,
+      from: [-1.42, 63, -1.42],
+      to: [16.42, 86.4, 16.42],
+      taper: [0.13, 0.13],
+      material: snowy_needles,
     }
+  - { shape: ellipsoid, from: [11.52, 56.02, 4.97], to: [19.92, 59.88, 13.37], material: snow_cover }
+  - { shape: ellipsoid, from: [1.8, 58.54, 10.7], to: [10.2, 62.4, 19.1], material: snow_cover }
+  - { shape: ellipsoid, from: [-4.92, 56.02, 1.63], to: [3.48, 59.88, 10.03], material: snow_cover }
+  - { shape: ellipsoid, from: [4.8, 58.54, -4.1], to: [13.2, 62.4, 4.3], material: snow_cover }
   - { shape: cylinder, axis: y, from: [5.5, 0, 5.5], to: [9.5, 34, 9.5], taper: [0.6, 0.6], material: bark }
   - { shape: cylinder, axis: y, from: [-1, 0, -1], to: [16, 2.6, 16], taper: [0.5, 0.5], material: snow_cover } # the snow around its foot

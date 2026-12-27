@@ -10,11 +10,16 @@ import { desertAirstrip } from './desert-airstrip.ts'
 import { forestOutpost } from './forest-outpost.ts'
 import { logisticsHub } from './logistics-hub.ts'
 import { medicalDepot } from './medical-depot.ts'
+import { missileBase } from './missile-base.ts'
 import { motel } from './motel.ts'
+import { nuclearPlant } from './nuclear-plant.ts'
+import { prison } from './prison.ts'
+import { researchCampus } from './research-campus.ts'
 import { restaurantStreet } from './restaurant-street.ts'
 import { stoneFort } from './stone-fort.ts'
 import { substation } from './substation.ts'
 import { suburbanHouse } from './suburban-house.ts'
+import { temple } from './temple.ts'
 import { waterworks } from './waterworks.ts'
 
 export interface PlaceMapPlan extends Sides {
@@ -44,4 +49,9 @@ export const PLACES: readonly PlaceMapPlan[] = [
   waterworks,
   bankSquare,
   stoneFort,
+  nuclearPlant,
+  missileBase,
+  temple,
+  prison,
+  researchCampus,
 ]

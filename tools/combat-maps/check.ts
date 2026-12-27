@@ -118,6 +118,9 @@ function buildingProblems(canvas: Canvas): string[] {
  * Each line: where only one Edge piece ends in a corner of the Tiles, a gate, a carriageway, or the rim is beside it;
  * and beside each Door, Doorway, and gate the line goes on at both ends.
  */
+/** Lines that stand in the open and never in a building. */
+const FOR_THE_OPEN = /fence|hedge|rampart|barbed_wire/
+
 function lineProblems(canvas: Canvas): string[] {
   const problems: string[] = []
   const { kinds } = canvas
@@ -143,9 +146,17 @@ function lineProblems(canvas: Canvas): string[] {
     }
   }
   const isDoor = (kind: string) => !kinds.blocks(kind) && /door|gate|arch/.test(kind)
-  for (const [x, y] of tilesOf(canvas)) {
+  let through = 0
+  for (const [x, y, index] of tilesOf(canvas)) {
     for (const side of [NORTH, WEST] as const) {
       const piece = canvas.edge(x, y, side)
+      if (piece !== null && FOR_THE_OPEN.test(piece.kind) && canvas.building[index] !== 0) {
+        const [a, b] = canvas.beside(x, y, side)
+        if (canvas.has(a, b) && canvas.building[canvas.at(a, b)] === canvas.building[index]) {
+          problems.push(...(through === 0 ? [`The ${piece.kind} runs through a building at ${x}, ${y}`] : []))
+          through += 1
+        }
+      }
       if (piece === null || !isDoor(piece.kind)) {
         continue
       }
@@ -368,6 +379,7 @@ function objectProblems(canvas: Canvas): string[] {
 
 export function problemsOf(canvas: Canvas, roads: readonly Road[]): string[] {
   const cutOff = canvas.cutOff()
+  const [first = 0] = cutOff
   return [
     ...canvas.problems,
     ...roadProblems(canvas, roads),
@@ -376,6 +388,8 @@ export function problemsOf(canvas: Canvas, roads: readonly Road[]): string[] {
     ...wayProblems(canvas),
     ...alleyProblems(canvas),
     ...objectProblems(canvas),
-    ...(cutOff > 0 ? [`${cutOff} open Tiles are cut off`] : []),
+    ...(cutOff.length > 0
+      ? [`${cutOff.length} open Tiles are cut off, e.g. ${first % canvas.width}, ${Math.floor(first / canvas.width)}`]
+      : []),
   ]
 }

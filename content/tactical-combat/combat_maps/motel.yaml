@@ -163,7 +163,8 @@ objects:
   - { kind: toilet, x: 19, y: 2 }
   - { kind: washbasin, x: 20, y: 2 }
   - { kind: shelf, x: 31, y: 2, turns: 1 }
-  - { kind: shelf, x: 31, y: 5, turns: 1 }
+  - { kind: shelf, x: 31, y: 3, turns: 1 }
+  - { kind: steel_table, x: 31, y: 4, turns: 1 }
   - { kind: washing_machine, x: 30, y: 5, turns: 2 }
   - { kind: washing_machine, x: 29, y: 5, turns: 2 }
   - { kind: washing_machine, x: 28, y: 5, turns: 2 }

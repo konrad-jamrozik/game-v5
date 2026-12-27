@@ -223,7 +223,7 @@ objects:
   - { kind: stove, x: 16, y: 16, turns: 3, variant: black }
   - { kind: kitchen_counter, x: 16, y: 17, turns: 3 }
   - { kind: washbasin, x: 24, y: 16, turns: 1 }
-  - { kind: shower, x: 24, y: 18, turns: 1 }
+  - { kind: shower, x: 24, y: 17, turns: 1 }
   - { kind: toilet, x: 24, y: 22, turns: 2 }
   - { kind: toilet, x: 22, y: 22, turns: 2 }
   - { kind: server_rack, x: 30, y: 7 }
@@ -236,6 +236,8 @@ objects:
   - { kind: arms_crate, x: 45, y: 23, turns: 1 }
   - { kind: arms_crate, x: 42, y: 20, turns: 1 }
   - { kind: crate_shelving, x: 42, y: 23, turns: 1, variant: grey }
+  - { kind: weapon_rack, x: 47, y: 18, turns: 1 }
+  - { kind: weapon_rack, x: 47, y: 21, turns: 1 }
   - { kind: tree_stump, x: 11, y: 7, turns: 1 }
   - { kind: birch_tree, x: 6, y: 2, turns: 1 }
   - { kind: bramble, x: 1, y: 26, turns: 3 }

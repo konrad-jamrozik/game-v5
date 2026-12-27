@@ -118,6 +118,9 @@ export function pieceNamed(name: string): EdgeName {
   return { kind, variant }
 }
 
+/** Walls whose windows are over the heads of people, so that lockers and shelves stand under them. */
+const HIGH_WINDOWS: ReadonlySet<string> = new Set(['wall_with_high_window', 'high_wall_with_windows'])
+
 /** Where the windows of a stretch of outer Wall go: every other Edge, the same from both ends, and none at an end. */
 function windowPlaces(length: number): number[] {
   const half = Math.ceil(length / 2)
@@ -412,12 +415,12 @@ export class Draft {
     const [bu, bv] = this.along(side, from + w0 - 1, off + d0 - 1)
     return this.fit(name, Math.min(au, bu), Math.min(av, bv), side)
   }
-  /** Whether a window is on some Edge of a side, from one place along it up to another. */
+  /** Whether a window that a person looks out of is on some Edge of a side, from one place along it up to another. */
   private hasWindow(side: Side, from: number, count: number): boolean {
     return Array.from({ length: count }, (_, k) => {
       const [u, v] = this.along(side, from + k)
       const piece = this.canvas.edge(...this.frame.tile(u, v), this.frame.side(side))
-      return piece !== null && /window|shopfront|glass|bars/.test(piece.kind)
+      return piece !== null && /window|shopfront|glass|bars/.test(piece.kind) && !HIGH_WINDOWS.has(piece.kind)
     }).some(Boolean)
   }
   /**

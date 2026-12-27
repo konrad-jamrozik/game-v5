@@ -58,3 +58,4 @@ parts: # its nose points east; its cab stops a shot up to its roof, and its carg
 variants:
   - { id: desert, name: Desert, materials: { military_green: military_tan, tarpaulin: canvas } }
   - { id: camouflage, name: Camouflage, materials: { military_green: camouflage, tarpaulin: camouflage_net } }
+  - { id: white, name: White, materials: { military_green: car_paint_white, tarpaulin: linen } }

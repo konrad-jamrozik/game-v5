@@ -39,3 +39,4 @@ parts: # its gun points east
 variants:
   - { id: tan, name: Tan, materials: { military_green: military_tan } }
   - { id: camouflage, name: Camouflage, materials: { military_green: camouflage } }
+  - { id: white, name: White, materials: { military_green: car_paint_white } }

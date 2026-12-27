@@ -38,3 +38,4 @@ variants:
   - { id: tan, name: Tan, materials: { tarpaulin: canvas } }
   - { id: camouflage, name: Camouflage, materials: { tarpaulin: camouflage_net } }
   - { id: desert, name: Desert camouflage, materials: { tarpaulin: camouflage_net_tan } }
+  - { id: white, name: White, materials: { tarpaulin: linen } }

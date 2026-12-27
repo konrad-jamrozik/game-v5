@@ -345,9 +345,12 @@ objects:
   - { kind: shower, x: 46, y: 39 }
   - { kind: toilet, x: 42, y: 39 }
   - { kind: washbasin, x: 43, y: 39 }
+  - { kind: lockers, x: 46, y: 40, turns: 1 }
   - { kind: chemical_drums, x: 50, y: 38 }
   - { kind: chemical_drums, x: 54, y: 38 }
-  - { kind: shelf, x: 50, y: 41, turns: 2 }
+  - { kind: gas_cylinders, x: 50, y: 41, turns: 2 }
+  - { kind: gas_cylinders, x: 52, y: 41, turns: 2 }
+  - { kind: shelf, x: 54, y: 41, turns: 2 }
   - { kind: crate_stack, x: 34, y: 57, turns: 2 }
   - { kind: cable_spool, x: 35, y: 56, turns: 2 }
   - { kind: shelf, x: 34, y: 49, turns: 3 }

@@ -186,9 +186,9 @@ objects:
   - { kind: hedge, x: 4, y: 25 }
   - { kind: sedan, x: 1, y: 28, variant: coal }
   - { kind: server_rack, x: 16, y: 13, turns: 2 }
-  - { kind: server_rack, x: 13, y: 13, turns: 2 }
+  - { kind: server_rack, x: 14, y: 13, turns: 2 }
+  - { kind: shelf, x: 13, y: 13, turns: 3 }
   - { kind: shelf, x: 13, y: 11, turns: 3 }
-  - { kind: shelf, x: 13, y: 10, turns: 3 }
   - { kind: bramble, x: 3, y: 17, turns: 2 }
   - { kind: tree, x: 1, y: 15 }
   - { kind: bush, x: 3, y: 0, turns: 2 }

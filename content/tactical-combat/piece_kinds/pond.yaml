@@ -1,0 +1,41 @@
+id: pond
+type: PieceKind
+name: Pond
+stands_on: tiles
+size: [8, 6]
+sight: open
+shelters: false
+parts: # an uneven basin with a rim of stones, reeds, and lilies
+  - { shape: cylinder, axis: y, from: [4, 0, 8], to: [84, 1.6, 82], material: granite } # the rim
+  - { shape: cylinder, axis: y, from: [38, 0, 3], to: [117, 1.6, 66], material: granite }
+  - { shape: cylinder, axis: y, from: [30, 0, 28], to: [106, 1.6, 88], material: granite }
+  - { shape: cylinder, axis: y, from: [7.4, 0, 11.4], to: [80.6, 1.9, 78.6], material: water } # the water, over the rims within it
+  - { shape: cylinder, axis: y, from: [41.4, 0, 6.4], to: [113.6, 1.9, 62.6], material: water }
+  - { shape: cylinder, axis: y, from: [33.4, 0, 31.4], to: [102.6, 1.9, 84.6], material: water }
+  - { shape: ellipsoid, from: [1, 0, 26], to: [11, 6, 34], material: granite } # stones at the rim
+  - { shape: ellipsoid, from: [8, 0, 61.2], to: [20, 7, 70.8], material: granite }
+  - { shape: ellipsoid, from: [102.6, 0, 15.68], to: [113.4, 6, 24.32], material: granite }
+  - { shape: ellipsoid, from: [92, 0, 69.2], to: [104, 8, 78.8], material: granite }
+  - { shape: ellipsoid, from: [39.6, 0, 3.48], to: [48.4, 5, 10.52], material: granite }
+  - { shape: cylinder, axis: y, from: [31.4, 0, 19.4], to: [32.6, 18, 20.6], material: green_stalks } # reeds
+  - { shape: cylinder, axis: y, from: [31, 14, 19], to: [33, 19, 21], material: seed_heads }
+  - { shape: cylinder, axis: y, from: [35.4, 0, 23.4], to: [36.6, 17, 24.6], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [35, 13, 23], to: [37, 18, 25], material: seed_heads }
+  - { shape: cylinder, axis: y, from: [39.4, 0, 17.4], to: [40.6, 16, 18.6], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [39, 12, 17], to: [41, 17, 19], material: seed_heads }
+  - { shape: cylinder, axis: y, from: [83.4, 0, 77.4], to: [84.6, 20, 78.6], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [83, 16, 77], to: [85, 21, 79], material: seed_heads }
+  - { shape: cylinder, axis: y, from: [87.4, 0, 73.4], to: [88.6, 19, 74.6], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [87, 15, 73], to: [89, 20, 75], material: seed_heads }
+  - { shape: cylinder, axis: y, from: [90.4, 0, 78.4], to: [91.6, 17, 79.6], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [90, 13, 78], to: [92, 18, 80], material: seed_heads }
+  - { shape: cylinder, axis: y, from: [109.4, 0, 37.4], to: [110.6, 16, 38.6], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [109, 12, 37], to: [111, 17, 39], material: seed_heads }
+  - { shape: cylinder, axis: y, from: [105.4, 0, 42.4], to: [106.6, 17, 43.6], material: green_stalks }
+  - { shape: cylinder, axis: y, from: [105, 13, 42], to: [107, 18, 44], material: seed_heads }
+  - { shape: cylinder, axis: y, from: [50.6, 1.9, 36.6], to: [57.4, 2.3, 43.4], material: leaves } # lilies
+  - { shape: cylinder, axis: y, from: [56.6, 1.9, 43.6], to: [63.4, 2.3, 50.4], material: leaves }
+  - { shape: cylinder, axis: y, from: [70.6, 1.9, 26.6], to: [77.4, 2.3, 33.4], material: leaves }
+  - { shape: cylinder, axis: y, from: [44.6, 1.9, 58.6], to: [51.4, 2.3, 65.4], material: leaves }
+  - { shape: ellipsoid, from: [52.6, 2, 38.6], to: [55.4, 4.4, 41.4], material: blossoms }
+  - { shape: ellipsoid, from: [72.6, 2, 28.6], to: [75.4, 4.4, 31.4], material: blossoms }
