@@ -1,0 +1,21 @@
+id: radome
+type: PieceKind
+name: Radar dome
+stands_on: tiles
+size: [4, 4]
+sight: blocked
+shelters: true
+parts: # a radar in a white ball
+  - { shape: box, from: [0, 0, 0], to: [60, 5, 60], material: concrete } # the slab
+  - { shape: cylinder, axis: y, from: [7, 5, 7], to: [53, 24, 53], material: white_panel } # the drum
+  - { shape: cylinder, axis: y, from: [6, 22, 6], to: [54, 25, 54], material: dark_steel }
+  - { shape: ellipsoid, from: [2, 16, 2], to: [58, 72, 58], material: enamel } # the ball
+  - { shape: cylinder, axis: y, from: [2.2, 43, 2.2], to: [57.8, 44, 57.8], material: white_panel } # its seams
+  - { shape: cylinder, axis: y, from: [5.6, 56, 5.6], to: [54.4, 57, 54.4], material: white_panel }
+  - { shape: cylinder, axis: y, from: [5.6, 31, 5.6], to: [54.4, 32, 54.4], material: white_panel }
+  - { shape: box, from: [25, 5, 51], to: [35, 21, 53.6], material: dark_steel } # its door
+  - { shape: box, from: [2, 5, 2], to: [10, 13, 10], material: white_panel } # the coolers at its corners
+  - { shape: box, from: [50, 5, 2], to: [58, 13, 10], material: white_panel }
+  - { shape: box, from: [2, 5, 50], to: [10, 13, 58], material: white_panel }
+  - { shape: box, from: [50, 5, 50], to: [58, 13, 58], material: white_panel }
+  - { shape: cylinder, axis: y, from: [29, 71, 29], to: [31, 75, 31], material: signal_red }

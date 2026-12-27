@@ -1,0 +1,20 @@
+id: pipeline
+type: PieceKind
+name: Pipeline
+stands_on: tiles
+size: [4, 1]
+sight: open
+shelters: true
+parts: # it runs from west to east, and goes on in the next one
+  - { shape: box, from: [8, 0, 1.6], to: [14, 7.6, 13.4], taper: [0.8, 1], material: concrete } # the saddles
+  - { shape: box, from: [46, 0, 1.6], to: [52, 7.6, 13.4], taper: [0.8, 1], material: concrete }
+  - { shape: cylinder, axis: l, from: [0, 5, 1.5], to: [60, 17, 13.5], material: steel_blue } # the pipe
+  - { shape: cylinder, axis: l, from: [0, 4, 0.5], to: [1.6, 18, 14.5], material: dark_steel } # the flanges
+  - { shape: cylinder, axis: l, from: [28.8, 4, 0.5], to: [31.2, 18, 14.5], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [58.4, 4, 0.5], to: [60, 18, 14.5], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [10, 4.6, 1.1], to: [12, 17.4, 13.9], material: steel }
+  - { shape: cylinder, axis: l, from: [48, 4.6, 1.1], to: [50, 17.4, 13.9], material: steel }
+variants:
+  - { id: green, name: Green, materials: { steel_blue: tractor_green } }
+  - { id: yellow, name: Yellow, materials: { steel_blue: safety_yellow } }
+  - { id: steel, name: Steel, materials: { steel_blue: steel } }

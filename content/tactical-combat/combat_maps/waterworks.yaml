@@ -1,0 +1,547 @@
+id: waterworks
+type: CombatMap
+name: 'Waterworks'
+width: 80
+height: 64
+edge_pieces:
+  A: { kind: fence }
+  B: { kind: high_wall }
+  C: { kind: high_wall_with_windows }
+  D: { kind: high_door }
+  E: { kind: security_gate }
+  F: { kind: high_roller_door }
+  G: { kind: wall, variant: white_plaster }
+  H: { kind: wall_with_large_window, variant: white_plaster }
+  I: { kind: wall, variant: concrete }
+  J: { kind: wall_with_high_window, variant: concrete }
+  K: { kind: roller_door, variant: concrete }
+  L: { kind: door, variant: white_plaster }
+  M: { kind: door, variant: concrete }
+  N: { kind: doorway, variant: white_plaster }
+  O: { kind: glass_door }
+  P: { kind: wall_with_high_window, variant: white_plaster }
+  Q: { kind: wall, variant: tan_brick }
+  R: { kind: wall_with_window, variant: tan_brick }
+  S: { kind: roller_door, variant: tan_brick }
+  T: { kind: door, variant: tan_brick }
+  U: { kind: boom_barrier }
+north_edges:
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '...AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA..........'
+  - '................................................................................'
+  - '.......................................................AAAAAAAAAAAA.............'
+  - '................................BCBCBCBCBCCBCBDBCBCB............................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '.......................................................AAAAAEEAAAAA.............'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................BCDCBCBCFFFFCBCBCBCB............................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................GGGGGGGGGGHGGHG...IJIJKKKJIJI...................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................GLGGGGGLGGGLGGG.................................'
+  - '..................................................IIIMIIIIIII...................'
+  - '................................GGLGGGGNNGGGGLG.................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '..................................................IJIJIJIJIJI...................'
+  - '................................GHGGHGGOOGGPGPG.................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '..................................QRSSSQSSSQQRQRQ...............................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '............................................QQQQQ...............................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '..................................QRQRQQRTRQQRQRQ...............................'
+  - '................................................................................'
+  - '...AAAAAAAAAAAAAAAAAAAAAAAEEEEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.AAAAAAAAA..........'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+west_edges:
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '...A..................................................................A..........'
+  - '...A..................................................................A..........'
+  - '...A...................................................A...........A..A..........'
+  - '...A............................B...................B..A...........A..A..........'
+  - '...A............................C...................C..A...........A..A..........'
+  - '...A............................B...................B..E...........A..A..........'
+  - '...A............................C...................C..E...........A..A..........'
+  - '...A............................B...................B..A...........A..A..........'
+  - '...A............................C...................C..A...........A..A..........'
+  - '...A............................D...................B..A...........A..A..........'
+  - '...A............................B...................B..A...........A..A..........'
+  - '...A............................C...................C.................A..........'
+  - '...A............................B...................D.................A..........'
+  - '...A............................C...................C.................A..........'
+  - '...A............................B...................B.................A..........'
+  - '...A............................C...................C.................A..........'
+  - '...A............................B...................B.................A..........'
+  - '...A..................................................................A..........'
+  - '...A..................................................................A..........'
+  - '...A..................................................................A..........'
+  - '...A..................................................................A..........'
+  - '...A..................................................................U..........'
+  - '...A..................................................................U..........'
+  - '......................................................................U..........'
+  - '......................................................................U..........'
+  - '...A..................................................................A..........'
+  - '...A..................................................................A..........'
+  - '...A............................G........G.....G..I..........I........A..........'
+  - '...A............................G........G.....H..J..........J........A..........'
+  - '...A............................G........G.....G..I..........I........A..........'
+  - '...A............................G........G.....G..M..........J........A..........'
+  - '...A............................G........G.....H..I..........I........A..........'
+  - '...A............................G........G.....G..J..........J........A..........'
+  - '...A............................L..............G..I..........I........A..........'
+  - '...A............................G..............L..I..........I........A..........'
+  - '...A............................G.....G...G....G..J..........M........A..........'
+  - '...A............................H.....G...G....P..M..........J........A..........'
+  - '...A............................H.....G...G....P..I..........I........A..........'
+  - '...A............................G.....G...G....G......................A..........'
+  - '...A..................................................................A..........'
+  - '...A..................................................................E..........'
+  - '...A..................................................................A..........'
+  - '...A..................................................................A..........'
+  - '...A..................................................................A..........'
+  - '...A..................................................................A..........'
+  - '...A..............................Q.........Q....Q....................A..........'
+  - '...A..............................R.........T....R....................A..........'
+  - '...A..............................Q.........Q....R....................A..........'
+  - '...A..............................R.........Q....Q....................A..........'
+  - '...A..............................Q.........Q....Q....................A..........'
+  - '...A..............................R.........Q....R....................A..........'
+  - '...A..............................Q.........T....T....................A..........'
+  - '...A..............................R.........Q....R....................A..........'
+  - '...A..............................Q.........Q....Q....................A..........'
+  - '...A..................................................................A..........'
+  - '...A..................................................................A..........'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+starting_areas:
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '............................................EEEE................................'
+  - '............................................EEEE................................'
+  - '..........................................................EEEE..................'
+  - '..........................................................EEEE..................'
+  - '................................................................................'
+  - '.............EEE................................................................'
+  - '.............EEE................................................................'
+  - '....................................EEEE........................................'
+  - '....................................EEEE........................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '......................EE........................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '.....................................................EEE........................'
+  - '...................................EEEEE.............EEE........................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '............EE..................................................................'
+  - '............EE..................................................................'
+  - '............EE..................................................................'
+  - '................................................................................'
+  - '................................................................................'
+  - '......................................................................AAAAAAAAAA'
+  - '...................................EEE................................AAAAAAAAAA'
+  - '...................................EEE................................AAAAAAAAAA'
+  - '......................................................................AAAAAAAAAA'
+  - '......................................................................AAAAAAAAAA'
+  - '......................................................................AAAAAAAAAA'
+  - '......................................................................AAAAAAAAAA'
+  - '......................................................................AAAAAAAAAA'
+  - '......................................................................AAAAAAAAAA'
+  - '......................................................................AAAAAAAAAA'
+  - '......................................................................AAAAAAAAAA'
+objects:
+  - { kind: settling_tank, x: 5, y: 6 }
+  - { kind: settling_tank, x: 16, y: 6, turns: 1 }
+  - { kind: settling_tank, x: 5, y: 17, turns: 3 }
+  - { kind: settling_tank, x: 16, y: 17, turns: 2 }
+  - { kind: filter_bed, x: 5, y: 31 }
+  - { kind: filter_bed, x: 14, y: 31 }
+  - { kind: filter_bed, x: 5, y: 38 }
+  - { kind: filter_bed, x: 14, y: 38 }
+  - { kind: filter_bed, x: 5, y: 45 }
+  - { kind: filter_bed, x: 14, y: 45 }
+  - { kind: filter_bed, x: 5, y: 52 }
+  - { kind: filter_bed, x: 14, y: 52 }
+  - { kind: switchgear, x: 34, y: 7 }
+  - { kind: switchgear, x: 36, y: 7 }
+  - { kind: switchgear, x: 38, y: 7 }
+  - { kind: switchgear, x: 40, y: 7 }
+  - { kind: switchgear, x: 42, y: 7 }
+  - { kind: control_console, x: 49, y: 8 }
+  - { kind: pump, x: 34, y: 11 }
+  - { kind: pump, x: 38, y: 11 }
+  - { kind: pump, x: 42, y: 11 }
+  - { kind: pump, x: 46, y: 11 }
+  - { kind: pipeline_end, x: 33, y: 14, turns: 2 }
+  - { kind: pipeline, x: 34, y: 14 }
+  - { kind: pipeline, x: 38, y: 14 }
+  - { kind: pipeline, x: 42, y: 14 }
+  - { kind: pipeline_valve, x: 46, y: 14 }
+  - { kind: pipeline_valve, x: 47, y: 14 }
+  - { kind: pipeline_end, x: 48, y: 14 }
+  - { kind: workbench, x: 36, y: 20, turns: 2 }
+  - { kind: crate_stack, x: 38, y: 19 }
+  - { kind: barrels, x: 47, y: 19 }
+  - { kind: barrels, x: 48, y: 19 }
+  - { kind: steel_table, x: 45, y: 17 }
+  - { kind: chemical_drums, x: 51, y: 36, variant: blue }
+  - { kind: chemical_drums, x: 53, y: 36, variant: blue }
+  - { kind: bioreactor, x: 58, y: 35 }
+  - { kind: bioreactor, x: 56, y: 35 }
+  - { kind: pipeline, x: 51, y: 33 }
+  - { kind: pipeline_valve, x: 55, y: 33 }
+  - { kind: pump, x: 58, y: 32, turns: 1, variant: green }
+  - { kind: power_transformer, x: 57, y: 8 }
+  - { kind: power_transformer, x: 62, y: 8, variant: grey }
+  - { kind: switchgear, x: 57, y: 13 }
+  - { kind: switchgear, x: 64, y: 13 }
+  - { kind: circuit_breaker, x: 58, y: 7 }
+  - { kind: storage_tank, x: 55, y: 18 }
+  - { kind: storage_tank, x: 60, y: 18 }
+  - { kind: pipeline_end, x: 58, y: 19, turns: 2 }
+  - { kind: pipeline_end, x: 59, y: 19 }
+  - { kind: water_tower, x: 65, y: 19 }
+  - { kind: van, x: 40, y: 51, turns: 3, variant: green }
+  - { kind: pipe_rack, x: 52, y: 50 }
+  - { kind: pipe_rack, x: 52, y: 53 }
+  - { kind: pipe_rack, x: 58, y: 50 }
+  - { kind: cable_spool, x: 58, y: 53 }
+  - { kind: cable_spool, x: 61, y: 54 }
+  - { kind: skip_container, x: 53, y: 57 }
+  - { kind: pallets, x: 57, y: 56 }
+  - { kind: crate_stack, x: 63, y: 50 }
+  - { kind: crate_stack, x: 63, y: 51 }
+  - { kind: pipeline_end, x: 13, y: 27, turns: 2 }
+  - { kind: pipeline, x: 14, y: 27 }
+  - { kind: pipeline, x: 18, y: 27 }
+  - { kind: pipeline_valve, x: 22, y: 27 }
+  - { kind: pipeline_end, x: 23, y: 27 }
+  - { kind: pipeline_end, x: 23, y: 33, turns: 3 }
+  - { kind: pipeline, x: 23, y: 34, turns: 1 }
+  - { kind: pipeline_end, x: 23, y: 38, turns: 1 }
+  - { kind: guard_booth, x: 68, y: 22 }
+  - { kind: hatchback, x: 50, y: 45, variant: white }
+  - { kind: van, x: 33, y: 25 }
+  - { kind: technical, x: 58, y: 26, turns: 2, variant: coal }
+  - { kind: lorry, x: 26, y: 33, turns: 1, variant: coal }
+  - { kind: van, x: 41, y: 22, turns: 1, variant: coal }
+  - { kind: explosive_charge, x: 13, y: 11 }
+  - { kind: explosive_charge, x: 14, y: 20 }
+  - { kind: explosive_charge, x: 36, y: 12 }
+  - { kind: explosive_charge, x: 44, y: 12 }
+  - { kind: explosive_charge, x: 57, y: 34 }
+  - { kind: explosive_charge, x: 61, y: 9 }
+  - { kind: explosive_charge, x: 11, y: 47 }
+  - { kind: hedge, x: 69, y: 47 }
+  - { kind: hedge, x: 69, y: 48 }
+  - { kind: hedge, x: 69, y: 49 }
+  - { kind: hedge, x: 69, y: 50 }
+  - { kind: hedge, x: 69, y: 51 }
+  - { kind: hedge, x: 69, y: 52 }
+  - { kind: hedge, x: 69, y: 53 }
+  - { kind: hedge, x: 69, y: 54 }
+  - { kind: hedge, x: 69, y: 55 }
+  - { kind: hedge, x: 69, y: 56 }
+  - { kind: hedge, x: 69, y: 57 }
+  - { kind: hedge, x: 69, y: 58 }
+  - { kind: bench, x: 44, y: 43 }
+  - { kind: flagpole, x: 37, y: 43 }
+  - { kind: lamp_post, x: 30, y: 30 }
+  - { kind: lamp_post, x: 30, y: 42 }
+  - { kind: lamp_post, x: 48, y: 43 }
+  - { kind: floodlight_tower, x: 25, y: 5 }
+  - { kind: floodlight_tower, x: 53, y: 24 }
+  - { kind: floodlight_tower, x: 23, y: 57 }
+  - { kind: sedan, x: 74, y: 12, turns: 1, variant: silver }
+  - { kind: van, x: 74, y: 40, turns: 1, variant: navy }
+  - { kind: screen_wall, x: 33, y: 31 }
+  - { kind: screen_wall, x: 37, y: 31 }
+  - { kind: control_console, x: 33, y: 33 }
+  - { kind: control_console, x: 36, y: 33 }
+  - { kind: control_console, x: 39, y: 33 }
+  - { kind: filing_cabinets, x: 32, y: 34, turns: 3 }
+  - { kind: desk, x: 43, y: 32, turns: 2 }
+  - { kind: bookshelf, x: 43, y: 31 }
+  - { kind: filing_cabinets, x: 41, y: 33, turns: 3 }
+  - { kind: potted_plant, x: 46, y: 31, turns: 1 }
+  - { kind: armchair, x: 43, y: 34, turns: 2 }
+  - { kind: lab_bench, x: 32, y: 42, turns: 2 }
+  - { kind: lab_bench, x: 35, y: 42, turns: 2 }
+  - { kind: specimen_fridge, x: 32, y: 40, turns: 3 }
+  - { kind: bench, x: 38, y: 40, turns: 3 }
+  - { kind: potted_plant, x: 41, y: 39, turns: 1 }
+  - { kind: shower, x: 46, y: 39 }
+  - { kind: toilet, x: 42, y: 39 }
+  - { kind: washbasin, x: 43, y: 39 }
+  - { kind: chemical_drums, x: 50, y: 38 }
+  - { kind: chemical_drums, x: 54, y: 38 }
+  - { kind: shelf, x: 50, y: 41, turns: 2 }
+  - { kind: crate_stack, x: 34, y: 57, turns: 2 }
+  - { kind: cable_spool, x: 35, y: 56, turns: 2 }
+  - { kind: shelf, x: 34, y: 49, turns: 3 }
+  - { kind: shelf, x: 34, y: 51, turns: 3 }
+  - { kind: tire_stack, x: 34, y: 52, turns: 3 }
+  - { kind: desk, x: 44, y: 49 }
+  - { kind: kitchen_counter, x: 47, y: 57, turns: 2 }
+  - { kind: fridge, x: 46, y: 57, turns: 2 }
+  - { kind: sofa, x: 44, y: 53, turns: 3 }
+  - { kind: bush, x: 50, y: 3 }
+  - { kind: oak_tree, x: 14, y: 0, turns: 3 }
+  - { kind: small_tree, x: 16, y: 3, turns: 1 }
+  - { kind: birch_tree, x: 9, y: 3, turns: 3 }
+  - { kind: bush, x: 55, y: 0, turns: 2 }
+  - { kind: bush, x: 18, y: 3 }
+  - { kind: bush, x: 46, y: 3, turns: 1 }
+  - { kind: birch_tree, x: 43, y: 2 }
+  - { kind: small_tree, x: 10, y: 1, turns: 1 }
+  - { kind: bush, x: 62, y: 2, turns: 2 }
+  - { kind: oak_tree, x: 25, y: 2, turns: 2 }
+  - { kind: tree, x: 2, y: 3, turns: 3 }
+  - { kind: small_tree, x: 3, y: 1, turns: 1 }
+  - { kind: birch_tree, x: 12, y: 0 }
+  - { kind: bush, x: 37, y: 1, turns: 2 }
+  - { kind: tree, x: 1, y: 2 }
+  - { kind: small_tree, x: 29, y: 0, turns: 1 }
+  - { kind: birch_tree, x: 13, y: 3, turns: 1 }
+  - { kind: oak_tree, x: 18, y: 0, turns: 1 }
+  - { kind: birch_tree, x: 54, y: 3, turns: 1 }
+  - { kind: bush, x: 52, y: 3, turns: 3 }
+  - { kind: bush, x: 63, y: 0, turns: 1 }
+  - { kind: bush, x: 29, y: 3, turns: 1 }
+  - { kind: bush, x: 60, y: 2 }
+  - { kind: small_tree, x: 62, y: 1 }
+  - { kind: birch_tree, x: 13, y: 0, turns: 1 }
+  - { kind: tree, x: 21, y: 1, turns: 1 }
+  - { kind: tree, x: 51, y: 3, turns: 2 }
+  - { kind: small_tree, x: 27, y: 0 }
+  - { kind: tree, x: 28, y: 0, turns: 2 }
+  - { kind: bush, x: 34, y: 1 }
+  - { kind: oak_tree, x: 2, y: 32, turns: 3 }
+  - { kind: birch_tree, x: 2, y: 36, turns: 3 }
+  - { kind: birch_tree, x: 1, y: 10, turns: 3 }
+  - { kind: birch_tree, x: 2, y: 7 }
+  - { kind: small_tree, x: 1, y: 40, turns: 3 }
+  - { kind: birch_tree, x: 0, y: 17, turns: 1 }
+  - { kind: bush, x: 0, y: 22 }
+  - { kind: birch_tree, x: 2, y: 5 }
+  - { kind: bush, x: 1, y: 9, turns: 3 }
+  - { kind: small_tree, x: 2, y: 21, turns: 1 }
+  - { kind: bush, x: 1, y: 39, turns: 1 }
+  - { kind: bush, x: 2, y: 22, turns: 2 }
+  - { kind: small_tree, x: 0, y: 34, turns: 2 }
+  - { kind: oak_tree, x: 1, y: 5, turns: 2 }
+  - { kind: birch_tree, x: 0, y: 24, turns: 1 }
+  - { kind: oak_tree, x: 2, y: 4, turns: 3 }
+  - { kind: birch_tree, x: 2, y: 15, turns: 1 }
+  - { kind: bush, x: 8, y: 60, turns: 1 }
+  - { kind: bush, x: 18, y: 61, turns: 2 }
+  - { kind: small_tree, x: 13, y: 63, turns: 1 }
+  - { kind: tree, x: 10, y: 63, turns: 2 }
+  - { kind: bush, x: 22, y: 61, turns: 3 }
+  - { kind: bush, x: 24, y: 60, turns: 2 }
+  - { kind: small_tree, x: 21, y: 60, turns: 1 }
+  - { kind: birch_tree, x: 11, y: 62 }
+  - { kind: bush, x: 6, y: 61, turns: 1 }
+  - { kind: oak_tree, x: 3, y: 61, turns: 2 }
+  - { kind: tree, x: 17, y: 63, turns: 2 }
+  - { kind: bush, x: 22, y: 60, turns: 3 }
+  - { kind: oak_tree, x: 31, y: 63, turns: 2 }
+  - { kind: birch_tree, x: 37, y: 62, turns: 1 }
+  - { kind: bush, x: 34, y: 63, turns: 1 }
+  - { kind: bush, x: 31, y: 62, turns: 1 }
+  - { kind: tree, x: 60, y: 63, turns: 2 }
+  - { kind: bush, x: 37, y: 61, turns: 2 }
+  - { kind: bush, x: 34, y: 60 }
+  - { kind: oak_tree, x: 61, y: 60 }
+  - { kind: small_tree, x: 38, y: 63 }
+  - { kind: small_tree, x: 54, y: 62, turns: 2 }
+  - { kind: small_tree, x: 58, y: 60 }
+  - { kind: tree, x: 45, y: 62, turns: 2 }
+  - { kind: small_tree, x: 43, y: 60, turns: 2 }
+  - { kind: birch_tree, x: 57, y: 61, turns: 3 }
+  - { kind: small_tree, x: 40, y: 63, turns: 3 }
+  - { kind: small_tree, x: 55, y: 60, turns: 2 }
+  - { kind: small_tree, x: 22, y: 33, turns: 3 }
+  - { kind: bush, x: 23, y: 32, turns: 2 }
+  - { kind: small_tree, x: 24, y: 34, turns: 2 }
+  - { kind: bush, x: 79, y: 29, turns: 1 }
+  - { kind: small_tree, x: 79, y: 50, turns: 2 }
+  - { kind: bush, x: 78, y: 50, turns: 2 }
+  - { kind: bush, x: 79, y: 5, turns: 1 }
+  - { kind: tree, x: 78, y: 2, turns: 1 }
+  - { kind: bush, x: 79, y: 46 }
+  - { kind: bush, x: 79, y: 51, turns: 3 }
+  - { kind: bush, x: 79, y: 36 }
+  - { kind: small_tree, x: 79, y: 44 }
+  - { kind: small_tree, x: 78, y: 27, turns: 2 }
+  - { kind: tree, x: 78, y: 31, turns: 3 }
+  - { kind: bush, x: 79, y: 28, turns: 3 }
+  - { kind: tree, x: 78, y: 7 }
+  - { kind: tree, x: 79, y: 10 }
+  - { kind: tree, x: 78, y: 10, turns: 3 }
+  - { kind: bush, x: 79, y: 35, turns: 1 }
+  - { kind: bush, x: 78, y: 36, turns: 3 }
+  - { kind: tree, x: 79, y: 40, turns: 3 }
+  - { kind: small_tree, x: 79, y: 7, turns: 3 }
+  - { kind: small_tree, x: 79, y: 21, turns: 2 }
+  - { kind: bush, x: 66, y: 56, turns: 3 }
+  - { kind: small_tree, x: 68, y: 56 }
+  - { kind: bush, x: 67, y: 57, turns: 2 }
+  - { kind: small_tree, x: 66, y: 49, turns: 1 }
+  - { kind: small_tree, x: 52, y: 59 }
+  - { kind: bush, x: 53, y: 59, turns: 1 }
+  - { kind: bush, x: 66, y: 59 }
+ground_materials:
+  A: grass
+  B: paving
+  C: asphalt
+  D: asphalt_line_ns
+  E: gravel
+  F: floor_tiles
+  G: concrete_ground
+  H: blue_carpet
+  I: grey_carpet
+  J: sealed_concrete
+  K: white_vinyl
+ground:
+  - 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBCCCCCAA'
+  - 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBCCDCCAA'
+  - 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBCCDCCAA'
+  - 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBCCCCCAA'
+  - 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEEAAAAABBBBBBBBBBBBBBBBBBBBBBAEEEEEEEEEEEEEEAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCABBBBBBBBBBBBBBBBBBBBBBAEEEEEEEEEEEEEEAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCABFFFFFFFFFFFFFFFFFFFFBAEEEEEEEEEEEEEEAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCABFFFFFFFFFFFFFFFFFFFFBAEEEEEEEEEEEEEEAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCABFFFFFFFFFFFFFFFFFFFFBAEEEEEEEEEEEEEEAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCABFFFFFFFFFFFFFFFFFFFFBAEEEEEEEEEEEEEEAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCABFFFFFFFFFFFFFFFFFFFFBAEEEEEEEEEEEEEEAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCABFFFFFFFFFFFFFFFFFFFFBAEEEEEEEEEEEEEEAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCABFFFFFFFFFFFFFFFFFFFFBAEEEEEEEEEEEEEEAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCABFFFFFFFFFFFFFFFFFFFFBAEEEEEEEEEEEEEEAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCABFFFFFFFFFFFFFFFFFFFFBAEEEEEEEEEEEEEEAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCABFFFFFFFFFFFFFFFFFFFFBAEEEEEEEEEEEEEEAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCABFFFFFFFFFFFFFFFFFFFFBAEEEEEEEEEEEEEEAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCABFFFFFFFFFFFFFFFFFFFFBAEEEEEEEEEEEEEEAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCABFFFFFFFFFFFFFFFFFFFFBAEEEEEEEEEEEEEEAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCABFFFFFFFFFFFFFFFFFFFFBAEEEEEEEEEEEEEEAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCABBBBBBBBBBBBBBBBBBBBBBAEEEEEEEEEEEEEEAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCAAAAAAAACCCCCCCCAAAAAAAAEEEEEEEEEEEEEEAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCAAAAAAAACCCCCCCCAAAAAAAAEEEEEEEEEEEEEEAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCAAAAAAAACCCCCCCCAAAAAAAAAAAAAAAAAAAAAAAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCDCCAA'
+  - 'AAAAAAAAAAAAAAAAAAAAAAAAAACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCDCCAA'
+  - 'EEEEEEEEEEEEEAAAAAAAAAAAAACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCAA'
+  - 'EEEEEEEEEEEEEAAAAAAAAAAAAACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCAA'
+  - 'AAAAAAAAAAAAAAAAAAAAAAAAAACCCCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCCCAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCABBBBBBBBBBBBBBBBBAGGGGGGGGGGGGGAACCCCAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCABHHHHHHHHHIIIIIIBAGJJJJJJJJJJJGAACCCCAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCABHHHHHHHHHIIIIIIBAGJJJJJJJJJJJGAACCCCAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCABHHHHHHHHHIIIIIIBAGJJJJJJJJJJJGAACCCCAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCABHHHHHHHHHIIIIIIBAGJJJJJJJJJJJGAACCCCAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCABHHHHHHHHHIIIIIIBAGJJJJJJJJJJJGAACCCCAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCABHHHHHHHHHIIIIIIBAGJJJJJJJJJJJGAACCCCAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCABFFFFFFFFFFFFFFFBAGJJJJJJJJJJJGAACCCCAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCABFFFFFFFFFFFFFFFBAGJJJJJJJJJJJGAACCCCAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCABKKKKKKFFFFKKKKKBAGJJJJJJJJJJJGAACCCCAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCABKKKKKKFFFFKKKKKBAGJJJJJJJJJJJGAACCCCAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCABKKKKKKFFFFKKKKKBAGJJJJJJJJJJJGAACCCCAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEEEEECCCCABKKKKKKFFFFKKKKKBAGGGGGGGGGGGGGAACCCCAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCABBBBBBBBBBBBBBBBBAAAAAAAAAAAAAAAACCCCAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCAAAGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGAAAAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCAAAGJJJJJJJJJJJJJJJGGGGGGGGGGGGGGGGAAAAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCAAAGJJJJJJJJJJJJJJJGGGGGGGGGGGGGGGGAAAAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCAAAGJJJJJJJJJJJJJJJGGGGGGGGGGGGGGGGAAAAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCAAAGJJJJJJJJJJJJJJJGGGGGGGGGGGGGGGGAAAAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCAAAGJJJJJJJJJJFFFFFGGGGGGGGGGGGGGGGAAAAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCAAAGJJJJJJJJJJFFFFFGGGGGGGGGGGGGGGGAAAAAABBCCDCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCAAAGJJJJJJJJJJFFFFFGGGGGGGGGGGGGGGGAAAAAABBCCCCCAA'
+  - 'AAAAEEEEEEEEEEEEEEEEEEAAAACCCCAAAGJJJJJJJJJJFFFFFGGGGGGGGGGGGGGGGAAAAAABBCCCCCAA'
+  - 'AAAAAAAAAAAAAAAAAAAAAAAAAACCCCAAAGJJJJJJJJJJFFFFFGGGGGGGGGGGGGGGGAAAAAABBCCDCCAA'
+  - 'AAAAAAAAAAAAAAAAAAAAAAAAAACCCCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBCCDCCAA'
+  - 'AAAAAAAAAAAAAAAAAAAAAAAAAACCCCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBCCCCCAA'
+  - 'AAAAAAAAAAAAAAAAAAAAAAAAAACCCCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBCCCCCAA'
+  - 'AAAAAAAAAAAAAAAAAAAAAAAAAACCCCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBCCDCCAA'
+  - 'AAAAAAAAAAAAAAAAAAAAAAAAAACCCCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBCCDCCAA'
+  - 'AAAAAAAAAAAAAAAAAAAAAAAAAACCCCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBCCCCCAA'
+roofs:
+  - { shape: gable, x: 32, y: 7, width: 20, depth: 14, material: roof_slate }
+  - { shape: flat, x: 32, y: 31, width: 15, depth: 12, material: roof_gravel }
+  - { shape: flat, x: 50, y: 31, width: 11, depth: 11, material: roof_corrugated }
+  - { shape: gable, x: 34, y: 49, width: 15, depth: 9, material: roof_tiles }

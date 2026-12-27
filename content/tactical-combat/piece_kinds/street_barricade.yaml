@@ -1,0 +1,21 @@
+id: street_barricade
+type: PieceKind
+name: Street barricade
+stands_on: tiles
+size: [3, 1]
+sight: open
+shelters: true
+parts: # what stood at hand, piled up across a street
+  - { shape: box, from: [1, 0, 3], to: [20, 12, 12], material: weathered_planks } # a counter on its side, a door, and boards
+  - { shape: box, from: [0.6, 3, 11.6], to: [17, 22, 13], material: door_red }
+  - { shape: cylinder, axis: l, from: [18, 0, 1], to: [22, 11, 12], material: tyre } # tyres
+  - { shape: cylinder, axis: l, from: [22.4, 0, 2], to: [26.4, 11, 13], material: tyre }
+  - { shape: cylinder, axis: l, from: [19, 10, 3], to: [23, 20, 13], material: tyre }
+  - { shape: box, from: [26, 0, 2.6], to: [43, 11, 12.4], material: dumpster_green } # a container that was turned over
+  - { shape: box, from: [42, 1, 2], to: [44, 12, 13], material: dumpster_lid }
+  - { shape: box, from: [24, 11, 4], to: [44, 13, 11], material: crate_wood }
+  - { shape: box, from: [28, 13, 3], to: [39, 21, 10], material: crate_wood }
+  - { shape: box, from: [2, 12, 4], to: [15, 18, 10], material: crate_wood }
+  - { shape: box, from: [8, 17, 2.6], to: [30, 18.4, 5], material: weathered_planks }
+  - { shape: box, from: [22, 20, 6], to: [40, 21.4, 8.6], material: light_wood }
+  - { shape: cylinder, axis: y, from: [31, 21, 5], to: [36, 28, 10], taper: [0.2, 0.2], material: orange_plastic } # a cone on top

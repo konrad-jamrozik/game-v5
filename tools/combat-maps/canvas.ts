@@ -116,6 +116,8 @@ export class Canvas {
   /** The walls around several places, e.g. that of a town. */
   readonly ringWalls: Rect[] = []
   buildings = 0
+  /** How high the rooms of a building are under its roof, in Voxels, by its number, where its plan tells. */
+  readonly ceilings = new Map<number, number>()
   /** What did not fit where a place wanted it, by kind. */
   readonly misses = new Map<string, number>()
   /** What is wrong with what a plan says, found while it is drawn. */

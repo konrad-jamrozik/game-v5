@@ -2,13 +2,20 @@
 import type { Draft } from '../draft.ts'
 import type { Road } from '../roads.ts'
 import type { Sides } from '../sides.ts'
+import { agencyOffice } from './agency-office.ts'
+import { bankSquare } from './bank-square.ts'
 import { communityHall } from './community-hall.ts'
 import { countryHotel } from './country-hotel.ts'
+import { desertAirstrip } from './desert-airstrip.ts'
+import { forestOutpost } from './forest-outpost.ts'
+import { logisticsHub } from './logistics-hub.ts'
 import { medicalDepot } from './medical-depot.ts'
 import { motel } from './motel.ts'
 import { restaurantStreet } from './restaurant-street.ts'
+import { stoneFort } from './stone-fort.ts'
 import { substation } from './substation.ts'
 import { suburbanHouse } from './suburban-house.ts'
+import { waterworks } from './waterworks.ts'
 
 export interface PlaceMapPlan extends Sides {
   readonly id: string
@@ -30,4 +37,11 @@ export const PLACES: readonly PlaceMapPlan[] = [
   countryHotel,
   suburbanHouse,
   restaurantStreet,
+  agencyOffice,
+  forestOutpost,
+  desertAirstrip,
+  logisticsHub,
+  waterworks,
+  bankSquare,
+  stoneFort,
 ]

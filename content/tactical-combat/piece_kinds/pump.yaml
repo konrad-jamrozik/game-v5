@@ -1,0 +1,26 @@
+id: pump
+type: PieceKind
+name: Pump
+stands_on: tiles
+size: [2, 2]
+sight: open
+shelters: true
+parts: # the motor to the west of it
+  - { shape: box, from: [1.5, 0, 4], to: [28.5, 3, 26], material: concrete } # its base
+  - { shape: box, from: [4, 3, 8], to: [15, 6, 22], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [2.6, 4.4, 8.6], to: [15, 17.2, 21.4], material: steel_blue } # the motor, with its fins
+  - { shape: cylinder, axis: l, from: [4.4, 3.8, 8], to: [5.4, 17.8, 22], material: steel_blue }
+  - { shape: cylinder, axis: l, from: [7, 3.8, 8], to: [8, 17.8, 22], material: steel_blue }
+  - { shape: cylinder, axis: l, from: [9.6, 3.8, 8], to: [10.6, 17.8, 22], material: steel_blue }
+  - { shape: cylinder, axis: l, from: [12.2, 3.8, 8], to: [13.2, 17.8, 22], material: steel_blue }
+  - { shape: box, from: [6, 16.4, 12], to: [11, 20.4, 18], material: dark_steel } # its box of wires
+  - { shape: cylinder, axis: l, from: [15, 7.4, 11.6], to: [18.4, 14.2, 18.4], material: safety_yellow } # the guard of the shaft
+  - { shape: cylinder, axis: w, from: [16.6, 3, 9], to: [28.4, 14.8, 21], material: steel_blue } # the pump
+  - { shape: cylinder, axis: w, from: [18.6, 5, 8], to: [26.4, 12.8, 22], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [19.6, 12, 12], to: [25.6, 27, 18], material: steel_blue } # the pipe that leaves it
+  - { shape: cylinder, axis: y, from: [18, 26, 10.4], to: [27.2, 28, 19.6], material: steel }
+  - { shape: cylinder, axis: y, from: [19.6, 28, 12], to: [25.6, 30, 18], material: steel_blue }
+  - { shape: cylinder, axis: w, from: [20, 5.4, 22], to: [25.2, 10.6, 28.6], material: steel_blue } # and the pipe that comes to it
+  - { shape: cylinder, axis: w, from: [18.4, 3.8, 26.6], to: [26.8, 12.2, 28.4], material: steel }
+variants:
+  - { id: green, name: Green, materials: { steel_blue: tractor_green } }

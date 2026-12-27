@@ -1,0 +1,26 @@
+id: plane_wing_south
+type: PieceKind
+name: South wing of a plane
+stands_on: tiles
+size: [5, 8]
+sight: open
+shelters: true
+parts: # the hull lies to the north of it; its engine points east
+  - { shape: box, from: [4, 8, 0], to: [70, 14, 15.2], material: car_paint_white } # the wing, narrower toward its tip
+  - { shape: box, from: [6.2, 8.5, 15], to: [67.6, 14.2, 30.2], material: car_paint_white }
+  - { shape: box, from: [8.4, 9, 30], to: [65.2, 14.4, 45.2], material: car_paint_white }
+  - { shape: box, from: [10.6, 9.5, 45], to: [62.8, 14.6, 60.2], material: car_paint_white }
+  - { shape: box, from: [12.8, 10, 60], to: [60.4, 14.8, 75.2], material: car_paint_white }
+  - { shape: box, from: [15, 10.5, 75], to: [58, 15, 90.2], material: car_paint_white }
+  - { shape: box, from: [17.2, 11, 90], to: [55.6, 15.2, 105.2], material: car_paint_white }
+  - { shape: box, from: [19.4, 11.5, 105], to: [53.2, 15.4, 120], material: car_paint_navy }
+  - { shape: cylinder, axis: l, from: [22, 2.6, 32], to: [78, 24, 54], material: car_paint_white } # the engine
+  - { shape: cylinder, axis: l, from: [76, 4, 33.4], to: [80, 22.6, 52.6], material: dark_steel }
+  - { shape: ellipsoid, from: [74, 9, 38.6], to: [88, 18, 47.4], material: car_paint_navy }
+  - { shape: box, from: [82, 0, 41.4], to: [83.2, 27, 44.6], material: black_steel } # its propeller
+  - { shape: box, from: [82, 11.8, 29], to: [83.2, 15, 57], material: black_steel }
+  - { shape: cylinder, axis: w, from: [38, 0, 37], to: [52, 12, 41.4], material: tyre } # the wheels under it
+  - { shape: cylinder, axis: w, from: [38, 0, 44.6], to: [52, 12, 49], material: tyre }
+  - { shape: box, from: [28, 13.4, 16], to: [44, 14.6, 28], material: dark_steel } # the walk on it
+variants:
+  - { id: tan, name: Tan, materials: { car_paint_white: military_tan, car_paint_navy: military_tan } }

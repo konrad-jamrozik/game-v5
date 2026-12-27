@@ -1,0 +1,55 @@
+id: cooling_tower
+type: PieceKind
+name: Cooling tower
+stands_on: tiles
+size: [12, 12]
+sight: blocked
+shelters: true
+parts: # its shell stands on legs in a basin of water
+  - { shape: box, from: [0, 0, 0], to: [180, 9, 5], material: concrete } # the rim of the basin
+  - { shape: box, from: [0, 0, 175], to: [180, 9, 180], material: concrete }
+  - { shape: box, from: [0, 0, 5], to: [5, 9, 175], material: concrete }
+  - { shape: box, from: [175, 0, 5], to: [180, 9, 175], material: concrete }
+  - { shape: box, from: [5, 0, 5], to: [175, 5, 175], material: water } # the water in it
+  - { shape: cylinder, axis: y, from: [166.8, 0, 87.8], to: [171.2, 16, 92.2], material: concrete } # the legs
+  - { shape: cylinder, axis: y, from: [162.93, 0, 112.21], to: [167.33, 16, 116.61], material: concrete }
+  - { shape: cylinder, axis: y, from: [151.71, 0, 134.24], to: [156.11, 16, 138.64], material: concrete }
+  - { shape: cylinder, axis: y, from: [134.24, 0, 151.71], to: [138.64, 16, 156.11], material: concrete }
+  - { shape: cylinder, axis: y, from: [112.21, 0, 162.93], to: [116.61, 16, 167.33], material: concrete }
+  - { shape: cylinder, axis: y, from: [87.8, 0, 166.8], to: [92.2, 16, 171.2], material: concrete }
+  - { shape: cylinder, axis: y, from: [63.39, 0, 162.93], to: [67.79, 16, 167.33], material: concrete }
+  - { shape: cylinder, axis: y, from: [41.36, 0, 151.71], to: [45.76, 16, 156.11], material: concrete }
+  - { shape: cylinder, axis: y, from: [23.89, 0, 134.24], to: [28.29, 16, 138.64], material: concrete }
+  - { shape: cylinder, axis: y, from: [12.67, 0, 112.21], to: [17.07, 16, 116.61], material: concrete }
+  - { shape: cylinder, axis: y, from: [8.8, 0, 87.8], to: [13.2, 16, 92.2], material: concrete }
+  - { shape: cylinder, axis: y, from: [12.67, 0, 63.39], to: [17.07, 16, 67.79], material: concrete }
+  - { shape: cylinder, axis: y, from: [23.89, 0, 41.36], to: [28.29, 16, 45.76], material: concrete }
+  - { shape: cylinder, axis: y, from: [41.36, 0, 23.89], to: [45.76, 16, 28.29], material: concrete }
+  - { shape: cylinder, axis: y, from: [63.39, 0, 12.67], to: [67.79, 16, 17.07], material: concrete }
+  - { shape: cylinder, axis: y, from: [87.8, 0, 8.8], to: [92.2, 16, 13.2], material: concrete }
+  - { shape: cylinder, axis: y, from: [112.21, 0, 12.67], to: [116.61, 16, 17.07], material: concrete }
+  - { shape: cylinder, axis: y, from: [134.24, 0, 23.89], to: [138.64, 16, 28.29], material: concrete }
+  - { shape: cylinder, axis: y, from: [151.71, 0, 41.36], to: [156.11, 16, 45.76], material: concrete }
+  - { shape: cylinder, axis: y, from: [162.93, 0, 63.39], to: [167.33, 16, 67.79], material: concrete }
+  - { shape: cylinder, axis: y, from: [20, 0, 20], to: [160, 15, 160], material: car_interior } # what is dark behind them
+  - { shape: cylinder, axis: y, from: [6, 15, 6], to: [174, 44, 174], taper: [0.86, 0.86], material: concrete } # the shell, narrow at its waist
+  - { shape: cylinder, axis: y, from: [17.8, 44, 17.8], to: [162.2, 74, 162.2], taper: [0.9, 0.9], material: concrete }
+  - { shape: cylinder, axis: y, from: [25, 74, 25], to: [155, 98, 155], taper: [0.99, 0.99], material: concrete }
+  - { shape: cylinder, axis: y, from: [24.6, 98, 24.6], to: [155.4, 110, 155.4], material: concrete }
+  - { shape: cylinder, axis: y, from: [23, 110, 23], to: [157, 119, 157], material: concrete }
+  - { shape: cylinder, axis: y, from: [22, 116, 22], to: [158, 119.4, 158], material: cap_stone }
+  - { shape: cylinder, axis: y, from: [27, 119, 27], to: [153, 119.8, 153], material: car_interior } # its mouth
+  - { shape: box, from: [173.07, 18, 88], to: [176.07, 19, 92], material: safety_yellow } # the rungs up its side
+  - { shape: box, from: [170.9, 25, 88], to: [173.9, 26, 92], material: safety_yellow }
+  - { shape: box, from: [168.73, 32, 88], to: [171.73, 33, 92], material: safety_yellow }
+  - { shape: box, from: [166.56, 39, 88], to: [169.56, 40, 92], material: safety_yellow }
+  - { shape: box, from: [164.39, 46, 88], to: [167.39, 47, 92], material: safety_yellow }
+  - { shape: box, from: [162.22, 53, 88], to: [165.22, 54, 92], material: safety_yellow }
+  - { shape: box, from: [160.05, 60, 88], to: [163.05, 61, 92], material: safety_yellow }
+  - { shape: box, from: [157.88, 67, 88], to: [160.88, 68, 92], material: safety_yellow }
+  - { shape: box, from: [155.6, 74, 88], to: [158.6, 75, 92], material: safety_yellow }
+  - { shape: box, from: [155.6, 81, 88], to: [158.6, 82, 92], material: safety_yellow }
+  - { shape: box, from: [155.6, 88, 88], to: [158.6, 89, 92], material: safety_yellow }
+  - { shape: box, from: [155.6, 95, 88], to: [158.6, 96, 92], material: safety_yellow }
+  - { shape: box, from: [155.6, 102, 88], to: [158.6, 103, 92], material: safety_yellow }
+  - { shape: box, from: [155.6, 109, 88], to: [158.6, 110, 92], material: safety_yellow }

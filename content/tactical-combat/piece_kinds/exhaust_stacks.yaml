@@ -1,0 +1,28 @@
+id: exhaust_stacks
+type: PieceKind
+name: Exhaust stacks
+stands_on: tiles
+size: [3, 1]
+sight: blocked
+shelters: true
+parts: # the pipes of a ventilation, before the house behind them
+  - { shape: box, from: [1, 0, 1], to: [44, 15, 14], material: white_panel } # the housing of the fans
+  - { shape: box, from: [0.6, 14, 0.6], to: [44.4, 16, 14.4], material: dark_steel }
+  - { shape: box, from: [3, 3, 13.6], to: [42, 4.2, 14.6], material: dark_steel } # their grilles
+  - { shape: box, from: [3, 5.2, 13.6], to: [42, 6.4, 14.6], material: dark_steel }
+  - { shape: box, from: [3, 7.4, 13.6], to: [42, 8.6, 14.6], material: dark_steel }
+  - { shape: box, from: [3, 9.6, 13.6], to: [42, 10.8, 14.6], material: dark_steel }
+  - { shape: box, from: [3, 11.8, 13.6], to: [42, 13, 14.6], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [3, 16, 2], to: [14, 76, 13], material: steel } # the pipes
+  - { shape: cylinder, axis: y, from: [2.4, 34, 1.4], to: [14.6, 35.6, 13.6], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [2.4, 56, 1.4], to: [14.6, 57.6, 13.6], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [2, 73, 1], to: [15, 77, 14], material: pillar_box_red }
+  - { shape: cylinder, axis: y, from: [17, 16, 2], to: [28, 76, 13], material: steel }
+  - { shape: cylinder, axis: y, from: [16.4, 34, 1.4], to: [28.6, 35.6, 13.6], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [16.4, 56, 1.4], to: [28.6, 57.6, 13.6], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [16, 73, 1], to: [29, 77, 14], material: pillar_box_red }
+  - { shape: cylinder, axis: y, from: [31, 16, 2], to: [42, 76, 13], material: steel }
+  - { shape: cylinder, axis: y, from: [30.4, 34, 1.4], to: [42.6, 35.6, 13.6], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [30.4, 56, 1.4], to: [42.6, 57.6, 13.6], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [30, 73, 1], to: [43, 77, 14], material: pillar_box_red }
+  - { shape: box, from: [4, 64, 6.6], to: [42, 66, 8.4], material: dark_steel }

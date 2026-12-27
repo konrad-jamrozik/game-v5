@@ -1,0 +1,22 @@
+id: rampart_with_slit
+type: PieceKind
+name: Rampart with slit
+stands_on: edge
+movement: blocked
+sight: open
+shelters: true
+parts: # a Rampart with a firing slit that a standing Combatant sees and shoots through
+  - { shape: box, from: [-1, 0, -1], to: [16, 18, 1], material: fieldstone } # up to the sill of the slit, higher than a Kneeling body
+  - { shape: box, from: [-1, 18, -1], to: [2, 24, 1], material: fieldstone }
+  - { shape: box, from: [13, 18, -1], to: [16, 24, 1], material: fieldstone }
+  - { shape: box, from: [-1, 24, -1], to: [16, 52, 1], material: fieldstone } # over the slit
+  - { shape: box, from: [1, 18, -1], to: [14, 19, 1], material: dark_steel } # the sill, the lintel, and the cheeks of the slit
+  - { shape: box, from: [1, 23, -1], to: [14, 24, 1], material: dark_steel }
+  - { shape: box, from: [1, 19, -1], to: [2, 23, 1], material: dark_steel }
+  - { shape: box, from: [13, 19, -1], to: [14, 23, 1], material: dark_steel }
+  - { shape: box, from: [-1, 52, -1], to: [4, 60, 1], material: fieldstone } # the battlements
+  - { shape: box, from: [11, 52, -1], to: [16, 60, 1], material: fieldstone }
+variants:
+  - { id: tan_brick, name: Tan brick, materials: { fieldstone: tan_brick } }
+  - { id: sandstone, name: Sandstone, materials: { fieldstone: sandstone } }
+  - { id: concrete, name: Concrete, materials: { fieldstone: concrete } }

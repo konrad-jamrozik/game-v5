@@ -1,0 +1,9 @@
+id: snowy_bush
+type: PieceKind
+name: Snowy bush
+stands_on: tiles
+sight: open
+shelters: false
+parts:
+  - { shape: ellipsoid, from: [1, 0, 1], to: [14, 12, 14], material: hedge_leaves }
+  - { shape: ellipsoid, from: [1.6, 4.4, 1.6], to: [13.4, 13.6, 13.4], material: snow_cover } # the snow on it

@@ -26,3 +26,8 @@ parts: # its nose points east
   - { shape: cylinder, axis: w, from: [13.4, 2.4, 28.5], to: [18.6, 7.6, 29], material: steel }
   - { shape: cylinder, axis: w, from: [56.4, 2.4, 1], to: [61.6, 7.6, 1.5], material: steel }
   - { shape: cylinder, axis: w, from: [56.4, 2.4, 28.5], to: [61.6, 7.6, 29], material: steel }
+variants:
+  - { id: coal, name: Coal, materials: { car_paint_white: car_paint_coal, car_paint_blue: car_paint_coal } }
+  - { id: navy, name: Navy, materials: { car_paint_white: car_paint_navy, car_paint_blue: car_paint_silver } }
+  - { id: green, name: Green, materials: { car_paint_white: car_paint_green, car_paint_blue: car_paint_white } }
+  - { id: red, name: Red, materials: { car_paint_white: car_paint_red, car_paint_blue: car_paint_white } }

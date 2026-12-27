@@ -1,0 +1,28 @@
+id: animal_cages
+type: PieceKind
+name: Animal cages
+stands_on: tiles
+size: [2, 1]
+sight: blocked
+shelters: true
+parts: # their doors face south
+  - { shape: box, from: [0.6, 0, 1], to: [29.4, 3, 14], material: dark_steel }
+  - { shape: box, from: [0.6, 3, 1], to: [29.4, 33, 2.4], material: white_panel }
+  - { shape: box, from: [0.6, 3, 1], to: [29.4, 4.4, 14], material: steel } # the shelves and the sides
+  - { shape: box, from: [0.6, 18, 1], to: [29.4, 19.4, 14], material: steel }
+  - { shape: box, from: [0.6, 32, 1], to: [29.4, 33.4, 14], material: steel }
+  - { shape: box, from: [0.6, 3, 1], to: [2, 33, 14], material: steel }
+  - { shape: box, from: [14.3, 3, 1], to: [15.7, 33, 14], material: steel }
+  - { shape: box, from: [28, 3, 1], to: [29.4, 33, 14], material: steel }
+  - { shape: box, from: [2.4, 4.4, 2.4], to: [14, 5.8, 12.6], material: hay } # the straw, and what lies on it
+  - { shape: ellipsoid, from: [4.8, 5.4, 5], to: [11.2, 10.4, 10], material: linen }
+  - { shape: box, from: [2, 5, 13.2], to: [14.4, 17, 14], material: wire_mesh }
+  - { shape: box, from: [16, 4.4, 2.4], to: [27.6, 5.8, 12.6], material: hay }
+  - { shape: ellipsoid, from: [18.4, 5.4, 5], to: [24.8, 10.4, 10], material: dead_wood }
+  - { shape: box, from: [15.6, 5, 13.2], to: [28, 17, 14], material: wire_mesh }
+  - { shape: box, from: [2.4, 19.4, 2.4], to: [14, 20.8, 12.6], material: hay }
+  - { shape: ellipsoid, from: [4.8, 20.4, 5], to: [11.2, 25.4, 10], material: linen }
+  - { shape: box, from: [2, 20, 13.2], to: [14.4, 32, 14], material: wire_mesh }
+  - { shape: box, from: [16, 19.4, 2.4], to: [27.6, 20.8, 12.6], material: hay }
+  - { shape: ellipsoid, from: [18.4, 20.4, 5], to: [24.8, 25.4, 10], material: dead_wood }
+  - { shape: box, from: [15.6, 20, 13.2], to: [28, 32, 14], material: wire_mesh }

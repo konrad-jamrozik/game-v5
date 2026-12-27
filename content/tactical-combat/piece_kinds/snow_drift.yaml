@@ -1,0 +1,11 @@
+id: snow_drift
+type: PieceKind
+name: Snow drift
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # as high as a Half-wall
+  - { shape: cylinder, axis: y, from: [0.6, 0, 1], to: [29.4, 7, 14], taper: [0.86, 0.8], material: snow_cover }
+  - { shape: ellipsoid, from: [0, 0, 0.6], to: [18, 13.4, 14.4], material: snow_cover }
+  - { shape: ellipsoid, from: [11, 0, 0.4], to: [30, 14.4, 14.6], material: snow_cover }

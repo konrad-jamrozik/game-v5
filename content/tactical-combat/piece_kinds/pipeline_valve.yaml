@@ -1,0 +1,21 @@
+id: pipeline_valve
+type: PieceKind
+name: Pipeline valve
+stands_on: tiles
+sight: open
+shelters: true
+parts: # its pipe runs from west to east, as that of a pipeline
+  - { shape: box, from: [4, 0, 3], to: [11, 5, 12], material: concrete }
+  - { shape: cylinder, axis: l, from: [0, 5, 1.5], to: [15, 17, 13.5], material: steel_blue }
+  - { shape: cylinder, axis: l, from: [0, 4, 0.5], to: [1.6, 18, 14.5], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [13.4, 4, 0.5], to: [15, 18, 14.5], material: dark_steel }
+  - { shape: box, from: [4, 4, 1], to: [11, 18.6, 14], material: dark_steel } # the body of the valve
+  - { shape: cylinder, axis: y, from: [6.4, 18, 6.4], to: [8.6, 25, 8.6], material: steel }
+  - { shape: cylinder, axis: y, from: [1.6, 24, 1.6], to: [13.4, 25.4, 13.4], material: hydrant_red } # the wheel
+  - { shape: cylinder, axis: y, from: [3, 25.2, 3], to: [12, 25.6, 12], material: dark_steel }
+  - { shape: box, from: [2, 25.4, 6.8], to: [13, 26, 8.2], material: hydrant_red }
+  - { shape: box, from: [6.8, 25.4, 2], to: [8.2, 26, 13], material: hydrant_red }
+variants:
+  - { id: green, name: Green, materials: { steel_blue: tractor_green } }
+  - { id: yellow, name: Yellow, materials: { steel_blue: safety_yellow } }
+  - { id: steel, name: Steel, materials: { steel_blue: steel } }

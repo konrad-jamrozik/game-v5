@@ -1722,3 +1722,21 @@ stops_shots: false
 color: '#58c4f2'
 pattern: water
 breaks_as: soft
+---
+id: roof_aluminium
+type: PieceMaterial
+name: Aluminium roof
+covers: roof
+stops_shots: false
+color: '#dfe2e2'
+pattern: metal
+breaks_as: metal
+---
+id: roof_glass
+type: PieceMaterial
+name: Glass roof
+covers: roof
+stops_shots: false
+color: '#a9cbd2'
+pattern: window
+breaks_as: glass

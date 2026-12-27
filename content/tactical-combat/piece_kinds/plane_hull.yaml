@@ -1,0 +1,14 @@
+id: plane_hull
+type: PieceKind
+name: Hull of a plane
+stands_on: edge
+movement: blocked
+sight: blocked
+shelters: true
+parts: # dark below, where the hull curves under
+  - { shape: box, from: [0, 0, -0.7], to: [15, 5, 0.7], material: car_interior }
+  - { shape: box, from: [0, 4.6, -0.9], to: [15, 38, 0.9], material: car_paint_white }
+  - { shape: box, from: [0, 16, -0.95], to: [15, 20, 0.95], material: car_paint_navy } # the stripe
+  - { shape: box, from: [5, 23, -1], to: [10, 30, 1], material: car_glass } # a window
+variants:
+  - { id: tan, name: Tan, materials: { car_paint_white: military_tan, car_paint_navy: military_tan } }

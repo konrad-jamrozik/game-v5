@@ -1,0 +1,20 @@
+id: steam_generator
+type: PieceKind
+name: Steam generator
+stands_on: tiles
+size: [2, 2]
+sight: blocked
+shelters: true
+parts: # for a hall of High walls
+  - { shape: box, from: [1, 0, 1], to: [29, 3, 29], material: concrete }
+  - { shape: cylinder, axis: y, from: [4.4, 3, 4.4], to: [25.6, 29, 25.6], material: steel } # the lower part, and the wider one above it
+  - { shape: cylinder, axis: y, from: [1.6, 33, 1.6], to: [28.4, 49, 28.4], material: steel }
+  - { shape: cylinder, axis: y, from: [1.6, 29, 1.6], to: [28.4, 33.2, 28.4], material: steel }
+  - { shape: ellipsoid, from: [1.6, 40, 1.6], to: [28.4, 58, 28.4], material: steel }
+  - { shape: cylinder, axis: y, from: [4, 9, 4], to: [26, 10.2, 26], material: dark_steel } # its bands
+  - { shape: cylinder, axis: y, from: [4, 17, 4], to: [26, 18.2, 26], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [4, 25, 4], to: [26, 26.2, 26], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [1.1, 36, 1.1], to: [28.9, 37.2, 28.9], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [1.1, 45, 1.1], to: [28.9, 46.2, 28.9], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [11, 6, 24], to: [19, 14, 30], material: steel_blue } # the pipes
+  - { shape: cylinder, axis: l, from: [24, 6, 11], to: [30, 14, 19], material: steel_blue }

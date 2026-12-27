@@ -1,0 +1,65 @@
+id: turbine_set
+type: PieceKind
+name: Turbine set
+stands_on: tiles
+size: [11, 3]
+sight: blocked
+shelters: true
+parts: # the turbines and, at its east end, the generator that they turn; for a hall of High walls
+  - { shape: box, from: [1, 0, 2], to: [164, 7, 43], material: concrete } # the bed
+  - { shape: box, from: [1, 6, 2], to: [164, 7.4, 43], material: cap_stone }
+  - { shape: cylinder, axis: l, from: [5, 9, 11], to: [28, 33, 34], material: bus_cream } # the first turbine
+  - { shape: cylinder, axis: l, from: [3, 14, 16], to: [6, 28, 29], material: steel }
+  - { shape: box, from: [8, 7, 8], to: [25, 20, 37], material: bus_cream }
+  - { shape: box, from: [34, 7, 4], to: [61, 24, 41], material: bus_cream } # the two larger ones, their halves bolted together
+  - { shape: cylinder, axis: l, from: [34, 7, 4], to: [61, 42, 41], material: bus_cream }
+  - { shape: box, from: [33.4, 23, 2.6], to: [61.6, 25.6, 42.4], material: steel }
+  - { shape: cylinder, axis: y, from: [36, 25.4, 2.8], to: [38, 27, 4.8], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [36, 25.4, 40.2], to: [38, 27, 42.2], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [41.4, 25.4, 2.8], to: [43.4, 27, 4.8], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [41.4, 25.4, 40.2], to: [43.4, 27, 42.2], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [46.8, 25.4, 2.8], to: [48.8, 27, 4.8], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [46.8, 25.4, 40.2], to: [48.8, 27, 42.2], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [52.2, 25.4, 2.8], to: [54.2, 27, 4.8], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [52.2, 25.4, 40.2], to: [54.2, 27, 42.2], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [57.6, 25.4, 2.8], to: [59.6, 27, 4.8], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [57.6, 25.4, 40.2], to: [59.6, 27, 42.2], material: dark_steel }
+  - { shape: box, from: [66, 7, 4], to: [93, 24, 41], material: bus_cream }
+  - { shape: cylinder, axis: l, from: [66, 7, 4], to: [93, 42, 41], material: bus_cream }
+  - { shape: box, from: [65.4, 23, 2.6], to: [93.6, 25.6, 42.4], material: steel }
+  - { shape: cylinder, axis: y, from: [68, 25.4, 2.8], to: [70, 27, 4.8], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [68, 25.4, 40.2], to: [70, 27, 42.2], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [73.4, 25.4, 2.8], to: [75.4, 27, 4.8], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [73.4, 25.4, 40.2], to: [75.4, 27, 42.2], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [78.8, 25.4, 2.8], to: [80.8, 27, 4.8], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [78.8, 25.4, 40.2], to: [80.8, 27, 42.2], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [84.2, 25.4, 2.8], to: [86.2, 27, 4.8], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [84.2, 25.4, 40.2], to: [86.2, 27, 42.2], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [89.6, 25.4, 2.8], to: [91.6, 27, 4.8], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [89.6, 25.4, 40.2], to: [91.6, 27, 42.2], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [20, 43, 18], to: [82, 51, 26], material: steel } # the steam pipe over them
+  - { shape: cylinder, axis: y, from: [18, 30, 18], to: [26, 47, 26], material: steel }
+  - { shape: cylinder, axis: y, from: [43, 38, 18], to: [51, 47, 26], material: steel }
+  - { shape: cylinder, axis: y, from: [76, 38, 18], to: [84, 47, 26], material: steel }
+  - { shape: cylinder, axis: l, from: [28, 17, 17], to: [35, 29, 29], material: steel } # the shaft in its casings
+  - { shape: cylinder, axis: l, from: [61, 17, 17], to: [68, 29, 29], material: steel }
+  - { shape: cylinder, axis: l, from: [93, 17, 17], to: [100, 29, 29], material: steel }
+  - { shape: box, from: [100, 7, 5], to: [142, 27, 40], material: steel_blue } # the generator
+  - { shape: cylinder, axis: l, from: [100, 9, 6], to: [142, 39, 39], material: steel_blue }
+  - { shape: cylinder, axis: l, from: [104, 8.4, 5.4], to: [105.6, 39.8, 39.8], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [114, 8.4, 5.4], to: [115.6, 39.8, 39.8], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [124, 8.4, 5.4], to: [125.6, 39.8, 39.8], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [134, 8.4, 5.4], to: [135.6, 39.8, 39.8], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [142, 15, 14], to: [159, 31, 31], material: steel_blue }
+  - { shape: box, from: [146, 7, 12], to: [158, 17, 33], material: dark_steel }
+  - { shape: box, from: [108, 37, 16], to: [120, 42, 29], material: safety_yellow }
+  - { shape: box, from: [2, 7, 42], to: [3.2, 19, 43], material: safety_yellow } # the railing along its bed
+  - { shape: box, from: [2, 7, 2], to: [3.2, 19, 3], material: safety_yellow }
+  - { shape: box, from: [32, 7, 42], to: [33.2, 19, 43], material: safety_yellow }
+  - { shape: box, from: [32, 7, 2], to: [33.2, 19, 3], material: safety_yellow }
+  - { shape: box, from: [96, 7, 42], to: [97.2, 19, 43], material: safety_yellow }
+  - { shape: box, from: [96, 7, 2], to: [97.2, 19, 3], material: safety_yellow }
+  - { shape: box, from: [161, 7, 42], to: [162.2, 19, 43], material: safety_yellow }
+  - { shape: box, from: [161, 7, 2], to: [162.2, 19, 3], material: safety_yellow }
+  - { shape: box, from: [2, 18, 2], to: [163, 19, 3], material: safety_yellow }
+  - { shape: box, from: [2, 18, 42], to: [163, 19, 43], material: safety_yellow }

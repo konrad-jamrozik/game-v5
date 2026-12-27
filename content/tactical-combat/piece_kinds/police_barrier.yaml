@@ -1,0 +1,19 @@
+id: police_barrier
+type: PieceKind
+name: Police barrier
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: false
+parts: # a board on two trestles, with a lamp
+  - { shape: box, from: [3, 0, 3], to: [5, 2, 12], material: dark_steel } # the trestles
+  - { shape: box, from: [3, 2, 6.6], to: [5, 16, 8.4], material: dark_steel }
+  - { shape: box, from: [25, 0, 3], to: [27, 2, 12], material: dark_steel }
+  - { shape: box, from: [25, 2, 6.6], to: [27, 16, 8.4], material: dark_steel }
+  - { shape: box, from: [0.6, 11, 6], to: [29.4, 16.4, 7], material: enamel } # the board
+  - { shape: box, from: [2, 11.2, 5.7], to: [5.4, 16.2, 7.3], material: car_paint_blue } # its blue fields
+  - { shape: box, from: [9, 11.2, 5.7], to: [12.4, 16.2, 7.3], material: car_paint_blue }
+  - { shape: box, from: [16, 11.2, 5.7], to: [19.4, 16.2, 7.3], material: car_paint_blue }
+  - { shape: box, from: [23, 11.2, 5.7], to: [26.4, 16.2, 7.3], material: car_paint_blue }
+  - { shape: box, from: [0.6, 5, 6.2], to: [29.4, 8, 7], material: enamel }
+  - { shape: cylinder, axis: y, from: [13.4, 16.4, 5], to: [16.6, 20, 8.2], material: screen_glow } # the lamp

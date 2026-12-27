@@ -52,7 +52,10 @@ export interface RoomPlan {
   readonly windows?: string | null
 }
 
-/** Another room by its name, or a side of the building: `N`, `E`, `S`, or `W`. */
+/**
+ * Another room by its name, or a side of the building: `N`, `E`, `S`, or `W`. Where two rooms share lines on several
+ * sides, e.g. a hall and the corridor around it, a side after a slash says which of them, e.g. `corridor/N`.
+ */
 type Beyond = string
 
 /**
@@ -91,6 +94,7 @@ const HIGH_KINDS: Readonly<Record<string, string>> = {
   wall_with_window: 'high_wall_with_windows',
   wall_with_large_window: 'high_wall_with_windows',
   wall_with_high_window: 'high_wall_with_windows',
+  wall_with_slit: 'high_wall_with_slit',
   wall_with_banner: 'high_wall_with_banner',
   shopfront: 'high_shopfront',
   door: 'high_door',
@@ -443,6 +447,7 @@ export class Draft {
     const { canvas, frame } = this
     canvas.buildings += 1
     const number = canvas.buildings
+    canvas.ceilings.set(number, canvas.kinds.tall(plan.tall === true ? 'high_wall' : 'wall'))
     canvas.kinds.checkMaterial(plan.roof.material, 'roof')
     const rooms = new Map<string, string>()
     const tiles: Corner[] = []
@@ -477,8 +482,10 @@ export class Draft {
       }
     }
     const lineOf = (room: string, beyond: string): EdgeAt[] => {
-      const line = lines.get(`${room}|${beyond}`)
-      if (line === undefined) {
+      const [next = '', side] = beyond.split('/')
+      const all = lines.get(`${room}|${next}`)
+      const line = side === undefined ? all : all?.filter((edge) => edge.side === SIDE_NAMES[side])
+      if (line === undefined || line.length === 0) {
         throw new Error(`The room ${room} has no line to ${beyond}`)
       }
       return line
@@ -504,7 +511,7 @@ export class Draft {
         this.openAt(edge, dressed(kind, lookBeyond(beyond)))
         for (const [name, side] of [
           [room, edge.side],
-          [beyond, opposite(edge.side)],
+          [beyond.split('/')[0] ?? '', opposite(edge.side)],
         ] as const) {
           if (!fronts.has(name)) {
             fronts.set(name, side)

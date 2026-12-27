@@ -1,0 +1,14 @@
+id: plane_hatch
+type: PieceKind
+name: Hatch of a plane
+stands_on: edge
+movement: open
+sight: open
+shelters: false
+parts: # the frame of an open hatch
+  - { shape: box, from: [0, 0, -1], to: [1.4, 38, 1], material: car_paint_white }
+  - { shape: box, from: [13.6, 0, -1], to: [15, 38, 1], material: car_paint_white }
+  - { shape: box, from: [0, 34, -1], to: [15, 38, 1], material: car_paint_white }
+  - { shape: box, from: [0, 33.4, -0.8], to: [15, 34, 0.8], material: car_paint_navy }
+variants:
+  - { id: tan, name: Tan, materials: { car_paint_white: military_tan, car_paint_navy: military_tan } }

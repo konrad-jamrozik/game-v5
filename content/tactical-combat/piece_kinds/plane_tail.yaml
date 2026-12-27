@@ -1,0 +1,27 @@
+id: plane_tail
+type: PieceKind
+name: Tail of a plane
+stands_on: tiles
+size: [6, 4]
+sight: blocked
+shelters: true
+parts: # it goes on from the hull to the east of it, thinner toward its end
+  - { shape: cylinder, axis: l, from: [0, 36.3, 19.41], to: [9.2, 53, 40.59], material: car_paint_white } # the hull
+  - { shape: cylinder, axis: l, from: [9, 32.9, 15.32], to: [18.2, 53, 44.68], material: car_paint_white }
+  - { shape: cylinder, axis: l, from: [18, 29.5, 12.5], to: [27.2, 53, 47.5], material: car_paint_white }
+  - { shape: cylinder, axis: l, from: [27, 26.1, 10.21], to: [36.2, 53, 49.79], material: car_paint_white }
+  - { shape: cylinder, axis: l, from: [36, 22.7, 8.23], to: [45.2, 53, 51.77], material: car_paint_white }
+  - { shape: cylinder, axis: l, from: [45, 19.3, 6.46], to: [54.2, 53, 53.54], material: car_paint_white }
+  - { shape: cylinder, axis: l, from: [54, 15.9, 4.84], to: [63.2, 53, 55.16], material: car_paint_white }
+  - { shape: cylinder, axis: l, from: [63, 12.5, 3.35], to: [72.2, 53, 56.65], material: car_paint_white }
+  - { shape: cylinder, axis: l, from: [72, 9.1, 1.95], to: [81.2, 53, 58.05], material: car_paint_white }
+  - { shape: cylinder, axis: l, from: [81, 5.7, 0.63], to: [90.2, 53, 59.37], material: car_paint_white }
+  - { shape: box, from: [0, 50, 28.4], to: [36, 108, 31.6], taper: [0.56, 1], material: car_paint_navy } # the fin
+  - { shape: box, from: [4, 90, 28], to: [28, 98, 32], taper: [0.9, 1], material: car_paint_white }
+  - { shape: box, from: [2, 46, -28], to: [26, 49, 88], material: car_paint_white } # the tailplanes
+  - { shape: box, from: [1.6, 46.4, -28.6], to: [26.4, 49.4, -18], material: car_paint_navy }
+  - { shape: box, from: [1.6, 46.4, 78], to: [26.4, 49.4, 88.6], material: car_paint_navy }
+  - { shape: box, from: [44, 0, 28.6], to: [46, 22, 31.4], material: steel } # the strut that holds it up
+  - { shape: box, from: [40, 0, 24], to: [50, 1.4, 36], material: dark_steel }
+variants:
+  - { id: tan, name: Tan, materials: { car_paint_white: military_tan, car_paint_navy: military_tan } }

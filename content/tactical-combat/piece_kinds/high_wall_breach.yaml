@@ -1,0 +1,32 @@
+id: high_wall_breach
+type: PieceKind
+name: Breach in a high wall
+stands_on: edge
+movement: open
+sight: open
+shelters: false
+parts: # a hole blown into a High wall
+  - { shape: box, from: [0, 0, -0.9], to: [2.4, 60, 0.9], material: red_brick } # what still stands at both sides of the hole
+  - { shape: box, from: [12.8, 0, -0.9], to: [15, 60, 0.9], material: red_brick }
+  - { shape: box, from: [2.4, 0, -0.9], to: [3.8, 11, 0.9], material: red_brick } # its ragged rim
+  - { shape: box, from: [2.4, 19, -0.9], to: [3.2, 26, 0.9], material: red_brick }
+  - { shape: box, from: [11.6, 0, -0.9], to: [12.8, 7, 0.9], material: red_brick }
+  - { shape: box, from: [12, 14, -0.9], to: [12.8, 23, 0.9], material: red_brick }
+  - { shape: box, from: [2.4, 31, -0.9], to: [5, 60, 0.9], material: red_brick }
+  - { shape: box, from: [5, 34.4, -0.9], to: [9.4, 60, 0.9], material: red_brick }
+  - { shape: box, from: [9.4, 32, -0.9], to: [12.8, 60, 0.9], material: red_brick }
+  - { shape: box, from: [4, 28.6, -0.3], to: [4.5, 31, 0.3], material: dark_steel } # the steel that was in it
+  - { shape: box, from: [7, 30.6, -0.3], to: [7.5, 34.4, 0.3], material: dark_steel }
+  - { shape: box, from: [11, 28, -0.3], to: [11.5, 32, 0.3], material: dark_steel }
+  - { shape: box, from: [4.4, 0, -1], to: [6.4, 1.6, 0.8], material: red_brick } # and what fell from it
+  - { shape: box, from: [8.6, 0, -0.8], to: [11, 1.2, 1], material: red_brick }
+  - { shape: box, from: [0, 59, -1], to: [15, 60, 1], material: cap_stone }
+variants:
+  - { id: tan_brick, name: Tan brick, materials: { red_brick: tan_brick } }
+  - { id: white_plaster, name: White plaster, materials: { red_brick: white_plaster } }
+  - { id: cream_plaster, name: Cream plaster, materials: { red_brick: cream_plaster } }
+  - { id: corrugated, name: Corrugated steel, materials: { red_brick: corrugated_blue } }
+  - { id: sandstone, name: Sandstone, materials: { red_brick: sandstone } }
+  - { id: fieldstone, name: Fieldstone, materials: { red_brick: fieldstone } }
+  - { id: concrete, name: Concrete, materials: { red_brick: concrete } }
+  - { id: green_corrugated, name: Green corrugated steel, materials: { red_brick: corrugated_green } }

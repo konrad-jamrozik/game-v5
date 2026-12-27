@@ -1,0 +1,13 @@
+id: metal_detector
+type: PieceKind
+name: Metal detector
+stands_on: edge
+movement: open
+sight: open
+shelters: false
+parts: # a frame to walk through
+  - { shape: box, from: [0, 0, -1], to: [1.8, 33, 1], material: white_panel } # the two sides
+  - { shape: box, from: [13.2, 0, -1], to: [15, 33, 1], material: white_panel }
+  - { shape: box, from: [0, 32, -1], to: [15, 35, 1], material: dark_steel } # the top, with its lamps
+  - { shape: box, from: [5, 33, -1], to: [10, 34.2, 1], material: status_lights }
+  - { shape: box, from: [0.5, 4, -1], to: [1.3, 30, 1], material: status_lights }

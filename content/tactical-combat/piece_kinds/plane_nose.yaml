@@ -1,0 +1,21 @@
+id: plane_nose
+type: PieceKind
+name: Nose of a plane
+stands_on: tiles
+size: [4, 4]
+sight: blocked
+shelters: true
+parts: # it goes on from the hull to the west of it
+  - { shape: cylinder, axis: l, from: [0, 4, 0], to: [34, 53, 60], material: car_paint_white } # the hull
+  - { shape: ellipsoid, from: [4, 4, 0], to: [64, 53, 60], material: car_paint_white }
+  - { shape: cylinder, axis: l, from: [0, 17, -0.6], to: [30, 21, 60.6], material: car_paint_navy } # the stripe
+  - { shape: box, from: [37, 34, 5], to: [58, 46, 55], taper: [0.56, 0.6], material: car_glass } # the windows of the pilots
+  - { shape: box, from: [39, 44.6, 14], to: [54, 49, 46], taper: [0.9, 0.9], material: car_paint_white }
+  - { shape: box, from: [45, 34, 28.8], to: [58.6, 45, 31.2], taper: [0.7, 1], material: car_paint_white }
+  - { shape: box, from: [6, 24, -0.8], to: [11, 31, 60.8], material: car_glass }
+  - { shape: box, from: [40, 3, 27], to: [44, 14, 33], material: steel } # the wheel under it
+  - { shape: cylinder, axis: w, from: [35, 0, 24], to: [49, 11, 28], material: tyre }
+  - { shape: cylinder, axis: w, from: [35, 0, 32], to: [49, 11, 36], material: tyre }
+  - { shape: ellipsoid, from: [57, 23, 25], to: [65, 33, 35], material: black_plastic }
+variants:
+  - { id: tan, name: Tan, materials: { car_paint_white: military_tan, car_paint_navy: military_tan } }

@@ -1,0 +1,22 @@
+id: missile_crates
+type: PieceKind
+name: Missile crates
+stands_on: tiles
+size: [5, 1]
+sight: open
+shelters: true
+parts: # long crates of olive, stacked
+  - { shape: box, from: [1, 0, 1], to: [74, 2, 14], material: dark_wood }
+  - { shape: box, from: [1, 2, 1.4], to: [74, 11.4, 13.6], material: crate_olive }
+  - { shape: box, from: [1, 11.4, 2], to: [74, 12.4, 13], material: dark_wood }
+  - { shape: box, from: [4, 12.4, 1.4], to: [70, 21.8, 13.6], material: crate_olive }
+  - { shape: box, from: [8, 2, 1], to: [11, 11.6, 14], material: military_green } # the bands and the catches
+  - { shape: box, from: [8, 12.4, 1], to: [11, 22, 14], material: military_green }
+  - { shape: box, from: [8.8, 15, 13.8], to: [10.2, 18, 14.6], material: steel }
+  - { shape: box, from: [34, 2, 1], to: [37, 11.6, 14], material: military_green }
+  - { shape: box, from: [34, 12.4, 1], to: [37, 22, 14], material: military_green }
+  - { shape: box, from: [34.8, 15, 13.8], to: [36.2, 18, 14.6], material: steel }
+  - { shape: box, from: [62, 2, 1], to: [65, 11.6, 14], material: military_green }
+  - { shape: box, from: [62, 12.4, 1], to: [65, 22, 14], material: military_green }
+  - { shape: box, from: [62.8, 15, 13.8], to: [64.2, 18, 14.6], material: steel }
+  - { shape: box, from: [18, 15, 13.4], to: [30, 19, 13.9], material: signal_amber } # what is written on it

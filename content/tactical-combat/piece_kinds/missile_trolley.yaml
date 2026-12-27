@@ -1,0 +1,28 @@
+id: missile_trolley
+type: PieceKind
+name: Missile on a trolley
+stands_on: tiles
+size: [6, 2]
+sight: open
+shelters: true
+parts: # its head points east
+  - { shape: box, from: [4, 5, 7], to: [76, 8, 23], material: safety_yellow } # the trolley
+  - { shape: cylinder, axis: w, from: [4.6, 0, 5], to: [11.4, 6.8, 8], material: tyre } # its wheels
+  - { shape: cylinder, axis: w, from: [4.6, 0, 22], to: [11.4, 6.8, 25], material: tyre }
+  - { shape: cylinder, axis: w, from: [6.23, 1.63, 4.6], to: [9.77, 5.17, 5.1], material: steel }
+  - { shape: cylinder, axis: w, from: [6.23, 1.63, 24.9], to: [9.77, 5.17, 25.4], material: steel }
+  - { shape: cylinder, axis: w, from: [62.6, 0, 5], to: [69.4, 6.8, 8], material: tyre }
+  - { shape: cylinder, axis: w, from: [62.6, 0, 22], to: [69.4, 6.8, 25], material: tyre }
+  - { shape: cylinder, axis: w, from: [64.23, 1.63, 4.6], to: [67.77, 5.17, 5.1], material: steel }
+  - { shape: cylinder, axis: w, from: [64.23, 1.63, 24.9], to: [67.77, 5.17, 25.4], material: steel }
+  - { shape: box, from: [14, 8, 6], to: [19, 14, 24], material: dark_steel } # the cradles
+  - { shape: box, from: [56, 8, 6], to: [61, 14, 24], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [2, 10, 7.5], to: [72, 25, 22.5], material: car_paint_white } # the missile
+  - { shape: ellipsoid, from: [58, 10, 7.5], to: [89, 25, 22.5], material: signal_red } # its head
+  - { shape: cylinder, axis: l, from: [30, 9.7, 7.2], to: [32, 25.3, 22.8], material: car_paint_coal } # its bands
+  - { shape: cylinder, axis: l, from: [68, 9.7, 7.2], to: [70, 25.3, 22.8], material: car_paint_coal }
+  - { shape: box, from: [1, 16.6, 1], to: [13, 18.4, 29], material: car_paint_coal } # its fins
+  - { shape: box, from: [1, 4, 14], to: [13, 31, 16], material: car_paint_coal }
+  - { shape: cylinder, axis: l, from: [0, 12, 9.5], to: [3, 23, 20.5], material: car_interior }
+variants:
+  - { id: olive, name: Olive, materials: { car_paint_white: military_green } }

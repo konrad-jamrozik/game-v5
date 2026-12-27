@@ -161,12 +161,22 @@ export const racks =
     room.lineUp(NORTH, along, 0, 1)
   }
 
-/** Bunk beds with their heads to the back and to the front, lockers between them. */
+/**
+ * Bunk beds with their heads to the two long sides, a Tile between one and the next and a way along the middle, and
+ * lockers against the short sides.
+ */
 export const dormitory: Furnish = (room) => {
-  for (let u = 0; u + 1 < room.w; u += 3) {
-    for (const side of [NORTH, SOUTH] as const) {
-      room.against(side, 'bunk_bed', u)
-      room.against(side, 'lockers', u + 2)
+  const isWide = room.w >= room.d
+  const [long, deep] = isWide ? [room.w, room.d] : [room.d, room.w]
+  room.lineUp(isWide ? WEST : NORTH, ['lockers'], Math.floor((deep - 2) / 2))
+  room.lineUp(isWide ? EAST : SOUTH, ['lockers'], Math.floor((deep - 2) / 2))
+  for (let at = 1; at < long - 1; at += 2) {
+    if (isWide) {
+      room.fit('bunk_bed', at, 0, 1)
+      room.fit('bunk_bed', at, room.d - 2, 3)
+    } else {
+      room.fit('bunk_bed', 0, at, 0)
+      room.fit('bunk_bed', room.w - 2, at, 2)
     }
   }
 }

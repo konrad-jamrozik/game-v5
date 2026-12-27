@@ -1,0 +1,67 @@
+id: snowy_pine
+type: PieceKind
+name: Snowy pine
+stands_on: tiles
+sight: blocked
+shelters: false
+parts: # three tiers of needles, each with snow on it, which stop no shot, and the trunk, which does
+  - { shape: cylinder, axis: y, from: [-12, 12, -12], to: [27, 42, 27], taper: [0.42, 0.42], material: pine_needles }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [-8.75, 22.2, -8.75],
+      to: [23.75, 42.6, 23.75],
+      taper: [0.57, 0.57],
+      material: snowy_needles,
+    }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [-5.08, 33, -5.08],
+      to: [20.08, 43.4, 20.08],
+      taper: [0.73, 0.73],
+      material: snow_cover,
+    }
+  - { shape: cylinder, axis: y, from: [-8, 34, -8], to: [23, 62, 23], taper: [0.38, 0.38], material: pine_needles }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [-5.33, 43.52, -5.33],
+      to: [20.33, 62.6, 20.33],
+      taper: [0.54, 0.54],
+      material: snowy_needles,
+    }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [-2.27, 53.6, -2.27],
+      to: [17.27, 63.4, 17.27],
+      taper: [0.71, 0.71],
+      material: snow_cover,
+    }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [-3.5, 54, -3.5],
+      to: [18.5, 85, 18.5],
+      taper: [0.06, 0.06],
+      material: pine_needles,
+    }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [-0.58, 64.54, -0.58],
+      to: [15.58, 85.6, 15.58],
+      taper: [0.21, 0.21],
+      material: snowy_needles,
+    }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [2.74, 75.7, 2.74],
+      to: [12.26, 86.4, 12.26],
+      taper: [0.35, 0.35],
+      material: snow_cover,
+    }
+  - { shape: cylinder, axis: y, from: [5.5, 0, 5.5], to: [9.5, 34, 9.5], taper: [0.6, 0.6], material: bark }
+  - { shape: cylinder, axis: y, from: [-1, 0, -1], to: [16, 2.6, 16], taper: [0.5, 0.5], material: snow_cover } # the snow around its foot

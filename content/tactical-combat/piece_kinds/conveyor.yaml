@@ -1,0 +1,29 @@
+id: conveyor
+type: PieceKind
+name: Conveyor
+stands_on: tiles
+size: [4, 1]
+sight: open
+shelters: true
+parts: # its belt runs from west to east
+  - { shape: box, from: [0, 2, 2], to: [60, 12, 3.4], material: steel_blue } # the two sides
+  - { shape: box, from: [0, 2, 11.6], to: [60, 12, 13], material: steel_blue }
+  - { shape: box, from: [3, 0, 2], to: [6, 3, 3.4], material: dark_steel } # the feet
+  - { shape: box, from: [3, 0, 11.6], to: [6, 3, 13], material: dark_steel }
+  - { shape: box, from: [3, 4, 3.4], to: [6, 6, 11.6], material: dark_steel }
+  - { shape: box, from: [28.5, 0, 2], to: [31.5, 3, 3.4], material: dark_steel }
+  - { shape: box, from: [28.5, 0, 11.6], to: [31.5, 3, 13], material: dark_steel }
+  - { shape: box, from: [28.5, 4, 3.4], to: [31.5, 6, 11.6], material: dark_steel }
+  - { shape: box, from: [54, 0, 2], to: [57, 3, 3.4], material: dark_steel }
+  - { shape: box, from: [54, 0, 11.6], to: [57, 3, 13], material: dark_steel }
+  - { shape: box, from: [54, 4, 3.4], to: [57, 6, 11.6], material: dark_steel }
+  - { shape: box, from: [1, 9.4, 3.4], to: [59, 11.4, 11.6], material: black_plastic } # the belt
+  - { shape: cylinder, axis: w, from: [0, 8.6, 3.4], to: [2.8, 11.4, 11.6], material: steel }
+  - { shape: cylinder, axis: w, from: [57.2, 8.6, 3.4], to: [60, 11.4, 11.6], material: steel }
+  - { shape: box, from: [7, 11.4, 4], to: [16, 17.4, 11], material: cardboard } # what it carries
+  - { shape: box, from: [7, 13.8, 7], to: [16, 17.5, 8], material: canvas }
+  - { shape: box, from: [31, 11.4, 3.8], to: [42, 19.4, 11.2], material: cardboard }
+  - { shape: box, from: [31, 11.5, 7], to: [42, 19.5, 8], material: canvas }
+  - { shape: box, from: [46, 11.4, 4.4], to: [53, 15.4, 10.6], material: cardboard }
+variants:
+  - { id: yellow, name: Yellow, materials: { steel_blue: safety_yellow } }

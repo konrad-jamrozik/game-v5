@@ -320,7 +320,7 @@ const VEHICLES =
   /^(sedan|hatchback|pickup|van|bus|police_car|ambulance|fire_engine|lorry|semi_trailer|tractor_unit|military_truck|armoured_car|missile_carrier|fuel_truck|technical|battle_tank)$/
 const TRASH = /^(dumpster|skip_container)$/
 
-/** Cars where none can drive, trash containers in the open, and Sandbags that shield nothing. */
+/** Cars where none can drive, trash containers in the open, Sandbags that shield nothing, and what no roof covers. */
 function objectProblems(canvas: Canvas): string[] {
   const problems: string[] = []
   const sandbags = new Set(canvas.objects.filter(({ kind }) => kind === 'sandbags').map(({ x, y }) => canvas.at(x, y)))
@@ -332,6 +332,11 @@ function objectProblems(canvas: Canvas): string[] {
       !tiles.every(([a, b]) => canvas.driven[canvas.at(a, b)] === 1 || canvas.use[canvas.at(a, b)] === BUILDING)
     ) {
       problems.push(`The ${kind} at ${x}, ${y} stands where no car drives`)
+    }
+    const [first = [x, y]] = tiles
+    const ceiling = canvas.ceilings.get(canvas.building[canvas.at(...first)] ?? 0) ?? Infinity
+    if (canvas.kinds.tall(kind) > ceiling) {
+      problems.push(`The ${kind} at ${x}, ${y} is higher than the roof over it`)
     }
     const isBesideLine = tiles.some(([a, b]) =>
       SIDES.some((side) => {

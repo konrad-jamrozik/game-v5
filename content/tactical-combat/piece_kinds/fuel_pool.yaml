@@ -1,0 +1,92 @@
+id: fuel_pool
+type: PieceKind
+name: Fuel pool
+stands_on: tiles
+size: [6, 5]
+sight: open
+shelters: true
+parts: # spent fuel under water that glows, with a crane over it; for a hall of High walls
+  - { shape: box, from: [0, 0, 0], to: [90, 11, 5], material: white_plaster } # the walls of the pool
+  - { shape: box, from: [0, 0, 70], to: [90, 11, 75], material: white_plaster }
+  - { shape: box, from: [0, 0, 5], to: [5, 11, 70], material: white_plaster }
+  - { shape: box, from: [85, 0, 5], to: [90, 11, 70], material: white_plaster }
+  - { shape: box, from: [5, 0, 5], to: [85, 3, 70], material: car_interior }
+  - { shape: box, from: [9, 3, 9], to: [16, 6.6, 16], material: dark_steel } # the racks of fuel
+  - { shape: box, from: [9, 3, 18], to: [16, 6.6, 25], material: dark_steel }
+  - { shape: box, from: [9, 3, 27], to: [16, 6.6, 34], material: dark_steel }
+  - { shape: box, from: [9, 3, 36], to: [16, 6.6, 43], material: dark_steel }
+  - { shape: box, from: [9, 3, 45], to: [16, 6.6, 52], material: dark_steel }
+  - { shape: box, from: [9, 3, 54], to: [16, 6.6, 61], material: dark_steel }
+  - { shape: box, from: [9, 3, 63], to: [16, 6.6, 70], material: dark_steel }
+  - { shape: box, from: [18, 3, 9], to: [25, 6.6, 16], material: dark_steel }
+  - { shape: box, from: [18, 3, 18], to: [25, 6.6, 25], material: dark_steel }
+  - { shape: box, from: [18, 3, 27], to: [25, 6.6, 34], material: dark_steel }
+  - { shape: box, from: [18, 3, 36], to: [25, 6.6, 43], material: dark_steel }
+  - { shape: box, from: [18, 3, 45], to: [25, 6.6, 52], material: dark_steel }
+  - { shape: box, from: [18, 3, 54], to: [25, 6.6, 61], material: dark_steel }
+  - { shape: box, from: [18, 3, 63], to: [25, 6.6, 70], material: dark_steel }
+  - { shape: box, from: [27, 3, 9], to: [34, 6.6, 16], material: dark_steel }
+  - { shape: box, from: [27, 3, 18], to: [34, 6.6, 25], material: dark_steel }
+  - { shape: box, from: [27, 3, 27], to: [34, 6.6, 34], material: dark_steel }
+  - { shape: box, from: [27, 3, 36], to: [34, 6.6, 43], material: dark_steel }
+  - { shape: box, from: [27, 3, 45], to: [34, 6.6, 52], material: dark_steel }
+  - { shape: box, from: [27, 3, 54], to: [34, 6.6, 61], material: dark_steel }
+  - { shape: box, from: [27, 3, 63], to: [34, 6.6, 70], material: dark_steel }
+  - { shape: box, from: [36, 3, 9], to: [43, 6.6, 16], material: dark_steel }
+  - { shape: box, from: [36, 3, 18], to: [43, 6.6, 25], material: dark_steel }
+  - { shape: box, from: [36, 3, 27], to: [43, 6.6, 34], material: dark_steel }
+  - { shape: box, from: [36, 3, 36], to: [43, 6.6, 43], material: dark_steel }
+  - { shape: box, from: [36, 3, 45], to: [43, 6.6, 52], material: dark_steel }
+  - { shape: box, from: [36, 3, 54], to: [43, 6.6, 61], material: dark_steel }
+  - { shape: box, from: [36, 3, 63], to: [43, 6.6, 70], material: dark_steel }
+  - { shape: box, from: [45, 3, 9], to: [52, 6.6, 16], material: dark_steel }
+  - { shape: box, from: [45, 3, 18], to: [52, 6.6, 25], material: dark_steel }
+  - { shape: box, from: [45, 3, 27], to: [52, 6.6, 34], material: dark_steel }
+  - { shape: box, from: [45, 3, 36], to: [52, 6.6, 43], material: dark_steel }
+  - { shape: box, from: [45, 3, 45], to: [52, 6.6, 52], material: dark_steel }
+  - { shape: box, from: [45, 3, 54], to: [52, 6.6, 61], material: dark_steel }
+  - { shape: box, from: [45, 3, 63], to: [52, 6.6, 70], material: dark_steel }
+  - { shape: box, from: [54, 3, 9], to: [61, 6.6, 16], material: dark_steel }
+  - { shape: box, from: [54, 3, 18], to: [61, 6.6, 25], material: dark_steel }
+  - { shape: box, from: [54, 3, 27], to: [61, 6.6, 34], material: dark_steel }
+  - { shape: box, from: [54, 3, 36], to: [61, 6.6, 43], material: dark_steel }
+  - { shape: box, from: [54, 3, 45], to: [61, 6.6, 52], material: dark_steel }
+  - { shape: box, from: [54, 3, 54], to: [61, 6.6, 61], material: dark_steel }
+  - { shape: box, from: [54, 3, 63], to: [61, 6.6, 70], material: dark_steel }
+  - { shape: box, from: [63, 3, 9], to: [70, 6.6, 16], material: dark_steel }
+  - { shape: box, from: [63, 3, 18], to: [70, 6.6, 25], material: dark_steel }
+  - { shape: box, from: [63, 3, 27], to: [70, 6.6, 34], material: dark_steel }
+  - { shape: box, from: [63, 3, 36], to: [70, 6.6, 43], material: dark_steel }
+  - { shape: box, from: [63, 3, 45], to: [70, 6.6, 52], material: dark_steel }
+  - { shape: box, from: [63, 3, 54], to: [70, 6.6, 61], material: dark_steel }
+  - { shape: box, from: [63, 3, 63], to: [70, 6.6, 70], material: dark_steel }
+  - { shape: box, from: [72, 3, 9], to: [79, 6.6, 16], material: dark_steel }
+  - { shape: box, from: [72, 3, 18], to: [79, 6.6, 25], material: dark_steel }
+  - { shape: box, from: [72, 3, 27], to: [79, 6.6, 34], material: dark_steel }
+  - { shape: box, from: [72, 3, 36], to: [79, 6.6, 43], material: dark_steel }
+  - { shape: box, from: [72, 3, 45], to: [79, 6.6, 52], material: dark_steel }
+  - { shape: box, from: [72, 3, 54], to: [79, 6.6, 61], material: dark_steel }
+  - { shape: box, from: [72, 3, 63], to: [79, 6.6, 70], material: dark_steel }
+  - { shape: box, from: [81, 3, 9], to: [88, 6.6, 16], material: dark_steel }
+  - { shape: box, from: [81, 3, 18], to: [88, 6.6, 25], material: dark_steel }
+  - { shape: box, from: [81, 3, 27], to: [88, 6.6, 34], material: dark_steel }
+  - { shape: box, from: [81, 3, 36], to: [88, 6.6, 43], material: dark_steel }
+  - { shape: box, from: [81, 3, 45], to: [88, 6.6, 52], material: dark_steel }
+  - { shape: box, from: [81, 3, 54], to: [88, 6.6, 61], material: dark_steel }
+  - { shape: box, from: [81, 3, 63], to: [88, 6.6, 70], material: dark_steel }
+  - { shape: box, from: [5, 3, 5], to: [85, 8.6, 70], material: glowing_water } # the water
+  - { shape: box, from: [-0.4, 11, -0.4], to: [90.4, 12, 1.6], material: safety_yellow }
+  - { shape: box, from: [-0.4, 11, 73.4], to: [90.4, 12, 75.4], material: safety_yellow }
+  - { shape: box, from: [-0.4, 11, 1.6], to: [1.6, 12, 73.4], material: safety_yellow }
+  - { shape: box, from: [88.4, 11, 1.6], to: [90.4, 12, 73.4], material: safety_yellow }
+  - { shape: box, from: [54, 12, 0.6], to: [57, 44, 4], material: safety_yellow } # the crane, on a wheel at each side
+  - { shape: box, from: [66, 12, 0.6], to: [69, 44, 4], material: safety_yellow }
+  - { shape: box, from: [52, 10.6, 1], to: [71, 14, 3.6], material: dark_steel }
+  - { shape: box, from: [54, 12, 71], to: [57, 44, 74.4], material: safety_yellow }
+  - { shape: box, from: [66, 12, 71], to: [69, 44, 74.4], material: safety_yellow }
+  - { shape: box, from: [52, 10.6, 71.4], to: [71, 14, 74], material: dark_steel }
+  - { shape: box, from: [53, 42, 0], to: [57, 48, 75], material: safety_yellow } # its two beams
+  - { shape: box, from: [66, 42, 0], to: [70, 48, 75], material: safety_yellow }
+  - { shape: box, from: [54, 47, 28], to: [69, 54, 42], material: steel_blue } # the winch, and what hangs from it
+  - { shape: cylinder, axis: y, from: [60, 12, 33.6], to: [62.6, 47, 36.2], material: steel }
+  - { shape: box, from: [58, 8, 31.6], to: [64.6, 13, 38.2], material: dark_steel }

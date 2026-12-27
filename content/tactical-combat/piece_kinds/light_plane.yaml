@@ -1,0 +1,33 @@
+id: light_plane
+type: PieceKind
+name: Light plane
+stands_on: tiles
+size: [6, 3]
+sight: open
+shelters: true
+parts: # its nose points east; its wing is above a standing body
+  - { shape: box, from: [40, 8, 14], to: [70, 28, 31], material: car_paint_white } # the cabin
+  - { shape: box, from: [44, 18, 13.6], to: [66, 27, 31.4], material: car_glass }
+  - { shape: box, from: [64, 18, 15], to: [70.4, 26, 30], taper: [0.7, 0.9], material: car_glass }
+  - { shape: cylinder, axis: l, from: [68, 8, 14.6], to: [82, 21, 30.4], material: car_paint_white } # the engine
+  - { shape: ellipsoid, from: [80, 11, 18.4], to: [89, 18.6, 26.6], material: car_paint_red }
+  - { shape: box, from: [84.6, 3, 21.4], to: [85.8, 27, 23.6], material: black_steel } # the propeller
+  - { shape: box, from: [28, 10, 15.1], to: [41, 24, 29.9], material: car_paint_white } # the tail, thinner toward its end
+  - { shape: box, from: [16, 12.6, 16.9], to: [29, 23.4, 28.1], material: car_paint_white }
+  - { shape: box, from: [2, 15, 18.7], to: [17, 22.8, 26.3], material: car_paint_white }
+  - { shape: box, from: [0, 22, 21.4], to: [13, 42, 23.6], taper: [0.6, 1], material: car_paint_red } # the fin
+  - { shape: box, from: [0, 21, 5], to: [11, 22.6, 40], material: car_paint_white } # the tailplane
+  - { shape: box, from: [44, 28, -28], to: [63, 31, 73], material: car_paint_white } # the wing
+  - { shape: box, from: [43.6, 28.4, -28.6], to: [63.4, 31.4, -20], material: car_paint_red }
+  - { shape: box, from: [43.6, 28.4, 65], to: [63.4, 31.4, 73.6], material: car_paint_red }
+  - { shape: box, from: [6, 16, 14], to: [68, 18, 31], taper: [1, 1], material: car_paint_red } # the stripe
+  - { shape: cylinder, axis: w, from: [46, 0, 8], to: [56, 10, 11.4], material: tyre } # the wheels
+  - { shape: box, from: [49.6, 5, 10], to: [52.4, 11, 19], material: steel }
+  - { shape: cylinder, axis: w, from: [46, 0, 34], to: [56, 10, 37.4], material: tyre }
+  - { shape: box, from: [49.6, 5, 26], to: [52.4, 11, 35], material: steel }
+  - { shape: cylinder, axis: w, from: [73, 0, 21], to: [81, 8, 24], material: tyre }
+  - { shape: box, from: [76, 4, 21.8], to: [78, 10, 23.2], material: steel }
+  - { shape: box, from: [52, 11, 4], to: [54, 28, 6], material: steel }
+  - { shape: box, from: [52, 11, 39], to: [54, 28, 41], material: steel }
+variants:
+  - { id: blue, name: Blue, materials: { car_paint_red: car_paint_blue } }

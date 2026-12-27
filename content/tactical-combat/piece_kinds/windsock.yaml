@@ -1,0 +1,17 @@
+id: windsock
+type: PieceKind
+name: Windsock
+stands_on: tiles
+sight: open
+shelters: false
+parts: # it blows to the east
+  - { shape: cylinder, axis: y, from: [4, 0, 4], to: [11, 2, 11], material: concrete }
+  - { shape: cylinder, axis: y, from: [6.6, 2, 6.6], to: [8.4, 74, 8.4], material: car_paint_white } # the mast
+  - { shape: cylinder, axis: y, from: [6.4, 12, 6.4], to: [8.6, 20, 8.6], material: signal_red } # its red bands
+  - { shape: cylinder, axis: y, from: [6.4, 28, 6.4], to: [8.6, 36, 8.6], material: signal_red }
+  - { shape: cylinder, axis: y, from: [6.4, 44, 6.4], to: [8.6, 52, 8.6], material: signal_red }
+  - { shape: cylinder, axis: y, from: [6.4, 60, 6.4], to: [8.6, 68, 8.6], material: signal_red }
+  - { shape: cylinder, axis: l, from: [8, 62, 2.5], to: [16, 72, 12.5], material: orange_plastic } # the sock
+  - { shape: cylinder, axis: l, from: [16, 61.7, 3.1], to: [24, 70.5, 11.9], material: enamel }
+  - { shape: cylinder, axis: l, from: [24, 61.4, 3.7], to: [32, 69, 11.3], material: orange_plastic }
+  - { shape: cylinder, axis: l, from: [32, 61.1, 4.3], to: [40, 67.5, 10.7], material: enamel }

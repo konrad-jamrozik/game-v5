@@ -1,0 +1,34 @@
+id: filter_bed
+type: PieceKind
+name: Filter bed
+stands_on: tiles
+size: [6, 4]
+sight: open
+shelters: true
+parts: # a basin through whose sand the water runs, open above
+  - { shape: box, from: [0, 0, 0], to: [90, 11, 4], material: concrete } # the walls around it
+  - { shape: box, from: [0, 0, 56], to: [90, 11, 60], material: concrete }
+  - { shape: box, from: [0, 0, 4], to: [4, 11, 56], material: concrete }
+  - { shape: box, from: [86, 0, 4], to: [90, 11, 56], material: concrete }
+  - { shape: box, from: [-0.4, 11, -0.4], to: [90.4, 12.4, 4.6], material: cap_stone }
+  - { shape: box, from: [-0.4, 11, 55.4], to: [90.4, 12.4, 60.4], material: cap_stone }
+  - { shape: box, from: [-0.4, 11, 4.6], to: [4.6, 12.4, 55.4], material: cap_stone }
+  - { shape: box, from: [85.4, 11, 4.6], to: [90.4, 12.4, 55.4], material: cap_stone }
+  - { shape: box, from: [4, 0, 4], to: [86, 7, 56], material: water } # the water
+  - { shape: box, from: [16, 6.4, 4], to: [20, 9, 56], material: steel } # the gutters over it
+  - { shape: box, from: [16.8, 8.6, 4], to: [19.2, 9.2, 56], material: water }
+  - { shape: box, from: [34, 6.4, 4], to: [38, 9, 56], material: steel }
+  - { shape: box, from: [34.8, 8.6, 4], to: [37.2, 9.2, 56], material: water }
+  - { shape: box, from: [52, 6.4, 4], to: [56, 9, 56], material: steel }
+  - { shape: box, from: [52.8, 8.6, 4], to: [55.2, 9.2, 56], material: water }
+  - { shape: box, from: [70, 6.4, 4], to: [74, 9, 56], material: steel }
+  - { shape: box, from: [70.8, 8.6, 4], to: [73.2, 9.2, 56], material: water }
+  - { shape: box, from: [4, 9, 27], to: [86, 11, 33], material: steel } # the walk across it, and its railing
+  - { shape: box, from: [6, 11, 27], to: [7, 21, 28], material: safety_yellow }
+  - { shape: box, from: [19, 11, 27], to: [20, 21, 28], material: safety_yellow }
+  - { shape: box, from: [32, 11, 27], to: [33, 21, 28], material: safety_yellow }
+  - { shape: box, from: [45, 11, 27], to: [46, 21, 28], material: safety_yellow }
+  - { shape: box, from: [58, 11, 27], to: [59, 21, 28], material: safety_yellow }
+  - { shape: box, from: [71, 11, 27], to: [72, 21, 28], material: safety_yellow }
+  - { shape: box, from: [84, 11, 27], to: [85, 21, 28], material: safety_yellow }
+  - { shape: box, from: [5, 20.4, 27], to: [85, 21.4, 28], material: safety_yellow }

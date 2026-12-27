@@ -1,0 +1,63 @@
+id: reactor
+type: PieceKind
+name: Reactor
+stands_on: tiles
+size: [5, 5]
+sight: blocked
+shelters: true
+parts: # the head of a reactor in its shield; for a hall of High walls
+  - { shape: box, from: [0, 0, 0], to: [75, 8, 75], material: concrete } # the shield
+  - { shape: box, from: [0, 7, 0], to: [75, 9, 75], material: safety_yellow }
+  - { shape: box, from: [2.4, 7.4, 2.4], to: [72.6, 9.2, 72.6], material: steel }
+  - { shape: cylinder, axis: y, from: [7, 8, 7], to: [68, 15, 68], material: dark_steel } # the ring of bolts
+  - { shape: cylinder, axis: y, from: [62.8, 14, 35.8], to: [66.2, 19, 39.2], material: chrome }
+  - { shape: cylinder, axis: y, from: [60.74, 14, 46.13], to: [64.14, 19, 49.53], material: chrome }
+  - { shape: cylinder, axis: y, from: [54.89, 14, 54.89], to: [58.29, 19, 58.29], material: chrome }
+  - { shape: cylinder, axis: y, from: [46.13, 14, 60.74], to: [49.53, 19, 64.14], material: chrome }
+  - { shape: cylinder, axis: y, from: [35.8, 14, 62.8], to: [39.2, 19, 66.2], material: chrome }
+  - { shape: cylinder, axis: y, from: [25.47, 14, 60.74], to: [28.87, 19, 64.14], material: chrome }
+  - { shape: cylinder, axis: y, from: [16.71, 14, 54.89], to: [20.11, 19, 58.29], material: chrome }
+  - { shape: cylinder, axis: y, from: [10.86, 14, 46.13], to: [14.26, 19, 49.53], material: chrome }
+  - { shape: cylinder, axis: y, from: [8.8, 14, 35.8], to: [12.2, 19, 39.2], material: chrome }
+  - { shape: cylinder, axis: y, from: [10.86, 14, 25.47], to: [14.26, 19, 28.87], material: chrome }
+  - { shape: cylinder, axis: y, from: [16.71, 14, 16.71], to: [20.11, 19, 20.11], material: chrome }
+  - { shape: cylinder, axis: y, from: [25.47, 14, 10.86], to: [28.87, 19, 14.26], material: chrome }
+  - { shape: cylinder, axis: y, from: [35.8, 14, 8.8], to: [39.2, 19, 12.2], material: chrome }
+  - { shape: cylinder, axis: y, from: [46.13, 14, 10.86], to: [49.53, 19, 14.26], material: chrome }
+  - { shape: cylinder, axis: y, from: [54.89, 14, 16.71], to: [58.29, 19, 20.11], material: chrome }
+  - { shape: cylinder, axis: y, from: [60.74, 14, 25.47], to: [64.14, 19, 28.87], material: chrome }
+  - { shape: ellipsoid, from: [13, 2, 13], to: [62, 32, 62], material: steel } # the head
+  - { shape: cylinder, axis: y, from: [35.4, 26, 35.4], to: [39.6, 48, 39.6], material: bus_cream } # the drives of the control rods
+  - { shape: cylinder, axis: y, from: [34.8, 47, 34.8], to: [40.2, 49, 40.2], material: steel_blue }
+  - { shape: cylinder, axis: y, from: [25.4, 26, 35.4], to: [29.6, 48, 39.6], material: bus_cream }
+  - { shape: cylinder, axis: y, from: [24.8, 47, 34.8], to: [30.2, 49, 40.2], material: steel_blue }
+  - { shape: cylinder, axis: y, from: [45.4, 26, 35.4], to: [49.6, 48, 39.6], material: bus_cream }
+  - { shape: cylinder, axis: y, from: [44.8, 47, 34.8], to: [50.2, 49, 40.2], material: steel_blue }
+  - { shape: cylinder, axis: y, from: [35.4, 26, 25.4], to: [39.6, 48, 29.6], material: bus_cream }
+  - { shape: cylinder, axis: y, from: [34.8, 47, 24.8], to: [40.2, 49, 30.2], material: steel_blue }
+  - { shape: cylinder, axis: y, from: [35.4, 26, 45.4], to: [39.6, 48, 49.6], material: bus_cream }
+  - { shape: cylinder, axis: y, from: [34.8, 47, 44.8], to: [40.2, 49, 50.2], material: steel_blue }
+  - { shape: cylinder, axis: y, from: [26.4, 26, 26.4], to: [30.6, 48, 30.6], material: bus_cream }
+  - { shape: cylinder, axis: y, from: [25.8, 47, 25.8], to: [31.2, 49, 31.2], material: steel_blue }
+  - { shape: cylinder, axis: y, from: [44.4, 26, 26.4], to: [48.6, 48, 30.6], material: bus_cream }
+  - { shape: cylinder, axis: y, from: [43.8, 47, 25.8], to: [49.2, 49, 31.2], material: steel_blue }
+  - { shape: cylinder, axis: y, from: [26.4, 26, 44.4], to: [30.6, 48, 48.6], material: bus_cream }
+  - { shape: cylinder, axis: y, from: [25.8, 47, 43.8], to: [31.2, 49, 49.2], material: steel_blue }
+  - { shape: cylinder, axis: y, from: [44.4, 26, 44.4], to: [48.6, 48, 48.6], material: bus_cream }
+  - { shape: cylinder, axis: y, from: [43.8, 47, 43.8], to: [49.2, 49, 49.2], material: steel_blue }
+  - { shape: box, from: [3, 9, 3], to: [4.4, 21, 4.4], material: safety_yellow } # the railing
+  - { shape: box, from: [70.6, 9, 3], to: [72, 21, 4.4], material: safety_yellow }
+  - { shape: box, from: [3, 9, 70.6], to: [4.4, 21, 72], material: safety_yellow }
+  - { shape: box, from: [70.6, 9, 70.6], to: [72, 21, 72], material: safety_yellow }
+  - { shape: box, from: [37, 9, 3], to: [38.4, 21, 4.4], material: safety_yellow }
+  - { shape: box, from: [37, 9, 70.6], to: [38.4, 21, 72], material: safety_yellow }
+  - { shape: box, from: [3, 9, 37], to: [4.4, 21, 38.4], material: safety_yellow }
+  - { shape: box, from: [70.6, 9, 37], to: [72, 21, 38.4], material: safety_yellow }
+  - { shape: box, from: [3, 14.4, 3], to: [72, 15.4, 4], material: safety_yellow }
+  - { shape: box, from: [3, 14.4, 71], to: [72, 15.4, 72], material: safety_yellow }
+  - { shape: box, from: [3, 14.4, 4], to: [4, 15.4, 71], material: safety_yellow }
+  - { shape: box, from: [71, 14.4, 4], to: [72, 15.4, 71], material: safety_yellow }
+  - { shape: box, from: [3, 20, 3], to: [72, 21, 4], material: safety_yellow }
+  - { shape: box, from: [3, 20, 71], to: [72, 21, 72], material: safety_yellow }
+  - { shape: box, from: [3, 20, 4], to: [4, 21, 71], material: safety_yellow }
+  - { shape: box, from: [71, 20, 4], to: [72, 21, 71], material: safety_yellow }

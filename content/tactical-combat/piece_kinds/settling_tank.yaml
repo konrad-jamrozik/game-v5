@@ -1,0 +1,39 @@
+id: settling_tank
+type: PieceKind
+name: Settling tank
+stands_on: tiles
+size: [8, 8]
+sight: open
+shelters: true
+parts: # a round basin, with a bridge that turns over its water
+  - { shape: box, from: [0, 0, 0], to: [120, 7, 120], material: concrete } # the block in which it lies
+  - { shape: box, from: [0, 6.4, 0], to: [120, 7.6, 120], material: cap_stone }
+  - { shape: cylinder, axis: y, from: [2, 7, 2], to: [118, 12.6, 118], material: concrete } # the wall around it
+  - { shape: cylinder, axis: y, from: [6, 12.4, 6], to: [114, 12.8, 114], material: dark_steel } # the gutter, and the water
+  - { shape: cylinder, axis: y, from: [9, 12.6, 9], to: [111, 13.1, 111], material: water }
+  - { shape: cylinder, axis: y, from: [51, 7, 51], to: [69, 17, 69], material: concrete } # the pillar in the middle
+  - { shape: box, from: [54, 16, 54], to: [118, 17.6, 66], material: steel } # the bridge from it to the wall
+  - { shape: box, from: [56, 17.6, 54], to: [57, 28, 55], material: safety_yellow } # its railings
+  - { shape: box, from: [68, 17.6, 54], to: [69, 28, 55], material: safety_yellow }
+  - { shape: box, from: [80, 17.6, 54], to: [81, 28, 55], material: safety_yellow }
+  - { shape: box, from: [92, 17.6, 54], to: [93, 28, 55], material: safety_yellow }
+  - { shape: box, from: [104, 17.6, 54], to: [105, 28, 55], material: safety_yellow }
+  - { shape: box, from: [116, 17.6, 54], to: [117, 28, 55], material: safety_yellow }
+  - { shape: box, from: [56, 27, 54], to: [117, 28.2, 55], material: safety_yellow }
+  - { shape: box, from: [56, 22, 54], to: [117, 22.8, 55], material: safety_yellow }
+  - { shape: box, from: [56, 17.6, 65], to: [57, 28, 66], material: safety_yellow }
+  - { shape: box, from: [68, 17.6, 65], to: [69, 28, 66], material: safety_yellow }
+  - { shape: box, from: [80, 17.6, 65], to: [81, 28, 66], material: safety_yellow }
+  - { shape: box, from: [92, 17.6, 65], to: [93, 28, 66], material: safety_yellow }
+  - { shape: box, from: [104, 17.6, 65], to: [105, 28, 66], material: safety_yellow }
+  - { shape: box, from: [116, 17.6, 65], to: [117, 28, 66], material: safety_yellow }
+  - { shape: box, from: [56, 27, 65], to: [117, 28.2, 66], material: safety_yellow }
+  - { shape: box, from: [56, 22, 65], to: [117, 22.8, 66], material: safety_yellow }
+  - { shape: box, from: [106, 17.6, 56], to: [115, 25, 64], material: steel_blue } # its motor
+  - { shape: box, from: [72, 13, 59], to: [73.6, 16, 61], material: dark_steel }
+  - { shape: box, from: [88, 13, 59], to: [89.6, 16, 61], material: dark_steel }
+  - { shape: box, from: [104, 13, 59], to: [105.6, 16, 61], material: dark_steel }
+  - { shape: box, from: [3, 7.6, 3], to: [12, 17, 12], material: white_panel } # the cabinets at two corners
+  - { shape: box, from: [108, 7.6, 108], to: [117, 17, 117], material: white_panel }
+  - { shape: cylinder, axis: y, from: [104, 7.6, 3], to: [117, 9.4, 16], material: dark_steel } # the lids at the others
+  - { shape: cylinder, axis: y, from: [3, 7.6, 104], to: [16, 9.4, 117], material: dark_steel }

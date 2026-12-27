@@ -1,0 +1,17 @@
+id: throne
+type: PieceKind
+name: Throne
+stands_on: tiles
+sight: open
+shelters: true
+parts: # who sits on it faces south
+  - { shape: box, from: [1, 0, 1], to: [14, 3, 14.6], material: black_lacquer }
+  - { shape: box, from: [2, 3, 2], to: [13, 8, 12], material: dark_wood }
+  - { shape: box, from: [2.6, 8, 3], to: [12.4, 9.6, 12], material: cloth_purple }
+  - { shape: box, from: [2, 8, 1.4], to: [13, 30, 3.4], material: dark_wood } # its back
+  - { shape: box, from: [3.4, 11, 3.2], to: [11.6, 27, 4], material: cloth_purple }
+  - { shape: box, from: [1.4, 8, 3], to: [3.2, 13.6, 12.6], material: gilt } # its arms, and the horns on its back
+  - { shape: cylinder, axis: y, from: [1.4, 29, 1.6], to: [3.2, 35, 3.4], taper: [0.3, 0.3], material: gilt }
+  - { shape: box, from: [11.8, 8, 3], to: [13.6, 13.6, 12.6], material: gilt }
+  - { shape: cylinder, axis: y, from: [11.8, 29, 1.6], to: [13.6, 35, 3.4], taper: [0.3, 0.3], material: gilt }
+  - { shape: cylinder, axis: w, from: [5, 27.6, 1.8], to: [10, 32.6, 3], material: gilt }

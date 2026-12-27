@@ -1,0 +1,30 @@
+id: idol
+type: PieceKind
+name: Idol
+stands_on: tiles
+size: [3, 3]
+sight: blocked
+shelters: true
+parts: # a robed figure that faces south, with the sun behind its head; for a hall of High walls
+  - { shape: box, from: [1, 0, 1], to: [44, 5, 44], material: black_lacquer } # the steps
+  - { shape: box, from: [5, 5, 4], to: [40, 10, 38], material: black_lacquer }
+  - { shape: box, from: [4.6, 9, 3.6], to: [40.4, 10.4, 38.4], material: gilt }
+  - { shape: box, from: [11, 10, 8], to: [34, 38, 30], taper: [0.62, 0.62], material: cloth_purple } # the robe
+  - { shape: box, from: [10.4, 10, 7.4], to: [34.6, 12, 30.6], material: gilt }
+  - { shape: box, from: [20.4, 12, 28.6], to: [24.6, 34, 30], taper: [1, 1], material: gilt }
+  - { shape: box, from: [13, 32, 13], to: [32, 40, 25], taper: [0.7, 0.8], material: cloth_purple } # the shoulders
+  - { shape: box, from: [8, 24, 18], to: [14, 31, 34], material: cloth_purple } # the arms, held out
+  - { shape: box, from: [9, 25, 33], to: [13, 29, 37], material: gilt }
+  - { shape: ellipsoid, from: [7.4, 28.6, 32], to: [14.6, 35.8, 39], material: flames }
+  - { shape: box, from: [31, 24, 18], to: [37, 31, 34], material: cloth_purple }
+  - { shape: box, from: [32, 25, 33], to: [36, 29, 37], material: gilt }
+  - { shape: ellipsoid, from: [30.4, 28.6, 32], to: [37.6, 35.8, 39], material: flames }
+  - { shape: ellipsoid, from: [17.6, 38, 14], to: [27.4, 50, 24], material: gilt } # the head
+  - { shape: box, from: [19.4, 43.4, 23], to: [21.6, 45, 24.4], material: screen_glow } # its eyes
+  - { shape: box, from: [23.4, 43.4, 23], to: [25.6, 45, 24.4], material: screen_glow }
+  - { shape: cylinder, axis: w, from: [9.5, 31, 10], to: [35.5, 57, 11.6], material: gilt } # the sun
+  - { shape: cylinder, axis: w, from: [12.5, 34, 11.4], to: [32.5, 54, 12.2], material: black_lacquer }
+  - { shape: box, from: [21.5, 56, 10.2], to: [23.5, 59, 11.4], material: gilt }
+  - { shape: box, from: [21.5, 28, 10.2], to: [23.5, 31, 11.4], material: gilt }
+  - { shape: box, from: [7, 43, 10.2], to: [10, 45, 11.4], material: gilt }
+  - { shape: box, from: [35, 43, 10.2], to: [38, 45, 11.4], material: gilt }

@@ -1,0 +1,23 @@
+id: chemical_drums
+type: PieceKind
+name: Chemical drums
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # on a pallet
+  - { shape: box, from: [1, 0, 1], to: [29, 2.6, 14], material: crate_wood }
+  - { shape: cylinder, axis: y, from: [2, 2.6, 1.6], to: [14.4, 19, 14], material: safety_yellow } # the drums
+  - { shape: cylinder, axis: y, from: [1.6, 8, 1.2], to: [14.8, 9.2, 14.4], material: black_steel }
+  - { shape: cylinder, axis: y, from: [1.6, 13.4, 1.2], to: [14.8, 14.6, 14.4], material: black_steel }
+  - { shape: cylinder, axis: y, from: [2.8, 18.8, 2.4], to: [13.6, 19.4, 13.2], material: black_steel }
+  - { shape: box, from: [5.6, 9.6, 13.4], to: [10.8, 13, 14.6], material: enamel }
+  - { shape: box, from: [7, 10.4, 14.2], to: [9.4, 12.4, 14.9], material: signal_red }
+  - { shape: cylinder, axis: y, from: [15.6, 2.6, 1.6], to: [28, 19, 14], material: safety_yellow }
+  - { shape: cylinder, axis: y, from: [15.2, 8, 1.2], to: [28.4, 9.2, 14.4], material: black_steel }
+  - { shape: cylinder, axis: y, from: [15.2, 13.4, 1.2], to: [28.4, 14.6, 14.4], material: black_steel }
+  - { shape: cylinder, axis: y, from: [16.4, 18.8, 2.4], to: [27.2, 19.4, 13.2], material: black_steel }
+  - { shape: box, from: [19.2, 9.6, 13.4], to: [24.4, 13, 14.6], material: enamel }
+  - { shape: box, from: [20.6, 10.4, 14.2], to: [23, 12.4, 14.9], material: signal_red }
+variants:
+  - { id: blue, name: Blue, materials: { safety_yellow: barrel_blue } }

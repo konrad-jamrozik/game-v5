@@ -1,0 +1,23 @@
+id: screen_wall
+type: PieceKind
+name: Wall of screens
+stands_on: tiles
+size: [3, 1]
+sight: blocked
+shelters: true
+parts: # its screens face south
+  - { shape: box, from: [1, 0, 1.6], to: [44, 34, 5], material: shelving } # the frame
+  - { shape: box, from: [1, 0, 2], to: [44, 11, 10], material: white_panel } # the cabinet under the screens
+  - { shape: box, from: [0.6, 11, 1.6], to: [44.4, 12.4, 10.6], material: dark_steel }
+  - { shape: box, from: [1.8, 14, 5], to: [15.2, 33.4, 6.6], material: black_plastic } # the screens
+  - { shape: box, from: [2.6, 15, 6.4], to: [14.4, 32.4, 7], material: screen_glow }
+  - { shape: box, from: [3.4, 3, 9.6], to: [13.8, 9, 10.4], material: shelving }
+  - { shape: box, from: [4.2, 7, 10.2], to: [6.8, 8, 10.8], material: status_lights }
+  - { shape: box, from: [15.8, 14, 5], to: [29.2, 33.4, 6.6], material: black_plastic }
+  - { shape: box, from: [16.6, 15, 6.4], to: [28.4, 32.4, 7], material: screen_glow }
+  - { shape: box, from: [17.4, 3, 9.6], to: [27.8, 9, 10.4], material: shelving }
+  - { shape: box, from: [18.2, 7, 10.2], to: [20.8, 8, 10.8], material: status_lights }
+  - { shape: box, from: [29.8, 14, 5], to: [43.2, 33.4, 6.6], material: black_plastic }
+  - { shape: box, from: [30.6, 15, 6.4], to: [42.4, 32.4, 7], material: screen_glow }
+  - { shape: box, from: [31.4, 3, 9.6], to: [41.8, 9, 10.4], material: shelving }
+  - { shape: box, from: [32.2, 7, 10.2], to: [34.8, 8, 10.8], material: status_lights }

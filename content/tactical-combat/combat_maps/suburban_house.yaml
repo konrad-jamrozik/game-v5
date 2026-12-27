@@ -197,9 +197,9 @@ objects:
   - { kind: bookshelf, x: 17, y: 14 }
   - { kind: potted_plant, x: 14, y: 14 }
   - { kind: potted_plant, x: 18, y: 19, turns: 2 }
-  - { kind: bunk_bed, x: 14, y: 9 }
-  - { kind: lockers, x: 16, y: 9 }
-  - { kind: lockers, x: 16, y: 13, turns: 2 }
+  - { kind: lockers, x: 18, y: 11, turns: 1 }
+  - { kind: bunk_bed, x: 15, y: 9, turns: 1 }
+  - { kind: bunk_bed, x: 17, y: 9, turns: 1 }
   - { kind: fridge, x: 21, y: 9 }
   - { kind: kitchen_counter, x: 23, y: 9 }
   - { kind: kitchen_counter, x: 21, y: 10, turns: 3 }
