@@ -119,6 +119,7 @@ export const forestOutpost: PlaceMapPlan = {
         ['leader', 'command', 4],
         ['leader', 'S', 1],
       ],
+      faces: [['leader', 'command', 'wall_with_banner', [1, 3]]],
     })
     map.put('map_table', 32, 10)
 

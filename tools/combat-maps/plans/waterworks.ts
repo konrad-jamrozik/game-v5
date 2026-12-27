@@ -21,13 +21,14 @@ export const waterworks: PlaceMapPlan = {
     map.road('along', 73)
     map.paint([71, 0, 2, 64], 'paving')
     map.pave([26, 25, 47, 4], 'asphalt')
-    map.pave([26, 6, 4, 54], 'asphalt')
+    map.pave([26, 25, 4, 35], 'asphalt')
     map.pave([30, 44, 38, 4], 'asphalt')
     map.pave([64, 29, 4, 15], 'asphalt')
     map.pave([26, 60, 4, 4], 'asphalt')
     map.pave([38, 21, 8, 4], 'asphalt')
-    // The walks around the tanks and between the filter beds.
+    // The yard of the tanks, and the walks between the filter beds.
     map.paint([4, 5, 22, 21], 'gravel')
+    map.pave([26, 5, 4, 20], 'gravel')
     map.paint([4, 30, 18, 27], 'gravel')
     map.paint([22, 41, 4, 2], 'gravel')
     map.paint([0, 27, 13, 2], 'gravel')

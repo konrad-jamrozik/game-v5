@@ -472,85 +472,82 @@ objects:
   - { kind: rock, x: 23, y: 1, turns: 2 }
   - { kind: rock, x: 16, y: 3, turns: 1 }
   - { kind: dead_tree, x: 23, y: 0, turns: 1 }
-  - { kind: bush, x: 79, y: 7, turns: 2 }
-  - { kind: pine, x: 69, y: 8 }
-  - { kind: bush, x: 66, y: 25, turns: 3 }
-  - { kind: birch_tree, x: 74, y: 14 }
-  - { kind: bush, x: 77, y: 44, turns: 1 }
-  - { kind: birch_tree, x: 73, y: 33, turns: 3 }
-  - { kind: rock, x: 72, y: 41 }
-  - { kind: pine, x: 67, y: 49, turns: 1 }
-  - { kind: pine, x: 71, y: 30, turns: 2 }
-  - { kind: pine, x: 66, y: 2, turns: 3 }
-  - { kind: bush, x: 71, y: 14, turns: 2 }
-  - { kind: bush, x: 70, y: 18, turns: 3 }
-  - { kind: bush, x: 76, y: 52 }
-  - { kind: birch_tree, x: 69, y: 52 }
-  - { kind: pine, x: 67, y: 51, turns: 1 }
-  - { kind: pine, x: 72, y: 4, turns: 3 }
-  - { kind: pine, x: 67, y: 48 }
-  - { kind: pine, x: 68, y: 45, turns: 1 }
-  - { kind: birch_tree, x: 76, y: 48 }
-  - { kind: rock, x: 78, y: 5, turns: 2 }
-  - { kind: bush, x: 72, y: 24, turns: 3 }
-  - { kind: bush, x: 77, y: 51, turns: 3 }
-  - { kind: bush, x: 75, y: 31, turns: 1 }
-  - { kind: rock, x: 69, y: 37, turns: 1 }
-  - { kind: birch_tree, x: 66, y: 34, turns: 1 }
-  - { kind: rock, x: 66, y: 0 }
-  - { kind: birch_tree, x: 76, y: 13 }
-  - { kind: rock, x: 72, y: 8, turns: 3 }
-  - { kind: bush, x: 67, y: 36, turns: 2 }
-  - { kind: bush, x: 75, y: 19 }
-  - { kind: pine, x: 78, y: 34 }
-  - { kind: bush, x: 79, y: 2, turns: 2 }
-  - { kind: pine, x: 77, y: 50, turns: 1 }
-  - { kind: bush, x: 72, y: 47, turns: 3 }
-  - { kind: pine, x: 70, y: 9 }
-  - { kind: pine, x: 68, y: 10 }
-  - { kind: birch_tree, x: 75, y: 22, turns: 1 }
-  - { kind: pine, x: 68, y: 43, turns: 3 }
-  - { kind: rock, x: 71, y: 9, turns: 2 }
-  - { kind: pine, x: 76, y: 44, turns: 1 }
-  - { kind: pine, x: 71, y: 38, turns: 1 }
-  - { kind: pine, x: 76, y: 11, turns: 3 }
-  - { kind: pine, x: 69, y: 45, turns: 1 }
-  - { kind: pine, x: 69, y: 44, turns: 2 }
-  - { kind: pine, x: 71, y: 13 }
-  - { kind: dead_tree, x: 69, y: 25 }
-  - { kind: bush, x: 67, y: 53, turns: 1 }
-  - { kind: bush, x: 71, y: 42, turns: 3 }
-  - { kind: bush, x: 71, y: 54, turns: 3 }
-  - { kind: pine, x: 69, y: 49, turns: 3 }
-  - { kind: pine, x: 79, y: 22, turns: 3 }
-  - { kind: bush, x: 73, y: 20, turns: 1 }
-  - { kind: pine, x: 77, y: 10, turns: 3 }
-  - { kind: pine, x: 74, y: 22, turns: 3 }
-  - { kind: bush, x: 77, y: 34, turns: 1 }
-  - { kind: bush, x: 76, y: 25 }
-  - { kind: bush, x: 72, y: 48, turns: 3 }
-  - { kind: bush, x: 73, y: 10, turns: 3 }
-  - { kind: dead_tree, x: 31, y: 62, turns: 1 }
-  - { kind: birch_tree, x: 18, y: 61, turns: 3 }
-  - { kind: bush, x: 63, y: 60, turns: 1 }
-  - { kind: dead_tree, x: 61, y: 57, turns: 1 }
-  - { kind: rock, x: 20, y: 61, turns: 3 }
-  - { kind: dead_tree, x: 46, y: 63, turns: 2 }
-  - { kind: pine, x: 32, y: 60, turns: 2 }
-  - { kind: bush, x: 56, y: 56, turns: 2 }
-  - { kind: dead_tree, x: 32, y: 63, turns: 2 }
-  - { kind: pine, x: 50, y: 58 }
+  - { kind: dead_tree, x: 72, y: 8, turns: 2 }
+  - { kind: bush, x: 66, y: 52, turns: 2 }
+  - { kind: pine, x: 79, y: 34 }
+  - { kind: bush, x: 77, y: 6, turns: 3 }
+  - { kind: birch_tree, x: 76, y: 53 }
+  - { kind: bush, x: 78, y: 19, turns: 1 }
+  - { kind: birch_tree, x: 71, y: 52, turns: 3 }
+  - { kind: rock, x: 75, y: 46 }
+  - { kind: pine, x: 70, y: 33, turns: 1 }
+  - { kind: pine, x: 78, y: 54, turns: 2 }
+  - { kind: pine, x: 76, y: 19, turns: 3 }
+  - { kind: bush, x: 77, y: 54, turns: 2 }
+  - { kind: bush, x: 70, y: 26, turns: 3 }
+  - { kind: bush, x: 73, y: 45 }
+  - { kind: birch_tree, x: 76, y: 2 }
+  - { kind: pine, x: 73, y: 4, turns: 1 }
+  - { kind: pine, x: 79, y: 7, turns: 3 }
+  - { kind: pine, x: 68, y: 12 }
+  - { kind: pine, x: 70, y: 12, turns: 1 }
+  - { kind: birch_tree, x: 70, y: 5 }
+  - { kind: rock, x: 72, y: 27, turns: 2 }
+  - { kind: bush, x: 76, y: 24, turns: 3 }
+  - { kind: bush, x: 69, y: 21, turns: 3 }
+  - { kind: bush, x: 79, y: 4, turns: 1 }
+  - { kind: rock, x: 70, y: 4, turns: 1 }
+  - { kind: rock, x: 75, y: 38 }
+  - { kind: birch_tree, x: 70, y: 8 }
+  - { kind: rock, x: 70, y: 39, turns: 3 }
+  - { kind: bush, x: 77, y: 15, turns: 2 }
+  - { kind: bush, x: 73, y: 23 }
+  - { kind: pine, x: 75, y: 10 }
+  - { kind: bush, x: 77, y: 36, turns: 2 }
+  - { kind: pine, x: 66, y: 40, turns: 1 }
+  - { kind: bush, x: 68, y: 35, turns: 3 }
+  - { kind: pine, x: 73, y: 32 }
+  - { kind: pine, x: 66, y: 13 }
+  - { kind: birch_tree, x: 72, y: 52, turns: 1 }
+  - { kind: pine, x: 70, y: 41, turns: 3 }
+  - { kind: rock, x: 68, y: 43, turns: 2 }
+  - { kind: pine, x: 76, y: 35, turns: 1 }
+  - { kind: pine, x: 67, y: 25, turns: 1 }
+  - { kind: pine, x: 70, y: 10, turns: 3 }
+  - { kind: pine, x: 71, y: 51, turns: 1 }
+  - { kind: pine, x: 73, y: 8, turns: 2 }
+  - { kind: pine, x: 69, y: 38 }
+  - { kind: dead_tree, x: 74, y: 40 }
+  - { kind: bush, x: 75, y: 11, turns: 1 }
+  - { kind: bush, x: 71, y: 41, turns: 3 }
+  - { kind: bush, x: 66, y: 44, turns: 3 }
+  - { kind: pine, x: 68, y: 37, turns: 3 }
+  - { kind: bush, x: 77, y: 17, turns: 1 }
+  - { kind: pine, x: 77, y: 5, turns: 3 }
+  - { kind: pine, x: 76, y: 50, turns: 3 }
+  - { kind: bush, x: 69, y: 22, turns: 1 }
+  - { kind: bush, x: 70, y: 25 }
+  - { kind: dead_tree, x: 47, y: 62, turns: 1 }
+  - { kind: birch_tree, x: 52, y: 62, turns: 3 }
+  - { kind: bush, x: 31, y: 58, turns: 1 }
+  - { kind: dead_tree, x: 23, y: 58, turns: 1 }
+  - { kind: rock, x: 17, y: 56, turns: 3 }
+  - { kind: dead_tree, x: 44, y: 59, turns: 2 }
+  - { kind: pine, x: 51, y: 60, turns: 2 }
+  - { kind: bush, x: 29, y: 56, turns: 2 }
+  - { kind: birch_tree, x: 21, y: 57 }
+  - { kind: pine, x: 26, y: 60, turns: 3 }
+  - { kind: pine, x: 55, y: 56, turns: 3 }
+  - { kind: pine, x: 31, y: 63, turns: 1 }
   - { kind: dead_tree, x: 60, y: 57, turns: 2 }
-  - { kind: rock, x: 14, y: 57, turns: 2 }
-  - { kind: rock, x: 44, y: 58, turns: 2 }
-  - { kind: bush, x: 51, y: 56, turns: 1 }
-  - { kind: bush, x: 19, y: 57 }
-  - { kind: birch_tree, x: 22, y: 58 }
-  - { kind: birch_tree, x: 56, y: 59 }
-  - { kind: bush, x: 53, y: 56, turns: 2 }
-  - { kind: pine, x: 36, y: 62, turns: 2 }
-  - { kind: birch_tree, x: 48, y: 60, turns: 3 }
-  - { kind: dead_tree, x: 16, y: 57, turns: 3 }
+  - { kind: rock, x: 64, y: 59, turns: 2 }
+  - { kind: rock, x: 17, y: 61, turns: 2 }
+  - { kind: bush, x: 25, y: 60, turns: 1 }
+  - { kind: bush, x: 18, y: 56, turns: 2 }
+  - { kind: bush, x: 65, y: 57 }
+  - { kind: birch_tree, x: 15, y: 61 }
+  - { kind: rock, x: 58, y: 63, turns: 1 }
+  - { kind: birch_tree, x: 18, y: 60 }
 ground_materials:
   A: dry_grass
   B: bare_rock
@@ -589,14 +586,14 @@ ground:
   - 'AAAAAAAAAAAAAAAAAADDDDDDDDDEEHHHHFFFFFFFFFFFFFFFFHHIIIIIIIIIIIAAAAAAAACCCCCCCAAA'
   - 'AAAAAAAAAAAAAAAAAADDDDDDDDDEEHHHHFFFFFFFFFFFFFFFFHHIIIIIIIIIIIAAAAAAAAACCCCCAAAA'
   - 'AAAAAAAAAAAAAAAAAADDDDDDDDDEEHHHHFFFFFFFFFFFFFFFFHHIIIIIIIIIIIAAAAAAAAAACCCAAAAA'
-  - 'AAAAAAAAAAAAAAAAAADDDDDDDDDEEHHHHFFFFFFFFFFFFFFFFHHIIIIIIIIIIIAAIIIIIAAAAAAAAAAA'
-  - 'AAAAAAAAAAAAAAAAAAEEEEEEEEEEEHHHHFFFFFFFFFFFFFFFFHHIIIIIIIIIIIAAIIIIIAAAAAAAAAAA'
-  - 'AAAAAAAAAAAAAAAAAAEEEEEEEEEEEHHHHJJJJJJJJJJJJJJJJHHIIIIIIIIIIIAAIIIIIAAAAAAAAAAA'
-  - 'AAAAAAAAAAAAAAAAAAEEEEEEEEEEEHHHHJJJJJJJJJJJJJJJJHHIIIIIIIIIIIAAIIIIIAAAAAAAAAAA'
-  - 'AAAAAAAAAAAAAAAAAAEEEEEEEEEEEHHHHJJJJJJJJJJJJJJJJHHIIIIIIIIIIIAAIIIIIAAAAAAAAAAA'
-  - 'AAAAAAAAAAAAAAAAAAEEEEEEEEEEEHHHHJJJJJJJJJJJJJJJJHHIIIIIIIIIIIAAIIIIIAAAAAAAAAAA'
-  - 'AAAAAAAAAAAAAAAAAAEEEEEEEEEEEHHHHJJJJJJJJJJJJJJJJHHIIIIIIIIIIIAAIIIIIBBAAAAAAAAA'
-  - 'AAAAAAAAAAAAAAAAAAEEEEEEEEEEEHHHHJJJJJJJJJJJJJJJJHHIIIIIIIIIIIAAIIIIIBBBAABBAAAA'
+  - 'AAAAAAAAAAAAAAAAAADDDDDDDDDEEHHHHFFFFFFFFFFFFFFFFHHIIIIIIIIIIIAAAAAAAAAAAAAAAAAA'
+  - 'AAAAAAAAAAAAAAAAAAEEEEEEEEEEEHHHHFFFFFFFFFFFFFFFFHHIIIIIIIIIIIAAAAAAAAAAAAAAAAAA'
+  - 'AAAAAAAAAAAAAAAAAAEEEEEEEEEEEHHHHJJJJJJJJJJJJJJJJHHIIIIIIIIIIIIIIIIIIIIAAAAAAAAA'
+  - 'AAAAAAAAAAAAAAAAAAEEEEEEEEEEEHHHHJJJJJJJJJJJJJJJJHHIIIIIIIIIIIIIIIIIIIIIIIAAAAAA'
+  - 'AAAAAAAAAAAAAAAAAAEEEEEEEEEEEHHHHJJJJJJJJJJJJJJJJHHIIIIIIIIIIIIIIIIIIIIIIIIIIAAA'
+  - 'AAAAAAAAAAAAAAAAAAEEEEEEEEEEEHHHHJJJJJJJJJJJJJJJJHHIIIIIIIIIIIAAAAAABAAIIIIIIIII'
+  - 'AAAAAAAAAAAAAAAAAAEEEEEEEEEEEHHHHJJJJJJJJJJJJJJJJHHIIIIIIIIIIIAAAABBBBBAAAIIIIII'
+  - 'AAAAAAAAAAAAAAAAAAEEEEEEEEEEEHHHHJJJJJJJJJJJJJJJJHHIIIIIIIIIIIAAAABBBBBBAABBAIII'
   - 'AAAAAACCCAAAAAAAAAEEEEEEEEEEEHHHHJJJJJJJJJJJJJJJJHHIIIIIIIIIIIAAAABBBBBBBBBBBAAA'
   - 'AAAACCCCCCAAAAAAAAEEEEEEEEEEEHHHHJJJJJJJJJJJJJJJJHHIIIIIIIIIIIAAAABBBBBBBBBBBBAA'
   - 'AAACCCCCCCCAAAAAAAEEEEEEEEEEEHHHHHHHHHHHHHHHHHHHHHHIIIIIIIIIIIAAAABBBBBBBBBBBBAA'

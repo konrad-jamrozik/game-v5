@@ -20,5 +20,6 @@ variants:
   - { id: corrugated, name: Corrugated steel, materials: { red_brick: corrugated_blue } }
   - { id: sandstone, name: Sandstone, materials: { red_brick: sandstone } }
   - { id: fieldstone, name: Fieldstone, materials: { red_brick: fieldstone } }
+  - { id: planks, name: Weathered planks, materials: { red_brick: weathered_planks } }
   - { id: concrete, name: Concrete, materials: { red_brick: concrete } }
   - { id: green_corrugated, name: Green corrugated steel, materials: { red_brick: corrugated_green } }

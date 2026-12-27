@@ -18,7 +18,7 @@ export const stoneFort: PlaceMapPlan = {
   enemies: 37,
   agents: 40,
   draw(map) {
-    // The hills around, the road to the gate, and the court.
+    // The hills around, the road to the gate, the path to the postern, and the court.
     map.patch(8, 14, 8, 9, 'grass')
     map.patch(6, 46, 7, 10, 'grass')
     map.patch(72, 14, 8, 10, 'grass')
@@ -27,7 +27,16 @@ export const stoneFort: PlaceMapPlan = {
     map.patch(34, 2, 14, 3, 'bare_rock')
     map.paint([18, 10, 44, 42], 'gravel')
     map.paint([29, 18, 24, 21], 'cobbles')
-    map.paint([64, 26, 5, 8], 'packed_earth')
+    map.track(
+      [
+        [80, 33],
+        [71, 30],
+        [62, 29],
+      ],
+      3,
+      'packed_earth',
+      false,
+    )
     map.track(
       [
         [40, 64],

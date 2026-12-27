@@ -596,7 +596,7 @@ function gate(map: Draft): void {
   map.paint([64, 80, 4, 2], 'gravel')
   map.paint([75, 71, 2, 4], 'gravel')
   map.paint([84, 80, 2, 2], 'gravel')
-  map.paint([84, 82, 2, 9], 'gravel')
+  map.paint([84, 82, 2, 14], 'gravel')
   map.put('statue', 75, 80)
   for (const [u, v] of [
     [72, 78],
@@ -635,7 +635,7 @@ function north(map: Draft): void {
   map.put('helicopter', 34, 9)
   map.put('luggage_trolley', 45, 12)
   map.put('fuel_drums', 45, 7, 1)
-  map.paint([59, 5, 2, 11], 'gravel')
+  map.paint([59, 0, 2, 16], 'gravel')
 
   map.paint([96, 7, 17, 15], 'gravel')
   map.ring('security_fence', [96, 7, 17, 15])

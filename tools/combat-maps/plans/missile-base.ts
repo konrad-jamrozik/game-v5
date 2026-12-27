@@ -29,7 +29,7 @@ export const missileBase: PlaceMapPlan = {
     map.track(
       [
         [23, 40],
-        [23, 12],
+        [23, 0],
       ],
       4,
       'trodden_snow',
@@ -37,7 +37,7 @@ export const missileBase: PlaceMapPlan = {
     map.track(
       [
         [36, 26],
-        [11, 26],
+        [23, 26],
       ],
       3,
       'trodden_snow',
@@ -46,7 +46,7 @@ export const missileBase: PlaceMapPlan = {
       [
         [76, 40],
         [76, 14],
-        [90, 14],
+        [100, 14],
       ],
       3,
       'trodden_snow',
@@ -313,7 +313,7 @@ export const missileBase: PlaceMapPlan = {
     map.gate([45, 74], [50, 74], 'boom_barrier')
     map.gate([8, 40], [8, 45], 'security_gate')
     map.gate([90, 40], [90, 45], 'security_gate')
-    map.gate([24, 10], [26, 10])
+    map.gate([21, 10], [25, 10], 'security_gate')
     map.gate([62, 10], [64, 10])
     map.gate([90, 13], [90, 16], 'security_gate')
     map.gate([90, 60], [90, 62])
