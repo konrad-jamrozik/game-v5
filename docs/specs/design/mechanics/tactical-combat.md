@@ -86,6 +86,7 @@ Where a Combatant stands, where they go, and what they see.
 | Cautious step | The slowest Step type, which a Combatant makes with their weapon raised. | Careful step; slow step |
 | Standard step | The Step type of middling speed, which a Combatant makes with their weapon lowered. | Normal step; default step |
 | Sprint step | The fastest Step type, which a Combatant makes with their weapon lowered. | Dash; charge |
+| Standard pace | How many Tiles a Combatant goes in a Time Unit by Standard steps: the [Stat](attributes.md#glossary) that the pace of every Step type follows. | Movement speed; walking speed |
 | Path | A sequence of Steps of one Step type, each from the Tile that the Step before it reached. | Route |
 | Rotation | The Tactical action by which a Combatant takes the Facing 45° to the left or to the right of the one they have. | Turn, naming a Rotation |
 | Kneeling | What a Combatant is while they are down on one knee: lower and steadier than otherwise, and unable to make a Step. | Crouched; crouching; prone |
@@ -104,8 +105,7 @@ What tells one Combatant from another, and what a fight keeps one from doing for
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Attribute factor | What one [Attribute](attributes.md#glossary) of a Combatant counts for in a Tactical combat: 1 for an Attribute of `reference_attribute`, and the more the higher the Attribute. | Skill factor; Attribute modifier |
-| Spread factor | What the Spread of the shots of a Combatant is multiplied by for what the fight has done to the Combatant, at least 1. |  |
+| Spread factor | What the Firing cone of a Combatant is multiplied by for what the fight has done to the Combatant, at least 1. |  |
 | Step factor | What the time of the Steps of a Combatant is multiplied by for what the fight has done to the Combatant, at least 1. |  |
 | Winded | Of a Combatant: out of breath, so that they make no Sprint step. | Exhausted; tired |
 | Ducking | Of a Combatant: with their head down because of the shots that pass near them, so that they neither look over or past their cover nor aim. | Suppressed, naming a Combatant; cowering |
@@ -133,14 +133,16 @@ The weapon a shot is made with, the ways it is made, its parts, and where it goe
 | Reaction shot | The Volley with which a Combatant answers what an opponent does in the Phase of that opponent. | Reaction fire; overwatch shot; opportunity fire; interrupt |
 | Raise | The Tactical action by which a Combatant brings their weapon up: to the hip for a Hip shot or a Refill, and before their eyes for every other shot and for a Cautious step. | Presentation; mount; aiming down the sights; bracing, naming a Raise; ready position, naming a raised or a lowered weapon |
 | Aim | The Tactical action by which a Combatant settles their weapon on the Combatant they are to hit, which narrows the Spread, and which a Fire follows. | Sight picture; sight alignment |
+| Handling time | How long a Combatant takes to bring their weapon to bear: the time of each Rotation, each Raise, and each Aim. | Weapon speed; ergonomics |
 | Fire | The Tactical action in which a shot is made: the shot leaves the weapon and hits the first thing in its way. | Shot break; discharge |
 | Recover | The Tactical action that follows the last Fire of a Shot type, by which a Combatant brings their weapon back from the recoil. | Follow-through; recoil management; recoil recovery |
 | Refill | The Tactical action of a Reload, by which a Combatant puts into the Magazine what it lacks, all of it at once or one Fire after another, as the weapon asks. | Magazine change; tactical reload |
 | Lower | The Tactical action by which a Combatant brings their weapon down: from before their eyes to the hip for a Hip shot or a Refill, and all the way for a Standard step, a Sprint step, and a Release. | Return to ready |
 | Line of fire | What a Combatant has to another Combatant when a straight line from their own weapon reaches the body of the other with nothing in its way. | Clear shot; firing line |
-| Aim point | The point a shot is aimed at: the point of what the shooter sees of the body of the Combatant they are to hit at which a shot of its Spread is likeliest to hit. | Point of aim; crosshair |
-| Spread | The angle, in degrees, by which a shot may stray to any side of the line from the weapon to the Aim point. | Dispersion; accuracy, naming a Spread; cone of fire |
-| Unsteadiness | What a Step leaves a Combatant with: a factor on the Spread of their shots, which falls back to 1 by itself. | Aim debt; movement penalty |
+| Aim point | The point a shot is aimed at: the point of what the shooter sees of the body of the Combatant they are to hit at which such a shot of a trained soldier is likeliest to hit. | Point of aim; crosshair |
+| Spread | The angle, in degrees, by which a shot with a Weapon may stray to any side of the line from the Weapon to the Aim point when a trained soldier makes it, who is steady. | Dispersion; accuracy, naming a Spread |
+| Firing cone | The angle by which a shot may stray in the hands of the Combatant who makes it: the Spread of the Weapon, made narrower or wider by how well they shoot and by the state they are in. | Cone of fire; accuracy, naming a Firing cone |
+| Unsteadiness | What a Step leaves a Combatant with: a factor on their Firing cone, which falls back to 1 by itself. | Aim debt; movement penalty |
 | Unseen attacker | A Combatant who makes a shot from a Tile that does not lie in front of the Combatant the shot is made at. | Flanker; backstabber |
 | Blow | The Tactical action of a Strike, by which a Combatant hits another one beside them, or misses them. | Punch; stab |
 | Strike chance | The [Probability](../foundation/numbers.md#glossary) that a Blow hits. | Hit chance, naming that of a Blow |
@@ -153,6 +155,7 @@ What bursts on a Combat map, and what it leaves behind.
 | --- | --- | --- |
 | Explosive | Something a Combatant carries besides their Weapon and sends to one Tile, where it bursts, e.g. a grenade: one Explosive GDR. | Bomb, naming an Explosive; ordnance; munition |
 | Release | The Tactical action by which an Explosive leaves a Combatant: it is thrown, launched, or set down. | Throw, naming every Release; toss |
+| Throw range | How far a Combatant throws, in Tiles, which makes the range of every Explosive that is thrown longer or shorter. | Throwing distance |
 | Throw scatter | The random outcome by which a thrown Explosive comes down on a Tile near the one it was thrown at. | Deviation; miss, naming a Throw scatter |
 | Blast | The burst of an Explosive, which breaks the Voxel columns of the Pieces around it and harms the Combatants it reaches. | Explosion; detonation |
 | Blast point | The point at which an Explosive bursts. | Impact point; ground zero |
@@ -268,11 +271,9 @@ Whoever starts a Tactical combat supplies its Combatants, so that it needs no [C
 
 A Combatant may be made invincible, e.g. so that a shot at a target who stays is measured again and again: they are hit like any other, and nothing that happens to them wears them down.
 
-## Attribute factors
+## Wounds
 
-Attributes lie far apart, e.g. the `willpower` of a recruit and that of a fanatic. So what counts of one is not the Attribute itself but its Attribute factor, which rises more slowly than the Attribute does and keeps one high Attribute from deciding every fight. Where an Attribute is `reference_attribute`, the factor is 1 and every number of the content holds as it is authored.
-
-A wound spoils what takes a steady hand: the less of their `health` a Combatant has left, the less their `shooting_accuracy`, their `throwing_accuracy`, and their `melee_skill` count for.
+A wound spoils what takes a steady hand: the less of their [Health](attributes.md#glossary) a Combatant has left, the lower the [Attribute levels](attributes.md#glossary) that their [Shooting accuracy](attributes.md#the-twelve-attributes), their Throwing accuracy, and their Melee skill count as. It takes as much from everybody, so that nobody is too good to be worn down.
 
 ## Placement
 
@@ -294,13 +295,13 @@ In a Simultaneous Tactical combat time is cut into spans too short for either si
 
 A Turn-based Tactical combat is divided as a [Combat](domain-model.md#combat) is, into Combat rounds of an Agents' phase and an [Enemies' phase](combat.md#combat-rounds-and-results), and each Phase lasts until its side ends it. One Tactical order after another is carried out whole, by the state in which those before it left the fight, so a side also chooses which of its Combatants goes first. E.g., the second of two who shoot at one opponent knows whether the first has brought the opponent down.
 
-Every Combatant has the same time in each Phase, so that none does twice as much as another. What a Combatant does takes as long as in a Simultaneous Tactical combat, so a Combatant of high `speed` goes farther, since each of their Steps takes less. They also aim in the same way, except that time passes for the shooter alone: an Aim narrows the Spread just as fast, and a further shot at the same target starts from where the last one left the weapon. Only what a Volley costs differs. It takes its Shot cost, which stands for the Raise, the Aim, and the Recover together, so that how many shots fit into a Phase is set for each Shot type. To raise or lower the weapon takes nothing by itself.
+Every Combatant has the same time in each Phase, so that none does twice as much as another. What a Combatant does takes as long as in a Simultaneous Tactical combat, so a Combatant of high [Speed](attributes.md#the-twelve-attributes) goes farther, since each of their Steps takes less. They also aim in the same way, except that time passes for the shooter alone: an Aim narrows the Spread just as fast, and a further shot at the same target starts from where the last one left the weapon. Only what a Volley costs differs. It takes its Shot cost, which stands for the Raise, the Aim, and the Recover together, so that how many shots fit into a Phase is set for each Shot type. It is the same for everybody, so [Reflexes](attributes.md#the-twelve-attributes) shorten no Handling time here and count for Reaction shots instead. To raise or lower the weapon takes nothing by itself.
 
 A Combatant keeps their Time left until their side acts again, for Reaction shots alone. The two Phases of a Combat round stand for one span of time, so a Combatant rests once in each, when the Phase of their own side ends.
 
 ## Reaction shots
 
-If nobody could answer in the Phase of the other side, whoever acts could walk past every weapon. So after each Tactical action by which a Combatant shows themselves or threatens, e.g. a Step or a Volley, an opponent who sees them may answer with a Reaction shot, at the Shot cost of that Volley. It comes to that only where the opponent is clearly ahead of the Combatant themselves in their Time left and their `reflexes` together, and each opponent answers one Tactical action at most once. So those who go first in a Phase pass more safely than those who have spent most of their time, and holding time back is a choice against using it.
+If nobody could answer in the Phase of the other side, whoever acts could walk past every weapon. So after each Tactical action by which a Combatant shows themselves or threatens, e.g. a Step or a Volley, an opponent who sees them may answer with a Reaction shot, at the Shot cost of that Volley. It comes to that only where the opponent is clearly ahead of the Combatant themselves in their Time left and their [Reflexes](attributes.md#the-twelve-attributes) together, and each opponent answers one Tactical action at most once. So those who go first in a Phase pass more safely than those who have spent most of their time, and holding time back is a choice against using it.
 
 One who looks away, is Ducking, is Unnerved, or has an empty Magazine makes none, so a side gets past its opponents by coming from where they do not look, by keeping their heads down, or while they reload. Nobody answers a Reaction shot, nor what one does who is Ducking already.
 
@@ -316,7 +317,7 @@ The weapon of a Combatant is lowered, at the hip, or raised, and this sets being
 
 ## Step
 
-How fast a Combatant goes is a choice: one who hurries is across open ground sooner, and one who goes slowly keeps their weapon up and shoots more steadily afterwards. A higher `speed` shortens their Steps, a Door that they open lengthens one, and [the strain of the fight](tactical-strain.md) slows them.
+How fast a Combatant goes is a choice: one who hurries is across open ground sooner, and one who goes slowly keeps their weapon up and shoots more steadily afterwards. Their [Speed](attributes.md#the-twelve-attributes) sets their Standard pace, and each Step type goes at a share of it. A Door that they open lengthens a Step, and too great a [Load](tactical-strain.md#load) and [the strain of the fight](tactical-strain.md#composure-damage) slow every one.
 
 A Step goes only to a Tile that is free, and a diagonal one only past a corner at which no Piece stands, so that no Combatant cuts the corner of a wall or slips between two Pieces.
 
@@ -336,7 +337,7 @@ The Weapon voxel is the Voxel from which a Combatant sees their target and from 
 
 A Combatant sees what lies in front of them and is not hidden from them. They do not see behind themselves, and looking another way takes one Rotation after another.
 
-Nor does a Combatant see far, so that a fight is joined at the distances at which shots are made and not across a whole Combat map. A trained eye, i.e. a high `perception`, extends their Sight range, and no eye shortens it, so that a sniper may shoot at those who cannot shoot back.
+Nor does a Combatant see far, so that a fight is joined at the distances at which shots are made and not across a whole Combat map. The sharper their [Perception](attributes.md#the-twelve-attributes), the farther their Sight range reaches, so that a sniper may shoot at those who cannot shoot back.
 
 Whether a Tile is hidden is a question about the ground alone: a Piece hides what lies behind it where its kind says so, and a Combatant hides nothing. Of two Combatants one may have the other in sight without being seen by them, e.g. because the other is turned away.
 
@@ -378,19 +379,23 @@ Keeping one's head down keeps nobody from reloading. A Combatant with an empty M
 
 ## Spread
 
-How far a shot strays is the Spread of the weapon in the Tick of its Fire: a weapon that has just come to bear strays far, and one that has rested on its target hardly at all. Nothing but an Aim narrows the Spread, fast at first and then ever more slowly, toward the best that the Weapon and the shooter reach together. Nothing but a Fire widens it, by the recoil of the Weapon. So a second shot at the same target starts from where the first left the weapon. A shot at another target starts anew.
+A weapon that has just come to bear strays far, and one that has rested on its target hardly at all. Nothing but an Aim narrows the Spread, fast at first and then ever more slowly, toward the best of the Weapon. Nothing but a Fire widens it, by the recoil of the Weapon. So a second shot at the same target starts from where the first left the weapon. A shot at another target starts anew.
 
-Several things change how far the shots of a Combatant stray:
+The Spread belongs to the Weapon and to how it is held, and not to who holds it. In the hands of a Kneeling shooter it settles faster, and the recoil widens it less. Where the target crosses the view of the shooter, the Aim follows them and narrows it more slowly.
 
-| What | The shots stray |
+## Firing cone
+
+How far a shot strays is the Firing cone in the Tick of its Fire. It is a multiple of the Spread, so that a good shooter gains by every Shot type and with every Weapon, and nobody is so good that they need not aim:
+
+| What | The Firing cone |
 | --- | --- |
-| A higher `shooting_accuracy` | Less, and the Aim narrows the Spread faster |
-| The shooter is Kneeling | Less, since the Aim narrows the Spread faster and the recoil widens it less |
-| The target crosses the view of the shooter | More, since the Aim follows them and narrows the Spread more slowly |
-| A Step that the shooter has just made | More, by its [Unsteadiness](#unsteadiness) |
-| [The strain of the fight](tactical-strain.md) on the shooter | More, by their Spread factor |
-| The shooter is an Unseen attacker | Less |
-| The target is not Spotted | More |
+| A higher [Shooting accuracy](attributes.md#the-twelve-attributes) of the shooter | Narrower |
+| A Step that the shooter has just made | Wider, by its [Unsteadiness](#unsteadiness) |
+| [The strain of the fight](tactical-strain.md#composure-damage) on the shooter | Wider, by their Spread factor |
+| The shooter is an Unseen attacker | Narrower |
+| The target is not Spotted | Wider |
+
+To shoot straight and to shoot soon are two things. Shooting accuracy makes no shot sooner, and [Reflexes](attributes.md#the-twelve-attributes), which shorten the Handling time, make none straighter.
 
 ## Unsteadiness
 
@@ -398,27 +403,27 @@ A Combatant who has just run shoots worse, and they steady by themselves, so tha
 
 ## What a shot hits
 
-A shot is a straight line, and it hits the first thing in its way, whoever that is: a Piece, the ground, or the body of any Combatant Able to fight, of either side. The shooter chooses the Aim point as well as they can, so a wide Spread is aimed where most of the body is, e.g. at the chest, rather than at the middle of a figure seen with its arms and legs apart. By chance it strays from the line to the Aim point, to any side and at most by its Spread, and more often a little than far.
+A shot is a straight line, and it hits the first thing in its way, whoever that is: a Piece, the ground, or the body of any Combatant Able to fight, of either side. Where the Spread is wide, the Aim point lies where most of the body is, e.g. at the chest, rather than at the middle of a figure seen with its arms and legs apart. It is the same whoever shoots, so that a better shooter hits more often because their shots stray less and for no other reason. By chance a shot strays from the line to the Aim point, to any side and at most by the Firing cone, and more often a little than far.
 
-The [Hit chance](combat.md#combat-rounds-and-results) of a shot is the [Probability](../foundation/numbers.md#glossary) that it hits its target. Nothing is rolled against it: it follows from the Aim point, the Spread, and what stands in the way, and it tells whoever plays, and the [Tactical AI](tactical-ai.md), what a shot is worth.
+The [Hit chance](combat.md#combat-rounds-and-results) of a shot is the [Probability](../foundation/numbers.md#glossary) that it hits its target. Nothing is rolled against it: it follows from the Aim point, the Firing cone, and what stands in the way, and it tells whoever plays, and the [Tactical AI](tactical-ai.md), what a shot is worth.
 
-A Weapon may throw several shots with each Fire, e.g. a shotgun. Each of them strays by itself and they share the damage of the Weapon, so that near its target most of them hit and far from it few do. No Aim brings them closer together than the Weapon throws them.
+A Weapon may throw several shots with each Fire, e.g. a shotgun. Each of them strays by itself and they share the damage of the Weapon, so that near its target most of them hit and far from it few do. Neither an Aim nor a good shooter brings them closer together than the Weapon throws them.
 
 E.g., a shot at a target who kneels behind Sandbags is aimed at the half that shows over them. One that strays low ends in the Sandbags. One that strays high or wide flies on, and hits a Combatant who stands behind the target in its way.
 
 ## Effects of a shot
 
-A hit does to armor and to health what a [hit of an attack](combat.md#attacks) of a [Combat](domain-model.md#combat) does, so that it means the same in both. A shot gives no [Experience](agents-spec.md#growth) and spends no [Ammo](combat.md#ammo). It also [presses on the nerve](tactical-strain.md#suppression) of the opponents it passes or hits.
+A hit does what a [hit of an attack](combat.md#attacks) of a [Combat](domain-model.md#combat) does, first to armor and then to [Health](attributes.md#glossary), so that it means the same in both. A shot gives no [Experience](agents-spec.md#growth) and spends no [Ammo](combat.md#ammo). It also does [Composure damage](tactical-strain.md#composure-damage) to the opponents it passes or hits.
 
 ## Combatants out of the fight
 
-A Combatant can be out of a fight that they live through. They are [Incapacitated](combat.md#combatant-condition-in-a-combat) when their wounds leave them too small a share of their `health`, when they [drop from exhaustion](tactical-strain.md#exhaustion-of-a-fight), or while they are Unconscious, which is the only one of the three that they recover from before the Tactical combat ends.
+A Combatant can be out of a fight that they live through. They are [Incapacitated](combat.md#combatant-condition-in-a-combat) when their wounds leave them too small a share of their [Health](attributes.md#glossary), when they [drop from exhaustion](tactical-strain.md#exhaustion-of-a-fight), or while they are Unconscious, which is the only one of the three that they recover from before the Tactical combat ends.
 
 A Combatant who is dead or Incapacitated drops their Tactical order and what they were doing, and they are neither a target nor in the way of a shot. They hold their Tile no longer, so that no fallen Combatant closes a Doorway.
 
 # Strikes
 
-Beside an opponent a weapon is as good as a club, and who fights better hand to hand wins. A Strike reaches an opponent on a Tile to which the striker could step, and it is made by a Blow. The Strike chance rises with the `melee_skill` of the striker and falls with that of the target. A target who does not face the striker is hit for certain, since nobody wards off what they do not see coming.
+Beside an opponent a weapon is as good as a club, and who fights better hand to hand wins. A Strike reaches an opponent on a Tile to which the striker could step, and it is made by a Blow. The Strike chance rises with the [Melee skill](attributes.md#the-twelve-attributes) of the striker and falls with that of the target, and only the difference between the two counts. A target who does not face the striker is hit for certain, since nobody wards off what they do not see coming.
 
 Whatever the Weapon of the striker, a Blow does the same harm, and it also [stuns](tactical-strain.md#stun) its target.
 
@@ -432,11 +437,11 @@ How an Explosive gets to where it bursts is its `delivery`, and each of the thre
 
 | `delivery` | How it gets there |
 | --- | --- |
-| `thrown` | In an arc high over every Piece, so the Tile need not be in sight of the Combatant, e.g. it is thrown over a Wall into the yard beyond it. The higher the `strength` of the Combatant, the farther they throw. |
-| `launched` | Straight from the weapon, so it bursts at the first thing in its way, a Piece or the body of another Combatant, and otherwise on the ground of the Tile. |
+| `thrown` | In an arc high over every Piece, so the Tile need not be in sight of the Combatant, e.g. it is thrown over a Wall into the yard beyond it. The [Strength](attributes.md#the-twelve-attributes) of the Combatant sets their Throw range. |
+| `launched` | Straight from the weapon, so it bursts at the first thing in its way, a Piece or the body of another Combatant, and otherwise on the ground of the Tile. It goes as far whoever sends it. |
 | `set` | Not at all: it bursts on the Tile on which the Combatant stood. |
 
-Nobody throws exactly, so a thrown Explosive has a Throw scatter: the farther it is thrown, the farther off it may come down, and the higher the `throwing_accuracy` of the Combatant, the nearer it stays.
+Nobody throws exactly, so a thrown Explosive has a Throw scatter: the farther it is thrown, the farther off it may come down, and the higher the [Throwing accuracy](attributes.md#the-twelve-attributes) of the Combatant, the nearer it stays.
 
 Once released, an Explosive is under way: it flies, its fuse burns, and nothing moves it, stops it, or sets it off sooner, whatever becomes of the Combatant who sent it. In a Phase a Combatant makes at most one Release, and the Explosive bursts before anybody does anything else, so that nobody runs away from it.
 
@@ -481,7 +486,7 @@ So a Tactical combat that somebody has seen can be handed on as one line of text
 
 # WeaponHandling
 
-How a Weapon handles in a Tactical combat is content of its own, apart from what a Combat reads of the Weapon, so that either is tuned without the other. Each Weapon handling is one GDR of Type WeaponHandling, in `weapon_handlings.yaml`, which serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. Every time is in Ticks.
+How a Weapon handles in a Tactical combat is content of its own, apart from what a Combat reads of the Weapon, so that either is tuned without the other. Each Weapon handling is one GDR of Type WeaponHandling, in `weapon_handlings.yaml`, which serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. Every time is in Ticks, and those of the Handling time are what a trained soldier takes, i.e. a Combatant whose [Level factor](attributes.md#glossary) is 1.
 
 | Property | Meaning |
 | --- | --- |
@@ -489,9 +494,9 @@ How a Weapon handles in a Tactical combat is content of its own, apart from what
 | `raise` | How long a Raise of the Weapon lasts. |
 | `lower` | How long a Lower of the Weapon lasts. |
 | `recover` | How long a Recover with the Weapon lasts, after the last Fire of each Volley. |
-| `start_spread` | The Spread, in degrees, from which an Aim starts while the Weapon is not yet settled on the target, for a shooter whose `shooting_accuracy` is `reference_attribute`. Raise it, and shots made in haste stray farther. |
-| `best_spread` | The Spread, in degrees, below which no Aim of such a shooter brings the Weapon: at most `start_spread`. Raise it, and even careful shots stray. |
-| `aim_half_time` | How long an Aim of such a shooter takes to halve the part of the Spread above `best_spread`. Raise it, and the Weapon settles more slowly, and the Aim of every Shot type but the Hip shot lasts longer. |
+| `start_spread` | The Spread, in degrees, from which an Aim starts while the Weapon is not yet settled on the target. Raise it, and shots made in haste stray farther. |
+| `best_spread` | The Spread, in degrees, below which no Aim brings the Weapon: at most `start_spread`. Raise it, and even careful shots stray. |
+| `aim_half_time` | How long an Aim takes to halve the part of the Spread above `best_spread`. Raise it, and the Weapon settles more slowly, and the Aim of every Shot type but the Hip shot lasts longer. |
 | `kick` | By how many degrees a Fire widens the Spread. Raise it, and the later shots of a Burst or a Full auto stray farther. |
 | `tracking` | How well the Weapon follows a target who crosses the view: how fast, in degrees for each Time Unit, the target crosses when an Aim narrows the Spread at half its pace. Raise it, and the Weapon follows faster targets. |
 | `range` | The distance, in Tiles, within which the [Tactical AI](tactical-ai.md) brings the Weapon to bear. It limits no shot. |
@@ -502,7 +507,7 @@ How a Weapon handles in a Tactical combat is content of its own, apart from what
 | `refill_fires` | Optional: how many Fires one Refill adds to the Magazine, for a Weapon that is loaded piece by piece. Without it, a Refill fills the whole Magazine. |
 | `weight` | What the Weapon weighs with what goes with it, in kilograms. |
 | `pellets` | Optional: how many shots one Fire of the Weapon makes, which share its damage, at least 2. Without it, a Fire makes one. |
-| `pellet_spread` | Present exactly when `pellets` is: the least Spread, in degrees, of each of those shots, however long the Aim. |
+| `pellet_spread` | Present exactly when `pellets` is: the least Firing cone, in degrees, of each of those shots, however long the Aim and whoever shoots. |
 
 # Explosive
 
@@ -512,13 +517,13 @@ Which Explosives a Game build has, and how far each reaches, is content, so that
 | --- | --- |
 | `name` | The display name of the Explosive, e.g. "Frag grenade". |
 | `delivery` | How it gets to its Blast point: `thrown`, `launched`, or `set`. |
-| `range` | Present exactly when `delivery` is not `set`: the greatest distance, in Tiles, at which it is sent to a Tile. For a `thrown` one it holds for a `strength` of `reference_attribute`, and a higher `strength` throws farther. |
+| `range` | Present exactly when `delivery` is not `set`: the greatest distance, in Tiles, at which it is sent to a Tile. For a `thrown` one it is that of a trained soldier, and it is as much longer or shorter for another Combatant as their Throw range is. |
 | `release_time` | How long its Release lasts. |
 | `flight_time` | Present exactly when `delivery` is not `set`: how long it flies for each Tile of its way. |
 | `fuse` | The time from the end of its flight to its Blast. |
 | `breach_radius` | The distance, in Tiles, within which its Blast breaks Voxel columns. |
 | `blast_radius` | The distance, in Tiles, within which its Blast harms Combatants. The harm falls evenly to nothing at that distance. |
-| `damage` | The damage of its Blast, in health points before any armor, to a Combatant at the Blast point whose whole body it reaches. |
+| `damage` | The damage of its Blast, before any armor, to a Combatant at the Blast point whose whole body it reaches. |
 | `stun` | Optional: how much its Blast [stuns](tactical-strain.md#stun) a Combatant at the Blast point whose whole body it reaches, whatever their armor. |
 | `weight` | What it weighs, in kilograms. |
 | `burn_radius` | Optional: the distance, in Tiles, within which its Blast leaves flames. |
@@ -527,13 +532,24 @@ Which Explosives a Game build has, and how far each reaches, is content, so that
 
 # TacticalCombatParameters
 
-How long a Tactical action lasts, what widens and narrows a Spread whatever the Weapon, and what flames do is content, so that the pace of a Tactical combat is tuned without a change of rule. One GDR of Type TacticalCombatParameters, in `tactical_combat_parameters.yaml`, bundles these numbers. It serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. Every time is in Ticks.
+What an [Attribute level](attributes.md#glossary) comes to, how long a Tactical action lasts, what widens and narrows a Spread and a Firing cone whatever the Weapon, and what flames do is content, so that the pace of a Tactical combat is tuned without a change of rule. One GDR of Type TacticalCombatParameters, in `tactical_combat_parameters.yaml`, bundles these numbers. It serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. Every time is in Ticks.
 
 | Property | Meaning |
 | --- | --- |
-| `cautious_step` | How long a Cautious step takes and how much it unsteadies. |
-| `standard_step` | The same of a Standard step, which takes no longer than a Cautious step. |
-| `sprint_step` | The same of a Sprint step, which takes no longer than a Standard step. |
+| `exact_level` | The Attribute level of a trained soldier, whose [Level factor](attributes.md#glossary) is 1, so that every Spread, Throw scatter, and Handling time of the content holds for them as it is. |
+| `low_level_penalty` | What each Attribute level below `exact_level` adds to the Level factor. Raise it, and beginners are slower and their shots stray farther. |
+| `health_per_level` | The [Health](attributes.md#glossary) that each Attribute level of Toughness brings. |
+| `wound_levels` | How many Attribute levels the loss of all their Health would take off the Shooting accuracy, the Throwing accuracy, and the Melee skill of a Combatant. Each wound takes a part of that. |
+| `standard_pace` | The Standard pace of a Combatant whose Speed is 0. |
+| `standard_pace_per_level` | What each Attribute level of Speed adds to it. |
+| `throw_range` | The Throw range of a Combatant whose Strength is 0. |
+| `throw_range_per_level` | What each Attribute level of Strength adds to it. |
+| `strike_growth` | How many times as good at a Blow, and at warding one off, each Attribute level of Melee skill makes a Combatant: at least 1. Raise it, and the better of two hits more often. |
+| `sight_range` | The Sight range, in Tiles, of a Combatant whose Perception is 0. |
+| `sight_range_per_level` | What each Attribute level of Perception adds to it. |
+| `cautious_step` | How fast a Combatant goes by Cautious steps and how much one unsteadies. |
+| `standard_step` | The same of a Standard step, by which a Combatant goes at least as fast. |
+| `sprint_step` | The same of a Sprint step, by which a Combatant goes at least as fast as by a Standard step. |
 | `door_opening_time` | What opening a Door adds to the time of the Step. |
 | `rotation_time` | How long a Rotation lasts, i.e. turning by 45°. |
 | `kneel_time` | How long a Combatant takes to come to be Kneeling. |
@@ -548,37 +564,30 @@ How long a Tactical action lasts, what widens and narrows a Spread whatever the 
 | `full_auto` | The same of the Full auto. |
 | `burst_interval` | The time between two Fires of one Volley. Raise it, and a Burst and a Full auto last longer. |
 | `scoped_sight_angle` | How far, in degrees to either side of the direction to their target, a shooter sees during the Aim of a Scoped shot, which is no farther than they see otherwise. |
-| `sight_range` | The Sight range, in Tiles, of a Combatant whose `perception` is at most `reference_attribute`. |
-| `reference_attribute` | The Attribute whose Attribute factor is 1, so that every number of the content holds for it as it is authored. |
-| `attribute_exponent` | How much an Attribute above or below `reference_attribute` counts: more than 0 and at most 1. At 1 its Attribute factor grows in proportion to the Attribute, and the smaller this is, the closer every Attribute factor lies to 1. |
-| `incapacitated_health_share` | The share of their `health` at or below which the [current health](agents-spec.md#combatant-attributes) of a Combatant leaves them Incapacitated. At 0 wounds only kill. |
+| `incapacitated_health_share` | The share of their Health at or below which the [current health](agents-spec.md#combatant-attributes) of a Combatant leaves them Incapacitated. At 0 wounds only kill. |
 | `kneeling_aim_factor` | How many times as fast the Aim of a Kneeling shooter narrows the Spread, at least 1. |
 | `kneeling_kick_factor` | The share of the `kick` of their Weapon that widens the Spread of a Kneeling shooter, from 0 to 1. |
-| `unseen_attacker_spread` | What the Spread of the shot of an Unseen attacker is multiplied by, at most 1. Lower it, and a shot from behind hits more often. |
-| `unspotted_spread` | What the Spread of a shot at a target who is not Spotted is multiplied by, at least 1. |
+| `unseen_attacker_spread` | What the Firing cone of the shot of an Unseen attacker is multiplied by, at most 1. Lower it, and a shot from behind hits more often. |
+| `unspotted_spread` | What the Firing cone of a shot at a target who is not Spotted is multiplied by, at least 1. |
 | `unsteadiness_half_time` | The time in which half of what a Step left of Unsteadiness fades. Raise it, and a Combatant who has just run takes longer to steady. |
 | `blow_time` | How long a Blow lasts. |
 | `blow_damage` | What stands for the [effective weapon damage](agents-spec.md#combatant-attributes) of the striker in a Blow that hits, whatever their Weapon. |
-| `strike_chance` | The Strike chance of a Combatant against one whose `melee_skill` is as high as their own. |
-| `least_strike_chance` | The least Strike chance, however much better the target fights hand to hand: at most `strike_chance`. |
-| `greatest_strike_chance` | The greatest Strike chance against a target who faces the striker, however much worse they fight hand to hand: at least `strike_chance`. |
-| `throw_scatter` | How far at the most, in Tiles for each Tile of the distance thrown, a thrown Explosive comes down from where it is thrown, for a `throwing_accuracy` of `reference_attribute`. |
+| `throw_scatter` | How far at the most, in Tiles for each Tile of the distance thrown, an Explosive that a trained soldier throws comes down from where it is thrown. |
 | `burn_interval` | The time from one burn of a Combatant on a Burning Tile to the next. Raise it, and flames do less harm. |
-| `burn_damage` | The damage of one burn, in health points before any armor. |
+| `burn_damage` | The damage of one burn, before any armor. |
 | `door_burn_time` | How long a Tile burns before a closed Door on one of its Edges burns through. |
 | `phase_time` | How much time each Combatant has in a Phase. Raise it, and everybody goes farther and shoots more often before the other side acts. |
 | `burn_rounds` | For how many [Combat rounds](combat.md#combat-rounds-and-results) flames burn in a Turn-based Tactical combat, with the Phase in which they start as the first Phase of them. |
 | `ducking_time_share` | The share of `phase_time` that a Combatant who was Ducking has in the next Phase of their side, from 0 to 1. Lower it, and covering fire takes more from whoever it is aimed at. |
-| `reaction_lead` | How many times the Time left of the Combatant who acts an opponent must have to answer them with a Reaction shot, each weighed by `reflexes`: at least 1. Raise it, and whoever acts gets further before anybody answers. |
+| `reaction_lead` | How many times the Time left of the Combatant who acts an opponent must have to answer them with a Reaction shot, each weighed by their Reflexes: at least 1. Raise it, and whoever acts gets further before anybody answers. |
 | `time_limit` | The time at which a Tactical combat ends whatever its state. Each Phase counts for its `phase_time`. |
 
 Each of `cautious_step`, `standard_step`, and `sprint_step` has these properties:
 
-| Property             | Meaning                                                                                  |
-| -------------------- | ---------------------------------------------------------------------------------------- |
-| `step_time`          | How long a straight Step of the Step type takes, for a `speed` of `reference_attribute`. |
-| `diagonal_step_time` | The same for a diagonal Step, which goes farther: at least `step_time`.                  |
-| `unsteadiness`       | The Unsteadiness that a Step of the Step type leaves. At 1 it leaves none.               |
+| Property       | Meaning                                                                                    |
+| -------------- | ------------------------------------------------------------------------------------------ |
+| `pace`         | How fast a Combatant goes by Steps of the Step type, as a multiple of their Standard pace. |
+| `unsteadiness` | The Unsteadiness that a Step of the Step type leaves. At 1 it leaves none.                 |
 
 Each of `hip_shot`, `snap_shot`, `aimed_shot`, `scoped_shot`, `burst`, and `full_auto` has these properties:
 

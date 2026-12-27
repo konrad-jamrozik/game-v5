@@ -58,7 +58,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 10 | MISSION Missions | AGENT, COMBAT, COND, CORE, DOM, EFFECT, ENG, EQUIP, FACTION, WHIST |
 | 10 | RECOVER Agent Recovery | AGENT, CORE, DOM, ECON, ENG, NUMBERS |
 | 10 | STVIEW Storage View | COMBAT, DOM, EQUIP |
-| 10 | TDETECT Tactical Detection | CORE, DOM, NUMBERS, TCOMBAT |
+| 10 | TDETECT Tactical Detection | ATTR, CORE, DOM, NUMBERS, TCOMBAT |
 | 10 | TSTRAIN Tactical Strain | AGENT, ATTR, COMBAT, CORE, DOM, NUMBERS, TCOMBAT |
 | 11 | AVIEW Agents View | AGENT, COMBAT, CORE, DOM, EQUIP, GUI |
 | 11 | COMPV Compendium View | COMP, CORE, DOM, INVSTG, LEAD |
@@ -74,7 +74,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 13 | SOUNDS Sounds | CORE, CRPLAY, DOM, ENG, TCOMBAT, TSUM |
 | 13 | TRVIEW Turn Report View | AGENT, COMBAT, CORE, CRPLAY, CSTATE, DOM, ENG, EQUIP, GUI, TSUM |
 | 13 | TUTOR Tutorials | AGENT, COMBAT, COMP, CORE, DOM, ENG, GUI, TSUM |
-| 13 | VIS Visual Design | AGENT, COMBAT, CORE, CRPLAY, DOM, ECON, ENG, GUI, INVSTG, LEAD, LIFE, TCOMBAT, TSTRAIN, TSUM |
+| 13 | VIS Visual Design | AGENT, ATTR, COMBAT, CORE, CRPLAY, DOM, ECON, ENG, GUI, INVSTG, LEAD, LIFE, TCOMBAT, TSTRAIN, TSUM |
 | 14 | AIEXPECT Autopilot AI Expectations | ALAB, BASICAI, COMBAT, CONFIG, CORE, DOM, ENG |
 | 14 | AISTUDY1 Basic Autopilot AI Study, 2026-11-25 | AGENT, ALAB, BASICAI, COMBAT, CONFIG, CORE, DOM, ECON, ENG, EQUIP, FACTION, GDR |
 | 14 | CSIM2 Combat Simulator V2 | AGENT, ATTR, COMBAT, CORE, DOM, ENG, TAI, TCOMBAT, TDETECT, TSTRAIN, VIS |

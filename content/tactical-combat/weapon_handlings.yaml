@@ -4,7 +4,7 @@ weapon: basic_pistol
 raise: 20 # every time is in Ticks, of which a Time Unit has 10
 lower: 15
 recover: 15
-start_spread: 4.5 # every Spread is in degrees, for a shooter with a shooting_accuracy of the reference_attribute
+start_spread: 4.5 # every Spread is in degrees, as whoever has a level of 5 in Shooting accuracy makes it
 best_spread: 3.2 # a short weapon comes to bear at once and never gets precise, so it hits little past 15 Tiles
 aim_half_time: 30 # and it settles fast
 kick: 1 # what each Fire widens the Spread by

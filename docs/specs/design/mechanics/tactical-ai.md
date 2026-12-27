@@ -36,6 +36,7 @@ Who decides for a [Combatant](domain-model.md#combat), and what steers the decis
 | Flanking | The Task of a Combatant who goes round the side of an opponent. | Outflanking; enveloping, naming a Task |
 | Holding | The Task of a Combatant who stays near one Tile by their Stance, or who has done all that their [Time left](tactical-combat.md#play) in a [Phase](combat.md#combat-rounds-and-results) allows. | Defending; staying |
 | Falling back | The Task of a Combatant who goes back, toward the Starting area of their side or to a Tile that their Stance names. | Withdrawing; retreating, naming a Task |
+| Reaction time | How long after something happens a Combatant answers it by a decision. | Reaction delay; reaction speed |
 | Forecast | What a Combatant expects to come of what they may do next, found by [playing the next seconds ahead](#forecast) in a fight far rougher than the real one. | Prediction; simulation, naming a Forecast |
 | Held Fire | A [Fire](tactical-combat.md#shots) that a Combatant does not make, since their shot would endanger one of the others of their side for too little. | Checked fire; withheld shot |
 | Decision trace | The record that a Tactical combat keeps, where whoever starts it asks for one, of each Plan that its Tacticians settle on and of the Jobs in it, so that the Tactical AI is read after it acted. No rule reads it. | AI log; debug log |
@@ -71,7 +72,7 @@ How the harm that Combatants could do each other is counted.
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Damage rate | The health that one Combatant would take from another over time, each on a given Tile, in health per [Time Unit](tactical-combat.md#play). | DPS |
+| Damage rate | The [Health](attributes.md#glossary) that one Combatant would take from another over time, each on a given Tile, in points per [Time Unit](tactical-combat.md#play). | DPS |
 | Estimated Hit chance | What the Tactical AI takes the [Hit chance](combat.md#combat-rounds-and-results) of a shot to be when it weighs a place: an Open Hit chance cut by the share of the body shot at that the Cover table of its Tile shows. | Approximate Hit chance; expected Hit chance |
 | Open Hit chance | The Hit chance of a shot at a body that nothing hides, read from a table that the [Game build](../foundation/core-concepts.md#game-build-and-content) holds. | Base Hit chance; raw Hit chance |
 | Cover table | What a Tile holds of how much of each body shows past the [Pieces](tactical-combat.md#pieces) beside it, and at which heights they stop a shot, toward each of a fixed set of directions. | Cover map; cover lookup |
@@ -212,6 +213,7 @@ For one Combatant the Tactical AI weighs every Tile that they reach soon, in a P
 
 - **What they do to the opponents:** what their shots from there are worth, or a [Strike](tactical-combat.md#play) or an Explosive from where they stand, the more the nearer those bring an opponent to their fall. That an opponent comes to be Ducking counts as well, since they then do nothing to the others.
 - **What the way there costs:** what the opponents who have it in sight do to them on it, which in a Phase is their [Reaction shots](tactical-combat.md#shots). So a Combatant goes round the ground that is watched, or crosses it while those who watch it cannot shoot, e.g. since they are Ducking.
+- **What cover is near:** whoever is seen in the open by an opponent far off takes the cover near by before they shoot, and does not run past it. Close to an opponent it pays more to shoot first.
 - **What becomes of them afterwards:** what the opponents could do to them there next. So a Combatant is soon back behind their cover once they have shot.
 - **What their Job asks of them:** how much nearer they come to where they are to go. One who has a good place from which to pin or to hold stays about there.
 - **What the others of their side do:** Spacing, since those who stand together are shot at together and all see the same. Nobody steps into the line of a shot that another is about to make.
@@ -227,7 +229,7 @@ The Combatant settles on what comes out best, e.g. to shoot first and go then, t
 
 # Decisions
 
-A Combatant settles what they do next and does all of it in one go, e.g. they go, get down, and shoot. They weigh anew only then, or when something happens on which they did not count, e.g. another opponent comes into view, they are hit, or they have another Job. The `reflexes` of a Combatant shorten the delay with which they answer what happens, and an opponent who comes from where the Combatant does not look is answered later. In a Phase nobody is slow to answer, since the opponents wait.
+A Combatant settles what they do next and does all of it in one go, e.g. they go, get down, and shoot. They weigh anew only then, or when something happens on which they did not count, e.g. another opponent comes into view, they are hit, or they have another Job. Their [Reflexes](attributes.md#the-twelve-attributes) shorten their Reaction time, and an opponent who comes from where the Combatant does not look is answered later. In a Phase nobody is slow to answer, since the opponents wait.
 
 In a Simultaneous fight of many Combatants each of them weighs less, so that the fight keeps its pace. They weigh only the nearest opponents and fewer places and shots. They do not mind who may wait where nobody has looked yet, and they go by the way that their Team leader found. Another Job waits there until they have done what they settled to do, unless they are to fall back.
 
@@ -249,7 +251,7 @@ One of the others of the shooter's side who stands in the way of a shot stops it
 
 Every way to do harm is weighed in one measure, by how much nearer it brings the opponents to their fall in the time that it takes:
 
-- **A shot** is worth less the likelier it hits somebody of its own side. The [Suppression](tactical-strain.md#the-nerve) it brings counts too, so that a side keeps down the opponents it can hardly hit.
+- **A shot** is worth less the likelier it hits somebody of its own side. The [Composure damage](tactical-strain.md#the-nerve) it does counts too, so that a side keeps down the opponents it can hardly hit.
 - **A [Strike](tactical-combat.md#play)** at an opponent within reach comes first where the Combatant is Ducking and so could not aim.
 - **An [Explosive](tactical-combat.md#blasts)** is also worth the [Stun](tactical-strain.md#the-body) and the burns it brings, and the cover it breaks, since an opponent whose cover falls can be shot at at once. None is sent whose [Blast](tactical-combat.md#blasts) would harm one of its own side, or at an opponent whom another Explosive of the side is already about to reach.
 
@@ -293,15 +295,15 @@ How fast a Combatant answers, and what they make of a shot, a [Blow](tactical-co
 
 | Property | Meaning |
 | --- | --- |
-| `reaction_delay` | How long after something happens a Combatant with `reflexes` of 100 answers it by a decision. Raise it, and everyone is slower to answer. |
+| `reaction_delay` | The Reaction time of a trained soldier, i.e. of one whose [Level factor](attributes.md#glossary) is 1. Raise it, and everyone is slower to answer. |
 | `unseen_reaction_delay` | The same where the opponent who brought it does not stand [in front](tactical-combat.md#line-of-sight) of the Combatant, at least `reaction_delay`. Raise it, and coming from the side or from behind pays more. |
 | `rethink_time` | The longest time from one decision of a Combatant to their next, and how long they are not sent back to the Tile they just left. Raise it, and Combatants change their minds less often. |
 | `hold_radius` | How far, in Tiles, a Holding Combatant may go from the Tile that they hold, and how near the Tile that a Stance names counts as there. |
 | `unspotted_weight` | How much hitting an opponent who is not [Spotted](tactical-combat.md#position-and-sight) counts, from 0 to 1, for an Explosive, a Reaction shot, or a Held Fire. Raise it, and more Explosives go where an opponent is only thought to be. |
-| `suppression_value` | What each point of Suppression that a Fire brings counts for, as health, where a Combatant weighs whether to make it. Raise it, and fewer Fires at opponents they can hardly hit are Held Fires. |
-| `stun_weight` | What each point of [Stun](tactical-strain.md#the-body) that a Blast or a [Blow](tactical-combat.md#shots) brings counts for, as health. |
+| `ducking_value` | What a Fire that brings an opponent all the way to their [Ducking threshold](tactical-strain.md#the-nerve) counts for, as [Health](attributes.md#glossary), and a part of that for a part of the way, where a Combatant weighs whether to make it. Raise it, and fewer Fires at opponents they can hardly hit are Held Fires. |
+| `stun_weight` | What each point of [Stun](tactical-strain.md#the-body) that a Blast or a [Blow](tactical-combat.md#shots) brings counts for, as Health. |
 | `friendly_fire_weight` | How much the chance that a shot hits somebody of the same side weighs against its Hit chance. Raise it, and Combatants shoot less often past each other, and more of their shots are Held Fires. |
-| `cover_value` | What bringing down the cover of an opponent by a Blast counts for, as health. Raise it, and more Explosives are spent on opening cover. |
+| `cover_value` | What bringing down the cover of an opponent by a Blast counts for, as Health. Raise it, and more Explosives are spent on opening cover. |
 | `expected_burns` | How many burns an opponent whom the flames of a Blast would catch is reckoned to take. Raise it, and Explosives that set the ground on fire are preferred. |
 | `least_explosive_tokens` | The fewest Explosive tokens a side holds when the fight begins, however small it is. |
 | `combatants_per_explosive_token` | For how many of its Combatants a side holds one Explosive token when the fight begins, where that gives more than `least_explosive_tokens`. Raise it, and a large side sends fewer Explosives at a time. |
@@ -327,7 +329,7 @@ How a side is divided, how far its Fire teams keep apart, and when it gives an o
 - TODO (later): A Stance that engages from long range.
 - TODO (later): A Stance with which a Combatant waits unseen and holds their fire until an opponent is near.
 - TODO (later): How well a Combatant decides, as a value of the Combatant.
-- TODO (later): A measure of how strong a side is that counts every [Attribute](attributes.md#glossary), in place of the Combat rating by which the Agents' side retreats, e.g. so that a side made for hand to hand is not taken for a weak one.
+- TODO (later): A measure of how strong a side is that counts every [Attribute](attributes.md#glossary) by what it is worth in a fight, in place of the Combat rating by which the Agents' side retreats.
 - TODO (later): A Fire team that goes to look at a Contact while the rest of its side covers it, and a Combatant who goes round an opponent to strike them from behind.
 - TODO (later): The least Hit chance at which a decision gives the [Shoot](tactical-combat.md#play). A decision gives it at any Hit chance, e.g. at one under 1%.
 - TODO (later): A Combatant who gets away from an Explosive under way, one who breaks a Piece to open a way or a [Line of fire](tactical-combat.md#shots), and one who sets an Explosive.

@@ -1,0 +1,6 @@
+id: attribute_parameters
+type: AttributeParameters
+# What the levels of an Attribute cost, in Attribute points.
+level_cost: 100 # from level 0 to level 1
+level_cost_growth: 1.5 # and each further level costs this many times what the one before it did: 338 points from 3 to 4, and 759 from 5 to 6
+mission_points: 200 # what each Mission that an Agent survives brings to each of their twelve Attributes

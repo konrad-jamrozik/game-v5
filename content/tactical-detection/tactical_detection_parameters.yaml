@@ -1,25 +1,24 @@
 id: tactical_detection_parameters
 type: TacticalDetectionParameters
-# How far and how wide a Combatant notices an opponent of their own measure who makes a Standard step in the open.
-certain_distance: 20 # for certain up to so many Tiles straight ahead
-distance_fade: 10 # and 10% less with each Tile after that, so nothing at 30
+# The Noticing distance, in Tiles, where the Stealth of the one and the Perception of the other are equal: from no further off is somebody in the open noticed.
+cautious_noticing_distance: 16 # somebody who makes a Cautious step, or none
+standard_noticing_distance: 20 # a Standard step, and a throw
+sprint_noticing_distance: 25
+noticing_distance_per_level: 2 # each level of Perception above the Stealth of the other adds this, and each below it takes it off
+# How wide a Combatant looks.
 certain_angle: 45 # for certain up to so many degrees to either side
 angle_fade: 15 # and nothing at 60, where their Line of sight ends
-# What the motion of the opponent multiplies both by.
-cautious_detection: 0.8 # a Cautious step, or none
-standard_detection: 1 # and a throw
-sprint_detection: 1.25
-# Up close neither the side nor cover hides anyone; from the second distance on both do in full, and evenly more in between.
+# Up close neither the side nor cover hides anyone; from another distance on each does in full, and evenly more in between.
 close_distance: 3
-far_distance: 13
-# What each point of perception above 100 adds to the two distances for cover: at 260 they are 12.6 and 53 Tiles.
-close_distance_per_perception: 0.06
-far_distance_per_perception: 0.25
-# How far off, in Tiles, what a Combatant does is heard.
-fire_noise: 40
+side_distance: 13 # from which the side hides in full
+hiding_distance: 3 # and cover, for somebody with a Perception of 0
+hiding_distance_per_level: 2 # and each level of Perception adds this: 13 Tiles for a Soldier
+# The Noise, i.e. how far off, in Tiles, what a Combatant does is heard, where the Stealth of the one and the Perception of the other are equal.
+fire_noise: 40 # a shot is as loud whoever makes it and whoever listens
 sprint_noise: 8
 standard_noise: 5
 cautious_noise: 1 # who creeps is heard by nobody but a neighbour
 door_noise: 8
 blow_noise: 6
+noise_per_level: 0.5 # each level of Stealth above the Perception of the other takes this off, and each below it adds it
 contact_time: 6000 # how long a side keeps a Contact of an opponent whom it neither sees nor hears: 600 Time Units

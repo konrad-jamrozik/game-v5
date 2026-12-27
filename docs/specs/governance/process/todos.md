@@ -69,7 +69,7 @@ Let a Combatant who is very good at fast shooting pay less for their shots in a 
 
 Open questions:
 
-- Which Attribute makes a shot cheaper. E.g., `shooting_accuracy` already narrows the Spread and `reflexes` already decides who makes a Reaction shot, so either would count twice, and a new Attribute would be the thirteenth.
+- Which Attribute makes a shot cheaper. E.g., Shooting accuracy already narrows the Firing cone and Reflexes already decide who makes a Reaction shot, so either would count twice, and a new Attribute would be the thirteenth.
 - Whether the whole Shot cost shrinks, or only a part of it that stands for raising the weapon or for the Aim. The game data holds only the whole.
 
 Finished when Tactical Combat says what makes a shot cheaper and the Implementation follows it.
@@ -97,33 +97,9 @@ Finished when the Tactical AI passes its whole Test run in both Combat modes and
 - T3 thread: Turn-based vs real-time AI
 - T3 thread ID: `e507a598-b2c6-440c-add3-4ea6fde69552`
 
-Tune the values of a Turn-based Tactical combat once the Game designer has played it on the Combat simulator V2. They were set so that its systems make sense together, and not so that a fight is balanced: how much harm a shot does, how much Suppression it brings, and how much Energy a Step takes are the same as in a Simultaneous one. The values to look at first are `phase_time` and `reaction_lead` in `tactical_combat_parameters.yaml` and the `shot_costs` of each Weapon in `weapon_handlings.yaml`. The Tactical AI must still pass its Test run with whatever they become.
+Tune the values of a Turn-based Tactical combat once the Game designer has played it on the Combat simulator V2. They were set so that its systems make sense together, and not so that a fight is balanced: how much harm a shot does, how much Composure damage it does, and how much Energy a Sprint step takes are the same as in a Simultaneous one. The values to look at first are `phase_time` and `reaction_lead` in `tactical_combat_parameters.yaml` and the `shot_costs` of each Weapon in `weapon_handlings.yaml`. The Tactical AI must still pass its Test run with whatever they become.
 
 Finished when the Game designer is content with how a Turn-based Tactical combat plays, with the values in the game data.
-
-# Keep the Aim point the same however well the shooter shoots
-
-- Added: 2026-12-27 02:13 PST
-- T3 thread: Attribute scale redesign
-- T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
-
-Change the game so that the Aim point no longer moves with how well the shooter shoots. Today a shot is aimed where a shot of its own Spread is likeliest to hit, so two shooters who take the same shot aim at different points of the body. The Game designer wants the Aim point to be the one for the standard Spread, i.e. the Spread the Weapon itself gives for that shot, about the middle of the body, so that a better shooter only has a narrower Spread around the same point. The page "Attribute ladder", <https://claude.ai/artifact/Q5ne29StntJwZa6h4yPk52>, already shows it so, with level 5 of Shooting accuracy as the standard.
-
-The change touches the definition of the Aim point and the section on what a shot hits in Tactical combat, and `aimOf` in the Implementation's `fire.ts`. It makes some shots hit less often, so the Tactical AI must pass its Test run again.
-
-Finished when the Aim point of the same shot at the same target is the same for every shooter, and the Combat simulator V2 and the Shooting simulator show it so.
-
-# Stop Energy from coming back during a Sprint step
-
-- Added: 2026-12-27 02:18 PST
-- T3 thread: Attribute scale redesign
-- T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
-
-Change the game so that a Combatant regains no Energy while they make a Sprint step. Today their Energy recovery adds to their Energy in every Time Unit, whatever they do. How far they can Sprint before they are Winded then depends only on their Energy capacity, on what they carry, and on what a Sprint step costs, and not on their `speed`. The page "Attribute ladder", <https://claude.ai/artifact/Q5ne29StntJwZa6h4yPk52>, already states it so.
-
-The change touches Tactical strain and `strainOfTimeUnit` in the Implementation's `strain.ts`. The Tactical AI must pass its Test run again.
-
-Finished when a Combatant regains no Energy during a Sprint step, and regains it as before during everything else.
 
 # Let Agents grow apart from one another
 

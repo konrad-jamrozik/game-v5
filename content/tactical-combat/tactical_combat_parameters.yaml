@@ -1,10 +1,22 @@
 id: tactical_combat_parameters
 type: TacticalCombatParameters
-# The three Step types. Every time is in Ticks, of which a Time Unit has 10, and a diagonal Step takes the straight one times the square root of 2, rounded up.
-# The unsteadiness is the factor on the Spread of a shot that a Step of the Step type leaves.
-cautious_step: { step_time: 60, diagonal_step_time: 85, unsteadiness: 1 } # slow, with the weapon raised
-standard_step: { step_time: 40, diagonal_step_time: 57, unsteadiness: 1.5 }
-sprint_step: { step_time: 26, diagonal_step_time: 37, unsteadiness: 2 }
+# What a level of an Attribute comes to.
+exact_level: 5 # the level at which every number of a Weapon and of an Explosive holds as authored: that of a Soldier
+low_level_penalty: 0.2 # each level below it makes a Spread, a Throw scatter, and a time this much greater; above it they are the exact level divided by the level
+health_per_level: 10 # for each level of Toughness
+wound_levels: 4 # how many levels of Shooting accuracy, Throwing accuracy, and Melee skill the loss of all Health would take, so each quarter of it takes one
+standard_pace: 0.2 # by Standard steps, in Tiles for each Time Unit, somebody with a Speed of 0
+standard_pace_per_level: 0.02 # and each level of Speed adds this: 0.3 for a Soldier
+throw_range: 10 # in Tiles, somebody with a Strength of 0
+throw_range_per_level: 1 # and each level of Strength adds this
+strike_growth: 1.2 # how much better each level of Melee skill makes a striker: 59 of 100 Blows hit somebody one level below them, and 50 an equal
+sight_range: 25 # the farthest, in Tiles, that somebody with a Perception of 0 sees and shoots
+sight_range_per_level: 1
+# The three Step types: their pace as a share of the Standard pace, and the factor on the Spread of a shot that a Step of the Step type leaves.
+cautious_step: { pace: 0.67, unsteadiness: 1 } # slow, with the weapon raised
+standard_step: { pace: 1, unsteadiness: 1.5 }
+sprint_step: { pace: 1.5, unsteadiness: 2 }
+# Every time is in Ticks, of which a Time Unit has 10.
 door_opening_time: 40 # added to the Step that opens a Door
 rotation_time: 10 # each 45 degrees of a Rotation
 kneel_time: 15 # a Kneel
@@ -20,10 +32,7 @@ burst: { aim: 1, fires: 3 }
 full_auto: { aim: 1, fires: 10 }
 burst_interval: 8 # each Fire of a Shot type after its first
 scoped_sight_angle: 15 # degrees to either side of the target that a shooter sees during the Aim of a Scoped shot
-sight_range: 30 # the farthest, in Tiles, that a Combatant with a perception of at most 100 sees and shoots; one of 260 does 48
-reference_attribute: 100 # the Attribute at which every number of the content holds as authored, e.g. the Spreads of a Weapon handling
-attribute_exponent: 0.5 # an Attribute of 4 times that counts for twice as much, and one of a quarter for half
-incapacitated_health_share: 0.1 # a Combatant with a health of 30 fights on at 4 and is out of the fight at 3
+incapacitated_health_share: 0.1 # somebody with a Health of 50 fights on at 6 and is out of the fight at 5
 kneeling_aim_factor: 1.5 # a Kneeling shooter settles their weapon half again as fast
 kneeling_kick_factor: 0.7 # and a Fire widens its Spread less
 unseen_attacker_spread: 0.85 # what the Spread of the shot of an Unseen attacker is multiplied by
@@ -31,14 +40,11 @@ unspotted_spread: 1.5 # and that of a shot at where an opponent is only thought 
 unsteadiness_half_time: 30 # in which the part of an Unsteadiness above 1 halves
 blow_time: 25 # a Blow: about as quick as a shot from the hip
 blow_damage: 10 # about what a round of a pistol does, whatever the Weapon
-strike_chance: 0.5 # against one who fights hand to hand as well
-least_strike_chance: 0.05
-greatest_strike_chance: 0.95
 throw_scatter: 0.1 # a throw of 10 Tiles comes down at most 1 Tile off
 burn_interval: 50 # a Combatant on a Burning Tile takes a burn each time this many Ticks have passed
 burn_damage: 4 # the damage outcome of a burn
 door_burn_time: 220 # how long a Tile burns before a Door on one of its Edges burns through
-phase_time: 500 # in a Turn-based Tactical combat, how much time each Combatant has in a Phase: 50 Time Units, i.e. 12 Standard steps, or an Aimed shot of a Rifle and 5 of them
+phase_time: 500 # in a Turn-based Tactical combat, how much time each Combatant has in a Phase: 50 Time Units, i.e. 15 Standard steps of a Soldier, or an Aimed shot of a Rifle and 6 of them
 burn_rounds: 2 # in one, flames burn through this many Combat rounds, the one in which they start included
 ducking_time_share: 0.5 # and a Combatant whom opponents had Ducking has half their time once their side acts
 reaction_lead: 1.4 # one with all of their time does the first of what they do before anybody answers, e.g. they lean round a corner and shoot

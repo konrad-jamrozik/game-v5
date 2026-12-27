@@ -83,11 +83,11 @@ The EnemyArchetypes form a ladder, and each tier of the Victory path brings its 
 
 ## Attributes GDRs
 
-Each [Combatant archetype](../mechanics/attributes.md#glossary) of the Agents' side is one way to be good at a fight, bought with a weakness, e.g. the Explosive runner is the fastest and the first out of breath. Three of them instead differ in experience alone: the Recruit, the Regular, and the Veteran, whose minds harden far more than their bodies do.
+The nine kinds of Enemy that a Campaign knows are nine rungs of one ladder, and each has one [Attribute level](../mechanics/attributes.md#glossary) for all twelve [Attributes](../mechanics/attributes.md#glossary), so that one number tells the Player how dangerous an Enemy is. An Agent starts below a Soldier, about as good as an Operative, and it takes them several survived Missions to draw level.
 
-Those of the [Enemies' side](../mechanics/combat.md#combatant-condition-in-a-combat) climb a ladder of ranks, and what rises most on it is the mind: a believer with a pistol runs when the fight goes badly, and a Cult leader never does. Beside the ladder stand four specialists, each a question that a team of Agents has to answer: the Gunner holds ground, the Watcher sees and hits from afar, the Enforcer must not come near, and the Zealot comes on through any fire.
+One [Combatant archetype](../mechanics/attributes.md#glossary) stands for every Agent. What tells two Agents apart is how many Missions they have survived and what they carry, e.g. a machine gun or several [Explosives](../mechanics/tactical-combat.md#blasts), and never a kind of their own.
 
-The Regular and the Soldier have the same Attributes and carry the same, so that two such sides are even and every other Combatant archetype is measured against them. Each carries what its Attributes are good for, e.g. the Grenadier several [Explosives](../mechanics/tactical-combat.md#blasts) and the Heavy infantry a machine gun.
+The heaviest gear is for those who have grown strong enough: a Recruit carries a rifle and a ballistic vest with ease, and a machine gun with the same vest is already too much for them.
 
 ## Factions GDRs
 
@@ -118,7 +118,7 @@ The GDRs are authored in YAML files under the `content/` directory at the reposi
 | `content/investigations/` | [Investigations](../mechanics/investigations.md) | `investigation_archetypes.yaml`, `investigation_parameters.yaml` |
 | `content/missions/` | [Missions](../mechanics/missions.md) | `mission_site_archetypes.yaml`, `mission_archetypes.yaml`, `scheduled_mission_sites.yaml` |
 | `content/combat/` | [Combat](../mechanics/combat.md) | `enemy_archetypes.yaml`, `weapons.yaml`, `armors.yaml`, `ammo_types.yaml`, `combat_parameters.yaml` |
-| `content/attributes/` | [Attributes](../mechanics/attributes.md) | `combatant_archetypes.yaml`, `tactical_combat_teams.yaml` |
+| `content/attributes/` | [Attributes](../mechanics/attributes.md) | `combatant_archetypes.yaml`, `tactical_combat_teams.yaml`, `attribute_parameters.yaml` |
 | `content/tactical-combat/` | [Tactical Combat](../mechanics/tactical-combat.md) | `tactical_combat_parameters.yaml`, `weapon_handlings.yaml`, `explosives.yaml`, `piece_materials.yaml`, the directory `piece_kinds/`, with one file for each PieceKind, and the directory `combat_maps/`, with one file for each CombatMap |
 | `content/tactical-detection/` | [Tactical Detection](../mechanics/tactical-detection.md) | `tactical_detection_parameters.yaml` |
 | `content/tactical-strain/` | [Tactical Strain](../mechanics/tactical-strain.md) | `tactical_strain_parameters.yaml` |
@@ -143,120 +143,127 @@ Every property of a parameter GDR is either [explained by a Compendium article](
 | `configuration_parameters` | `default_preset` | It names the preset that campaign creation starts from, which the Player sees while creating a Campaign. |
 | `agent_parameters` | `female_name_percent` | It shapes only the [Agent names](../mechanics/agents-spec.md#agent-names), which no rule reads. |
 | `equipment` | `starting_ammo` | It is a mapping, which no Placeholder can show, and the Player sees the rounds it gives in [Storage](../mechanics/equipment.md#glossary) from the first Turn. |
-| `tactical_combat_parameters` | `cautious_step` | No Campaign has a [Tactical combat](../mechanics/tactical-combat.md#combat-map), which is fought only in a tool of the Game designer. |
-| `tactical_combat_parameters` | `standard_step` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `sprint_step` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `door_opening_time` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `rotation_time` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `kneel_time` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `stand_up_time` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `lean_time` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `hip_raise_share` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `hip_shot` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `snap_shot` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `aimed_shot` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `scoped_shot` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `burst` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `full_auto` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `burst_interval` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `scoped_sight_angle` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `sight_range` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `reference_attribute` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `attribute_exponent` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `incapacitated_health_share` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `kneeling_aim_factor` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `kneeling_kick_factor` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `unseen_attacker_spread` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `unspotted_spread` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `unsteadiness_half_time` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `blow_time` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `blow_damage` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `strike_chance` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `least_strike_chance` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `greatest_strike_chance` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `throw_scatter` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `burn_interval` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `burn_damage` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `door_burn_time` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `phase_time` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `burn_rounds` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `ducking_time_share` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `reaction_lead` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `time_limit` | As for `cautious_step`. |
-| `tactical_ai_parameters` | `reaction_delay` | As for `cautious_step`. |
-| `tactical_ai_parameters` | `unseen_reaction_delay` | As for `cautious_step`. |
-| `tactical_ai_parameters` | `rethink_time` | As for `cautious_step`. |
-| `tactical_ai_parameters` | `least_explosive_tokens` | As for `cautious_step`. |
-| `tactical_ai_parameters` | `combatants_per_explosive_token` | As for `cautious_step`. |
-| `tactical_ai_parameters` | `explosive_token_time` | As for `cautious_step`. |
-| `tactical_ai_parameters` | `cover_value` | As for `cautious_step`. |
-| `tactical_ai_parameters` | `hold_radius` | As for `cautious_step`. |
-| `tactical_ai_parameters` | `friendly_fire_weight` | As for `cautious_step`. |
-| `tactical_ai_parameters` | `expected_burns` | As for `cautious_step`. |
-| `tactical_ai_parameters` | `unspotted_weight` | As for `cautious_step`. |
-| `tactical_ai_parameters` | `suppression_value` | As for `cautious_step`. |
-| `tactical_ai_parameters` | `stun_weight` | As for `cautious_step`. |
-| `tactical_ai_parameters` | `plan_team_size` | As for `cautious_step`. |
-| `tactical_ai_parameters` | `plan_team_distance` | As for `cautious_step`. |
-| `tactical_ai_parameters` | `lost_contact_time` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `certain_distance` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `distance_fade` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `certain_angle` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `angle_fade` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `cautious_detection` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `standard_detection` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `sprint_detection` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `close_distance` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `far_distance` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `close_distance_per_perception` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `far_distance_per_perception` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `fire_noise` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `sprint_noise` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `standard_noise` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `cautious_noise` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `door_noise` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `blow_noise` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `contact_time` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `carrying_capacity` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `armor_weight` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `energy_capacity` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `energy_recovery` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `cautious_energy` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `standard_energy` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `sprint_energy` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `throw_energy` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `blow_energy` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `winded_share` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `exertion_exhaustion` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `fight_exhaustion` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `exhaustion_free` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `recovery_loss` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `morale_loss` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `collapse_exhaustion` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `shot_suppression` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `suppression_radius` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `blast_suppression` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `blast_reach` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `ducking_suppression` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `suppression_fade` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `suppression_spread` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `suppression_slowdown` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `ducking_start` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `ducking_end` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `fall_morale` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `fall_morale_most` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `win_morale` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `win_morale_most` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `wound_morale` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `nerve_morale` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `unnerved_time` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `rally_morale` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `freezing_weight` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `fleeing_weight` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `firing_wildly_weight` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `blow_stun` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `stun_fade` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `waking_share` | As for `cautious_step`. |
+| `attribute_parameters` | `level_cost` | No Campaign has a [Tactical combat](../mechanics/tactical-combat.md#combat-map), which is fought only in a tool of the Game designer. |
+| `attribute_parameters` | `level_cost_growth` | As for `level_cost`. |
+| `attribute_parameters` | `mission_points` | As for `level_cost`. |
+| `tactical_combat_parameters` | `exact_level` | As for `level_cost`. |
+| `tactical_combat_parameters` | `low_level_penalty` | As for `level_cost`. |
+| `tactical_combat_parameters` | `health_per_level` | As for `level_cost`. |
+| `tactical_combat_parameters` | `wound_levels` | As for `level_cost`. |
+| `tactical_combat_parameters` | `standard_pace` | As for `level_cost`. |
+| `tactical_combat_parameters` | `standard_pace_per_level` | As for `level_cost`. |
+| `tactical_combat_parameters` | `throw_range` | As for `level_cost`. |
+| `tactical_combat_parameters` | `throw_range_per_level` | As for `level_cost`. |
+| `tactical_combat_parameters` | `strike_growth` | As for `level_cost`. |
+| `tactical_combat_parameters` | `sight_range` | As for `level_cost`. |
+| `tactical_combat_parameters` | `sight_range_per_level` | As for `level_cost`. |
+| `tactical_combat_parameters` | `cautious_step` | As for `level_cost`. |
+| `tactical_combat_parameters` | `standard_step` | As for `level_cost`. |
+| `tactical_combat_parameters` | `sprint_step` | As for `level_cost`. |
+| `tactical_combat_parameters` | `door_opening_time` | As for `level_cost`. |
+| `tactical_combat_parameters` | `rotation_time` | As for `level_cost`. |
+| `tactical_combat_parameters` | `kneel_time` | As for `level_cost`. |
+| `tactical_combat_parameters` | `stand_up_time` | As for `level_cost`. |
+| `tactical_combat_parameters` | `lean_time` | As for `level_cost`. |
+| `tactical_combat_parameters` | `hip_raise_share` | As for `level_cost`. |
+| `tactical_combat_parameters` | `hip_shot` | As for `level_cost`. |
+| `tactical_combat_parameters` | `snap_shot` | As for `level_cost`. |
+| `tactical_combat_parameters` | `aimed_shot` | As for `level_cost`. |
+| `tactical_combat_parameters` | `scoped_shot` | As for `level_cost`. |
+| `tactical_combat_parameters` | `burst` | As for `level_cost`. |
+| `tactical_combat_parameters` | `full_auto` | As for `level_cost`. |
+| `tactical_combat_parameters` | `burst_interval` | As for `level_cost`. |
+| `tactical_combat_parameters` | `scoped_sight_angle` | As for `level_cost`. |
+| `tactical_combat_parameters` | `incapacitated_health_share` | As for `level_cost`. |
+| `tactical_combat_parameters` | `kneeling_aim_factor` | As for `level_cost`. |
+| `tactical_combat_parameters` | `kneeling_kick_factor` | As for `level_cost`. |
+| `tactical_combat_parameters` | `unseen_attacker_spread` | As for `level_cost`. |
+| `tactical_combat_parameters` | `unspotted_spread` | As for `level_cost`. |
+| `tactical_combat_parameters` | `unsteadiness_half_time` | As for `level_cost`. |
+| `tactical_combat_parameters` | `blow_time` | As for `level_cost`. |
+| `tactical_combat_parameters` | `blow_damage` | As for `level_cost`. |
+| `tactical_combat_parameters` | `throw_scatter` | As for `level_cost`. |
+| `tactical_combat_parameters` | `burn_interval` | As for `level_cost`. |
+| `tactical_combat_parameters` | `burn_damage` | As for `level_cost`. |
+| `tactical_combat_parameters` | `door_burn_time` | As for `level_cost`. |
+| `tactical_combat_parameters` | `phase_time` | As for `level_cost`. |
+| `tactical_combat_parameters` | `burn_rounds` | As for `level_cost`. |
+| `tactical_combat_parameters` | `ducking_time_share` | As for `level_cost`. |
+| `tactical_combat_parameters` | `reaction_lead` | As for `level_cost`. |
+| `tactical_combat_parameters` | `time_limit` | As for `level_cost`. |
+| `tactical_ai_parameters` | `reaction_delay` | As for `level_cost`. |
+| `tactical_ai_parameters` | `unseen_reaction_delay` | As for `level_cost`. |
+| `tactical_ai_parameters` | `rethink_time` | As for `level_cost`. |
+| `tactical_ai_parameters` | `hold_radius` | As for `level_cost`. |
+| `tactical_ai_parameters` | `unspotted_weight` | As for `level_cost`. |
+| `tactical_ai_parameters` | `ducking_value` | As for `level_cost`. |
+| `tactical_ai_parameters` | `stun_weight` | As for `level_cost`. |
+| `tactical_ai_parameters` | `friendly_fire_weight` | As for `level_cost`. |
+| `tactical_ai_parameters` | `expected_burns` | As for `level_cost`. |
+| `tactical_ai_parameters` | `cover_value` | As for `level_cost`. |
+| `tactical_ai_parameters` | `least_explosive_tokens` | As for `level_cost`. |
+| `tactical_ai_parameters` | `combatants_per_explosive_token` | As for `level_cost`. |
+| `tactical_ai_parameters` | `explosive_token_time` | As for `level_cost`. |
+| `tactical_ai_parameters` | `plan_team_size` | As for `level_cost`. |
+| `tactical_ai_parameters` | `plan_team_distance` | As for `level_cost`. |
+| `tactical_ai_parameters` | `lost_contact_time` | As for `level_cost`. |
+| `tactical_detection_parameters` | `cautious_noticing_distance` | As for `level_cost`. |
+| `tactical_detection_parameters` | `standard_noticing_distance` | As for `level_cost`. |
+| `tactical_detection_parameters` | `sprint_noticing_distance` | As for `level_cost`. |
+| `tactical_detection_parameters` | `noticing_distance_per_level` | As for `level_cost`. |
+| `tactical_detection_parameters` | `certain_angle` | As for `level_cost`. |
+| `tactical_detection_parameters` | `angle_fade` | As for `level_cost`. |
+| `tactical_detection_parameters` | `close_distance` | As for `level_cost`. |
+| `tactical_detection_parameters` | `side_distance` | As for `level_cost`. |
+| `tactical_detection_parameters` | `hiding_distance` | As for `level_cost`. |
+| `tactical_detection_parameters` | `hiding_distance_per_level` | As for `level_cost`. |
+| `tactical_detection_parameters` | `fire_noise` | As for `level_cost`. |
+| `tactical_detection_parameters` | `sprint_noise` | As for `level_cost`. |
+| `tactical_detection_parameters` | `standard_noise` | As for `level_cost`. |
+| `tactical_detection_parameters` | `cautious_noise` | As for `level_cost`. |
+| `tactical_detection_parameters` | `door_noise` | As for `level_cost`. |
+| `tactical_detection_parameters` | `blow_noise` | As for `level_cost`. |
+| `tactical_detection_parameters` | `noise_per_level` | As for `level_cost`. |
+| `tactical_detection_parameters` | `contact_time` | As for `level_cost`. |
+| `tactical_strain_parameters` | `carrying_capacity` | As for `level_cost`. |
+| `tactical_strain_parameters` | `armor_weight` | As for `level_cost`. |
+| `tactical_strain_parameters` | `least_pace` | As for `level_cost`. |
+| `tactical_strain_parameters` | `energy_capacity` | As for `level_cost`. |
+| `tactical_strain_parameters` | `energy_recovery` | As for `level_cost`. |
+| `tactical_strain_parameters` | `sprint_energy` | As for `level_cost`. |
+| `tactical_strain_parameters` | `throw_energy` | As for `level_cost`. |
+| `tactical_strain_parameters` | `blow_energy` | As for `level_cost`. |
+| `tactical_strain_parameters` | `winded_share` | As for `level_cost`. |
+| `tactical_strain_parameters` | `exertion_exhaustion` | As for `level_cost`. |
+| `tactical_strain_parameters` | `fight_exhaustion` | As for `level_cost`. |
+| `tactical_strain_parameters` | `exhaustion_free` | As for `level_cost`. |
+| `tactical_strain_parameters` | `recovery_loss` | As for `level_cost`. |
+| `tactical_strain_parameters` | `exhaustion_morale_damage` | As for `level_cost`. |
+| `tactical_strain_parameters` | `collapse_exhaustion` | As for `level_cost`. |
+| `tactical_strain_parameters` | `shot_composure_damage` | As for `level_cost`. |
+| `tactical_strain_parameters` | `composure_damage_radius` | As for `level_cost`. |
+| `tactical_strain_parameters` | `blast_composure_damage` | As for `level_cost`. |
+| `tactical_strain_parameters` | `blast_reach` | As for `level_cost`. |
+| `tactical_strain_parameters` | `ducking_composure_share` | As for `level_cost`. |
+| `tactical_strain_parameters` | `ducking_threshold` | As for `level_cost`. |
+| `tactical_strain_parameters` | `ducking_end` | As for `level_cost`. |
+| `tactical_strain_parameters` | `composure_fade` | As for `level_cost`. |
+| `tactical_strain_parameters` | `ducking_spread` | As for `level_cost`. |
+| `tactical_strain_parameters` | `ducking_slowdown` | As for `level_cost`. |
+| `tactical_strain_parameters` | `fall_morale_damage` | As for `level_cost`. |
+| `tactical_strain_parameters` | `fall_morale_damage_most` | As for `level_cost`. |
+| `tactical_strain_parameters` | `win_morale_damage` | As for `level_cost`. |
+| `tactical_strain_parameters` | `win_morale_damage_most` | As for `level_cost`. |
+| `tactical_strain_parameters` | `wound_morale_damage` | As for `level_cost`. |
+| `tactical_strain_parameters` | `nerve_threshold` | As for `level_cost`. |
+| `tactical_strain_parameters` | `unnerved_time` | As for `level_cost`. |
+| `tactical_strain_parameters` | `rally_share` | As for `level_cost`. |
+| `tactical_strain_parameters` | `freezing_weight` | As for `level_cost`. |
+| `tactical_strain_parameters` | `fleeing_weight` | As for `level_cost`. |
+| `tactical_strain_parameters` | `firing_wildly_weight` | As for `level_cost`. |
+| `tactical_strain_parameters` | `blow_stun` | As for `level_cost`. |
+| `tactical_strain_parameters` | `stun_fade` | As for `level_cost`. |
+| `tactical_strain_parameters` | `waking_share` | As for `level_cost`. |
 
 So whoever adds a property to a parameter GDR also has an article explain it or exempts it here; `npm run compendium:check` reads the exemptions from this table.
 

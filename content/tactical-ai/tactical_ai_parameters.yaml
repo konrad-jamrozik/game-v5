@@ -1,18 +1,18 @@
 id: tactical_ai_parameters
 type: TacticalAiParameters
-reaction_delay: 20 # from something happening to the decision it brings, with reflexes of 100; every time is in Ticks, of which a Time Unit has 10
+reaction_delay: 20 # the Reaction time of a Soldier, from something happening to the decision it brings; every time is in Ticks, of which a Time Unit has 10
 unseen_reaction_delay: 80 # and when the opponent who brought it stands on a Tile that does not lie in front of the Combatant
 rethink_time: 200 # the longest a Combatant goes without deciding again
 hold_radius: 3 # how far, in Tiles, a Holding Combatant goes from where they came to have that Task
 unspotted_weight: 0.35 # how much hitting an opponent counts where they are only thought to be
-suppression_value: 0.03 # what each point of Suppression that a shot brings counts for, as health
+ducking_value: 2.5 # what it counts for, as Health, that shots bring somebody all the way to their Ducking threshold, and a part of that for a part of the way
 stun_weight: 0.6 # and each point of Stun
 friendly_fire_weight: 3 # how much the chance of a shot to hit one of the shooter's own side weighs against its Hit chance
 expected_burns: 3 # how many burns a decision counts for an opponent whom the flames of an Explosive would catch
-cover_value: 10 # what a decision counts, as health, for an opponent whose cover the Blast of an Explosive would bring down
+cover_value: 10 # what a decision counts, as Health, for an opponent whose cover the Blast of an Explosive would bring down
 least_explosive_tokens: 2 # the fewest Explosive tokens a side holds at Begin
 combatants_per_explosive_token: 8 # beyond those, a side holds one Explosive token for each 8 of its Combatants: 4 for a side of 30
 explosive_token_time: 3000 # how long after its Release an Explosive token comes back: 300 Time Units
 plan_team_size: 8 # about how many Combatants a Fire team has: a side of 30 has 4 of them
-plan_team_distance: 24 # how far apart, in Tiles, the Goal Tiles of the Fire teams of a side lie where the Combat map has room for that: less than the 30 Tiles that most Combatants see
+plan_team_distance: 24 # how far apart, in Tiles, the Goal Tiles of the Fire teams of a side lie where the Combat map has room for that: less than the 30 Tiles that a Soldier sees
 lost_contact_time: 600 # how long after they were last seen or heard an opponent is fought, before the other side searches for them

@@ -48,7 +48,7 @@ Each Test tier needs what the one before it asks for, so a failure in one makes 
 | 4 | A [Fire team](../../design/mechanics/tactical-ai.md#tactician) at a building: who pins which window, how rooms are cleared, and how a house is attacked that is held on every side. |
 | 5 | About twenty Combatants: Fire teams that spread over the [Combat map](../../design/mechanics/tactical-combat.md#combat-map) and come at a building from both sides, and two large sides that meet in the field. |
 
-No Tactical AI can flank where the fire is over before anybody could have gone round. So what fails in the first Test tier must be put right in the rules and values of shooting and of [Suppression](../../design/mechanics/tactical-strain.md#the-nerve), and what fails in any other in the Tactical AI, unless the fight shows that a rule leaves it no choice.
+No Tactical AI can flank where the fire is over before anybody could have gone round. So what fails in the first Test tier must be put right in the rules and values of shooting and of [Composure damage](../../design/mechanics/tactical-strain.md#the-nerve), and what fails in any other in the Tactical AI, unless the fight shows that a rule leaves it no choice.
 
 ## The tests in pictures
 
@@ -130,7 +130,7 @@ Most of the time goes into waiting for fights to be played. What counts is how s
 - **The chance to pass:** what counts is how likely a whole Test run passes, and not how often something holds. E.g., what holds in 90% of all fights passes "in at least 18 of 20 fights" in only two of three Test runs.
 - **Going on meanwhile:** a command reads the code when it starts, so the next change can be written while it runs. With `--code` it plays the code in another folder, e.g. in a Git worktree of an earlier commit.
 - **Times by turns:** the speed of the machine changes from minute to minute, so two versions are timed by turns, as `perf:versus` does.
-- **The large fight early:** it is timed during the work and not only at its end. No test has nearly as many Combatants, so a Tactical AI that is fast in every test can still be ten times too slow in the large fight. A fight of a size between the two is timed as well, e.g. the HQ garrison against the Raiders.
+- **The large fight early:** it is timed during the work and not only at its end. No test has nearly as many Combatants, so a Tactical AI that is fast in every test can still be ten times too slow in the large fight. A fight of a size between the two is timed as well, e.g. the HQ garrison against the Cell.
 - **The pace in the browser:** this is the pace that the Game designer sees, and there the same work takes about half as long again as in a command. So the large fight is also played with `npm run perf:browser` and its `--teams` before a new Tactical AI is published.
 - **Limits of a large fight:** no test has more than 26 Combatants. So what holds only in a larger fight leaves every test as it is, and `ai:same` shows at once that it broke nothing. Such a limit must not make Combatants wait longer for their decision, since whoever waits stands about and does nothing.
 
