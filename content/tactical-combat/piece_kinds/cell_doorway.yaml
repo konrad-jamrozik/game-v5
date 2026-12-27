@@ -1,0 +1,11 @@
+id: cell_doorway
+type: PieceKind
+name: Cell doorway
+stands_on: edge
+movement: open
+sight: open
+shelters: false
+parts: # the frame that is left once a Cell door is open
+  - { shape: box, from: [-1, 0, -1], to: [0.6, 38, 1], material: dark_steel }
+  - { shape: box, from: [14.4, 0, -1], to: [16, 38, 1], material: dark_steel }
+  - { shape: box, from: [-1, 31, -1], to: [16, 38, 1], material: dark_steel }

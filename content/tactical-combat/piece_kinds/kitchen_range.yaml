@@ -1,0 +1,26 @@
+id: kitchen_range
+type: PieceKind
+name: Kitchen range
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # the stove of a large kitchen under its hood; its back stands along its north side
+  - { shape: box, from: [0.8, 0, 1.4], to: [29.2, 1.4, 12], material: black_steel }
+  - { shape: box, from: [0.6, 1.4, 1], to: [29.4, 13, 12.4], material: chrome } # the ovens
+  - { shape: box, from: [2, 2.4, 12.2], to: [14, 9.4, 13], material: black_steel }
+  - { shape: box, from: [2, 10, 12.8], to: [14, 10.8, 13.8], material: chrome }
+  - { shape: box, from: [16, 2.4, 12.2], to: [28, 9.4, 13], material: black_steel }
+  - { shape: box, from: [16, 10, 12.8], to: [28, 10.8, 13.8], material: chrome }
+  - { shape: box, from: [0.6, 13, 1], to: [29.4, 14, 12.4], material: black_steel } # the hob
+  - { shape: cylinder, axis: y, from: [2.4, 14, 2], to: [6.8, 14.4, 6.4], material: flames }
+  - { shape: cylinder, axis: y, from: [9.4, 14, 2], to: [13.8, 14.4, 6.4], material: flames }
+  - { shape: cylinder, axis: y, from: [2.4, 14, 7.4], to: [6.8, 14.4, 11.8], material: flames }
+  - { shape: cylinder, axis: y, from: [9.4, 14, 7.4], to: [13.8, 14.4, 11.8], material: flames }
+  - { shape: cylinder, axis: y, from: [16.4, 14, 2], to: [20.8, 14.4, 6.4], material: flames }
+  - { shape: cylinder, axis: y, from: [16.4, 14, 7.4], to: [20.8, 14.4, 11.8], material: flames }
+  - { shape: cylinder, axis: y, from: [2, 14.4, 1.8], to: [7, 19, 6.8], material: chrome } # the pots on it
+  - { shape: cylinder, axis: y, from: [9.2, 14.4, 7.2], to: [14, 16.4, 12], material: black_steel }
+  - { shape: box, from: [22, 14, 2], to: [28.6, 14.5, 11.6], material: steel }
+  - { shape: box, from: [0.6, 14, 0.6], to: [29.4, 29, 1.6], material: chrome } # the plate behind it, and the hood
+  - { shape: box, from: [0, 28, 0.4], to: [30, 37, 14], taper: [0.8, 0.6], material: chrome }

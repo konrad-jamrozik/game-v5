@@ -1,0 +1,124 @@
+id: power_transformer
+type: PieceKind
+name: Power transformer
+stands_on: tiles
+size: [4, 3]
+sight: blocked
+shelters: true
+parts: # a tank of oil between two rows of cooling fins, on a plinth of concrete; its three insulators and its oil vessel stand above it
+  - { shape: box, from: [1, 0, 1], to: [59, 3, 44], material: concrete } # the plinth
+  - { shape: box, from: [10, 3, 13], to: [48, 31, 32], material: steel_blue } # the tank
+  - { shape: box, from: [9, 30, 12], to: [49, 32, 33], material: steel_blue }
+  - { shape: box, from: [11.4, 6, 3.6], to: [12.7, 28, 12.6], material: steel_blue } # the cooling fins along both sides
+  - { shape: box, from: [11.4, 6, 32.4], to: [12.7, 28, 41.4], material: steel_blue }
+  - { shape: box, from: [15.4, 6, 3.6], to: [16.7, 28, 12.6], material: steel_blue }
+  - { shape: box, from: [15.4, 6, 32.4], to: [16.7, 28, 41.4], material: steel_blue }
+  - { shape: box, from: [19.4, 6, 3.6], to: [20.7, 28, 12.6], material: steel_blue }
+  - { shape: box, from: [19.4, 6, 32.4], to: [20.7, 28, 41.4], material: steel_blue }
+  - { shape: box, from: [23.4, 6, 3.6], to: [24.7, 28, 12.6], material: steel_blue }
+  - { shape: box, from: [23.4, 6, 32.4], to: [24.7, 28, 41.4], material: steel_blue }
+  - { shape: box, from: [27.4, 6, 3.6], to: [28.7, 28, 12.6], material: steel_blue }
+  - { shape: box, from: [27.4, 6, 32.4], to: [28.7, 28, 41.4], material: steel_blue }
+  - { shape: box, from: [31.4, 6, 3.6], to: [32.7, 28, 12.6], material: steel_blue }
+  - { shape: box, from: [31.4, 6, 32.4], to: [32.7, 28, 41.4], material: steel_blue }
+  - { shape: box, from: [35.4, 6, 3.6], to: [36.7, 28, 12.6], material: steel_blue }
+  - { shape: box, from: [35.4, 6, 32.4], to: [36.7, 28, 41.4], material: steel_blue }
+  - { shape: box, from: [39.4, 6, 3.6], to: [40.7, 28, 12.6], material: steel_blue }
+  - { shape: box, from: [39.4, 6, 32.4], to: [40.7, 28, 41.4], material: steel_blue }
+  - { shape: box, from: [43.4, 6, 3.6], to: [44.7, 28, 12.6], material: steel_blue }
+  - { shape: box, from: [43.4, 6, 32.4], to: [44.7, 28, 41.4], material: steel_blue }
+  - { shape: cylinder, axis: l, from: [10.6, 26.6, 7.3], to: [47, 28.6, 9.3], material: dark_steel } # the pipes that join them
+  - { shape: cylinder, axis: l, from: [10.6, 5.4, 7.3], to: [47, 7.4, 9.3], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [10.6, 26.6, 35.7], to: [47, 28.6, 37.7], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [10.6, 5.4, 35.7], to: [47, 7.4, 37.7], material: dark_steel }
+  - { shape: box, from: [18, 32, 26], to: [20, 38, 28], material: dark_steel } # the oil vessel on its two feet
+  - { shape: box, from: [38, 32, 26], to: [40, 38, 28], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [13, 37, 22.6], to: [45, 46, 31.6], material: steel_blue }
+  - { shape: cylinder, axis: y, from: [16, 32, 14.6], to: [21, 34, 19.6], material: steel } # the three insulators
+  - { shape: cylinder, axis: y, from: [16.4, 34, 15], to: [20.6, 38, 19.2], taper: [0.55, 0.55], material: porcelain }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [16.4, 38.4, 15],
+      to: [20.6, 42.4, 19.2],
+      taper: [0.55, 0.55],
+      material: porcelain,
+    }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [16.4, 42.8, 15],
+      to: [20.6, 46.8, 19.2],
+      taper: [0.55, 0.55],
+      material: porcelain,
+    }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [16.4, 47.2, 15],
+      to: [20.6, 51.2, 19.2],
+      taper: [0.55, 0.55],
+      material: porcelain,
+    }
+  - { shape: cylinder, axis: y, from: [17.8, 51, 16.4], to: [19.2, 55, 17.8], material: chrome }
+  - { shape: cylinder, axis: y, from: [26, 32, 14.6], to: [31, 34, 19.6], material: steel }
+  - { shape: cylinder, axis: y, from: [26.4, 34, 15], to: [30.6, 38, 19.2], taper: [0.55, 0.55], material: porcelain }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [26.4, 38.4, 15],
+      to: [30.6, 42.4, 19.2],
+      taper: [0.55, 0.55],
+      material: porcelain,
+    }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [26.4, 42.8, 15],
+      to: [30.6, 46.8, 19.2],
+      taper: [0.55, 0.55],
+      material: porcelain,
+    }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [26.4, 47.2, 15],
+      to: [30.6, 51.2, 19.2],
+      taper: [0.55, 0.55],
+      material: porcelain,
+    }
+  - { shape: cylinder, axis: y, from: [27.8, 51, 16.4], to: [29.2, 55, 17.8], material: chrome }
+  - { shape: cylinder, axis: y, from: [36, 32, 14.6], to: [41, 34, 19.6], material: steel }
+  - { shape: cylinder, axis: y, from: [36.4, 34, 15], to: [40.6, 38, 19.2], taper: [0.55, 0.55], material: porcelain }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [36.4, 38.4, 15],
+      to: [40.6, 42.4, 19.2],
+      taper: [0.55, 0.55],
+      material: porcelain,
+    }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [36.4, 42.8, 15],
+      to: [40.6, 46.8, 19.2],
+      taper: [0.55, 0.55],
+      material: porcelain,
+    }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [36.4, 47.2, 15],
+      to: [40.6, 51.2, 19.2],
+      taper: [0.55, 0.55],
+      material: porcelain,
+    }
+  - { shape: cylinder, axis: y, from: [37.8, 51, 16.4], to: [39.2, 55, 17.8], material: chrome }
+  - { shape: box, from: [50, 3, 14], to: [57, 24, 28], material: steel } # the cabinet of its controls
+  - { shape: box, from: [56.8, 5, 15], to: [57.6, 22, 27], material: white_panel }
+  - { shape: box, from: [57.4, 14, 18], to: [58, 19, 24], material: safety_yellow } # a warning plate
+  - { shape: box, from: [22, 14, 32], to: [30, 21, 32.7], material: safety_yellow }
+variants:
+  - { id: green, name: Green, materials: { steel_blue: corrugated_green } }
+  - { id: grey, name: Grey, materials: { steel_blue: steel } }

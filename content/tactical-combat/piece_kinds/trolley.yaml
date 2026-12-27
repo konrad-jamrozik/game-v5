@@ -1,0 +1,27 @@
+id: trolley
+type: PieceKind
+name: Trolley
+stands_on: tiles
+sight: open
+shelters: false
+parts: # a steel trolley on four wheels, with boxes and bottles on its three shelves
+  - { shape: cylinder, axis: w, from: [1.8, 0, 3], to: [3.2, 1.4, 4], material: tyre }
+  - { shape: box, from: [2, 1.2, 3], to: [3, 15, 4], material: steel }
+  - { shape: cylinder, axis: w, from: [1.8, 0, 11], to: [3.2, 1.4, 12], material: tyre }
+  - { shape: box, from: [2, 1.2, 11], to: [3, 15, 12], material: steel }
+  - { shape: cylinder, axis: w, from: [11.8, 0, 3], to: [13.2, 1.4, 4], material: tyre }
+  - { shape: box, from: [12, 1.2, 3], to: [13, 15, 4], material: steel }
+  - { shape: cylinder, axis: w, from: [11.8, 0, 11], to: [13.2, 1.4, 12], material: tyre }
+  - { shape: box, from: [12, 1.2, 11], to: [13, 15, 12], material: steel }
+  - { shape: box, from: [1.6, 3, 2.6], to: [13.4, 3.7, 12.4], material: steel }
+  - { shape: box, from: [1.6, 8.4, 2.6], to: [13.4, 9.1, 12.4], material: steel }
+  - { shape: box, from: [1.6, 14, 2.6], to: [13.4, 14.7, 12.4], material: steel }
+  - { shape: box, from: [3, 3.7, 4], to: [8, 7.4, 11], material: white_panel }
+  - { shape: box, from: [8.6, 3.7, 4], to: [12, 6.6, 10], material: cardboard }
+  - { shape: box, from: [3, 9.1, 4], to: [6, 12, 9], material: car_paint_blue }
+  - { shape: box, from: [7, 9.1, 4], to: [12, 11.4, 11], material: linen }
+  - { shape: cylinder, axis: y, from: [3.4, 14.7, 4], to: [4.8, 17.4, 5.4], material: steel_blue }
+  - { shape: cylinder, axis: y, from: [5.4, 14.7, 5], to: [6.8, 17.4, 6.4], material: orange_plastic }
+  - { shape: cylinder, axis: y, from: [7.4, 14.7, 4], to: [8.8, 17.4, 5.4], material: steel_blue }
+  - { shape: cylinder, axis: y, from: [9.6, 14.7, 6], to: [11, 17.4, 7.4], material: white_plastic }
+  - { shape: box, from: [1.4, 14, 2.6], to: [2, 17, 12.4], material: chrome }

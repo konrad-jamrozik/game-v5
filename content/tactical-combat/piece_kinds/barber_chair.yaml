@@ -1,0 +1,15 @@
+id: barber_chair
+type: PieceKind
+name: Barber chair
+stands_on: tiles
+sight: open
+shelters: false
+parts: # whoever sits in it looks to the south
+  - { shape: cylinder, axis: y, from: [3, 0, 3], to: [12, 1, 12], material: chrome } # the foot
+  - { shape: cylinder, axis: y, from: [6, 1, 6], to: [9, 6, 9], material: chrome }
+  - { shape: box, from: [2.6, 6, 3], to: [12.4, 8.4, 12], material: leather_brown } # the seat
+  - { shape: box, from: [3, 8.4, 2], to: [12, 19, 4], material: leather_brown } # the back
+  - { shape: box, from: [5, 19, 2.2], to: [10, 22, 3.8], material: leather_brown }
+  - { shape: box, from: [1.4, 10, 4], to: [3, 11.4, 11], material: chrome } # the arms
+  - { shape: box, from: [12, 10, 4], to: [13.6, 11.4, 11], material: chrome }
+  - { shape: box, from: [4, 2.4, 12], to: [11, 3.4, 14.4], material: chrome }

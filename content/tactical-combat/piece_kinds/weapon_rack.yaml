@@ -1,0 +1,43 @@
+id: weapon_rack
+type: PieceKind
+name: Weapon rack
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # rifles side by side in a rack, over boxes of ammunition
+  - { shape: box, from: [1, 0, 2], to: [29, 1.4, 13], material: dark_steel } # the rack
+  - { shape: box, from: [1, 0, 10.6], to: [2.4, 26, 12], material: dark_steel }
+  - { shape: box, from: [27.6, 0, 10.6], to: [29, 26, 12], material: dark_steel }
+  - { shape: box, from: [1, 9, 10.4], to: [29, 10.4, 12.2], material: dark_steel }
+  - { shape: box, from: [1, 22, 8.6], to: [29, 23.4, 12.2], material: dark_steel }
+  - { shape: box, from: [3.4, 1.4, 6.6], to: [4.8, 8, 10], taper: [1, 0.6], material: dark_wood } # the rifles, on their butts
+  - { shape: box, from: [3.4, 8, 7.4], to: [4.8, 17, 9.6], material: black_steel }
+  - { shape: box, from: [3.8, 17, 8], to: [4.4, 26.4, 8.6], material: black_steel }
+  - { shape: box, from: [3.6, 9.6, 5], to: [4.6, 13, 7.4], material: black_steel }
+  - { shape: box, from: [6.9, 1.4, 6.6], to: [8.3, 8, 10], taper: [1, 0.6], material: dark_wood }
+  - { shape: box, from: [6.9, 8, 7.4], to: [8.3, 17, 9.6], material: black_steel }
+  - { shape: box, from: [7.3, 17, 8], to: [7.9, 26.4, 8.6], material: black_steel }
+  - { shape: box, from: [7.1, 9.6, 5], to: [8.1, 13, 7.4], material: black_steel }
+  - { shape: box, from: [10.4, 1.4, 6.6], to: [11.8, 8, 10], taper: [1, 0.6], material: dark_wood }
+  - { shape: box, from: [10.4, 8, 7.4], to: [11.8, 17, 9.6], material: black_steel }
+  - { shape: box, from: [10.8, 17, 8], to: [11.4, 26.4, 8.6], material: black_steel }
+  - { shape: box, from: [10.6, 9.6, 5], to: [11.6, 13, 7.4], material: black_steel }
+  - { shape: box, from: [13.9, 1.4, 6.6], to: [15.3, 8, 10], taper: [1, 0.6], material: dark_wood }
+  - { shape: box, from: [13.9, 8, 7.4], to: [15.3, 17, 9.6], material: black_steel }
+  - { shape: box, from: [14.3, 17, 8], to: [14.9, 26.4, 8.6], material: black_steel }
+  - { shape: box, from: [14.1, 9.6, 5], to: [15.1, 13, 7.4], material: black_steel }
+  - { shape: box, from: [17.4, 1.4, 6.6], to: [18.8, 8, 10], taper: [1, 0.6], material: dark_wood }
+  - { shape: box, from: [17.4, 8, 7.4], to: [18.8, 17, 9.6], material: black_steel }
+  - { shape: box, from: [17.8, 17, 8], to: [18.4, 26.4, 8.6], material: black_steel }
+  - { shape: box, from: [17.6, 9.6, 5], to: [18.6, 13, 7.4], material: black_steel }
+  - { shape: box, from: [20.9, 1.4, 6.6], to: [22.3, 8, 10], taper: [1, 0.6], material: dark_wood }
+  - { shape: box, from: [20.9, 8, 7.4], to: [22.3, 17, 9.6], material: black_steel }
+  - { shape: box, from: [21.3, 17, 8], to: [21.9, 26.4, 8.6], material: black_steel }
+  - { shape: box, from: [21.1, 9.6, 5], to: [22.1, 13, 7.4], material: black_steel }
+  - { shape: box, from: [24.4, 1.4, 6.6], to: [25.8, 8, 10], taper: [1, 0.6], material: dark_wood }
+  - { shape: box, from: [24.4, 8, 7.4], to: [25.8, 17, 9.6], material: black_steel }
+  - { shape: box, from: [24.8, 17, 8], to: [25.4, 26.4, 8.6], material: black_steel }
+  - { shape: box, from: [24.6, 9.6, 5], to: [25.6, 13, 7.4], material: black_steel }
+  - { shape: box, from: [3, 1.4, 2.2], to: [13, 5.4, 6], material: crate_olive } # the ammunition
+  - { shape: box, from: [16, 1.4, 2.2], to: [27, 5.4, 6], material: crate_olive }

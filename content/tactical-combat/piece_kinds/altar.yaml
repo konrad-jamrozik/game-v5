@@ -1,0 +1,27 @@
+id: altar
+type: PieceKind
+name: Altar
+stands_on: tiles
+size: [3, 1]
+sight: open
+shelters: true
+parts: # a block of stone under a cloth, with candles and a golden sun on it
+  - { shape: box, from: [1, 0, 1], to: [44, 2, 14], material: cap_stone } # the step
+  - { shape: box, from: [3, 2, 2.4], to: [42, 12, 12.6], material: marble } # the block
+  - { shape: box, from: [1.6, 12, 1.4], to: [43.4, 14, 13.6], material: marble } # its table
+  - { shape: box, from: [14, 3, 1.2], to: [31, 14.4, 13.8], material: cloth_purple } # the cloth
+  - { shape: box, from: [14, 3, 1.1], to: [31, 4, 13.9], material: gilt }
+  - { shape: cylinder, axis: w, from: [18, 16, 6.4], to: [27, 25, 8.6], material: gilt } # the sun
+  - { shape: box, from: [21.4, 14.4, 6.8], to: [23.6, 17, 8.2], material: gilt }
+  - { shape: cylinder, axis: y, from: [4, 14, 6.6], to: [5.8, 20, 8.4], material: white_plastic } # the candles
+  - { shape: cylinder, axis: y, from: [4.4, 20, 7], to: [5.4, 21.8, 8], taper: [0.1, 0.1], material: flames }
+  - { shape: cylinder, axis: y, from: [7.6, 14, 6.6], to: [9.4, 18, 8.4], material: white_plastic }
+  - { shape: cylinder, axis: y, from: [8, 18, 7], to: [9, 19.8, 8], taper: [0.1, 0.1], material: flames }
+  - { shape: cylinder, axis: y, from: [11, 14, 6.6], to: [12.8, 21, 8.4], material: white_plastic }
+  - { shape: cylinder, axis: y, from: [11.4, 21, 7], to: [12.4, 22.8, 8], taper: [0.1, 0.1], material: flames }
+  - { shape: cylinder, axis: y, from: [33, 14, 6.6], to: [34.8, 21, 8.4], material: white_plastic }
+  - { shape: cylinder, axis: y, from: [33.4, 21, 7], to: [34.4, 22.8, 8], taper: [0.1, 0.1], material: flames }
+  - { shape: cylinder, axis: y, from: [36.6, 14, 6.6], to: [38.4, 18, 8.4], material: white_plastic }
+  - { shape: cylinder, axis: y, from: [37, 18, 7], to: [38, 19.8, 8], taper: [0.1, 0.1], material: flames }
+  - { shape: cylinder, axis: y, from: [40, 14, 6.6], to: [41.8, 20, 8.4], material: white_plastic }
+  - { shape: cylinder, axis: y, from: [40.4, 20, 7], to: [41.4, 21.8, 8], taper: [0.1, 0.1], material: flames }

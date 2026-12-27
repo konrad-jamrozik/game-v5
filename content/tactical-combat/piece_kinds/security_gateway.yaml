@@ -1,0 +1,10 @@
+id: security_gateway
+type: PieceKind
+name: Security gateway
+stands_on: edge
+movement: open
+sight: open
+shelters: false
+parts: # what is left between its posts once a Security gate is open
+  - { shape: cylinder, axis: y, from: [-1, 0, -1], to: [1, 42, 1], material: steel }
+  - { shape: cylinder, axis: y, from: [14, 0, -1], to: [16, 42, 1], material: steel }

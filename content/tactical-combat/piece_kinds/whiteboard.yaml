@@ -1,0 +1,29 @@
+id: whiteboard
+type: PieceKind
+name: Whiteboard
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: false
+parts: # a board on castors with a plan drawn on it, notes, and photographs
+  - { shape: box, from: [2, 1.4, 3], to: [3.4, 2.8, 12], material: steel } # the stand
+  - { shape: box, from: [2, 2.8, 6.8], to: [3.4, 30, 8.2], material: steel }
+  - { shape: cylinder, axis: w, from: [2, 0, 3], to: [3.4, 1.4, 4.4], material: tyre }
+  - { shape: cylinder, axis: w, from: [2, 0, 10.6], to: [3.4, 1.4, 12], material: tyre }
+  - { shape: box, from: [26.6, 1.4, 3], to: [28, 2.8, 12], material: steel }
+  - { shape: box, from: [26.6, 2.8, 6.8], to: [28, 30, 8.2], material: steel }
+  - { shape: cylinder, axis: w, from: [26.6, 0, 3], to: [28, 1.4, 4.4], material: tyre }
+  - { shape: cylinder, axis: w, from: [26.6, 0, 10.6], to: [28, 1.4, 12], material: tyre }
+  - { shape: box, from: [2.6, 11, 6.7], to: [27.4, 30, 8.3], material: steel } # the frame
+  - { shape: box, from: [3.6, 12, 6.5], to: [26.4, 29, 8.5], material: enamel } # the board
+  - { shape: box, from: [5, 21, 6.4], to: [10, 27, 8.6], material: newsprint } # the notes and the photographs
+  - { shape: box, from: [11, 24, 6.4], to: [15, 27.4, 8.6], material: car_paint_mustard }
+  - { shape: box, from: [18, 20, 6.4], to: [25, 27, 8.6], material: steel_blue }
+  - { shape: box, from: [5, 14, 6.4], to: [9, 18, 8.6], material: pillar_box_red }
+  - { shape: box, from: [12, 14, 6.4], to: [18, 19, 8.6], material: newsprint }
+  - { shape: box, from: [9, 16, 6.4], to: [12, 16.5, 8.6], material: pillar_box_red } # the lines between them
+  - { shape: box, from: [10, 24, 6.4], to: [11, 24.5, 8.6], material: pillar_box_red }
+  - { shape: box, from: [15, 25.4, 6.4], to: [18, 25.9, 8.6], material: pillar_box_red }
+  - { shape: box, from: [18, 17, 6.4], to: [21.4, 17.5, 8.6], material: pillar_box_red }
+  - { shape: box, from: [21, 17, 6.4], to: [21.5, 20, 8.6], material: pillar_box_red }
+  - { shape: box, from: [3.6, 10.6, 5], to: [26.4, 11.2, 10], material: steel } # the tray

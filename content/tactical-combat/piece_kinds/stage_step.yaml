@@ -1,0 +1,10 @@
+id: stage_step
+type: PieceKind
+name: Stage step
+stands_on: edge
+movement: open
+sight: open
+shelters: false
+parts: # the low step along the front of a stage, which is no hindrance
+  - { shape: box, from: [-1, 0, -0.8], to: [16, 3.4, 0.8], material: dark_wood }
+  - { shape: box, from: [-1, 3.4, -1], to: [16, 4.2, 1], material: light_wood }

@@ -1,0 +1,25 @@
+id: howitzer
+type: PieceKind
+name: Howitzer
+stands_on: tiles
+size: [5, 2]
+sight: open
+shelters: true
+parts: # its barrel points east
+  - { shape: box, from: [2, 0, 3], to: [6, 5, 7], material: dark_steel } # the two trails, on their spades
+  - { shape: box, from: [2, 0, 23], to: [6, 5, 27], material: dark_steel }
+  - { shape: box, from: [4, 3, 5], to: [34, 7, 9], material: military_green }
+  - { shape: box, from: [4, 3, 21], to: [34, 7, 25], material: military_green }
+  - { shape: box, from: [30, 6, 6], to: [42, 13, 24], material: military_green } # the carriage
+  - { shape: box, from: [40, 6, 1], to: [42, 26, 11.6], material: military_green } # the shield
+  - { shape: box, from: [40, 6, 18.4], to: [42, 26, 29], material: military_green }
+  - { shape: box, from: [40, 22, 11.6], to: [42, 26, 18.4], material: military_green }
+  - { shape: box, from: [20, 13, 11.6], to: [44, 21, 18.4], material: dark_steel } # the breech and the cradle
+  - { shape: cylinder, axis: l, from: [44, 15, 13], to: [92, 19, 17], material: military_green } # the barrel
+  - { shape: cylinder, axis: l, from: [92, 14, 12], to: [99, 20, 18], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [29, 0, 1], to: [45, 16, 5], material: tyre } # the wheels
+  - { shape: cylinder, axis: w, from: [29, 0, 25], to: [45, 16, 29], material: tyre }
+  - { shape: cylinder, axis: w, from: [32.84, 3.84, 0.6], to: [41.16, 12.16, 1.1], material: steel }
+  - { shape: cylinder, axis: w, from: [32.84, 3.84, 28.9], to: [41.16, 12.16, 29.4], material: steel }
+variants:
+  - { id: tan, name: Tan, materials: { military_green: military_tan } }

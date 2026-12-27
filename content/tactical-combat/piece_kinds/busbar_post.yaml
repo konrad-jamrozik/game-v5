@@ -1,0 +1,75 @@
+id: busbar_post
+type: PieceKind
+name: Busbar post
+stands_on: tiles
+sight: open
+shelters: false
+parts: # a tall lattice post with an arm over the Tiles beside it, from which three lines hang that run on toward the north and the south
+  - { shape: box, from: [2, 0, 2], to: [13, 1.6, 13], material: concrete } # the footing
+  - { shape: box, from: [3.6, 1.6, 3.6], to: [5, 96, 5], material: steel } # the post
+  - { shape: box, from: [3.6, 1.6, 10], to: [5, 96, 11.4], material: steel }
+  - { shape: box, from: [10, 1.6, 3.6], to: [11.4, 96, 5], material: steel }
+  - { shape: box, from: [10, 1.6, 10], to: [11.4, 96, 11.4], material: steel }
+  - { shape: box, from: [3.8, 8, 3.8], to: [11.2, 8.9, 4.6], material: steel } # its braces
+  - { shape: box, from: [3.8, 8, 10.4], to: [11.2, 8.9, 11.2], material: steel }
+  - { shape: box, from: [3.8, 8, 4.6], to: [4.6, 8.9, 10.4], material: steel }
+  - { shape: box, from: [10.4, 8, 4.6], to: [11.2, 8.9, 10.4], material: steel }
+  - { shape: box, from: [3.8, 18, 3.8], to: [11.2, 18.9, 4.6], material: steel }
+  - { shape: box, from: [3.8, 18, 10.4], to: [11.2, 18.9, 11.2], material: steel }
+  - { shape: box, from: [3.8, 18, 4.6], to: [4.6, 18.9, 10.4], material: steel }
+  - { shape: box, from: [10.4, 18, 4.6], to: [11.2, 18.9, 10.4], material: steel }
+  - { shape: box, from: [3.8, 28, 3.8], to: [11.2, 28.9, 4.6], material: steel }
+  - { shape: box, from: [3.8, 28, 10.4], to: [11.2, 28.9, 11.2], material: steel }
+  - { shape: box, from: [3.8, 28, 4.6], to: [4.6, 28.9, 10.4], material: steel }
+  - { shape: box, from: [10.4, 28, 4.6], to: [11.2, 28.9, 10.4], material: steel }
+  - { shape: box, from: [3.8, 38, 3.8], to: [11.2, 38.9, 4.6], material: steel }
+  - { shape: box, from: [3.8, 38, 10.4], to: [11.2, 38.9, 11.2], material: steel }
+  - { shape: box, from: [3.8, 38, 4.6], to: [4.6, 38.9, 10.4], material: steel }
+  - { shape: box, from: [10.4, 38, 4.6], to: [11.2, 38.9, 10.4], material: steel }
+  - { shape: box, from: [3.8, 48, 3.8], to: [11.2, 48.9, 4.6], material: steel }
+  - { shape: box, from: [3.8, 48, 10.4], to: [11.2, 48.9, 11.2], material: steel }
+  - { shape: box, from: [3.8, 48, 4.6], to: [4.6, 48.9, 10.4], material: steel }
+  - { shape: box, from: [10.4, 48, 4.6], to: [11.2, 48.9, 10.4], material: steel }
+  - { shape: box, from: [3.8, 58, 3.8], to: [11.2, 58.9, 4.6], material: steel }
+  - { shape: box, from: [3.8, 58, 10.4], to: [11.2, 58.9, 11.2], material: steel }
+  - { shape: box, from: [3.8, 58, 4.6], to: [4.6, 58.9, 10.4], material: steel }
+  - { shape: box, from: [10.4, 58, 4.6], to: [11.2, 58.9, 10.4], material: steel }
+  - { shape: box, from: [3.8, 68, 3.8], to: [11.2, 68.9, 4.6], material: steel }
+  - { shape: box, from: [3.8, 68, 10.4], to: [11.2, 68.9, 11.2], material: steel }
+  - { shape: box, from: [3.8, 68, 4.6], to: [4.6, 68.9, 10.4], material: steel }
+  - { shape: box, from: [10.4, 68, 4.6], to: [11.2, 68.9, 10.4], material: steel }
+  - { shape: box, from: [3.8, 78, 3.8], to: [11.2, 78.9, 4.6], material: steel }
+  - { shape: box, from: [3.8, 78, 10.4], to: [11.2, 78.9, 11.2], material: steel }
+  - { shape: box, from: [3.8, 78, 4.6], to: [4.6, 78.9, 10.4], material: steel }
+  - { shape: box, from: [10.4, 78, 4.6], to: [11.2, 78.9, 10.4], material: steel }
+  - { shape: box, from: [3.8, 88, 3.8], to: [11.2, 88.9, 4.6], material: steel }
+  - { shape: box, from: [3.8, 88, 10.4], to: [11.2, 88.9, 11.2], material: steel }
+  - { shape: box, from: [3.8, 88, 4.6], to: [4.6, 88.9, 10.4], material: steel }
+  - { shape: box, from: [10.4, 88, 4.6], to: [11.2, 88.9, 10.4], material: steel }
+  - { shape: box, from: [-28, 90, 5], to: [43, 92, 6.4], material: steel } # the arm
+  - { shape: box, from: [-28, 90, 8.6], to: [43, 92, 10], material: steel }
+  - { shape: box, from: [-28, 95, 6.8], to: [43, 96.4, 8.2], material: steel }
+  - { shape: box, from: [-27, 91.6, 5.4], to: [-26, 95.4, 9.6], material: steel }
+  - { shape: box, from: [-18.4, 91.6, 5.4], to: [-17.4, 95.4, 9.6], material: steel }
+  - { shape: box, from: [-9.8, 91.6, 5.4], to: [-8.8, 95.4, 9.6], material: steel }
+  - { shape: box, from: [-1.2, 91.6, 5.4], to: [-0.2, 95.4, 9.6], material: steel }
+  - { shape: box, from: [7.4, 91.6, 5.4], to: [8.4, 95.4, 9.6], material: steel }
+  - { shape: box, from: [16, 91.6, 5.4], to: [17, 95.4, 9.6], material: steel }
+  - { shape: box, from: [24.6, 91.6, 5.4], to: [25.6, 95.4, 9.6], material: steel }
+  - { shape: box, from: [33.2, 91.6, 5.4], to: [34.2, 95.4, 9.6], material: steel }
+  - { shape: box, from: [41.8, 91.6, 5.4], to: [42.8, 95.4, 9.6], material: steel }
+  - { shape: cylinder, axis: y, from: [-25, 78, 5.6], to: [-21.2, 80.4, 9.4], material: porcelain } # the insulators, and the lines they hold
+  - { shape: cylinder, axis: y, from: [-25, 81, 5.6], to: [-21.2, 83.4, 9.4], material: porcelain }
+  - { shape: cylinder, axis: y, from: [-25, 84, 5.6], to: [-21.2, 86.4, 9.4], material: porcelain }
+  - { shape: cylinder, axis: y, from: [-25, 87, 5.6], to: [-21.2, 89.4, 9.4], material: porcelain }
+  - { shape: box, from: [-23.5, 77, -30], to: [-22.7, 77.8, 45], material: black_steel }
+  - { shape: cylinder, axis: y, from: [6, 78, 5.6], to: [9.8, 80.4, 9.4], material: porcelain }
+  - { shape: cylinder, axis: y, from: [6, 81, 5.6], to: [9.8, 83.4, 9.4], material: porcelain }
+  - { shape: cylinder, axis: y, from: [6, 84, 5.6], to: [9.8, 86.4, 9.4], material: porcelain }
+  - { shape: cylinder, axis: y, from: [6, 87, 5.6], to: [9.8, 89.4, 9.4], material: porcelain }
+  - { shape: box, from: [7.5, 77, -30], to: [8.3, 77.8, 45], material: black_steel }
+  - { shape: cylinder, axis: y, from: [37, 78, 5.6], to: [40.8, 80.4, 9.4], material: porcelain }
+  - { shape: cylinder, axis: y, from: [37, 81, 5.6], to: [40.8, 83.4, 9.4], material: porcelain }
+  - { shape: cylinder, axis: y, from: [37, 84, 5.6], to: [40.8, 86.4, 9.4], material: porcelain }
+  - { shape: cylinder, axis: y, from: [37, 87, 5.6], to: [40.8, 89.4, 9.4], material: porcelain }
+  - { shape: box, from: [38.5, 77, -30], to: [39.3, 77.8, 45], material: black_steel }

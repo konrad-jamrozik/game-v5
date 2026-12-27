@@ -1,0 +1,16 @@
+id: washbasin
+type: PieceKind
+name: Washbasin
+stands_on: tiles
+sight: open
+shelters: false
+parts: # its back stands along its north side, under a mirror
+  - { shape: box, from: [6, 0, 2.6], to: [9, 11, 6], material: enamel } # the foot
+  - { shape: box, from: [2, 10.6, 0.8], to: [13, 14, 9.6], material: enamel } # the basin
+  - { shape: box, from: [3.4, 13.4, 3], to: [11.6, 14.15, 8.6], material: water }
+  - { shape: box, from: [7, 14, 1.2], to: [8, 17, 2.2], material: chrome } # the tap
+  - { shape: box, from: [7, 16.2, 1.6], to: [8, 17, 5], material: chrome }
+  - { shape: box, from: [2.4, 19, 0.2], to: [12.6, 31, 1], material: chrome } # the mirror
+  - { shape: box, from: [2, 18.2, 0.2], to: [13, 19, 2.6], material: white_panel } # a shelf, with a glass and a bottle on it
+  - { shape: cylinder, axis: y, from: [3, 19, 1], to: [4.4, 21, 2.4], material: shelter_glass }
+  - { shape: cylinder, axis: y, from: [10, 19, 1], to: [11.4, 22, 2.4], material: steel_blue }

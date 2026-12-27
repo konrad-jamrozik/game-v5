@@ -1,0 +1,15 @@
+id: cash_machine
+type: PieceKind
+name: Cash machine
+stands_on: tiles
+sight: open
+shelters: true
+parts: # its screen and its keys face south
+  - { shape: box, from: [2, 0, 1], to: [13, 26, 9], material: steel_blue } # the cabinet
+  - { shape: box, from: [1.6, 24, 0.6], to: [13.4, 28, 10], material: prussian_blue } # its sign, which glows
+  - { shape: box, from: [2.4, 25, 10], to: [12.6, 27, 10.4], material: lamp_glow }
+  - { shape: box, from: [3.6, 15.6, 9], to: [11.4, 21.6, 9.6], material: screen_glow } # the screen
+  - { shape: box, from: [3, 11, 9], to: [12, 12.4, 12], material: steel } # the shelf with the keys
+  - { shape: box, from: [4, 12.4, 9.6], to: [8, 13, 11.4], material: black_plastic }
+  - { shape: box, from: [9, 12.4, 9.4], to: [11.4, 13.6, 9.8], material: signal_green }
+  - { shape: box, from: [4, 7, 9], to: [11, 8.6, 9.6], material: black_plastic } # the slot

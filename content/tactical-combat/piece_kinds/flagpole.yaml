@@ -1,0 +1,18 @@
+id: flagpole
+type: PieceKind
+name: Flagpole
+stands_on: tiles
+sight: open
+shelters: false
+parts: # a pole of steel, 7 metres high, with a flag that hangs toward the east
+  - { shape: cylinder, axis: y, from: [4.4, 0, 4.4], to: [10.6, 2.6, 10.6], material: concrete } # the foot
+  - { shape: cylinder, axis: y, from: [6.8, 2.6, 6.8], to: [8.2, 106, 8.2], material: chrome } # the pole
+  - { shape: ellipsoid, from: [6.3, 105.6, 6.3], to: [8.7, 108, 8.7], material: gilt }
+  - { shape: box, from: [8.2, 86, 7.2], to: [22, 104, 7.8], material: cloth_blue } # the flag, in folds
+  - { shape: box, from: [22, 85, 7.8], to: [34, 103, 8.4], material: cloth_blue }
+  - { shape: box, from: [34, 84.4, 7.2], to: [41, 102.4, 7.8], material: cloth_blue }
+  - { shape: cylinder, axis: w, from: [18, 91.4, 6.9], to: [24, 97.4, 8.7], material: gilt } # its emblem
+variants:
+  - { id: red, name: Red, materials: { cloth_blue: cloth_red } }
+  - { id: purple, name: Purple, materials: { cloth_blue: cloth_purple } }
+  - { id: green, name: Green, materials: { cloth_blue: cloth_green } }

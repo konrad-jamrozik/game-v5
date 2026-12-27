@@ -1,0 +1,16 @@
+id: toilet
+type: PieceKind
+name: Toilet
+stands_on: tiles
+sight: open
+shelters: false
+parts: # its cistern stands along its north side
+  - { shape: box, from: [5, 0, 4], to: [10, 5, 10.4], material: enamel } # the foot
+  - { shape: cylinder, axis: y, from: [3.6, 4, 3.6], to: [11.4, 8, 13], material: enamel } # the bowl
+  - { shape: cylinder, axis: y, from: [3.3, 7.8, 3.8], to: [11.7, 8.8, 13.4], material: white_plastic } # the seat
+  - { shape: cylinder, axis: y, from: [5, 8.4, 6], to: [10, 8.95, 11.8], material: water }
+  - { shape: box, from: [3.6, 8.8, 4], to: [11.4, 17, 5.2], material: white_plastic } # the lid, turned up
+  - { shape: box, from: [2.8, 9, 0.8], to: [12.2, 17.4, 4], material: enamel } # the cistern
+  - { shape: box, from: [2.5, 17.2, 0.6], to: [12.5, 18, 4.3], material: enamel }
+  - { shape: box, from: [6.6, 18, 1.8], to: [8.4, 18.6, 3.2], material: chrome }
+  - { shape: box, from: [13, 9, 0.6], to: [14.4, 11.6, 2.4], material: linen } # a roll of paper on the wall

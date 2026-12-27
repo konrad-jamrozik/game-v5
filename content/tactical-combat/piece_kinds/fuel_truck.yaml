@@ -1,0 +1,40 @@
+id: fuel_truck
+type: PieceKind
+name: Fuel truck
+stands_on: tiles
+size: [7, 3]
+sight: blocked
+shelters: true
+parts: # its nose points east
+  - { shape: box, from: [2, 6, 12], to: [102, 11, 33], material: dark_steel } # the chassis
+  - { shape: cylinder, axis: l, from: [3, 11, 5], to: [70, 41, 40], material: car_paint_white } # the tank
+  - { shape: cylinder, axis: l, from: [18, 10.6, 4.6], to: [20, 41.4, 40.4], material: steel }
+  - { shape: cylinder, axis: l, from: [48, 10.6, 4.6], to: [50, 41.4, 40.4], material: steel }
+  - { shape: box, from: [10, 22, 4.4], to: [62, 28, 40.6], material: pillar_box_red } # its stripe
+  - { shape: box, from: [12, 40, 17], to: [60, 43, 28], material: steel } # the walk on it
+  - { shape: box, from: [2, 12, 8], to: [4, 30, 37], material: dark_steel } # the valves at its back
+  - { shape: box, from: [74, 8, 4], to: [103, 24, 41], material: car_paint_white } # the cab
+  - { shape: box, from: [74, 24, 4.4], to: [102.4, 37, 40.6], taper: [0.86, 0.94], material: car_glass }
+  - { shape: box, from: [74, 24, 5], to: [101.6, 36.6, 40], taper: [0.86, 0.94], material: car_interior }
+  - { shape: box, from: [74, 36, 5], to: [99, 39, 40], material: car_paint_white }
+  - { shape: box, from: [73.6, 24, 4.2], to: [79, 37, 40.8], material: car_paint_white }
+  - { shape: box, from: [101.6, 6, 4], to: [104, 11, 41], material: bumper }
+  - { shape: box, from: [102, 12, 5], to: [103.6, 15, 10], material: head_lamp }
+  - { shape: box, from: [102, 12, 35], to: [103.6, 15, 40], material: head_lamp }
+  - { shape: box, from: [2.4, 12, 5], to: [4, 16, 8.4], material: tail_lamp }
+  - { shape: box, from: [2.4, 12, 36.6], to: [4, 16, 40], material: tail_lamp }
+  - { shape: cylinder, axis: w, from: [9, 0, 3.4], to: [23, 14, 7], material: tyre } # the wheels
+  - { shape: cylinder, axis: w, from: [9, 0, 38], to: [23, 14, 41.6], material: tyre }
+  - { shape: cylinder, axis: w, from: [12.36, 3.36, 3], to: [19.64, 10.64, 3.5], material: steel }
+  - { shape: cylinder, axis: w, from: [12.36, 3.36, 41.5], to: [19.64, 10.64, 42], material: steel }
+  - { shape: cylinder, axis: w, from: [25, 0, 3.4], to: [39, 14, 7], material: tyre }
+  - { shape: cylinder, axis: w, from: [25, 0, 38], to: [39, 14, 41.6], material: tyre }
+  - { shape: cylinder, axis: w, from: [28.36, 3.36, 3], to: [35.64, 10.64, 3.5], material: steel }
+  - { shape: cylinder, axis: w, from: [28.36, 3.36, 41.5], to: [35.64, 10.64, 42], material: steel }
+  - { shape: cylinder, axis: w, from: [81, 0, 3.4], to: [95, 14, 7], material: tyre }
+  - { shape: cylinder, axis: w, from: [81, 0, 38], to: [95, 14, 41.6], material: tyre }
+  - { shape: cylinder, axis: w, from: [84.36, 3.36, 3], to: [91.64, 10.64, 3.5], material: steel }
+  - { shape: cylinder, axis: w, from: [84.36, 3.36, 41.5], to: [91.64, 10.64, 42], material: steel }
+variants:
+  - { id: olive, name: Olive, materials: { car_paint_white: military_green, pillar_box_red: military_green } }
+  - { id: tan, name: Tan, materials: { car_paint_white: military_tan, pillar_box_red: military_tan } }

@@ -1,0 +1,15 @@
+id: rampart
+type: PieceKind
+name: Rampart
+stands_on: edge
+movement: blocked
+sight: blocked
+shelters: true
+parts: # the wall of a fortress, 4 metres high, with battlements on its top
+  - { shape: box, from: [-1, 0, -1], to: [16, 52, 1], material: fieldstone } # the wall
+  - { shape: box, from: [-1, 52, -1], to: [4, 60, 1], material: fieldstone } # the battlements
+  - { shape: box, from: [11, 52, -1], to: [16, 60, 1], material: fieldstone }
+variants:
+  - { id: tan_brick, name: Tan brick, materials: { fieldstone: tan_brick } }
+  - { id: sandstone, name: Sandstone, materials: { fieldstone: sandstone } }
+  - { id: concrete, name: Concrete, materials: { fieldstone: concrete } }

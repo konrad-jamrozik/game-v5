@@ -1,0 +1,11 @@
+id: vault_doorway
+type: PieceKind
+name: Vault doorway
+stands_on: edge
+movement: open
+sight: open
+shelters: true
+parts: # the frame of steel that is left once a Vault door is open
+  - { shape: box, from: [-1, 0, -1], to: [1.4, 32, 1], material: chrome }
+  - { shape: box, from: [13.6, 0, -1], to: [16, 32, 1], material: chrome }
+  - { shape: box, from: [-1, 32, -1], to: [16, 38, 1], material: steel }

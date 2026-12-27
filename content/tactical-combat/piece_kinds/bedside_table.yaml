@@ -1,0 +1,20 @@
+id: bedside_table
+type: PieceKind
+name: Bedside table
+stands_on: tiles
+sight: open
+shelters: true
+parts: # its back stands along its north side; the lamp on it stops no shot
+  - { shape: box, from: [3, 0, 1], to: [12, 1, 9], material: dark_wood }
+  - { shape: box, from: [2.6, 1, 0.8], to: [12.4, 9.4, 9.6], material: dark_wood } # the cabinet
+  - { shape: box, from: [2.2, 9.4, 0.5], to: [12.8, 10.2, 10.2], material: dark_wood } # its top, 10 Voxels up
+  - { shape: box, from: [3.4, 2, 9.6], to: [11.6, 5, 10.1], material: dark_wood } # its two drawers
+  - { shape: box, from: [3.4, 5.8, 9.6], to: [11.6, 8.8, 10.1], material: dark_wood }
+  - { shape: box, from: [6.8, 3.2, 10], to: [8.2, 4, 10.6], material: chrome }
+  - { shape: box, from: [6.8, 7, 10], to: [8.2, 7.8, 10.6], material: chrome }
+  - { shape: cylinder, axis: y, from: [6, 10.2, 3.5], to: [9, 10.8, 6.5], material: chrome } # the lamp
+  - { shape: cylinder, axis: y, from: [7.1, 10.8, 4.6], to: [7.9, 14, 5.4], material: chrome }
+  - { shape: cylinder, axis: y, from: [4.4, 13.4, 1.9], to: [10.6, 18, 8.1], taper: [0.6, 0.6], material: lamp_glow }
+variants:
+  - { id: oak, name: Oak, materials: { dark_wood: light_wood } }
+  - { id: white, name: White, materials: { dark_wood: white_panel } }

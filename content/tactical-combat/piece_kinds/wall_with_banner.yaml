@@ -1,0 +1,24 @@
+id: wall_with_banner
+type: PieceKind
+name: Wall with banner
+stands_on: edge
+movement: blocked
+sight: blocked
+shelters: true
+parts: # a Wall with a long banner hung on both of its sides
+  - { shape: box, from: [-1, 0, -0.9], to: [16, 38, 0.9], material: red_brick } # the Wall, as thick as any other
+  - { shape: box, from: [2.6, 8, -0.95], to: [12.4, 35, 0.95], material: cloth_purple } # the banner
+  - { shape: box, from: [1.8, 35, -1], to: [13.2, 36, 1], material: gilt } # the rod it hangs from
+  - { shape: box, from: [2.6, 7.2, -1], to: [12.4, 8, 1], material: gilt }
+  - { shape: box, from: [4, 25.4, -1], to: [11, 26.4, 1], material: gilt } # its emblem, a sun over a peak
+  - { shape: cylinder, axis: w, from: [5.6, 27.4, -1], to: [9.4, 31.2, 1], material: gilt }
+  - { shape: box, from: [5, 18, -1], to: [10, 24.4, 1], taper: [0.05, 1], material: gilt }
+variants:
+  - { id: tan_brick, name: Tan brick, materials: { red_brick: tan_brick } }
+  - { id: white_plaster, name: White plaster, materials: { red_brick: white_plaster } }
+  - { id: cream_plaster, name: Cream plaster, materials: { red_brick: cream_plaster } }
+  - { id: corrugated, name: Corrugated steel, materials: { red_brick: corrugated_blue } }
+  - { id: sandstone, name: Sandstone, materials: { red_brick: sandstone } }
+  - { id: fieldstone, name: Fieldstone, materials: { red_brick: fieldstone } }
+  - { id: concrete, name: Concrete, materials: { red_brick: concrete } }
+  - { id: green_corrugated, name: Green corrugated steel, materials: { red_brick: corrugated_green } }

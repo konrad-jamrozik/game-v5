@@ -1,0 +1,24 @@
+id: luggage_trolley
+type: PieceKind
+name: Luggage trolley
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: false
+parts: # a brass trolley of a hotel with suitcases on it
+  - { shape: cylinder, axis: w, from: [2.4, 0, 2.4], to: [4.4, 2, 4.4], material: tyre } # the wheels
+  - { shape: cylinder, axis: w, from: [2.4, 0, 10.6], to: [4.4, 2, 12.6], material: tyre }
+  - { shape: cylinder, axis: w, from: [25.6, 0, 2.4], to: [27.6, 2, 4.4], material: tyre }
+  - { shape: cylinder, axis: w, from: [25.6, 0, 10.6], to: [27.6, 2, 12.6], material: tyre }
+  - { shape: box, from: [1, 2, 1], to: [29, 3.4, 14], material: red_plastic } # its floor, and the brass frame
+  - { shape: box, from: [1.4, 3.4, 1.4], to: [2.4, 27, 2.4], material: gilt }
+  - { shape: box, from: [1.4, 3.4, 12.6], to: [2.4, 27, 13.6], material: gilt }
+  - { shape: box, from: [27.6, 3.4, 1.4], to: [28.6, 27, 2.4], material: gilt }
+  - { shape: box, from: [27.6, 3.4, 12.6], to: [28.6, 27, 13.6], material: gilt }
+  - { shape: box, from: [1.4, 26.4, 6.8], to: [28.6, 27.6, 8.2], material: gilt }
+  - { shape: box, from: [1.4, 26.4, 1.4], to: [2.4, 27.6, 13.6], material: gilt }
+  - { shape: box, from: [27.6, 26.4, 1.4], to: [28.6, 27.6, 13.6], material: gilt }
+  - { shape: box, from: [4, 3.4, 2.6], to: [14, 10.4, 12], material: leather_brown } # the suitcases
+  - { shape: box, from: [15, 3.4, 3], to: [26, 12, 8], material: steel_blue }
+  - { shape: box, from: [15, 3.4, 8.6], to: [25, 9.4, 12.6], material: barrel_red }
+  - { shape: box, from: [5, 10.4, 4], to: [13, 14.6, 11], material: cloth_green }

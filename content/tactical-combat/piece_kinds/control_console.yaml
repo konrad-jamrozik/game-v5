@@ -1,0 +1,25 @@
+id: control_console
+type: PieceKind
+name: Control console
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # whoever works at it stands to its south; its screens and its panel slope toward them
+  - { shape: box, from: [1, 0, 2], to: [29, 1, 11], material: black_plastic } # the foot
+  - { shape: box, from: [0.6, 1, 1.4], to: [29.4, 9, 10.4], material: steel_blue } # the cabinet
+  - { shape: box, from: [0.4, 9, 7], to: [29.6, 11.4, 13.4], material: white_panel } # the desk
+  - { shape: box, from: [0.4, 9, 1], to: [29.6, 15, 7], material: white_panel }
+  - { shape: box, from: [1.6, 11.4, 9], to: [14, 11.9, 12.6], material: status_lights } # rows of buttons and lamps
+  - { shape: box, from: [16, 11.4, 9], to: [28.4, 11.9, 12.6], material: status_lights }
+  - { shape: box, from: [1.6, 12, 6.8], to: [28.4, 14.4, 7.4], material: dark_steel }
+  - { shape: box, from: [1.4, 15.4, 2], to: [9.8, 22.4, 3.6], material: black_plastic } # its three screens
+  - { shape: box, from: [1.9, 15.9, 3.4], to: [9.3, 21.9, 4], material: screen_glow }
+  - { shape: box, from: [4.8, 14.8, 2.4], to: [6.4, 15.6, 3.4], material: black_plastic }
+  - { shape: box, from: [10.8, 15.4, 2], to: [19.2, 22.4, 3.6], material: black_plastic }
+  - { shape: box, from: [11.3, 15.9, 3.4], to: [18.7, 21.9, 4], material: screen_glow }
+  - { shape: box, from: [14.2, 14.8, 2.4], to: [15.8, 15.6, 3.4], material: black_plastic }
+  - { shape: box, from: [20.2, 15.4, 2], to: [28.6, 22.4, 3.6], material: black_plastic }
+  - { shape: box, from: [20.7, 15.9, 3.4], to: [28.1, 21.9, 4], material: screen_glow }
+  - { shape: box, from: [23.6, 14.8, 2.4], to: [25.2, 15.6, 3.4], material: black_plastic }
+  - { shape: box, from: [4, 11.4, 7.6], to: [5.6, 14, 9], material: pillar_box_red } # a telephone

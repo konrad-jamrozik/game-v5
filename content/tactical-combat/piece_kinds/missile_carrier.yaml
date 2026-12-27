@@ -1,0 +1,52 @@
+id: missile_carrier
+type: PieceKind
+name: Missile carrier
+stands_on: tiles
+size: [12, 3]
+sight: blocked
+shelters: true
+parts: # a truck of four axles with a missile on its back; its nose points east
+  - { shape: box, from: [2, 9, 8], to: [174, 16, 37], material: military_green } # the chassis
+  - { shape: box, from: [2, 14, 4], to: [130, 19, 41], material: military_green }
+  - { shape: cylinder, axis: l, from: [0, 23, 9], to: [138, 49, 36], material: car_paint_white } # the missile
+  - { shape: cylinder, axis: l, from: [138, 25, 11], to: [152, 47, 34], material: car_paint_white }
+  - { shape: ellipsoid, from: [140, 24.4, 10.4], to: [168, 47.6, 34.6], material: signal_red } # its head
+  - { shape: cylinder, axis: l, from: [40, 22.6, 8.6], to: [44, 49.4, 36.4], material: car_paint_coal } # its bands
+  - { shape: cylinder, axis: l, from: [100, 22.6, 8.6], to: [104, 49.4, 36.4], material: car_paint_coal }
+  - { shape: box, from: [0, 34, 1], to: [16, 38, 44], material: car_paint_coal } # its fins
+  - { shape: box, from: [0, 19, 20.6], to: [16, 56, 24.4], material: car_paint_coal }
+  - { shape: box, from: [28, 19, 6], to: [35, 34, 39], material: dark_steel } # the cradles
+  - { shape: box, from: [74, 19, 6], to: [81, 34, 39], material: dark_steel }
+  - { shape: box, from: [118, 19, 6], to: [125, 34, 39], material: dark_steel }
+  - { shape: box, from: [146, 13, 3], to: [177, 26, 14], material: military_green } # the two cabs beside its head
+  - { shape: box, from: [148, 26, 3.4], to: [175, 37, 13.6], taper: [0.9, 0.96], material: car_glass }
+  - { shape: box, from: [148, 26, 4], to: [174, 36.6, 13], taper: [0.9, 0.96], material: car_interior }
+  - { shape: box, from: [148, 36.4, 3], to: [174, 39, 14], material: military_green }
+  - { shape: box, from: [176.4, 15, 6], to: [178, 19, 11], material: head_lamp }
+  - { shape: box, from: [146, 13, 31], to: [177, 26, 42], material: military_green }
+  - { shape: box, from: [148, 26, 31.4], to: [175, 37, 41.6], taper: [0.9, 0.96], material: car_glass }
+  - { shape: box, from: [148, 26, 32], to: [174, 36.6, 41], taper: [0.9, 0.96], material: car_interior }
+  - { shape: box, from: [148, 36.4, 31], to: [174, 39, 42], material: military_green }
+  - { shape: box, from: [176.4, 15, 34], to: [178, 19, 39], material: head_lamp }
+  - { shape: box, from: [176, 8, 3], to: [178.6, 13, 42], material: bumper }
+  - { shape: cylinder, axis: w, from: [7.6, 0, 3], to: [24.4, 16.8, 9], material: tyre } # the wheels
+  - { shape: cylinder, axis: w, from: [7.6, 0, 36], to: [24.4, 16.8, 42], material: tyre }
+  - { shape: cylinder, axis: w, from: [11.63, 4.03, 2.6], to: [20.37, 12.77, 3.1], material: steel }
+  - { shape: cylinder, axis: w, from: [11.63, 4.03, 41.9], to: [20.37, 12.77, 42.4], material: steel }
+  - { shape: cylinder, axis: w, from: [27.6, 0, 3], to: [44.4, 16.8, 9], material: tyre }
+  - { shape: cylinder, axis: w, from: [27.6, 0, 36], to: [44.4, 16.8, 42], material: tyre }
+  - { shape: cylinder, axis: w, from: [31.63, 4.03, 2.6], to: [40.37, 12.77, 3.1], material: steel }
+  - { shape: cylinder, axis: w, from: [31.63, 4.03, 41.9], to: [40.37, 12.77, 42.4], material: steel }
+  - { shape: cylinder, axis: w, from: [119.6, 0, 3], to: [136.4, 16.8, 9], material: tyre }
+  - { shape: cylinder, axis: w, from: [119.6, 0, 36], to: [136.4, 16.8, 42], material: tyre }
+  - { shape: cylinder, axis: w, from: [123.63, 4.03, 2.6], to: [132.37, 12.77, 3.1], material: steel }
+  - { shape: cylinder, axis: w, from: [123.63, 4.03, 41.9], to: [132.37, 12.77, 42.4], material: steel }
+  - { shape: cylinder, axis: w, from: [149.6, 0, 3], to: [166.4, 16.8, 9], material: tyre }
+  - { shape: cylinder, axis: w, from: [149.6, 0, 36], to: [166.4, 16.8, 42], material: tyre }
+  - { shape: cylinder, axis: w, from: [153.63, 4.03, 2.6], to: [162.37, 12.77, 3.1], material: steel }
+  - { shape: cylinder, axis: w, from: [153.63, 4.03, 41.9], to: [162.37, 12.77, 42.4], material: steel }
+  - { shape: box, from: [54, 5, 4], to: [110, 14, 9], material: dark_steel } # the boxes between them
+  - { shape: box, from: [54, 5, 36], to: [110, 14, 41], material: dark_steel }
+variants:
+  - { id: tan, name: Tan, materials: { military_green: military_tan } }
+  - { id: white, name: White, materials: { military_green: car_paint_white } }

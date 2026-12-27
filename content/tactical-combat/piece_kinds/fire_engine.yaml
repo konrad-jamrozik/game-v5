@@ -1,0 +1,59 @@
+id: fire_engine
+type: PieceKind
+name: Fire engine
+stands_on: tiles
+size: [8, 3]
+sight: blocked
+shelters: true
+parts: # its nose points east; a ladder lies on it
+  - { shape: box, from: [2, 6, 4], to: [118, 14, 41], material: car_paint_red } # the body
+  - { shape: box, from: [2, 14, 4], to: [76, 40, 41], material: car_paint_red }
+  - { shape: box, from: [80, 14, 4], to: [118, 24, 41], material: car_paint_red } # the cab
+  - { shape: box, from: [80, 24, 4.4], to: [117.4, 39, 40.6], material: car_glass }
+  - { shape: box, from: [81, 24, 5], to: [116.6, 38.6, 40], material: car_interior }
+  - { shape: box, from: [80, 24, 4], to: [83, 39, 7], material: car_paint_red }
+  - { shape: box, from: [80, 24, 38], to: [83, 39, 41], material: car_paint_red }
+  - { shape: box, from: [97, 24, 4], to: [100, 39, 7], material: car_paint_red }
+  - { shape: box, from: [97, 24, 38], to: [100, 39, 41], material: car_paint_red }
+  - { shape: box, from: [114.6, 24, 4], to: [117.6, 39, 7], material: car_paint_red }
+  - { shape: box, from: [114.6, 24, 38], to: [117.6, 39, 41], material: car_paint_red }
+  - { shape: box, from: [80, 38.6, 4], to: [118, 41, 41], material: car_paint_red }
+  - { shape: box, from: [7, 15, 3.4], to: [26, 37, 4], material: roller_slats } # the shutters of its lockers
+  - { shape: box, from: [7, 15, 41], to: [26, 37, 41.6], material: roller_slats }
+  - { shape: box, from: [30, 15, 3.4], to: [49, 37, 4], material: roller_slats }
+  - { shape: box, from: [30, 15, 41], to: [49, 37, 41.6], material: roller_slats }
+  - { shape: box, from: [53, 15, 3.4], to: [72, 37, 4], material: roller_slats }
+  - { shape: box, from: [53, 15, 41], to: [72, 37, 41.6], material: roller_slats }
+  - { shape: box, from: [2, 9, 3.6], to: [118, 11.4, 41.4], material: car_paint_mustard } # the stripe
+  - { shape: box, from: [0, 44, 16], to: [104, 46.4, 17.6], material: steel } # the ladder
+  - { shape: box, from: [0, 44, 27.6], to: [104, 46.4, 29.2], material: steel }
+  - { shape: box, from: [3, 44.6, 17.6], to: [4.4, 45.8, 27.6], material: steel }
+  - { shape: box, from: [11, 44.6, 17.6], to: [12.4, 45.8, 27.6], material: steel }
+  - { shape: box, from: [19, 44.6, 17.6], to: [20.4, 45.8, 27.6], material: steel }
+  - { shape: box, from: [27, 44.6, 17.6], to: [28.4, 45.8, 27.6], material: steel }
+  - { shape: box, from: [35, 44.6, 17.6], to: [36.4, 45.8, 27.6], material: steel }
+  - { shape: box, from: [43, 44.6, 17.6], to: [44.4, 45.8, 27.6], material: steel }
+  - { shape: box, from: [51, 44.6, 17.6], to: [52.4, 45.8, 27.6], material: steel }
+  - { shape: box, from: [59, 44.6, 17.6], to: [60.4, 45.8, 27.6], material: steel }
+  - { shape: box, from: [67, 44.6, 17.6], to: [68.4, 45.8, 27.6], material: steel }
+  - { shape: box, from: [75, 44.6, 17.6], to: [76.4, 45.8, 27.6], material: steel }
+  - { shape: box, from: [83, 44.6, 17.6], to: [84.4, 45.8, 27.6], material: steel }
+  - { shape: box, from: [91, 44.6, 17.6], to: [92.4, 45.8, 27.6], material: steel }
+  - { shape: box, from: [99, 44.6, 17.6], to: [100.4, 45.8, 27.6], material: steel }
+  - { shape: box, from: [10, 40, 18], to: [16, 44, 27], material: dark_steel }
+  - { shape: box, from: [62, 40, 18], to: [68, 44, 27], material: dark_steel }
+  - { shape: box, from: [104, 41, 9], to: [111, 44, 18], material: screen_glow } # the lamps on it
+  - { shape: box, from: [104, 41, 27], to: [111, 44, 36], material: screen_glow }
+  - { shape: box, from: [117, 6, 4], to: [119.4, 12, 41], material: chrome } # the bumper
+  - { shape: box, from: [117, 13, 5], to: [118.6, 16, 10], material: head_lamp }
+  - { shape: box, from: [117, 13, 35], to: [118.6, 16, 40], material: head_lamp }
+  - { shape: box, from: [1.4, 13, 5], to: [3, 17, 8.4], material: tail_lamp }
+  - { shape: box, from: [1.4, 13, 36.6], to: [3, 17, 40], material: tail_lamp }
+  - { shape: cylinder, axis: w, from: [12.6, 0, 3.4], to: [27.4, 14.8, 7], material: tyre } # the wheels
+  - { shape: cylinder, axis: w, from: [12.6, 0, 38], to: [27.4, 14.8, 41.6], material: tyre }
+  - { shape: cylinder, axis: w, from: [16.15, 3.55, 3], to: [23.85, 11.25, 3.5], material: steel }
+  - { shape: cylinder, axis: w, from: [16.15, 3.55, 41.5], to: [23.85, 11.25, 42], material: steel }
+  - { shape: cylinder, axis: w, from: [88.6, 0, 3.4], to: [103.4, 14.8, 7], material: tyre }
+  - { shape: cylinder, axis: w, from: [88.6, 0, 38], to: [103.4, 14.8, 41.6], material: tyre }
+  - { shape: cylinder, axis: w, from: [92.15, 3.55, 3], to: [99.85, 11.25, 3.5], material: steel }
+  - { shape: cylinder, axis: w, from: [92.15, 3.55, 41.5], to: [99.85, 11.25, 42], material: steel }

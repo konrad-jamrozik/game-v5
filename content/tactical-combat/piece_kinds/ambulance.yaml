@@ -1,0 +1,34 @@
+id: ambulance
+type: PieceKind
+name: Ambulance
+stands_on: tiles
+size: [5, 2]
+sight: blocked
+shelters: true
+parts: # its nose points east
+  - { shape: box, from: [2, 3, 2], to: [73, 17, 28], material: car_paint_white } # the body
+  - { shape: box, from: [1.8, 9, 1.8], to: [73.2, 14, 28.2], material: signal_red } # the stripe around it
+  - { shape: box, from: [47.5, 17, 3.1], to: [72.5, 29.6, 26.9], taper: [0.6, 0.95], material: car_interior } # the cab
+  - { shape: box, from: [47, 17, 2.6], to: [73, 30, 27.4], taper: [0.6, 0.95], material: car_glass }
+  - { shape: box, from: [51.6, 29.4, 3], to: [68.4, 31, 27], material: car_paint_white }
+  - { shape: box, from: [2, 17, 2], to: [53, 34, 28], material: car_paint_white } # the hold
+  - { shape: box, from: [21, 21, 1.7], to: [31, 24.4, 28.3], material: pillar_box_red } # the crosses
+  - { shape: box, from: [24.3, 17.7, 1.7], to: [27.7, 27.7, 28.3], material: pillar_box_red }
+  - { shape: box, from: [46, 34, 6], to: [51, 36.6, 24], material: screen_glow } # the lamps on it
+  - { shape: box, from: [4, 34, 6], to: [7, 36, 24], material: screen_glow }
+  - { shape: box, from: [1.4, 18, 4], to: [2, 32, 14.4], material: window_glass }
+  - { shape: box, from: [1.4, 18, 15.6], to: [2, 32, 26], material: window_glass }
+  - { shape: box, from: [1, 3, 2.6], to: [4, 7, 27.4], material: bumper }
+  - { shape: box, from: [71, 3, 2.6], to: [74, 7, 27.4], material: bumper }
+  - { shape: box, from: [72, 8, 3], to: [73.6, 11, 8], material: head_lamp }
+  - { shape: box, from: [72, 8, 22], to: [73.6, 11, 27], material: head_lamp }
+  - { shape: box, from: [1.4, 8, 3], to: [3, 12, 6.4], material: tail_lamp }
+  - { shape: box, from: [1.4, 8, 23.6], to: [3, 12, 27], material: tail_lamp }
+  - { shape: cylinder, axis: w, from: [11, 0, 1.6], to: [21, 10, 5.2], material: tyre } # the wheels
+  - { shape: cylinder, axis: w, from: [11, 0, 24.8], to: [21, 10, 28.4], material: tyre }
+  - { shape: cylinder, axis: w, from: [13.4, 2.4, 1.2], to: [18.6, 7.6, 1.7], material: steel }
+  - { shape: cylinder, axis: w, from: [13.4, 2.4, 28.3], to: [18.6, 7.6, 28.8], material: steel }
+  - { shape: cylinder, axis: w, from: [54, 0, 1.6], to: [64, 10, 5.2], material: tyre }
+  - { shape: cylinder, axis: w, from: [54, 0, 24.8], to: [64, 10, 28.4], material: tyre }
+  - { shape: cylinder, axis: w, from: [56.4, 2.4, 1.2], to: [61.6, 7.6, 1.7], material: steel }
+  - { shape: cylinder, axis: w, from: [56.4, 2.4, 28.3], to: [61.6, 7.6, 28.8], material: steel }

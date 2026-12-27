@@ -1,0 +1,73 @@
+id: locomotive
+type: PieceKind
+name: Diesel locomotive
+stands_on: tiles
+size: [12, 3]
+sight: blocked
+shelters: true
+parts: # a shunting engine with its cab between two hoods, for a track that runs from west to east
+  - { shape: box, from: [20, 5, 6], to: [48, 9, 9], material: dark_steel }
+  - { shape: box, from: [20, 5, 36], to: [48, 9, 39], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [19, 0, 8], to: [31, 12, 11], material: black_steel }
+  - { shape: cylinder, axis: w, from: [19, 0, 34], to: [31, 12, 37], material: black_steel }
+  - { shape: box, from: [24, 5, 11], to: [26, 7, 34], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [37, 0, 8], to: [49, 12, 11], material: black_steel }
+  - { shape: cylinder, axis: w, from: [37, 0, 34], to: [49, 12, 37], material: black_steel }
+  - { shape: box, from: [42, 5, 11], to: [44, 7, 34], material: dark_steel }
+  - { shape: box, from: [132, 5, 6], to: [160, 9, 9], material: dark_steel }
+  - { shape: box, from: [132, 5, 36], to: [160, 9, 39], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [131, 0, 8], to: [143, 12, 11], material: black_steel }
+  - { shape: cylinder, axis: w, from: [131, 0, 34], to: [143, 12, 37], material: black_steel }
+  - { shape: box, from: [136, 5, 11], to: [138, 7, 34], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [149, 0, 8], to: [161, 12, 11], material: black_steel }
+  - { shape: cylinder, axis: w, from: [149, 0, 34], to: [161, 12, 37], material: black_steel }
+  - { shape: box, from: [154, 5, 11], to: [156, 7, 34], material: dark_steel }
+  - { shape: box, from: [2, 12, 3.4], to: [178, 16, 41.6], material: dark_steel } # the frame, with the walk around it
+  - { shape: box, from: [1, 8, 5], to: [4, 16, 40], material: hazard_yellow }
+  - { shape: box, from: [176, 8, 5], to: [179, 16, 40], material: hazard_yellow }
+  - { shape: box, from: [8, 16, 10], to: [92, 43, 35], material: car_paint_blue } # the long hood
+  - { shape: box, from: [8, 27, 9.8], to: [92, 31, 35.2], material: car_paint_mustard } # its stripe
+  - { shape: box, from: [126, 16, 10], to: [172, 37, 35], material: car_paint_blue } # the short hood
+  - { shape: box, from: [126, 27, 9.8], to: [172, 31, 35.2], material: car_paint_mustard }
+  - { shape: box, from: [92, 16, 5], to: [126, 38, 40], material: car_paint_blue } # the cab
+  - { shape: box, from: [92, 38, 5], to: [126, 53, 40], material: car_glass }
+  - { shape: box, from: [93, 38, 6], to: [125, 53, 39], material: car_interior }
+  - { shape: box, from: [92, 38, 5], to: [95, 53, 8], material: car_paint_blue }
+  - { shape: box, from: [92, 38, 37], to: [95, 53, 40], material: car_paint_blue }
+  - { shape: box, from: [107.6, 38, 5], to: [110.6, 53, 8], material: car_paint_blue }
+  - { shape: box, from: [107.6, 38, 37], to: [110.6, 53, 40], material: car_paint_blue }
+  - { shape: box, from: [123, 38, 5], to: [126, 53, 8], material: car_paint_blue }
+  - { shape: box, from: [123, 38, 37], to: [126, 53, 40], material: car_paint_blue }
+  - { shape: box, from: [90, 53, 4], to: [128, 57, 41], material: car_paint_white } # its roof
+  - { shape: box, from: [14, 18, 9.6], to: [22, 26, 35.4], material: dark_steel } # the grilles
+  - { shape: box, from: [26, 18, 9.6], to: [34, 26, 35.4], material: dark_steel }
+  - { shape: box, from: [38, 18, 9.6], to: [46, 26, 35.4], material: dark_steel }
+  - { shape: box, from: [50, 18, 9.6], to: [58, 26, 35.4], material: dark_steel }
+  - { shape: box, from: [62, 18, 9.6], to: [70, 26, 35.4], material: dark_steel }
+  - { shape: box, from: [74, 18, 9.6], to: [82, 26, 35.4], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [30, 43, 19], to: [38, 52, 26], material: black_steel } # the exhaust
+  - { shape: cylinder, axis: y, from: [56, 42.6, 15], to: [70, 45, 30], material: black_steel }
+  - { shape: box, from: [171.6, 31, 13], to: [173, 35, 18], material: head_lamp } # the lamps
+  - { shape: box, from: [171.6, 31, 27], to: [173, 35, 32], material: head_lamp }
+  - { shape: box, from: [7, 37, 19], to: [8.4, 41, 26], material: head_lamp }
+  - { shape: box, from: [6, 27, 3.4], to: [92, 28, 4.2], material: steel } # the rails
+  - { shape: box, from: [126, 27, 3.4], to: [174, 28, 4.2], material: steel }
+  - { shape: box, from: [6, 16, 3.4], to: [7, 28, 4.2], material: steel }
+  - { shape: box, from: [34, 16, 3.4], to: [35, 28, 4.2], material: steel }
+  - { shape: box, from: [62, 16, 3.4], to: [63, 28, 4.2], material: steel }
+  - { shape: box, from: [173, 16, 3.4], to: [174, 28, 4.2], material: steel }
+  - { shape: box, from: [150, 16, 3.4], to: [151, 28, 4.2], material: steel }
+  - { shape: box, from: [6, 27, 40.8], to: [92, 28, 41.6], material: steel }
+  - { shape: box, from: [126, 27, 40.8], to: [174, 28, 41.6], material: steel }
+  - { shape: box, from: [6, 16, 40.8], to: [7, 28, 41.6], material: steel }
+  - { shape: box, from: [34, 16, 40.8], to: [35, 28, 41.6], material: steel }
+  - { shape: box, from: [62, 16, 40.8], to: [63, 28, 41.6], material: steel }
+  - { shape: box, from: [173, 16, 40.8], to: [174, 28, 41.6], material: steel }
+  - { shape: box, from: [150, 16, 40.8], to: [151, 28, 41.6], material: steel }
+  - { shape: cylinder, axis: l, from: [-0.6, 9.6, 11], to: [3, 13, 14.4], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [-0.6, 9.6, 31], to: [3, 13, 34.4], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [177, 9.6, 11], to: [180.6, 13, 14.4], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [177, 9.6, 31], to: [180.6, 13, 34.4], material: dark_steel }
+variants:
+  - { id: red, name: Red, materials: { car_paint_blue: car_paint_red } }
+  - { id: green, name: Green, materials: { car_paint_blue: car_paint_green } }

@@ -1,0 +1,56 @@
+id: goods_wagon
+type: PieceKind
+name: Goods wagon
+stands_on: tiles
+size: [9, 3]
+sight: blocked
+shelters: true
+parts: # a covered wagon on two bogies, for a track that runs from west to east
+  - { shape: box, from: [8, 5, 6], to: [36, 9, 9], material: dark_steel }
+  - { shape: box, from: [8, 5, 36], to: [36, 9, 39], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [7, 0, 8], to: [19, 12, 11], material: black_steel }
+  - { shape: cylinder, axis: w, from: [7, 0, 34], to: [19, 12, 37], material: black_steel }
+  - { shape: box, from: [12, 5, 11], to: [14, 7, 34], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [25, 0, 8], to: [37, 12, 11], material: black_steel }
+  - { shape: cylinder, axis: w, from: [25, 0, 34], to: [37, 12, 37], material: black_steel }
+  - { shape: box, from: [30, 5, 11], to: [32, 7, 34], material: dark_steel }
+  - { shape: box, from: [99, 5, 6], to: [127, 9, 9], material: dark_steel }
+  - { shape: box, from: [99, 5, 36], to: [127, 9, 39], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [98, 0, 8], to: [110, 12, 11], material: black_steel }
+  - { shape: cylinder, axis: w, from: [98, 0, 34], to: [110, 12, 37], material: black_steel }
+  - { shape: box, from: [103, 5, 11], to: [105, 7, 34], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [116, 0, 8], to: [128, 12, 11], material: black_steel }
+  - { shape: cylinder, axis: w, from: [116, 0, 34], to: [128, 12, 37], material: black_steel }
+  - { shape: box, from: [121, 5, 11], to: [123, 7, 34], material: dark_steel }
+  - { shape: box, from: [2, 11, 5], to: [133, 14, 40], material: dark_steel } # the frame
+  - { shape: box, from: [3, 14, 4], to: [132, 48, 41], material: barn_red } # the body
+  - { shape: cylinder, axis: l, from: [2.4, 40, 3.4], to: [132.6, 56, 41.6], material: car_paint_silver } # the roof
+  - { shape: box, from: [3, 14, 3], to: [6, 48, 4], material: dark_steel } # its ribs
+  - { shape: box, from: [3, 14, 41], to: [6, 48, 42], material: dark_steel }
+  - { shape: box, from: [25, 14, 3], to: [28, 48, 4], material: dark_steel }
+  - { shape: box, from: [25, 14, 41], to: [28, 48, 42], material: dark_steel }
+  - { shape: box, from: [45, 14, 3], to: [48, 48, 4], material: dark_steel }
+  - { shape: box, from: [45, 14, 41], to: [48, 48, 42], material: dark_steel }
+  - { shape: box, from: [88, 14, 3], to: [91, 48, 4], material: dark_steel }
+  - { shape: box, from: [88, 14, 41], to: [91, 48, 42], material: dark_steel }
+  - { shape: box, from: [108, 14, 3], to: [111, 48, 4], material: dark_steel }
+  - { shape: box, from: [108, 14, 41], to: [111, 48, 42], material: dark_steel }
+  - { shape: box, from: [129, 14, 3], to: [132, 48, 4], material: dark_steel }
+  - { shape: box, from: [129, 14, 41], to: [132, 48, 42], material: dark_steel }
+  - { shape: box, from: [50, 15, 2.6], to: [86, 46, 4], material: barn_red } # the sliding doors
+  - { shape: box, from: [49, 46, 2.4], to: [104, 47.4, 4.2], material: steel }
+  - { shape: box, from: [52, 26, 2.3], to: [54, 34, 4.3], material: steel }
+  - { shape: box, from: [67.4, 15, 2.4], to: [68.6, 46, 4.2], material: dark_steel }
+  - { shape: box, from: [50, 15, 41], to: [86, 46, 42.4], material: barn_red }
+  - { shape: box, from: [49, 46, 40.8], to: [104, 47.4, 42.6], material: steel }
+  - { shape: box, from: [52, 26, 40.7], to: [54, 34, 42.7], material: steel }
+  - { shape: box, from: [67.4, 15, 40.8], to: [68.6, 46, 42.6], material: dark_steel }
+  - { shape: box, from: [8, 26, 2.8], to: [22, 33, 42.2], material: white_panel } # its number
+  - { shape: cylinder, axis: l, from: [-0.6, 9.6, 11], to: [3, 13, 14.4], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [-0.6, 9.6, 31], to: [3, 13, 34.4], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [132, 9.6, 11], to: [135.6, 13, 14.4], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [132, 9.6, 31], to: [135.6, 13, 34.4], material: dark_steel }
+variants:
+  - { id: grey, name: Grey, materials: { barn_red: car_paint_silver } }
+  - { id: green, name: Green, materials: { barn_red: container_green } }
+  - { id: blue, name: Blue, materials: { barn_red: container_blue } }

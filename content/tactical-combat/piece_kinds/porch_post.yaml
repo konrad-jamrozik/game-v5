@@ -1,0 +1,15 @@
+id: porch_post
+type: PieceKind
+name: Porch post
+stands_on: tiles
+sight: open
+shelters: false
+parts: # a slim post that holds up a roof over a walk, 38 Voxels high as a Wall is
+  - { shape: box, from: [4.6, 0, 4.6], to: [10.4, 2, 10.4], material: cap_stone } # the foot
+  - { shape: box, from: [6, 2, 6], to: [9, 38, 9], material: dark_wood } # the post
+  - { shape: box, from: [5, 34.6, 5], to: [10, 36, 10], material: dark_wood } # its head, with the braces to both sides
+  - { shape: box, from: [2, 36, 6.4], to: [13, 38, 8.6], material: dark_wood }
+  - { shape: box, from: [6.4, 36, 2], to: [8.6, 38, 13], material: dark_wood }
+variants:
+  - { id: white, name: White, materials: { dark_wood: white_panel } }
+  - { id: steel, name: Steel, materials: { dark_wood: dark_steel } }

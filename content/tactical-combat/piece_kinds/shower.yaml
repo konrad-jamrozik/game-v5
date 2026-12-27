@@ -1,0 +1,19 @@
+id: shower
+type: PieceKind
+name: Shower
+stands_on: tiles
+sight: open
+shelters: false
+parts: # a cabin of glass, which hides nobody and stops no shot; its tap is on its north side
+  - { shape: box, from: [0.8, 0, 0.8], to: [14.2, 1.6, 14.2], material: enamel } # the tray
+  - { shape: box, from: [1, 1.6, 13.4], to: [14, 29, 14], material: shelter_glass } # its two sides of glass
+  - { shape: box, from: [13.4, 1.6, 1], to: [14, 29, 13.4], material: shelter_glass }
+  - { shape: box, from: [13.2, 1.6, 13.2], to: [14.2, 30, 14.2], material: chrome } # the frame
+  - { shape: box, from: [0.8, 1.6, 13.2], to: [1.8, 30, 14.2], material: chrome }
+  - { shape: box, from: [13.2, 1.6, 0.8], to: [14.2, 30, 1.8], material: chrome }
+  - { shape: box, from: [0.8, 29, 13.2], to: [14.2, 30, 14.2], material: chrome }
+  - { shape: box, from: [13.2, 29, 0.8], to: [14.2, 30, 14.2], material: chrome }
+  - { shape: box, from: [6.6, 12, 0.8], to: [8.4, 13.6, 2.2], material: chrome } # the tap, the pipe, and the head
+  - { shape: box, from: [7.1, 13, 1], to: [7.9, 28, 1.8], material: chrome }
+  - { shape: box, from: [7.1, 27.2, 1.4], to: [7.9, 28, 6], material: chrome }
+  - { shape: cylinder, axis: y, from: [5.6, 26.2, 4.4], to: [9.4, 27.2, 8.2], material: chrome }

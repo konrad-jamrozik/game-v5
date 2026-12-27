@@ -1,0 +1,41 @@
+id: technical
+type: PieceKind
+name: Pickup with machine gun
+stands_on: tiles
+size: [5, 2]
+sight: open
+shelters: true
+parts: # its nose points east; a heavy machine gun stands on its bed behind a shield
+  - { shape: box, from: [2, 4, 3], to: [73, 11, 27], material: military_tan } # the body
+  - { shape: box, from: [54, 11, 3.6], to: [72, 16, 26.4], material: military_tan } # the bonnet
+  - { shape: box, from: [34, 11, 3.2], to: [55, 16, 26.8], material: military_tan } # the cab
+  - { shape: box, from: [34.6, 16, 3.8], to: [54, 27, 26.2], taper: [0.72, 0.92], material: car_interior }
+  - { shape: box, from: [34, 16, 3.4], to: [54.6, 27.4, 26.6], taper: [0.72, 0.92], material: car_glass }
+  - { shape: box, from: [37, 27, 4.4], to: [51.4, 28.6, 25.6], material: military_tan }
+  - { shape: box, from: [2, 11, 3], to: [33, 16, 4.6], material: military_tan } # the bed
+  - { shape: box, from: [2, 11, 25.4], to: [33, 16, 27], material: military_tan }
+  - { shape: box, from: [2, 11, 4.6], to: [3.4, 16, 25.4], material: military_tan }
+  - { shape: box, from: [3.4, 11, 4.6], to: [33, 11.6, 25.4], material: black_steel }
+  - { shape: cylinder, axis: y, from: [15.4, 11.6, 13], to: [19.4, 27, 17], material: dark_steel } # the mount
+  - { shape: box, from: [12, 27, 13.4], to: [27, 31, 16.6], material: black_steel } # the gun
+  - { shape: cylinder, axis: l, from: [27, 28.4, 14.4], to: [46, 29.6, 15.6], material: black_steel }
+  - { shape: box, from: [20, 24, 7], to: [21, 38, 13.2], material: dark_steel } # the shield
+  - { shape: box, from: [20, 24, 16.8], to: [21, 38, 23], material: dark_steel }
+  - { shape: box, from: [13, 24.6, 17], to: [19, 29.6, 20.6], material: crate_olive } # its belt box
+  - { shape: box, from: [5, 11.6, 19], to: [12, 16.6, 25], material: crate_olive }
+  - { shape: box, from: [1, 4, 3.6], to: [3, 8, 26.4], material: bumper }
+  - { shape: box, from: [72, 4, 3.6], to: [74.4, 8.6, 26.4], material: bumper }
+  - { shape: box, from: [71.4, 10, 4.6], to: [73.2, 13, 8.6], material: head_lamp }
+  - { shape: box, from: [71.4, 10, 21.4], to: [73.2, 13, 25.4], material: head_lamp }
+  - { shape: cylinder, axis: w, from: [8.6, 0, 2.4], to: [19.4, 10.8, 6], material: tyre } # the wheels
+  - { shape: cylinder, axis: w, from: [8.6, 0, 24], to: [19.4, 10.8, 27.6], material: tyre }
+  - { shape: cylinder, axis: w, from: [11.19, 2.59, 2], to: [16.81, 8.21, 2.5], material: steel }
+  - { shape: cylinder, axis: w, from: [11.19, 2.59, 27.5], to: [16.81, 8.21, 28], material: steel }
+  - { shape: cylinder, axis: w, from: [54.6, 0, 2.4], to: [65.4, 10.8, 6], material: tyre }
+  - { shape: cylinder, axis: w, from: [54.6, 0, 24], to: [65.4, 10.8, 27.6], material: tyre }
+  - { shape: cylinder, axis: w, from: [57.19, 2.59, 2], to: [62.81, 8.21, 2.5], material: steel }
+  - { shape: cylinder, axis: w, from: [57.19, 2.59, 27.5], to: [62.81, 8.21, 28], material: steel }
+variants:
+  - { id: white, name: White, materials: { military_tan: car_paint_white } }
+  - { id: camouflage, name: Camouflage, materials: { military_tan: camouflage } }
+  - { id: coal, name: Coal, materials: { military_tan: car_paint_coal } }

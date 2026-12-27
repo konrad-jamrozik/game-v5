@@ -1,0 +1,25 @@
+id: swing_set
+type: PieceKind
+name: Swing set
+stands_on: tiles
+size: [3, 2]
+sight: open
+shelters: false
+parts: # two swings hung from a bar between two frames
+  - { shape: box, from: [1, 0, 3], to: [3, 14, 6], material: pillar_box_red } # the frames
+  - { shape: box, from: [1, 0, 24], to: [3, 14, 27], material: pillar_box_red }
+  - { shape: box, from: [1, 13, 6], to: [3, 26, 10], material: pillar_box_red }
+  - { shape: box, from: [1, 13, 20], to: [3, 26, 24], material: pillar_box_red }
+  - { shape: box, from: [1, 25, 9.4], to: [3, 34, 20.6], taper: [1, 0.3], material: pillar_box_red }
+  - { shape: box, from: [42, 0, 3], to: [44, 14, 6], material: pillar_box_red }
+  - { shape: box, from: [42, 0, 24], to: [44, 14, 27], material: pillar_box_red }
+  - { shape: box, from: [42, 13, 6], to: [44, 26, 10], material: pillar_box_red }
+  - { shape: box, from: [42, 13, 20], to: [44, 26, 24], material: pillar_box_red }
+  - { shape: box, from: [42, 25, 9.4], to: [44, 34, 20.6], taper: [1, 0.3], material: pillar_box_red }
+  - { shape: cylinder, axis: l, from: [0, 32, 13.6], to: [45, 34.8, 16.4], material: steel } # the bar
+  - { shape: box, from: [8, 7, 12], to: [8.6, 33, 12.6], material: dark_steel } # the swings
+  - { shape: box, from: [17, 7, 12], to: [17.6, 33, 12.6], material: dark_steel }
+  - { shape: box, from: [7.6, 6, 10], to: [18, 7, 14.6], material: safety_yellow }
+  - { shape: box, from: [27, 7, 17], to: [27.6, 33, 17.6], material: dark_steel }
+  - { shape: box, from: [36, 7, 17], to: [36.6, 33, 17.6], material: dark_steel }
+  - { shape: box, from: [26.6, 6, 15], to: [37, 7, 19.6], material: safety_yellow }

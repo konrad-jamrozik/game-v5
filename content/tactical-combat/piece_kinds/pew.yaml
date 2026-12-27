@@ -1,0 +1,16 @@
+id: pew
+type: PieceKind
+name: Pew
+stands_on: tiles
+size: [3, 1]
+sight: open
+shelters: true
+parts: # a bench of dark wood; whoever sits on it looks to the north
+  - { shape: box, from: [1, 6, 3], to: [44, 7.4, 10], material: dark_wood } # the seat
+  - { shape: box, from: [1, 0, 9.6], to: [44, 15, 11], material: dark_wood } # the back
+  - { shape: box, from: [1, 14.6, 9], to: [44, 16, 12.6], material: light_wood }
+  - { shape: box, from: [0.4, 0, 2.4], to: [2, 13, 11.4], material: dark_wood } # its ends
+  - { shape: box, from: [21.6, 0, 2.4], to: [23.2, 6, 11.4], material: dark_wood }
+  - { shape: box, from: [43, 0, 2.4], to: [44.6, 13, 11.4], material: dark_wood }
+  - { shape: box, from: [6, 7.4, 4], to: [10, 8.2, 7], material: cloth_purple } # books of hymns
+  - { shape: box, from: [30, 7.4, 5], to: [34, 8.2, 8], material: cloth_purple }

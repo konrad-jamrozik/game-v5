@@ -1,0 +1,308 @@
+id: suburban_house
+type: CombatMap
+name: 'Suburban house'
+width: 40
+height: 32
+edge_pieces:
+  A: { kind: fence }
+  B: { kind: wooden_gate }
+  C: { kind: wall, variant: white_plaster }
+  D: { kind: wall_with_large_window, variant: white_plaster }
+  E: { kind: door, variant: white_plaster }
+  F: { kind: wall, variant: tan_brick }
+  G: { kind: wall_with_window, variant: tan_brick }
+  H: { kind: door, variant: tan_brick }
+  I: { kind: wall }
+  J: { kind: wall_with_window }
+  K: { kind: door }
+  L: { kind: wall_with_high_window }
+  M: { kind: wall_with_window, variant: white_plaster }
+  N: { kind: ivy_trellis }
+  O: { kind: roller_door, variant: concrete }
+  P: { kind: picket_fence }
+  Q: { kind: archway, variant: white_plaster }
+  R: { kind: archway }
+north_edges:
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '.............AAAAAAABAAAAAAAAA..........'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '..............CDCDCECCEDC.......FGGFFHF.'
+  - '.IJIKIILILI.............................'
+  - '........................................'
+  - '.........................CMCEC..........'
+  - '........................................'
+  - '.IKIIIIIIKI...CECCC..CCCC.......FHFFFHF.'
+  - '........................................'
+  - '.....................CCCC...............'
+  - '........................................'
+  - '........................................'
+  - '................................FGHGFGF.'
+  - '.IJIIKIIJJIBNBCDCDCCECDDCCOOOC..........'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - 'PPPPPBPPPPP.............................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+west_edges:
+  - '.........................................'
+  - '.........................................'
+  - '.........................................'
+  - '.............A................A..........'
+  - '.............A................A..........'
+  - '.............A................A..........'
+  - '.............A................A..........'
+  - '.............B................A..........'
+  - '.............A................A..........'
+  - '.............AC....C.C...C....B.H...F..F.'
+  - '.I....I....I.AD....E.C...D....A.G...F..G.'
+  - '.J....I....L.AC....C.C...C....A.F...F..F.'
+  - '.J....K....L.AD....C.Q...D....C.G...F..G.'
+  - '.I....I....I.AC....C.C...E....M.F...F..F.'
+  - '.I.....I...I.AC....C.C...C....C.F......F.'
+  - '.J.....I...K.AC....C.E...C....M.G......G.'
+  - '.I.....I...I.AC....C.C...C....M.F......F.'
+  - '.I.....R...I.AC....Q.E...D....C.G......G.'
+  - '.J.....I...J.AC....C.C...D....M.F......F.'
+  - '.I.....I...I.AC....C.C...C....C..........'
+  - '.........................................'
+  - '.........................................'
+  - '.........................................'
+  - '.........................................'
+  - '.........................................'
+  - '.........................................'
+  - '.........................................'
+  - '.........................................'
+  - '.........................................'
+  - '.........................................'
+  - '.........................................'
+  - '.........................................'
+starting_areas:
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '......................EEE...............'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '...................EE...................'
+  - '...................EE...................'
+  - '........................................'
+  - '.................EE.........E...........'
+  - '..................E.........E...........'
+  - '......................EE....E...........'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - 'AAAAAA..................................'
+  - 'AAAAAA..................................'
+  - 'AAAAAA..................................'
+  - 'AAAAAA..................................'
+  - 'AAAAAA..................................'
+  - 'AAAAAA..................................'
+objects:
+  - { kind: desk, x: 22, y: 18 }
+  - { kind: van, x: 26, y: 13, turns: 1 }
+  - { kind: arms_crate, x: 29, y: 13, turns: 1 }
+  - { kind: arms_crate, x: 29, y: 15, turns: 1 }
+  - { kind: ammo_crates, x: 25, y: 15, turns: 3 }
+  - { kind: crate_stack, x: 25, y: 17 }
+  - { kind: workbench, x: 26, y: 12 }
+  - { kind: hedge, x: 13, y: 24 }
+  - { kind: hedge, x: 14, y: 24 }
+  - { kind: hedge, x: 15, y: 24 }
+  - { kind: hedge, x: 16, y: 24 }
+  - { kind: hedge, x: 17, y: 24 }
+  - { kind: hedge, x: 18, y: 24 }
+  - { kind: hedge, x: 21, y: 24 }
+  - { kind: hedge, x: 22, y: 24 }
+  - { kind: hedge, x: 23, y: 24 }
+  - { kind: hedge, x: 24, y: 24 }
+  - { kind: mailbox, x: 19, y: 24 }
+  - { kind: flower_bed, x: 14, y: 20 }
+  - { kind: flower_bed, x: 16, y: 20, variant: golden }
+  - { kind: small_tree, x: 15, y: 22 }
+  - { kind: bush, x: 22, y: 20 }
+  - { kind: bush, x: 24, y: 20 }
+  - { kind: bin, x: 29, y: 20 }
+  - { kind: garden_shed, x: 14, y: 3 }
+  - { kind: trampoline, x: 17, y: 3 }
+  - { kind: clothes_line, x: 23, y: 4 }
+  - { kind: barbecue, x: 24, y: 7 }
+  - { kind: table, x: 21, y: 7 }
+  - { kind: woodpile, x: 25, y: 11, turns: 2 }
+  - { kind: vegetable_rows, x: 27, y: 4 }
+  - { kind: tree, x: 28, y: 8 }
+  - { kind: bush, x: 14, y: 7 }
+  - { kind: swimming_pool, x: 1, y: 4 }
+  - { kind: sun_lounger, x: 8, y: 4, turns: 1, variant: green }
+  - { kind: sun_lounger, x: 8, y: 6, turns: 1 }
+  - { kind: garden_shed, x: 11, y: 3, variant: white }
+  - { kind: hatchback, x: 9, y: 20, turns: 3, variant: green }
+  - { kind: flower_bed, x: 1, y: 20 }
+  - { kind: small_tree, x: 2, y: 23 }
+  - { kind: mailbox, x: 6, y: 24 }
+  - { kind: bush, x: 7, y: 21 }
+  - { kind: swing_set, x: 36, y: 4 }
+  - { kind: vegetable_rows, x: 32, y: 3 }
+  - { kind: water_trough, x: 32, y: 6 }
+  - { kind: hedge, x: 30, y: 24 }
+  - { kind: hedge, x: 31, y: 24 }
+  - { kind: hedge, x: 32, y: 24 }
+  - { kind: hedge, x: 33, y: 24 }
+  - { kind: hedge, x: 35, y: 24 }
+  - { kind: hedge, x: 36, y: 24 }
+  - { kind: hedge, x: 37, y: 24 }
+  - { kind: hedge, x: 38, y: 24 }
+  - { kind: hedge, x: 39, y: 24 }
+  - { kind: mailbox, x: 33, y: 23 }
+  - { kind: oak_tree, x: 37, y: 21 }
+  - { kind: flower_bed, x: 36, y: 19, variant: golden }
+  - { kind: bench, x: 31, y: 21, turns: 3 }
+  - { kind: sedan, x: 22, y: 26, variant: navy }
+  - { kind: pickup, x: 33, y: 29, turns: 2, variant: silver }
+  - { kind: street_planter_tree, x: 9, y: 31 }
+  - { kind: street_planter_tree, x: 25, y: 31 }
+  - { kind: lamp_post, x: 17, y: 25 }
+  - { kind: lamp_post, x: 32, y: 25 }
+  - { kind: telephone_pole, x: 12, y: 2 }
+  - { kind: telephone_pole, x: 31, y: 2 }
+  - { kind: post_box, x: 13, y: 31 }
+  - { kind: dumpster, x: 22, y: 2, turns: 2 }
+  - { kind: tv_cabinet, x: 14, y: 16, turns: 3 }
+  - { kind: sofa, x: 17, y: 16, turns: 1, variant: red }
+  - { kind: armchair, x: 16, y: 14 }
+  - { kind: bookshelf, x: 17, y: 14 }
+  - { kind: potted_plant, x: 14, y: 14 }
+  - { kind: potted_plant, x: 18, y: 19, turns: 2 }
+  - { kind: bunk_bed, x: 14, y: 9 }
+  - { kind: lockers, x: 16, y: 9 }
+  - { kind: lockers, x: 16, y: 13, turns: 2 }
+  - { kind: fridge, x: 21, y: 9 }
+  - { kind: kitchen_counter, x: 23, y: 9 }
+  - { kind: kitchen_counter, x: 21, y: 10, turns: 3 }
+  - { kind: dining_table, x: 23, y: 11 }
+  - { kind: shower, x: 24, y: 14 }
+  - { kind: toilet, x: 21, y: 14 }
+  - { kind: washbasin, x: 22, y: 14 }
+  - { kind: whiteboard, x: 24, y: 17, turns: 1 }
+  - { kind: tv_cabinet, x: 1, y: 16, turns: 3 }
+  - { kind: sofa, x: 4, y: 16, turns: 1, variant: red }
+  - { kind: armchair, x: 3, y: 14 }
+  - { kind: bookshelf, x: 4, y: 14 }
+  - { kind: potted_plant, x: 1, y: 14 }
+  - { kind: potted_plant, x: 6, y: 19, turns: 2 }
+  - { kind: fridge, x: 7, y: 14 }
+  - { kind: stove, x: 8, y: 14 }
+  - { kind: kitchen_counter, x: 7, y: 15, turns: 3 }
+  - { kind: dining_table, x: 9, y: 17 }
+  - { kind: double_bed, x: 1, y: 11, turns: 3 }
+  - { kind: bedside_table, x: 1, y: 10, turns: 3 }
+  - { kind: bedside_table, x: 1, y: 13, turns: 3 }
+  - { kind: wardrobe, x: 5, y: 10, turns: 1 }
+  - { kind: wardrobe, x: 5, y: 11, turns: 1 }
+  - { kind: armchair, x: 5, y: 13, turns: 2 }
+  - { kind: shower, x: 10, y: 10 }
+  - { kind: toilet, x: 6, y: 10 }
+  - { kind: washbasin, x: 7, y: 10 }
+  - { kind: tv_cabinet, x: 32, y: 15, turns: 3 }
+  - { kind: sofa, x: 35, y: 15, turns: 1 }
+  - { kind: armchair, x: 34, y: 14 }
+  - { kind: bookshelf, x: 35, y: 14 }
+  - { kind: potted_plant, x: 32, y: 14 }
+  - { kind: potted_plant, x: 38, y: 18, turns: 2 }
+  - { kind: fridge, x: 36, y: 9 }
+  - { kind: stove, x: 38, y: 9 }
+  - { kind: kitchen_counter, x: 36, y: 10, turns: 3 }
+  - { kind: double_bed, x: 34, y: 10, turns: 1 }
+  - { kind: bedside_table, x: 35, y: 9, turns: 1 }
+  - { kind: bedside_table, x: 35, y: 12, turns: 1 }
+  - { kind: wardrobe, x: 32, y: 11, turns: 3 }
+  - { kind: wardrobe, x: 32, y: 13, turns: 3 }
+  - { kind: armchair, x: 35, y: 13, turns: 2 }
+  - { kind: bush, x: 15, y: 8, turns: 1 }
+  - { kind: bush, x: 30, y: 5, turns: 2 }
+  - { kind: bush, x: 31, y: 4, turns: 1 }
+  - { kind: bush, x: 19, y: 6, turns: 2 }
+  - { kind: bush, x: 20, y: 5, turns: 1 }
+  - { kind: bush, x: 26, y: 8 }
+  - { kind: bush, x: 36, y: 2, turns: 3 }
+  - { kind: bush, x: 30, y: 14 }
+  - { kind: bush, x: 30, y: 22, turns: 3 }
+  - { kind: bush, x: 31, y: 16, turns: 2 }
+  - { kind: bush, x: 31, y: 23 }
+  - { kind: bush, x: 31, y: 19, turns: 2 }
+  - { kind: bush, x: 30, y: 19 }
+ground_materials:
+  A: gravel
+  B: grass
+  C: paving
+  D: grey_carpet
+  E: floorboards
+  F: floor_tiles
+  G: green_carpet
+  H: blue_carpet
+  I: sealed_concrete
+  J: concrete_ground
+  K: asphalt
+  L: asphalt_line_we
+ground:
+  - 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+  - 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+  - 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+  - 'CCCCCCCCCBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+  - 'CCCCCCCCCBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+  - 'CCCCCCCCCBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+  - 'CCCCCCCCCBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+  - 'CCCCCCCCCBBBBBBBBCCCCCCCCCBBBBBBBBBBBBBB'
+  - 'CCCCCCCCCBBBBBBBBCCCCCCCCCBBBBBBBBBBBBBB'
+  - 'BBBBBBBBBBBBBBDDDDDEEFFFFBBBBBBBGGGGFFFB'
+  - 'BHHHHHFFFFFBBBDDDDDEEFFFFBBBBBBBGGGGFFFB'
+  - 'BHHHHHFFFFFBBBDDDDDEEFFFFBBBBBBBGGGGFFFB'
+  - 'BHHHHHFFFFFBBBDDDDDEEFFFFIIIIIBBGGGGFFFB'
+  - 'BHHHHHFFFFFBBBDDDDDEEFFFFIIIIIBBGGGGFFFB'
+  - 'BEEEEEEFFFFBBBEEEEEEEFFFFIIIIIBBEEEEEEEB'
+  - 'BEEEEEEFFFFBBBEEEEEEEFFFFIIIIIBBEEEEEEEB'
+  - 'BEEEEEEFFFFBBBEEEEEEEEEEEIIIIIBBEEEEEEEB'
+  - 'BEEEEEEFFFFBBBEEEEEEEEEEEIIIIIBBEEEEEEEB'
+  - 'BEEEEEEFFFFBBBEEEEEEEEEEEIIIIIBBEEEEEEEB'
+  - 'BEEEEEEFFFFBBBEEEEEEEEEEEIIIIIBBBBCBBBBB'
+  - 'BBBBBCBBBJJJJBBBBBBBCBBBBBJJJBBBBBCBBBBB'
+  - 'BBBBBCBBBJJJJBBBBBBBCBBBBBJJJBBBBBCBBBBB'
+  - 'BBBBBCBBBJJJJBBBBBBBCBBBBBJJJBBBBBCBBBBB'
+  - 'BBBBBCBBBJJJJBBBBBBBCBBBBBJJJBBBBBCBBBBB'
+  - 'BBBBBCBBBJJJJBBBBBBBCBBBBBJJJBBBBBCBBBBB'
+  - 'CCCCCCCCCCCJJCCCCCCCCCCCCCJJJCCCCCCCCCCC'
+  - 'KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK'
+  - 'KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK'
+  - 'KLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLK'
+  - 'KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK'
+  - 'KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK'
+  - 'CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC'
+roofs:
+  - { shape: gable, x: 14, y: 9, width: 11, depth: 11, material: roof_tiles }
+  - { shape: flat, x: 25, y: 12, width: 5, depth: 8, material: roof_gravel }
+  - { shape: gable, x: 1, y: 10, width: 10, depth: 10, material: roof_slate }
+  - { shape: gable, x: 32, y: 9, width: 7, depth: 10, material: roof_tiles }

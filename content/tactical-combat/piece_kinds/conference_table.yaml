@@ -1,0 +1,65 @@
+id: conference_table
+type: PieceKind
+name: Conference table
+stands_on: tiles
+size: [5, 3]
+sight: open
+shelters: true
+parts: # a long table with papers and eight chairs around it
+  - { shape: box, from: [10, 9.6, 14], to: [65, 11.4, 31], material: dark_wood } # the table
+  - { shape: box, from: [16, 0, 17], to: [20, 9.6, 28], material: dark_wood }
+  - { shape: box, from: [55, 0, 17], to: [59, 9.6, 28], material: dark_wood }
+  - { shape: box, from: [18, 4, 21.4], to: [57, 6, 23.6], material: dark_wood }
+  - { shape: box, from: [34, 11.4, 20], to: [41, 12.6, 25], material: black_plastic } # the telephone in its middle
+  - { shape: box, from: [14, 6, 5.4], to: [22, 7.4, 13.4], material: black_plastic } # the chairs
+  - { shape: box, from: [14, 7.4, 5], to: [22, 16.4, 6.4], material: black_plastic }
+  - { shape: box, from: [17.4, 1, 8.8], to: [18.6, 6, 10], material: steel }
+  - { shape: box, from: [14.6, 0, 8.8], to: [21.4, 1, 10], material: steel }
+  - { shape: box, from: [17.4, 0, 6], to: [18.6, 1, 12.8], material: steel }
+  - { shape: box, from: [14, 6, 31.4], to: [22, 7.4, 39.4], material: black_plastic }
+  - { shape: box, from: [14, 7.4, 38.4], to: [22, 16.4, 39.8], material: black_plastic }
+  - { shape: box, from: [17.4, 1, 34.8], to: [18.6, 6, 36], material: steel }
+  - { shape: box, from: [14.6, 0, 34.8], to: [21.4, 1, 36], material: steel }
+  - { shape: box, from: [17.4, 0, 32], to: [18.6, 1, 38.8], material: steel }
+  - { shape: box, from: [15, 11.4, 15.4], to: [20, 11.9, 18.6], material: white_panel }
+  - { shape: box, from: [15.6, 11.4, 26.4], to: [20.6, 11.9, 29.6], material: steel_blue }
+  - { shape: cylinder, axis: y, from: [21, 11.4, 16], to: [22.6, 13.4, 17.6], material: porcelain }
+  - { shape: box, from: [26, 6, 5.4], to: [34, 7.4, 13.4], material: black_plastic }
+  - { shape: box, from: [26, 7.4, 5], to: [34, 16.4, 6.4], material: black_plastic }
+  - { shape: box, from: [29.4, 1, 8.8], to: [30.6, 6, 10], material: steel }
+  - { shape: box, from: [26.6, 0, 8.8], to: [33.4, 1, 10], material: steel }
+  - { shape: box, from: [29.4, 0, 6], to: [30.6, 1, 12.8], material: steel }
+  - { shape: box, from: [26, 6, 31.4], to: [34, 7.4, 39.4], material: black_plastic }
+  - { shape: box, from: [26, 7.4, 38.4], to: [34, 16.4, 39.8], material: black_plastic }
+  - { shape: box, from: [29.4, 1, 34.8], to: [30.6, 6, 36], material: steel }
+  - { shape: box, from: [26.6, 0, 34.8], to: [33.4, 1, 36], material: steel }
+  - { shape: box, from: [29.4, 0, 32], to: [30.6, 1, 38.8], material: steel }
+  - { shape: box, from: [27, 11.4, 15.4], to: [32, 11.9, 18.6], material: white_panel }
+  - { shape: box, from: [27.6, 11.4, 26.4], to: [32.6, 11.9, 29.6], material: white_panel }
+  - { shape: cylinder, axis: y, from: [33, 11.4, 16], to: [34.6, 13.4, 17.6], material: porcelain }
+  - { shape: box, from: [41, 6, 5.4], to: [49, 7.4, 13.4], material: black_plastic }
+  - { shape: box, from: [41, 7.4, 5], to: [49, 16.4, 6.4], material: black_plastic }
+  - { shape: box, from: [44.4, 1, 8.8], to: [45.6, 6, 10], material: steel }
+  - { shape: box, from: [41.6, 0, 8.8], to: [48.4, 1, 10], material: steel }
+  - { shape: box, from: [44.4, 0, 6], to: [45.6, 1, 12.8], material: steel }
+  - { shape: box, from: [41, 6, 31.4], to: [49, 7.4, 39.4], material: black_plastic }
+  - { shape: box, from: [41, 7.4, 38.4], to: [49, 16.4, 39.8], material: black_plastic }
+  - { shape: box, from: [44.4, 1, 34.8], to: [45.6, 6, 36], material: steel }
+  - { shape: box, from: [41.6, 0, 34.8], to: [48.4, 1, 36], material: steel }
+  - { shape: box, from: [44.4, 0, 32], to: [45.6, 1, 38.8], material: steel }
+  - { shape: box, from: [42, 11.4, 15.4], to: [47, 11.9, 18.6], material: white_panel }
+  - { shape: box, from: [42.6, 11.4, 26.4], to: [47.6, 11.9, 29.6], material: steel_blue }
+  - { shape: cylinder, axis: y, from: [48, 11.4, 16], to: [49.6, 13.4, 17.6], material: porcelain }
+  - { shape: box, from: [53, 6, 5.4], to: [61, 7.4, 13.4], material: black_plastic }
+  - { shape: box, from: [53, 7.4, 5], to: [61, 16.4, 6.4], material: black_plastic }
+  - { shape: box, from: [56.4, 1, 8.8], to: [57.6, 6, 10], material: steel }
+  - { shape: box, from: [53.6, 0, 8.8], to: [60.4, 1, 10], material: steel }
+  - { shape: box, from: [56.4, 0, 6], to: [57.6, 1, 12.8], material: steel }
+  - { shape: box, from: [53, 6, 31.4], to: [61, 7.4, 39.4], material: black_plastic }
+  - { shape: box, from: [53, 7.4, 38.4], to: [61, 16.4, 39.8], material: black_plastic }
+  - { shape: box, from: [56.4, 1, 34.8], to: [57.6, 6, 36], material: steel }
+  - { shape: box, from: [53.6, 0, 34.8], to: [60.4, 1, 36], material: steel }
+  - { shape: box, from: [56.4, 0, 32], to: [57.6, 1, 38.8], material: steel }
+  - { shape: box, from: [54, 11.4, 15.4], to: [59, 11.9, 18.6], material: white_panel }
+  - { shape: box, from: [54.6, 11.4, 26.4], to: [59.6, 11.9, 29.6], material: white_panel }
+  - { shape: cylinder, axis: y, from: [60, 11.4, 16], to: [61.6, 13.4, 17.6], material: porcelain }

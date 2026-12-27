@@ -1,0 +1,20 @@
+id: cell_bars
+type: PieceKind
+name: Cell bars
+stands_on: edge
+movement: blocked
+sight: open
+shelters: false
+parts: # the front of a cell: steel bars from the floor to the ceiling, between which a shot passes
+  - { shape: box, from: [1, 0, -0.4], to: [1.8, 37, 0.4], material: dark_steel } # the bars
+  - { shape: box, from: [3, 0, -0.4], to: [3.8, 37, 0.4], material: dark_steel }
+  - { shape: box, from: [5, 0, -0.4], to: [5.8, 37, 0.4], material: dark_steel }
+  - { shape: box, from: [7, 0, -0.4], to: [7.8, 37, 0.4], material: dark_steel }
+  - { shape: box, from: [9, 0, -0.4], to: [9.8, 37, 0.4], material: dark_steel }
+  - { shape: box, from: [11, 0, -0.4], to: [11.8, 37, 0.4], material: dark_steel }
+  - { shape: box, from: [13, 0, -0.4], to: [13.8, 37, 0.4], material: dark_steel }
+  - { shape: box, from: [-1, 0, -0.8], to: [16, 1.4, 0.8], material: dark_steel }
+  - { shape: box, from: [-1, 18, -0.8], to: [16, 19.4, 0.8], material: dark_steel }
+  - { shape: box, from: [-1, 36.4, -1], to: [16, 38, 1], material: dark_steel }
+  - { shape: box, from: [-1, 0, -1], to: [0.4, 38, 1], material: dark_steel }
+  - { shape: box, from: [14.6, 0, -1], to: [16, 38, 1], material: dark_steel }

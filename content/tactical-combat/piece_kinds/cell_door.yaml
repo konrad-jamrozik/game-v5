@@ -1,0 +1,23 @@
+id: cell_door
+type: PieceKind
+name: Cell door
+stands_on: edge
+movement: open
+sight: open
+shelters: false
+opens_as: cell_doorway
+parts: # a Door of steel bars, between which a shot passes
+  - { shape: box, from: [-1, 0, -1], to: [0.6, 38, 1], material: dark_steel } # the frame
+  - { shape: box, from: [14.4, 0, -1], to: [16, 38, 1], material: dark_steel }
+  - { shape: box, from: [-1, 31, -1], to: [16, 38, 1], material: dark_steel }
+  - { shape: box, from: [1, 0, -0.4], to: [1.8, 31, 0.4], material: dark_steel } # the bars
+  - { shape: box, from: [3, 0, -0.4], to: [3.8, 31, 0.4], material: dark_steel }
+  - { shape: box, from: [5, 0, -0.4], to: [5.8, 31, 0.4], material: dark_steel }
+  - { shape: box, from: [7, 0, -0.4], to: [7.8, 31, 0.4], material: dark_steel }
+  - { shape: box, from: [9, 0, -0.4], to: [9.8, 31, 0.4], material: dark_steel }
+  - { shape: box, from: [11, 0, -0.4], to: [11.8, 31, 0.4], material: dark_steel }
+  - { shape: box, from: [13, 0, -0.4], to: [13.8, 31, 0.4], material: dark_steel }
+  - { shape: box, from: [0.8, 1, -0.7], to: [14.2, 2.4, 0.7], material: steel }
+  - { shape: box, from: [0.8, 12, -0.7], to: [14.2, 13.4, 0.7], material: steel }
+  - { shape: box, from: [0.8, 29, -0.7], to: [14.2, 30.4, 0.7], material: steel }
+  - { shape: box, from: [10.4, 10, -1], to: [14.2, 16, 1], material: steel } # its lock

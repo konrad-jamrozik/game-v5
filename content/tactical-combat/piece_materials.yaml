@@ -1487,3 +1487,238 @@ stops_shots: false # a lattice of thin laths, which a shot passes between
 color: '#a5825a'
 pattern: wire_mesh
 breaks_as: wood
+---
+id: asphalt_line_we
+type: PieceMaterial
+name: Asphalt with a line from west to east
+covers: ground
+stops_shots: false
+color: '#3e3f42'
+pattern: road_line_we
+breaks_as: masonry
+---
+id: asphalt_line_ns
+type: PieceMaterial
+name: Asphalt with a line from north to south
+covers: ground
+stops_shots: false
+color: '#3e3f42'
+pattern: road_line_ns
+breaks_as: masonry
+---
+id: asphalt_bars_we
+type: PieceMaterial
+name: Asphalt with bars from west to east
+covers: ground
+stops_shots: false
+color: '#3e3f42'
+pattern: road_bars_we
+breaks_as: masonry
+---
+id: asphalt_bars_ns
+type: PieceMaterial
+name: Asphalt with bars from north to south
+covers: ground
+stops_shots: false
+color: '#3e3f42'
+pattern: road_bars_ns
+breaks_as: masonry
+---
+id: railway_track
+type: PieceMaterial
+name: Railway track
+covers: ground
+stops_shots: false
+color: '#857c6e'
+pattern: rails
+breaks_as: masonry
+---
+id: hazard_floor
+type: PieceMaterial
+name: Hazard-striped floor
+covers: ground
+stops_shots: false
+color: '#d9ab2c'
+pattern: hazard_stripes
+breaks_as: masonry
+---
+id: dark_floorboards
+type: PieceMaterial
+name: Dark wooden floor
+covers: ground
+stops_shots: false
+color: '#6a4529'
+pattern: floorboards
+breaks_as: wood
+---
+id: marble_floor
+type: PieceMaterial
+name: Marble floor
+covers: ground
+stops_shots: false
+color: '#e3ddd0'
+pattern: paving
+breaks_as: masonry
+---
+id: white_vinyl
+type: PieceMaterial
+name: White vinyl floor
+covers: ground
+stops_shots: false
+color: '#d6dcdb'
+pattern: plain
+breaks_as: soft
+---
+id: green_vinyl
+type: PieceMaterial
+name: Green vinyl floor
+covers: ground
+stops_shots: false
+color: '#8fa997'
+pattern: plain
+breaks_as: soft
+---
+id: blue_carpet
+type: PieceMaterial
+name: Blue carpet
+covers: ground
+stops_shots: false
+color: '#46597a'
+pattern: carpet
+breaks_as: soft
+---
+id: green_carpet
+type: PieceMaterial
+name: Green carpet
+covers: ground
+stops_shots: false
+color: '#54694f'
+pattern: carpet
+breaks_as: soft
+---
+id: steel_deck
+type: PieceMaterial
+name: Steel deck
+covers: ground
+stops_shots: false
+color: '#83898d'
+pattern: metal
+breaks_as: metal
+---
+id: court_surface
+type: PieceMaterial
+name: Sports court
+covers: ground
+stops_shots: false
+color: '#8d4a39'
+pattern: plain
+breaks_as: masonry
+---
+id: snow
+type: PieceMaterial
+name: Snow
+covers: ground
+stops_shots: false
+color: '#e9eef3'
+pattern: sand
+breaks_as: soft
+---
+id: trodden_snow
+type: PieceMaterial
+name: Trodden snow
+covers: ground
+stops_shots: false
+color: '#c3cad1'
+pattern: dirt
+breaks_as: soft
+---
+id: roof_snow
+type: PieceMaterial
+name: Snow-covered roof
+covers: roof
+stops_shots: false
+color: '#e6ecf2'
+pattern: sand
+breaks_as: soft
+---
+id: roof_membrane
+type: PieceMaterial
+name: White roof membrane
+covers: roof
+stops_shots: false
+color: '#c9cdcb'
+pattern: plaster
+breaks_as: masonry
+---
+id: roof_copper
+type: PieceMaterial
+name: Copper roof
+covers: roof
+stops_shots: false
+color: '#6aa08c'
+pattern: corrugated
+breaks_as: metal
+---
+id: cardboard
+type: PieceMaterial
+name: Cardboard
+stops_shots: false # a shot passes through a box of cardboard and what is packed in it
+color: '#b48a5a'
+pattern: plain
+breaks_as: soft
+---
+id: cloth_purple
+type: PieceMaterial
+name: Purple cloth
+stops_shots: false
+color: '#5d2f74'
+pattern: fabric
+breaks_as: soft
+---
+id: flames
+type: PieceMaterial
+name: Flames
+stops_shots: false
+color: '#ff9a35'
+pattern: plain
+breaks_as: soft
+---
+id: porcelain
+type: PieceMaterial
+name: Brown porcelain
+stops_shots: true
+color: '#7b4630'
+pattern: plain
+breaks_as: masonry
+---
+id: snow_cover
+type: PieceMaterial
+name: Snow cover
+stops_shots: false
+color: '#edf2f6'
+pattern: sand
+breaks_as: soft
+---
+id: snowy_needles
+type: PieceMaterial
+name: Snowy needles
+stops_shots: false
+color: '#c4d4d2'
+pattern: needles
+breaks_as: foliage
+---
+id: copper_green
+type: PieceMaterial
+name: Weathered copper
+stops_shots: true
+color: '#6aa08c'
+pattern: metal
+breaks_as: metal
+---
+id: glowing_water
+type: PieceMaterial
+name: Glowing water
+stops_shots: false
+color: '#58c4f2'
+pattern: water
+breaks_as: soft

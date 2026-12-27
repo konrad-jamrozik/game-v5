@@ -1,0 +1,16 @@
+id: fire_wall
+type: PieceKind
+name: Fire wall
+stands_on: tiles
+size: [4, 1]
+sight: blocked
+shelters: true
+parts: # a thick wall of concrete between two transformers, 3 metres high
+  - { shape: box, from: [0, 0, 3], to: [60, 2, 12], material: concrete } # the footing
+  - { shape: box, from: [1, 2, 5], to: [59, 44, 10], material: concrete } # the wall
+  - { shape: box, from: [1, 2, 4], to: [5, 44, 11], material: concrete } # its three pillars
+  - { shape: box, from: [28, 2, 4], to: [32, 44, 11], material: concrete }
+  - { shape: box, from: [55, 2, 4], to: [59, 44, 11], material: concrete }
+  - { shape: box, from: [0.6, 44, 4.4], to: [59.4, 45.4, 10.6], material: cap_stone } # the cap on its top
+  - { shape: box, from: [12, 18, 10], to: [18, 24, 10.5], material: safety_yellow } # a warning plate on each side
+  - { shape: box, from: [42, 18, 4.5], to: [48, 24, 5], material: safety_yellow }

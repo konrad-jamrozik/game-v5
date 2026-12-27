@@ -1,0 +1,18 @@
+id: weight_bench
+type: PieceKind
+name: Weight bench
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: false
+parts: # a bench with a barbell on its rests, and weights beside it
+  - { shape: box, from: [8, 5.4, 5], to: [27, 7, 10], material: black_plastic } # the bench
+  - { shape: box, from: [10, 0, 6.4], to: [11.4, 5.4, 8.6], material: dark_steel }
+  - { shape: box, from: [24, 0, 4], to: [25.4, 5.4, 11], material: dark_steel }
+  - { shape: box, from: [7, 0, 2], to: [8.4, 15, 3.2], material: dark_steel } # the rests
+  - { shape: box, from: [7, 0, 12], to: [8.4, 15, 13.2], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [7, 14.6, -2], to: [8.2, 15.8, 17], material: chrome } # the barbell
+  - { shape: cylinder, axis: w, from: [3.4, 11, -2], to: [11.8, 19.4, -0.2], material: black_steel }
+  - { shape: cylinder, axis: w, from: [3.4, 11, 15.4], to: [11.8, 19.4, 17.2], material: black_steel }
+  - { shape: cylinder, axis: y, from: [1, 0, 5], to: [5.6, 2, 9.6], material: black_steel } # the weights beside it
+  - { shape: cylinder, axis: y, from: [1.4, 2, 5.4], to: [5.2, 3.6, 9.2], material: black_steel }

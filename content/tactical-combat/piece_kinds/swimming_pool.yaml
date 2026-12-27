@@ -1,0 +1,25 @@
+id: swimming_pool
+type: PieceKind
+name: Swimming pool
+stands_on: tiles
+size: [6, 4]
+sight: open
+shelters: false
+parts: # a pool with a rim of stone; it shields nobody, and nobody walks across it
+  - { shape: box, from: [0, 0, 0], to: [90, 1.8, 5], material: cap_stone } # the rim
+  - { shape: box, from: [0, 0, 55], to: [90, 1.8, 60], material: cap_stone }
+  - { shape: box, from: [0, 0, 5], to: [5, 1.8, 55], material: cap_stone }
+  - { shape: box, from: [85, 0, 5], to: [90, 1.8, 55], material: cap_stone }
+  - { shape: box, from: [5, 0, 5], to: [85, 0.7, 55], material: steel_blue }
+  - { shape: box, from: [6, 0, 6], to: [84, 1.1, 54], material: water } # the water
+  - { shape: box, from: [5, 0.4, 5], to: [13, 1.4, 14], material: cap_stone } # the steps in its corner
+  - { shape: box, from: [83.4, 1, 23], to: [84.4, 12, 24], material: chrome } # the rails of the ladder
+  - { shape: box, from: [83.4, 11, 23], to: [88, 12, 24], material: chrome }
+  - { shape: box, from: [87, 1.6, 23], to: [88, 12, 24], material: chrome }
+  - { shape: box, from: [83.4, 1, 32], to: [84.4, 12, 33], material: chrome }
+  - { shape: box, from: [83.4, 11, 32], to: [88, 12, 33], material: chrome }
+  - { shape: box, from: [87, 1.6, 32], to: [88, 12, 33], material: chrome }
+  - { shape: cylinder, axis: y, from: [24, 1, 30], to: [36, 3, 42], material: orange_plastic } # a ring that floats on it
+  - { shape: cylinder, axis: y, from: [27.4, 1.2, 33.4], to: [32.6, 3.1, 38.6], material: water }
+  - { shape: box, from: [48, 1, 14], to: [66, 2.4, 21], material: white_plastic } # a mattress of air
+  - { shape: box, from: [49, 2, 14.6], to: [53, 3.2, 20.4], material: white_plastic }

@@ -1,0 +1,26 @@
+id: arms_crate
+type: PieceKind
+name: Crate of arms
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # a long crate, open, with rifles in straw, and its lid that leans on it
+  - { shape: box, from: [1, 0, 3], to: [29, 1.4, 13], material: dark_wood } # the crate
+  - { shape: box, from: [1, 1.4, 3], to: [29, 9, 4], material: crate_olive }
+  - { shape: box, from: [1, 1.4, 12], to: [29, 9, 13], material: crate_olive }
+  - { shape: box, from: [1, 1.4, 4], to: [2, 9, 12], material: crate_olive }
+  - { shape: box, from: [28, 1.4, 4], to: [29, 9, 12], material: crate_olive }
+  - { shape: box, from: [2, 1.4, 4], to: [28, 6.6, 12], material: hay } # the straw
+  - { shape: box, from: [4, 6.6, 5], to: [10, 8.2, 6.4], material: dark_wood } # the rifles
+  - { shape: box, from: [10, 6.8, 5], to: [18, 8.4, 6.4], material: black_steel }
+  - { shape: box, from: [18, 7.2, 5.3], to: [26, 7.9, 6], material: black_steel }
+  - { shape: box, from: [4, 6.6, 7.4], to: [10, 8.2, 8.8], material: dark_wood }
+  - { shape: box, from: [10, 6.8, 7.4], to: [18, 8.4, 8.8], material: black_steel }
+  - { shape: box, from: [18, 7.2, 7.7], to: [26, 7.9, 8.4], material: black_steel }
+  - { shape: box, from: [4, 6.6, 9.8], to: [10, 8.2, 11.2], material: dark_wood }
+  - { shape: box, from: [10, 6.8, 9.8], to: [18, 8.4, 11.2], material: black_steel }
+  - { shape: box, from: [18, 7.2, 10.1], to: [26, 7.9, 10.8], material: black_steel }
+  - { shape: box, from: [2, 0, 0.8], to: [28, 11.4, 1.8], material: crate_olive } # the lid
+  - { shape: box, from: [6, 1.4, 13], to: [8, 8.4, 13.5], material: steel }
+  - { shape: box, from: [22, 1.4, 13], to: [24, 8.4, 13.5], material: steel }

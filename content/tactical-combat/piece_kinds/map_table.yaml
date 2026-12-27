@@ -1,0 +1,38 @@
+id: map_table
+type: PieceKind
+name: Map table
+stands_on: tiles
+size: [3, 2]
+sight: open
+shelters: true
+parts: # a table with a map lit from below, and markers on it
+  - { shape: box, from: [4, 0, 4], to: [41, 10, 26], material: black_steel } # the table
+  - { shape: box, from: [1, 10, 1], to: [44, 14, 29], material: dark_steel }
+  - { shape: box, from: [3, 14, 3], to: [42, 14.6, 27], material: screen_glow } # the map, lit from below
+  - { shape: box, from: [6, 14.6, 5], to: [17, 14.9, 12], material: steel_blue } # the land on it
+  - { shape: box, from: [20, 14.6, 8], to: [29, 14.9, 20], material: steel_blue }
+  - { shape: box, from: [31, 14.6, 5], to: [40, 14.9, 13], material: steel_blue }
+  - { shape: box, from: [8, 14.6, 16], to: [16, 14.9, 24], material: steel_blue }
+  - { shape: box, from: [31, 14.6, 17], to: [38, 14.9, 24], material: steel_blue }
+  - { shape: cylinder, axis: y, from: [9, 14.9, 8], to: [10.6, 17.4, 9.6], taper: [0.1, 0.1], material: signal_red } # the markers
+  - { shape: cylinder, axis: y, from: [12, 14.9, 19], to: [13.6, 17.4, 20.6], taper: [0.1, 0.1], material: signal_red }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [23, 14.9, 11],
+      to: [24.6, 17.4, 12.6],
+      taper: [0.1, 0.1],
+      material: signal_amber,
+    }
+  - {
+      shape: cylinder,
+      axis: y,
+      from: [26, 14.9, 16],
+      to: [27.6, 17.4, 17.6],
+      taper: [0.1, 0.1],
+      material: signal_green,
+    }
+  - { shape: cylinder, axis: y, from: [35, 14.9, 9], to: [36.6, 17.4, 10.6], taper: [0.1, 0.1], material: signal_green }
+  - { shape: cylinder, axis: y, from: [34, 14.9, 20], to: [35.6, 17.4, 21.6], taper: [0.1, 0.1], material: signal_red }
+  - { shape: box, from: [1, 11, 0.6], to: [44, 12.4, 1], material: steel }
+  - { shape: box, from: [1, 11, 29], to: [44, 12.4, 29.4], material: steel }

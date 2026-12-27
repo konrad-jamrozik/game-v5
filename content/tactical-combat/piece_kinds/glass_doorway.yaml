@@ -1,0 +1,12 @@
+id: glass_doorway
+type: PieceKind
+name: Glass doorway
+stands_on: edge
+movement: open
+sight: open
+shelters: false
+parts: # the frame that is left once a Glass door is open
+  - { shape: box, from: [-1, 0, -0.8], to: [0.4, 36, 0.8], material: steel }
+  - { shape: box, from: [14.6, 0, -0.8], to: [16, 36, 0.8], material: steel }
+  - { shape: box, from: [-1, 36, -0.8], to: [16, 38, 0.8], material: steel }
+  - { shape: box, from: [0.4, 30, -0.4], to: [14.6, 36, 0.4], material: shelter_glass }

@@ -1,0 +1,23 @@
+id: trampoline
+type: PieceKind
+name: Trampoline
+stands_on: tiles
+size: [3, 3]
+sight: open
+shelters: false
+parts: # a round trampoline with a net around it, which hides nobody and stops no shot
+  - { shape: box, from: [4, 0, 12], to: [5.6, 28, 13.6], material: steel } # the posts
+  - { shape: box, from: [4, 0, 31], to: [5.6, 28, 32.6], material: steel }
+  - { shape: box, from: [39, 0, 12], to: [40.6, 28, 13.6], material: steel }
+  - { shape: box, from: [39, 0, 31], to: [40.6, 28, 32.6], material: steel }
+  - { shape: box, from: [12, 0, 4], to: [13.6, 28, 5.6], material: steel }
+  - { shape: box, from: [31, 0, 4], to: [32.6, 28, 5.6], material: steel }
+  - { shape: box, from: [12, 0, 39], to: [13.6, 28, 40.6], material: steel }
+  - { shape: box, from: [31, 0, 39], to: [32.6, 28, 40.6], material: steel }
+  - { shape: cylinder, axis: y, from: [2, 9, 2], to: [43, 10.6, 43], material: steel_blue } # the padded rim
+  - { shape: cylinder, axis: y, from: [6, 9.4, 6], to: [39, 10.9, 39], material: black_plastic } # the cloth to jump on
+  - { shape: cylinder, axis: y, from: [3.6, 27, 3.6], to: [41.4, 27.8, 41.4], material: wire_mesh } # the net
+  - { shape: box, from: [12, 11, 3.4], to: [33, 27, 3.8], material: wire_mesh }
+  - { shape: box, from: [12, 11, 41.2], to: [33, 27, 41.6], material: wire_mesh }
+  - { shape: box, from: [3.4, 11, 12], to: [3.8, 27, 33], material: wire_mesh }
+  - { shape: box, from: [41.2, 11, 12], to: [41.6, 27, 33], material: wire_mesh }

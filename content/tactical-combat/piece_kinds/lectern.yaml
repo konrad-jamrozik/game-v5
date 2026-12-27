@@ -1,0 +1,19 @@
+id: lectern
+type: PieceKind
+name: Lectern
+stands_on: tiles
+sight: open
+shelters: true
+parts: # whoever speaks at it stands to its north and looks to the south
+  - { shape: box, from: [2.4, 0, 3.4], to: [12.6, 1.2, 12.6], material: dark_wood } # the foot
+  - { shape: box, from: [4, 1.2, 5], to: [11, 14, 11], material: dark_wood } # the body
+  - { shape: box, from: [2.6, 14, 3.6], to: [12.4, 15.4, 12.4], material: dark_wood }
+  - { shape: box, from: [2.2, 15.4, 8], to: [12.8, 18, 12.8], material: dark_wood } # the desk, which slopes toward the speaker
+  - { shape: box, from: [2.2, 15.4, 5], to: [12.8, 16.8, 8], material: dark_wood }
+  - { shape: box, from: [3.4, 16.8, 5.2], to: [11.6, 17.4, 8], material: linen } # the papers on it
+  - { shape: box, from: [5.4, 5.6, 11], to: [9.6, 9.8, 11.7], material: gilt } # the emblem on its front
+  - { shape: box, from: [7.2, 18, 11.6], to: [7.8, 23, 12.2], material: black_plastic } # the microphone
+  - { shape: ellipsoid, from: [6.6, 22.4, 10.8], to: [8.4, 24.4, 12.6], material: black_plastic }
+variants:
+  - { id: oak, name: Oak, materials: { dark_wood: light_wood } }
+  - { id: black, name: Black, materials: { dark_wood: black_lacquer } }

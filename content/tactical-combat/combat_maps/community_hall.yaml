@@ -1,0 +1,192 @@
+id: community_hall
+type: CombatMap
+name: 'Community hall'
+width: 32
+height: 24
+edge_pieces:
+  A: { kind: high_wall }
+  B: { kind: high_wall_with_banner }
+  C: { kind: wall }
+  D: { kind: wall_with_large_window }
+  E: { kind: door }
+  F: { kind: stage_step }
+  G: { kind: high_wall_with_windows }
+  H: { kind: high_door }
+  I: { kind: glass_door }
+  J: { kind: wall_with_notices }
+north_edges:
+  - '................................'
+  - '................................'
+  - '..........ABBAABAABBA...........'
+  - '................................'
+  - '.....................CDCCEC.....'
+  - '................................'
+  - '..........FFFFFFFFFFF...........'
+  - '................................'
+  - '.....................CCCCEC.....'
+  - '................................'
+  - '................................'
+  - '................................'
+  - '................................'
+  - '................................'
+  - '..........AGAGAHAGAGACDCCDC.....'
+  - '................................'
+  - '................................'
+  - '..........CDCDIIIDCDC...........'
+  - '................................'
+  - '................................'
+  - '................................'
+  - '................................'
+  - '................................'
+  - '................................'
+  - '................................'
+west_edges:
+  - '.................................'
+  - '.................................'
+  - '..........A..........A...........'
+  - '..........H..........A...........'
+  - '..........A..........A.....C.....'
+  - '..........A..........A.....D.....'
+  - '..........A..........A.....D.....'
+  - '..........G..........H.....C.....'
+  - '..........A..........A.....C.....'
+  - '..........B..........G.....D.....'
+  - '..........G..........G.....C.....'
+  - '..........A..........H.....E.....'
+  - '..........H..........G.....D.....'
+  - '..........A..........A.....C.....'
+  - '..........C..........J...........'
+  - '..........E..........J...........'
+  - '..........C..........J...........'
+  - '.................................'
+  - '.................................'
+  - '.................................'
+  - '.................................'
+  - '.................................'
+  - '.................................'
+  - '.................................'
+starting_areas:
+  - '................................'
+  - '................................'
+  - '................................'
+  - '................................'
+  - '................................'
+  - '............EEE.EEE.............'
+  - '................................'
+  - '...............E................'
+  - '...............E................'
+  - '...............E................'
+  - '...............E................'
+  - '...............E................'
+  - '................................'
+  - '................................'
+  - '................................'
+  - '................................'
+  - '................................'
+  - '..........................AAAAAA'
+  - '...........................AAAAA'
+  - '.............................AAA'
+  - '.............................AAA'
+  - '..........................AAAAAA'
+  - '..........................AAAAAA'
+  - '..........................AAAAAA'
+objects:
+  - { kind: sedan, x: 0, y: 5, turns: 2, variant: mustard }
+  - { kind: hatchback, x: 0, y: 11, turns: 2, variant: navy }
+  - { kind: sedan, x: 0, y: 14, turns: 2, variant: white }
+  - { kind: dining_table, x: 23, y: 10 }
+  - { kind: lectern, x: 15, y: 4 }
+  - { kind: loudspeaker, x: 11, y: 5 }
+  - { kind: loudspeaker, x: 19, y: 5 }
+  - { kind: altar, x: 14, y: 2 }
+  - { kind: piano, x: 11, y: 2 }
+  - { kind: leaflet_table, x: 18, y: 2 }
+  - { kind: seat_row, x: 12, y: 7, turns: 2, variant: purple }
+  - { kind: seat_row, x: 16, y: 7, turns: 2, variant: purple }
+  - { kind: seat_row, x: 12, y: 9, turns: 2, variant: purple }
+  - { kind: seat_row, x: 16, y: 9, turns: 2, variant: purple }
+  - { kind: seat_row, x: 12, y: 11, turns: 2, variant: purple }
+  - { kind: seat_row, x: 16, y: 11, turns: 2, variant: purple }
+  - { kind: leaflet_table, x: 11, y: 13, turns: 2 }
+  - { kind: leaflet_table, x: 11, y: 14 }
+  - { kind: leaflet_table, x: 17, y: 14 }
+  - { kind: porch_post, x: 13, y: 18, variant: white }
+  - { kind: porch_post, x: 17, y: 18, variant: white }
+  - { kind: flagpole, x: 11, y: 18, variant: purple }
+  - { kind: flagpole, x: 19, y: 18, variant: purple }
+  - { kind: notice_board, x: 21, y: 17 }
+  - { kind: leaflet_table, x: 9, y: 17 }
+  - { kind: bike_rack, x: 23, y: 17 }
+  - { kind: van, x: 8, y: 19 }
+  - { kind: lamp_post, x: 1, y: 18 }
+  - { kind: lamp_post, x: 26, y: 18 }
+  - { kind: dumpster, x: 21, y: 3, turns: 2 }
+  - { kind: gas_cylinders, x: 23, y: 3, turns: 2 }
+  - { kind: garden_shed, x: 28, y: 1 }
+  - { kind: flower_bed, x: 21, y: 14 }
+  - { kind: flower_bed, x: 23, y: 14, variant: golden }
+  - { kind: bench, x: 29, y: 9, turns: 3 }
+  - { kind: swing_set, x: 29, y: 5 }
+  - { kind: oak_tree, x: 30, y: 11 }
+  - { kind: tree, x: 24, y: 16 }
+  - { kind: hedge, x: 31, y: 14 }
+  - { kind: hedge, x: 29, y: 14 }
+  - { kind: hedge, x: 30, y: 14 }
+  - { kind: tree, x: 30, y: 16 }
+  - { kind: tree, x: 8, y: 1 }
+  - { kind: hatchback, x: 24, y: 19, turns: 2, variant: navy }
+  - { kind: potted_plant, x: 10, y: 14, turns: 3 }
+  - { kind: potted_plant, x: 20, y: 14, turns: 1 }
+  - { kind: clothes_rack, x: 20, y: 15, turns: 1 }
+  - { kind: fridge, x: 21, y: 4 }
+  - { kind: kitchen_counter, x: 22, y: 4 }
+  - { kind: stove, x: 24, y: 4 }
+  - { kind: kitchen_counter, x: 21, y: 5, turns: 3 }
+  - { kind: bookshelf, x: 21, y: 8 }
+  - { kind: whiteboard, x: 23, y: 8 }
+  - { kind: sofa, x: 21, y: 13, turns: 2, variant: red }
+  - { kind: tv_cabinet, x: 26, y: 8, turns: 1 }
+  - { kind: potted_plant, x: 26, y: 13, turns: 1 }
+  - { kind: bush, x: 30, y: 10, turns: 2 }
+  - { kind: small_tree, x: 28, y: 5, turns: 1 }
+  - { kind: bush, x: 30, y: 8 }
+ground_materials:
+  A: grass
+  B: paving
+  C: gravel
+  D: dark_floorboards
+  E: asphalt
+  F: asphalt_line_we
+  G: floor_tiles
+  H: floorboards
+  I: green_carpet
+ground:
+  - 'AAAAAAAABBCCCCCCCCCCCCCCCCCAAAAA'
+  - 'AAAAAAAABBCCCCCCCCCCCCCCCCCAAAAA'
+  - 'AAAAAAAABBDDDDDDDDDDDCCCCCCAAAAA'
+  - 'EEEEEEEEBBDDDDDDDDDDDCCCCCCAAAAA'
+  - 'FFFFFEEEBBDDDDDDDDDDDGGGGGGAAAAA'
+  - 'EEEEEEEEBBDDDDDDDDDDDGGGGGGAAAAA'
+  - 'EEEEEEEEBBHHHHHHHHHHHGGGGGGAAAAA'
+  - 'FFFFFEEEBBHHHHHHHHHHHGGGGGGAAAAA'
+  - 'EEEEEEEEBBHHHHHHHHHHHIIIIIIBBAAA'
+  - 'EEEEEEEEBBHHHHHHHHHHHIIIIIIBBAAA'
+  - 'FFFFFEEEBBHHHHHHHHHHHIIIIIIBBAAA'
+  - 'EEEEEEEEBBHHHHHHHHHHHIIIIIIBBAAA'
+  - 'EEEEEEEEBBHHHHHHHHHHHIIIIIIBBAAA'
+  - 'FFFFFEEEBBHHHHHHHHHHHIIIIIIBBAAA'
+  - 'EEEEEEEEBBGGGGGGGGGGGAAAAAABBAAA'
+  - 'EEEEEEEEBBGGGGGGGGGGGAAAAAABBAAA'
+  - 'FFFFFEEEBBGGGGGGGGGGGAAAAAABBAAA'
+  - 'BBBEEEEEBBBBBBBBBBBBBBBBBBBBBBBB'
+  - 'BBBEEEEEBBBBBBBBBBBBBBBBBBBBBBBB'
+  - 'EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE'
+  - 'EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE'
+  - 'EFFEEFFEEFFEEFFEEFFEEFFEEFFEEFFE'
+  - 'EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE'
+  - 'EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE'
+roofs:
+  - { shape: gable, x: 10, y: 2, width: 11, depth: 12, material: roof_slate }
+  - { shape: flat, x: 10, y: 14, width: 11, depth: 3, material: roof_gravel }
+  - { shape: flat, x: 21, y: 4, width: 6, depth: 10, material: roof_gravel }
+  - { shape: flat, x: 13, y: 17, width: 5, depth: 2, material: roof_corrugated }

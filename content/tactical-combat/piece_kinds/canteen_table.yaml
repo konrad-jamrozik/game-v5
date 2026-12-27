@@ -1,0 +1,29 @@
+id: canteen_table
+type: PieceKind
+name: Canteen table
+stands_on: tiles
+size: [3, 2]
+sight: open
+shelters: false
+parts: # a long steel table with a bench fixed to each side, and trays on it
+  - { shape: box, from: [1, 10, 9], to: [44, 11.2, 21], material: steel } # the table
+  - { shape: box, from: [1, 5.4, 1.6], to: [44, 6.6, 6.4], material: steel } # the benches
+  - { shape: box, from: [1, 5.4, 23.6], to: [44, 6.6, 28.4], material: steel }
+  - { shape: box, from: [8, 0, 14], to: [9.6, 10, 16], material: dark_steel } # the feet
+  - { shape: box, from: [8, 0, 3], to: [9.6, 1.2, 27], material: dark_steel }
+  - { shape: box, from: [8, 1.2, 3.4], to: [9.6, 5.4, 4.8], material: dark_steel }
+  - { shape: box, from: [8, 1.2, 25.2], to: [9.6, 5.4, 26.6], material: dark_steel }
+  - { shape: box, from: [35, 0, 14], to: [36.6, 10, 16], material: dark_steel }
+  - { shape: box, from: [35, 0, 3], to: [36.6, 1.2, 27], material: dark_steel }
+  - { shape: box, from: [35, 1.2, 3.4], to: [36.6, 5.4, 4.8], material: dark_steel }
+  - { shape: box, from: [35, 1.2, 25.2], to: [36.6, 5.4, 26.6], material: dark_steel }
+  - { shape: box, from: [5, 11.2, 10], to: [11, 11.8, 14], material: orange_plastic } # the trays
+  - { shape: box, from: [6, 11.8, 10.8], to: [8.4, 12.6, 13], material: enamel }
+  - { shape: box, from: [20, 11.2, 10], to: [26, 11.8, 14], material: orange_plastic }
+  - { shape: box, from: [21, 11.8, 10.8], to: [23.4, 12.6, 13], material: enamel }
+  - { shape: box, from: [33, 11.2, 10], to: [39, 11.8, 14], material: orange_plastic }
+  - { shape: box, from: [34, 11.8, 10.8], to: [36.4, 12.6, 13], material: enamel }
+  - { shape: box, from: [9, 11.2, 16.4], to: [15, 11.8, 20.4], material: orange_plastic }
+  - { shape: box, from: [10, 11.8, 17.2], to: [12.4, 12.6, 19.4], material: enamel }
+  - { shape: box, from: [27, 11.2, 16.4], to: [33, 11.8, 20.4], material: orange_plastic }
+  - { shape: box, from: [28, 11.8, 17.2], to: [30.4, 12.6, 19.4], material: enamel }

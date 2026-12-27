@@ -1,0 +1,11 @@
+id: boom_barrier
+type: PieceKind
+name: Boom barrier
+stands_on: edge
+movement: open
+sight: open
+shelters: false
+parts: # the bar across a road at a gate, under which a person passes
+  - { shape: box, from: [-1, 13, -0.6], to: [16, 15, 0.6], material: enamel } # the bar, with its red stripes
+  - { shape: box, from: [1.4, 12.9, -0.7], to: [5, 15.1, 0.7], material: pillar_box_red }
+  - { shape: box, from: [10, 12.9, -0.7], to: [13.6, 15.1, 0.7], material: pillar_box_red }

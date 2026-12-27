@@ -1,0 +1,21 @@
+id: snowmobile
+type: PieceKind
+name: Snowmobile
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: true
+parts: # its nose points east
+  - { shape: box, from: [2, 0, 4], to: [18, 5, 11], material: black_steel } # the track
+  - { shape: box, from: [20, 0, 1], to: [30, 1, 3.6], material: black_plastic } # the skis
+  - { shape: box, from: [20, 0, 11.4], to: [30, 1, 14], material: black_plastic }
+  - { shape: box, from: [24, 1, 1.8], to: [25.4, 6, 3], material: chrome }
+  - { shape: box, from: [24, 1, 12], to: [25.4, 6, 13.2], material: chrome }
+  - { shape: box, from: [2, 5, 3.4], to: [28, 9, 11.6], material: car_paint_red } # the body
+  - { shape: box, from: [17, 9, 3], to: [29, 13, 12], taper: [0.7, 0.8], material: car_paint_red }
+  - { shape: box, from: [3, 9, 4.6], to: [17, 12, 10.4], material: black_plastic } # the seat
+  - { shape: box, from: [19, 13, 4], to: [21, 18, 11], material: shelter_glass } # the screen
+  - { shape: box, from: [16.6, 14, 1.6], to: [18, 15.4, 13.4], material: black_steel } # the handlebar
+  - { shape: box, from: [28, 7, 5], to: [29.4, 10, 10], material: head_lamp }
+variants:
+  - { id: white, name: White, materials: { car_paint_red: car_paint_white } }

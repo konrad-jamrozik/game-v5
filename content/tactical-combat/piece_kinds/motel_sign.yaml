@@ -1,0 +1,55 @@
+id: motel_sign
+type: PieceKind
+name: Motel sign
+stands_on: tiles
+size: [4, 1]
+sight: open
+shelters: false
+parts: # a tall sign on two posts, which says MOTEL to the south and to the north; near the ground only the posts stop a shot
+  - { shape: box, from: [5, 0, 4], to: [15, 2, 11], material: concrete } # the footings
+  - { shape: box, from: [45, 0, 4], to: [55, 2, 11], material: concrete }
+  - { shape: box, from: [8, 2, 6], to: [11, 72, 9], material: dark_steel } # the posts
+  - { shape: box, from: [49, 2, 6], to: [52, 72, 9], material: dark_steel }
+  - { shape: box, from: [1, 48, 6.2], to: [59, 68, 8.8], material: prussian_blue } # the board, 3 metres up
+  - { shape: box, from: [0, 67, 5.8], to: [60, 69, 9.2], material: chrome } # its frame
+  - { shape: box, from: [0, 47, 5.8], to: [60, 49, 9.2], material: chrome }
+  - { shape: box, from: [14, 38, 6.4], to: [46, 45, 8.6], material: lamp_glow } # a lit panel under it
+  - { shape: box, from: [13, 37.4, 6.6], to: [47, 45.6, 8.4], material: chrome }
+  - { shape: ellipsoid, from: [22, 70, 4.5], to: [38, 80, 10.5], material: gilt } # a golden sun on its top
+  - { shape: box, from: [5.5, 52, 8.6], to: [7.5, 64, 9.5], material: enamel } # the letter M on both sides
+  - { shape: box, from: [52.5, 52, 5.5], to: [54.5, 64, 6.4], material: enamel }
+  - { shape: box, from: [11.5, 52, 8.6], to: [13.5, 64, 9.5], material: enamel }
+  - { shape: box, from: [46.5, 52, 5.5], to: [48.5, 64, 6.4], material: enamel }
+  - { shape: box, from: [7.5, 59, 8.6], to: [8.9, 63, 9.5], material: enamel }
+  - { shape: box, from: [51.1, 59, 5.5], to: [52.5, 63, 6.4], material: enamel }
+  - { shape: box, from: [10.1, 59, 8.6], to: [11.5, 63, 9.5], material: enamel }
+  - { shape: box, from: [48.5, 59, 5.5], to: [49.9, 63, 6.4], material: enamel }
+  - { shape: box, from: [8.7, 56, 8.6], to: [10.3, 61, 9.5], material: enamel }
+  - { shape: box, from: [49.7, 56, 5.5], to: [51.3, 61, 6.4], material: enamel }
+  - { shape: box, from: [17.2, 52, 8.6], to: [19.2, 64, 9.5], material: enamel } # the letter O on both sides
+  - { shape: box, from: [40.8, 52, 5.5], to: [42.8, 64, 6.4], material: enamel }
+  - { shape: box, from: [22.2, 52, 8.6], to: [24.2, 64, 9.5], material: enamel }
+  - { shape: box, from: [35.8, 52, 5.5], to: [37.8, 64, 6.4], material: enamel }
+  - { shape: box, from: [19.2, 52, 8.6], to: [22.2, 54, 9.5], material: enamel }
+  - { shape: box, from: [37.8, 52, 5.5], to: [40.8, 54, 6.4], material: enamel }
+  - { shape: box, from: [19.2, 62, 8.6], to: [22.2, 64, 9.5], material: enamel }
+  - { shape: box, from: [37.8, 62, 5.5], to: [40.8, 64, 6.4], material: enamel }
+  - { shape: box, from: [30.4, 52, 8.6], to: [32.4, 62, 9.5], material: enamel } # the letter T on both sides
+  - { shape: box, from: [27.6, 52, 5.5], to: [29.6, 62, 6.4], material: enamel }
+  - { shape: box, from: [27.9, 62, 8.6], to: [34.9, 64, 9.5], material: enamel }
+  - { shape: box, from: [25.1, 62, 5.5], to: [32.1, 64, 6.4], material: enamel }
+  - { shape: box, from: [38.6, 52, 8.6], to: [40.6, 64, 9.5], material: enamel } # the letter E on both sides
+  - { shape: box, from: [19.4, 52, 5.5], to: [21.4, 64, 6.4], material: enamel }
+  - { shape: box, from: [40.6, 52, 8.6], to: [44.6, 54, 9.5], material: enamel }
+  - { shape: box, from: [15.4, 52, 5.5], to: [19.4, 54, 6.4], material: enamel }
+  - { shape: box, from: [40.6, 57, 8.6], to: [43.6, 59, 9.5], material: enamel }
+  - { shape: box, from: [16.4, 57, 5.5], to: [19.4, 59, 6.4], material: enamel }
+  - { shape: box, from: [40.6, 62, 8.6], to: [44.6, 64, 9.5], material: enamel }
+  - { shape: box, from: [15.4, 62, 5.5], to: [19.4, 64, 6.4], material: enamel }
+  - { shape: box, from: [48.3, 52, 8.6], to: [50.3, 64, 9.5], material: enamel } # the letter L on both sides
+  - { shape: box, from: [9.7, 52, 5.5], to: [11.7, 64, 6.4], material: enamel }
+  - { shape: box, from: [50.3, 52, 8.6], to: [54.3, 54, 9.5], material: enamel }
+  - { shape: box, from: [5.7, 52, 5.5], to: [9.7, 54, 6.4], material: enamel }
+variants:
+  - { id: red, name: Red, materials: { prussian_blue: pillar_box_red } }
+  - { id: green, name: Green, materials: { prussian_blue: bottle_green } }

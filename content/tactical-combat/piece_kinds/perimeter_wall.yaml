@@ -1,0 +1,13 @@
+id: perimeter_wall
+type: PieceKind
+name: Perimeter wall
+stands_on: edge
+movement: blocked
+sight: blocked
+shelters: true
+parts: # a wall of concrete, 3 metres high, with rolls of razor wire on its top
+  - { shape: box, from: [-1, 0, -1], to: [16, 3, 1], material: concrete }
+  - { shape: box, from: [-1, 3, -0.8], to: [16, 46, 0.8], material: concrete } # the wall
+  - { shape: box, from: [-1, 45, -1], to: [16, 47, 1], material: cap_stone }
+  - { shape: box, from: [7, 47, -0.4], to: [8, 57, 0.4], material: dark_steel } # the wire on its posts
+  - { shape: box, from: [-1, 48, -1], to: [16, 56, 1], material: wire_mesh }

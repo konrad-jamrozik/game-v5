@@ -1,0 +1,46 @@
+id: bar_shelf
+type: PieceKind
+name: Bar shelf
+stands_on: tiles
+size: [2, 1]
+sight: blocked
+shelters: true
+parts: # the shelves of bottles behind a bar, whose back stands along its north side
+  - { shape: box, from: [0.6, 0, 1], to: [29.4, 12, 8.4], material: dark_wood } # the cabinet
+  - { shape: box, from: [1.4, 1.4, 8.2], to: [9.8, 11, 9], material: dark_wood }
+  - { shape: box, from: [10.8, 1.4, 8.2], to: [19.2, 11, 9], material: dark_wood }
+  - { shape: box, from: [20.2, 1.4, 8.2], to: [28.6, 11, 9], material: dark_wood }
+  - { shape: box, from: [0.4, 12, 0.8], to: [29.6, 13, 9.4], material: marble }
+  - { shape: box, from: [0.6, 13, 0.8], to: [29.4, 34, 2], material: chrome } # the mirror
+  - { shape: box, from: [0.4, 13, 0.8], to: [1.6, 35, 7], material: dark_wood } # the shelves
+  - { shape: box, from: [28.4, 13, 0.8], to: [29.6, 35, 7], material: dark_wood }
+  - { shape: box, from: [0.4, 34, 0.8], to: [29.6, 35.4, 7.6], material: dark_wood }
+  - { shape: cylinder, axis: y, from: [2.6, 13, 3.4], to: [4.3, 17.1, 5.1], material: cloth_red }
+  - { shape: cylinder, axis: y, from: [5.5, 13, 3.4], to: [7.2, 17.8, 5.1], material: shelter_glass }
+  - { shape: cylinder, axis: y, from: [8.4, 13, 3.4], to: [10.1, 16.4, 5.1], material: bottle_green }
+  - { shape: cylinder, axis: y, from: [11.3, 13, 3.4], to: [13, 17.1, 5.1], material: dates }
+  - { shape: cylinder, axis: y, from: [14.2, 13, 3.4], to: [15.9, 17.8, 5.1], material: gilt }
+  - { shape: cylinder, axis: y, from: [17.1, 13, 3.4], to: [18.8, 16.4, 5.1], material: bottle_green }
+  - { shape: cylinder, axis: y, from: [20, 13, 3.4], to: [21.7, 17.1, 5.1], material: pillar_box_red }
+  - { shape: cylinder, axis: y, from: [22.9, 13, 3.4], to: [24.6, 17.8, 5.1], material: bottle_green }
+  - { shape: cylinder, axis: y, from: [25.8, 13, 3.4], to: [27.5, 16.4, 5.1], material: awning_green }
+  - { shape: box, from: [1.6, 19.6, 2], to: [28.4, 20.4, 6.6], material: shelter_glass }
+  - { shape: cylinder, axis: y, from: [2.6, 20.4, 2.8], to: [4.3, 25.48, 4.5], material: bottle_green }
+  - { shape: cylinder, axis: y, from: [5.5, 20.4, 2.8], to: [7.2, 24.08, 4.5], material: awning_green }
+  - { shape: cylinder, axis: y, from: [8.4, 20.4, 2.8], to: [10.1, 24.78, 4.5], material: orange_plastic }
+  - { shape: cylinder, axis: y, from: [11.3, 20.4, 2.8], to: [13, 25.48, 4.5], material: cloth_red }
+  - { shape: cylinder, axis: y, from: [14.2, 20.4, 2.8], to: [15.9, 24.08, 4.5], material: shelter_glass }
+  - { shape: cylinder, axis: y, from: [17.1, 20.4, 2.8], to: [18.8, 24.78, 4.5], material: bottle_green }
+  - { shape: cylinder, axis: y, from: [20, 20.4, 2.8], to: [21.7, 25.48, 4.5], material: dates }
+  - { shape: cylinder, axis: y, from: [22.9, 20.4, 2.8], to: [24.6, 24.08, 4.5], material: gilt }
+  - { shape: cylinder, axis: y, from: [25.8, 20.4, 2.8], to: [27.5, 24.78, 4.5], material: bottle_green }
+  - { shape: box, from: [1.6, 26.4, 2], to: [28.4, 27.2, 6.6], material: shelter_glass }
+  - { shape: cylinder, axis: y, from: [2.6, 27.2, 2.8], to: [4.3, 30.74, 4.5], material: gilt }
+  - { shape: cylinder, axis: y, from: [5.5, 27.2, 2.8], to: [7.2, 31.44, 4.5], material: bottle_green }
+  - { shape: cylinder, axis: y, from: [8.4, 27.2, 2.8], to: [10.1, 32.14, 4.5], material: pillar_box_red }
+  - { shape: cylinder, axis: y, from: [11.3, 27.2, 2.8], to: [13, 30.74, 4.5], material: bottle_green }
+  - { shape: cylinder, axis: y, from: [14.2, 27.2, 2.8], to: [15.9, 31.44, 4.5], material: awning_green }
+  - { shape: cylinder, axis: y, from: [17.1, 27.2, 2.8], to: [18.8, 32.14, 4.5], material: orange_plastic }
+  - { shape: cylinder, axis: y, from: [20, 27.2, 2.8], to: [21.7, 30.74, 4.5], material: cloth_red }
+  - { shape: cylinder, axis: y, from: [22.9, 27.2, 2.8], to: [24.6, 31.44, 4.5], material: shelter_glass }
+  - { shape: cylinder, axis: y, from: [25.8, 27.2, 2.8], to: [27.5, 32.14, 4.5], material: bottle_green }

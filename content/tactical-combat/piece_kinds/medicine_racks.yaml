@@ -1,0 +1,42 @@
+id: medicine_racks
+type: PieceKind
+name: Medicine racks
+stands_on: tiles
+size: [3, 1]
+sight: blocked
+shelters: true
+parts: # steel shelves full of boxes of medicine, open to both sides; the boxes in the lowest two rows stop a shot
+  - { shape: box, from: [1, 0, 1.5], to: [3, 34, 3], material: steel } # the posts
+  - { shape: box, from: [1, 0, 12], to: [3, 34, 13.5], material: steel }
+  - { shape: box, from: [21.5, 0, 1.5], to: [23.5, 34, 3], material: steel }
+  - { shape: box, from: [21.5, 0, 12], to: [23.5, 34, 13.5], material: steel }
+  - { shape: box, from: [42, 0, 1.5], to: [44, 34, 3], material: steel }
+  - { shape: box, from: [42, 0, 12], to: [44, 34, 13.5], material: steel }
+  - { shape: box, from: [1, 1, 1.5], to: [44, 1.8, 13.5], material: steel } # the shelves, and the boxes on each
+  - { shape: box, from: [3.4, 1.8, 2.6], to: [9, 6.8, 12.4], material: white_panel }
+  - { shape: box, from: [9.8, 1.8, 3.4], to: [15.4, 8.6, 11.8], material: car_paint_blue }
+  - { shape: box, from: [16.2, 1.8, 2.6], to: [21.8, 7.4, 11.2], material: white_panel }
+  - { shape: box, from: [23.8, 1.8, 3.4], to: [29.4, 8.4, 12.4], material: white_panel }
+  - { shape: box, from: [30.2, 1.8, 2.6], to: [35.8, 6.6, 11.8], material: car_paint_green }
+  - { shape: box, from: [36.6, 1.8, 3.4], to: [42.2, 8.2, 11.2], material: white_panel }
+  - { shape: box, from: [1, 10, 1.5], to: [44, 10.8, 13.5], material: steel }
+  - { shape: box, from: [3.4, 10.8, 2.6], to: [9, 17.4, 12.4], material: white_panel }
+  - { shape: box, from: [9.8, 10.8, 3.4], to: [15.4, 15.6, 11.8], material: white_panel }
+  - { shape: box, from: [16.2, 10.8, 2.6], to: [21.8, 17.2, 11.2], material: car_paint_red }
+  - { shape: box, from: [23.8, 10.8, 3.4], to: [29.4, 15.8, 12.4], material: white_panel }
+  - { shape: box, from: [30.2, 10.8, 2.6], to: [35.8, 17.6, 11.8], material: white_panel }
+  - { shape: box, from: [36.6, 10.8, 3.4], to: [42.2, 16.4, 11.2], material: car_paint_blue }
+  - { shape: box, from: [1, 18.5, 1.5], to: [44, 19.3, 13.5], material: steel }
+  - { shape: box, from: [3.4, 19.3, 2.6], to: [9, 25.7, 12.4], material: linen }
+  - { shape: box, from: [9.8, 19.3, 3.4], to: [15.4, 24.3, 11.8], material: car_paint_green }
+  - { shape: box, from: [16.2, 19.3, 2.6], to: [21.8, 26.1, 11.2], material: linen }
+  - { shape: box, from: [23.8, 19.3, 3.4], to: [29.4, 24.9, 12.4], material: white_plastic }
+  - { shape: box, from: [30.2, 19.3, 2.6], to: [35.8, 25.9, 11.8], material: linen }
+  - { shape: box, from: [36.6, 19.3, 3.4], to: [42.2, 24.1, 11.2], material: orange_plastic }
+  - { shape: box, from: [1, 27, 1.5], to: [44, 27.8, 13.5], material: steel }
+  - { shape: box, from: [3.4, 27.8, 2.6], to: [9, 33.4, 12.4], material: cardboard }
+  - { shape: box, from: [9.8, 27.8, 3.4], to: [15.4, 34.4, 11.8], material: linen }
+  - { shape: box, from: [16.2, 27.8, 2.6], to: [21.8, 32.6, 11.2], material: cardboard }
+  - { shape: box, from: [23.8, 27.8, 3.4], to: [29.4, 34.2, 12.4], material: cardboard }
+  - { shape: box, from: [30.2, 27.8, 2.6], to: [35.8, 32.8, 11.8], material: linen }
+  - { shape: box, from: [36.6, 27.8, 3.4], to: [42.2, 34.6, 11.2], material: cardboard }

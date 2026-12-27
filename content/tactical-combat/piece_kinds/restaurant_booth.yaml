@@ -1,0 +1,27 @@
+id: restaurant_booth
+type: PieceKind
+name: Restaurant booth
+stands_on: tiles
+size: [3, 2]
+sight: open
+shelters: true
+parts: # a table between two benches with high backs, which stand along its west and its east side
+  - { shape: box, from: [1, 0, 1.4], to: [13, 6, 28.6], material: dark_wood } # the benches
+  - { shape: box, from: [3.4, 6, 1.6], to: [13, 8.4, 28.4], material: sofa_red }
+  - { shape: box, from: [1, 6, 1.4], to: [4, 19, 28.6], material: sofa_red }
+  - { shape: box, from: [0.8, 19, 1.2], to: [4.2, 20, 28.8], material: dark_wood }
+  - { shape: box, from: [32, 0, 1.4], to: [44, 6, 28.6], material: dark_wood }
+  - { shape: box, from: [32, 6, 1.6], to: [41.6, 8.4, 28.4], material: sofa_red }
+  - { shape: box, from: [40, 6, 1.4], to: [43, 19, 28.6], material: sofa_red }
+  - { shape: box, from: [39.8, 19, 1.2], to: [43.2, 20, 28.8], material: dark_wood }
+  - { shape: box, from: [21, 0, 10], to: [24, 10.4, 20], material: dark_steel } # the table, 11 Voxels up
+  - { shape: box, from: [13.4, 10.4, 3], to: [31.6, 11.6, 27], material: light_wood }
+  - { shape: cylinder, axis: y, from: [15, 11.6, 7], to: [18, 12, 10], material: enamel }
+  - { shape: cylinder, axis: y, from: [15, 11.6, 19], to: [18, 12, 22], material: enamel }
+  - { shape: cylinder, axis: y, from: [27, 11.6, 7], to: [30, 12, 10], material: enamel }
+  - { shape: cylinder, axis: y, from: [27, 11.6, 19], to: [30, 12, 22], material: enamel }
+  - { shape: cylinder, axis: y, from: [21.4, 11.6, 13], to: [23, 15, 14.6], material: pillar_box_red }
+  - { shape: cylinder, axis: y, from: [21.4, 11.6, 15.6], to: [23, 15, 17.2], material: safety_yellow }
+variants:
+  - { id: green, name: Green, materials: { sofa_red: cloth_green } }
+  - { id: blue, name: Blue, materials: { sofa_red: sofa_blue } }

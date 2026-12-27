@@ -1,0 +1,27 @@
+id: bioreactor
+type: PieceKind
+name: Bioreactor
+stands_on: tiles
+size: [2, 2]
+sight: blocked
+shelters: true
+parts: # a vessel of steel with a window, pipes, and a panel
+  - { shape: box, from: [4, 0, 4], to: [6, 8, 6], material: steel } # the legs
+  - { shape: box, from: [24, 0, 4], to: [26, 8, 6], material: steel }
+  - { shape: box, from: [4, 0, 24], to: [6, 8, 26], material: steel }
+  - { shape: box, from: [24, 0, 24], to: [26, 8, 26], material: steel }
+  - { shape: cylinder, axis: y, from: [3, 6, 3], to: [27, 30, 27], material: chrome } # the vessel
+  - { shape: ellipsoid, from: [3, 25, 3], to: [27, 35, 27], material: chrome }
+  - { shape: ellipsoid, from: [5, 2, 5], to: [25, 12, 25], material: chrome }
+  - { shape: cylinder, axis: y, from: [2.6, 10, 2.6], to: [27.4, 11, 27.4], material: steel } # its bands
+  - { shape: cylinder, axis: y, from: [2.6, 26, 2.6], to: [27.4, 27, 27.4], material: steel }
+  - { shape: cylinder, axis: w, from: [10, 13, 24], to: [20, 23, 27.6], material: signal_green } # the window
+  - { shape: cylinder, axis: w, from: [9, 12, 24], to: [21, 24, 27.2], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [13.6, 33, 13.6], to: [16.4, 36, 16.4], material: steel_blue } # the pipes
+  - { shape: box, from: [26, 4, 13], to: [29, 6, 17], material: steel_blue }
+  - { shape: box, from: [27.6, 4, 13.6], to: [29, 30, 15], material: steel_blue }
+  - { shape: box, from: [20, 28.6, 13.6], to: [29, 30, 15], material: steel_blue }
+  - { shape: box, from: [0.4, 8, 8], to: [3, 22, 20], material: white_panel } # the panel
+  - { shape: box, from: [0, 14, 10], to: [0.4, 20, 18], material: screen_glow }
+variants:
+  - { id: amber, name: Amber, materials: { signal_green: signal_amber } }

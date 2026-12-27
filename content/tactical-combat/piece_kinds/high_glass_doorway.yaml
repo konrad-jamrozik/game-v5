@@ -1,0 +1,31 @@
+id: high_glass_doorway
+type: PieceKind
+name: High wall with glass doorway
+stands_on: edge
+movement: open
+sight: open
+shelters: false
+parts: # what is left of a Glass door in a High wall once it is open
+  - { shape: box, from: [-1, 0, -0.8], to: [0.4, 29, 0.8], material: steel } # the frame
+  - { shape: box, from: [14.6, 0, -0.8], to: [16, 29, 0.8], material: steel }
+  - { shape: box, from: [-1, 29, -1], to: [16, 34, 1], material: bottle_green } # the fascia
+  - { shape: box, from: [-1, 34, -1], to: [16, 35, 1], material: cap_stone }
+  - { shape: box, from: [-1, 35, -1], to: [16, 41, 1], material: red_brick } # the High wall over it, with a window
+  - { shape: box, from: [-1, 41, -1], to: [3, 54, 1], material: red_brick }
+  - { shape: box, from: [12, 41, -1], to: [16, 54, 1], material: red_brick }
+  - { shape: box, from: [3, 41, -0.8], to: [12, 54, 0.8], material: window_glass }
+  - { shape: box, from: [-1, 54, -1], to: [16, 58, 1], material: red_brick }
+  - { shape: box, from: [-1, 58, -1], to: [16, 60, 1], material: cap_stone }
+variants:
+  - { id: tan_brick, name: Tan brick, materials: { red_brick: tan_brick, bottle_green: pillar_box_red } }
+  - { id: white_plaster, name: White plaster, materials: { red_brick: white_plaster, bottle_green: prussian_blue } }
+  - { id: cream_plaster, name: Cream plaster, materials: { red_brick: cream_plaster } }
+  - { id: corrugated, name: Corrugated steel, materials: { red_brick: corrugated_blue, bottle_green: dark_steel } }
+  - { id: sandstone, name: Sandstone, materials: { red_brick: sandstone } }
+  - { id: fieldstone, name: Fieldstone, materials: { red_brick: fieldstone, bottle_green: pillar_box_red } }
+  - { id: concrete, name: Concrete, materials: { red_brick: concrete, bottle_green: dark_steel } }
+  - {
+      id: green_corrugated,
+      name: Green corrugated steel,
+      materials: { red_brick: corrugated_green, bottle_green: dark_steel },
+    }

@@ -1,0 +1,39 @@
+id: circuit_breaker
+type: PieceKind
+name: Circuit breaker
+stands_on: tiles
+size: [2, 1]
+sight: open
+shelters: false
+parts: # three tall insulators on a steel frame, joined at their tops; near the ground only the frame and its box stop a shot
+  - { shape: box, from: [2, 0, 3], to: [4, 17, 4.6], material: dark_steel } # the frame
+  - { shape: box, from: [2, 0, 10.6], to: [4, 17, 12.2], material: dark_steel }
+  - { shape: box, from: [26, 0, 3], to: [28, 17, 4.6], material: dark_steel }
+  - { shape: box, from: [26, 0, 10.6], to: [28, 17, 12.2], material: dark_steel }
+  - { shape: box, from: [1, 0, 2], to: [5, 1, 13], material: concrete }
+  - { shape: box, from: [25, 0, 2], to: [29, 1, 13], material: concrete }
+  - { shape: box, from: [1.6, 16, 2.6], to: [28.4, 18, 12.6], material: dark_steel }
+  - { shape: box, from: [10, 4, 3.4], to: [20, 15, 11.4], material: steel } # the box of its drive
+  - { shape: box, from: [12, 7, 11.2], to: [18, 12, 11.9], material: safety_yellow }
+  - { shape: cylinder, axis: y, from: [3, 18, 5], to: [8.2, 21.2, 10.2], taper: [0.6, 0.6], material: porcelain } # the insulators
+  - { shape: cylinder, axis: y, from: [3, 21.6, 5], to: [8.2, 24.8, 10.2], taper: [0.6, 0.6], material: porcelain }
+  - { shape: cylinder, axis: y, from: [3, 25.2, 5], to: [8.2, 28.4, 10.2], taper: [0.6, 0.6], material: porcelain }
+  - { shape: cylinder, axis: y, from: [3, 28.8, 5], to: [8.2, 32, 10.2], taper: [0.6, 0.6], material: porcelain }
+  - { shape: cylinder, axis: y, from: [3, 32.4, 5], to: [8.2, 35.6, 10.2], taper: [0.6, 0.6], material: porcelain }
+  - { shape: cylinder, axis: y, from: [3, 36, 5], to: [8.2, 39.2, 10.2], taper: [0.6, 0.6], material: porcelain }
+  - { shape: cylinder, axis: y, from: [3.9, 39.6, 5.9], to: [7.3, 42, 9.3], material: chrome }
+  - { shape: cylinder, axis: y, from: [12.4, 18, 5], to: [17.6, 21.2, 10.2], taper: [0.6, 0.6], material: porcelain }
+  - { shape: cylinder, axis: y, from: [12.4, 21.6, 5], to: [17.6, 24.8, 10.2], taper: [0.6, 0.6], material: porcelain }
+  - { shape: cylinder, axis: y, from: [12.4, 25.2, 5], to: [17.6, 28.4, 10.2], taper: [0.6, 0.6], material: porcelain }
+  - { shape: cylinder, axis: y, from: [12.4, 28.8, 5], to: [17.6, 32, 10.2], taper: [0.6, 0.6], material: porcelain }
+  - { shape: cylinder, axis: y, from: [12.4, 32.4, 5], to: [17.6, 35.6, 10.2], taper: [0.6, 0.6], material: porcelain }
+  - { shape: cylinder, axis: y, from: [12.4, 36, 5], to: [17.6, 39.2, 10.2], taper: [0.6, 0.6], material: porcelain }
+  - { shape: cylinder, axis: y, from: [13.3, 39.6, 5.9], to: [16.7, 42, 9.3], material: chrome }
+  - { shape: cylinder, axis: y, from: [21.8, 18, 5], to: [27, 21.2, 10.2], taper: [0.6, 0.6], material: porcelain }
+  - { shape: cylinder, axis: y, from: [21.8, 21.6, 5], to: [27, 24.8, 10.2], taper: [0.6, 0.6], material: porcelain }
+  - { shape: cylinder, axis: y, from: [21.8, 25.2, 5], to: [27, 28.4, 10.2], taper: [0.6, 0.6], material: porcelain }
+  - { shape: cylinder, axis: y, from: [21.8, 28.8, 5], to: [27, 32, 10.2], taper: [0.6, 0.6], material: porcelain }
+  - { shape: cylinder, axis: y, from: [21.8, 32.4, 5], to: [27, 35.6, 10.2], taper: [0.6, 0.6], material: porcelain }
+  - { shape: cylinder, axis: y, from: [21.8, 36, 5], to: [27, 39.2, 10.2], taper: [0.6, 0.6], material: porcelain }
+  - { shape: cylinder, axis: y, from: [22.7, 39.6, 5.9], to: [26.1, 42, 9.3], material: chrome }
+  - { shape: box, from: [4, 41.6, 7], to: [28, 42.6, 8.2], material: chrome }

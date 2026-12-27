@@ -1,0 +1,41 @@
+id: battle_tank
+type: PieceKind
+name: Tank
+stands_on: tiles
+size: [6, 3]
+sight: blocked
+shelters: true
+parts: # its gun points east
+  - { shape: box, from: [8, 0, 2], to: [82, 13, 11], material: black_steel } # the tracks, and the wheels in them
+  - { shape: cylinder, axis: w, from: [2, 2.4, 2], to: [14, 13.4, 11], material: black_steel }
+  - { shape: cylinder, axis: w, from: [76, 2.4, 2], to: [88, 13.4, 11], material: black_steel }
+  - { shape: cylinder, axis: w, from: [11, 1.4, 1.6], to: [20, 10.4, 11.4], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [22.6, 1.4, 1.6], to: [31.6, 10.4, 11.4], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [34.2, 1.4, 1.6], to: [43.2, 10.4, 11.4], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [45.8, 1.4, 1.6], to: [54.8, 10.4, 11.4], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [57.4, 1.4, 1.6], to: [66.4, 10.4, 11.4], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [69, 1.4, 1.6], to: [78, 10.4, 11.4], material: dark_steel }
+  - { shape: box, from: [8, 0, 34], to: [82, 13, 43], material: black_steel }
+  - { shape: cylinder, axis: w, from: [2, 2.4, 34], to: [14, 13.4, 43], material: black_steel }
+  - { shape: cylinder, axis: w, from: [76, 2.4, 34], to: [88, 13.4, 43], material: black_steel }
+  - { shape: cylinder, axis: w, from: [11, 1.4, 33.6], to: [20, 10.4, 43.4], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [22.6, 1.4, 33.6], to: [31.6, 10.4, 43.4], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [34.2, 1.4, 33.6], to: [43.2, 10.4, 43.4], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [45.8, 1.4, 33.6], to: [54.8, 10.4, 43.4], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [57.4, 1.4, 33.6], to: [66.4, 10.4, 43.4], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [69, 1.4, 33.6], to: [78, 10.4, 43.4], material: dark_steel }
+  - { shape: box, from: [4, 7, 9], to: [84, 17, 36], material: military_green } # the hull
+  - { shape: box, from: [6, 13, 2], to: [82, 17, 43], material: military_green }
+  - { shape: box, from: [78, 7, 9], to: [89, 15, 36], taper: [0.3, 1], material: military_green }
+  - { shape: box, from: [20, 17, 8], to: [60, 28, 37], taper: [0.8, 0.8], material: military_green } # the turret
+  - { shape: box, from: [56, 19, 17], to: [66, 26, 28], material: military_green }
+  - { shape: cylinder, axis: l, from: [64, 21, 20.4], to: [112, 24.6, 24], material: dark_steel } # the gun
+  - { shape: cylinder, axis: l, from: [108, 20.4, 19.8], to: [114, 25.2, 24.6], material: dark_steel }
+  - { shape: cylinder, axis: y, from: [28, 28, 13], to: [38, 30.4, 23], material: dark_steel } # the hatch, and a machine gun
+  - { shape: box, from: [36, 30, 17], to: [52, 31.4, 18.4], material: black_steel }
+  - { shape: box, from: [8, 17, 6], to: [18, 22, 39], material: crate_olive } # boxes and a roll on its back
+  - { shape: cylinder, axis: w, from: [2, 14, 12], to: [7, 19, 33], material: tarpaulin }
+  - { shape: box, from: [22, 28, 30], to: [23, 58, 31], material: black_steel } # the aerial
+variants:
+  - { id: tan, name: Tan, materials: { military_green: military_tan } }
+  - { id: camouflage, name: Camouflage, materials: { military_green: camouflage } }

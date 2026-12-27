@@ -1,0 +1,43 @@
+id: tank_wagon
+type: PieceKind
+name: Tank wagon
+stands_on: tiles
+size: [9, 3]
+sight: blocked
+shelters: true
+parts: # a wagon with a tank for liquids, for a track that runs from west to east
+  - { shape: box, from: [8, 5, 6], to: [36, 9, 9], material: dark_steel }
+  - { shape: box, from: [8, 5, 36], to: [36, 9, 39], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [7, 0, 8], to: [19, 12, 11], material: black_steel }
+  - { shape: cylinder, axis: w, from: [7, 0, 34], to: [19, 12, 37], material: black_steel }
+  - { shape: box, from: [12, 5, 11], to: [14, 7, 34], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [25, 0, 8], to: [37, 12, 11], material: black_steel }
+  - { shape: cylinder, axis: w, from: [25, 0, 34], to: [37, 12, 37], material: black_steel }
+  - { shape: box, from: [30, 5, 11], to: [32, 7, 34], material: dark_steel }
+  - { shape: box, from: [99, 5, 6], to: [127, 9, 9], material: dark_steel }
+  - { shape: box, from: [99, 5, 36], to: [127, 9, 39], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [98, 0, 8], to: [110, 12, 11], material: black_steel }
+  - { shape: cylinder, axis: w, from: [98, 0, 34], to: [110, 12, 37], material: black_steel }
+  - { shape: box, from: [103, 5, 11], to: [105, 7, 34], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [116, 0, 8], to: [128, 12, 11], material: black_steel }
+  - { shape: cylinder, axis: w, from: [116, 0, 34], to: [128, 12, 37], material: black_steel }
+  - { shape: box, from: [121, 5, 11], to: [123, 7, 34], material: dark_steel }
+  - { shape: box, from: [2, 11, 8], to: [133, 14, 37], material: dark_steel } # the frame
+  - { shape: cylinder, axis: l, from: [7, 15, 5], to: [128, 50, 40], material: black_steel } # the tank
+  - { shape: ellipsoid, from: [3, 16, 6], to: [13, 49, 39], material: black_steel }
+  - { shape: ellipsoid, from: [122, 16, 6], to: [132, 49, 39], material: black_steel }
+  - { shape: cylinder, axis: l, from: [20, 14.6, 4.6], to: [22.4, 50.4, 40.4], material: steel } # its bands
+  - { shape: cylinder, axis: l, from: [65, 14.6, 4.6], to: [67.4, 50.4, 40.4], material: steel }
+  - { shape: cylinder, axis: l, from: [110, 14.6, 4.6], to: [112.4, 50.4, 40.4], material: steel }
+  - { shape: cylinder, axis: y, from: [61, 48, 16], to: [74, 54, 29], material: dark_steel } # the dome, and the walk around it
+  - { shape: box, from: [54, 50, 8], to: [81, 51, 37], material: steel }
+  - { shape: box, from: [54, 51, 7.4], to: [81, 57, 8.2], material: wire_mesh }
+  - { shape: box, from: [54, 51, 36.6], to: [81, 57, 37.4], material: wire_mesh }
+  - { shape: box, from: [66, 13, 2.6], to: [70, 51, 3.4], material: steel } # the ladder
+  - { shape: box, from: [92, 27, 4.4], to: [104, 37, 40.6], material: hazard_yellow } # a warning plate
+  - { shape: cylinder, axis: l, from: [-0.6, 9.6, 11], to: [3, 13, 14.4], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [-0.6, 9.6, 31], to: [3, 13, 34.4], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [132, 9.6, 11], to: [135.6, 13, 14.4], material: dark_steel }
+  - { shape: cylinder, axis: l, from: [132, 9.6, 31], to: [135.6, 13, 34.4], material: dark_steel }
+variants:
+  - { id: white, name: White, materials: { black_steel: car_paint_white } }

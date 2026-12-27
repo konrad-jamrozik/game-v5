@@ -1,0 +1,265 @@
+id: medical_depot
+type: CombatMap
+name: 'Medical depot'
+width: 40
+height: 32
+edge_pieces:
+  A: { kind: high_wall, variant: corrugated }
+  B: { kind: high_wall_with_windows, variant: corrugated }
+  C: { kind: high_door, variant: corrugated }
+  D: { kind: wall, variant: white_plaster }
+  E: { kind: steel_door, variant: white_plaster }
+  F: { kind: wall_with_window, variant: white_plaster }
+  G: { kind: door, variant: white_plaster }
+  H: { kind: security_gate }
+  I: { kind: high_roller_door, variant: corrugated }
+  J: { kind: wall_with_high_window, variant: white_plaster }
+  K: { kind: wall_with_large_window, variant: white_plaster }
+  L: { kind: security_fence }
+  M: { kind: boom_barrier }
+  N: { kind: glass_door }
+north_edges:
+  - '........................................'
+  - '........................................'
+  - '..ABABABABACABABABABADDDDEDDFDFDFD......'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '.....................DDEDDD.............'
+  - '...........................DGDDDGD......'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - 'HHABIIIBABIIIBABIIIBAGFDDFDDFGDDJD......'
+  - '........................................'
+  - '........................................'
+  - '.......................DGKDDKDKDKD......'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '...........................DDGDDDD......'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - 'LLLLLLLLMMMMMMLLLLHLLLLDKKDDKNNDKD......'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+west_edges:
+  - '.........................................'
+  - '.........................................'
+  - '..A..................A.....D......D......'
+  - '..B..................B.....D......F......'
+  - '..A..................C.....D......D......'
+  - '..B..................B.....D......G......'
+  - '..A..................A.....D......F......'
+  - '..B..................B.....D......D......'
+  - '..A..................A.....D...D..D......'
+  - '..B..................B.....D...D..J......'
+  - '..A..................C.....G...D..D......'
+  - '..B..................B.....D...D..J......'
+  - '..A..................A.....D...D..D......'
+  - '..................................H......'
+  - '..................................H......'
+  - '..................................H......'
+  - '.......................D...D......D......'
+  - '.......................K...G......K......'
+  - '.......................G...D......K......'
+  - '.......................K...D......D......'
+  - '.......................D...D......D......'
+  - '.......................D...D......K......'
+  - '.......................K...G......D......'
+  - '.......................D...D......D......'
+  - '.......................K...D......G......'
+  - '.......................D...D......D......'
+  - '.........................................'
+  - '.........................................'
+  - '.........................................'
+  - '.........................................'
+  - '.........................................'
+  - '.........................................'
+starting_areas:
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '.......EE...EE..........................'
+  - '.......EE...EE..........................'
+  - '......................EEE...............'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '.......EEE..............................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '........................................'
+  - '....................................AAAA'
+  - '....................................AAAA'
+  - '........................................'
+  - '........................................'
+  - '..............................AAAAAAAAAA'
+  - '..............................AAAAAAAAAA'
+  - '..............................AAAAAAAAAA'
+  - '..............................AAAAAAAAAA'
+  - '..............................AAAAAAAAAA'
+objects:
+  - { kind: dining_table, x: 30, y: 3 }
+  - { kind: dining_table, x: 30, y: 6 }
+  - { kind: steel_table, x: 23, y: 9 }
+  - { kind: steel_table, x: 23, y: 10, turns: 2 }
+  - { kind: reception_desk, x: 29, y: 22 }
+  - { kind: guard_booth, x: 15, y: 24 }
+  - { kind: medicine_racks, x: 4, y: 4 }
+  - { kind: medicine_racks, x: 7, y: 4 }
+  - { kind: medicine_racks, x: 12, y: 4 }
+  - { kind: medicine_racks, x: 15, y: 4 }
+  - { kind: medicine_racks, x: 4, y: 7 }
+  - { kind: medicine_racks, x: 7, y: 7 }
+  - { kind: medicine_racks, x: 12, y: 7 }
+  - { kind: medicine_racks, x: 15, y: 7 }
+  - { kind: crate_shelving, x: 3, y: 2 }
+  - { kind: crate_shelving, x: 6, y: 2 }
+  - { kind: crate_shelving, x: 13, y: 2 }
+  - { kind: crate_shelving, x: 16, y: 2 }
+  - { kind: medicine_pallet, x: 2, y: 9 }
+  - { kind: medicine_pallet, x: 2, y: 10, variant: blue }
+  - { kind: medicine_pallet, x: 6, y: 10 }
+  - { kind: medicine_pallet, x: 9, y: 10, variant: blue }
+  - { kind: medicine_pallet, x: 14, y: 11 }
+  - { kind: medicine_pallet, x: 15, y: 10 }
+  - { kind: trolley, x: 9, y: 9 }
+  - { kind: forklift, x: 16, y: 9, turns: 2 }
+  - { kind: medicine_pallet, x: 20, y: 7, variant: blue }
+  - { kind: medicine_pallet, x: 20, y: 6 }
+  - { kind: lorry, x: 4, y: 14, turns: 1, variant: coal }
+  - { kind: lorry, x: 10, y: 14, turns: 1 }
+  - { kind: medicine_pallet, x: 8, y: 14 }
+  - { kind: medicine_pallet, x: 15, y: 14, variant: blue }
+  - { kind: pallets, x: 19, y: 14 }
+  - { kind: medicine_pallet, x: 18, y: 15 }
+  - { kind: container, x: 15, y: 18, variant: blue }
+  - { kind: van, x: 17, y: 22, turns: 2 }
+  - { kind: dumpster, x: 21, y: 14, turns: 1 }
+  - { kind: floodlight_tower, x: 0, y: 24 }
+  - { kind: floodlight_tower, x: 21, y: 24 }
+  - { kind: crate_stack, x: 0, y: 15 }
+  - { kind: crate_stack, x: 0, y: 16 }
+  - { kind: pallets, x: 1, y: 15 }
+  - { kind: barrels, x: 2, y: 24 }
+  - { kind: barrels, x: 3, y: 24 }
+  - { kind: generator, x: 8, y: 0 }
+  - { kind: gas_cylinders, x: 14, y: 1, turns: 2 }
+  - { kind: dumpster, x: 23, y: 1, turns: 2 }
+  - { kind: utility_cabinet, x: 28, y: 15 }
+  - { kind: bin, x: 30, y: 13 }
+  - { kind: bike_rack, x: 24, y: 13 }
+  - { kind: pickup, x: 35, y: 6, turns: 3, variant: navy }
+  - { kind: hatchback, x: 38, y: 16, turns: 1, variant: silver }
+  - { kind: sedan, x: 22, y: 27, variant: green }
+  - { kind: bus_shelter, x: 4, y: 26, turns: 2 }
+  - { kind: street_planter_tree, x: 34, y: 4 }
+  - { kind: street_planter_tree, x: 34, y: 20 }
+  - { kind: lamp_post, x: 34, y: 11 }
+  - { kind: lamp_post, x: 25, y: 26 }
+  - { kind: hydrant, x: 34, y: 22 }
+  - { kind: fridge, x: 21, y: 2 }
+  - { kind: fridge, x: 22, y: 2 }
+  - { kind: fridge, x: 23, y: 2 }
+  - { kind: fridge, x: 24, y: 2 }
+  - { kind: medicine_pallet, x: 26, y: 2, turns: 1, variant: blue }
+  - { kind: medicine_pallet, x: 26, y: 3, turns: 1, variant: blue }
+  - { kind: shelf, x: 21, y: 7 }
+  - { kind: shelf, x: 25, y: 7 }
+  - { kind: shelf, x: 26, y: 7 }
+  - { kind: crate_stack, x: 26, y: 12, turns: 2 }
+  - { kind: medicine_pallet, x: 26, y: 8, turns: 1 }
+  - { kind: trolley, x: 21, y: 8, turns: 3 }
+  - { kind: kitchen_counter, x: 27, y: 2 }
+  - { kind: fridge, x: 29, y: 2 }
+  - { kind: vending_machine, x: 33, y: 2, turns: 1 }
+  - { kind: sofa, x: 27, y: 4, turns: 3 }
+  - { kind: potted_plant, x: 33, y: 7, turns: 2 }
+  - { kind: bench, x: 29, y: 8 }
+  - { kind: lockers, x: 27, y: 8, turns: 3 }
+  - { kind: lockers, x: 27, y: 11, turns: 3 }
+  - { kind: shower, x: 31, y: 12, turns: 2 }
+  - { kind: toilet, x: 33, y: 12, turns: 2 }
+  - { kind: washbasin, x: 32, y: 12, turns: 2 }
+  - { kind: desk, x: 25, y: 17, turns: 3 }
+  - { kind: desk, x: 24, y: 17, turns: 1 }
+  - { kind: desk, x: 25, y: 20, turns: 3 }
+  - { kind: desk, x: 24, y: 20, turns: 1 }
+  - { kind: desk, x: 25, y: 23, turns: 3 }
+  - { kind: desk, x: 24, y: 23, turns: 1 }
+  - { kind: photocopier, x: 26, y: 23, turns: 1 }
+  - { kind: potted_plant, x: 26, y: 24, turns: 1 }
+  - { kind: desk, x: 29, y: 17, turns: 2 }
+  - { kind: filing_cabinets, x: 27, y: 18, turns: 3 }
+  - { kind: potted_plant, x: 33, y: 16, turns: 1 }
+  - { kind: potted_plant, x: 27, y: 20, turns: 3 }
+ground_materials:
+  A: gravel
+  B: paving
+  C: asphalt
+  D: asphalt_line_ns
+  E: sealed_concrete
+  F: white_vinyl
+  G: floor_tiles
+  H: hazard_floor
+  I: concrete_ground
+  J: grey_carpet
+  K: asphalt_bars_ns
+  L: asphalt_line_we
+ground:
+  - 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABCCCCC'
+  - 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABCCDCC'
+  - 'AAEEEEEEEEEEEEEEEEEEEFFFFFFGGGGGGGBCCDCC'
+  - 'AAEEEEEEEEEEEEEEEEEEEFFFFFFGGGGGGGBCCCCC'
+  - 'AAEEEEEEEEEEEEEEEEEEEFFFFFFGGGGGGGBCCCCC'
+  - 'AAEEEEEEEEEEEEEEEEEEEFFFFFFGGGGGGGBCCDCC'
+  - 'AAEEEEEEEEEEEEEEEEEEEFFFFFFGGGGGGGBCCDCC'
+  - 'AAEEEEEEEEEEEEEEEEEEEGGGGGGGGGGGGGBCCCCC'
+  - 'AAEEEEEEEEEEEEEEEEEEEGGGGGGGGGGGGGBCCCCC'
+  - 'AAEEEEEEEEEEEEEEEEEEEGGGGGGGGGGGGGBCCDCC'
+  - 'AAEEEEEEEEEEEEEEEEEEEGGGGGGGGGGGGGBCCDCC'
+  - 'AAEEEEEEEEEEEEEEEEEEEGGGGGGGGGGGGGBCCCCC'
+  - 'AAEEEEEEEEEEEEEEEEEEEGGGGGGGGGGGGGBCCCCC'
+  - 'CCHHHHHHHHHHHHHHHHHHHCCIIIIIIIIIIIBCCDCC'
+  - 'CCCCCCCCCCCCCCCCCCCCCCCIIIIIIIIIIIBCCDCC'
+  - 'CCCCCCCCCCCCCCCCCCCCCCCIIIIIIIIIIIBCCCCC'
+  - 'CCCCCCCCCCCCCCCCCCCCCCCJJJJJJJJJJJBCCCCC'
+  - 'CCCCCCCCCCCCCCCCCCCCCCCJJJJJJJJJJJBCCDCC'
+  - 'CCCCCCCCCCCCCCCCCCCCCCCJJJJJJJJJJJBCCDCC'
+  - 'CCCCCCCCCCCCCCCCCCCCCCCJJJJJJJJJJJBCCCCC'
+  - 'CCCCCCCCCCCCCCCCCCCCCCCJJJJGGGGGGGBCCCCC'
+  - 'CCCCCCCCCCCCCCCCCCCCCCCJJJJGGGGGGGBCCDCC'
+  - 'CCCCCCCCCCCCCCCCCCCCCCCJJJJGGGGGGGBCCDCC'
+  - 'CCCCCCCCCCCCCCCCCCCCCCCJJJJGGGGGGGBCCCCC'
+  - 'CCCCCCCCCCCCCCCCCCCCCCCJJJJGGGGGGGBKKKKK'
+  - 'CCCCCCCCCCCCCCCCCCCCCCCJJJJGGGGGGGBKKKKK'
+  - 'BBBBBBBBCCCCCCCBBBBBBBBBBBBBBBBBBBBCCDCC'
+  - 'CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC'
+  - 'CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC'
+  - 'CLLCCLLCCLLCCLLCCLLCCLLCCLLCCLLCCLLCCCCC'
+  - 'CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC'
+  - 'CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC'
+roofs:
+  - { shape: flat, x: 2, y: 2, width: 19, depth: 11, material: roof_membrane }
+  - { shape: flat, x: 21, y: 2, width: 13, depth: 11, material: roof_gravel }
+  - { shape: flat, x: 23, y: 16, width: 11, depth: 10, material: roof_gravel }

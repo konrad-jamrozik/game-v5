@@ -1,0 +1,42 @@
+id: tractor_unit
+type: PieceKind
+name: Tractor unit
+stands_on: tiles
+size: [5, 3]
+sight: blocked
+shelters: true
+parts: # what pulls a Semi-trailer; its nose points east
+  - { shape: box, from: [1, 7, 14], to: [72, 11, 31], material: dark_steel } # the chassis
+  - { shape: box, from: [8, 11, 13], to: [24, 14, 32], material: dark_steel } # the plate that carries a trailer
+  - { shape: box, from: [36, 7, 3.4], to: [73, 27, 41.6], material: car_paint_blue } # the cab
+  - { shape: box, from: [36, 27, 3.8], to: [73, 43, 41.2], taper: [0.92, 0.96], material: car_glass }
+  - { shape: box, from: [36, 27, 4.4], to: [72.2, 42.6, 40.6], taper: [0.92, 0.96], material: car_interior }
+  - { shape: box, from: [35.6, 27, 3.6], to: [50, 44, 41.4], material: car_paint_blue }
+  - { shape: box, from: [36, 42, 4.6], to: [70.6, 46, 40.4], material: car_paint_blue }
+  - { shape: box, from: [36, 46, 6], to: [58, 54, 39], taper: [0.6, 0.9], material: car_paint_blue } # the fairing on its roof
+  - { shape: box, from: [72.6, 12, 9], to: [74, 24, 36], material: bumper } # the grille
+  - { shape: box, from: [71, 5, 3.4], to: [74.4, 11, 41.6], material: bumper }
+  - { shape: box, from: [72.6, 11.6, 4.4], to: [74.2, 15, 8.6], material: head_lamp }
+  - { shape: box, from: [72.6, 11.6, 36.4], to: [74.2, 15, 40.6], material: head_lamp }
+  - { shape: box, from: [66, 29, 1.6], to: [68, 38, 3.6], material: bumper } # the mirrors
+  - { shape: box, from: [66, 29, 41.4], to: [68, 38, 43.4], material: bumper }
+  - { shape: cylinder, axis: y, from: [31, 11, 6], to: [34, 50, 9], material: chrome } # the exhaust
+  - { shape: cylinder, axis: l, from: [27, 4, 4], to: [38, 13, 12], material: chrome } # the tanks
+  - { shape: cylinder, axis: l, from: [27, 4, 33], to: [38, 13, 41], material: chrome }
+  - { shape: cylinder, axis: w, from: [2, 0, 3.4], to: [16, 14, 9.4], material: tyre } # the wheels
+  - { shape: cylinder, axis: w, from: [2, 0, 35.6], to: [16, 14, 41.6], material: tyre }
+  - { shape: cylinder, axis: w, from: [5.36, 3.36, 3], to: [12.64, 10.64, 3.5], material: steel }
+  - { shape: cylinder, axis: w, from: [5.36, 3.36, 41.5], to: [12.64, 10.64, 42], material: steel }
+  - { shape: cylinder, axis: w, from: [17, 0, 3.4], to: [31, 14, 9.4], material: tyre }
+  - { shape: cylinder, axis: w, from: [17, 0, 35.6], to: [31, 14, 41.6], material: tyre }
+  - { shape: cylinder, axis: w, from: [20.36, 3.36, 3], to: [27.64, 10.64, 3.5], material: steel }
+  - { shape: cylinder, axis: w, from: [20.36, 3.36, 41.5], to: [27.64, 10.64, 42], material: steel }
+  - { shape: cylinder, axis: w, from: [53, 0, 3.4], to: [67, 14, 7], material: tyre }
+  - { shape: cylinder, axis: w, from: [53, 0, 38], to: [67, 14, 41.6], material: tyre }
+  - { shape: cylinder, axis: w, from: [56.36, 3.36, 3], to: [63.64, 10.64, 3.5], material: steel }
+  - { shape: cylinder, axis: w, from: [56.36, 3.36, 41.5], to: [63.64, 10.64, 42], material: steel }
+variants:
+  - { id: red, name: Red, materials: { car_paint_blue: car_paint_red } }
+  - { id: green, name: Green, materials: { car_paint_blue: car_paint_green } }
+  - { id: white, name: White, materials: { car_paint_blue: car_paint_silver } }
+  - { id: coal, name: Coal, materials: { car_paint_blue: car_paint_coal } }

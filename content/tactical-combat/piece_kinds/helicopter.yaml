@@ -1,0 +1,33 @@
+id: helicopter
+type: PieceKind
+name: Helicopter
+stands_on: tiles
+size: [8, 3]
+sight: blocked
+shelters: true
+parts: # its nose points east; its rotor reaches over the Tiles around it, well above a standing body
+  - { shape: box, from: [58, 0, 8], to: [106, 1.6, 10], material: dark_steel } # the skids
+  - { shape: box, from: [58, 0, 35], to: [106, 1.6, 37], material: dark_steel }
+  - { shape: box, from: [66, 1.6, 8], to: [68, 8, 14], material: dark_steel }
+  - { shape: box, from: [66, 1.6, 31], to: [68, 8, 37], material: dark_steel }
+  - { shape: box, from: [92, 1.6, 8], to: [94, 8, 14], material: dark_steel }
+  - { shape: box, from: [92, 1.6, 31], to: [94, 8, 37], material: dark_steel }
+  - { shape: box, from: [54, 8, 10], to: [104, 22, 35], material: car_paint_navy } # the cabin
+  - { shape: ellipsoid, from: [88, 8, 10], to: [119, 32, 35], material: car_glass } # its nose of glass
+  - { shape: box, from: [54, 22, 11], to: [100, 33, 34], material: car_glass }
+  - { shape: box, from: [55, 22, 12], to: [99, 32.6, 33], material: car_interior }
+  - { shape: box, from: [54, 22, 10.6], to: [64, 34, 34.4], material: car_paint_navy }
+  - { shape: box, from: [76, 22, 10.6], to: [79, 34, 34.4], material: car_paint_navy }
+  - { shape: box, from: [54, 33, 11], to: [101, 38, 34], taper: [0.8, 0.7], material: car_paint_navy } # its roof, with the engine
+  - { shape: box, from: [56, 16, 9.8], to: [100, 18.6, 35.2], material: car_paint_white } # the stripe
+  - { shape: box, from: [2, 24, 18.6], to: [58, 32, 26.4], taper: [1, 0.8], material: car_paint_navy } # the tail boom
+  - { shape: box, from: [0, 28, 21], to: [10, 50, 24], taper: [0.6, 1], material: car_paint_white } # the fin
+  - { shape: box, from: [10, 30, 8], to: [16, 31.6, 37], material: car_paint_white }
+  - { shape: cylinder, axis: w, from: [-6, 34, 24.4], to: [12, 52, 25.2], material: shelter_glass } # the tail rotor
+  - { shape: cylinder, axis: y, from: [76, 38, 20.6], to: [80, 46, 24.6], material: dark_steel } # the mast and the rotor
+  - { shape: box, from: [26, 45, 21], to: [130, 46, 24.2], material: black_steel }
+  - { shape: box, from: [76.4, 45.2, -28], to: [79.6, 46.2, 73], material: black_steel }
+  - { shape: box, from: [117, 12, 20], to: [119, 15, 25], material: head_lamp }
+variants:
+  - { id: olive, name: Olive, materials: { car_paint_navy: military_green, car_paint_white: military_green } }
+  - { id: red, name: Red, materials: { car_paint_navy: car_paint_red } }

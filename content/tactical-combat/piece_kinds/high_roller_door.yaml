@@ -1,0 +1,22 @@
+id: high_roller_door
+type: PieceKind
+name: High wall with roller door
+stands_on: edge
+movement: open
+sight: blocked
+shelters: true
+opens_as: high_opening
+parts: # a roller door for cars in a High wall, 3 metres high
+  - { shape: box, from: [-1, 0, -1], to: [0, 44, 1], material: red_brick }
+  - { shape: box, from: [15, 0, -1], to: [16, 44, 1], material: red_brick }
+  - { shape: box, from: [0, 0, -0.8], to: [15, 44, 0.8], material: roller_slats } # the slats
+  - { shape: box, from: [-1, 44, -1], to: [16, 60, 1], material: red_brick }
+variants:
+  - { id: tan_brick, name: Tan brick, materials: { red_brick: tan_brick } }
+  - { id: white_plaster, name: White plaster, materials: { red_brick: white_plaster } }
+  - { id: cream_plaster, name: Cream plaster, materials: { red_brick: cream_plaster } }
+  - { id: corrugated, name: Corrugated steel, materials: { red_brick: corrugated_blue } }
+  - { id: sandstone, name: Sandstone, materials: { red_brick: sandstone } }
+  - { id: fieldstone, name: Fieldstone, materials: { red_brick: fieldstone } }
+  - { id: concrete, name: Concrete, materials: { red_brick: concrete } }
+  - { id: green_corrugated, name: Green corrugated steel, materials: { red_brick: corrugated_green } }

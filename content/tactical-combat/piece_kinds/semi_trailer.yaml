@@ -1,0 +1,44 @@
+id: semi_trailer
+type: PieceKind
+name: Semi-trailer
+stands_on: tiles
+size: [10, 3]
+sight: blocked
+shelters: true
+parts: # a box trailer that stands on its legs; its doors are at its west end, and its wheels under them
+  - { shape: box, from: [2, 15, 3.4], to: [148, 55, 41.6], material: white_panel } # the box, 3.7 metres high
+  - { shape: box, from: [1.4, 15, 3], to: [148.6, 17.4, 42], material: steel } # its frame
+  - { shape: box, from: [1.4, 53.4, 3], to: [148.6, 55.6, 42], material: steel }
+  - { shape: box, from: [1.4, 15, 3], to: [4, 55, 42], material: steel }
+  - { shape: box, from: [146, 15, 3], to: [148.6, 55, 42], material: steel }
+  - { shape: box, from: [14, 26, 3], to: [136, 38, 42], material: car_paint_blue } # the stripe along its sides
+  - { shape: box, from: [1, 18, 5], to: [2, 53, 22], material: car_paint_silver } # the two doors at its back, with their bars
+  - { shape: box, from: [1, 18, 23], to: [2, 53, 40], material: car_paint_silver }
+  - { shape: box, from: [0.4, 18, 18.6], to: [1.2, 53, 19.6], material: dark_steel }
+  - { shape: box, from: [0.4, 18, 25.4], to: [1.2, 53, 26.4], material: dark_steel }
+  - { shape: box, from: [6, 9, 13], to: [146, 15, 32], material: dark_steel } # the chassis
+  - { shape: box, from: [110, 0, 8], to: [113, 15, 11], material: dark_steel } # the legs
+  - { shape: box, from: [110, 0, 34], to: [113, 15, 37], material: dark_steel }
+  - { shape: box, from: [108, 0, 7], to: [115, 1, 12], material: dark_steel }
+  - { shape: box, from: [108, 0, 33], to: [115, 1, 38], material: dark_steel }
+  - { shape: box, from: [1, 7, 4], to: [3, 10, 41], material: bumper }
+  - { shape: box, from: [1, 10, 5], to: [2, 13, 10], material: tail_lamp }
+  - { shape: box, from: [1, 10, 35], to: [2, 13, 40], material: tail_lamp }
+  - { shape: cylinder, axis: w, from: [9, 0, 3.4], to: [23, 14, 7], material: tyre } # its three axles
+  - { shape: cylinder, axis: w, from: [9, 0, 38], to: [23, 14, 41.6], material: tyre }
+  - { shape: cylinder, axis: w, from: [12.36, 3.36, 3], to: [19.64, 10.64, 3.5], material: steel }
+  - { shape: cylinder, axis: w, from: [12.36, 3.36, 41.5], to: [19.64, 10.64, 42], material: steel }
+  - { shape: cylinder, axis: w, from: [24, 0, 3.4], to: [38, 14, 7], material: tyre }
+  - { shape: cylinder, axis: w, from: [24, 0, 38], to: [38, 14, 41.6], material: tyre }
+  - { shape: cylinder, axis: w, from: [27.36, 3.36, 3], to: [34.64, 10.64, 3.5], material: steel }
+  - { shape: cylinder, axis: w, from: [27.36, 3.36, 41.5], to: [34.64, 10.64, 42], material: steel }
+  - { shape: cylinder, axis: w, from: [39, 0, 3.4], to: [53, 14, 7], material: tyre }
+  - { shape: cylinder, axis: w, from: [39, 0, 38], to: [53, 14, 41.6], material: tyre }
+  - { shape: cylinder, axis: w, from: [42.36, 3.36, 3], to: [49.64, 10.64, 3.5], material: steel }
+  - { shape: cylinder, axis: w, from: [42.36, 3.36, 41.5], to: [49.64, 10.64, 42], material: steel }
+  - { shape: box, from: [60, 4, 5], to: [100, 12, 9], material: dark_steel } # the pallet box under it
+variants:
+  - { id: red, name: Red, materials: { car_paint_blue: car_paint_red } }
+  - { id: green, name: Green, materials: { car_paint_blue: car_paint_green } }
+  - { id: white, name: White, materials: { car_paint_blue: car_paint_silver } }
+  - { id: coal, name: Coal, materials: { car_paint_blue: car_paint_coal } }

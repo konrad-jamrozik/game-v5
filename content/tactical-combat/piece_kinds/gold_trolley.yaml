@@ -1,0 +1,29 @@
+id: gold_trolley
+type: PieceKind
+name: Trolley of gold
+stands_on: tiles
+sight: open
+shelters: true
+parts: # a low steel trolley with bars of gold in layers
+  - { shape: cylinder, axis: w, from: [2, 0, 2.4], to: [4, 2, 3.8], material: tyre }
+  - { shape: cylinder, axis: w, from: [2, 0, 11], to: [4, 2, 12.4], material: tyre }
+  - { shape: cylinder, axis: w, from: [11, 0, 2.4], to: [13, 2, 3.8], material: tyre }
+  - { shape: cylinder, axis: w, from: [11, 0, 11], to: [13, 2, 12.4], material: tyre }
+  - { shape: box, from: [1, 2, 1.6], to: [14, 3.4, 13.4], material: dark_steel } # the trolley
+  - { shape: box, from: [0.8, 3.4, 1.6], to: [1.8, 16, 2.6], material: steel }
+  - { shape: box, from: [0.8, 3.4, 12.4], to: [1.8, 16, 13.4], material: steel }
+  - { shape: box, from: [0.8, 15, 1.6], to: [1.8, 16, 13.4], material: steel }
+  - { shape: box, from: [2.6, 3.4, 2.8], to: [5, 5.2, 12.2], taper: [0.75, 0.94], material: gilt } # the bars
+  - { shape: box, from: [5.4, 3.4, 2.8], to: [7.8, 5.2, 12.2], taper: [0.75, 0.94], material: gilt }
+  - { shape: box, from: [8.2, 3.4, 2.8], to: [10.6, 5.2, 12.2], taper: [0.75, 0.94], material: gilt }
+  - { shape: box, from: [11, 3.4, 2.8], to: [13.4, 5.2, 12.2], taper: [0.75, 0.94], material: gilt }
+  - { shape: box, from: [2.6, 5.4, 2.8], to: [5, 7.2, 12.2], taper: [0.75, 0.94], material: gilt }
+  - { shape: box, from: [5.4, 5.4, 2.8], to: [7.8, 7.2, 12.2], taper: [0.75, 0.94], material: gilt }
+  - { shape: box, from: [8.2, 5.4, 2.8], to: [10.6, 7.2, 12.2], taper: [0.75, 0.94], material: gilt }
+  - { shape: box, from: [11, 5.4, 2.8], to: [13.4, 7.2, 12.2], taper: [0.75, 0.94], material: gilt }
+  - { shape: box, from: [2.6, 7.4, 2.8], to: [5, 9.2, 12.2], taper: [0.75, 0.94], material: gilt }
+  - { shape: box, from: [5.4, 7.4, 2.8], to: [7.8, 9.2, 12.2], taper: [0.75, 0.94], material: gilt }
+  - { shape: box, from: [8.2, 7.4, 2.8], to: [10.6, 9.2, 12.2], taper: [0.75, 0.94], material: gilt }
+  - { shape: box, from: [2.6, 9.4, 2.8], to: [5, 11.2, 12.2], taper: [0.75, 0.94], material: gilt }
+  - { shape: box, from: [5.4, 9.4, 2.8], to: [7.8, 11.2, 12.2], taper: [0.75, 0.94], material: gilt }
+  - { shape: box, from: [8.2, 9.4, 2.8], to: [10.6, 11.2, 12.2], taper: [0.75, 0.94], material: gilt }

@@ -1,0 +1,14 @@
+id: loudspeaker
+type: PieceKind
+name: Loudspeaker
+stands_on: tiles
+sight: blocked
+shelters: true
+parts: # two boxes on one another that sound to the south
+  - { shape: box, from: [1.4, 0, 2], to: [13.6, 16, 12.4], material: black_plastic } # the lower box
+  - { shape: box, from: [2.4, 16, 3], to: [12.6, 30, 12], material: black_plastic } # the upper box
+  - { shape: cylinder, axis: w, from: [3, 2.4, 12.2], to: [12, 11.4, 12.9], material: dark_steel } # its cones
+  - { shape: cylinder, axis: w, from: [6, 5.4, 12.8], to: [9, 8.4, 13.4], material: black_steel }
+  - { shape: cylinder, axis: w, from: [4.4, 18, 11.8], to: [10.6, 24.2, 12.6], material: dark_steel }
+  - { shape: cylinder, axis: w, from: [6.4, 25.6, 11.8], to: [8.6, 27.8, 12.5], material: chrome }
+  - { shape: box, from: [2, 14, 12.2], to: [13, 15, 12.7], material: steel }
