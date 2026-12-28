@@ -10,7 +10,7 @@
 
 # Overview
 
-Two sides meet in a fight: [Agents](agents-spec.md) and [Enemies](domain-model.md#glossary). How strong a side is can be weighed beforehand by its Combat rating, one number from how well its [Combatants](domain-model.md#glossary) shoot, how much harm they bear, and what they carry and wear. So the player sees what a team is up against before they send it.
+Two sides meet in a fight: [Agents](agents-spec.md) and [Enemies](domain-model.md#glossary). How strong a side is can be weighed beforehand by its Combat rating, one number from how good its [Combatants](domain-model.md#glossary) are at all that a fight asks of them, how much harm they bear, and what they carry and wear. So the player sees what a team is up against before they send it.
 
 A fight is worked out in one of two ways. A [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) is always a [Tactical combat](tactical-combat.md), in which place and sight decide. A Combat is the short way: nobody stands anywhere, and the two sides attack each other in rounds. It is over in a moment, so the [Combat simulator](../ui/screens/combat-simulator.md) tries teams against each other with it.
 
@@ -72,14 +72,10 @@ Whether a Combatant still takes part in a fight, and how strong they and their s
 | --- | --- | --- |
 | Incapacitated | Alive but too weakened to take further part in the fight they are in. |  |
 | Able to fight | Alive and not Incapacitated, so still attacking and still liable to be attacked. |  |
-| Rating factor | How much the effective weapon damage, the Health, and the effective armor of a Combatant raise or lower their Combat rating: a multiplier above 0, each of the three weighed against a rating base of its own, that is 1 for a Combatant at the rating bases with no armor. |  |
-| Exhaustion factor | How much a Combatant's exhaustion, once it is high, lowers their Combat rating: a multiplier from 0 to 1. |  |
-| Team size factor | How much the number of a side's Combatants able to fight raises its Combat rating above the sum of what each of them adds. |  |
+| Rating factor | How many times as high a Weapon, or one [Explosive](tactical-combat.md#explosive), makes the Combat rating of whoever has it: a multiplier above 0. |  |
 | Agents' side | The Agents of one fight, or Agents rated together as if they fought one, e.g. a team previewed for deployment. | Agent team |
 | Enemies' side | The Enemies of one fight, or the Enemies of a [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) rated together. | Enemy team |
-| Skill evenness factor | How much the Combat rating of an Agents' side falls where a few of its Agents fight far better than the others: a multiplier from 0 to 1 that is 1 where all its Agents able to fight are equally good. |  |
-| Team Combat rating adjustment | What the Combat rating of a side multiplies the sum of what its Combatants add by: the team size factor for an Enemies' side, and the team size factor times the skill evenness factor for an Agents' side. | Team CR adjustment |
-| Combat rating | How strong a Combatant or a side is in a fight, as one number: what each Combatant able to fight adds by [how well they shoot](#combat-rating), their rating factor, and their exhaustion factor, summed and then changed by the Team Combat rating adjustment of the side. | Combat strength; combat power; effective Combat rating; base Combat rating |
+| Combat rating | [How much a Combatant or a side counts for](#combat-rating) in a fight, as one number. That of a Combatant follows from their Attributes, from the Health and the armor they have left, from their exhaustion, and from the rating factors of what they carry; that of a side is the sum over its Combatants able to fight. | Combat strength; combat power; effective Combat rating; base Combat rating |
 | Rested Combat rating | The Combat rating a [Serving](agents-spec.md#agent-statuses) Agent would have if [Rested and unhurt](#rested-and-equipment-combat-ratings). | Max Combat rating |
 | Equipment Combat rating | How much a Serving Agent's equipment [adds to their Combat rating](#rested-and-equipment-combat-ratings) above the issued kit; below 0 when they wear less. | Gear rating |
 
@@ -94,7 +90,7 @@ What an Agent's Weapon spends in a fight.
 
 # Combat GDRs
 
-Who the [Agency](domain-model.md#agency-and-agents) fights, with what, and how a Combat and a Combat rating are tuned is content. Five [Game Data Record](../foundation/core-concepts.md#game-build-and-content) (GDR) [Types](../foundation/core-concepts.md#data-modeling) hold it, while how much an attack of a Combat tires a Combatant is set by [AgentParameters](agents-spec.md#agentparameters).
+Who the [Agency](domain-model.md#agency-and-agents) fights, with what, and how a Combat and a Combat rating are tuned is content. Six [Game Data Record](../foundation/core-concepts.md#game-build-and-content) (GDR) [Types](../foundation/core-concepts.md#data-modeling) hold it, while how much an attack of a Combat tires a Combatant is set by [AgentParameters](agents-spec.md#agentparameters).
 
 ## EnemyArchetype
 
@@ -121,6 +117,7 @@ A Weapon GDR gives the base weapon damage of the Combatants equipped with it.
 | --- | --- |
 | `name` | The display name of the Weapon. |
 | `base_weapon_damage` | The damage around which every hit with the Weapon lies, in points of Health: a whole number of at least 1. |
+| `rating_factor` | The rating factor of the Weapon. It is [measured](#combat-rating) and not chosen, so whoever changes how the Weapon shoots measures it anew. |
 | `shot` | How an attack with the Weapon looks and sounds to the Player, e.g. `rifle`: one of the [shots of the Combat replay](../ui/screens/combat-replay.md#shots). It changes nothing about the attack. |
 | `price` | Optional: the money one of it costs. Only a Weapon with a `price` can be bought, sold, and [kept in store](equipment.md#storage). |
 | `ammo_type` | The identifier of the [AmmoType](#ammotype) whose rounds an Agent with the Weapon uses up in a fight. A Weapon has it exactly when it has a `price`. |
@@ -148,7 +145,7 @@ Each kind of round a Weapon spends is one GDR of Type AmmoType.
 
 ## CombatParameters
 
-CombatParameters bundles the numbers that tune a Combat and a Combat rating: how far damage spreads, when a Combatant stops fighting, when a team retreats, whom an Agent prefers to attack, and how a Combat rating weighs a Combatant.
+CombatParameters bundles the numbers that tune a Combat: how far damage spreads, when a Combatant stops fighting, when a team retreats, whom an Agent prefers to attack, and how a Combat [weighs its two sides](#combat-end) when the Agents consider retreating.
 
 | Property | Meaning |
 | --- | --- |
@@ -158,15 +155,28 @@ CombatParameters bundles the numbers that tune a Combat and a Combat rating: how
 | `incapacitation_skill_fraction` | The fraction of their base skill down to which the effective skill of a Combatant may fall before they are Incapacitated, below 1. Raise it, and Combatants drop out sooner. |
 | `target_preferred_hit_chance` | The hit chance at which an Agent most likes to attack, as a fraction from 0 to 1. |
 | `target_base_weight` | The Selection weight of an Enemy whom an Agent would hit with exactly that chance, and on whom no part of a hit would be wasted. An Enemy counts for one less for each percentage point their hit chance lies off it, so the higher this number, the less an Agent cares. It is high enough that no Enemy able to fight is ever left out. |
-| `rating_points_per_level` | What each Attribute level of Shooting accuracy counts for in a Combat rating, a whole number of at least 1. Raise it, and the Combat ratings of Agents and Enemies all rise alike. |
-| `rating_base_health` | The Health against which that of a Combatant is weighed in their rating factor. Raise it, and Health counts for less. |
+| `rating_points_per_level` | How many points of base skill one Attribute level stands for, a whole number of at least 1. |
+| `rating_base_health` | The Health against which a Combat weighs that of a Combatant. Raise it, and Health counts for less. |
 | `rating_base_armor` | The same for effective armor. |
 | `rating_base_weapon_damage` | The same for effective weapon damage. |
-| `rating_team_size_exponent` | How much more a side is rated than the sum of its Combatants, from 1 to 2: 1 rates it as that sum, and the higher the number, the more each further Combatant is worth. |
-| `rating_exhaustion_free_points` | The exhaustion up to which the exhaustion factor takes nothing off a Combat rating. |
-| `rating_exhaustion_span` | Over how many points of exhaustion beyond that the exhaustion factor falls evenly to 0. |
-| `rating_agent_skill_gini_penalty` | The most that the skill evenness factor can take off the Combat rating of an Agents' side, as a fraction from 0 to 1. At 0 an Agents' side is rated like an Enemies' side. |
+| `rating_team_size_exponent` | How much more a Combat counts a side for than the sum of its Combatants, from 1 to 2: at 1 it is that sum, and the higher the number, the more each further Combatant is worth. |
+| `rating_exhaustion_free_points` | The exhaustion up to which a Combat counts a Combatant in full. |
+| `rating_exhaustion_span` | Over how many points of exhaustion beyond that a Combatant comes to count for nothing. |
+| `rating_agent_skill_gini_penalty` | The most that a team loses in a Combat because a few of its Agents fight far better than the others, as a fraction from 0 to 1. |
 | `fallback_weapon` | The identifier of the Fallback Weapon: a Weapon without a `price` and without an `ammo_type`. |
+
+## CombatRatingParameters
+
+CombatRatingParameters bundles the values of a [Combat rating](#combat-rating) that belong to no single Weapon, [Explosive](tactical-combat.md#explosive), or Mission site. They are measured and not chosen.
+
+| Property | Meaning |
+| --- | --- |
+| `base_rating` | The Combat rating of whoever is at both bases below and rested, with a Weapon of the rating factor 1 and nothing else that has one. It only sets how large all Combat ratings are. |
+| `base_level` | The Attribute level at which an [Attribute](attributes.md#glossary) neither raises nor lowers a Combat rating. |
+| `base_health` | The same for the Health and the armor that somebody has left, taken together. |
+| `level_growth` | For each of the twelve [Attributes](attributes.md#glossary), how many times as high each further level of it makes a Combat rating: at least 1, since a better level never counts for less. |
+| `exhaustion_free_points` | The exhaustion up to which a Combat rating is whole. |
+| `exhaustion_span` | Over how many points of exhaustion beyond that a Combat rating falls evenly to 0. |
 
 # Enemies
 
@@ -174,22 +184,24 @@ An Enemy is a Combatant like an Agent, but they belong to their Mission site alo
 
 # Combat rating
 
-A Combat rating estimates how strong a side is, so that the player can weigh a team against the Enemies before they send it. In a Combat the Agents weigh both sides by it too when they consider retreating. How well its Combatants shoot carries most of that strength, and four things change it:
+A Combat rating estimates how much a side counts for in a [Tactical combat](tactical-combat.md), so that the player can weigh a team against the Enemies before they send it. Two sides of the same Combat rating have about even odds. In the fight, the Agents' side weighs both sides by it too when it considers retreating.
 
-- **Equipment and Health:** the rating factor raises it for a Combatant who hits harder, has more Health, and has more armor.
-- **Exhaustion:** the exhaustion factor cuts it down once a Combatant is close to stopping, because a nearly spent Combatant does not fight on for long. In a Combat this counts exhaustion a second time, by design, after it has already lowered effective skill.
-- **Numbers:** the team size factor rates a side of more Combatants higher than the sum of what each adds, because more Combatants share the opponents' attacks.
-- **Evenness:** the skill evenness factor rates a team carried by a few good Agents lower, because such a team loses most of its strength with its first few dead. E.g., four equally good Agents rate higher than one expert with three beginners, even when what each adds comes to the same.
+Every Combatant has a Combat rating of their own, and a side has the sum. So an Agent adds the same to every team, whoever else is in it, and somebody dead or Incapacitated adds nothing. Agents and Enemies are rated alike, by four things:
 
-How well a Combatant shoots is told by their Shooting accuracy, less the share of their Health that they have lost. In a Combat, where nobody has Attributes, their effective skill stands for it. A Combatant who is dead or Incapacitated counts for nothing. Agents and Enemies are rated alike, Combatant by Combatant; only the skill evenness factor is for an Agents' side alone.
+- **Attributes:** each level of each of the twelve [Attributes](attributes.md#glossary) raises it by as much as that Attribute is worth in a fight. So Combatants who are good at different things can be compared.
+- **Health and armor:** it reads how much they have left of both together. Whoever bears twice the harm counts for more, but not for twice as much, because they fight longer and not better.
+- **What they carry:** the rating factor of their Weapon and that of each [Explosive](tactical-combat.md#explosive) they still have.
+- **Exhaustion:** high exhaustion lowers it, because somebody close to collapsing does not fight on for long.
 
-A Combat rating is an estimate and no promise. It leaves out every [Attribute](attributes.md#glossary) but Shooting accuracy and Toughness, the [Explosives](tactical-combat.md#explosive), and the ground, all of which count in a [Tactical combat](tactical-combat.md). It also reads the Weapon and never the Ammo, but for an Agent who has run out within a Combat, who is rated with the Fallback Weapon they then fight with.
+A Combat rating is an estimate and no promise. It takes everything for what it is worth on average over all kinds of Mission, while some Weapons are at their best on wide ground and others inside a house. It also reads the Weapon and never the Ammo. What the ground is worth to the Enemies who wait on it is counted where they are met, [with their Mission site](missions.md#deploying-agents).
 
-**Informative rationale:** How a Combat rating weighs a Combatant was chosen with the Combat Rating Bench in `tools/combat-rating-bench/`, so that teams sized to one share of the Combat rating of the Enemies win a Combat at a consistent rate however good they are. Adding armor point for point to Health rated armored teams less consistently than weighing it against a base of its own, and giving each point of Health, armor, and weapon damage a bonus of its own rated teams that had more of only one of them less consistently. The rating bases stand for a new Agent, whose rating factor is 1.
+A Combat, which only the [Combat simulator](../ui/screens/combat-simulator.md) fights, has Combatants without Attributes. So it weighs its sides in a way of its own, by effective skill, Health, armor, and weapon damage, and what comes of that is shown there as their Combat ratings.
+
+**Informative rationale:** The values are measured. In the Implementation, `npm run fights:sample` fights the Tactical combats of drawn teams at every kind of Mission site, and `npm run rating:fit` finds the values by which the Combat ratings foretell best who wins. Of the forms tried, the plain sum foretold it best, and one that counted a larger side for more than its sum foretold it worse. Health and armor count by the square root of their sum, because where everybody can shoot at everybody, twice as many Combatants make up for opponents who each bear four times the harm. The measured exponent lay near one half too.
 
 ## Rested and Equipment Combat ratings
 
-Two further Combat ratings of one Agent tell the player what rest and equipment are worth to the Agent, and nothing in a fight depends on them. The Rested Combat rating is what the Agent would have with no exhaustion and no [Health lost](agents-spec.md#condition-of-a-combatant). The Equipment Combat rating is how much their own Weapon and Armor add to their Combat rating over those that a new Agent is issued.
+Two further Combat ratings of one Agent tell the player what rest and equipment are worth to the Agent, and nothing in a fight depends on them. The Rested Combat rating is what the Agent would have with no exhaustion and no [Health lost](agents-spec.md#condition-of-a-combatant). The Equipment Combat rating is how much what they carry and wear adds to their Combat rating over what a new Agent is issued.
 
 # Fighting a Combat
 

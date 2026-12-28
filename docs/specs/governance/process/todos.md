@@ -104,6 +104,34 @@ Tune the values of a Turn-based Tactical combat once the Game designer has playe
 
 Finished when the Game designer is content with how a Turn-based Tactical combat plays, with the values in the game data.
 
+# Balance the Campaign with Tactical combat
+
+- Added: 2026-12-28 01:10 PST
+- T3 thread: Attribute scale redesign
+- T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
+
+Balance the whole Campaign anew, together with the Game designer, now that every Mission is a Tactical combat. The Game designer wants to help with it, so do not start it alone, and do not tune the Basic Autopilot AI before it. More tuning of the Basic Autopilot AI will hardly help, because the Factions still escalate on the clock that was balanced for the Combat.
+
+How the Basic Autopilot AI fared on 2026-12-28, on average over the first 100 Turns of 12 Campaigns. No Campaign was played to its end:
+
+- It won 21.6 Missions and lost 1.8. Another 10.1 Mission sites Expired, because it had no Winning team for them.
+- It won no Response Mission of the operation levels 3 and 4, whose Enemies have Combat ratings from 3,101 to 10,526. Its Strike team had a Combat rating of 1,600 at Turn 50, 3,200 at Turn 75, and 4,800 at Turn 100.
+- Panic was at 1% at Turn 25, 7% at Turn 50, 19% at Turn 75, and 37% at Turn 100. So it probably loses most Campaigns.
+- Its Agents reached an Average level of 4 by Turn 75 and stayed there, because it hires many new ones.
+
+What was found about the values:
+
+- What a Weapon is worth in a fight has little to do with its price. E.g., the submachine gun for 20 money is worth more than the augmented rifle for 80, the laser pistol for 300 more than the laser rifle for 800, and the sniper rifle for 120 less than the basic pistol for 6.
+- Next to a higher Transport cap, no Armor is worth its money for the Basic Autopilot AI, so nobody wore one by Turn 100.
+
+Open questions:
+
+- How often, and by about which Turn, the Basic Autopilot AI should win a Campaign. With the Combat it won 29 to 36 of 40 Campaigns, by about Turn 340.
+- What closes the gap, e.g. a slower clock of the Factions, higher rewards, or Agents who grow faster.
+- Whether the prices of the Weapons and Armors should follow what they are worth in a fight.
+
+Finished when the Game designer is content with how a Campaign plays and with how often the Basic Autopilot AI wins it, with the values in the game data.
+
 # Let Agents grow apart from one another
 
 - Added: 2026-12-27 02:53 PST

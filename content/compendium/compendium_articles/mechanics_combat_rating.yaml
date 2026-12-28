@@ -5,33 +5,26 @@ listed_under: combat
 title: Combat rating
 terms: [Combat rating, Combat ratings]
 body: >-
-  A Combat rating measures how strong a side is in a fight, so that you can weigh your team against the Enemies before
-  you deploy it. Shooting accuracy carries most of it, and a rating factor adjusts it for how hard a Combatant hits, how
-  much harm they can take, and how much their armor absorbs. Your team also weighs it during a Tactical combat, to decide
-  whether to retreat.
+  A Combat rating tells how much somebody counts for in a fight, so that you can weigh your team against the Enemies
+  before you deploy it. Two sides of the same Combat rating have about even odds. Your team also weighs it during a
+  Tactical combat, to decide whether to retreat.
 formulas:
-  - label: 'Shooting'
-    text: '{combat_parameters.rating_points_per_level} × Shooting accuracy × the share of their Health that a Combatant has left, rounded down to hundredths'
-  - label: 'Rating factor'
-    text: 'Half the sum of weapon damage ÷ {combat_parameters.rating_base_weapon_damage}, Health ÷ {combat_parameters.rating_base_health}, and armor ÷ {combat_parameters.rating_base_armor}'
-  - label: 'Exhaustion factor'
-    text: '1 up to exhaustion {combat_parameters.rating_exhaustion_free_points}; each point above it takes 1/{combat_parameters.rating_exhaustion_span} of the whole Combat rating'
   - label: 'One Combatant'
-    text: 'Their shooting × their rating factor × their exhaustion factor, rounded down'
+    text: '{combat_rating_parameters.base_rating}, for somebody rested of level {combat_rating_parameters.base_level} in every Attribute, with {combat_rating_parameters.base_health} points of Health and armor together, a {rifle.name}, and no Explosives'
+  - label: 'Attributes'
+    text: 'Each further level multiplies it: one of Shooting accuracy most, one of Composure, Reflexes, or Perception less, and one of any other Attribute a little'
+  - label: 'Health and armor'
+    text: 'It grows with the square root of what is left of both together, so four times as many points double it'
+  - label: 'Weapon'
+    text: '{knife.name} × {knife.rating_factor}, {combat_pistol.name} × {combat_pistol.rating_factor}, {rifle.name} × {rifle.rating_factor}, and so on; the price and the damage do not tell which is best'
+  - label: 'Explosives'
+    text: 'Each one carried multiplies it, e.g. a {frag_grenade.name} × {frag_grenade.rating_factor}'
+  - label: 'Exhaustion'
+    text: 'No effect up to {combat_rating_parameters.exhaustion_free_points}; the {combat_rating_parameters.exhaustion_span} points above that take it down to 0'
   - label: 'A side'
-    text: 'The sum of shooting × rating factor × exhaustion factor over its Combatants able to fight, × its Team Combat rating adjustment, rounded down once'
-  - label: 'Enemies: Team Combat rating adjustment'
-    text: 'n ^ ({combat_parameters.rating_team_size_exponent} − 1), where n is the number of Combatants able to fight, so that a larger side counts for more than its sum'
-  - label: 'Your team: Team Combat rating adjustment'
-    text: "The Enemies' adjustment × (1 − {combat_parameters.rating_agent_skill_gini_penalty} × the Gini coefficient of your Agents' shooting), so that a team carried by a few good Agents counts for less"
-  - label: 'Incapacitated Combatants'
-    text: 'Add nothing to the Combat rating of their side'
-see_also:
-  [
-    mechanics_combat,
-    mechanics_team_combat_rating_adjustment,
-    mechanics_retreat,
-    mechanics_damage,
-    mechanics_attributes,
-    mechanics_missions,
-  ]
+    text: 'The sum over its Combatants able to fight'
+  - label: 'Enemies at a Mission site'
+    text: 'Count for more where they wait in rooms they know; the Combat rating you see there includes it'
+  - label: 'The odds'
+    text: "At 80% of the Enemies' Combat rating your team wins about three Missions of ten, at 100% half of them, at 120% two of three, and at 150% five of six"
+see_also: [mechanics_combat, mechanics_retreat, mechanics_damage, mechanics_attributes, mechanics_missions]

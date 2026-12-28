@@ -50,9 +50,9 @@ Before choosing anyone, the Player sees the strongest team that could be sent: f
 
 # Combat ratings
 
-The Player decides whom to send by comparing the [Combat rating](../../mechanics/combat.md#condition-and-strength-in-a-fight) of the team with that of the [Enemies](../../mechanics/domain-model.md#combatants), so both stand out wherever they are shown. The view states the first as a share of the second, and it states no chance of winning.
+The Player decides whom to send by comparing the [Combat rating](../../mechanics/combat.md#condition-and-strength-in-a-fight) of the team with that of the [Enemies](../../mechanics/domain-model.md#combatants), so both stand out wherever they are shown. The view states the first as a share of the second, and colours it by how the team measures up, from a team that will most likely lose over one with even odds to one that will most likely win. It states no chance of winning, because a Combat rating is an estimate.
 
-A Combat rating counts how well somebody [shoots](../../mechanics/tactical-combat.md#play), how hurt and how tired they are, and what they carry, and none of their other [Attributes](../../mechanics/attributes.md#glossary). So it is a first answer, and the [Deploy table](#deploy-table) gives a closer one, by comparing both sides [Attribute](../../mechanics/attributes.md#glossary) by Attribute.
+One number does not tell where a team is weaker than the Enemies. So the [Deploy table](#deploy-table) compares both sides [Attribute](../../mechanics/attributes.md#glossary) by Attribute.
 
 # Deploy table
 

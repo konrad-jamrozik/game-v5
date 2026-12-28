@@ -331,7 +331,6 @@ How a side is divided, how far its Fire teams keep apart, and when it gives an o
 - TODO (later): A Stance that engages from long range.
 - TODO (later): A Stance with which a Combatant waits unseen and holds their fire until an opponent is near.
 - TODO (later): How well a Combatant decides, as a value of the Combatant.
-- TODO (later): A measure of how strong a side is that counts every [Attribute](attributes.md#glossary) by what it is worth in a fight, in place of the Combat rating by which the Agents' side retreats.
 - TODO (later): A Fire team that goes to look at a Contact while the rest of its side covers it, and a Combatant who goes round an opponent to strike them from behind.
 - TODO (later): The least Hit chance at which a decision gives the [Shoot](tactical-combat.md#play). A decision gives it at any Hit chance, e.g. at one under 1%.
 - TODO (later): A Combatant who gets away from an Explosive under way, one who breaks a Piece to open a way or a [Line of fire](tactical-combat.md#shots), and one who sets an Explosive.

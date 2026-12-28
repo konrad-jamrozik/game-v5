@@ -66,7 +66,7 @@ The chevrons are alike in shape and size and stand centred in the shape, two of 
 
 ## Rank on the Battlefield
 
-An Agent of a Combat has a [base skill](../../mechanics/combat.md#skill-damage-and-armor) and no [Attributes](../../mechanics/attributes.md#glossary), so nothing gives them a [Rank](../gui.md#glossary). Their figure shows the Rank insignia that goes with the [Average level](../../mechanics/attributes.md#glossary) that counts as much in a [Combat rating](../../mechanics/combat.md#combat-rating) as this base skill does. It does not change as the Agent is worn down in the Combat. A Rank without a Rank insignia shows nothing, and the Rank's `name` is not shown. An Enemy's figure has no Rank insignia, because its [shape](#enemy-figures) already says how strong their kind is.
+An Agent of a Combat has a [base skill](../../mechanics/combat.md#skill-damage-and-armor) and no [Attributes](../../mechanics/attributes.md#glossary), so nothing gives them a [Rank](../gui.md#glossary). Their figure shows the Rank insignia that goes with the [Average level](../../mechanics/attributes.md#glossary) for which this base skill [stands](../../mechanics/combat.md#combatparameters). It does not change as the Agent is worn down in the Combat. A Rank without a Rank insignia shows nothing, and the Rank's `name` is not shown. An Enemy's figure has no Rank insignia, because its [shape](#enemy-figures) already says how strong their kind is.
 
 # Shots
 

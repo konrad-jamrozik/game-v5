@@ -80,7 +80,6 @@ type: TutorialBubble
 anchor: missions_view.deploy_combat_rating
 title: Combat rating
 text: >-
-  How strong the checked Agents are as a team, and what share that is of the Enemies' Combat rating. The Enemies wait on
-  ground they know, so at 200% the odds are about even, and at 300% your team has a good chance to win. No share
-  guarantees it.
+  How strong the checked Agents are as a team, and what share that is of the Enemies' Combat rating. At 100% the odds
+  are about even, at 120% your team wins two Missions of three, and at 150% five of six. No share guarantees it.
 article: mechanics_combat_rating

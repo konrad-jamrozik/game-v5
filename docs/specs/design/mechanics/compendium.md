@@ -110,13 +110,14 @@ A Placeholder may show only what the Player may know wherever the article is sho
 | AgentParameters | Every property | Any |
 | RecoveryParameters | Every property | Any |
 | EnemyArchetype | Every property | Any |
-| Weapon | `name`, `base_weapon_damage`, `price`, `ammo_type` | Any |
+| Weapon | `name`, `base_weapon_damage`, `rating_factor`, `price`, `ammo_type` | Any |
 | Armor | `name`, `base_armor`, `price` | Any |
 | AmmoType | Every property | Any |
-| Explosive | `name`, `damage`, `stun`, `blast_radius`, `burn_radius`, `weight`, `price` | Any |
+| Explosive | `name`, `damage`, `stun`, `blast_radius`, `burn_radius`, `rating_factor`, `weight`, `price` | Any |
 | WeaponHandling | `blow_damage` | Any |
 | EquipmentParameters | Every property | Any |
 | CombatParameters | Every property | Any |
+| CombatRatingParameters | Every property | Any |
 | AttributeParameters | Every property | Any |
 | TacticalCombatParameters | Every property | Any |
 | TacticalDetectionParameters | Every property | Any |

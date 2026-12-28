@@ -166,20 +166,21 @@ See also: [Retreat](#retreat) · [Able to fight](#able-to-fight) · [Missions](#
 
 Source: `content/compendium/compendium_articles/mechanics_combat_rating.yaml`
 
-A Combat rating measures how strong a side is in a fight, so that you can weigh your team against the Enemies before you [deploy](#missions) it. [Shooting accuracy](#shooting-accuracy) carries most of it, and a rating factor adjusts it for how hard a [Combatant](#combatant) hits, how much harm they can take, and how much their [armor](#damage) absorbs. Your team also weighs it during a [Tactical combat](#tactical-combat), to decide whether to [retreat](#retreat).
+A Combat rating tells how much somebody counts for in a fight, so that you can weigh your team against the Enemies before you [deploy](#missions) it. Two sides of the same Combat rating have about even odds. Your team also weighs it during a [Tactical combat](#tactical-combat), to decide whether to [retreat](#retreat).
 
 | Formulas |  |
 | --- | --- |
-| Shooting | 20 × Shooting accuracy × the share of their [Health](#health) that a Combatant has left, rounded down to hundredths |
-| Rating factor | Half the sum of weapon damage ÷ 10, Health ÷ 30, and armor ÷ 20 |
-| [Exhaustion](#exhaustion) factor | 1 up to exhaustion 70; each point above it takes 1/30 of the whole Combat rating |
-| One Combatant | Their shooting × their rating factor × their exhaustion factor, rounded down |
-| A side | The sum of shooting × rating factor × exhaustion factor over its Combatants [able to fight](#able-to-fight), × its [Team Combat rating adjustment](#team-combat-rating-adjustment), rounded down once |
-| Enemies: Team Combat rating adjustment | n ^ (1.3 − 1), where n is the number of Combatants able to fight, so that a larger side counts for more than its sum |
-| Your team: Team Combat rating adjustment | The Enemies' adjustment × (1 − 0.25 × the Gini coefficient of your [Agents](#agents)' shooting), so that a team carried by a few good Agents counts for less |
-| [Incapacitated](#incapacitated-agent) Combatants | Add nothing to the Combat rating of their side |
+| One [Combatant](#combatant) | 100, for somebody [rested](#rested-agent) of level 5 in every [Attribute](#attributes), with 50 points of [Health](#health) and [armor](#damage) together, a Rifle, and no [Explosives](#equipment-and-storage) |
+| Attributes | Each further level multiplies it: one of [Shooting accuracy](#shooting-accuracy) most, one of [Composure](#composure), [Reflexes](#reflexes), or [Perception](#perception) less, and one of any other Attribute a little |
+| Health and armor | It grows with the square root of what is left of both together, so four times as many points double it |
+| Weapon | Knife × 0.2, Combat pistol × 1.05, Rifle × 1, and so on; the price and the damage do not tell which is best |
+| Explosives | Each one carried multiplies it, e.g. a Frag grenade × 1.3 |
+| [Exhaustion](#exhaustion) | No effect up to 70; the 30 points above that take it down to 0 |
+| A side | The sum over its Combatants [able to fight](#able-to-fight) |
+| Enemies at a [Mission site](#mission-sites) | Count for more where they wait in rooms they know; the Combat rating you see there includes it |
+| The odds | At 80% of the Enemies' Combat rating your team wins about three Missions of ten, at 100% half of them, at 120% two of three, and at 150% five of six |
 
-See also: [Tactical combat](#tactical-combat) · [Team Combat rating adjustment](#team-combat-rating-adjustment) · [Retreat](#retreat) · [Damage](#damage) · [Attributes](#attributes) · [Missions](#missions)
+See also: [Tactical combat](#tactical-combat) · [Retreat](#retreat) · [Damage](#damage) · [Attributes](#attributes) · [Missions](#missions)
 
 ### Combatant
 
@@ -754,22 +755,6 @@ Every [Tactical combat](#tactical-combat) leaves a Tactical combat report, which
 
 See also: [Combat outcome](#combat-outcome) · [Combat rating](#combat-rating)
 
-### Team Combat rating adjustment
-
-Source: `content/compendium/compendium_articles/mechanics_team_combat_rating_adjustment.yaml`
-
-A side is worth more than the sum of its [Combatants](#combatant), because more Combatants share the fire of the other side. Your team is also worth less when a few good [Agents](#agents) carry it, because every Agent falls to a few hits whoever they are, so such a team is worth little once the first few of them are dead. The Team Combat rating adjustment multiplies the [Combat rating](#combat-rating) of a side by both.
-
-| Formulas |  |
-| --- | --- |
-| Team size factor | n ^ (1.3 − 1), where n is the number of Combatants of the side [able to fight](#able-to-fight) |
-| Skill evenness factor | 1 − 0.25 × the Gini coefficient of your Agents' shooting, as the Combat rating counts it |
-| Gini coefficient | 0 when every Agent shoots equally well, and nearer 1 the more of it a few Agents hold: Agents of [Shooting accuracy](#shooting-accuracy) 9, 1, 1, and 1 have 0.5 |
-| Enemies | The team size factor |
-| Your team | The team size factor × the skill evenness factor |
-
-See also: [Combat rating](#combat-rating) · [Attributes](#attributes)
-
 ### Throwing accuracy
 
 Source: `content/compendium/compendium_articles/attribute_throwing_accuracy.yaml`
@@ -1303,6 +1288,7 @@ A heavy pack of [explosive](#equipment-and-storage) that flies less far than a g
 | `stun` | `50` |
 | `weight` | `4` |
 | `blast` | `charge` |
+| `rating_factor` | `1.35` |
 | `price` | `60` |
 | `unlocked_by` | `["interrogate_red_dawn_lieutenant","interrogate_exalt_lieutenant","interrogate_black_lotus_lieutenant"]` |
 
@@ -1328,6 +1314,7 @@ A thrown grenade that bursts a moment after it lands. It harms everybody near it
 | `stun`          | `17`           |
 | `weight`        | `0.4`          |
 | `blast`         | `frag`         |
+| `rating_factor` | `1.3`          |
 | `price`         | `10`           |
 
 See also: [Equipment and Storage](#equipment-and-storage) · [Throwing accuracy](#throwing-accuracy)
@@ -1353,6 +1340,7 @@ A thrown grenade that bursts as it lands and sets the ground on fire. The flames
 | `burn_time` | `700` |
 | `weight` | `0.6` |
 | `blast` | `incendiary` |
+| `rating_factor` | `1.15` |
 | `price` | `20` |
 | `unlocked_by` | `["interrogate_red_dawn_handler","interrogate_exalt_handler","interrogate_black_lotus_handler"]` |
 
@@ -1378,6 +1366,7 @@ Launched from the shoulder, it flies fast and straight, far beyond the reach of 
 | `stun` | `25` |
 | `weight` | `6` |
 | `blast` | `rocket` |
+| `rating_factor` | `1.3` |
 | `price` | `120` |
 | `unlocked_by` | `["interrogate_red_dawn_commander","interrogate_exalt_commander","interrogate_black_lotus_commander"]` |
 
@@ -1403,6 +1392,7 @@ A blinding and deafening grenade that wounds nobody. Whoever is close to it, fri
 | `stun`          | `75`           |
 | `weight`        | `0.3`          |
 | `blast`         | `flash`        |
+| `rating_factor` | `1.1`          |
 | `price`         | `8`            |
 
 See also: [Equipment and Storage](#equipment-and-storage) · [Throwing accuracy](#throwing-accuracy)
@@ -2123,6 +2113,7 @@ A cult member has been found, lightly guarded. Bring the member in before the tr
 | `expires_in_turns` | `3`                            |
 | `combat_map`       | `motel`                        |
 | `team_limit`       | `12`                           |
+| `ground_factor`    | `1.7`                          |
 | `enemies`          | `{"initiate":2,"operative":1}` |
 | `on_win`           | `[{"money":50}]`               |
 
@@ -2140,6 +2131,7 @@ A cult is bringing terror to the streets of a city. End it before the city break
 | `expires_in_turns` | `1` |
 | `combat_map` | `city_centre` |
 | `team_limit` | `80` |
+| `ground_factor` | `1.1` |
 | `enemies` | `{"initiate":30,"operative":24,"soldier":16,"elite":2,"handler":10,"lieutenant":4,"commander":1}` |
 
 ### Defend against HQ assault
@@ -2156,6 +2148,7 @@ A cult has found your headquarters and is coming with everything it has. If the 
 | `expires_in_turns` | `3` |
 | `combat_map` | `agency_headquarters` |
 | `team_limit` | `80` |
+| `ground_factor` | `1.9` |
 | `enemies` | `{"initiate":30,"operative":20,"soldier":20,"elite":10,"handler":10,"lieutenant":4,"commander":4,"high_commander":1}` |
 
 ### Defend against office raid
@@ -2172,6 +2165,7 @@ A cult is about to storm one of your field offices. Hold it.
 | `expires_in_turns`           | `1`                                                                   |
 | `combat_map`                 | `agency_office`                                                       |
 | `team_limit`                 | `24`                                                                  |
+| `ground_factor`              | `1.45`                                                                |
 | `enemies`                    | `{"initiate":3,"operative":3,"soldier":4,"handler":2,"lieutenant":1}` |
 
 ### Foil bioweapon release
@@ -2188,6 +2182,7 @@ A cult is ready to release a plague it has bred. If it gets out, the Campaign is
 | `expires_in_turns` | `3` |
 | `combat_map` | `research_campus` |
 | `team_limit` | `80` |
+| `ground_factor` | `1.4` |
 | `enemies` | `{"operative":30,"soldier":24,"elite":8,"handler":6,"lieutenant":6,"commander":3,"high_commander":1}` |
 
 ### Foil business extortion
@@ -2204,6 +2199,7 @@ A cult is squeezing local businesses for [money](#money-and-funding). Break the 
 | `expires_in_turns`        | `1`                                        |
 | `combat_map`              | `restaurant_street`                        |
 | `team_limit`              | `16`                                       |
+| `ground_factor`           | `1.2`                                      |
 | `enemies`                 | `{"initiate":6,"operative":2,"handler":1}` |
 
 ### Foil financial heist
@@ -2220,6 +2216,7 @@ A cult is after a fortune that would fund it for years. Stop the heist before th
 | `expires_in_turns`     | `1`                                                                     |
 | `combat_map`           | `bank_square`                                                           |
 | `team_limit`           | `40`                                                                    |
+| `ground_factor`        | `1.5`                                                                   |
 | `enemies`              | `{"initiate":12,"operative":10,"soldier":4,"handler":6,"lieutenant":1}` |
 
 ### Foil infrastructure attack
@@ -2236,6 +2233,7 @@ A cult is about to strike a power grid or a water supply. Whole cities depend on
 | `expires_in_turns` | `1` |
 | `combat_map` | `waterworks` |
 | `team_limit` | `40` |
+| `ground_factor` | `1.1` |
 | `enemies` | `{"initiate":8,"operative":8,"soldier":6,"elite":2,"handler":4,"lieutenant":2,"commander":1}` |
 
 ### Foil nuclear plant bombing
@@ -2252,6 +2250,7 @@ A cult means to blow up a nuclear plant. If it blows, a whole region is poisoned
 | `expires_in_turns`           | `1`                                                                                |
 | `combat_map`                 | `nuclear_plant`                                                                    |
 | `team_limit`                 | `60`                                                                               |
+| `ground_factor`              | `1`                                                                                |
 | `enemies`                    | `{"operative":16,"soldier":16,"elite":6,"handler":4,"lieutenant":4,"commander":1}` |
 
 ### Foil prison break
@@ -2268,6 +2267,7 @@ A cult is storming a prison to free its captured fighters. If they walk out, the
 | `expires_in_turns` | `1` |
 | `combat_map` | `prison` |
 | `team_limit` | `60` |
+| `ground_factor` | `1` |
 | `enemies` | `{"initiate":24,"operative":8,"soldier":12,"elite":4,"handler":6,"lieutenant":3,"commander":1}` |
 
 ### Foil recruitment push
@@ -2284,6 +2284,7 @@ A cult is recruiting openly. Break up the rally before the cult grows.
 | `expires_in_turns`      | `1`                            |
 | `combat_map`            | `community_hall`               |
 | `team_limit`            | `12`                           |
+| `ground_factor`         | `1.15`                         |
 | `enemies`               | `{"initiate":4,"operative":1}` |
 
 ### Foil sabotage
@@ -2300,6 +2301,7 @@ A cult plans to strike critical infrastructure. Stop the saboteurs before the bl
 | `expires_in_turns` | `1`                                                    |
 | `combat_map`       | `substation`                                           |
 | `team_limit`       | `16`                                                   |
+| `ground_factor`    | `1.4`                                                  |
 | `enemies`          | `{"initiate":2,"operative":2,"soldier":2,"handler":1}` |
 
 ### Foil supply theft
@@ -2316,6 +2318,7 @@ A cult is stealing supplies to arm its members. Catch the thieves before the goo
 | `expires_in_turns`  | `1`                            |
 | `combat_map`        | `medical_depot`                |
 | `team_limit`        | `16`                           |
+| `ground_factor`     | `1.2`                          |
 | `enemies`           | `{"initiate":4,"operative":3}` |
 
 ### Foil VIP assassination
@@ -2332,6 +2335,7 @@ A cult has marked a public figure for death. Reach the killers before they reach
 | `expires_in_turns`       | `1`                                        |
 | `combat_map`             | `country_hotel`                            |
 | `team_limit`             | `16`                                       |
+| `ground_factor`          | `1.25`                                     |
 | `enemies`                | `{"soldier":2,"handler":4,"lieutenant":1}` |
 
 ### Foil warhead launch
@@ -2348,6 +2352,7 @@ A cult has seized a nuclear warhead and the means to launch it. If it flies, the
 | `expires_in_turns`    | `3`                                                                         |
 | `combat_map`          | `missile_base`                                                              |
 | `team_limit`          | `60`                                                                        |
+| `ground_factor`       | `1.2`                                                                       |
 | `enemies`             | `{"soldier":24,"elite":16,"lieutenant":6,"commander":3,"high_commander":1}` |
 
 ### Intercept arms deal
@@ -2364,6 +2369,7 @@ A cult is buying military weapons. Hit the exchange before the shipment changes 
 | `expires_in_turns`    | `1`                                                                    |
 | `combat_map`          | `desert_airstrip`                                                      |
 | `team_limit`          | `40`                                                                   |
+| `ground_factor`       | `1.1`                                                                  |
 | `enemies`             | `{"initiate":4,"operative":8,"soldier":10,"handler":4,"lieutenant":3}` |
 
 ### Raid HQ
@@ -2380,6 +2386,7 @@ The final assault on the headquarters of a cult. Winning it puts the [Cult leade
 | `expires_in_turns` | `3`                                                                                         |
 | `combat_map`       | `temple`                                                                                    |
 | `team_limit`       | `60`                                                                                        |
+| `ground_factor`    | `1.7`                                                                                       |
 | `enemies`          | `{"soldier":32,"elite":12,"lieutenant":6,"commander":4,"high_commander":2,"cult_leader":1}` |
 | `on_win`           | `[{"money":100000},{"funding":300},{"panic":-20}]`                                          |
 
@@ -2397,6 +2404,7 @@ The hub that keeps the cult supplied. Taking it will hurt the cult for a long ti
 | `expires_in_turns` | `3` |
 | `combat_map` | `logistics_hub` |
 | `team_limit` | `40` |
+| `ground_factor` | `1.1` |
 | `enemies` | `{"initiate":6,"operative":10,"soldier":6,"elite":2,"handler":4,"lieutenant":2,"commander":1}` |
 | `on_win` | `[{"money":10000},{"funding":60},{"panic":-5}]` |
 
@@ -2414,6 +2422,7 @@ A fortified outpost where the cult gathers its people. Expect a determined defen
 | `expires_in_turns` | `3`                                                                   |
 | `combat_map`       | `forest_outpost`                                                      |
 | `team_limit`       | `24`                                                                  |
+| `ground_factor`    | `1.4`                                                                 |
 | `enemies`          | `{"initiate":4,"operative":8,"soldier":2,"handler":3,"lieutenant":1}` |
 | `on_win`           | `[{"money":4000},{"funding":30},{"panic":-2}]`                        |
 
@@ -2431,6 +2440,7 @@ A fortress that a [high commander](#high-commander) rules like a small kingdom. 
 | `expires_in_turns`         | `3`                                                                        |
 | `combat_map`               | `stone_fort`                                                               |
 | `team_limit`               | `40`                                                                       |
+| `ground_factor`            | `1.25`                                                                     |
 | `enemies`                  | `{"soldier":24,"elite":6,"lieutenant":4,"commander":2,"high_commander":1}` |
 | `on_win`                   | `[{"money":30000},{"funding":150},{"panic":-10}]`                          |
 
@@ -2448,6 +2458,7 @@ Storm the safehouse of a cult before it is moved. Expect it to be well guarded.
 | `expires_in_turns` | `3`                                           |
 | `combat_map`       | `suburban_house`                              |
 | `team_limit`       | `16`                                          |
+| `ground_factor`    | `1.2`                                         |
 | `enemies`          | `{"initiate":4,"operative":4,"handler":1}`    |
 | `on_win`           | `[{"money":500},{"funding":10},{"panic":-1}]` |
 
@@ -2546,6 +2557,7 @@ A [laser rifle](#laser-rifle) tuned past every safe limit, carried by the one pe
 | --- | --- |
 | `name` | `Augmented laser rifle` |
 | `base_weapon_damage` | `32` |
+| `rating_factor` | `1.25` |
 | `shot` | `focused_laser_rifle` |
 | `price` | `1000` |
 | `ammo_type` | `laser_rifle_battery` |
@@ -2561,6 +2573,7 @@ A [rifle](#rifle) refitted with better sights, a heavier barrel, and stronger [r
 | --- | --- |
 | `name` | `Augmented rifle` |
 | `base_weapon_damage` | `16` |
+| `rating_factor` | `1.1` |
 | `shot` | `sighted_rifle` |
 | `price` | `80` |
 | `ammo_type` | `rifle_ammo` |
@@ -2576,6 +2589,7 @@ A cheap handgun handed to the newest recruits.
 | -------------------- | -------------- |
 | `name`               | `Basic pistol` |
 | `base_weapon_damage` | `8`            |
+| `rating_factor`      | `0.85`         |
 | `shot`               | `light_pistol` |
 | `price`              | `6`            |
 | `ammo_type`          | `pistol_ammo`  |
@@ -2590,6 +2604,7 @@ A full-size handgun built for a fight, with a larger magazine than a [basic pist
 | -------------------- | --------------- |
 | `name`               | `Combat pistol` |
 | `base_weapon_damage` | `10`            |
+| `rating_factor`      | `1.05`          |
 | `shot`               | `heavy_pistol`  |
 | `price`              | `10`            |
 | `ammo_type`          | `pistol_ammo`   |
@@ -2604,6 +2619,7 @@ Every [Agent](#agents) carries one, and nobody can take it away. It is no match 
 | -------------------- | ------- |
 | `name`               | `Knife` |
 | `base_weapon_damage` | `5`     |
+| `rating_factor`      | `0.2`   |
 | `shot`               | `blade` |
 
 See also: [Equipment and Storage](#equipment-and-storage) · [Melee skill](#melee-skill)
@@ -2618,6 +2634,7 @@ A handgun that fires a beam instead of a bullet, reserved for those a cult trust
 | --- | --- |
 | `name` | `Laser pistol` |
 | `base_weapon_damage` | `22` |
+| `rating_factor` | `1.45` |
 | `shot` | `laser_pistol` |
 | `price` | `300` |
 | `ammo_type` | `laser_pistol_battery` |
@@ -2633,6 +2650,7 @@ A long-barrelled laser weapon, rare and devastating.
 | --- | --- |
 | `name` | `Laser rifle` |
 | `base_weapon_damage` | `28` |
+| `rating_factor` | `1.35` |
 | `shot` | `laser_rifle` |
 | `price` | `800` |
 | `ammo_type` | `laser_rifle_battery` |
@@ -2648,6 +2666,7 @@ A fast-firing automatic weapon issued to the best fighters of a cult.
 | --- | --- |
 | `name` | `Machine gun` |
 | `base_weapon_damage` | `20` |
+| `rating_factor` | `1.1` |
 | `shot` | `machine_gun` |
 | `price` | `140` |
 | `ammo_type` | `machine_gun_ammo` |
@@ -2663,6 +2682,7 @@ A reliable long gun for trained fighters.
 | --- | --- |
 | `name` | `Rifle` |
 | `base_weapon_damage` | `14` |
+| `rating_factor` | `1` |
 | `shot` | `rifle` |
 | `price` | `30` |
 | `ammo_type` | `rifle_ammo` |
@@ -2678,6 +2698,7 @@ Every shell scatters eight pellets, and each of them can hit. Up close few weapo
 | --- | --- |
 | `name` | `Shotgun` |
 | `base_weapon_damage` | `18` |
+| `rating_factor` | `1.15` |
 | `shot` | `shotgun` |
 | `price` | `25` |
 | `ammo_type` | `shotgun_shells` |
@@ -2693,6 +2714,7 @@ A long, heavy [rifle](#rifle) for one aimed shot from far away. It takes its tim
 | --- | --- |
 | `name` | `Sniper rifle` |
 | `base_weapon_damage` | `26` |
+| `rating_factor` | `0.8` |
 | `shot` | `sighted_rifle` |
 | `price` | `120` |
 | `ammo_type` | `rifle_ammo` |
@@ -2708,6 +2730,7 @@ A light automatic weapon that fires the [rounds](#equipment-and-storage) of a pi
 | -------------------- | --------------------------------------------------------------------------------------------- |
 | `name`               | `Submachine gun`                                                                              |
 | `base_weapon_damage` | `9`                                                                                           |
+| `rating_factor`      | `1.25`                                                                                        |
 | `shot`               | `submachine_gun`                                                                              |
 | `price`              | `20`                                                                                          |
 | `ammo_type`          | `pistol_ammo`                                                                                 |

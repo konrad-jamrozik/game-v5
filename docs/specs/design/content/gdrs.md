@@ -147,6 +147,15 @@ Every property of a parameter GDR is either [explained by a Compendium article](
 | `combat_parameters` | `incapacitation_skill_fraction` | As for `exhaustion_incapacitation`. |
 | `combat_parameters` | `target_preferred_hit_chance` | As for `exhaustion_incapacitation`. |
 | `combat_parameters` | `target_base_weight` | As for `exhaustion_incapacitation`. |
+| `combat_parameters` | `rating_points_per_level` | As for `exhaustion_incapacitation`. |
+| `combat_parameters` | `rating_base_health` | As for `exhaustion_incapacitation`. |
+| `combat_parameters` | `rating_base_armor` | As for `exhaustion_incapacitation`. |
+| `combat_parameters` | `rating_base_weapon_damage` | As for `exhaustion_incapacitation`. |
+| `combat_parameters` | `rating_team_size_exponent` | As for `exhaustion_incapacitation`. |
+| `combat_parameters` | `rating_agent_skill_gini_penalty` | As for `exhaustion_incapacitation`. |
+| `combat_parameters` | `rating_exhaustion_free_points` | As for `exhaustion_incapacitation`. |
+| `combat_parameters` | `rating_exhaustion_span` | As for `exhaustion_incapacitation`. |
+| `combat_rating_parameters` | `level_growth` | It is a mapping, which no Placeholder can show; the [Combat rating](../mechanics/combat.md#combat-rating) of an Agent shows the Player what comes of it. |
 | `tactical_combat_parameters` | `cautious_step` | It is a detail of how a [Tactical combat](../mechanics/tactical-combat.md#combat-map) goes, which the Player sees in the fight and need not reckon with. |
 | `tactical_combat_parameters` | `standard_step` | As for `cautious_step`. |
 | `tactical_combat_parameters` | `sprint_step` | As for `cautious_step`. |

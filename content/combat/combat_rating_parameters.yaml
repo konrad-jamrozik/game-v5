@@ -1,0 +1,20 @@
+id: combat_rating_parameters
+type: CombatRatingParameters
+base_rating: 100 # the Combat rating of a rested person of the base level and the base health, with a Weapon whose rating_factor is 1 and without Explosives
+base_level: 5
+base_health: 50 # points of Health and of armor, taken together
+level_growth: # what each further level of an Attribute multiplies a Combat rating by
+  toughness: 1.01
+  strength: 1.01
+  speed: 1.01
+  endurance: 1.01
+  shooting_accuracy: 1.11
+  throwing_accuracy: 1.01
+  melee_skill: 1.01
+  stealth: 1.02
+  perception: 1.03
+  composure: 1.07
+  willpower: 1.01
+  reflexes: 1.04
+exhaustion_free_points: 70 # the exhaustion above which a Combat rating starts to fall
+exhaustion_span: 30 # and over how many points beyond that it falls to 0
