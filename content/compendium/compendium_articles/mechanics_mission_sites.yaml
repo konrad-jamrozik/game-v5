@@ -17,7 +17,7 @@ formulas:
   - label: 'Expired, from an Investigation'
     text: 'No penalty'
   - label: 'Expired, from a Faction operation'
-    text: 'The same penalty as a lost Mission'
+    text: 'The whole penalty, of which a lost Mission costs only a part'
   - label: 'Faction eliminated'
     text: 'Its open Mission sites are cancelled, with no reward and no penalty'
   - label: 'Enemies'

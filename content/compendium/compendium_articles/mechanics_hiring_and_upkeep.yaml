@@ -12,10 +12,10 @@ body: >-
 formulas:
   - label: 'Hire cost'
     text: '{economy.hire_cost} money'
-  - label: 'Upkeep'
-    text: '{economy.upkeep_per_agent} money for each Agent each turn, including Agents in transit, deployed, or on Recovery'
+  - label: 'Upkeep each turn'
+    text: '= {economy.upkeep_per_agent} money × Agents, including those in transit, deployed, or on Recovery'
   - label: 'Agent cap'
-    text: '{economy.base_agent_cap} Agents, plus Upgrades'
+    text: '= {economy.base_agent_cap} + {agent_cap.increment} × purchases of the Upgrade {agent_cap.name}'
   - label: 'A hired Agent'
     text: 'Counts toward the cap and upkeep at once, and arrives on Standby next turn'
   - label: 'Dismissing'

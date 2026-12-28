@@ -11,11 +11,13 @@ body: >-
   quicker shoots first.
 formulas:
   - label: 'Reaction time'
-    text: 'How long it takes them to answer what they see or hear'
-  - label: 'Handling time'
-    text: 'How long it takes them to swing round, to raise their weapon, and to aim it; longer with a heavy one'
-  - label: 'From Attribute level {tactical_combat_parameters.exact_level} on'
-    text: 'Both are {tactical_combat_parameters.exact_level} ÷ their Attribute level of what they are at Attribute level {tactical_combat_parameters.exact_level}'
-  - label: 'Below it'
-    text: 'Both are longer by {tactical_combat_parameters.low_level_penalty} × what they are at Attribute level {tactical_combat_parameters.exact_level} for each Attribute level they lack'
+    text: '= {tactical_ai_parameters.reaction_delay} × L Ticks, rounded up, and {tactical_ai_parameters.unseen_reaction_delay} × L to an opponent who is not in front of them; ten Ticks are a Time Unit'
+  - label: 'Time of a turn by 45°'
+    text: '= {tactical_combat_parameters.rotation_time} × L Ticks, rounded up'
+  - label: 'Time to raise their weapon'
+    text: '= the time to raise it that its article states × L, rounded up, and {tactical_combat_parameters.hip_raise_share} × that for a Hip shot'
+  - label: 'Time of an Aim'
+    text: '= n × (Aim half-time of their weapon × L, rounded up), with n as the article about Shooting accuracy states it'
+  - label: 'L, the Level factor'
+    text: '= {tactical_combat_parameters.exact_level} ÷ Reflexes from Attribute level {tactical_combat_parameters.exact_level} on, and 1 + {tactical_combat_parameters.low_level_penalty} × ({tactical_combat_parameters.exact_level} − Reflexes) below it'
 see_also: [mechanics_combat, attribute_perception]

@@ -11,11 +11,13 @@ body: >-
   Perception of that opponent.
 formulas:
   - label: 'Noticing distance'
-    text: '{tactical_detection_parameters.standard_noticing_distance} Tiles for whoever walks, {tactical_detection_parameters.cautious_noticing_distance} for whoever creeps or stands still, and {tactical_detection_parameters.sprint_noticing_distance} for whoever sprints'
+    text: '= M + {tactical_detection_parameters.noticing_distance_per_level} × (Perception of the opponent − Stealth), in Tiles, at least {tactical_detection_parameters.close_distance}'
+  - label: 'M, for how they move'
+    text: '= {tactical_detection_parameters.cautious_noticing_distance} for whoever creeps or stands still, {tactical_detection_parameters.standard_noticing_distance} for whoever walks, and {tactical_detection_parameters.sprint_noticing_distance} for whoever sprints'
+  - label: 'How far off they are heard'
+    text: '= Noise + {tactical_detection_parameters.noise_per_level} × (Perception of the opponent − Stealth), in Tiles'
   - label: 'Noise'
-    text: 'A step is heard {tactical_detection_parameters.standard_noise} Tiles off, a cautious one {tactical_detection_parameters.cautious_noise}, and one at a sprint {tactical_detection_parameters.sprint_noise}'
-  - label: 'Better than their Perception'
-    text: 'Each Attribute level of Stealth above it takes {tactical_detection_parameters.noticing_distance_per_level} Tiles off the Noticing distance and {tactical_detection_parameters.noise_per_level} off the Noise, and each below it adds as much'
+    text: '= {tactical_detection_parameters.cautious_noise} for a cautious step, {tactical_detection_parameters.standard_noise} for a step, {tactical_detection_parameters.sprint_noise} for one at a sprint, {tactical_detection_parameters.door_noise} for opening a door, and {tactical_detection_parameters.blow_noise} for a blow'
   - label: 'A shot'
     text: 'Is heard {tactical_detection_parameters.fire_noise} Tiles off, whoever fires it'
 see_also: [attribute_perception, mechanics_combat]

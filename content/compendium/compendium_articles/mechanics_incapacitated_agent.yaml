@@ -10,11 +10,11 @@ body: >-
   moment a Tactical combat starts cannot be deployed.
 formulas:
   - label: 'Too wounded'
-    text: 'No more than {tactical_combat_parameters.incapacitated_health_share} × their Health left'
+    text: 'Health left of at most {tactical_combat_parameters.incapacitated_health_share} × Health'
   - label: 'Too worn down'
     text: 'Exhaustion of {tactical_strain_parameters.collapse_exhaustion} or more'
   - label: 'Unconscious'
-    text: 'Stunned by a blow or by an Explosive; they may come to again'
+    text: 'Stun of at least the Health they have left; awake again once it is at most {tactical_strain_parameters.waking_share} × that Health'
   - label: 'Alive'
     text: 'An Agent who has no Health left is killed, not incapacitated'
 see_also: [mechanics_combat, mechanics_deployable_agent, mechanics_exhaustion]

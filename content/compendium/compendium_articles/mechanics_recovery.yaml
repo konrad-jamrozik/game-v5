@@ -11,9 +11,13 @@ body: >-
   falls.
 formulas:
   - label: 'Health regained each turn'
-    text: '{recovery.health_recovery_pct_per_turn}% of all the Health the Agent can have, plus Upgrades, rounded up to hundredths'
+    text: '= R% × Health, rounded up to hundredths'
+  - label: 'R'
+    text: '= {recovery.health_recovery_pct_per_turn} + {health_recovery.increment} × purchases of the Upgrade {health_recovery.name}'
+  - label: 'Turns until healed'
+    text: '= Health lost ÷ Health regained each turn, rounded up'
   - label: 'Exhaustion lost each turn'
-    text: '{recovery.exhaustion_recovery_per_turn}, plus Upgrades, as on Standby'
+    text: '= {recovery.exhaustion_recovery_per_turn} + {exhaustion_recovery.increment} × purchases of the Upgrade {exhaustion_recovery.name}, as on Standby'
   - label: 'First healing'
     text: 'A survivor arrives the turn after the Tactical combat and starts to heal the turn after that'
   - label: 'Once healed'

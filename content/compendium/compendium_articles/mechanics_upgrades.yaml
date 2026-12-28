@@ -11,8 +11,8 @@ body: >-
 formulas:
   - label: 'Price'
     text: 'Fixed for each Upgrade; it never rises'
-  - label: 'Buying again'
-    text: 'Every purchase adds the same amount'
+  - label: 'What an Upgrade adds in all'
+    text: '= what one purchase adds × purchases'
   - label: 'Caps'
     text: 'Raised at once'
   - label: 'Training, rest, and healing'

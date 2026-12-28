@@ -11,7 +11,7 @@ body: >-
   wears little of it.
 formulas:
   - label: 'Health'
-    text: '{tactical_combat_parameters.health_per_level} points for each Attribute level'
+    text: '= {tactical_combat_parameters.health_per_level} × Toughness'
   - label: 'Out of the fight'
-    text: 'With no more than {tactical_combat_parameters.incapacitated_health_share} × their Health left'
+    text: 'With at most {tactical_combat_parameters.incapacitated_health_share} × Health left'
 see_also: [mechanics_health, mechanics_damage, mechanics_able_to_fight]

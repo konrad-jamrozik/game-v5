@@ -11,7 +11,7 @@ formulas:
   - label: 'What they fight with'
     text: 'Their twelve Attributes, their weapon, the armor they wear, and the Explosives they carry'
   - label: 'Wounds'
-    text: 'A Combatant who has lost Health shoots, throws, and strikes worse'
+    text: 'Take {tactical_combat_parameters.wound_levels} × (1 − Health left ÷ Health) Attribute levels off their Shooting accuracy, Throwing accuracy, and Melee skill'
   - label: 'Armor'
     text: 'Starts each Tactical combat whole and absorbs the damage of hits before their Health does'
   - label: 'Leaving the Tactical combat'

@@ -11,15 +11,13 @@ body: >-
   before it, so a new Agent gets better soon and a master slowly.
 formulas:
   - label: 'Each Mission survived'
-    text: '+{attribute_parameters.mission_points} Attribute points to each Attribute, whether the Mission is won or lost'
+    text: '= {attribute_parameters.mission_points} Attribute points to each Attribute, whether the Mission is won or lost'
   - label: 'Each turn of Training'
-    text: '+{agent_parameters.training_points_per_turn} Attribute points to each Attribute, plus Upgrades'
-  - label: 'The first Attribute level'
-    text: 'Costs {attribute_parameters.level_cost} Attribute points'
-  - label: 'Every further Attribute level'
-    text: 'Costs {attribute_parameters.level_cost_growth} times as much as the one before it'
-  - label: 'Part of the way'
-    text: 'Counts as well: halfway to the next level, an Attribute is half a level better'
+    text: '= {agent_parameters.training_points_per_turn} + {training_gain.increment} × purchases of the Upgrade {training_gain.name}, to each Attribute'
+  - label: 'Attribute points from a whole Attribute level to the next'
+    text: '= {attribute_parameters.level_cost} × {attribute_parameters.level_cost_growth}^n, where n is the level they start from, e.g. 0 for the first one'
+  - label: 'Attribute level'
+    text: '= n + the Attribute points gained since n ÷ the Attribute points from n to the next, rounded down to hundredths, where n is the last whole level reached'
   - label: 'When it counts'
     text: 'From the next turn on'
 see_also: [mechanics_attributes, mechanics_training, mechanics_missions, training_gain_article]

@@ -84,13 +84,14 @@ export const PLACEHOLDER_SOURCES: Readonly<Record<string, PlaceholderSource>> = 
     properties: ['name', 'damage', 'stun', 'blast_radius', 'burn_radius', 'rating_factor', 'weight', 'price'],
     subjectOnly: false,
   },
-  WeaponHandling: { properties: ['blow_damage'], subjectOnly: false },
+  WeaponHandling: { properties: ['blow_damage', 'pellets', 'pellet_spread'], subjectOnly: false },
   EquipmentParameters: { properties: 'every', subjectOnly: false },
   CombatParameters: { properties: 'every', subjectOnly: false },
   CombatRatingParameters: { properties: 'every', subjectOnly: false },
   AttributeParameters: { properties: 'every', subjectOnly: false },
   TacticalCombatParameters: { properties: 'every', subjectOnly: false },
   TacticalDetectionParameters: { properties: 'every', subjectOnly: false },
+  TacticalAiParameters: { properties: ['reaction_delay', 'unseen_reaction_delay'], subjectOnly: false },
   TacticalStrainParameters: { properties: 'every', subjectOnly: false },
   EconomyParameters: { properties: 'every', subjectOnly: false },
   Upgrade: { properties: 'every', subjectOnly: false },
@@ -213,10 +214,11 @@ type TemplatePart =
       readonly kind: 'placeholder'
       readonly gdr: string
       readonly property: string
-      readonly index: number | undefined
+      /** The entry of a list, from 1 on, or the key of a mapping. */
+      readonly entry: number | string | undefined
     }
 
-const PLACEHOLDER = /^([^.{}\s]+)\.([^.{}\s]+)(?:\.([1-9][0-9]*))?$/
+const PLACEHOLDER = /^([^.{}\s]+)\.([^.{}\s]+)(?:\.([1-9][0-9]*|[a-z][a-z0-9_]*))?$/
 
 /** Splits templated text into authored text and placeholders; `{{` and `}}` stand for a literal brace. */
 export function parseTemplate(text: string): readonly TemplatePart[] | string {
@@ -235,7 +237,7 @@ export function parseTemplate(text: string): readonly TemplatePart[] | string {
       const inner = end < 0 ? undefined : text.slice(position + 1, end)
       const match = inner === undefined ? null : PLACEHOLDER.exec(inner)
       if (!match) {
-        return `"${text.slice(position, end < 0 ? undefined : end + 1)}" is not a placeholder of the form {gdr_id.property} or {gdr_id.property.N}`
+        return `"${text.slice(position, end < 0 ? undefined : end + 1)}" is not a placeholder of the form {gdr_id.property}, {gdr_id.property.N}, or {gdr_id.property.key}`
       }
       if (literal) parts.push({ kind: 'text', text: literal })
       literal = ''
@@ -243,7 +245,7 @@ export function parseTemplate(text: string): readonly TemplatePart[] | string {
         kind: 'placeholder',
         gdr: match[1] ?? '',
         property: match[2] ?? '',
-        index: match[3] === undefined ? undefined : Number(match[3]),
+        entry: match[3] === undefined ? undefined : /^[0-9]/.test(match[3]) ? Number(match[3]) : match[3],
       })
       position = (end < 0 ? text.length : end) + 1
     } else {
@@ -276,7 +278,7 @@ function resolvePlaceholder(
   subject: Gdr | undefined,
   gdrs: ReadonlyMap<string, Gdr>,
 ): PlaceholderResult {
-  const written = `{${part.gdr}.${part.property}${part.index === undefined ? '' : `.${part.index}`}}`
+  const written = `{${part.gdr}.${part.property}${part.entry === undefined ? '' : `.${part.entry}`}}`
   const ofSubject = part.gdr === 'subject'
   if (ofSubject && !subject) return { finding: `${written} is used in an article that has no subject` }
   const gdr = ofSubject ? subject : gdrs.get(part.gdr)
@@ -295,12 +297,18 @@ function resolvePlaceholder(
   }
   let value = gdr.properties[part.property]
   if (Array.isArray(value)) {
-    if (part.index === undefined) return { key, finding: `${written} names a list and needs an index` }
+    if (typeof part.entry !== 'number') return { key, finding: `${written} names a list and needs an index` }
     const list: readonly unknown[] = value
-    if (part.index > list.length) return { key, finding: `${written} has an index beyond the ${list.length} entries` }
-    value = list[part.index - 1]
-  } else if (part.index !== undefined) {
+    if (part.entry > list.length) return { key, finding: `${written} has an index beyond the ${list.length} entries` }
+    value = list[part.entry - 1]
+  } else if (isRecord(value)) {
+    if (typeof part.entry !== 'string') return { key, finding: `${written} names a mapping and needs a key` }
+    if (!Object.hasOwn(value, part.entry)) return { key, finding: `${written} names a key that the mapping lacks` }
+    value = value[part.entry]
+  } else if (typeof part.entry === 'number') {
     return { key, finding: `${written} has an index, but the value is not a list` }
+  } else if (part.entry !== undefined) {
+    return { key, finding: `${written} has a key, but the value is not a mapping` }
   }
   if (REFERENCE_PROPERTIES[gdr.type]?.includes(part.property)) {
     const referenced = typeof value === 'string' ? gdrs.get(value) : undefined

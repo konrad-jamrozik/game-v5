@@ -67,9 +67,11 @@ A [Combatant](#combatant) able to fight is alive and not [Incapacitated](#incapa
 | Formulas |  |
 | --- | --- |
 | Able to fight | [Health](#health) above 0, and none of the three conditions below |
-| Too [wounded](#recovery) | No more than 0.1 × their Health left |
+| Too [wounded](#recovery) | Health left of at most 0.1 × Health |
 | Too worn down | [Exhaustion](#exhaustion) of 100 or more |
-| Unconscious | Stunned, by a blow or by an [Explosive](#equipment-and-storage), as much as the Health they have left; they may come to again |
+| Unconscious | Stun of at least the Health they have left |
+| Stun | = the Stun of every blow and [Explosive](#equipment-and-storage) that hit them, added up, − 0.17 in each Time Unit |
+| Awake again | Once their Stun is at most 0.5 × the Health they have left |
 | Checked | At every moment of the Tactical combat |
 | In the [Combat rating](#combat-rating) | Only Combatants able to fight add to the Combat rating of their side |
 
@@ -127,7 +129,7 @@ Twelve Attributes say what an [Agent](#agents) or an Enemy is good at. Each has 
 | [Composure](#composure) | How much fire they bear before they keep their head down |
 | [Willpower](#willpower) | How much loss and fear they bear before they may lose their nerve |
 | [Reflexes](#reflexes) | How soon they answer what happens, and how fast they bring a weapon to bear |
-| Average level | The average of the twelve; [Contracting](#contracting), [Investigations](#investigations), and an Agent's Rank go by it |
+| Average level | = the sum of the twelve Attribute levels ÷ 12, rounded down to hundredths; [Contracting](#contracting), [Investigations](#investigations), and an Agent's Rank go by it |
 | A new Agent | An Attribute level of 3 in every Attribute |
 | An Enemy | Equally good at all twelve, so that one number tells how dangerous they are |
 
@@ -158,7 +160,7 @@ Every [Tactical combat](#tactical-combat) ends with one Combat outcome, which de
 | Wiped | No [Agent](#agents) of your team is able to fight: the Mission is lost |
 | Retreated | Your team went back to where it came from: the Mission is lost, but the survivors come home |
 | Both sides out at once | Won, because it is checked first |
-| Neither side finds the other | Retreated, once it has gone on for too long |
+| Neither side finds the other | Retreated, once 60000 Ticks have passed, ten of which are a Time Unit |
 
 See also: [Retreat](#retreat) · [Able to fight](#able-to-fight) · [Missions](#missions) · [Tactical combat report](#tactical-combat-report)
 
@@ -170,15 +172,15 @@ A Combat rating tells how much somebody counts for in a fight, so that you can w
 
 | Formulas |  |
 | --- | --- |
-| One [Combatant](#combatant) | 100, for somebody [rested](#rested-agent) of level 5 in every [Attribute](#attributes), with 50 points of [Health](#health) and [armor](#damage) together, a Rifle, and no [Explosives](#equipment-and-storage) |
-| Attributes | Each further level multiplies it: one of [Shooting accuracy](#shooting-accuracy) most, one of [Composure](#composure), [Reflexes](#reflexes), or [Perception](#perception) less, and one of any other Attribute a little |
-| Health and armor | It grows with the square root of what is left of both together, so four times as many points double it |
-| Weapon | Knife × 0.2, Combat pistol × 1.05, Rifle × 1, and so on; the price and the damage do not tell which is best |
-| Explosives | Each one carried multiplies it, e.g. a Frag grenade × 1.3 |
-| [Exhaustion](#exhaustion) | No effect up to 70; the 30 points above that take it down to 0 |
-| A side | The sum over its Combatants [able to fight](#able-to-fight) |
-| Enemies at a [Mission site](#mission-sites) | Count for more where they wait in rooms they know; the Combat rating you see there includes it |
-| The odds | At 80% of the Enemies' Combat rating your team wins about three Missions of ten, at 100% half of them, at 120% two of three, and at 150% five of six |
+| Combat rating of a [Combatant](#combatant) | = 100 × A × H × W × E × T, rounded to the nearest whole number |
+| A, for their [Attributes](#attributes) | = 1.01^([Toughness](#toughness) − 5) × 1.01^([Strength](#strength) − 5) × 1.01^([Speed](#speed) − 5) × 1.01^([Endurance](#endurance) − 5) × 1.11^([Shooting accuracy](#shooting-accuracy) − 5) × 1.01^([Throwing accuracy](#throwing-accuracy) − 5) × 1.01^([Melee skill](#melee-skill) − 5) × 1.02^([Stealth](#stealth) − 5) × 1.03^([Perception](#perception) − 5) × 1.07^([Composure](#composure) − 5) × 1.01^([Willpower](#willpower) − 5) × 1.04^([Reflexes](#reflexes) − 5) |
+| H, for their [Health](#health) and [armor](#damage) | = √((Health left + armor left) ÷ 50) |
+| W, for their weapon | = the Rating factor of the weapon, which its article states, e.g. 0.2 for a Knife, 1.05 for a Combat pistol, and 1 for a Rifle |
+| E, for their [Explosives](#equipment-and-storage) | = the Rating factors of all the Explosives they carry, multiplied with each other, e.g. 1.3 × 1.3 for two of the kind Frag grenade; 1 for whoever carries none |
+| T, for their [exhaustion](#exhaustion) | = 1 − (exhaustion − 70) ÷ 30, at least 0 and at most 1 |
+| Combat rating of a side | = the sum of the Combat ratings of its Combatants [able to fight](#able-to-fight) |
+| Combat rating of the Enemies at a [Mission site](#mission-sites) | = the Combat rating of their side × the Ground factor of the Mission site, which its article states, rounded to the nearest whole number; they wait in rooms they know |
+| The odds, as measured | At 80% of the Enemies' Combat rating your team wins about three Missions of ten, at 100% half of them, at 120% two of three, and at 150% five of six |
 
 See also: [Tactical combat](#tactical-combat) · [Retreat](#retreat) · [Damage](#damage) · [Attributes](#attributes) · [Missions](#missions)
 
@@ -191,7 +193,7 @@ A Combatant is anyone who takes part in a [Tactical combat](#tactical-combat): e
 | Formulas |  |
 | --- | --- |
 | What they fight with | Their twelve [Attributes](#attributes), their weapon, the [armor](#damage) they wear, and the [Explosives](#equipment-and-storage) they carry |
-| Wounds | A Combatant who has lost [Health](#health) shoots, throws, and strikes worse |
+| Wounds | Take 4 × (1 − [Health](#health) left ÷ Health) Attribute levels off their [Shooting accuracy](#shooting-accuracy), [Throwing accuracy](#throwing-accuracy), and [Melee skill](#melee-skill) |
 | Armor | Starts each Tactical combat whole and absorbs the damage of hits before their Health does |
 | Leaving the Tactical combat | Killed when their Health reaches 0, or [Incapacitated](#incapacitated-agent) while still alive |
 | An Enemy | Belongs to their Mission site, and never recovers |
@@ -206,11 +208,17 @@ How much fire somebody bears before they keep their head down. Fire that comes c
 
 | Formulas |  |
 | --- | --- |
-| Ducking threshold | 5 points of Composure damage for each [Attribute level](#attributes); whoever has as much is Ducking, and does not shoot |
-| A shot of an opponent | 10 points where it hits, and less the farther it passes, down to none at 1.5 Tiles |
-| An explosion | Up to 40 points, less the farther off it is |
-| Fading | 1.4% of the Ducking threshold in each Time Unit |
-| Head up again | Once only 0.5 × the Ducking threshold is left |
+| Ducking threshold | = 5 × Composure; whoever has as much Composure damage is Ducking, and does not shoot |
+| Composure damage of a shot of an opponent | = 10 × (1 − distance ÷ 1.5) × D, where distance is how many Tiles off it passes, and 0 where it hits; none from 1.5 Tiles on |
+| D, for whoever is Ducking already | = 0.25, and 1 for anybody else |
+| Each pellet of a Shotgun | = the Composure damage of a shot ÷ 8 |
+| Composure damage of an explosion | = 40 × (1 − distance ÷ (2 × the radius of the [Explosive](#equipment-and-storage))), at least 0 |
+| Most Composure damage | = 2 × Ducking threshold |
+| P, how hard fire presses on them | = their Composure damage ÷ their Ducking threshold, at most 1 |
+| Their [Firing cone](#shooting-accuracy) | Is 1 + 0.5 × P times as wide |
+| Each of their steps | Takes 1 + 0.25 × P times as long |
+| Fading in each Time Unit | = 1.4% × Ducking threshold |
+| Head up again | Once their Composure damage is at most 0.5 × Ducking threshold |
 
 See also: [Tactical combat](#tactical-combat) · [Willpower](#willpower)
 
@@ -222,11 +230,13 @@ Contracting sends an [Agent](#agents) out to work for [money](#money-and-funding
 
 | Formulas |  |
 | --- | --- |
-| Income of one Agent each turn | (30 + 15 × ([Average level](#attributes) − 3)) × Work capacity |
-| Total | The income of every Agent on Contracting is added up, then rounded down |
+| Income of one Agent each turn | = (30 + 15 × ([Average level](#attributes) − 3)) × Work capacity |
+| Average level | = the sum of the twelve Attribute levels ÷ 12, rounded down to hundredths |
+| Work capacity | = 100% − 1% × (exhaustion − 30), at least 0% and at most 100% |
+| Contracting income | = the sum of the income of every Agent on Contracting, rounded down |
 | Exhaustion | +1 each turn, after the income is paid |
-| Contracting cap | 0 until a [Lead](#leads) unlocks Contracting; then 4 Agents |
-| Raising the Contracting cap | At each [operation](#faction-operations) level of Initiative [Mission sites](#mission-sites): +4 the first time you win one there, then +2 and +1 the first time you win one there against a second and a third [Faction](#factions); a second win against the same Faction adds nothing |
+| Contracting cap | = 4 + what won Initiative [Mission sites](#mission-sites) add; 0 until a [Lead](#leads) unlocks Contracting |
+| Raising the Contracting cap | At each [operation](#faction-operations) level of Initiative Mission sites: +4 the first time you win one there, then +2 and +1 the first time you win one there against a second and a third [Faction](#factions); a second win against the same Faction adds nothing |
 | Getting there and back | One turn [in transit](#transit) each way, with no income |
 
 See also: [Money and funding](#money-and-funding) · [Exhaustion](#exhaustion) · [Transit](#transit) · [Contracting opportunities](#contracting-opportunities)
@@ -239,11 +249,15 @@ A shot that hits deals damage to whoever it hits. How much depends on the weapon
 
 | Formulas |  |
 | --- | --- |
-| Damage of a hit | A whole number from weapon damage × (1 − 0.5), rounded up, to weapon damage × (1 + 0.5), rounded down; each is equally likely |
-| Damage of a blow, hand to hand | The same of 20 with a Knife, and of 10 with any other weapon; a blow also stuns |
+| Damage of a hit | = a whole number from B × (1 − 0.5), rounded up, to B × (1 + 0.5), rounded down; each is equally likely |
+| B, for a shot | = the weapon damage; a Shotgun makes 8 hits at once, each with the weapon damage ÷ 8 |
+| B, for a blow, hand to hand | = 20 with a Knife, and 10 with any other weapon; a blow also stuns |
 | Armor | That of the armor a [Combatant](#combatant) wears |
-| An [Explosive](#equipment-and-storage) | Harms everybody near where it bursts, friends included; the farther off somebody is, the less |
-| Armor in a hit | The damage first lowers armor, down to zero; only the rest removes Health |
+| Damage of an [Explosive](#equipment-and-storage) | = D × (1 − distance ÷ R) × the share of their body that it reaches, rounded down, where D is its damage and R its radius; it harms friends as well |
+| Stun of an Explosive | = the same with its Stun in place of its damage |
+| Flames | = 4 damage every 50 Ticks to whoever stands in them; ten Ticks are a Time Unit |
+| Armor removed | = damage, at most the armor left |
+| Health removed | = damage − armor removed, at most the Health left |
 | Lost armor | Costs no Health, and is whole again at the start of the next [Tactical combat](#tactical-combat) |
 | A miss | No damage, but it keeps heads down where it passes close |
 
@@ -259,7 +273,7 @@ A Deployable Agent is one you can send to a [Mission site](#mission-sites) right
 | --- | --- |
 | Where they are | [In base](#in-base-agent), on [Standby](#assignments) or [Training](#training), and not [in transit](#transit) |
 | What they carry | Any weapon but a Knife |
-| How worn down they may be | Not so worn down that they would be [incapacitated](#incapacitated-agent) the moment the [Tactical combat](#tactical-combat) starts |
+| How worn down they may be | [Health](#health) left of more than 0.1 × Health, and exhaustion below 100 |
 | Never deployable | An [Agent](#agents) in transit, deployed, [recovering](#recovery), on [Contracting](#contracting), or on an [Investigation](#investigations) |
 
 See also: [In base Agent](#in-base-agent) · [Incapacitated Agent](#incapacitated-agent) · [Missions](#missions)
@@ -270,12 +284,14 @@ Source: `content/compendium/compendium_articles/attribute_endurance.yaml`
 
 How long somebody can sprint, and how soon they have their breath back. Sprinting, throwing, and striking take Energy, and it comes back while they do anything else.
 
-| Formulas          |                                                                                  |
-| ----------------- | -------------------------------------------------------------------------------- |
-| Energy capacity   | 10 points for each [Attribute level](#attributes)                                |
-| What takes Energy | A Tile at a sprint takes 1 point, a throw 1.5, and a blow 3                      |
-| Energy recovery   | 0.05 points in each Time Unit for each Attribute level, but none during a sprint |
-| Out of breath     | Whoever has none left cannot sprint until 0.25 × their Energy capacity is back   |
+| Formulas |  |
+| --- | --- |
+| Energy capacity | = 10 × Endurance |
+| What takes Energy | A Tile at a sprint takes 1, and √2 times as much diagonally, a throw 1.5, and a blow 3 |
+| Energy recovery in each Time Unit | = 0.05 × Endurance × (1 − 0.01 × X), at least 0; none during a sprint |
+| X, the [exhaustion](#exhaustion) that they feel | = exhaustion − 30, at least 0 |
+| Exhaustion from Energy | = 0.04 × the Energy taken |
+| Out of breath | Whoever has less than 1 left cannot sprint until they have 0.25 × Energy capacity again |
 
 See also: [Exhaustion](#exhaustion) · [Speed](#speed)
 
@@ -287,14 +303,16 @@ The Agency keeps its weapons, [armor](#damage), Explosives, and rounds in Storag
 
 | Formulas |  |
 | --- | --- |
-| Selling | Brings 0.5 of the price, rounded down for the whole sale |
+| Selling | = 0.5 × the price of all that is sold together, rounded down |
 | Buying | At the full price, for much of it only once an interrogation has shown where to get it |
-| Price of rounds | Always for 10 of them; the cost of a purchase is rounded up |
+| Price of rounds | = rounds ÷ 10 × the price of the ammo, rounded up |
 | No gear | An Agent with no other weapon has their Knife, and one with no other armor wears their Standard uniform |
 | Explosives of an Agent | 4 at most, of all kinds together |
-| What an Agent carries with ease | 5 kg for each [Attribute level](#attributes) of [Strength](#strength); whoever carries more goes slower |
-| Weight of armor | 0.3 kg for each point of armor |
-| Rounds on a Mission | Each Agent takes 6 full magazines along, or an even share when Storage holds too few; what they shoot is used up |
+| What an Agent carries with ease | = 5 × [Strength](#strength), in kg |
+| Load | = the weight of their weapon + 0.3 × their points of armor + that of their Explosives, in kg |
+| Pace of whoever carries more | = their pace × (2 − Load ÷ what they carry with ease), at least 0.05 of it |
+| Rounds an Agent takes along | = 6 × the rounds of a full magazine, at most their share; what they shoot is used up |
+| Their share | = the rounds in Storage ÷ the deployed Agents who shoot the same ammo, rounded down |
 | Out of rounds | Whoever has shot their last round can only strike hand to hand and use their Explosives |
 | Explosives used up | The survivors take the same again from Storage, as far as it has them |
 | Too few rounds | Storage warns you once it holds fewer than 2 magazines for each Agent who needs them |
@@ -315,12 +333,14 @@ Exhaustion measures how tired an [Agent](#agents) is. Work and fighting raise it
 | Each [turn](#turns) of [Contracting](#contracting) | +1 |
 | Each turn of [Training](#training) | +1 |
 | Each turn on an [Investigation](#investigations) | +1 |
-| In a [Tactical combat](#tactical-combat) | +0.01 for each Time Unit, ten of which are a second, and more for whoever sprints, throws, or strikes |
-| Each [Mission](#missions) survived | +15, and +1 for each 1% of the team that was killed, rounded up, on top of what the Tactical combat cost |
-| Each turn on Standby or Recovery | −5, plus [Upgrades](#upgrades), never below 0 |
+| In a [Tactical combat](#tactical-combat) | = 0.01 × Time Units + 0.04 × Energy taken; ten Time Units are a second |
+| Energy taken | = 1 for each Tile at a sprint, and √2 times as much diagonally, + 1.5 for each throw + 3 for each blow |
+| Each [Mission](#missions) survived | = 15 + 1 × 100 × Agents killed ÷ Agents deployed, rounded up, on top of what the Tactical combat cost |
+| Lost each turn on Standby or Recovery | = 5 + 1 × purchases of the [Upgrade](#upgrades) Exhaustion recovery; exhaustion never falls below 0 |
 | [In transit](#transit) or deployed | No rest |
-| Work capacity: the share of their work that an Agent does | 100% up to 30 exhaustion, then 1% less for each point above it, down to 0% |
-| In a fight | Each point above 30 has an Agent lose their nerve sooner and get their breath back more slowly |
+| Work capacity: the share of their work that an Agent does | = 100% − 1% × (exhaustion − 30), at least 0% and at most 100% |
+| [Morale damage](#willpower) in a fight | = 0.5 × (exhaustion − 30), at least 0 |
+| [Energy recovery](#endurance) in a fight | Is 1 − 0.01 × (exhaustion − 30) times what it is for whoever is [rested](#rested-agent), at least 0 and at most 1 times |
 | New work can start at most at | 30; deploying to a [Mission site](#mission-sites) needs only that the Agent could still fight |
 | Work ends at | 70 or more: after that turn's work the Agent is sent to Standby |
 | [Unable to fight](#able-to-fight) at | 100 or more |
@@ -336,8 +356,12 @@ From time to time a [Faction](#factions) carries out an operation. Each operatio
 | Formulas |  |
 | --- | --- |
 | Level | Each operation has a level, which sets the reward for stopping it and the penalty for failing |
-| Stopped: the Mission is won | The reward of the level, e.g. [money](#money-and-funding) or funding |
-| Not stopped: the Mission is lost or the Mission site expires | The penalty of the level, e.g. more Panic or less funding |
+| Stopped: the Mission is won | The reward of the level, which the article of the Mission site states |
+| Not stopped: the Mission site expires | The whole penalty of the level, which the article of the Mission site states |
+| Not stopped: the Mission is lost | The part of the penalty that the Loss severity tells; an existential operation loses the Campaign all the same |
+| Loss severity | = S ÷ A, where S is the sum of [Attribute level](#attributes) × [Health](#health) left ÷ Health over the Enemies still [able to fight](#able-to-fight), and A the sum of the Attribute levels of all the Enemies of the Mission site |
+| Panic after a lost Mission | = the Panic of the penalty × Loss severity, rounded up to tenths of a percentage point |
+| [Funding](#money-and-funding) after a lost Mission | = the funding of the penalty × Loss severity, the loss rounded up |
 | Never twice in a row | A Faction does not repeat its previous operation when its level offers another |
 | Several at once | A new operation can begin while the Mission site of an earlier one is still open |
 
@@ -380,14 +404,13 @@ Source: `content/compendium/compendium_articles/mechanics_growth.yaml`
 
 An [Agent](#agents) gets better in two ways: by the [Missions](#missions) they survive, and by [Training](#training). Both bring Attribute points to all twelve [Attributes](#attributes) alike, and enough of them raise an Attribute to its next level. Each level costs more than the one before it, so a new Agent gets better soon and a master slowly.
 
-| Formulas                        |                                                                                |
-| ------------------------------- | ------------------------------------------------------------------------------ |
-| Each Mission survived           | +200 Attribute points to each Attribute, whether the Mission is won or lost    |
-| Each [turn](#turns) of Training | +10 Attribute points to each Attribute, plus [Upgrades](#upgrades)             |
-| The first Attribute level       | Costs 100 Attribute points                                                     |
-| Every further Attribute level   | Costs 1.5 times as much as the one before it                                   |
-| Part of the way                 | Counts as well: halfway to the next level, an Attribute is half a level better |
-| When it counts                  | From the next turn on                                                          |
+| Formulas |  |
+| --- | --- |
+| Each Mission survived | = 200 Attribute points to each Attribute, whether the Mission is won or lost |
+| Each [turn](#turns) of Training | = 10 + 2 × purchases of the [Upgrade](#upgrades) Training gain, to each Attribute |
+| Attribute points from a whole Attribute level to the next | = 100 × 1.5^n, where n is the level they start from, e.g. 0 for the first one |
+| Attribute level | = n + the Attribute points gained since n ÷ the Attribute points from n to the next, rounded down to hundredths, where n is the last whole level reached |
+| When it counts | From the next turn on |
 
 See also: [Attributes](#attributes) · [Training](#training) · [Missions](#missions) · [Training gain](#training-gain)
 
@@ -399,9 +422,9 @@ Health is how much harm an [Agent](#agents) or an Enemy takes before they die, a
 
 | Formulas |  |
 | --- | --- |
-| Health | 10 for each [Attribute level](#attributes) of Toughness |
+| Health | = 10 × Toughness |
 | None left | An Agent is killed; an Enemy is dead |
-| Lost Health in a [Tactical combat](#tactical-combat) | Lowers [Shooting accuracy](#shooting-accuracy), [Throwing accuracy](#throwing-accuracy), and [Melee skill](#melee-skill): by 4 Attribute levels for all of it, and by a part of that for a part of it |
+| [Attribute levels](#attributes) that wounds take in a [Tactical combat](#tactical-combat) | = 4 × (1 − Health left ÷ Health), off their [Shooting accuracy](#shooting-accuracy), [Throwing accuracy](#throwing-accuracy), and [Melee skill](#melee-skill) |
 | Healing | Only on [Recovery](#recovery), where every Agent who comes back from a [Mission](#missions) with lost Health is sent |
 | [Growth](#growth) of Toughness | Raises the Health an Agent has left as well, and heals nothing |
 
@@ -416,8 +439,8 @@ Hiring adds an [Agent](#agents) to your Agency for a one-time cost, and every Ag
 | Formulas |  |
 | --- | --- |
 | Hire cost | 50 [money](#money-and-funding) |
-| Upkeep | 10 money for each Agent each turn, including Agents [in transit](#transit), [deployed](#missions), or on [Recovery](#recovery) |
-| Agent cap | 20 Agents, plus [Upgrades](#upgrades) |
+| Upkeep each turn | = 10 money × Agents, including those [in transit](#transit), [deployed](#missions), or on [Recovery](#recovery) |
+| Agent cap | = 20 + 20 × purchases of the [Upgrade](#upgrades) Agent cap |
 | A hired Agent | Counts toward the cap and upkeep at once, and arrives on [Standby](#assignments) next turn |
 | Dismissing | Only an Agent on Standby who is not in transit; they never return |
 
@@ -442,12 +465,12 @@ Source: `content/compendium/compendium_articles/mechanics_incapacitated_agent.ya
 
 An Incapacitated Agent is alive but cannot fight on in a [Tactical combat](#tactical-combat). They take no further part in it, nobody attacks them any more, and they come home with the others, also after a [retreat](#retreat). An [Agent](#agents) who would be incapacitated the moment a Tactical combat starts cannot be [deployed](#missions).
 
-| Formulas                 |                                                                                        |
-| ------------------------ | -------------------------------------------------------------------------------------- |
-| Too [wounded](#recovery) | No more than 0.1 × their [Health](#health) left                                        |
-| Too worn down            | [Exhaustion](#exhaustion) of 100 or more                                               |
-| Unconscious              | Stunned by a blow or by an [Explosive](#equipment-and-storage); they may come to again |
-| Alive                    | An Agent who has no Health left is killed, not incapacitated                           |
+| Formulas |  |
+| --- | --- |
+| Too [wounded](#recovery) | [Health](#health) left of at most 0.1 × Health |
+| Too worn down | [Exhaustion](#exhaustion) of 100 or more |
+| Unconscious | Stun of at least the Health they have left; awake again once it is at most 0.5 × that Health |
+| Alive | An Agent who has no Health left is killed, not incapacitated |
 
 See also: [Tactical combat](#tactical-combat) · [Deployable Agent](#deployable-agent) · [Exhaustion](#exhaustion)
 
@@ -459,12 +482,14 @@ An Investigation is a team of [Agents](#agents) following a [Lead](#leads). Each
 
 | Formulas |  |
 | --- | --- |
-| What one Agent brings each turn | (1 + 1 × ([Average level](#attributes) − 3)) × [Work capacity](#exhaustion), rounded down to hundredths |
-| Progress each turn | The sum of what every Agent of the team brings, × team efficiency, rounded down to hundredths |
-| Team efficiency | n^0.8 ÷ n for n Agents at work: 1 for one Agent, and less for each Agent as the team grows |
-| Target | From the required progress of the Lead up to 150% of it, set at the start and hidden |
+| Progress each turn | = the sum of what every Agent of the team brings × team efficiency, rounded down to hundredths |
+| What one Agent brings | = (1 + 1 × ([Average level](#attributes) − 3)) × [Work capacity](#exhaustion), rounded down to hundredths |
+| Average level | = the sum of the twelve Attribute levels ÷ 12, rounded down to hundredths |
+| Work capacity | = 100% − 1% × (exhaustion − 30), at least 0% and at most 100% |
+| Team efficiency | = n^0.8 ÷ n for n Agents at work: 1 for one Agent, and less for each Agent as the team grows |
+| Target | = a whole number from the required progress of the Lead to 150% of it, rounded up; each is equally likely, and it is set at the start and hidden |
 | Assessment | At 25% of the required progress you learn the required progress and the range of the target |
-| Removing Agents | Progress × (what those who stay bring ÷ what the whole team brought), rounded down |
+| Progress after removing Agents | = progress × what those who stay bring ÷ what the whole team brought, rounded down to hundredths |
 | Removing every Agent | The Investigation is abandoned; a new one starts from zero |
 | Completion | The effect of the Lead takes place, e.g. a Mission site appears, and the team goes to [Standby](#assignments), [in transit](#transit) |
 | Exhaustion | +1 for each Agent each turn of work |
@@ -497,9 +522,13 @@ How well somebody strikes hand to hand, and how well they ward off such a strike
 
 | Formulas |  |
 | --- | --- |
-| Strike chance | A² ÷ (A² + D²), where A is 1.2 to the power of their Melee skill, and D is 1.2 to the power of that of their target |
-| A blow that hits | Deals the [damage](#damage) of 20 with a Knife and of 10 with any other weapon, and brings 42 points of Stun |
-| Wounds | Count like missing [Attribute levels](#attributes): 4 for all of their [Health](#health), and a part of that for a part of it |
+| Strike chance | = A² ÷ (A² + D²), rounded down to tenths of a percent; 100% against whoever does not face the attacker |
+| A, for the attacker | = 1.2^M, with the M of the attacker |
+| D, for the target | = 1.2^M, with the M of the target |
+| M, their Melee skill with their wounds | = Melee skill − 4 × (1 − [Health](#health) left ÷ Health), at least 0 |
+| [Damage](#damage) of a blow that hits | = a whole number from B × (1 − 0.5), rounded up, to B × (1 + 0.5), rounded down; each is equally likely |
+| B, for the weapon | = 20 with a Knife, and 10 with any other |
+| Stun of a blow that hits | = 42 |
 
 See also: [Damage](#damage) · [Able to fight](#able-to-fight)
 
@@ -515,7 +544,7 @@ A Mission site is a place where Enemies wait for a fight. Some appear when an [I
 | Last turn | A team [deployed](#missions) on the last turn still fights |
 | One attempt | Once a team is deployed, no other team can be sent, and the team cannot be called back |
 | Expired, from an Investigation | No penalty |
-| Expired, from a Faction operation | The same penalty as a lost Mission |
+| Expired, from a Faction operation | The whole penalty, of which a lost Mission costs only a part |
 | Faction eliminated | Its open Mission sites are cancelled, with no reward and no penalty |
 | Enemies | Listed at the Mission site before you deploy, with their [Combat rating](#combat-rating) |
 
@@ -530,16 +559,19 @@ A Mission is your team's one attempt at a [Mission site](#mission-sites). You de
 | Formulas |  |
 | --- | --- |
 | Who can deploy | Agents on [Standby](#assignments) or [Training](#training), however tired, unless too worn down to fight |
-| Transport cap | 8 Agents deployed at one time, over all Missions, plus [Upgrades](#upgrades) |
+| Transport cap | = 8 + 8 × purchases of the [Upgrade](#upgrades) Transport cap: the Agents deployed at one time, over all Missions |
 | Team limit | Each Mission site takes only as many Agents as its Combat map has room for |
 | Play it yourself | You [lead](#leads) your Agents, who fight on their own until you order something else; the result stands |
 | Auto-resolve | Your Agents fight on their own, by the same rules, and you see the result at once |
 | Redo | Until you advance the next turn, you can fight an auto-resolved Mission again and lead your Agents; the last result counts, and what you did in the new turn is lost |
 | Won | No Enemy is able to fight; the rewards of the Mission site apply |
-| Lost | The team [retreats](#retreat), or no Agent is able to fight; no reward, and a [Faction operation](#faction-operations) that was not stopped applies its penalty |
-| What survivors learn | +200 [Attribute points](#growth) to each [Attribute](#attributes) |
-| Exhaustion of survivors | +15, and +1 for each 1% of the team that was killed, rounded up, on top of what the Tactical combat cost |
-| After the Tactical combat | Survivors who have lost [Health](#health) go to [Recovery](#recovery), the others to Standby; all are [in transit](#transit) for a turn |
+| Lost | The team [retreats](#retreat), or no Agent is able to fight; no reward, and a [Faction operation](#faction-operations) that was not stopped applies a part of its penalty |
+| Loss severity | = S ÷ A, where S is the sum of [Attribute level](#attributes) × [Health](#health) left ÷ Health over the Enemies still able to fight, and A the sum of the Attribute levels of all the Enemies of the Mission site |
+| [Panic](#panic) after a lost Mission | = the Panic of the penalty × Loss severity, rounded up to tenths of a percentage point |
+| [Funding](#money-and-funding) after a lost Mission | = the funding of the penalty × Loss severity, the loss rounded up |
+| What survivors learn | +200 [Attribute points](#growth) to each Attribute |
+| Exhaustion of survivors | = 15 + 1 × 100 × Agents killed ÷ Agents deployed, rounded up, on top of what the Tactical combat cost |
+| After the Tactical combat | Survivors who have lost Health go to [Recovery](#recovery), the others to Standby; all are [in transit](#transit) for a turn |
 
 See also: [Mission sites](#mission-sites) · [Tactical combat](#tactical-combat) · [Retreat](#retreat) · [Growth](#growth) · [Transport cap](#transport-cap)
 
@@ -549,13 +581,15 @@ Source: `content/compendium/compendium_articles/mechanics_money_and_funding.yaml
 
 Money pays for [hiring](#hiring-and-upkeep), upkeep, and [Upgrades](#upgrades). Each [turn](#turns) you receive your funding and what your [Agents](#agents) earn by [Contracting](#contracting), and then pay upkeep. Won [Missions](#missions) add money and can raise funding, and [Faction operations](#faction-operations) you fail to stop can cut it. If your money is below zero when a turn ends, the Campaign is lost.
 
-| Formulas                          |                                                                |
-| --------------------------------- | -------------------------------------------------------------- |
-| Income each turn                  | Funding + Contracting income                                   |
-| Upkeep each turn                  | Paid in full after income, even when it takes money below zero |
-| Hiring and Upgrades               | Need the whole price in hand                                   |
-| Funding                           | Never below 0; a change counts from the next turn's income     |
-| Money below zero when a turn ends | [Defeat](#winning-and-losing); exactly 0 is safe               |
+| Formulas |  |
+| --- | --- |
+| Money after a turn | = money + income − upkeep + the money of the Missions won |
+| Income | = funding + Contracting income |
+| Contracting income | = the sum of the income of every Agent on Contracting, rounded down |
+| Upkeep | = 10 × Agents, paid in full after income, even when it takes money below zero |
+| Hiring and Upgrades | Need the whole price in hand |
+| Funding after a turn | = funding + every change to it in the turn, at least 0; it counts from the next turn's income |
+| Money below zero when a turn ends | [Defeat](#winning-and-losing); exactly 0 is safe |
 
 See also: [Contracting](#contracting) · [Hiring and upkeep](#hiring-and-upkeep) · [Upgrades](#upgrades) · [Winning and losing](#winning-and-losing)
 
@@ -571,7 +605,7 @@ Panic measures how frightened the world is, from 0% to 100%. [Faction operations
 | [Defeat](#winning-and-losing) at | 100% or more |
 | Raised by | A lost Mission against a Faction operation, or its [Mission site](#mission-sites) expiring |
 | Lowered by | Winning a Mission whose reward lowers Panic |
-| Changes | Counted in hundredths of a percentage point, added up once each [turn](#turns), and kept between 0% and 100% |
+| Panic after a [turn](#turns) | = Panic + all that raised it in the turn − all that lowered it, in hundredths of a percentage point, at least 0% and at most 100% |
 
 See also: [Faction operations](#faction-operations) · [Winning and losing](#winning-and-losing) · [Keeping Panic down](#keeping-panic-down)
 
@@ -583,10 +617,16 @@ How far somebody sees and shoots, how soon they notice an opponent, and how much
 
 | Formulas |  |
 | --- | --- |
-| Sight range | 25 Tiles, and 1 more for each [Attribute level](#attributes) |
-| Noticing distance | 20 Tiles for an opponent who walks, and 2 more for each Attribute level of Perception above their Stealth |
-| Hiding distance | 3 Tiles, and 2 more for each Attribute level; only from there on does cover hide an opponent in full |
-| Hearing | 0.5 Tiles farther for each Attribute level of Perception above the Stealth of whoever is heard |
+| Sight range | = 25 + 1 × Perception, in Tiles, rounded down |
+| Noticing distance | = M + 2 × (Perception − Stealth of the opponent), in Tiles, at least 3 |
+| M, for how the opponent moves | = 16 for whoever creeps or stands still, 20 for whoever walks, and 25 for whoever sprints |
+| Detection chance: to notice an opponent within the Noticing distance | = (1 − S × N) × (1 − H × C); none beyond that distance |
+| S, for an opponent to the side | = (angle − 45°) ÷ 15°, at least 0 and at most 1, where angle is how far to the side of where they look the opponent is |
+| N, for how much the side counts | = (distance − 3) ÷ (13 − 3), at least 0 and at most 1 |
+| H, for cover | = the share of the body of the opponent that is hidden |
+| C, for how much cover counts | = (distance − 3) ÷ (Hiding distance − 3), at least 0 and at most 1 |
+| Hiding distance | = 3 + 2 × Perception, in Tiles |
+| How far off they hear somebody | = Noise + 0.5 × (Perception − Stealth of whoever is heard), in Tiles; a shot is heard 40 Tiles off by anybody |
 
 See also: [Stealth](#stealth) · [Tactical combat](#tactical-combat)
 
@@ -612,8 +652,10 @@ An [Agent](#agents) who comes back from a [Mission](#missions) with lost [Health
 
 | Formulas |  |
 | --- | --- |
-| Health regained each [turn](#turns) | 2% of all the Health the Agent can have, plus [Upgrades](#upgrades), rounded up to hundredths |
-| Exhaustion lost each turn | 5, plus Upgrades, as on [Standby](#assignments) |
+| Health regained each [turn](#turns) | = R% × Health, rounded up to hundredths |
+| R | = 2 + 1 × purchases of the [Upgrade](#upgrades) Health recovery |
+| Turns until healed | = Health lost ÷ Health regained each turn, rounded up |
+| Exhaustion lost each turn | = 5 + 1 × purchases of the Upgrade Exhaustion recovery, as on [Standby](#assignments) |
 | First healing | A survivor arrives the turn after the [Tactical combat](#tactical-combat) and starts to heal the turn after that |
 | Once healed | The Agent returns to Standby at once, without [transit](#transit) |
 | While on Recovery | No orders, no [income](#money-and-funding), no [Training](#training), no dismissal; [upkeep](#hiring-and-upkeep) is still paid |
@@ -628,10 +670,11 @@ How soon somebody answers what happens, and how fast they swing round, raise the
 
 | Formulas |  |
 | --- | --- |
-| Reaction time | How long it takes them to answer what they see or hear |
-| Handling time | How long it takes them to swing round, to raise their weapon, and to aim it; longer with a heavy one |
-| From [Attribute level](#attributes) 5 on | Both are 5 ÷ their Attribute level of what they are at Attribute level 5 |
-| Below it | Both are longer by 0.2 × what they are at Attribute level 5 for each Attribute level they lack |
+| Reaction time | = 20 × L Ticks, rounded up, and 80 × L to an opponent who is not in front of them; ten Ticks are a Time Unit |
+| Time of a [turn](#turns) by 45° | = 10 × L Ticks, rounded up |
+| Time to raise their weapon | = the time to raise it that its article states × L, rounded up, and 0.5 × that for a Hip shot |
+| Time of an Aim | = n × (Aim half-time of their weapon × L, rounded up), with n as the article about [Shooting accuracy](#shooting-accuracy) states it |
+| L, the Level factor | = 5 ÷ Reflexes from [Attribute level](#attributes) 5 on, and 1 + 0.2 × (5 − Reflexes) below it |
 
 See also: [Tactical combat](#tactical-combat) · [Perception](#perception)
 
@@ -644,8 +687,8 @@ A Rested Agent has no [exhaustion](#exhaustion) left, so more rest cannot make t
 | Formulas |  |
 | --- | --- |
 | Exhaustion | 0 |
-| Getting there | Each [turn](#turns) on [Standby](#assignments) or [Recovery](#recovery) lowers exhaustion by 5, plus [Upgrades](#upgrades) |
-| Max [combat rating](#combat-rating) | The combat rating the [Agent](#agents) would have if they were Rested and had lost no Health |
+| Exhaustion lost each [turn](#turns) on [Standby](#assignments) or [Recovery](#recovery) | = 5 + 1 × purchases of the [Upgrade](#upgrades) Exhaustion recovery |
+| Rested [Combat rating](#combat-rating) | The Combat rating the [Agent](#agents) would have if they were Rested and had lost no Health |
 
 See also: [Exhaustion](#exhaustion) · [Fit to start work](#fit-to-start-work) · [Combat rating](#combat-rating)
 
@@ -672,9 +715,19 @@ How near to where somebody aims their shots go. Every shot strays somewhere with
 
 | Formulas |  |
 | --- | --- |
-| Firing cone from [Attribute level](#attributes) 5 on | The Spread of their weapon × 5 ÷ their Attribute level |
-| Firing cone below it | The Spread of their weapon, and 0.2 × that more for each Attribute level they lack |
-| Wounds | Count like missing Attribute levels: 4 for all of their [Health](#health), and a part of that for a part of it |
+| Firing cone | = S × U × F × V × K × L; a pellet of a Shotgun strays by at least 2° |
+| S, the Spread of their weapon after an Aim | = B + (B₀ − B) × 0.5^(n × k ÷ (1 + c ÷ t)), where B₀ is the Spread of the weapon before an Aim, or what an earlier Aim at the same target left of it, and B its best Spread; the article of the weapon states both |
+| n, the length of the Aim | = 0 for a Hip shot, 1 for a Snap shot, 1 for a Burst, 1 for a Full auto, 3 for an Aimed shot, and 6 for a Scoped shot |
+| k, for how they hold themselves | = 1.5 for whoever kneels, and 1 for whoever stands |
+| c ÷ t, for a target who moves | = how many degrees the target crosses their view by in a Time Unit ÷ the tracking of the weapon; 0 for a target who stands still |
+| Each further shot of a Burst or a Full auto | Adds the kick of the weapon to S, and 0.7 × that for whoever kneels, at most up to the Spread before an Aim |
+| U, the Unsteadiness that a step leaves | = 1 + (u − 1) × 0.5^(Ticks since the step ÷ 30), where u is 1 after creeping, 1.5 after walking, and 2 after a sprint |
+| F, their Spread factor | = 1 + 0.5 × P |
+| P, how hard fire presses on them | = their [Composure damage](#composure) ÷ their Ducking threshold, at most 1 |
+| V, for a shot from the side or from behind | = 0.85 where the target does not face the shooter, and 1 otherwise |
+| K, for a target whom nobody of their side sees | = 1.5, and 1 for any other |
+| L, the Level factor | = 5 ÷ A from [Attribute level](#attributes) 5 on, and 1 + 0.2 × (5 − A) below it |
+| A, their Shooting accuracy with their wounds | = Shooting accuracy − 4 × (1 − [Health](#health) left ÷ Health), at least 0 |
 
 See also: [Tactical combat](#tactical-combat) · [Combat rating](#combat-rating) · [Composure](#composure)
 
@@ -684,11 +737,13 @@ Source: `content/compendium/compendium_articles/attribute_speed.yaml`
 
 How fast somebody goes, whether they creep, walk, or sprint. Whoever is fast spends less time in the open and is sooner behind the next cover.
 
-| Formulas      |                                                                                                    |
-| ------------- | -------------------------------------------------------------------------------------------------- |
-| Standard pace | 0.2 Tiles in each Time Unit, and 0.02 more for each [Attribute level](#attributes)                 |
-| Sprint pace   | Faster than the Standard pace, but it takes Energy, is heard farther off, and spoils the next shot |
-| Slower        | Goes whoever carries more than their [Carrying capacity](#strength), and whoever is under fire     |
+| Formulas                         |                                                                             |
+| -------------------------------- | --------------------------------------------------------------------------- |
+| Pace                             | = Standard pace × G × W ÷ (1 + 0.25 × P), in Tiles for each Time Unit       |
+| Standard pace                    | = 0.2 + 0.02 × Speed                                                        |
+| G, for how they go               | = 0.67 for whoever creeps, 1 for whoever walks, and 1.5 for whoever sprints |
+| W, for what they carry           | = 2 − Load ÷ [Carrying capacity](#strength), at least 0.05 and at most 1    |
+| P, how hard fire presses on them | = their [Composure damage](#composure) ÷ their Ducking threshold, at most 1 |
 
 See also: [Endurance](#endurance) · [Strength](#strength) · [Composure](#composure)
 
@@ -700,9 +755,10 @@ How near somebody comes before an opponent notices them, and how little is heard
 
 | Formulas |  |
 | --- | --- |
-| Noticing distance | 20 Tiles for whoever walks, 16 for whoever creeps or stands still, and 25 for whoever sprints |
-| Noise | A step is heard 5 Tiles off, a cautious one 1, and one at a sprint 8 |
-| Better than their Perception | Each [Attribute level](#attributes) of Stealth above it takes 2 Tiles off the Noticing distance and 0.5 off the Noise, and each below it adds as much |
+| Noticing distance | = M + 2 × (Perception of the opponent − Stealth), in Tiles, at least 3 |
+| M, for how they move | = 16 for whoever creeps or stands still, 20 for whoever walks, and 25 for whoever sprints |
+| How far off they are heard | = Noise + 0.5 × (Perception of the opponent − Stealth), in Tiles |
+| Noise | = 1 for a cautious step, 5 for a step, 8 for one at a sprint, 8 for opening a door, and 6 for a blow |
 | A shot | Is heard 40 Tiles off, whoever fires it |
 
 See also: [Perception](#perception) · [Tactical combat](#tactical-combat)
@@ -715,9 +771,11 @@ How much somebody carries with ease, and how far they throw. Heavy [armor](#dama
 
 | Formulas |  |
 | --- | --- |
-| Carrying capacity | 5 kg for each [Attribute level](#attributes) |
-| Too heavy a load | Takes the share off their pace that it lies above their Carrying capacity, e.g. a tenth for a tenth too much |
-| Throw range | 10 Tiles, and 1 more for each Attribute level |
+| Carrying capacity | = 5 × Strength, in kg |
+| Load | = the weight of their weapon + 0.3 × their points of armor + that of their [Explosives](#equipment-and-storage), in kg |
+| What is left of their pace | = 2 − Load ÷ Carrying capacity, at least 0.05 and at most 1 |
+| Throw range | = 10 + 1 × Strength, in Tiles |
+| How far they throw an Explosive | = its range, which its article states, × Throw range ÷ (10 + 1 × 5), in Tiles, rounded down |
 
 See also: [Equipment and Storage](#equipment-and-storage) · [Throwing accuracy](#throwing-accuracy)
 
@@ -763,9 +821,9 @@ How near to where somebody throws an [Explosive](#equipment-and-storage) it come
 
 | Formulas |  |
 | --- | --- |
-| Throw scatter from [Attribute level](#attributes) 5 on | At most 0.1 × the distance × 5 ÷ their Attribute level |
-| Throw scatter below it | At most 0.1 × the distance, and 0.2 × that more for each Attribute level they lack |
-| Wounds | Count like missing Attribute levels: 4 for all of their [Health](#health), and a part of that for a part of it |
+| Throw scatter | = 0.1 × distance × L at most, in Tiles; every point within it is equally likely |
+| L, the Level factor | = 5 ÷ A from [Attribute level](#attributes) 5 on, and 1 + 0.2 × (5 − A) below it |
+| A, their Throwing accuracy with their wounds | = Throwing accuracy − 4 × (1 − [Health](#health) left ÷ Health), at least 0 |
 
 See also: [Tactical combat](#tactical-combat) · [Strength](#strength)
 
@@ -775,10 +833,10 @@ Source: `content/compendium/compendium_articles/attribute_toughness.yaml`
 
 How much harm somebody takes before they fall. A hit uses up their [armor](#damage) first, so Toughness counts most for whoever wears little of it.
 
-| Formulas          |                                                   |
-| ----------------- | ------------------------------------------------- |
-| [Health](#health) | 10 points for each [Attribute level](#attributes) |
-| Out of the fight  | With no more than 0.1 × their Health left         |
+| Formulas          |                                |
+| ----------------- | ------------------------------ |
+| [Health](#health) | = 10 × Toughness               |
+| Out of the fight  | With at most 0.1 × Health left |
 
 See also: [Health](#health) · [Damage](#damage) · [Able to fight](#able-to-fight)
 
@@ -790,10 +848,11 @@ Training raises all of an [Agent](#agents)'s [Attributes](#attributes) a little 
 
 | Formulas |  |
 | --- | --- |
-| Gained each turn | +10 [Attribute points](#growth) to each Attribute, plus [Upgrades](#upgrades) |
-| Chance to gain them | Certain up to 30 exhaustion; above it, 1% less likely for each further point |
+| [Attribute points](#growth) gained each turn | = 10 + 2 × purchases of the [Upgrade](#upgrades) Training gain, to each Attribute |
+| Chance to gain them | = Work capacity |
+| Work capacity | = 100% − 1% × (exhaustion − 30), at least 0% and at most 100% |
 | Exhaustion | +1 each turn |
-| Training cap | 10 Agents, plus Upgrades |
+| Training cap | = 10 + 10 × purchases of the Upgrade Training cap |
 | Moving between [Standby](#assignments) and Training | At once, without [transit](#transit) |
 
 See also: [Growth](#growth) · [Exhaustion](#exhaustion) · [Training cap](#training-cap) · [Training gain](#training-gain)
@@ -847,7 +906,7 @@ Upgrades are permanent improvements bought with [money](#money-and-funding). Eac
 | Formulas                                 |                                                                |
 | ---------------------------------------- | -------------------------------------------------------------- |
 | Price                                    | Fixed for each Upgrade; it never rises                         |
-| Buying again                             | Every purchase adds the same amount                            |
+| What an Upgrade adds in all              | = what one purchase adds × purchases                           |
 | Caps                                     | Raised at once                                                 |
 | [Training](#training), rest, and healing | Faster from the next [turn](#turns)                            |
 | Who benefits                             | Every Agent, including those [hired](#hiring-and-upkeep) later |
@@ -862,11 +921,15 @@ How much loss and fear somebody bears before they may lose their nerve. Whoever 
 
 | Formulas |  |
 | --- | --- |
-| Nerve threshold | 10 points of Morale damage for each [Attribute level](#attributes); the more somebody has above it, the likelier they lose their nerve |
-| Somebody of their side falls | Up to 20 points, and less in a large team |
-| A wound | 40 points for all of their [Health](#health), and a part of that for a part of it |
-| An opponent falls | Takes up to 10 points off again |
-| [Exhaustion](#exhaustion) above 30 | Adds 0.5 for each point |
+| Nerve threshold | = 10 × Willpower |
+| Chance to lose their nerve | = (M − Nerve threshold) ÷ Nerve threshold, each time that what happens adds to M and leaves it above the Nerve threshold |
+| M, their Morale damage | = what they have seen and suffered + 0.5 × ([exhaustion](#exhaustion) − 30), at most 2 × Nerve threshold; exhaustion up to 30 adds nothing |
+| Somebody of their side falls | = 160 ÷ the [Combatants](#combatant) their side started with, at most 20 |
+| A wound | = 40 × [Health](#health) removed ÷ Health |
+| The first sight of an Enemy with Terror | = the Terror of the Enemy, which their article states |
+| An opponent falls | = 80 ÷ the Combatants the other side started with, at most 10, taken off again |
+| Whoever loses their nerve | Freezes, flees, or shoots wildly for 1500 Ticks, i.e. a tenth as many Time Units, with the odds 2 : 2 : 1 |
+| Afterwards | M is at most 0.8 × Nerve threshold |
 
 See also: [Tactical combat](#tactical-combat) · [Exhaustion](#exhaustion) · [Composure](#composure)
 

@@ -20,7 +20,7 @@ Two principles shape every article. An article never states a value of the game 
 | --- | --- |
 | Compendium article | One entry of the Compendium, a [GDR](../foundation/core-concepts.md#game-build-and-content) of [Type](../foundation/core-concepts.md#data-modeling) CompendiumArticle: a Guide article, a Mechanics article, or a Subject article. |
 | Guide article | A Compendium article that gives a new Player short orientation on how to play. |
-| Mechanics article | A Compendium article that explains one mechanic of the game: a short introduction followed by its formulas. |
+| Mechanics article | A Compendium article that explains one mechanic of the game: a short introduction followed by its [formulas in full](#formulas-in-full). |
 | Subject article | A Compendium article that describes one GDR of the game, its subject, e.g. one kind of Enemy. |
 | Placeholder | A marker in the text of a Compendium article that names a GDR property and is replaced by the value of that property. |
 | Article term | A word or phrase that names a Compendium article, so that its first mention in another article links to that article. |
@@ -94,9 +94,10 @@ A Placeholder keeps a value of the game out of authored text: the article says w
 | --- | --- |
 | `{gdr_id.property}` | The value of the property `property` of the GDR whose identifier is `gdr_id`. |
 | `{gdr_id.property.N}` | Entry N of the list that is the value of that property, where entry 1 is the first. |
-| `{subject.property}` and `{subject.property.N}` | The same, read from the subject of the Subject article that contains the Placeholder. |
+| `{gdr_id.property.key}` | The entry under the key `key` of the mapping that is the value of that property. |
+| `{subject.property}`, `{subject.property.N}`, and `{subject.property.key}` | The same, read from the subject of the Subject article that contains the Placeholder. |
 
-A Placeholder shows a number, a text, or, for a reference to another GDR, the `name` of that GDR; it cannot show a whole list or a mapping. It calculates nothing and adds no unit, so the author writes every unit and operator around it, e.g. `{recovery.health_recovery_pct_per_turn}%`, or `{equipment.sale_price_fraction} × the price` for a fraction. A brace that is to appear as a brace is written twice.
+A Placeholder shows a number, a text, or, for a reference to another GDR, the `name` of that GDR; it cannot show a whole list or a whole mapping. It calculates nothing and adds no unit, so the author writes every unit and operator around it, e.g. `{recovery.health_recovery_pct_per_turn}%`, or `{equipment.sale_price_fraction} × the price` for a fraction. A brace that is to appear as a brace is written twice.
 
 The value is always that of the game data and never that of the [Campaign](../foundation/core-concepts.md#campaign-and-session) being played. E.g., `{recovery.health_recovery_pct_per_turn}` shows the Health recovery before any [Upgrade](domain-model.md#agency-and-agents), whatever Upgrades the Agency has bought.
 
@@ -114,13 +115,14 @@ A Placeholder may show only what the Player may know wherever the article is sho
 | Armor | `name`, `base_armor`, `price` | Any |
 | AmmoType | Every property | Any |
 | Explosive | `name`, `damage`, `stun`, `blast_radius`, `burn_radius`, `rating_factor`, `weight`, `price` | Any |
-| WeaponHandling | `blow_damage` | Any |
+| WeaponHandling | `blow_damage`, `pellets`, `pellet_spread` | Any |
 | EquipmentParameters | Every property | Any |
 | CombatParameters | Every property | Any |
 | CombatRatingParameters | Every property | Any |
 | AttributeParameters | Every property | Any |
 | TacticalCombatParameters | Every property | Any |
 | TacticalDetectionParameters | Every property | Any |
+| TacticalAiParameters | `reaction_delay`, `unseen_reaction_delay` | Any |
 | TacticalStrainParameters | Every property | Any |
 | EconomyParameters | Every property | Any |
 | Upgrade | Every property | Any |
@@ -149,6 +151,16 @@ So the article about one waits until the Player has met its subject. An Enemy is
 Links between articles are found by rule, as in a reference work in which the first mention of a topic links to its page: an author writes no link, and a new article is linked from every article that mentions it. So an article only lists the Article terms by which others mention it, and where one Article term contains another, e.g. "Mission site" and "Mission", the longer one counts. What a Placeholder inserts is never a mention.
 
 A user interface can use the Article terms in the same way to link a word of its own to the article that explains it, e.g. the label "Health" of a table.
+
+# Formulas in full
+
+A Player who looks up a mechanic wants to be able to work its numbers out by hand. So wherever a Mechanics article tells what a number comes to, it gives the whole formula, and never only what raises or lowers that number, e.g. not "it grows with the Health".
+
+- The `label` of the row names the result, and its `text` starts with "=" and gives the calculation, with its rounding and its limits.
+- A formula too long to read at once is split into sub-formulas, each a row of its own below the formula that uses it, e.g. a rating that is "100 × A × H", then a row for A and a row for H. A single letter may stand for a part that no Glossary names.
+- Everything a formula names is a number, a value that the Player sees in the game, a row of the same article, or the subject of another article that explains it. A value that differs for each GDR of a Type, e.g. for each Weapon, is on the Data sheet of its Subject article.
+
+A row that states no number, e.g. who may be deployed, says exactly when it holds.
 
 # Coverage of parameter GDRs
 

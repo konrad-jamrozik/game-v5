@@ -71,9 +71,9 @@ describe('parseTemplate and formatValue', () => {
   test('splits text and placeholders and unescapes doubled braces', () => {
     expect(parseTemplate('a {x.y} b {subject.z.2} {{c}}')).toEqual([
       { kind: 'text', text: 'a ' },
-      { kind: 'placeholder', gdr: 'x', property: 'y', index: undefined },
+      { kind: 'placeholder', gdr: 'x', property: 'y', entry: undefined },
       { kind: 'text', text: ' b ' },
-      { kind: 'placeholder', gdr: 'subject', property: 'z', index: 2 },
+      { kind: 'placeholder', gdr: 'subject', property: 'z', entry: 2 },
       { kind: 'text', text: ' {c}' },
     ])
   })
@@ -172,6 +172,7 @@ describe('Compendium article GDR validation', () => {
       ['{agent_parameters.experience_per_mission_survived}', 'needs an index'],
       ['{agent_parameters.experience_per_mission_survived.3}', 'beyond the 2 entries'],
       ['{agent_parameters.exhaustion_per_mission.1}', 'not a list'],
+      ['{agent_parameters.exhaustion_per_mission.first}', 'not a mapping'],
     ]
     for (const [placeholder, message] of cases) {
       const findings = findingsOf([mechanics('mechanics_x', 'X', [`body: 'Value ${placeholder}.'`])])

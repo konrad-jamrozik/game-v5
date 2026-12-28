@@ -9,8 +9,8 @@ body: >-
 formulas:
   - label: 'Exhaustion'
     text: '0'
-  - label: 'Getting there'
-    text: 'Each turn on Standby or Recovery lowers exhaustion by {recovery.exhaustion_recovery_per_turn}, plus Upgrades'
-  - label: 'Max combat rating'
-    text: 'The combat rating the Agent would have if they were Rested and had lost no Health'
+  - label: 'Exhaustion lost each turn on Standby or Recovery'
+    text: '= {recovery.exhaustion_recovery_per_turn} + {exhaustion_recovery.increment} × purchases of the Upgrade {exhaustion_recovery.name}'
+  - label: 'Rested Combat rating'
+    text: 'The Combat rating the Agent would have if they were Rested and had lost no Health'
 see_also: [mechanics_exhaustion, mechanics_fit_to_start_work, mechanics_combat_rating]

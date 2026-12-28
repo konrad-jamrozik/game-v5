@@ -11,9 +11,17 @@ body: >-
   counts, so two beginners hit each other as often as two masters do.
 formulas:
   - label: 'Strike chance'
-    text: 'A² ÷ (A² + D²), where A is {tactical_combat_parameters.strike_growth} to the power of their Melee skill, and D is {tactical_combat_parameters.strike_growth} to the power of that of their target'
-  - label: 'A blow that hits'
-    text: 'Deals the damage of {knife_handling.blow_damage} with a {knife.name} and of {tactical_combat_parameters.blow_damage} with any other weapon, and brings {tactical_strain_parameters.blow_stun} points of Stun'
-  - label: 'Wounds'
-    text: 'Count like missing Attribute levels: {tactical_combat_parameters.wound_levels} for all of their Health, and a part of that for a part of it'
+    text: '= A² ÷ (A² + D²), rounded down to tenths of a percent; 100% against whoever does not face the attacker'
+  - label: 'A, for the attacker'
+    text: '= {tactical_combat_parameters.strike_growth}^M, with the M of the attacker'
+  - label: 'D, for the target'
+    text: '= {tactical_combat_parameters.strike_growth}^M, with the M of the target'
+  - label: 'M, their Melee skill with their wounds'
+    text: '= Melee skill − {tactical_combat_parameters.wound_levels} × (1 − Health left ÷ Health), at least 0'
+  - label: 'Damage of a blow that hits'
+    text: '= a whole number from B × (1 − {combat_parameters.weapon_damage_range}), rounded up, to B × (1 + {combat_parameters.weapon_damage_range}), rounded down; each is equally likely'
+  - label: 'B, for the weapon'
+    text: '= {knife_handling.blow_damage} with a {knife.name}, and {tactical_combat_parameters.blow_damage} with any other'
+  - label: 'Stun of a blow that hits'
+    text: '= {tactical_strain_parameters.blow_stun}'
 see_also: [mechanics_damage, mechanics_able_to_fight]

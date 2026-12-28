@@ -141,78 +141,34 @@ Every property of a parameter GDR is either [explained by a Compendium article](
 | --- | --- | --- |
 | `configuration_parameters` | `default_preset` | It names the preset that campaign creation starts from, which the Player sees while creating a Campaign. |
 | `agent_parameters` | `female_name_percent` | It shapes only the [Agent names](../mechanics/agents-spec.md#agent-names), which no rule reads. |
-| `equipment` | `starting_ammo` | It is a mapping, which no Placeholder can show, and the Player sees the rounds it gives in [Storage](../mechanics/equipment.md#glossary) from the first Turn. |
-| `combat_rating_parameters` | `level_growth` | It is a mapping, which no Placeholder can show; the [Combat rating](../mechanics/combat.md#combat-rating) of an Agent shows the Player what comes of it. |
-| `tactical_combat_parameters` | `cautious_step` | It is a detail of how a [Tactical combat](../mechanics/tactical-combat.md#combat-map) goes, which the Player sees in the fight and need not reckon with. |
-| `tactical_combat_parameters` | `standard_step` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `sprint_step` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `door_opening_time` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `rotation_time` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `kneel_time` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `stand_up_time` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `lean_time` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `hip_raise_share` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `hip_shot` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `snap_shot` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `aimed_shot` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `scoped_shot` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `burst` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `full_auto` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `burst_interval` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `scoped_sight_angle` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `kneeling_aim_factor` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `kneeling_kick_factor` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `unseen_attacker_spread` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `unspotted_spread` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `unsteadiness_half_time` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `blow_time` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `burn_interval` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `burn_damage` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `door_burn_time` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `phase_time` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `burn_rounds` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `ducking_time_share` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `reaction_lead` | As for `cautious_step`. |
-| `tactical_combat_parameters` | `time_limit` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `certain_angle` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `angle_fade` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `close_distance` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `side_distance` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `door_noise` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `blow_noise` | As for `cautious_step`. |
-| `tactical_detection_parameters` | `contact_time` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `least_pace` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `exertion_exhaustion` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `recovery_loss` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `blast_reach` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `ducking_composure_share` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `ducking_spread` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `ducking_slowdown` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `fall_morale_damage` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `win_morale_damage` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `unnerved_time` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `rally_share` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `freezing_weight` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `fleeing_weight` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `firing_wildly_weight` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `stun_fade` | As for `cautious_step`. |
-| `tactical_strain_parameters` | `waking_share` | As for `cautious_step`. |
-| `tactical_ai_parameters` | `reaction_delay` | It tunes how the [Tactical AI](../mechanics/tactical-ai.md) weighs what it may do, and is no rule of the fight. |
-| `tactical_ai_parameters` | `unseen_reaction_delay` | As for `reaction_delay`. |
-| `tactical_ai_parameters` | `rethink_time` | As for `reaction_delay`. |
-| `tactical_ai_parameters` | `hold_radius` | As for `reaction_delay`. |
-| `tactical_ai_parameters` | `unspotted_weight` | As for `reaction_delay`. |
-| `tactical_ai_parameters` | `ducking_value` | As for `reaction_delay`. |
-| `tactical_ai_parameters` | `stun_weight` | As for `reaction_delay`. |
-| `tactical_ai_parameters` | `friendly_fire_weight` | As for `reaction_delay`. |
-| `tactical_ai_parameters` | `expected_burns` | As for `reaction_delay`. |
-| `tactical_ai_parameters` | `cover_value` | As for `reaction_delay`. |
-| `tactical_ai_parameters` | `least_explosive_tokens` | As for `reaction_delay`. |
-| `tactical_ai_parameters` | `combatants_per_explosive_token` | As for `reaction_delay`. |
-| `tactical_ai_parameters` | `explosive_token_time` | As for `reaction_delay`. |
-| `tactical_ai_parameters` | `plan_team_size` | As for `reaction_delay`. |
-| `tactical_ai_parameters` | `plan_team_distance` | As for `reaction_delay`. |
-| `tactical_ai_parameters` | `lost_contact_time` | As for `reaction_delay`. |
+| `equipment` | `starting_ammo` | It is no part of a formula, and the Player sees the rounds it gives in [Storage](../mechanics/equipment.md#glossary) from the first Turn. |
+| `tactical_combat_parameters` | `door_opening_time` | It is a detail of how a [Tactical combat](../mechanics/tactical-combat.md#combat-map) goes, which the Player sees in the fight, and part of no formula that an article gives. |
+| `tactical_combat_parameters` | `kneel_time` | As for `door_opening_time`. |
+| `tactical_combat_parameters` | `stand_up_time` | As for `door_opening_time`. |
+| `tactical_combat_parameters` | `lean_time` | As for `door_opening_time`. |
+| `tactical_combat_parameters` | `burst_interval` | As for `door_opening_time`. |
+| `tactical_combat_parameters` | `scoped_sight_angle` | As for `door_opening_time`. |
+| `tactical_combat_parameters` | `blow_time` | As for `door_opening_time`. |
+| `tactical_combat_parameters` | `door_burn_time` | As for `door_opening_time`. |
+| `tactical_combat_parameters` | `phase_time` | As for `door_opening_time`. |
+| `tactical_combat_parameters` | `burn_rounds` | As for `door_opening_time`. |
+| `tactical_combat_parameters` | `ducking_time_share` | As for `door_opening_time`. |
+| `tactical_combat_parameters` | `reaction_lead` | As for `door_opening_time`. |
+| `tactical_detection_parameters` | `contact_time` | As for `door_opening_time`. |
+| `tactical_ai_parameters` | `rethink_time` | It tunes how the [Tactical AI](../mechanics/tactical-ai.md) weighs what it may do, and is no rule of the fight. |
+| `tactical_ai_parameters` | `hold_radius` | As for `rethink_time`. |
+| `tactical_ai_parameters` | `unspotted_weight` | As for `rethink_time`. |
+| `tactical_ai_parameters` | `ducking_value` | As for `rethink_time`. |
+| `tactical_ai_parameters` | `stun_weight` | As for `rethink_time`. |
+| `tactical_ai_parameters` | `friendly_fire_weight` | As for `rethink_time`. |
+| `tactical_ai_parameters` | `expected_burns` | As for `rethink_time`. |
+| `tactical_ai_parameters` | `cover_value` | As for `rethink_time`. |
+| `tactical_ai_parameters` | `least_explosive_tokens` | As for `rethink_time`. |
+| `tactical_ai_parameters` | `combatants_per_explosive_token` | As for `rethink_time`. |
+| `tactical_ai_parameters` | `explosive_token_time` | As for `rethink_time`. |
+| `tactical_ai_parameters` | `plan_team_size` | As for `rethink_time`. |
+| `tactical_ai_parameters` | `plan_team_distance` | As for `rethink_time`. |
+| `tactical_ai_parameters` | `lost_contact_time` | As for `rethink_time`. |
 
 So whoever adds a property to a parameter GDR also has an article explain it or exempts it here; `npm run compendium:check` reads the exemptions from this table.
 

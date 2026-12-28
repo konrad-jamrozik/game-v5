@@ -11,9 +11,13 @@ body: >-
   because whoever carries too much goes slower.
 formulas:
   - label: 'Carrying capacity'
-    text: '{tactical_strain_parameters.carrying_capacity} kg for each Attribute level'
-  - label: 'Too heavy a load'
-    text: 'Takes the share off their pace that it lies above their Carrying capacity, e.g. a tenth for a tenth too much'
+    text: '= {tactical_strain_parameters.carrying_capacity} × Strength, in kg'
+  - label: 'Load'
+    text: '= the weight of their weapon + {tactical_strain_parameters.armor_weight} × their points of armor + that of their Explosives, in kg'
+  - label: 'What is left of their pace'
+    text: '= 2 − Load ÷ Carrying capacity, at least {tactical_strain_parameters.least_pace} and at most 1'
   - label: 'Throw range'
-    text: '{tactical_combat_parameters.throw_range} Tiles, and {tactical_combat_parameters.throw_range_per_level} more for each Attribute level'
+    text: '= {tactical_combat_parameters.throw_range} + {tactical_combat_parameters.throw_range_per_level} × Strength, in Tiles'
+  - label: 'How far they throw an Explosive'
+    text: '= its range, which its article states, × Throw range ÷ ({tactical_combat_parameters.throw_range} + {tactical_combat_parameters.throw_range_per_level} × {tactical_combat_parameters.exact_level}), in Tiles, rounded down'
 see_also: [mechanics_equipment, attribute_throwing_accuracy]

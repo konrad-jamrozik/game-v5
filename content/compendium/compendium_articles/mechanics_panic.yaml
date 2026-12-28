@@ -16,6 +16,6 @@ formulas:
     text: 'A lost Mission against a Faction operation, or its Mission site expiring'
   - label: 'Lowered by'
     text: 'Winning a Mission whose reward lowers Panic'
-  - label: 'Changes'
-    text: 'Counted in hundredths of a percentage point, added up once each turn, and kept between 0% and 100%'
+  - label: 'Panic after a turn'
+    text: '= Panic + all that raised it in the turn − all that lowered it, in hundredths of a percentage point, at least 0% and at most 100%'
 see_also: [mechanics_faction_operations, mechanics_winning_and_losing, guide_panic]

@@ -10,14 +10,16 @@ body: >-
   deployed to a Mission site at once. Only as many Agents can train at one time as the Training cap allows, and a tired
   Agent may learn nothing in a turn.
 formulas:
-  - label: 'Gained each turn'
-    text: '+{agent_parameters.training_points_per_turn} Attribute points to each Attribute, plus Upgrades'
+  - label: 'Attribute points gained each turn'
+    text: '= {agent_parameters.training_points_per_turn} + {training_gain.increment} × purchases of the Upgrade {training_gain.name}, to each Attribute'
   - label: 'Chance to gain them'
-    text: 'Certain up to {agent_parameters.exhaustion_free_points} exhaustion; above it, {agent_parameters.exhaustion_penalty_pct}% less likely for each further point'
+    text: '= Work capacity'
+  - label: 'Work capacity'
+    text: '= 100% − {agent_parameters.exhaustion_penalty_pct}% × (exhaustion − {agent_parameters.exhaustion_free_points}), at least 0% and at most 100%'
   - label: 'Exhaustion'
     text: '+{agent_parameters.exhaustion_per_training_turn} each turn'
   - label: 'Training cap'
-    text: '{economy.base_training_cap} Agents, plus Upgrades'
+    text: '= {economy.base_training_cap} + {training_cap.increment} × purchases of the Upgrade {training_cap.name}'
   - label: 'Moving between Standby and Training'
     text: 'At once, without transit'
 see_also: [mechanics_growth, mechanics_exhaustion, training_cap_article, training_gain_article]

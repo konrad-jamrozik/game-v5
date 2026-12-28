@@ -35,7 +35,7 @@ formulas:
   - label: 'Reflexes'
     text: 'How soon they answer what happens, and how fast they bring a weapon to bear'
   - label: 'Average level'
-    text: "The average of the twelve; Contracting, Investigations, and an Agent's Rank go by it"
+    text: "= the sum of the twelve Attribute levels ÷ 12, rounded down to hundredths; Contracting, Investigations, and an Agent's Rank go by it"
   - label: 'A new Agent'
     text: 'An Attribute level of {field_agent.level} in every Attribute'
   - label: 'An Enemy'

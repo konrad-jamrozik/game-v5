@@ -11,11 +11,11 @@ body: >-
   fights worse until they have healed.
 formulas:
   - label: 'Health'
-    text: '{tactical_combat_parameters.health_per_level} for each Attribute level of Toughness'
+    text: '= {tactical_combat_parameters.health_per_level} × Toughness'
   - label: 'None left'
     text: 'An Agent is killed; an Enemy is dead'
-  - label: 'Lost Health in a Tactical combat'
-    text: 'Lowers Shooting accuracy, Throwing accuracy, and Melee skill: by {tactical_combat_parameters.wound_levels} Attribute levels for all of it, and by a part of that for a part of it'
+  - label: 'Attribute levels that wounds take in a Tactical combat'
+    text: '= {tactical_combat_parameters.wound_levels} × (1 − Health left ÷ Health), off their Shooting accuracy, Throwing accuracy, and Melee skill'
   - label: 'Healing'
     text: 'Only on Recovery, where every Agent who comes back from a Mission with lost Health is sent'
   - label: 'Growth of Toughness'

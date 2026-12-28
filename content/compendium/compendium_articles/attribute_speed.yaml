@@ -10,10 +10,14 @@ body: >-
   How fast somebody goes, whether they creep, walk, or sprint. Whoever is fast spends less time in the open and is sooner
   behind the next cover.
 formulas:
+  - label: 'Pace'
+    text: '= Standard pace × G × W ÷ (1 + {tactical_strain_parameters.ducking_slowdown} × P), in Tiles for each Time Unit'
   - label: 'Standard pace'
-    text: '{tactical_combat_parameters.standard_pace} Tiles in each Time Unit, and {tactical_combat_parameters.standard_pace_per_level} more for each Attribute level'
-  - label: 'Sprint pace'
-    text: 'Faster than the Standard pace, but it takes Energy, is heard farther off, and spoils the next shot'
-  - label: 'Slower'
-    text: 'Goes whoever carries more than their Carrying capacity, and whoever is under fire'
+    text: '= {tactical_combat_parameters.standard_pace} + {tactical_combat_parameters.standard_pace_per_level} × Speed'
+  - label: 'G, for how they go'
+    text: '= {tactical_combat_parameters.cautious_step.pace} for whoever creeps, {tactical_combat_parameters.standard_step.pace} for whoever walks, and {tactical_combat_parameters.sprint_step.pace} for whoever sprints'
+  - label: 'W, for what they carry'
+    text: '= 2 − Load ÷ Carrying capacity, at least {tactical_strain_parameters.least_pace} and at most 1'
+  - label: 'P, how hard fire presses on them'
+    text: '= their Composure damage ÷ their Ducking threshold, at most 1'
 see_also: [attribute_endurance, attribute_strength, attribute_composure]

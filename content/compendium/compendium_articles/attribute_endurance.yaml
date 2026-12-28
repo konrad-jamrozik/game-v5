@@ -11,11 +11,15 @@ body: >-
   and it comes back while they do anything else.
 formulas:
   - label: 'Energy capacity'
-    text: '{tactical_strain_parameters.energy_capacity} points for each Attribute level'
+    text: '= {tactical_strain_parameters.energy_capacity} × Endurance'
   - label: 'What takes Energy'
-    text: 'A Tile at a sprint takes {tactical_strain_parameters.sprint_energy} point, a throw {tactical_strain_parameters.throw_energy}, and a blow {tactical_strain_parameters.blow_energy}'
-  - label: 'Energy recovery'
-    text: '{tactical_strain_parameters.energy_recovery} points in each Time Unit for each Attribute level, but none during a sprint'
+    text: 'A Tile at a sprint takes {tactical_strain_parameters.sprint_energy}, and √2 times as much diagonally, a throw {tactical_strain_parameters.throw_energy}, and a blow {tactical_strain_parameters.blow_energy}'
+  - label: 'Energy recovery in each Time Unit'
+    text: '= {tactical_strain_parameters.energy_recovery} × Endurance × (1 − {tactical_strain_parameters.recovery_loss} × X), at least 0; none during a sprint'
+  - label: 'X, the exhaustion that they feel'
+    text: '= exhaustion − {tactical_strain_parameters.exhaustion_free}, at least 0'
+  - label: 'Exhaustion from Energy'
+    text: '= {tactical_strain_parameters.exertion_exhaustion} × the Energy taken'
   - label: 'Out of breath'
-    text: 'Whoever has none left cannot sprint until {tactical_strain_parameters.winded_share} × their Energy capacity is back'
+    text: 'Whoever has less than {tactical_strain_parameters.sprint_energy} left cannot sprint until they have {tactical_strain_parameters.winded_share} × Energy capacity again'
 see_also: [mechanics_exhaustion, attribute_speed]

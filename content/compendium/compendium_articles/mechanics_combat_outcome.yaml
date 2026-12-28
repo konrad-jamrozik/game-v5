@@ -17,5 +17,5 @@ formulas:
   - label: 'Both sides out at once'
     text: 'Won, because it is checked first'
   - label: 'Neither side finds the other'
-    text: 'Retreated, once it has gone on for too long'
+    text: 'Retreated, once {tactical_combat_parameters.time_limit} Ticks have passed, ten of which are a Time Unit'
 see_also: [mechanics_retreat, mechanics_able_to_fight, mechanics_missions, mechanics_combat_report]
