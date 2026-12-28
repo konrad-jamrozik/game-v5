@@ -36,7 +36,7 @@ The Player is not asked for a name: the GUI names each Campaign it creates for t
 
 # Simulators
 
-The simulators are tools of the Game designer, so one button stands for all of them and takes no more room as they grow in number. It opens the Simulators dialog, which offers the [Quick combat simulator](quick-combat-simulator.md#glossary), the [Combat simulator V2](combat-simulator-v2.md#glossary), the [Shooting simulator](shooting-simulator.md#glossary), the [Tactics simulator](tactics-simulator.md#glossary), and the [Test suite screen](test-suite-screen.md#glossary), each only while the Game designer has it shown. It also lists the [Tactical recordings](../tactical-recordings.md#glossary), so that a fight that was tried on one of these screens is found again where they are opened.
+The simulators are tools of the Game designer, so one button stands for all of them and takes no more room as they grow in number. It opens the Simulators dialog, which offers the [Autopilot simulator](autopilot-simulator.md#glossary), the [Quick combat simulator](quick-combat-simulator.md#glossary), the [Combat simulator V2](combat-simulator-v2.md#glossary), the [Shooting simulator](shooting-simulator.md#glossary), the [Tactics simulator](tactics-simulator.md#glossary), and the [Test suite screen](test-suite-screen.md#glossary), each only while the Game designer has it shown. It also lists the [Tactical recordings](../tactical-recordings.md#glossary), so that a fight that was tried on one of these screens is found again where they are opened.
 
 # Screenshot
 

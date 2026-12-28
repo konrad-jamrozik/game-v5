@@ -9,7 +9,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parentPort, workerData } from 'node:worker_threads'
 
-import type { CampaignStats, MissionRecord, ToWorker } from './protocol.ts'
+import type { CampaignStats, MissionRecord, ToWorker, UpgradeInfo } from './protocol.ts'
 
 const impl = (workerData as { impl: string }).impl
 const port = parentPort!
@@ -43,32 +43,8 @@ interface Campaign {
   missionsReadTurn: number
   /** How many History entries have been reported to server.ts. */
   sentEntries: number
-  /** The Tuning parameters the Campaign plays with, and the game data, for deriving the AI's plan. */
+  /** The Tuning parameters the Campaign plays with, for deriving the AI's plan. */
   readonly thresholds: unknown
-  readonly gameData: Any
-}
-
-/**
- * A Deployable Agent: the engine decides it and reports it on the Agent's view as `deployable`, so that the bench never
- * holds a definition of its own that could drift from the engine's.
- */
-const isDeployable = (a: Any): boolean => a.deployable === true
-
-/**
- * A Rested deployable Agent of the Basic Autopilot AI: a Deployable Agent that is also Fit to start work, i.e. one the
- * AI may form a team of for a Mission site.
- */
-const isRestedDeployable = (a: Any): boolean => isDeployable(a) && a.fitForWork
-
-/** The Combat rating of the given Agents taken as one side, as `previewDeployment` reports it; 0 for none. */
-function ratingOf(player: Any, agents: readonly Any[]): number {
-  if (agents.length === 0) return 0
-  return ok<Any>(
-    player.queries.previewDeployment(
-      null,
-      agents.map((a) => a.id),
-    ),
-  ).teamCombatRating as number
 }
 
 /** How many of the last Missions fought a Campaign keeps. */
@@ -90,7 +66,7 @@ function readMissions(campaign: Campaign) {
     campaign.recentMissions.unshift({
       mission: mission.mission,
       turn: report.turn,
-      name: archetypeNames.get(mission.missionSiteArchetype) ?? mission.missionSiteArchetype,
+      name: statsData.archetypes.get(mission.missionSiteArchetype)?.name ?? mission.missionSiteArchetype,
       kind: mission.kind,
       result: mission.result,
       outcome: fight?.outcome ?? null,
@@ -104,121 +80,40 @@ function readMissions(campaign: Campaign) {
   campaign.recentMissions.length = Math.min(campaign.recentMissions.length, RECENT_MISSIONS)
 }
 
-async function boot() {
-  const { MemoryStorage, createEngine } = await import(pathToFileURL(path.join(impl, 'src/engine/index.ts')).href)
-  const { BASIC_AI_THRESHOLDS, createBasicAutopilotAi, makePlan } = await import(
-    pathToFileURL(path.join(impl, 'src/ai/index.ts')).href
-  )
-  // The game's own reduction of a History entry to what its Agency charts read, which the page draws them from.
-  chartEntryOf = (await import(pathToFileURL(path.join(impl, 'src/web/agency-charts.ts')).href)).chartEntryOf
-  // The Upgrades, read from a scratch Campaign, so that the page can name them and weigh them.
-  const scratch = await createEngine({
-    storage: new MemoryStorage(),
-    newId: () => 'x',
-    randomNumbers: (n: number) => new Array<number>(n).fill(1),
-  })
-  ok(await scratch.session.campaign.create({ seed: 'autopilot-bench' }))
-  const upgrades = (ok<Any>(scratch.player.queries.getCurrentLiveWorldState()).agency.upgrades as Any[]).map((u) => ({
-    id: u.id as string,
-    name: u.name as string,
-    effect: u.effect as string,
-  }))
-  // Each Initiative operation level's MissionSiteArchetype, from Developer API on the scratch Campaign alone, so that
-  // a row can name the next Initiative Mission site to win against each Faction. It is fixed game data.
-  ok(scratch.session.developer.enable())
-  const levels = ok<Any>(scratch.developer.queries.getInitiativeOperationLevels()).missionSiteArchetypes as Any[]
-  const data = ok<Any>(scratch.player.queries.getGameData())
-  const chartData = {
-    ranks: (data.ranks as Any[]).map((r) => ({ name: r.name as string, minLevel: r.minLevel as number })),
-    agentParameters: data.agentParameters as Record<string, number>,
-  }
-  for (const a of data.missionSiteArchetypes as Any[]) {
-    archetypeNames.set(a.id, a.name)
-    archetypeEnemies.set(a.id, {
-      rating: a.enemiesCombatRating as number,
-      count: (a.enemies as Any[]).reduce((sum, e) => sum + (e.count as number), 0),
-    })
-  }
-  for (const item of levels) {
-    if (item.level !== null) {
-      chain.set(item.level as number, item.id as string)
-    }
-  }
-  planOf = makePlan
-  return { MemoryStorage, createEngine, BASIC_AI_THRESHOLDS, createBasicAutopilotAi, upgrades, chartData }
-}
-
 /** The Implementation's `chartEntryOf`, which reduces a History entry to what the Agency charts read. */
 let chartEntryOf: (entry: Any) => unknown = () => null
 
-/** The Implementation's `makePlan`, which derives the Basic Autopilot AI's plan from Player-visible information. */
-let planOf: ((live: Any, retired: Any, data: Any, thresholds: unknown) => Any) | null = null
+/**
+ * The Implementation's `statsOf`, which reads how a Campaign stands, and `statsData`, what it needs of the Game build
+ * beside the Campaign. The Autopilot simulator of the game shows the same stats, so the bench holds no copy of them.
+ */
+let statsOf: (player: Any, data: Any, thresholds: unknown, initialAgents: number) => Any = () => ({})
+let statsData: Any = null
 
-/** The name of the Initiative Mission site of each Initiative operation level. */
-const chain = new Map<number, string>()
-/** The Combat rating of each MissionSiteArchetype's Enemies and their number, by its ID. */
-const archetypeEnemies = new Map<string, { rating: number; count: number }>()
-/** The name of each MissionSiteArchetype, by its ID. */
-const archetypeNames = new Map<string, string>()
+async function boot() {
+  const load = (file: string): Promise<Any> => import(pathToFileURL(path.join(impl, file)).href)
+  const { MemoryStorage, createEngine } = await load('src/engine/index.ts')
+  const { BASIC_AI_THRESHOLDS, createBasicAutopilotAi } = await load('src/ai/index.ts')
+  chartEntryOf = (await load('src/web/agency-charts.ts')).chartEntryOf
+  const stats = await load('src/web/autopilot-runs/run-stats.ts')
+  statsOf = stats.statsOf
+  statsData = await stats.statsDataOfGameBuild()
+  const chartData = {
+    ranks: (statsData.game.ranks as Any[]).map((r) => ({ name: r.name as string, minLevel: r.minLevel as number })),
+    agentParameters: statsData.game.agentParameters as Record<string, number>,
+  }
+  const upgrades = statsData.upgrades as UpgradeInfo[]
+  return { MemoryStorage, createEngine, BASIC_AI_THRESHOLDS, createBasicAutopilotAi, upgrades, chartData }
+}
 
 const booted = boot()
 const campaigns = new Map<string, Campaign>()
 
-/** Every statistic the page shows of a Campaign, from Player API queries alone. */
-function statsOf(campaign: Campaign): CampaignStats {
+/** What the page shows of a Campaign, from Player API queries alone. */
+function shownOf(campaign: Campaign): CampaignStats {
   const player = campaign.engine.player
   const live = ok<Any>(player.queries.getCurrentLiveWorldState())
   const retired = ok<Any>(player.queries.getCurrentRetiredWorldState())
-  const agency = live.agency
-  const agents: Any[] = live.agents
-  const ratingNow = ok<Any>(
-    player.queries.previewDeployment(
-      null,
-      agents.map((a) => a.id),
-    ),
-  ).teamCombatRating as number
-  // The Combat rating with no Health lost and exhaustion 0: the sum of the Rested Combat ratings of the Agents. What the
-  // engine makes of the sum for a whole side, e.g. for its size, is carried over from its rating of them as they are now.
-  const sumNow = agents.reduce((s, a) => s + ((a.combatRating as number | null) ?? 0), 0)
-  const sumRested = agents.reduce((s, a) => s + ((a.restedCombatRating as number | null) ?? 0), 0)
-  const ratingFresh = Math.round(sumRested * (sumNow > 0 ? ratingNow / sumNow : 1))
-  // The Agents the Basic Autopilot AI may form a team of for a Mission site: its Rested deployable Agents.
-  const ready = agents.filter(isDeployable)
-  const ratingReady = ratingOf(player, ready)
-  const missions = { Response: { won: 0, lost: 0, expired: 0 }, Initiative: { won: 0, lost: 0, expired: 0 } }
-  const siteById = new Map<string, Any>(retired.missionSites.map((s: Any) => [s.id, s]))
-  const best = new Map<string, { level: number | null; name: string }>()
-  for (const mission of retired.missions as Any[]) {
-    const kind = mission.kind as 'Response' | 'Initiative'
-    if (mission.lifecycle === 'Won') {
-      missions[kind].won += 1
-    } else if (mission.lifecycle === 'Lost') {
-      missions[kind].lost += 1
-    }
-    const site = siteById.get(mission.missionSite)
-    if (kind === 'Initiative' && mission.lifecycle === 'Won' && site !== undefined) {
-      const level = site.initiativeOperationLevel as number | null
-      const prior = best.get(site.targetFaction)
-      if (prior === undefined || (level ?? -1) > (prior.level ?? -1)) {
-        best.set(site.targetFaction, { level, name: site.name })
-      }
-    }
-  }
-  for (const site of retired.missionSites as Any[]) {
-    if (site.lifecycle === 'Expired') {
-      missions[site.kind as 'Response' | 'Initiative'].expired += 1
-    }
-  }
-  const all = [...agents, ...(retired.agents as Any[])]
-  const assignments: Record<string, number> = {}
-  const restedDeployable: Record<string, number> = {}
-  for (const a of agents) {
-    const kind = (a.assignment?.kind as string | undefined) ?? 'None'
-    assignments[kind] = (assignments[kind] ?? 0) + 1
-    if (isRestedDeployable(a)) {
-      restedDeployable[kind] = (restedDeployable[kind] ?? 0) + 1
-    }
-  }
   // The per-Turn charts read the History, as the game's Agency charts do: the History entries not yet reported, and the
   // Open History entry for the Current Turn.
   const history = ok<Any>(player.queries.getHistory())
@@ -229,6 +124,7 @@ function statsOf(campaign: Campaign): CampaignStats {
   campaign.sentEntries += fresh.length
   const open = history.openEntry
   return {
+    ...statsOf(player, statsData, campaign.thresholds, campaign.initialAgents),
     series: fresh.map((entry) => ({ entry: chartEntryOf(entry), moneyAtStart: moneyAt.get(entry.turn) ?? null })),
     current: {
       open: { turn: open.turn, turnStart: open.turnStart, turnEnd: open.turnEnd },
@@ -239,107 +135,7 @@ function statsOf(campaign: Campaign): CampaignStats {
       turnCreated: s.turnCreated as number,
       creationCombatRating: s.creationCombatRating as number,
     })),
-    turn: live.turn,
-    ending:
-      live.ending === null
-        ? null
-        : { ending: live.ending.ending, reasons: live.ending.reasons, turn: live.ending.turn },
-    panicHundredths: live.panicHundredths,
-    money: agency.money,
-    funding: agency.funding,
-    projectedIncome: agency.projectedIncome,
-    projectedUpkeep: agency.projectedUpkeep,
-    agents: agency.servingAgents,
-    agentCap: agency.agentCap,
-    transportCap: agency.transportCap,
-    trainingCap: agency.trainingCap,
-    assignments,
-    restedDeployable,
-    averageLevel:
-      agents.length === 0 ? 0 : agents.reduce((s, a) => s + (a.averageLevel as number), 0) / agents.length / 100,
-    upgrades: Object.fromEntries((agency.upgrades as Any[]).map((u) => [u.id, u.acquisitions as number])),
-    ratingReady,
-    ready: ready.length,
-    ratingFresh,
-    missions,
     recentMissions: [...campaign.recentMissions],
-    factions: (live.factions as Any[]).map((f) => {
-      const top = best.get(f.id)?.level ?? 0
-      const level = [...chain.keys()].filter((l) => l > top).sort((x, y) => x - y)[0]
-      if (f.eliminated || level === undefined) {
-        return { id: f.id, name: f.name, eliminated: f.eliminated, best: best.get(f.id) ?? null, next: null }
-      }
-      const archetype = chain.get(level)!
-      const enemies = archetypeEnemies.get(archetype)
-      // The discovered Lead of this Faction whose completion creates the Mission site.
-      const lead = (retired.leads as Any[]).find((l) => l.faction === f.id && l.createsMissionSite === archetype)
-      // An Active Mission site of it against this Faction, which a team can be deployed to now.
-      const site = (live.missionSites as Any[]).find(
-        (m) => m.archetype === archetype && m.targetFaction === f.id && m.lifecycle === 'Active',
-      )
-      return {
-        id: f.id,
-        name: f.name,
-        eliminated: f.eliminated,
-        best: best.get(f.id) ?? null,
-        next: {
-          level,
-          name: archetypeNames.get(archetype) ?? archetype,
-          enemiesRating: enemies?.rating ?? 0,
-          enemies: enemies?.count ?? 0,
-          site: site === undefined ? null : { turnsUntilExpiration: site.turnsUntilExpiration as number },
-          lead:
-            lead === undefined
-              ? null
-              : {
-                  completions: lead.completionCount as number,
-                  investigating: lead.activeInvestigation !== null,
-                  available: lead.canBeInvestigatedNow === true || lead.status === 'Available',
-                  status: lead.status as string,
-                },
-        },
-      }
-    }),
-    strike: strikeOf(campaign, live, retired),
-    ammoShort: (agency.equipment.items as Any[])
-      .filter((item) => item.kind === 'ammo' && item.ammoShort === true)
-      .map((item) => item.name as string),
-    research:
-      (live.investigations as Any[]).reduce((sum, i) => sum + ((i.projectedProgressGain as number | null) ?? 0), 0) /
-      100,
-    hired: all.length - campaign.initialAgents,
-    killed: all.filter((a) => a.agentStatus === 'Killed').length,
-    dismissed: all.filter((a) => a.agentStatus === 'Dismissed').length,
-    activeInvestigations: live.investigations.length,
-    investigatedLeads: (live.investigations as Any[]).map((i) => ({
-      name: i.leadName as string,
-      agents: (i.currentTeam as Any[]).length,
-    })),
-  }
-}
-
-/** BASICAI: the Strike team and what it answers, from the Implementation's own plan. */
-function strikeOf(campaign: Campaign, live: Any, retired: Any): CampaignStats['strike'] {
-  if (planOf === null) {
-    return null
-  }
-  const plan = planOf(live, retired, campaign.gameData, campaign.thresholds)
-  if (plan.goal === null) {
-    return null
-  }
-  const rungs = [...(plan.rungs as Map<string, Any>).values()].sort((a, b) => a.combatRating - b.combatRating)
-  const rung = rungs[0]
-  return {
-    size: plan.strike.length as number,
-    wanted: plan.strikeWanted as number,
-    rating: Math.round(plan.strikeRating as number),
-    goal: plan.goal.combatRating as number,
-    gap: plan.gap as boolean,
-    threat: plan.threat === null ? null : (plan.threat.combatRating as number),
-    rung:
-      rung === undefined
-        ? null
-        : { name: archetypeNames.get(rung.archetype) ?? (rung.archetype as string), rating: rung.combatRating },
   }
 }
 
@@ -349,7 +145,7 @@ function report(campaign: Campaign, force: boolean) {
     return
   }
   campaign.lastReport = now
-  port.postMessage({ type: 'stats', id: campaign.id, stats: statsOf(campaign) })
+  port.postMessage({ type: 'stats', id: campaign.id, stats: shownOf(campaign) })
 }
 
 async function create(message: Extract<ToWorker, { type: 'create' }>) {
@@ -391,7 +187,6 @@ async function create(message: Extract<ToWorker, { type: 'create' }>) {
     missionsReadTurn: 0,
     sentEntries: 0,
     thresholds,
-    gameData: ok<Any>(engine.player.queries.getGameData()),
   }
   holder.campaign = campaign
   campaigns.set(id, campaign)
@@ -402,7 +197,7 @@ async function create(message: Extract<ToWorker, { type: 'create' }>) {
 async function play(campaign: Campaign, turns: number) {
   const engine = campaign.engine
   if (ok<Any>(engine.player.queries.getCurrentLiveWorldState()).ending !== null) {
-    port.postMessage({ type: 'done', id: campaign.id, reason: 'campaignEnded', detail: null, stats: statsOf(campaign) })
+    port.postMessage({ type: 'done', id: campaign.id, reason: 'campaignEnded', detail: null, stats: shownOf(campaign) })
     return
   }
   const engaged = ok<Any>(
@@ -421,7 +216,7 @@ async function play(campaign: Campaign, turns: number) {
     id: campaign.id,
     reason: result.reason,
     detail: result.detail ?? null,
-    stats: statsOf(campaign),
+    stats: shownOf(campaign),
   })
 }
 

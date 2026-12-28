@@ -5,7 +5,7 @@
 | Spec ID | CSIM2 |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | What the Combat simulator V2 is for, which questions about a Tactical combat it answers, why its Map view and its Combat panel work as they do, what differs when the Player plays or watches a Mission on it, and how its Map view draws the Pieces, the Combatants, the Blasts, and the marks of a fight. |
+| Owns | What the Combat simulator V2 is for, which questions about a Tactical combat it answers, how a Combat map is chosen for one, why its Map view and its Combat panel work as they do, what differs when the Player plays or watches a Mission on it, and how its Map view draws the Pieces, the Combatants, the Blasts, and the marks of a fight. |
 | Conventions | [Specification Conventions](../../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -22,6 +22,7 @@ It is an unfinished tool of the Game designer, so it stays hidden until it is as
 | --- | --- |
 | Combat simulator V2 | The screen of the GUI that shows a [Combat map](../../mechanics/tactical-combat.md#combat-map) in the Map view, and on which the Game designer builds and tries [Tactical combat](../../mechanics/tactical-combat.md#combat-map). |
 | Mission screen | The Combat simulator V2 [as the Player has it](#mission-screen): over the [Campaign](../../foundation/core-concepts.md#campaign-and-session) screen, and for the Tactical combat of one [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), which they play or watch. |
+| Map selection | The screen over the Combat simulator V2 on which the Game designer [chooses the Combat map](#map-selection). |
 | Map view | The drawing of one Combat map in three dimensions, which the Game designer turns, zooms, and moves. |
 | Crown | A part of a [Tile object](../../mechanics/tactical-combat.md#pieces) whose PieceMaterial, as the variant of its [Piece](../../mechanics/tactical-combat.md#pieces) puts it in place, stops no shot, and that reaches out over the [Tiles](../../mechanics/tactical-combat.md#combat-map) around those the Tile object fills, e.g. the leaves of a tree, which stand over the trunk that stops a shot. |
 | Side colour | The colour by which the Map view and the Combat panel tell what belongs to one side, e.g. the clothes of its Combatants: one for the Agents' side and another for the Enemies' side. |
@@ -54,6 +55,14 @@ A Tactical combat that runs is paused while the Help dialog is open, since nobod
 ## View options
 
 How the Game designer looks at a fight seldom changes, so the screen opens as it was last left, in every later [Session](../../foundation/core-concepts.md#campaign-and-session). One Global configuration setting holds what every control of the screen that says how a fight is set up or looked at was last set to, and no such control is left out of it. What the [Game build](../../foundation/core-concepts.md#game-build-and-content) no longer has is dropped from it, e.g. a [Combatant archetype](../../mechanics/attributes.md#glossary) that was taken out of the content.
+
+# Map selection
+
+There are many [Combat maps](../../mechanics/tactical-combat.md#combat-map), and the name of one does not tell what a fight on it is like. So the Map selection shows them all at once, each from above with both of its [Starting areas](../../mechanics/tactical-combat.md#combat-map), and tells of each what decides the choice: how large it is, how many Enemies fight there and of which EnemyArchetypes, how many Agents can be sent, and how well its ground suits a fight.
+
+The Game designer mostly looks for the Combat map of one [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). So the Combat maps of the Missions come first, each under its Mission, and all others come after them, e.g. those that the Game designer [made](combat-map-editor.md#custom-combat-maps).
+
+With a Combat map the Game designer can also take the Enemies of its Mission, which gives the fight that the Player meets there. The sides that were set up change only when that is asked for, because the same sides may be tried on one Combat map after another.
 
 # Map view
 
@@ -94,7 +103,7 @@ A Tactical combat is tried where its ground is seen, so the Combat panel stands 
 
 ## Setup
 
-Who fights is set before where they stand. Each Combatant of either side is of one [Combatant archetype](../../mechanics/attributes.md#glossary), and any two can be set against each other, whichever side they were made for. A Combatant comes with all that their Combatant archetype has. How many Missions one of the Agents' side has survived, which raises their [Attribute levels](../../mechanics/attributes.md#glossary), and the Weapon, the Armor, the [Explosives](../../mechanics/tactical-combat.md#blasts), the [Health](../../mechanics/attributes.md#glossary) that each has left, and their [exhaustion](../../mechanics/agents-spec.md#condition-of-a-combatant) can then be changed for them alone. A whole side is filled at once from a [TacticalCombatTeam](../../mechanics/attributes.md#tacticalcombatteam).
+Who fights is set before where they stand. Each Combatant of either side is of one [Combatant archetype](../../mechanics/attributes.md#glossary), and any two can be set against each other, whichever side they were made for. A Combatant comes with all that their Combatant archetype has. How many Missions one of the Agents' side has survived, which raises their [Attribute levels](../../mechanics/attributes.md#glossary), and the Weapon, the Armor, the [Explosives](../../mechanics/tactical-combat.md#blasts), the [Health](../../mechanics/attributes.md#glossary) that each has left, and their [exhaustion](../../mechanics/agents-spec.md#condition-of-a-combatant) can then be changed for them alone. A whole side is filled at once from a [TacticalCombatTeam](../../mechanics/attributes.md#tacticalcombatteam), or the [Enemies' side](../../mechanics/combat.md#condition-and-strength-in-a-fight) with the Enemies of a Mission.
 
 The Attribute level of a kind of Combatant is tried for all of that kind at once, so that the Game designer tunes a Combatant archetype and not one Combatant. The changed values hold for each Tactical combat started from then on, and not for one under way. They can be copied as the text of a [GDR](../../foundation/core-concepts.md#game-build-and-content) file, so that a Combatant archetype found right becomes content.
 

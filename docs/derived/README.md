@@ -17,7 +17,7 @@ These informative views are derived from the registered Markdown specifications.
 | Design             | Foundation        | 17             |
 | Design             | Mechanics         | 20             |
 | Design             | Content           | 1              |
-| Design             | UI                | 28             |
+| Design             | UI                | 29             |
 | Design             | Autopilot AIs     | 3              |
 | Implementation     | Mandatory         | 7              |
 | Implementation     | Guidance          | 6              |
@@ -102,13 +102,14 @@ These informative views are derived from the registered Markdown specifications.
 
 | ID | Document | Owns |
 | --- | --- | --- |
+| ASIM | [Autopilot Simulator](../specs/design/ui/screens/autopilot-simulator.md) | What the Autopilot simulator is for, what it keeps of the Campaigns that are played on it, what a Launch tells of its own speed, and how the Game designer learns from one Combat whether it had to end as it did. |
 | AVIEW | [Agents View](../specs/design/ui/screens/agents-view.md) | What the Agents View of the Campaign screen is for, the terms of its arrangements of Agents, which question each of its tables and grids answers, and why it lets the Player order, equip, and look over Agents the way it does. |
 | CLI | [Command-Line Interface](../specs/design/ui/cli.md) | What the command-line interface is for, and how far it reaches. |
 | COMPV | [Compendium View](../specs/design/ui/screens/compendium-view.md) | What the Compendium View of the Campaign screen is for, how the Player finds an article and moves from one to the next, why its lists and its Data sheets are the way they are, and which names the section of an article may have. |
 | CRPLAY | [Quick Combat Replay](../specs/design/ui/screens/quick-combat-replay.md) | What the Quick combat replay is for, how it draws the Combatants and their attacks on the Battlefield, what each way of playing it serves, and what its colours of an attack tell. |
 | CSCR | [Campaign Screen](../specs/design/ui/screens/campaign-screen.md) | What the Campaign screen of the graphical user interface is for, how the Player moves from one Detail view to another and back, and why its globe, its status bar, its Autopilot controls, and its Missions dialog show what they do. |
 | CSIM | [Quick Combat Simulator](../specs/design/ui/screens/quick-combat-simulator.md) | What the Quick combat simulator is for, why it stands apart from a Campaign, how the teams it sets against each other come about, and what it tells of many fights at once. |
-| CSIM2 | [Combat Simulator V2](../specs/design/ui/screens/combat-simulator-v2.md) | What the Combat simulator V2 is for, which questions about a Tactical combat it answers, why its Map view and its Combat panel work as they do, what differs when the Player plays or watches a Mission on it, and how its Map view draws the Pieces, the Combatants, the Blasts, and the marks of a fight. |
+| CSIM2 | [Combat Simulator V2](../specs/design/ui/screens/combat-simulator-v2.md) | What the Combat simulator V2 is for, which questions about a Tactical combat it answers, how a Combat map is chosen for one, why its Map view and its Combat panel work as they do, what differs when the Player plays or watches a Mission on it, and how its Map view draws the Pieces, the Combatants, the Blasts, and the marks of a fight. |
 | CVIEW | [Charts View](../specs/design/ui/screens/charts-view.md) | What the Charts View of the Campaign screen is for, and which question of the Player each chart answers. |
 | GUI | [Graphical User Interface](../specs/design/ui/gui.md) | Which screens the graphical user interface has and what each is for, how all of them show progress, numbers, Attributes, Agents, Enemies, and Mission sites, and why, what its settings and developer tools are for, and what the Rank GDRs mean. |
 | HVIEW | [History View](../specs/design/ui/screens/history-view.md) | What the History View of the Campaign screen is for, and what it tells the Player of each Turn. |

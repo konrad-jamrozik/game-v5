@@ -1,0 +1,90 @@
+# Autopilot Simulator
+
+| Metadata | Value |
+| --- | --- |
+| Spec ID | ASIM |
+| Family | UI |
+| Audience | UI designer, AI designer, Implementer |
+| Owns | What the Autopilot simulator is for, what it keeps of the Campaigns that are played on it, what a Launch tells of its own speed, and how the Game designer learns from one Combat whether it had to end as it did. |
+| Conventions | [Specification Conventions](../../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../../governance/conventions/design-spec-conventions.md) |
+
+# Overview
+
+How a whole [Campaign](../../foundation/core-concepts.md#campaign-and-session) goes shows only once it is played to its end, and that takes the Game designer a long time. The Autopilot simulator is a screen on which an [Autopilot AI](../../foundation/engine-contract.md#principals-and-access) plays whole Campaigns instead, from their first [Turn](../../foundation/engine-contract.md#player-actions-and-turns) to their [Campaign ending](../../mechanics/domain-model.md#campaign-standing). It plays many at once, because chance has a large part in a Campaign, so that a single one says little.
+
+What is seen of a Campaign raises questions about single fights. Was a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) lost because the team was too weak, or only by bad luck? So the Game designer goes through the [Combats](../../mechanics/combat.md#combat-rounds-and-results) of a Campaign, watches any of them, and has it fought again many times, to learn whether it had to end as it did.
+
+The Autopilot simulator is a tool of the Game designer and no part of playing the game. The [Autopilot Lab](../../autopilot-ais/autopilot-lab.md#glossary) also has Campaigns played by an Autopilot AI, but it compares many of them in numbers, to answer one question about the balance of the game. On the Autopilot simulator the Game designer looks at the Campaigns and at their fights.
+
+# Glossary
+
+| Term | Definition | Prohibited synonyms |
+| --- | --- | --- |
+| Autopilot simulator | The screen of the GUI on which an [Autopilot AI](../../foundation/engine-contract.md#principals-and-access) plays whole [Campaigns](../../foundation/core-concepts.md#campaign-and-session), many at once, and on which each of their [Combats](../../mechanics/combat.md#combat-rounds-and-results) is watched and fought again. | Campaign simulator |
+| Autopilot run | One Campaign that an Autopilot AI plays on the Autopilot simulator, and what is kept of it. | Autopilot game; playthrough |
+| Launch | The Autopilot runs that were started together. | Batch, naming a Launch |
+| Speed-up | The time that the Autopilot runs of a Launch would have taken one after the other, divided by the time that they took at once. | Acceleration, naming a Speed-up |
+| Efficiency | The Speed-up of a Launch divided by the number of its Autopilot runs. At 100% they did not slow each other down. |  |
+| What-if | One Combat of an Autopilot run that is fought again many times at once, each time on another seed, and what came of these fights. | Rerun; experiment, naming a What-if |
+
+# Opening the Autopilot simulator
+
+The Autopilot simulator is a tool of the Game designer, as the [Combat simulator V2](combat-simulator-v2.md#glossary) is, so [the same gate](combat-simulator-v2.md#opening-the-combat-simulator-v2) hides both, and a test reaches it without the gate in the same way.
+
+# Layout
+
+The Game designer compares up to 50 Autopilot runs with each other and looks into one of them at the same time. The [Reference window](../visual-design.md#glossary) has no room for that. So the Autopilot simulator is made for a wide window and uses the whole of it, and in a smaller one it scrolls.
+
+# Launch
+
+The Game designer says how many Autopilot runs go on at once, up to 50, and which kind of [Combat](../../mechanics/combat.md#combat-rounds-and-results) decides their Missions. With [Tactical combats](../../mechanics/tactical-combat.md#combat-map) a Campaign goes as the game plays it, and takes long. With [Quick combats](../../mechanics/quick-combat.md#glossary) it takes seconds, and what comes of it is an estimate.
+
+The [Campaign seed](../../foundation/determinism-and-randomness.md#glossary) of each Autopilot run is made from the one seed of the Launch. So the same Launch can be made again, e.g. with the other kind of Combat.
+
+An Autopilot run has no limit of [Turns](../../foundation/engine-contract.md#player-actions-and-turns), because its [Campaign ending](../../mechanics/domain-model.md#campaign-standing) is what the Game designer wants to know. They can stop it at any time, and what was played until then is kept like the others.
+
+## Speed-up
+
+Autopilot runs that go on at once are done sooner than one after the other, but each of them goes slower than it would alone. How much it is worth to play many at once depends on the computer, so each Launch tells the time that it saved, its Speed-up, and its Efficiency. E.g., where one Autopilot run takes 60 seconds alone and three at once take 70 seconds, the Speed-up is 180 ÷ 70 = 2.57, and the Efficiency is 2.57 ÷ 3 = 86%. Where fewer threads of the computer worked than Autopilot runs went on, the Efficiency is also told for each thread.
+
+How long an Autopilot run would have taken alone cannot be read from one that went on beside others. So the Autopilot simulator measures it once the whole Launch has ended and the computer has nothing else to do.
+
+# An Autopilot run while it goes on
+
+The Game designer should not have to wait for the end of an Autopilot run to learn something from it. So each one shows how its Campaign stands while it goes on: its Turn, what the [Agency](../../mechanics/domain-model.md#agency-and-agents) has, and every Combat at the Turn in which it was fought, by its [Combat outcome](../../mechanics/combat.md#combat-rounds-and-results). The one that is selected also shows its [Agency charts](charts-view.md#agency-charts) up to its present Turn, and its Combats can be watched and fought again at once.
+
+# Keeping
+
+An Autopilot run may take long, so it must not be lost with the browser tab. Each one is kept on disk as soon as it ends: in the browser, and in the [folder](../tactical-recordings.md#folder) into which the [Tactical recordings](../tactical-recordings.md#glossary) are written, where whoever works for the Game designer, e.g. an LLM, can read it. The Game designer finds it again on the Autopilot simulator at any later time, until they delete it.
+
+Like a [Tactical recording](../tactical-recordings.md#what-is-recorded), an Autopilot run holds two things, because the rules change from one [Game build](../../foundation/core-concepts.md#game-build-and-content) to the next: what it is played again from, and what was seen of it, i.e. how its Campaign stood at every Turn and how each of its Combats ended. So it can be read even when a later Game build would play it otherwise.
+
+## Names and addresses
+
+The Game designer has to tell somebody else, e.g. an LLM, which Campaign or which fight they mean. So each Launch, each Autopilot run, each Combat, and each What-if has a short name, e.g. `k3f9-7/12` for the twelfth Combat of the seventh Autopilot run of the Launch `k3f9`. An address that holds the name opens the Autopilot simulator there, and whoever reads the folder finds the same thing by the same name.
+
+# Replay
+
+[The same seed gives the same Campaign](../../foundation/determinism-and-randomness.md#determinism), so an Autopilot run can be played again and goes exactly as it went. Another Game build may play it otherwise, because a rule or the Autopilot AI has changed. So the Autopilot simulator compares the two Turn by Turn and Combat by Combat, and says from when on they differ. One that goes otherwise is kept beside the first, so that the Game designer sees what the change did.
+
+# Watching a Combat
+
+The Combats of an Autopilot run are listed in the order in which they were fought. Each can be watched exactly as it went, a Tactical combat as on the [Mission screen](combat-simulator-v2.md#mission-screen) and a Quick combat in the [Quick combat replay](quick-combat-replay.md#glossary). The Game designer can also watch how the same teams fare on another seed, or in the other kind of Combat.
+
+# What-if
+
+One more fight on another seed shows what else could have happened, but not how likely it was. So a What-if fights the same Combat up to 50 times at once, each time on another seed. The Game designer chooses how many of these fights are Tactical combats and how many are Quick combats. So a What-if also shows how well a Quick combat stands for a Tactical combat of these two teams.
+
+## Comparison
+
+The question behind a What-if is whether the teams decided the fight or chance did. So the Autopilot simulator first says in words how far its fights differ: whether they ended in different ways, or always alike and only with a few Agents more or less hurt. Then it shows how the results are distributed, e.g. how many Agents died, with a mark for each fight and one for the Combat of the Autopilot run.
+
+The two kinds of Combat stand on the same scale, so that the Game designer compares the fights of one kind with each other, and the one kind with the other. Any two groups of fights differ a little by chance, so the Autopilot simulator also says whether the two kinds differ by more than that.
+
+## Persist to disk
+
+Most What-ifs answer a passing question, so a What-if lasts only until the Autopilot simulator is closed. The Game designer can persist one to disk, e.g. so that somebody else analyses what they saw. They are then given the name and the address of each of its fights, by which they say which ones they mean.
+
+# TODOs
+
+- TODO (later): A [Screenshot](../visual-design.md#glossary) of the Autopilot simulator.

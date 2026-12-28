@@ -45,6 +45,7 @@ Each screen of the GUI has a specification of its own. Two are for playing the g
 
 The others are tools of the Game designer, hidden until the Game designer asks for them:
 
+- [Autopilot Simulator](screens/autopilot-simulator.md): an [Autopilot AI](../foundation/engine-contract.md#principals-and-access) plays whole Campaigns, many at once, and each [Combat](../mechanics/combat.md#combat-rounds-and-results) of them is watched and fought again.
 - [Quick Combat Simulator](screens/quick-combat-simulator.md): two teams of the Game designer's choosing fight [Quick combats](../mechanics/quick-combat.md#glossary).
 - [Combat Simulator V2](screens/combat-simulator-v2.md): a [Tactical combat](../mechanics/tactical-combat.md#combat-map) is fought on a [Combat map](../mechanics/tactical-combat.md#combat-map) in three dimensions. The Player has it as the [Mission screen](screens/combat-simulator-v2.md#mission-screen), on which they play a Mission or watch how one went.
 - [Shooting Simulator](screens/shooting-simulator.md): the shots of one shooter at one target are measured and tuned.

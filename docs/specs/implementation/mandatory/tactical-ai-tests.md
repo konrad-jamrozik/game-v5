@@ -94,7 +94,7 @@ A Test run judges the Tactical AI, but it does not tell why a test fails, and it
 | `npm run ai:same` | Did this change alter anything? It plays the tests by the code here and by the code in another folder, in both Combat modes, and names every fight that goes otherwise. |
 | `npm run perf:versus` | Is this version fast enough? It plays the large fight of the Tactical combat benchmark by the code here and by the code in another folder, and compares their times. |
 
-The comment at the top of each script explains its options. E.g., `npm run ai:compare -- --mode simultaneous --seeds 1-200 --tiers 1-4 plain "weigh.way=0.3"` compares the present Tactical AI with one that has another value.
+`npm run ai:flag` and `npm run ai:look` also take a Tactical combat of the [Autopilot simulator](../../design/ui/screens/autopilot-simulator.md#names-and-addresses) by its name. The comment at the top of each script explains its options. E.g., `npm run ai:compare -- --mode simultaneous --seeds 1-200 --tiers 1-4 plain "weigh.way=0.3"` compares the present Tactical AI with one that has another value.
 
 ## From a failure to its cause
 

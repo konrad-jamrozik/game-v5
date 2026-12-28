@@ -24,7 +24,7 @@ interface Totals {
 
 async function boot() {
   const { MemoryStorage, createEngine } = await import(pathToFileURL(path.join(impl, 'src/engine/index.ts')).href)
-  const { RAW_GDR_FILES } = await import(pathToFileURL(path.join(impl, 'src/gdr/index.ts')).href)
+  const { rawGdrFiles } = await import(pathToFileURL(path.join(impl, 'src/gdr/index.ts')).href)
   let id = 0
   /** A number as the raw GDRs hold it: one that is not whole by the digits it is written with. */
   const rawOf = (value: number) => (Number.isInteger(value) ? value : { $decimal: String(value) })
@@ -37,7 +37,7 @@ async function boot() {
         randomNumbers: (n: number) => new Array<number>(n).fill(7),
       },
       {
-        gdrFiles: (RAW_GDR_FILES as { path: string; gdrs: { type: string }[] }[]).map((file) => ({
+        gdrFiles: (rawGdrFiles() as { path: string; gdrs: { type: string }[] }[]).map((file) => ({
           ...file,
           gdrs: file.gdrs.map((gdr) =>
             gdr.type === 'CombatParameters'

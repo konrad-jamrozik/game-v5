@@ -40,7 +40,7 @@ What a screen shows, in which order, and which operations it offers is stated by
 
 # Reference window
 
-The game is played in a browser window on a laptop, so every screen is designed for one window size and proven in it. The Reference window is 1408 px wide and 784 px tall. In it no screen scrolls sideways, and no heading, label, or button wraps onto a second line; a region that holds a list or a long text may scroll down. The Screenshots are captured in it. A larger window shows more of what scrolls, unless the [Screen limit](#screen-limit) is on, and a smaller one is not played: the [Window check](#window-check) stops play until the window is large enough.
+The game is played in a browser window on a laptop, so every screen is designed for one window size and proven in it. The Reference window is 1408 px wide and 784 px tall. In it no screen scrolls sideways, and no heading, label, or button wraps onto a second line; a region that holds a list or a long text may scroll down. The Screenshots are captured in it. A larger window shows more of what scrolls, unless the [Screen limit](#screen-limit) is on, and a smaller one is not played: the [Window check](#window-check) stops play until the window is large enough. Only the [Autopilot simulator](screens/autopilot-simulator.md#layout) is made for a wider window, and it scrolls in this one.
 
 ## Window check
 
@@ -135,7 +135,7 @@ Wherever a colour runs smoothly from neutral to green as a value grows better, i
 
 ## Chart series colours
 
-A chart with several series needs more hues than the roles above can spare, and each must stay apart from its neighbours in a stacked bar. These colours are used only for the series of the [Agency charts](screens/charts-view.md#agency-charts) named here. Related series share a hue family, e.g. every income is green and every expenditure red, so that the Player reads the kind of a series before its legend.
+A chart with several series needs more hues than the roles above can spare, and each must stay apart from its neighbours in a stacked bar. These colours are used only for the series named here, of the [Agency charts](screens/charts-view.md#agency-charts) and of the [Autopilot simulator](screens/autopilot-simulator.md#comparison). Related series share a hue family, e.g. every income is green and every expenditure red, so that the Player reads the kind of a series before its legend.
 
 | Chart | Series | Value |
 | --- | --- | --- |
@@ -169,6 +169,11 @@ A chart with several series needs more hues than the roles above can spare, and 
 | Combat ratings | Other Agents | `#2E4E78` |
 | Combat ratings | Last [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) | `#E8605A` |
 | Combat ratings | Last 5 Mission sites | `#E3C43A` |
+| [Combat outcomes](../mechanics/combat.md#combat-rounds-and-results) | Won | `#23A889` |
+| Combat outcomes | Retreated | `#C49318` |
+| Combat outcomes | Wiped | `#D93A3A` |
+| Kinds of [Combat](../mechanics/combat.md#combat-rounds-and-results) | [Tactical combat](../mechanics/tactical-combat.md#combat-map) | `#4AA3DF` |
+| Kinds of Combat | [Quick combat](../mechanics/quick-combat.md#glossary) | `#F07015` |
 
 ## Typography
 

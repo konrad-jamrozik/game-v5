@@ -2,7 +2,7 @@
 
 A local page for tuning the Basic Autopilot AI. Set its parameters, e.g. how fast it hires, how large a reserve it keeps, or which Upgrades it favors, launch a number of Campaigns played up to a Turn, and compare them: each Campaign is a row that shows the Agency, the work of its Agents, its strength, and its Missions at the Campaign's Current Turn, and charts of every Turn it has played. Play more Turns of one Campaign or of all of them at any time.
 
-It is a tool for the Game designer and the AI designer, not a specification and not part of any Implementation. It writes nothing to the repository or anywhere else; for records of Campaigns to study, use the Autopilot Lab, `tools/autopilot-lab`.
+It is a tool for the Game designer and the AI designer, not a specification and not part of any Implementation. It writes nothing to the repository or anywhere else; for records of Campaigns to study, use the Autopilot Lab, `tools/autopilot-lab`. To play whole Campaigns with the Autopilot AI as it is, keep them, and look into their fights, use the [Autopilot simulator](../../docs/specs/design/ui/screens/autopilot-simulator.md) of the game.
 
 ## Run it
 
@@ -44,7 +44,7 @@ The bench has no game rules and no AI of its own. Each Campaign is a Session of 
 
 ## What a row shows
 
-Every number is read through Player API queries, as a player could see it, except the names of the Initiative Mission sites by Initiative operation level, which are fixed game data read once through `developer.queries.getInitiativeOperationLevels` on a scratch Campaign:
+Every number is read through Player API queries, as a player could see it, except the names of the Initiative Mission sites by Initiative operation level, which are fixed game data read once through `developer.queries.getInitiativeOperationLevels` on a scratch Campaign. The worker thread reads all but the last Missions fought and the History with the Implementation's `src/web/autopilot-runs/run-stats.ts`, with which the Autopilot simulator of the game shows the same of a Campaign:
 
 - **Progress** is the Turns played of the latest run out of those asked for, and the share of them. **Time** is the wall-clock time of the latest run, from its request until it ended, and below it the total of every run of the Campaign. A launch's run includes starting the engine and creating the Campaign.
 - **Agency**: the Current Turn, the Campaign ending with its Turn and Ending reasons, e.g. `Defeat T108 existential op` when a Response Mission site of the Existential level Expired or was Lost, which the Fought list does not show because no Mission was fought, Panic, money, funding, projected income and upkeep, Serving Agents against the Agent cap, Agents hired beyond those the Campaign started with, and Agents Killed.
