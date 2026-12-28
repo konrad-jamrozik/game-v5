@@ -642,10 +642,10 @@ A Quick combat works out in milliseconds what a [Tactical combat](#tactical-comb
 | Combat round | One side has its Phase and then the other, and in it each Combatant does one thing at most; it counts as 500 Ticks, ten of which are a Time Unit |
 | Which side is first | Your team, in the whole fight, with the chance that the article of the [Mission site](#mission-sites) states, and the Enemies otherwise |
 | Who does nothing in a Phase | Whoever is Ducking, has lost their nerve, or is [unable to fight](#able-to-fight) |
-| Whom they attack | The same opponent until that one is unable to fight, and then another by chance, each with the weight o^0.3 ÷ e^(0.1 × ([Stealth](#stealth) − 5)), with the o of that opponent |
+| Whom they attack | The same opponent until that one is unable to fight, and then another by chance, each with the weight K^0.3 ÷ e^(0.1 × ([Stealth](#stealth) − 5)), with the K of that opponent |
 | Chance to find a place to shoot from | = O ÷ (1 + O), in each Combat round |
-| O, their odds | = o × R × J × U × N ÷ M |
-| o, for who they are | = w ÷ L^0.4 × e^(b × ([Average level](#attributes) − 5) + 0.1 × ([Perception](#perception) − 5)), where w is the odds that the article of their weapon states, L the Level factor of their [Reflexes](#reflexes), b is 0.12 for an [Agent](#agents) and 0.5 for an Enemy, and e is 2.718 |
+| O, their odds | = K × R × J × U × N ÷ M |
+| K, for who they are | = w ÷ L^0.4 × e^(b × ([Average level](#attributes) − 5) + 0.1 × ([Perception](#perception) − 5)), where w is the odds that the article of their weapon states, L the Level factor of their [Reflexes](#reflexes), b is 0.12 for an [Agent](#agents) and 0.5 for an Enemy, and e is 2.718 |
 | R, for the room of their side | = the number that the article of the Mission site states |
 | J, for how many have joined the fight | = 1 − a^1.5 × (1 − 3 ÷ the Combatants their side started with), at most 1 |
 | a, for how far the sides are from meeting | = 1 − (Combat round − 1) ÷ 4, at least 0 |
