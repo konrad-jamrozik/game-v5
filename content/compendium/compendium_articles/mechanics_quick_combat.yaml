@@ -1,0 +1,85 @@
+id: mechanics_quick_combat
+type: CompendiumArticle
+category: mechanics
+listed_under: combat
+title: Quick combat
+terms: [Quick combat, Quick combats]
+body: >-
+  A Quick combat works out in milliseconds what a Tactical combat takes minutes for. The same Combatants fight, but
+  nobody stands anywhere: numbers measured from many Tactical combats stand for the Combat map. So it is an estimate,
+  and a clearly stronger team loses it more often than it would lose the Tactical combat.
+formulas:
+  - label: 'When a Mission is a Quick combat'
+    text: 'Only when Autopilot ends the turn and you have checked Quick combats for it; every other Mission is a Tactical combat'
+  - label: 'Combat round'
+    text: 'One side has its Phase and then the other, and in it each Combatant does one thing at most; it counts as {tactical_combat_parameters.phase_time} Ticks, ten of which are a Time Unit'
+  - label: 'Which side is first'
+    text: 'Your team, in the whole fight, with the chance that the article of the Mission site states, and the Enemies otherwise'
+  - label: 'Who does nothing in a Phase'
+    text: 'Whoever is Ducking, has lost their nerve, or is unable to fight'
+  - label: 'Whom they attack'
+    text: 'The same opponent until that one is unable to fight, and then another by chance, each with the weight o^{quick_combat_model.drawn_fire_exponent} ÷ e^({quick_combat_model.alertness} × (Stealth − 5)), with the o of that opponent'
+  - label: 'Chance to find a place to shoot from'
+    text: '= O ÷ (1 + O), in each Combat round'
+  - label: 'O, their odds'
+    text: '= o × R × J × U × N ÷ M'
+  - label: 'o, for who they are'
+    text: '= w ÷ L^{quick_combat_model.reflexes_exponent} × e^(b × (Average level − 5) + {quick_combat_model.alertness} × (Perception − 5)), where w is the odds that the article of their weapon states, L the Level factor of their Reflexes, b is {quick_combat_model.boldness.agents} for an Agent and {quick_combat_model.boldness.enemies} for an Enemy, and e is 2.718'
+  - label: 'R, for the room of their side'
+    text: '= the number that the article of the Mission site states'
+  - label: 'J, for how many have joined the fight'
+    text: '= 1 − a^1.5 × (1 − {quick_combat_model.vanguard} ÷ the Combatants their side started with), at most 1'
+  - label: 'a, for how far the sides are from meeting'
+    text: '= 1 − (Combat round − 1) ÷ {quick_combat_model.meeting_rounds}, at least 0'
+  - label: 'U, for the luck of their side'
+    text: '= e^({quick_combat_model.luck} × r), where r is a number from −1 to 1, drawn once for the whole fight'
+  - label: 'N, for many opponents'
+    text: '= (opponents able to fight ÷ S)^x, where x is {quick_combat_model.opponents_exponent.agents} for Agents and {quick_combat_model.opponents_exponent.enemies} for Enemies'
+  - label: 'M, for a crowd of their own'
+    text: '= (Combatants of their side able to fight ÷ S)^x, where x is {quick_combat_model.crowding_exponent.agents} for Agents and {quick_combat_model.crowding_exponent.enemies} for Enemies'
+  - label: 'S, the size of side the numbers were measured for'
+    text: '= the number that the article of the Mission site states'
+  - label: 'Distance'
+    text: '= D × (1 + {quick_combat_model.meeting_distance} × (a − 0.5)) × (1 + {quick_combat_model.distance_spread} × r), rounded to whole Tiles, at least 1, where D is the distance that the article of the Mission site states, and r a number from −1 to 1, drawn for each attack'
+  - label: 'Hit chance of a shot'
+    text: '= (2 × f + g) ÷ 3 × c, where f is the share of the Firing cone that somebody standing in the open fills at that distance, and g the share of the inner half of its width that they fill; each pellet of a {shotgun.name} has that chance by itself'
+  - label: 'c, for cover'
+    text: '= {quick_combat_model.cover_share} for a target who is Ducking or has cover, and 1 for any other; the article of the Mission site states how often each side has cover'
+  - label: 'Firing cone'
+    text: '= the Spread in a Quick combat that the article of their weapon states × L × (1 + {tactical_strain_parameters.ducking_spread} × P), with L and P as the article about Shooting accuracy states them'
+  - label: 'Shots in a Phase'
+    text: '= the number that the article of their weapon states, rounded up or down by chance so that it holds on average, at least 1 and at most the rounds they have left'
+  - label: 'Composure damage of a shot'
+    text: '= {quick_combat_model.pressure} × what a shot at that distance does on average, as the article about Composure states it'
+  - label: 'Chance to use an Explosive instead'
+    text: '= {quick_combat_model.explosive_use} × J for whoever carries one, while their side has used fewer than E in the last {tactical_ai_parameters.explosive_token_time} Ticks'
+  - label: 'E, the Explosives of a side at a time'
+    text: '= the Combatants it started with ÷ {tactical_ai_parameters.combatants_per_explosive_token}, rounded up, at least {tactical_ai_parameters.least_explosive_tokens}'
+  - label: 'How many an Explosive reaches'
+    text: '= the target + n × its radius² others of their side on average, where n is {quick_combat_model.blast_neighbours.agents} for Agents and {quick_combat_model.blast_neighbours.enemies} for Enemies'
+  - label: 'What it does to each of them'
+    text: '= its damage × s and its Stun × s, each rounded to a whole number, and {tactical_strain_parameters.blast_composure_damage} × (1 + s) ÷ 2 Composure damage, where s is drawn from {quick_combat_model.blast_least} to {quick_combat_model.blast_most}'
+  - label: 'Whoever is just out of its reach'
+    text: 'Three times as many on average, each with Composure damage from 0 to {tactical_strain_parameters.blast_composure_damage} ÷ 2'
+  - label: 'Flames'
+    text: 'Burn each of them {quick_combat_model.burns} times on average and up to twice as often, with {tactical_combat_parameters.burn_damage} damage each time'
+  - label: 'Whoever has nothing to shoot with'
+    text: 'Comes up to an opponent with a chance of {quick_combat_model.strike_reach} in a Combat round, and then makes {quick_combat_model.blows} blows, each with the Strike chance'
+  - label: 'Damage, Stun, and Morale damage'
+    text: 'As in a Tactical combat, but everybody of a side takes {quick_combat_model.witness_share} × the Morale damage of a fall or of the first sight of an Enemy, whoever sees it'
+  - label: 'Exhaustion'
+    text: '+{quick_combat_model.exhaustion} in each Combat round for everybody able to fight'
+  - label: 'Retreat'
+    text: 'By the same rule as in a Tactical combat, checked after each Combat round; the Enemies then have as many more Phases on average as the article of the Mission site states'
+  - label: 'End'
+    text: 'As a Tactical combat ends; Retreated, once {tactical_combat_parameters.time_limit} Ticks have passed'
+see_also:
+  [
+    mechanics_combat,
+    mechanics_combat_outcome,
+    mechanics_combat_rating,
+    mechanics_damage,
+    attribute_shooting_accuracy,
+    attribute_composure,
+    attribute_willpower,
+  ]

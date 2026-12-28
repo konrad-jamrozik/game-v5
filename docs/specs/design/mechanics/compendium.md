@@ -122,7 +122,8 @@ A Placeholder may show only what the Player may know wherever the article is sho
 | AttributeParameters | Every property | Any |
 | TacticalCombatParameters | Every property | Any |
 | TacticalDetectionParameters | Every property | Any |
-| TacticalAiParameters | `reaction_delay`, `unseen_reaction_delay` | Any |
+| TacticalAiParameters | `reaction_delay`, `unseen_reaction_delay`, `least_explosive_tokens`, `combatants_per_explosive_token`, `explosive_token_time` | Any |
+| QuickCombatModel | Every property | Any |
 | TacticalStrainParameters | Every property | Any |
 | EconomyParameters | Every property | Any |
 | Upgrade | Every property | Any |

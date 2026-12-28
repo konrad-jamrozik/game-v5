@@ -630,6 +630,49 @@ How far somebody sees and shoots, how soon they notice an opponent, and how much
 
 See also: [Stealth](#stealth) · [Tactical combat](#tactical-combat)
 
+### Quick combat
+
+Source: `content/compendium/compendium_articles/mechanics_quick_combat.yaml`
+
+A Quick combat works out in milliseconds what a [Tactical combat](#tactical-combat) takes minutes for. The same [Combatants](#combatant) fight, but nobody stands anywhere: numbers measured from many Tactical combats stand for the Combat map. So it is an estimate, and a clearly stronger team loses it more often than it would lose the Tactical combat.
+
+| Formulas |  |
+| --- | --- |
+| When a [Mission](#missions) is a Quick combat | Only when Autopilot ends the [turn](#turns) and you have checked Quick combats for it; every other Mission is a Tactical combat |
+| Combat round | One side has its Phase and then the other, and in it each Combatant does one thing at most; it counts as 500 Ticks, ten of which are a Time Unit |
+| Which side is first | Your team, in the whole fight, with the chance that the article of the [Mission site](#mission-sites) states, and the Enemies otherwise |
+| Who does nothing in a Phase | Whoever is Ducking, has lost their nerve, or is [unable to fight](#able-to-fight) |
+| Whom they attack | The same opponent until that one is unable to fight, and then another by chance, each with the weight o^0.3 ÷ e^(0.1 × ([Stealth](#stealth) − 5)), with the o of that opponent |
+| Chance to find a place to shoot from | = O ÷ (1 + O), in each Combat round |
+| O, their odds | = o × R × J × U × N ÷ M |
+| o, for who they are | = w ÷ L^0.4 × e^(b × ([Average level](#attributes) − 5) + 0.1 × ([Perception](#perception) − 5)), where w is the odds that the article of their weapon states, L the Level factor of their [Reflexes](#reflexes), b is 0.12 for an [Agent](#agents) and 0.5 for an Enemy, and e is 2.718 |
+| R, for the room of their side | = the number that the article of the Mission site states |
+| J, for how many have joined the fight | = 1 − a^1.5 × (1 − 3 ÷ the Combatants their side started with), at most 1 |
+| a, for how far the sides are from meeting | = 1 − (Combat round − 1) ÷ 4, at least 0 |
+| U, for the luck of their side | = e^(0.3 × r), where r is a number from −1 to 1, drawn once for the whole fight |
+| N, for many opponents | = (opponents able to fight ÷ S)^x, where x is 0.75 for Agents and 0.7 for Enemies |
+| M, for a crowd of their own | = (Combatants of their side able to fight ÷ S)^x, where x is 1 for Agents and 0.6 for Enemies |
+| S, the size of side the numbers were measured for | = the number that the article of the Mission site states |
+| Distance | = D × (1 + 0.25 × (a − 0.5)) × (1 + 0.7 × r), rounded to whole Tiles, at least 1, where D is the distance that the article of the Mission site states, and r a number from −1 to 1, drawn for each attack |
+| Hit chance of a shot | = (2 × f + g) ÷ 3 × c, where f is the share of the [Firing cone](#shooting-accuracy) that somebody standing in the open fills at that distance, and g the share of the inner half of its width that they fill; each pellet of a Shotgun has that chance by itself |
+| c, for cover | = 0.3 for a target who is Ducking or has cover, and 1 for any other; the article of the Mission site states how often each side has cover |
+| Firing cone | = the Spread in a Quick combat that the article of their weapon states × L × (1 + 0.5 × P), with L and P as the article about Shooting accuracy states them |
+| Shots in a Phase | = the number that the article of their weapon states, rounded up or down by chance so that it holds on average, at least 1 and at most the [rounds](#equipment-and-storage) they have left |
+| [Composure damage](#composure) of a shot | = 1.12 × what a shot at that distance does on average, as the article about Composure states it |
+| Chance to use an Explosive instead | = 0.8 × J for whoever carries one, while their side has used fewer than E in the last 3000 Ticks |
+| E, the Explosives of a side at a time | = the Combatants it started with ÷ 8, rounded up, at least 2 |
+| How many an Explosive reaches | = the target + n × its radius² others of their side on average, where n is 0.0614 for Agents and 0.0188 for Enemies |
+| What it does to each of them | = its [damage](#damage) × s and its Stun × s, each rounded to a whole number, and 40 × (1 + s) ÷ 2 Composure damage, where s is drawn from 0.0935 to 0.841 |
+| Whoever is just out of its reach | Three times as many on average, each with Composure damage from 0 to 40 ÷ 2 |
+| Flames | Burn each of them 2.46 times on average and up to twice as often, with 4 damage each time |
+| Whoever has nothing to shoot with | Comes up to an opponent with a chance of 0.05 in a Combat round, and then makes 3 blows, each with the [Strike chance](#melee-skill) |
+| Damage, Stun, and [Morale damage](#willpower) | As in a Tactical combat, but everybody of a side takes 0.337 × the Morale damage of a fall or of the first sight of an Enemy, whoever sees it |
+| [Exhaustion](#exhaustion) | +0.708 in each Combat round for everybody able to fight |
+| [Retreat](#retreat) | By the same rule as in a Tactical combat, checked after each Combat round; the Enemies then have as many more Phases on average as the article of the Mission site states |
+| End | As a Tactical combat ends; Retreated, once 60000 Ticks have passed |
+
+See also: [Tactical combat](#tactical-combat) · [Combat outcome](#combat-outcome) · [Combat rating](#combat-rating) · [Damage](#damage) · [Shooting accuracy](#shooting-accuracy) · [Composure](#composure) · [Willpower](#willpower)
+
 ### Recovering Agent
 
 Source: `content/compendium/compendium_articles/mechanics_recovering_agent.yaml`
@@ -796,7 +839,7 @@ A Tactical combat decides a [Mission](#missions). It is fought on the Combat map
 | Tiles and Time Units | A Tile of the Combat map is a metre wide, and ten Time Units are a second |
 | End of the Tactical combat | As soon as no Enemy or no Agent is [able to fight](#able-to-fight), or once your team has [retreated](#retreat) |
 
-See also: [Combatant](#combatant) · [Attributes](#attributes) · [Combat outcome](#combat-outcome) · [Combat rating](#combat-rating) · [Damage](#damage) · [Retreat](#retreat) · [Tactical combat report](#tactical-combat-report)
+See also: [Combatant](#combatant) · [Attributes](#attributes) · [Combat outcome](#combat-outcome) · [Combat rating](#combat-rating) · [Damage](#damage) · [Retreat](#retreat) · [Tactical combat report](#tactical-combat-report) · [Quick combat](#quick-combat)
 
 ### Tactical combat report
 

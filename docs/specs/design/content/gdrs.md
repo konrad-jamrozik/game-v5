@@ -26,7 +26,7 @@ Meanwhile, every Faction not yet Eliminated creates [Response Mission sites](../
 
 The GDRs supply every kind of [GDR](../foundation/core-concepts.md#game-build-and-content) the Game concepts of Domain Model require, and a GDR left out of them is kept as [Cut content](../foundation/game-data-records.md#glossary). They also supply what the user interface reads from game data: the [Background artwork](../ui/visual-design.md#glossary) of its views, the [Special events](../ui/screens/turn-summary.md#glossary), and the music files left out of the [Soundtrack](../ui/music.md#glossary).
 
-A parameter GDR bundles the values that the rules of one specification read, e.g. a hire cost and an upkeep, instead of supplying each value as a GDR of its own. Its [Type](../foundation/core-concepts.md#data-modeling) name ends in "Parameters". The [QuickCombatModel](../mechanics/quick-combat.md#quickcombatmodel) bundles values as well but is no parameter GDR, because no mechanic that the Player plays with reads them.
+A parameter GDR bundles the values that the rules of one specification read, e.g. a hire cost and an upkeep, instead of supplying each value as a GDR of its own. Its [Type](../foundation/core-concepts.md#data-modeling) name ends in "Parameters". The [QuickCombatModel](../mechanics/quick-combat.md#quickcombatmodel) bundles values as well but is no parameter GDR, because its values are measured instead of chosen.
 
 # Victory path
 
@@ -150,7 +150,6 @@ Every property of a parameter GDR is either [explained by a Compendium article](
 | `tactical_combat_parameters` | `scoped_sight_angle` | As for `door_opening_time`. |
 | `tactical_combat_parameters` | `blow_time` | As for `door_opening_time`. |
 | `tactical_combat_parameters` | `door_burn_time` | As for `door_opening_time`. |
-| `tactical_combat_parameters` | `phase_time` | As for `door_opening_time`. |
 | `tactical_combat_parameters` | `burn_rounds` | As for `door_opening_time`. |
 | `tactical_combat_parameters` | `ducking_time_share` | As for `door_opening_time`. |
 | `tactical_combat_parameters` | `reaction_lead` | As for `door_opening_time`. |
@@ -163,9 +162,6 @@ Every property of a parameter GDR is either [explained by a Compendium article](
 | `tactical_ai_parameters` | `friendly_fire_weight` | As for `rethink_time`. |
 | `tactical_ai_parameters` | `expected_burns` | As for `rethink_time`. |
 | `tactical_ai_parameters` | `cover_value` | As for `rethink_time`. |
-| `tactical_ai_parameters` | `least_explosive_tokens` | As for `rethink_time`. |
-| `tactical_ai_parameters` | `combatants_per_explosive_token` | As for `rethink_time`. |
-| `tactical_ai_parameters` | `explosive_token_time` | As for `rethink_time`. |
 | `tactical_ai_parameters` | `plan_team_size` | As for `rethink_time`. |
 | `tactical_ai_parameters` | `plan_team_distance` | As for `rethink_time`. |
 | `tactical_ai_parameters` | `lost_contact_time` | As for `rethink_time`. |
