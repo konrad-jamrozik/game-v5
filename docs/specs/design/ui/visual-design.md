@@ -121,6 +121,10 @@ Each colour has one role, so that the same colour always means the same thing ac
 | Sight | `#B44DFF` | The shade of the [Line of sight](../mechanics/tactical-combat.md#line-of-sight) of a [Combatant](../mechanics/domain-model.md#combatants) in the [Combat simulator V2](screens/combat-simulator-v2.md#sight). |
 | Agents' outline | `#00E5FF` | The outline of each Combatant of the Agents' side in the [Combat simulator V2](screens/combat-simulator-v2.md#symbols). |
 | Enemies' outline | `#FF2BD0` | The same outline of each Combatant of the [Enemies' side](../mechanics/combat.md#condition-and-strength-in-a-fight). |
+| Opponent in reach | `#5DFF3B` | A [Voxel](../mechanics/tactical-combat.md#combat-map) of an opponent that a shot can hit, as the [Combat simulator V2](screens/combat-simulator-v2.md) shows them from behind the weapon of a Combatant. |
+| Opponent in cover | `#FFC21A` | A Voxel of an opponent that no shot can hit, in the same place. |
+| Own side in reach | `#FF2E4D` | A Voxel of somebody of the own side that a shot can hit, in the same place. |
+| Own side in cover | `#3D8BFF` | A Voxel of somebody of the own side that no shot can hit, in the same place. |
 | Limit band | `#E5484D` at 12% opacity | The band that marks a losing limit on a chart. |
 | Scrim | `#0D0D0B` at 72% opacity | The layer that dims the screen behind a dialog. |
 | Control backdrop | `#0D0D0B` at 55% opacity | The fill behind a group of controls that stands over a Background artwork, with 10 px of inner padding and the control corner radius, so that the artwork interferes less with reading the controls, e.g. the checkboxes of the [Deploy table](screens/missions-view.md#deploy-table). |

@@ -51,7 +51,7 @@ The Tactical recordings are listed where the simulators are opened: what was fou
 
 From there a fight is taken up in one of three ways, each for a question of its own:
 
-- **Watched:** what happened? The fight shows as it was, with the whole of it beside the moment that is watched.
+- **Watched:** what happened? The fight shows as it was, with the whole of it beside the moment that is watched. Where what was seen of it is not held, e.g. of a fight of an [Autopilot run](screens/autopilot-simulator.md#glossary) or one that a link brings, the game first has to fight it again from its Tactical setup seed, which takes seconds for a large one. Nobody waits for the end of that: what is fought already can be watched at once, while a bar tells how far the rest has come.
 - **Fought again:** what would have come of something else? The same [Combatants](../mechanics/domain-model.md#combatants) stand on the same [Tiles](../mechanics/tactical-combat.md#combat-map) again, and the Game designer steers them, or lets them fight on another seed or with other values.
 - **Opened as a Drill:** does it happen in a small fight too? The moment becomes a Cut-out on the [Tactics simulator](screens/tactics-simulator.md#glossary).
 
