@@ -3,8 +3,8 @@ type: AgentParameters
 initial_roster_size: 8
 female_name_percent: 10 # the Probability, in percent, that an Agent name is a woman's
 exhaustion_incapacitation: 100
-exhaustion_free_points: 30 # exhaustion up to this has no effect on skill
-skill_penalty_pct_per_exhaustion: 1 # per point of exhaustion above exhaustion_free_points
+exhaustion_free_points: 30 # exhaustion up to this takes nothing off the Work capacity
+exhaustion_penalty_pct: 1 # what each point of exhaustion above exhaustion_free_points takes off the Work capacity
 exhaustion_per_attack: 1
 exhaustion_per_defense: 0
 exhaustion_per_mission: 15
@@ -14,9 +14,4 @@ exhaustion_per_training_turn: 1
 exhaustion_per_investigation_turn: 1
 exhaustion_work_start_max: 30
 exhaustion_work_limit: 70
-training_skill_gain_per_turn: 1
-experience_per_attack_hit: 4
-experience_per_attack_miss: 2
-experience_per_defense_hit: 1
-experience_per_defense_miss: 2
-experience_per_mission_survived: [30, 25, 20, 15] # first, second, third, and every later Mission survived
+training_points_per_turn: 10 # Attribute points that a Turn of Training brings to each of the twelve Attributes

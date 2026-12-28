@@ -2,28 +2,33 @@ id: mechanics_combat
 type: CompendiumArticle
 category: mechanics
 listed_under: combat
-title: Combat
-terms: [Combat, Combats]
+title: Tactical combat
+terms: [Tactical combat, Tactical combats]
 body: >-
-  A Combat is fought in rounds. In each round every Agent attacks once, then every Enemy still able to fight attacks
-  once, the most skilled of each side first. Enemies attack any Agent able to fight, at random. Agents choose at random
-  too, but favour an Enemy they are likely but not certain to hit, and one with enough health left to take a full hit.
-  The Combat ends the moment one side can no longer fight, or after a round in which your team retreats.
+  A Tactical combat decides a Mission. It is fought on the Combat map of the Mission site, where both sides act at the
+  same time: they go from cover to cover, shoot, throw Explosives, and strike hand to hand. Each side knows only of the
+  opponents whom it has seen or heard. Your Agents know their trade and decide for themselves what they do.
 formulas:
   - label: 'Who fights'
-    text: 'Your deployed team against the Enemies at the Mission site; you give no orders once it starts'
-  - label: 'Each round'
-    text: "The Agents' phase, then the Enemies' phase; each Combatant able to fight takes one Combat turn and attacks once"
-  - label: 'Each attack'
-    text: '+{agent_parameters.exhaustion_per_attack} exhaustion for the attacker and +{agent_parameters.exhaustion_per_defense} for the defender, hit or miss'
-  - label: 'End of the Combat'
-    text: 'As soon as no Enemy or no Agent is able to fight, or after a round in which the team retreats'
+    text: 'Your deployed team against every Enemy at the Mission site, each side from its own part of the Combat map'
+  - label: 'A shot'
+    text: 'Strays a little, and hits the first thing in its way, e.g. a wall, its target, or somebody behind them'
+  - label: 'Cover'
+    text: 'Stops the shots that hit it, so whoever kneels behind it is hard to hit, until an opponent comes round it'
+  - label: 'Fire that comes close'
+    text: 'Keeps heads down: whoever is shot at too much stops shooting for a while, whether they are hit or not'
+  - label: 'Loss and fear'
+    text: 'May cost a Combatant their nerve, so that they freeze, run, or shoot wildly for a while'
+  - label: 'Hearing'
+    text: 'A shot is heard {tactical_detection_parameters.fire_noise} Tiles off, and it tells who fired it'
+  - label: 'Tiles and Time Units'
+    text: 'A Tile of the Combat map is a metre wide, and ten Time Units are a second'
+  - label: 'End of the Tactical combat'
+    text: 'As soon as no Enemy or no Agent is able to fight, or once your team has retreated'
 see_also:
   [
     mechanics_combatant,
-    mechanics_combat_round,
-    mechanics_hit_chance,
-    mechanics_agent_target_selection,
+    mechanics_attributes,
     mechanics_combat_outcome,
     mechanics_combat_rating,
     mechanics_damage,

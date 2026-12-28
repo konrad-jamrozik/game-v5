@@ -5,12 +5,14 @@ title: Investigations
 section: Leads and Missions
 terms: [Investigation, Investigations]
 body: >-
-  An Investigation is a team of Agents following a Lead. Each turn the team adds progress from its skill, and when the
-  progress reaches a hidden target the Investigation completes and takes effect, e.g. by revealing a Mission site. Pulling Agents out loses
-  progress, and pulling them all out abandons the Investigation.
+  An Investigation is a team of Agents following a Lead. Each turn every Agent of the team brings some progress, and when
+  the progress reaches a hidden target the Investigation completes and takes effect, e.g. by revealing a Mission site.
+  Pulling Agents out loses progress, and pulling them all out abandons the Investigation.
 formulas:
+  - label: 'What one Agent brings each turn'
+    text: '({investigation_parameters.progress_per_agent} + {investigation_parameters.progress_per_level} × (Average level − {field_agent.level})) × Work capacity, rounded down to hundredths'
   - label: 'Progress each turn'
-    text: '(Effective skill of the whole team ÷ 100) × team efficiency, rounded down to hundredths'
+    text: 'The sum of what every Agent of the team brings, × team efficiency, rounded down to hundredths'
   - label: 'Team efficiency'
     text: 'n^{investigation_parameters.team_efficiency_exponent} ÷ n for n Agents at work: 1 for one Agent, and less for each Agent as the team grows'
   - label: 'Target'
@@ -18,7 +20,7 @@ formulas:
   - label: 'Assessment'
     text: 'At {investigation_parameters.assessment_threshold_pct}% of the required progress you learn the required progress and the range of the target'
   - label: 'Removing Agents'
-    text: 'Progress × (effective skill that stays ÷ effective skill before), rounded down'
+    text: 'Progress × (what those who stay bring ÷ what the whole team brought), rounded down'
   - label: 'Removing every Agent'
     text: 'The Investigation is abandoned; a new one starts from zero'
   - label: 'Completion'

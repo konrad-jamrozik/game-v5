@@ -1,0 +1,19 @@
+id: attribute_shooting_accuracy
+type: CompendiumArticle
+category: mechanics
+title: Shooting accuracy
+listed_under: AgentArchetype
+section: Attributes
+attribute: shooting_accuracy
+terms: [Shooting accuracy, Firing cone]
+body: >-
+  How near to where somebody aims their shots go. Every shot strays somewhere within their Firing cone, and the better
+  they shoot, the narrower it is.
+formulas:
+  - label: 'Firing cone from Attribute level {tactical_combat_parameters.exact_level} on'
+    text: 'The Spread of their weapon × {tactical_combat_parameters.exact_level} ÷ their Attribute level'
+  - label: 'Firing cone below it'
+    text: 'The Spread of their weapon, and {tactical_combat_parameters.low_level_penalty} × that more for each Attribute level they lack'
+  - label: 'Wounds'
+    text: 'Count like missing Attribute levels: {tactical_combat_parameters.wound_levels} for all of their Health, and a part of that for a part of it'
+see_also: [mechanics_combat, mechanics_combat_rating, attribute_composure]

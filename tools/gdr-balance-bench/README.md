@@ -1,6 +1,8 @@
 # GDR Balance Bench
 
-A local page for balancing the game. It shows every balance value of the GDRs next to what that value causes, e.g. how often a team wins a Mission site, how long an Agent can work before it tires, or how fast Panic rises. Change a value on the page and the readouts recompute.
+A local page for balancing the game. It shows the balance values of the GDRs next to what each value causes, e.g. how long an Agent can work before they tire, how soon they reach the next level, or how fast Panic rises. Change a value on the page and the readouts recompute.
+
+Its Combats are those of the Combat simulator. The Missions of a Campaign are Tactical combats, which this page does not fight, so its win rates and team sizes do not hold for them; `npm run missions:fight` in the Implementation repo fights those.
 
 It is a tool for the Game designer, not a specification and not part of any Implementation. It writes nothing to the repository: the page lists the values that were changed, and those are then applied to the YAML files under `content/` by hand or by an agent.
 
@@ -22,7 +24,7 @@ node tools/gdr-balance-bench/server.ts --impl <game-v5-impl-web clone> --spec <g
 
 Both are read again each time the page is loaded in the browser, so nothing is rebuilt after a change on disk:
 
-- **GDR values** come from the YAML files under `content/` of this repository, the Compendium articles and the Cut content under `content/cut/` excepted.
+- **GDR values** but those of the Tactical combats come from the YAML files under `content/` of this repository, the Compendium articles and the Cut content under `content/cut/` excepted.
 - **The engine** is the TypeScript source under `src/` of the Implementation clone, as it is on disk, including uncommitted changes. The page states the commit it ran.
 
 An engine that does not start, e.g. because the Implementation is in the middle of an update, is reported on the page under the test team, and the GDR values still load.

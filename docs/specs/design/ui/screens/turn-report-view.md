@@ -5,7 +5,7 @@
 | Spec ID | TRVIEW |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | What the Turn Report View of the Campaign screen is for, why it orders what an Advance turn did the way it does, and what its colours of a Combat tell. |
+| Owns | What the Turn Report View of the Campaign screen is for, why it orders what an Advance turn did the way it does, and how the Player learns from it how the fight of a Mission went and who has become better. |
 | Conventions | [Specification Conventions](../../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -26,15 +26,19 @@ What was gained, lost, and discovered is listed under the [Mission](../../mechan
 
 The [Items](../../mechanics/equipment.md#glossary) that became [Unlocked](../../mechanics/equipment.md#glossary) have a section of their own, because this is the first place the Player learns what an interrogation unlocked. It leads to the [Storage View](storage-view.md), where they can be bought.
 
-# Combat report
+# Tactical combat report
 
-The [Combat report](../../mechanics/domain-model.md#combat) of a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) is one step away. It answers how the [Combat](../../mechanics/domain-model.md#combat) was won or lost: what became of every participant, how strong each side still was after each [Combat round](../../mechanics/combat.md#combat-rounds-and-results), and, for the Player who asks, every single attack and how narrowly it hit or missed. The Player who would rather see it happen watches the [Combat replay](combat-replay.md#glossary) instead.
+The [Tactical combat report](../../mechanics/missions.md#glossary) of a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) is one step away. It answers how the fight was won or lost: how each [Combatant](../../mechanics/domain-model.md#combatants) began and ended it, how much harm each of them did and took, and how strong each side was at its start and at its end. Beside each [Agent](../../mechanics/domain-model.md#agency-and-agents) stand the [new levels](#new-levels) that the Mission brought them, so that the Player sees what the Mission was worth beside what it cost.
 
-The experience that a [Killed](../../mechanics/agents-spec.md#agent-statuses) [Agent](../../mechanics/domain-model.md#agency-and-agents) earned in the Combat is shown struck through, because it was never added.
+# Watching the Tactical combat of a Mission
 
-## Combat log colours
+A report tells how a fight ended and not how it came to that, so the Player can also watch the [Tactical combat](../../mechanics/tactical-combat.md#combat-map) of a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). This is offered wherever the fight is summed up: in the row of the Mission, in its [Tactical combat report](../../mechanics/missions.md#glossary), and in the [Turn summary](turn-summary.md#glossary).
 
-Whether a hit or a miss is good for the Player depends on who made the attack, so no colour means "hit" or "damage" by itself. The colours of the [Combat log](../../mechanics/combat.md#combat-rounds-and-results) tell instead whose attack it is, and whom its outcome favours.
+The Player sees exactly the fight that decided the Mission, as a [Tactical recording](../tactical-recordings.md#glossary) on the [Combat simulator V2](combat-simulator-v2.md#glossary). It opens in a tab of its own, so that the [Campaign](../../foundation/core-concepts.md#campaign-and-session) stays as the Player left it. The Missions of the [Prologue](../../mechanics/turn-advancement.md#prologue) were arranged and never fought, so there is nothing of them to watch.
+
+# New levels
+
+Each [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) and each [Turn](../../foundation/engine-contract.md#player-actions-and-turns) of [Training](../../mechanics/agents-spec.md#assignments) make an [Agent](../../mechanics/domain-model.md#agency-and-agents) a little better. To list every such step would fill the view each Turn, so it tells only who has reached a new whole [Attribute level](../../mechanics/attributes.md#glossary). Agents who have reached the same levels stand together, e.g. under "Level 4" everybody whose twelve Attributes have all come to 4. The name of each leads to their [Agent details](agents-view.md#agent-details).
 
 # Screenshots
 
@@ -42,8 +46,8 @@ The Turn Report View as the game draws it:
 
 ![Turn Report View Screenshot](../../../../images/screens/turn-report-view.png)
 
-_Captured on 2026-12-12 04:11 UTC._
+_Captured on 2026-12-28 02:17 UTC._
 
-![Combat report Screenshot](../../../../images/screens/combat-report.png)
+![Tactical combat report Screenshot](../../../../images/screens/tactical-combat-report.png)
 
-_Captured on 2026-12-12 04:11 UTC._
+_Captured on 2026-12-28 02:17 UTC._

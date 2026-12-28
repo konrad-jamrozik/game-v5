@@ -18,27 +18,10 @@ Each topic section below is one [Set-aside task](../conventions/spec-conventions
 - T3 thread: Merging Spec and Code Repositories
 - T3 thread ID: `82296efa-3238-472a-9f0e-8ceb41fe87d2`
 
-Settle the open decisions left from slimming the specifications. The 14 decisions the code cannot settle are on the page "Fourteen open specification decisions", <https://claude.ai/artifact/PDobEiPRZ1Vvh3Gr6ix6Ru>, each with a recommendation. Three changes are recommended and not yet applied:
+Settle the open decisions left from slimming the specifications. The 14 decisions the code cannot settle are on the page "Fourteen open specification decisions", <https://claude.ai/artifact/PDobEiPRZ1Vvh3Gr6ix6Ru>, each with a recommendation. Two changes are recommended and not yet applied:
 
-- Combat: state that an attacking Agent gains more combat experience from a hit than from a miss, and a defending Agent more from a miss than from a hit.
 - GDRs: say that each Faction operation level is served by at least three MissionSiteArchetypes of kind response, rather than exactly three.
 - GDRs: rename the heading "GDR catalog" to "Content intent".
-
-# Settle what the Compendium View shows for Equipment
-
-- Added: 2026-11-24 22:21 PST
-- T3 thread: Merging Spec and Code Repositories
-- T3 thread ID: `82296efa-3238-472a-9f0e-8ceb41fe87d2`
-
-The Compendium View's specification describes an Ammo data sheet and the "Ammo" and "Price" rows of Weapons and the "Price" row of Armors, which the game does not draw. Either the game draws them or the specification drops them.
-
-# Generate the Screenshots again after the Reference window redesign
-
-- Added: 2026-11-24 22:24 PST
-- T3 thread: Fit Game UI to 1408x784 Screens
-- T3 thread ID: `42b665aa-ff94-40b0-8819-89662f41cb0b`
-
-Generate the Screenshots again after the redesign that fits every screen to the Reference window of 1408 × 784. The Screenshots still show the layouts from before it, e.g. the wide Side panel. They were left alone because each was captured less than 72 hours earlier; the oldest pass that age on 2026-11-26 19:47 UTC and the newest on 2026-11-27 00:10 UTC. After that, run `npm run screens:capture` in `game-v5-impl-web`, which already captures in the Reference window, and commit the images that differ with their new capture times.
 
 # Design a Faction suppression mechanic
 
@@ -107,6 +90,20 @@ Finished when the Game designer is content with how a Turn-based Tactical combat
 - T3 thread: Attribute scale redesign
 - T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
 
-Make the growth of Agents more interesting once the new Attributes are in the game. On the page "Attribute ladder", <https://claude.ai/artifact/Q5ne29StntJwZa6h4yPk52>, each Mission gives an Agent the same points in each of the twelve Attributes, so all Agents who survived as many Missions are alike. The Game designer accepted this for now. What an Agent does on a Mission could decide what they get better at, e.g. more Shooting accuracy for one who shoots, and Training could do the same.
+Make the growth of Agents more interesting. As the page "Attribute ladder", <https://claude.ai/artifact/Q5ne29StntJwZa6h4yPk52>, proposed, each Mission gives an Agent the same Attribute points in each of the twelve Attributes, so all Agents who survived as many Missions are alike. The Game designer accepted this for now. What an Agent does on a Mission could decide what they get better at, e.g. more Shooting accuracy for one who shoots, and Training could do the same.
 
 Finished when two Agents who survived as many Missions can differ in their Attributes because of what they did.
+
+# Keep the code of the Combat until Quick combat is in the game
+
+- Added: 2026-12-27 17:45 PST
+- T3 thread: Attribute scale redesign
+- T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
+
+Delete no code of the Combat, although no Mission uses it any more. The Game designer wants Quick combat built from it: the fight of a Mission worked out by numbers alone, within milliseconds. Quick combat has the lowest priority, so it is the last step of the plan on the page "Tactical combat in the Campaign", <https://claude.ai/artifact/DibwgaBKHApbrfthiBUz7Y>. Until then only the Combat simulator has a Combat fought, so these parts of the Implementation may look as if they could go:
+
+- The rules: the Combat rounds, the attacks, the Combat report, and the Detached Combats with their batches.
+- What is seen of them: the Combat replay with its figures and shots, its paces, its single steps, and its slider, the list of attacks, and the Combat simulator itself.
+- The game data that only a Combat reads, e.g. `base_skill` and `base_health` of each EnemyArchetype and the DetachedCombatTeams.
+
+Finished when Quick combat is in the game and whatever it does not need of these is deleted.

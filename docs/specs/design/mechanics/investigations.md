@@ -12,7 +12,7 @@
 
 Investigating a [Lead](domain-model.md#leads-investigations-mission-sites-and-missions) takes Agents and time, and how much work it takes is known only roughly. An [Investigation](domain-model.md#leads-investigations-mission-sites-and-missions) is one team's effort on one Lead.
 
-Its progress builds up over many [Advance turns](../foundation/engine-contract.md#player-actions-and-turns), faster with a more skilled and a larger team, until it reaches a target the player never sees. Even the range in which that target lies is known only after part of the work is done, so nobody can say beforehand how long a new Lead will take. What has been learned sits in the heads of the team: whoever leaves takes a part of the progress along, and when the last member leaves, the work is lost.
+Its progress builds up over many [Advance turns](../foundation/engine-contract.md#player-actions-and-turns), faster with a better and a larger team, until it reaches a target the player never sees. Even the range in which that target lies is known only after part of the work is done, so nobody can say beforehand how long a new Lead will take. What has been learned sits in the heads of the team: whoever leaves takes a part of the progress along, and when the last member leaves, the work is lost.
 
 A completed Investigation delivers what its Lead promises, e.g. an [Initiative Mission site](domain-model.md#leads-investigations-mission-sites-and-missions), and gives its Agents back.
 
@@ -44,6 +44,8 @@ InvestigationParameters bundles the values that shape how [Investigation progres
 
 | Property | Meaning |
 | --- | --- |
+| `progress_per_agent` | The progress points that a Working member adds in one Advance turn while they are as good as a new [Agent](domain-model.md#agency-and-agents) and get all their work done: a [Decimal quantity](../foundation/numbers.md#glossary) of at least 0. |
+| `progress_per_level` | How much more a Working member adds for each [Attribute level](attributes.md#glossary) by which their [Average level](attributes.md#glossary) is above that of a new Agent: a Decimal quantity of at least 0. Raise it, and better Agents are worth more on an Investigation. |
 | `team_efficiency_exponent` | How well a larger team works together: a [fractional GDR value](../foundation/numbers.md#whole-number-quantities) greater than 0 and at most 1. At 1 a team adds the sum of what its members would add alone. Lower it, and each further member adds less. |
 | `required_progress_max_pct` | The greatest Actual required progress an Investigation can draw, as a percent of its Lead's [Required progress](leads-and-progression.md#glossary): a [Percent value](../foundation/numbers.md#glossary) of at least 100. Raise it, and how long an Investigation takes is less certain, and longer on average. |
 | `assessment_threshold_pct` | The share of its Lead's Required progress that an Investigation must make to become Assessed: a Percent value from 1 to 100, so that every completed Investigation is Assessed. Raise it, and the player learns later how much work a Lead takes. |
@@ -64,7 +66,7 @@ A Lead has at most one Active Investigation at a time, so that the work on it is
 
 # Investigation progress
 
-In every [Advance turn](../foundation/engine-contract.md#player-actions-and-turns), an Active Investigation gains progress from its Working members, in proportion to their [effective skill](agents-spec.md#combatant-attributes). A larger team adds more progress, but less for each member. The work of an Advance turn counts in full before the [exhaustion](agents-spec.md#combatant-attributes) it causes.
+In every [Advance turn](../foundation/engine-contract.md#player-actions-and-turns), an Active Investigation gains the [Work contribution](agents-spec.md#work) of each of its Working members. So a better Agent brings it on faster, and a worn-down one more slowly. A larger team adds more progress, but less for each member. The work of an Advance turn counts in full before the [exhaustion](agents-spec.md#condition-of-a-combatant) it causes.
 
 The player plans around what a team will add, so the game shows it beforehand, both for a team at work and for one that the player is only thinking of.
 
@@ -80,7 +82,7 @@ A completed Investigation applies the [completion effect](leads-and-progression.
 
 # Leaving an Investigation
 
-The members carry the current context of the work, and the most skilled carry the most, so taking members away from an Active Investigation costs progress in proportion to the effective skill that leaves with them. A member leaves when the player recalls them or when they have a [Forced return](agents-spec.md#assignments).
+The members carry the current context of the work, and those who contribute most carry the most, so taking members away from an Active Investigation costs progress in proportion to the Work contribution that leaves with them. A member leaves when the player recalls them or when they have a [Forced return](agents-spec.md#assignments).
 
 A member still [In transit](domain-model.md#agency-and-agents) to the Investigation carries none of the work yet. So an Investigation whose Working members all leave loses its whole progress, although a newcomer on their way keeps it Active.
 

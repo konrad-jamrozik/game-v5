@@ -85,7 +85,7 @@ Each colour has one role, so that the same colour always means the same thing ac
 | Axis | `#8F8A7D` | Chart axis labels. |
 | Accent | `#FF7A1A` | The primary action, an enabled checked checkbox, the open-Detail-view marker, the card edge of the [Campaign](../foundation/core-concepts.md#campaign-and-session) of the most recent [Campaign save](../foundation/engine-contract.md#persisted-data) on the [Main menu](../foundation/campaign-lifecycle.md#glossary), and [Panic](../mechanics/domain-model.md#campaign-standing). |
 | Accent dim | `#7A4A22` | A partly filled meter segment, and a disabled checked checkbox. |
-| Accent text | `#FF8A33` | Text that needs attention, e.g. a count on a navigation button, a low health value, or an expired [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions); and a figure the Player decides by, e.g. a [Combat rating](../mechanics/combat.md#combat-rating) in the [Missions View](screens/missions-view.md#combat-ratings). |
+| Accent text | `#FF8A33` | Text that needs attention, e.g. a count on a navigation button, the [Health](../mechanics/attributes.md#glossary) of an Agent who has lost half of it, or an expired [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions); and a figure the Player decides by, e.g. a [Combat rating](../mechanics/combat.md#combat-rating) in the [Missions View](screens/missions-view.md#combat-ratings). |
 | On accent | `#1A0B00` | Text on an Accent fill. |
 | Positive | `#B7C77A` | Gains and successes, e.g. income, a won [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), an Agent on an assignment, or a hit by an Agent in the Combat log. |
 | Positive bright | `#5FE08A` | A figure comfortably past what the Player needs, brighter than Positive, e.g. the Combat rating of a [deployment](screens/missions-view.md#deployment) well above the Enemies' one. |
@@ -93,13 +93,17 @@ Each colour has one role, so that the same colour always means the same thing ac
 | Danger border | `#5E2A26` | The border of a destructive button. |
 | Warning | `#E3C14B` | Values that need watching before they become a problem, e.g. an Agent's [exhaustion at which they can no longer start work](#agent-condition), or a Mission site that [Expires in the next Advance turn](screens/situation-panel.md#mission-site-urgency); and the outline and text of a weighty button. |
 | Danger deep | `#A3271F` | The far end of the [Danger scale](#danger-scale), e.g. an [Agent](../mechanics/domain-model.md#agency-and-agents) close to death; and a [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) [lost in the most recent Advance turn](screens/situation-panel.md#mission-site-urgency), struck through. |
+| Untrained | `#A89C86` | An [Attribute level](../mechanics/attributes.md#glossary) below 4. |
+| Trained | `#23A889` | An Attribute level of at least 4 and below 8. |
+| Elite | `#4AA3DF` | An Attribute level of at least 8 and below 10. |
+| Legend | `#F07015` | An Attribute level of at least 10. |
 | Investigation | `#A77BDB` | An [Investigation](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) completed among the [Summary events](screens/turn-summary.md#summary-events) of the [Turn summary](screens/turn-summary.md#glossary). |
 | Special | `#5CC8B4` | A [Special event](screens/turn-summary.md#special-events), in its eyebrow and the placeholder of its [Event art](screens/turn-summary.md#glossary). |
 | Tutorial gold | `#F2C14E` | What [teaches the Player](tutorials.md), and nothing else. |
 | Notice | `#8FB8D6` | Welcome news that asks for no action, milder than a success in Positive, e.g. a discovered Lead among the events of the History View. |
 | Autopilot | `#B4A0E5` | The outline and text of an [Autopilot](../foundation/engine-contract.md#autopilot) button, which acts on what an [Autopilot AI](../foundation/engine-contract.md#principals-and-access) did. |
-| Agent attack tint | `#B7C77A` at 7% opacity | The fill of a [Combat log](../mechanics/combat.md#combat-rounds-and-results) row [whose attacker is an Agent](screens/turn-report-view.md#combat-log-colours). |
-| Enemy attack tint | `#FF7F78` at 7% opacity | The fill of a Combat log row whose attacker is an [Enemy](../mechanics/domain-model.md#combat). |
+| Agent attack tint | `#B7C77A` at 7% opacity | The fill of a [Combat log](../mechanics/combat.md#combat-rounds-and-results) row [whose attacker is an Agent](screens/combat-replay.md#combat-log-colours). |
+| Enemy attack tint | `#FF7F78` at 7% opacity | The fill of a Combat log row whose attacker is an [Enemy](../mechanics/domain-model.md#combatants). |
 | Enemy yellow | `#E6D54A` | The first of the five colours that tell the [figures](screens/combat-replay.md#enemy-figures) of Enemies of different EnemyArchetypes apart in the [Combat replay](screens/combat-replay.md#glossary), from the weakest shape to the strongest. |
 | Enemy amber | `#F2A93B` | The second of those colours. |
 | Enemy orange | `#F06A32` | The third of those colours. |
@@ -108,18 +112,18 @@ Each colour has one role, so that the same colour always means the same thing ac
 | Tracer | `#FFE9A8` | The sparks of a hit by a blade or a [kinetic shot](screens/combat-replay.md#kinetic-shots) of the Combat replay, and the core of a muzzle flash. |
 | Muzzle | `#FFFAF0` | The muzzle flash and the round of a kinetic shot, the slash of a blade, and the core of a beam. |
 | Tracer red | `#FF5236` | The round of a kinetic shot that fires a tracer round, and the brackets that close on the defender of a `sighted_rifle`. |
-| Health flash | `#FF0D00` | The flash of a figure in the [Combat simulator V2](screens/combat-simulator-v2.md) whose hit took health. |
+| Health flash | `#FF0D00` | The flash of a figure in the [Combat simulator V2](screens/combat-simulator-v2.md) whose hit took [Health](../mechanics/attributes.md#glossary). |
 | Brass | `#C9A24A` | The casing a kinetic shot throws. |
-| Beam | `#7FD8F0` | The beam of an [energy shot](screens/combat-replay.md#energy-shots) of the Combat replay, the light that gathers at its muzzle, and the glow and embers of its hit. Also the bar of the [Energy](../mechanics/tactical-strain.md#the-body) of a [Combatant](../mechanics/domain-model.md#combat) in the [Combat simulator V2](screens/combat-simulator-v2.md#symbols). |
+| Beam | `#7FD8F0` | The beam of an [energy shot](screens/combat-replay.md#energy-shots) of the Combat replay, the light that gathers at its muzzle, and the glow and embers of its hit. Also the bar of the [Energy](../mechanics/tactical-strain.md#the-body) of a [Combatant](../mechanics/domain-model.md#combatants) in the [Combat simulator V2](screens/combat-simulator-v2.md#symbols). |
 | Beam fringe | `#B99CFF` | The halo, the filaments, and the closing ring of a `focused_laser_rifle`. |
 | Mono piece | `#B4B4B4` | Every [Piece](../mechanics/tactical-combat.md#pieces) in the [mono colours look](screens/combat-simulator-v2.md#drawing-of-the-pieces). |
 | Mono ground | `#6E6E6E` | The ground of every [Tile](../mechanics/tactical-combat.md#combat-map) in that look. |
-| Sight | `#B44DFF` | The shade of the [Line of sight](../mechanics/tactical-combat.md#line-of-sight) of a [Combatant](../mechanics/domain-model.md#combat) in the [Combat simulator V2](screens/combat-simulator-v2.md#sight). |
+| Sight | `#B44DFF` | The shade of the [Line of sight](../mechanics/tactical-combat.md#line-of-sight) of a [Combatant](../mechanics/domain-model.md#combatants) in the [Combat simulator V2](screens/combat-simulator-v2.md#sight). |
 | Agents' outline | `#00E5FF` | The outline of each Combatant of the Agents' side in the [Combat simulator V2](screens/combat-simulator-v2.md#symbols). |
-| Enemies' outline | `#FF2BD0` | The same outline of each Combatant of the [Enemies' side](../mechanics/combat.md#combatant-condition-in-a-combat). |
+| Enemies' outline | `#FF2BD0` | The same outline of each Combatant of the [Enemies' side](../mechanics/combat.md#condition-and-strength-in-a-fight). |
 | Limit band | `#E5484D` at 12% opacity | The band that marks a losing limit on a chart. |
 | Scrim | `#0D0D0B` at 72% opacity | The layer that dims the screen behind a dialog. |
-| Control backdrop | `#0D0D0B` at 55% opacity | The fill behind a group of controls that stands over a Background artwork, with 10 px of inner padding and the control corner radius, so that the artwork interferes less with reading the controls, e.g. the checkboxes of the Agents View. |
+| Control backdrop | `#0D0D0B` at 55% opacity | The fill behind a group of controls that stands over a Background artwork, with 10 px of inner padding and the control corner radius, so that the artwork interferes less with reading the controls, e.g. the checkboxes of the [Deploy table](screens/missions-view.md#deploy-table). |
 
 ## Danger scale
 
@@ -156,15 +160,15 @@ A chart with several series needs more hues than the roles above can spare, and 
 | Assets | [Transport cap](../mechanics/domain-model.md#agency-and-agents) | `#3D8FD9` |
 | Assets | [Training cap](../mechanics/economy-and-upgrades.md#glossary) | `#E8C547` |
 | Assets | [Contracting cap](../mechanics/economy-and-upgrades.md#glossary) | `#C77DDB` |
-| Agents by [base skill](../mechanics/agents-spec.md#combatant-attributes) | Skill bands, from the lowest, in this order, the last colour standing for every band above the twelfth | `#6A5ACD`, `#4A86D9`, `#2FB0B8`, `#45BF6E`, `#A3CC3F`, `#E3C43A`, `#F0913A`, `#E8605A`, `#D94A8C`, `#B45AD6`, `#F2A6D8`, `#F4EFE6` |
-| Agents by base skill | Killed | `#7A1C1C` |
-| Agents by base skill | Recovering | `#FF4D4D` |
-| Agents by base skill | Exhaustion above `exhaustion_work_limit` | `#FF9A2E` |
-| Agents by base skill | Exhaustion above `exhaustion_free_points` | `#FFE14D` |
-| Combat strength | Deployable Agents | `#4A86D9` |
-| Combat strength | Other Agents | `#2E4E78` |
-| Combat strength | Last [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) | `#E8605A` |
-| Combat strength | Last 5 Mission sites | `#E3C43A` |
+| Agents by [Rank](gui.md#ranks) | One band for each [Rank](gui.md#glossary), from the lowest, in this order, the last colour standing for every band above the twelfth | `#6A5ACD`, `#4A86D9`, `#2FB0B8`, `#45BF6E`, `#A3CC3F`, `#E3C43A`, `#F0913A`, `#E8605A`, `#D94A8C`, `#B45AD6`, `#F2A6D8`, `#F4EFE6` |
+| Agents by Rank | Killed | `#7A1C1C` |
+| Agents by Rank | Recovering | `#FF4D4D` |
+| Agents by Rank | Exhaustion above `exhaustion_work_limit` | `#FF9A2E` |
+| Agents by Rank | Exhaustion above `exhaustion_free_points` | `#FFE14D` |
+| [Combat ratings](../mechanics/combat.md#condition-and-strength-in-a-fight) | Deployable Agents | `#4A86D9` |
+| Combat ratings | Other Agents | `#2E4E78` |
+| Combat ratings | Last [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) | `#E8605A` |
+| Combat ratings | Last 5 Mission sites | `#E3C43A` |
 
 ## Typography
 
@@ -183,7 +187,7 @@ Three typefaces separate three kinds of text: condensed headings name things, th
 
 Barlow's own space is a narrow 0.2 em, and its opening parenthesis sits close on its left, so that a space before a parenthesis all but vanishes, e.g. "off (default on)" reads as "off(default on)". Every style in Barlow or Barlow Condensed therefore widens each space by 0.1 em of word spacing, whatever its size or its letter spacing, so that a space always reads as one. | Headline figure | JetBrains Mono | 400 | 22 px | Tabular figures | A status bar value and the current value of a chart. | | Axis | JetBrains Mono | 400 | 11 px | Axis colour | Chart axis labels. |
 
-Text steps down as it nests, so that the Player reads how a screen is built before reading its words: text nested under a heading is never larger than that heading, and each further level is no larger and no brighter than the level it sits under. E.g., in the Turn Summary, the "New Mission sites" Group heading outranks the name of each new Mission site under it, in Body and Text, and the name outranks its details, in Body and Text secondary or Text muted. A Label names a control or a column, e.g. "Assign to" before the Assignment buttons of the Agents View or a table header, and never heads a group of items.
+Text steps down as it nests, so that the Player reads how a screen is built before reading its words: text nested under a heading is never larger than that heading, and each further level is no larger and no brighter than the level it sits under. E.g., in the Turn Summary, the "New Mission sites" Group heading outranks the name of each new Mission site under it, in Body and Text, and the name outranks its details, in Body and Text secondary or Text muted. A Label names a value, a control, or a column, e.g. "Agent spots" over the free places of the Agents View or a table header, and never heads a group of items.
 
 ## Spacing and shape
 
@@ -200,9 +204,9 @@ Even spacing is what makes the screens read as orderly, so spacing follows fixed
 
 A screen reads as one instrument only when its parts line up, so every element is aligned with its neighbours by these rules, at every window width, and no alignment is left to the content an element happens to hold.
 
-- **Text on one line:** pieces of text of one size on one line share one baseline. Smaller text after a heading on its line, e.g. the free places and their cap bars after the title "Agents" in the Agents View or the money after the title of the Upgrades View, is centred on the heading: the middle of its capitals sits level with the middle of the heading's capitals, never on the heading's baseline. Text is never centred on its line by the height of its box, because styles of different sizes then sit at different heights.
+- **Text on one line:** pieces of text of one size on one line share one baseline. Smaller text after a heading on its line, e.g. the money after the title of the Upgrades View, is centred on the heading: the middle of its capitals sits level with the middle of the heading's capitals, never on the heading's baseline. Text is never centred on its line by the height of its box, because styles of different sizes then sit at different heights.
 - **Controls in one row:** the controls of one row, e.g. the filters, buttons, and close control of a Detail view's title row, are equally tall and share one centre line. Text in the row, e.g. a count of selected rows after a button, is centred on that line too.
-- **Labelled groups:** a group of controls with a Label, e.g. the Assign to buttons of the Agents View, has its Label before its controls on their line, centred on the row's centre line, never above them, because a Label above its controls makes its row a line taller and takes that line from the table below.
+- **Labelled groups:** a group of controls with a Label, e.g. the seed of the [Combat simulator V2](screens/combat-simulator-v2.md), has its Label before its controls on their line, centred on the row's centre line, never above them, because a Label above its controls makes its row a line taller and takes that line from the table below.
 - **Cards side by side:** cards in one row are equally tall, and each part of a card starts at the same height on every card of the row, because each part takes the height of its tallest instance in the row. E.g., when the change of one Upgrade card wraps onto a second line, the Buy buttons of all the Upgrade cards still sit on one line.
 - **A note beside a control:** a note about a control, e.g. the money missing for a disabled Buy button, sits on the control's row, 8 px after it, and never moves below it; a note longer than the space left beside the control wraps within that space. The note never sets the row's height: the row is as tall as its controls, and a wrapped note stays centred on their centre line and extends above and below it into the spacing around the row.
 - **Controls stay still:** a control keeps its place and its size whatever changes around it, e.g. a button turning disabled, a note that appears or wraps, or a count that grows, so that the Player's hand finds it where it was a moment ago. Content that changes grows away from the controls, e.g. downward below them, or within space reserved for it. Nothing ever moves sideways because content grows or shrinks: e.g. a pane, list, or table that scrolls up and down keeps the room of its scroll bar whether or not it scrolls, so that expanding a group, e.g. Archived in the [Leads View](screens/leads-view.md#lead-list), never shifts the counts beside it.
@@ -282,9 +286,11 @@ Every table keeps its header row in view: while its rows scroll, whether the tab
 
 A table keeps its columns still, so that the Player's eye finds a value where it was a moment ago: each column has a fixed width set by the table's design, and neither what the rows hold nor the width of the screen changes it, e.g. an Assignment that gains the [In transit icon](#icons) or a filter that hides rows moves and resizes no column. The columns sit side by side from the table's left edge and none stretches, so that every value stays close to the rest of its row and the spare width of a wide table lies to the right of its last column, unless its view centres it, e.g. the [Agent table](screens/agents-view.md).
 
-A table fits its view, because a table that scrolls sideways hides the columns the Player decides by. In the [Reference window](#reference-window) with the [Side panel](gui.md#glossary) shown, a table is no wider than the Detail view, i.e. 1068 px, or than its pane, and what does not fit is left out by rank: first come the columns that name a row and act on it, then the figures that the view's decision needs, and everything else moves one step away, e.g. into the details of the row, a tooltip, or the view whose task needs it. E.g., the [Agents View](screens/agents-view.md) leaves what its Agents wear to its Equip table, one press away. Only in a window narrower than the Reference window does a table scroll sideways within its panel.
+A table fits its view, because a table that scrolls sideways hides the columns the Player decides by. In the [Reference window](#reference-window), a table is no wider than its pane or its Detail view, i.e. 1068 px beside the [Side panel](gui.md#glossary) and 1352 px where the Detail view covers the whole screen. What does not fit is left out by rank: first come the columns that name a row and act on it, then the figures that the view's decision needs, and everything else moves one step away, e.g. into the details of the row, a tooltip, or the view whose task needs it. E.g., the [Agents View](screens/agents-view.md) leaves what its Agents wear to its Equip table, one press away. Only in a window narrower than the Reference window does a table scroll sideways within its panel.
 
-Every row of a table is one line tall, so that rows line up and a long value does not push the rows below it down. Each column is wide enough to hold on one line every value that the specifications list for it, e.g. the Assignment "Recovery · 3 T left" in the Agents View. At most one column of a table holds free text, e.g. the message of an engine rejection or the events of a Turn; it takes the width the other columns leave, and a value too long for it is cut short with "…" and shown in full while the pointer rests on it. A header is worded to fit the values under it and never makes its column wider than they need, e.g. "Exh." over an exhaustion. A header shortened from the name of what its column shows has that name as its tooltip, wherever the column stands, e.g. "Combat rating" for "CR" and "Exhaustion" for "Exh.", so that the Player can always learn what a short header means. In every table, an [effective skill](../mechanics/agents-spec.md#combatant-attributes) is headed "Skill" and a [base skill](../mechanics/agents-spec.md#combatant-attributes) "Base", because effective skill is the one the Player decides by.
+The tables of Agents show the most columns of all, up to twelve of them for the [Attributes](gui.md#attributes). So they are denser than the others: their figures are 13 px, and 4 px stand at each side of a cell. The Attributes stand under the names of their three groups, and a gap sets the groups apart. An [Attribute level](../mechanics/attributes.md#glossary) that is at least one above the [Average level](../mechanics/attributes.md#glossary) of its person is bold, so that the eye finds what each of them is good at.
+
+Every row of a table is one line tall, so that rows line up and a long value does not push the rows below it down. Each column is wide enough to hold on one line every value that the specifications list for it, e.g. the Assignment "Recovery · 3 T left" in the Agents View. At most one column of a table holds free text, e.g. the message of an engine rejection or the events of a Turn; it takes the width the other columns leave, and a value too long for it is cut short with "…" and shown in full while the pointer rests on it. A header is worded to fit the values under it and never makes its column wider than they need, e.g. "Exh." over an exhaustion. A header shortened from the name of what its column shows has that name as its tooltip, wherever the column stands, e.g. "Combat rating" for "CR" and "Exhaustion" for "Exh.", so that the Player can always learn what a short header means.
 
 A column that shows a game quantity is wide enough for the widest value that quantity can take, in every table and whatever values the [GDRs](../foundation/core-concepts.md#game-build-and-content) give, so that a veteran [Agent](../mechanics/domain-model.md#agency-and-agents)'s row late in a long Campaign is never cut short. A value of four or more digits includes the commas of its [Digit grouping](gui.md#digit-grouping), e.g. "1,234" is five characters wide, and so does a column of any other number that can reach 1,000, e.g. money or a Turn:
 
@@ -294,16 +300,16 @@ A column that shows a game quantity is wide enough for the widest value that qua
 | [Rank](gui.md#ranks) | The widest `abbreviation` of the [Rank](gui.md#glossary) GDRs followed by its [Rank insignia](gui.md#glossary), e.g. "Hi Cmdr" and three stars. |
 | [Enemy label](gui.md#enemy-labels) | The longest the [Game build](../foundation/core-concepts.md#game-build-and-content) can give, with a two-digit number, e.g. "high-commander-12". |
 | [Assignment](screens/agents-view.md) | "[Recovery](../mechanics/agents-spec.md#assignments) · 99 T left" followed by the In transit icon. |
-| Skill, base or effective | Four digits, e.g. "1,234". |
-| [Combat rating](../mechanics/combat.md#combatant-condition-in-a-combat), e.g. CR | Four digits, e.g. "1,234". |
+| [Attribute level](../mechanics/attributes.md#glossary) or [Average level](../mechanics/attributes.md#glossary) | Two digits and one decimal, e.g. "13.0". |
+| [Combat rating](../mechanics/combat.md#condition-and-strength-in-a-fight), e.g. CR | Four digits, e.g. "1,234". |
 | Exhaustion | Three digits, e.g. "123". |
-| Health | Three digits, followed by the max health it is out of when the column shows both, e.g. "123/123". |
+| [Health](../mechanics/attributes.md#glossary) | Three digits, or the Health that somebody has left and all of it where the column shows both, e.g. "123/123". |
+| [Load](../mechanics/tactical-strain.md#the-body) | Two digits and one decimal, followed by the [Carrying capacity](../mechanics/tactical-strain.md#the-body), e.g. "10.5/17". |
 | Armor | Three digits, e.g. "123". |
-| Damage, e.g. a Weapon's damage or the damage a participant dealt or took in a Combat | Three digits, e.g. "123". |
-| Experience gained, e.g. Mission experience | Four digits after its sign, e.g. "+1,234", because combat experience counts every attack of a Combat. |
+| Damage, e.g. that of a Weapon or what a Combatant dealt or took in a fight | Three digits, e.g. "123". |
 | Chance, e.g. a hit chance | Two digits and one decimal before the percent sign, e.g. "99.9%". |
 
-A column that shows a value at two moments joined by "→" holds the widest value on both sides, e.g. "1,234 → 1,234" for an effective skill, "123 → 123/123" for a health, and "123 → 123" for an armor. A column that shows several quantities in one value holds the widest value of each, e.g. "99.9% (1,234 vs 1,234)" for a hit chance with the effective skills it compares.
+A column that shows a value at two moments joined by "→" holds the widest value on both sides, e.g. "123 → 123/123" for a Health and "123 → 123" for an armor. A column that shows several quantities in one value holds the widest value of each, e.g. "99.9% (1,234 vs 1,234)" for a [Hit chance](../mechanics/combat.md#combat-rounds-and-results) with the two effective skills it compares.
 
 A table whose rows each have a selection checkbox lets the Player select several rows at once, in these ways:
 
@@ -321,7 +327,7 @@ A table whose column headers sort it remembers up to four sort tiers, so that a 
 - **The column of the first tier** flips its direction.
 - **The column of a lower tier** becomes the first tier with the direction it had, leaving its old tier, and the tiers that were above it move down one.
 
-E.g., after sorting the [Agent table](screens/agents-view.md) by effective skill and then by Assignment, the rows are ordered by Assignment, and the rows of one Assignment by effective skill.
+E.g., after sorting the [Agent table](screens/agents-view.md) by Average level and then by Assignment, the rows are ordered by Assignment, and the rows of one Assignment by Average level.
 
 A view may lock a tier above the four, which need not be a column, e.g. the Agent table puts the Agents who can be selected first while an [Assignment filter](screens/agents-view.md#glossary) is on. Pressing the header of a locked tier that is a column changes nothing, and pressing any other header changes the tiers under it as above.
 
@@ -331,18 +337,40 @@ A table whose rows stand in groups, each under a group row, e.g. the Weapons, Ar
 
 ## Agent condition
 
-Wherever a table shows an [Agent](../mechanics/domain-model.md#agency-and-agents)'s [exhaustion](../mechanics/agents-spec.md#combatant-attributes) or [current health](../mechanics/agents-spec.md#combatant-attributes), its colour tells the Player at a glance how worn down the Agent is, so that a tired or hurt Agent stands out before they are sent anywhere. The outcome of an attack in a Combat log is the one exception: its colour says [whom the attack favours](screens/turn-report-view.md#combat-log-colours).
+Wherever a table shows the [exhaustion](../mechanics/agents-spec.md#condition-of-a-combatant) of an [Agent](../mechanics/domain-model.md#agency-and-agents) or the [Health](../mechanics/attributes.md#glossary) they have left, its colour tells the Player at a glance how worn down the Agent is, so that a tired or hurt Agent stands out before they are sent anywhere. The outcome of an attack in a Combat log is the one exception: its colour says [whom the attack favours](screens/combat-replay.md#combat-log-colours).
 
 - **Exhaustion:** Text up to [`exhaustion_work_start_max`](../mechanics/agents-spec.md#agentparameters); Warning above it; Accent text from the midpoint of `exhaustion_work_start_max` and `exhaustion_work_limit`, rounded up; and Danger from `exhaustion_work_limit`, with a warning-triangle icon before the value. E.g., with thresholds of 25 and 60, exhaustion 25 is in Text, 26 in Warning, 43 in Accent text, and 60 in Danger with the triangle.
-- **Current health:** the [Danger scale](#danger-scale), with the share of [effective max health](../mechanics/agents-spec.md#combatant-attributes) that current health falls short of as its severity. E.g., 30 of 30 is in Text, 15 of 30 in Accent text, and 1 of 30 almost in Danger deep. The share is taken from the exact current health, e.g. 29.40 of 30 is 98%.
+- **Health left:** the [Danger scale](#danger-scale), with the share of their Health that the Agent has lost as its severity. E.g., 30 of 30 is in Text, 15 of 30 in Accent text, and 1 of 30 almost in Danger deep. The share is taken from the exact values, e.g. 29.40 left of 30 is 98%.
 
 ## Icons
 
 An icon stands for a state, alone wherever words would widen a column and after the words where the room is spare, and the pointer resting on it shows its name.
 
-- **Damage icon, Armor icon, and [Health](../mechanics/attributes.md#glossary) icon:** a sword, a shield, and a heart, drawn as outlines in the colour of the text they mark, standing before a damage outcome, a [current armor](../mechanics/agents-spec.md#combatant-attributes), and a current health, e.g. in the [Combat log](screens/turn-report-view.md#combat-report), and the sword and the shield also after a weapon damage and an armor, e.g. in the [Equip table](screens/agents-view.md#equip-table).
+- **Damage icon, Armor icon, and [Health](../mechanics/attributes.md#glossary) icon:** a sword, a shield, and a heart, drawn as outlines in the colour of the text they mark, standing before a damage outcome, a [current armor](../mechanics/combat.md#skill-damage-and-armor), and the Health somebody has left, e.g. in the Combat log of the [Combat replay](screens/combat-replay.md#glossary), and the sword and the shield also after a weapon damage and an armor, e.g. in the [Equip table](screens/agents-view.md#equip-table).
 - **Out of [Ammo](../mechanics/combat.md#ammo) icon:** an empty cartridge struck through, in Warning, marking an Agent who attacks with the [Fallback Weapon](../mechanics/combat.md#ammo) because their [Ammo](../mechanics/combat.md#ammo) has run out; its tooltip names the Fallback Weapon and the AmmoType that ran out.
 - **In transit icon:** a flying airplane, "✈", in the colour of the text it follows, marking an Agent [In transit](../mechanics/domain-model.md#agency-and-agents). In an [Assignment](../mechanics/domain-model.md#agency-and-agents) column it follows the [Assignment](../mechanics/domain-model.md#agency-and-agents) without the words "In transit".
+
+## Attribute icons
+
+Each [Attribute](../mechanics/attributes.md#glossary) has an icon of its own, so that the Player finds one among twelve by its look, and knows it again where a name has no room.
+
+- **Beside a name:** a line drawing 16 px wide and tall in Text secondary, before the name of the Attribute.
+- **On a badge:** the symbol of a [Standout Attribute](gui.md#glossary), in a light ink with a dark outline, so that it reads on a fill of any colour.
+
+| Attribute         | Drawing                             |
+| ----------------- | ----------------------------------- |
+| Toughness         | A heart, as Toughness gives Health. |
+| Strength          | A barbell.                          |
+| Speed             | An arrow head with lines behind it. |
+| Endurance         | The line of a pulse.                |
+| Shooting accuracy | A reticle.                          |
+| Throwing accuracy | A grenade.                          |
+| Melee skill       | A knife.                            |
+| Stealth           | An eye struck through.              |
+| Perception        | An eye with a pupil.                |
+| Composure         | A pillar.                           |
+| Willpower         | A flame.                            |
+| Reflexes          | A bolt of lightning.                |
 
 ## Consequences
 
@@ -356,9 +384,9 @@ The [Side panel](gui.md#glossary) is the console beside the globe, so it reads a
 - **Side panel:** 272 px wide, whatever the width of the window, so that a Detail view gets the width a wide table needs, on a Surface fill with a 1 px Divider rule along its left edge. Its sections are separated by Divider rules and have 16 px of inner padding.
 - **Navigation groups:** the groups of the [navigation](screens/campaign-screen.md#navigation) stand one under another, each its name in the Label style over its buttons.
 - **Navigation buttons:** the buttons of a group sit two to a row with 8 px between them. A navigation button is a neutral button in the Button style, its name on the left and its count, if any, on the right in the Figure style and Accent text. The button of the open [Detail view](gui.md#glossary) has a 2 px Accent line along its bottom edge.
-- **Detail view:** it covers the whole Globe stage, edge to edge with no margin around it, on a Surface fill with 18 px of inner padding. It has no top edge of its own, since the status bar's Accent bottom edge already runs along its top. Its title is in the Section heading style on the left and sits at the same place in every Detail view, starting at the top of the inner padding, so that switching Detail views never moves it. Its [buttons](#buttons) are in one row on the right, ending 8 px before the [close control](#close-controls) that ends the row. A Detail view taller than the Globe stage scrolls inside, keeping its title row in view. The [Compendium View](screens/compendium-view.md) and the [Storage View](screens/storage-view.md), which [cover the whole screen](screens/campaign-screen.md#hiding-the-side-panel), fill the whole window, with no Accent line across its top, and so does the [Combat replay](screens/combat-replay.md#whole-screen).
+- **Detail view:** it covers the whole Globe stage, edge to edge with no margin around it, on a Surface fill with 18 px of inner padding. It has no top edge of its own, since the status bar's Accent bottom edge already runs along its top. Its title is in the Section heading style on the left and sits at the same place in every Detail view, starting at the top of the inner padding, so that switching Detail views never moves it. Its [buttons](#buttons) are in one row on the right, ending 8 px before the [close control](#close-controls) that ends the row. A Detail view taller than the Globe stage scrolls inside, keeping its title row in view. A Detail view that [covers the whole screen](screens/campaign-screen.md#hiding-the-side-panel), e.g. the [Agents View](screens/agents-view.md), fills the whole window, with no Accent line across its top.
 - **Back control:** a [Back control](gui.md#glossary) is a neutral button in the Button style, e.g. "‹ Turn report", and the last button of the row, on the title's line as the close control is, so that the Player finds it beside the ✕ in every Detail view, except where it [stands in the place of a button of the same name](screens/turn-report-view.md#turn-summary-button).
-- **Rows of controls:** controls that do not fit the title's row take rows of their own under it, each one line of controls tall, so that the content below keeps as much of the height as it can. Beside a table whose rows the Player reads down, they stand instead in a column at the table's right, top to bottom, so that the table keeps the whole height, e.g. the checkboxes and buttons of the [Agents View](screens/agents-view.md).
+- **Rows of controls:** controls that do not fit the title's row take rows of their own under it, each one line of controls tall, so that the content below keeps as much of the height as it can, e.g. the filters and the orders over the table of the [Agents View](screens/agents-view.md).
 - **Panes:** in a Detail view whose content is panes side by side, e.g. the Missions View, every heading inside a pane, e.g. the name of the selected item, is in the Group heading style, so that the panes read alike and one level below the title. Each pane scrolls down on its own and the Detail view as a whole does not, so that scrolling a long list, e.g. the Concluded Mission sites, never scrolls the selected item out of view. A pane that holds a table is never narrower than that table's columns while the Detail view has room for it, and the panes share the rest of the width, so that a table scrolls sideways only when the window is too narrow for every pane to take its least width.
 
 ## Background artwork
@@ -392,7 +420,7 @@ A Detail view showing that Background artwork follows a change at once, so the G
 
 ## Status bar
 
-The status bar keeps the agency's vital values in view on the Campaign screen, except while the Compendium View or the Combat replay covers it. It spans the screen on a Surface fill with a 2 px Accent bottom edge. Each value sits under its label in the Headline figure style; a change of a value, e.g. projected income, follows it in a 13 px Figure style in Positive or Danger. A value with a gain and a loss, i.e. Money with its projected income and projected upkeep, stacks them in one column after it, the gain above the loss, so that they widen the status bar only once. The screen's controls follow the values, with the main action, e.g. Advance turn, last and primary. The values and the controls share one row in the [Reference window](#reference-window) and every wider one, and none wraps onto a second line, because a second row takes its height from every Detail view; a label is therefore short, and a unit follows its value in the 13 px Figure style and Text muted, e.g. the "T" of Enemy quiet.
+The status bar keeps the agency's vital values in view on the Campaign screen, except while a Detail view covers the whole screen. It spans the screen on a Surface fill with a 2 px Accent bottom edge. Each value sits under its label in the Headline figure style; a change of a value, e.g. projected income, follows it in a 13 px Figure style in Positive or Danger. A value with a gain and a loss, i.e. Money with its projected income and projected upkeep, stacks them in one column after it, the gain above the loss, so that they widen the status bar only once. The screen's controls follow the values, with the main action, e.g. Advance turn, last and primary. The values and the controls share one row in the [Reference window](#reference-window) and every wider one, and none wraps onto a second line, because a second row takes its height from every Detail view; a label is therefore short, and a unit follows its value in the 13 px Figure style and Text muted, e.g. the "T" of Enemy quiet.
 
 ## Meters
 
@@ -435,4 +463,4 @@ Charts must let the Player read a trend across the whole Campaign without squint
 - A chart whose series count two kinds of quantity, e.g. money and Agents, labels the vertical axis of the first on the left and of the second on the right, and names the right-axis series in its legend after the left-axis ones.
 - In the [Reference window](#reference-window), a chart's plot area is at least 120 px tall, and at most two charts sit side by side, so that the title row of each keeps one line.
 - Every chart has a "Last 100 Turns" [checkbox](#checkboxes) in its title row, after its current value and before its Full screen button, so that the Player can look closely at the recent Turns of a long Campaign. While it is checked, the chart shows only the last 100 of the Turns it would otherwise show, labels the first and last of them on its horizontal axis, and scales its vertical axis to the values of those Turns. Each chart keeps its own checkbox, unchecked by default, in the [Global configuration](../foundation/configuration.md#global-configuration) setting Last 100 Turns charts, which holds the charts whose checkbox is checked, so each stays as the Player last left it in every later [Session](../foundation/core-concepts.md#campaign-and-session).
-- Every chart has a Full screen button, ⤢, at the very right end of its title row, so that the Player can read the Turns of a long Campaign one by one. Pressing it shows the chart alone one step away, in place of its view's content, as a [Follow](screens/campaign-screen.md#view-trail), with its title row, legend, and Last 100 Turns checkbox, and its plot taking the rest of the height; its lines, dots, and labels keep their usual size on screen. The chart then covers the whole screen as the [Combat replay](screens/combat-replay.md#whole-screen) does, i.e. the status bar, the Side panel, and the Globe stage, and the Campaign screen takes no keyboard shortcut but Escape meanwhile; it shows no Full screen button, and the Back control and the Escape key return to its view.
+- Every chart has a Full screen button, ⤢, at the very right end of its title row, so that the Player can read the Turns of a long Campaign one by one. Pressing it shows the chart alone one step away, in place of its view's content, as a [Follow](screens/campaign-screen.md#view-trail), with its title row, legend, and Last 100 Turns checkbox, and its plot taking the rest of the height; its lines, dots, and labels keep their usual size on screen. The chart then covers the whole screen, i.e. the status bar, the Side panel, and the Globe stage, and the Campaign screen takes no keyboard shortcut but Escape meanwhile; it shows no Full screen button, and the Back control and the Escape key return to its view.

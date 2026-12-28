@@ -1,0 +1,21 @@
+id: attribute_endurance
+type: CompendiumArticle
+category: mechanics
+title: Endurance
+listed_under: AgentArchetype
+section: Attributes
+attribute: endurance
+terms: [Endurance, Energy capacity, Energy recovery]
+body: >-
+  How long somebody can sprint, and how soon they have their breath back. Sprinting, throwing, and striking take Energy,
+  and it comes back while they do anything else.
+formulas:
+  - label: 'Energy capacity'
+    text: '{tactical_strain_parameters.energy_capacity} points for each Attribute level'
+  - label: 'What takes Energy'
+    text: 'A Tile at a sprint takes {tactical_strain_parameters.sprint_energy} point, a throw {tactical_strain_parameters.throw_energy}, and a blow {tactical_strain_parameters.blow_energy}'
+  - label: 'Energy recovery'
+    text: '{tactical_strain_parameters.energy_recovery} points in each Time Unit for each Attribute level, but none during a sprint'
+  - label: 'Out of breath'
+    text: 'Whoever has none left cannot sprint until {tactical_strain_parameters.winded_share} × their Energy capacity is back'
+see_also: [mechanics_exhaustion, attribute_speed]

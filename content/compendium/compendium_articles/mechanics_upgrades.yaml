@@ -6,13 +6,13 @@ section: Campaign
 terms: [Upgrade, Upgrades]
 body: >-
   Upgrades are permanent improvements bought with money. Each purchase adds a fixed amount to one thing: a cap of the
-  Agency or how fast every Agent trains, rests, or heals. An Upgrade
-  can be bought any number of times.
+  Agency or how fast every Agent trains, rests, or heals. You can buy an Upgrade again and again, though a few of them
+  only so many times.
 formulas:
   - label: 'Price'
     text: 'Fixed for each Upgrade; it never rises'
   - label: 'Buying again'
-    text: 'Every purchase adds the same amount, without limit'
+    text: 'Every purchase adds the same amount'
   - label: 'Caps'
     text: 'Raised at once'
   - label: 'Training, rest, and healing'
@@ -24,7 +24,7 @@ see_also:
     agent_cap_article,
     transport_cap_article,
     training_cap_article,
-    training_skill_gain_article,
+    training_gain_article,
     exhaustion_recovery_article,
     health_recovery_article,
   ]

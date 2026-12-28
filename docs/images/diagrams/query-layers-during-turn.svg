@@ -81,7 +81,7 @@
   <rect class="full" x="623" y="273" width="64" height="34" rx="6"/>
   <text class="tf mid" x="655" y="294">full</text>
   <text class="m" x="700" y="288">the Advance turn that ended Turn 7,</text>
-  <text class="m" x="700" y="303">e.g. every Combat report with its Combat log</text>
+  <text class="m" x="700" y="303">e.g. every Tactical combat report</text>
 
   <rect class="full" x="778" y="329" width="64" height="34" rx="6"/>
   <text class="tf mid" x="810" y="350">full</text>

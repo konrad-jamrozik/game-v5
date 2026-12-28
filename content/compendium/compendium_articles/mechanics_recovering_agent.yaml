@@ -6,12 +6,12 @@ title: Recovering Agent
 terms: [Recovering Agent, Recovering Agents]
 body: >-
   A Recovering Agent has come home wounded from a Mission and has arrived on Recovery, where they heal and rest. They
-  are in base, but they cannot be given orders until they are back at max health.
+  are in base, but they cannot be given orders until they have all their Health back.
 formulas:
   - label: 'Recovering'
     text: 'On Recovery and no longer in transit'
   - label: 'Orders'
     text: 'None: they cannot be deployed, sent away, trained, or dismissed'
   - label: 'Leaving'
-    text: 'Back on Standby at once when their health is full'
+    text: 'Back on Standby at once when they have all their Health back'
 see_also: [mechanics_recovery, mechanics_in_base_agent, mechanics_health]

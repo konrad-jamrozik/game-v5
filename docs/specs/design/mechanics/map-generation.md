@@ -34,7 +34,7 @@ No method gets every map right, so a generation makes several Drafts and keeps t
 
 # Biomes
 
-A Biome is what makes a generated Combat map look like one kind of place, whatever Generation method lays it out. Each Biome is one [GDR](../foundation/core-concepts.md#game-build-and-content) of [Type](../foundation/core-concepts.md#data-modeling) Biome, in a [directory of one file per GDR](../foundation/game-data-records.md#gdr-file-layout), with the purpose of a [CombatMap](tactical-combat.md#combatmap). Most of its properties are lists of which entries are drawn by chance. The `weight` of an entry, a whole number, says how often it is drawn against the others it is drawn from, e.g. one of weight 2 comes twice as often as one of weight 1.
+A Biome is what makes a generated Combat map look like one kind of place, whatever Generation method lays it out. Each Biome is one [GDR](../foundation/core-concepts.md#game-build-and-content) of [Type](../foundation/core-concepts.md#data-modeling) Biome, in a [directory of one file per GDR](../foundation/game-data-records.md#gdr-file-layout). It serves the [Display content purpose](../foundation/game-data-records.md#gdr-purpose-display-content), since no rule of a [Campaign](../foundation/core-concepts.md#campaign-and-session) reads it. Most of its properties are lists of which entries are drawn by chance. The `weight` of an entry, a whole number, says how often it is drawn against the others it is drawn from, e.g. one of weight 2 comes twice as often as one of weight 1.
 
 | Property | Meaning |
 | --- | --- |
@@ -46,7 +46,7 @@ A Biome is what makes a generated Combat map look like one kind of place, whatev
 | `walls` | The looks of the outer [Walls](tactical-combat.md#pieces) of a Building: a list of entries, each with the `variant`, the `id` of a variant of the [Wall](tactical-combat.md#pieces) or `standard` for the Wall without one, and its `weight`. One Building has one look all around. |
 | `inner_walls` | The looks of the Walls between the rooms of a Building, as `walls` gives those of its outer Walls. |
 | `roofs` | The roofs of a Building: a list of entries, each with the `shape`, `flat` or `gable`, the `material`, the identifier of a PieceMaterial that covers `roof`, and its `weight`. |
-| `pieces` | The Pieces of each Site that has Pieces: a list of entries, each with the `site`, the `kind`, the identifier of a [PieceKind](tactical-combat.md#piecekind), its `weight`, and where the Piece always has one look, the `variant`, the `id` of one of the variants of the kind or `standard` for the kind without one. Without a `variant` it has any of its looks, and on the Facade or the Entrance that of the Walls of its Building. The kind suits its Site: a [Tile object](tactical-combat.md#pieces) where Tile objects go, a [Door](tactical-combat.md#pieces) for the Entrance, an [Edge piece](tactical-combat.md#pieces) that a [Combatant](domain-model.md#combat) passes for the Gate, and any other Edge piece elsewhere. |
+| `pieces` | The Pieces of each Site that has Pieces: a list of entries, each with the `site`, the `kind`, the identifier of a [PieceKind](tactical-combat.md#piecekind), its `weight`, and where the Piece always has one look, the `variant`, the `id` of one of the variants of the kind or `standard` for the kind without one. Without a `variant` it has any of its looks, and on the Facade or the Entrance that of the Walls of its Building. The kind suits its Site: a [Tile object](tactical-combat.md#pieces) where Tile objects go, a [Door](tactical-combat.md#pieces) for the Entrance, an [Edge piece](tactical-combat.md#pieces) that a [Combatant](domain-model.md#combatants) passes for the Gate, and any other Edge piece elsewhere. |
 | `fill` | How full each Site of Tile objects is: a list of entries, each with the `site` and its `percent`, the share of the Tiles of the Site that Tile objects fill. A Site without an entry has none. Raise it, and there is more cover and less room. |
 
 Each Site belongs to one Parcel kind and says what goes where in a Parcel of it:
@@ -60,7 +60,7 @@ Each Site belongs to one Parcel kind and says what goes where in a Parcel of it:
 | Floor | Building | The rooms of a Building | Ground |
 | Interior | Building | The rooms of a Building | Tile objects, e.g. a bed |
 | Enclosure | Yard | The outline of a Yard | Edge pieces that close it, e.g. a fence |
-| Gate | Yard | The outline of a Yard | Edge pieces that a [Combatant](domain-model.md#combat) passes, e.g. a gate |
+| Gate | Yard | The outline of a Yard | Edge pieces that a [Combatant](domain-model.md#combatants) passes, e.g. a gate |
 | Yard | Yard | Inside a Yard | Ground; Tile objects, e.g. crates |
 | Open ground | Open ground | All of an Open ground | Ground; Tile objects, e.g. a tree |
 | Barricade | Open ground | Short lines on an Open ground or across a road | Edge pieces that people put up on their own, e.g. a sandbag wall, and never a stray length of an Enclosure |

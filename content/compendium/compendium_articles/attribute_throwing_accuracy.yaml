@@ -1,0 +1,18 @@
+id: attribute_throwing_accuracy
+type: CompendiumArticle
+category: mechanics
+title: Throwing accuracy
+listed_under: AgentArchetype
+section: Attributes
+attribute: throwing_accuracy
+terms: [Throwing accuracy, Throw scatter]
+body: >-
+  How near to where somebody throws an Explosive it comes down. The farther the throw, the farther off it may land.
+formulas:
+  - label: 'Throw scatter from Attribute level {tactical_combat_parameters.exact_level} on'
+    text: 'At most {tactical_combat_parameters.throw_scatter} × the distance × {tactical_combat_parameters.exact_level} ÷ their Attribute level'
+  - label: 'Throw scatter below it'
+    text: 'At most {tactical_combat_parameters.throw_scatter} × the distance, and {tactical_combat_parameters.low_level_penalty} × that more for each Attribute level they lack'
+  - label: 'Wounds'
+    text: 'Count like missing Attribute levels: {tactical_combat_parameters.wound_levels} for all of their Health, and a part of that for a part of it'
+see_also: [mechanics_combat, attribute_strength]

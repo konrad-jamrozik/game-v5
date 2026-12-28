@@ -22,18 +22,18 @@ It decides each [Player action](../foundation/engine-contract.md#player-actions-
 | --- | --- |
 | Basic Autopilot AI | The [Autopilot AI](../foundation/engine-contract.md#principals-and-access) described by this document. |
 | Roster size | The number of [Serving](../mechanics/agents-spec.md#agent-statuses) Agents of the [Agency](../mechanics/domain-model.md#agency-and-agents), whatever their [Assignment](../mechanics/domain-model.md#agency-and-agents) and [Agent status](../mechanics/agents-spec.md#agent-statuses). |
-| Agent order | The order in which the Basic Autopilot AI ranks Serving Agents for strength: the highest [base skill](../mechanics/agents-spec.md#combatant-attributes) first. |
-| Rested rating | The [Combat rating](../mechanics/combat.md#combat-rating) a set of [Agents](../mechanics/domain-model.md#agency-and-agents) would have if [Rested](../mechanics/agents-spec.md#combatant-attributes) and unhurt, with the Weapons and Armors they wear. |
+| Agent order | The order in which the Basic Autopilot AI ranks Serving Agents: the highest [Average level](../mechanics/attributes.md#glossary) first. |
+| Rested rating | The [Combat rating](../mechanics/combat.md#combat-rating) a set of [Agents](../mechanics/domain-model.md#agency-and-agents) would have if [Rested](../mechanics/agents-spec.md#condition-of-a-combatant) and unhurt, with the Weapons and Armors they wear. |
 | Threat | The [Combat rating](../mechanics/missions.md#player-visible-information) that the Basic Autopilot AI expects of the Factions next: that of the strongest [Response Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) at a [Faction operation level](../mechanics/factions.md#glossary) somewhat above those the [Campaign](../foundation/core-concepts.md#campaign-and-session) has lately brought. It looks ahead so that the Strike team is ready before the next level's operations arrive, since a Response Mission site expires within a few [Turns](../foundation/engine-contract.md#player-actions-and-turns). |
 | Next rung | Of one [Faction](../mechanics/domain-model.md#factions) that is not [Eliminated](../mechanics/factions.md#glossary): the weakest [MissionSiteArchetype](../mechanics/missions.md#missionsitearchetype) of kind `initiative` that is stronger than every one of that kind at which a [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) against that Faction is Won. A Won [Response Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) counts for no rung, so that answering a strong operation never skips the Faction's rungs and the [Leads](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) they discover. The weakest Next rung is the weakest of them over every such Faction. |
-| Strike goal | The [Combat rating](../mechanics/combat.md#combatant-condition-in-a-combat) the Strike team aims for: that of the Threat or of the weakest Next rung, whichever is stronger, with the [Combat margin](#tuning-parameters) on top. |
+| Strike goal | The [Combat rating](../mechanics/combat.md#condition-and-strength-in-a-fight) the Strike team aims for: that of the Threat or of the weakest Next rung, whichever is stronger, with the [Combat margin](#tuning-parameters) on top. |
 | Eligible Agent | A Serving [Agent](../mechanics/domain-model.md#agency-and-agents) who is not on an [Investigation](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), [In transit](../mechanics/domain-model.md#agency-and-agents) to one included. |
-| Strike team size | How many Agents the Strike goal asks for: as few of the strongest as reach it, yet enough for the number of Enemies of both the Threat and the weakest Next rung, so that a Threat of many weak Enemies keeps enough Agents in base even when a stronger rung sets the Strike goal. It is never more than the [Transport cap](../mechanics/domain-model.md#agency-and-agents). |
+| Strike team size | How many Agents the Strike goal asks for: as few of the strongest as reach it, yet enough for the number of Enemies of both the Threat and the weakest Next rung, so that a Threat of many weak Enemies keeps enough Agents in base even when a stronger rung sets the Strike goal. It is never more than the [Transport cap](../mechanics/domain-model.md#agency-and-agents), nor than the [Team limit](../mechanics/missions.md#glossary) of these two, whichever is larger. |
 | Strike team | The first Eligible Agents in Agent order, as many as the Strike team size, but never so many that too few are left to fill the [Contracting cap](../mechanics/economy-and-upgrades.md#glossary) and one Investigation, so that the Agency keeps its income however many Agents it loses. |
 | Strength gap | Whether the Rested rating of the Strike team is below the Strike goal. |
-| Required rating share | The least share of the Combat rating of a [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions)'s Enemies that a team's Combat rating must reach for the Basic Autopilot AI to deploy it there. It starts at the [Combat](../mechanics/domain-model.md#combat) margin and rises by the Loss margin step with each Lost Mission at Mission sites of the same MissionSiteArchetype. |
-| Winning team | A set of Agents whose Combat rating reaches the Required rating share of a Mission site, who are enough for the number of its Enemies, and whom the Transport cap [allows to deploy](../mechanics/missions.md#deploying-agents). |
-| Projected Agent | An Agent on [Standby](../mechanics/agents-spec.md#assignments), [Training](../mechanics/agents-spec.md#assignments), or [Recovery](../mechanics/agents-spec.md#assignments) as they would be after the Recovery lookahead, at the Agency's current rates of [Agent Recovery](../mechanics/agent-recovery.md). |
+| Required rating share | The least share of the Combat rating of a [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions)'s Enemies that a team's Combat rating must reach for the Basic Autopilot AI to deploy it there. It starts at the Combat margin and rises by the Loss margin step with each Lost Mission at Mission sites of the same MissionSiteArchetype. |
+| Winning team | A set of Agents whose Combat rating reaches the Required rating share of a Mission site, who are enough for the number of its Enemies, and whom the Transport cap and the Team limit of the Mission site [allow to deploy](../mechanics/missions.md#deploying-agents). |
+| Projected Agent | An Agent on [Standby](../mechanics/agents-spec.md#assignments), [Training](../mechanics/agents-spec.md#assignments), or [Recovery](../mechanics/agents-spec.md#assignments) as they would be after the Recovery lookahead, at the Agency's current rates of [Agent Recovery](../mechanics/agent-recovery.md). Whoever has only the [Fallback Weapon](../mechanics/combat.md#ammo) is none, because they cannot be sent on a Mission. |
 | Muster | The team that the Basic Autopilot AI [gathers](#deploying-and-mustering) for an [Initiative Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) that [Deployable Agents](../mechanics/missions.md#glossary) alone cannot win yet, from Projected Agents and Contractors. |
 | Contractor | A Serving Agent whose Assignment is [Contracting](../mechanics/agents-spec.md#assignments), In transit to it included. |
 | Researcher | A Serving Agent whose Assignment is an Investigation, In transit to it included. |
@@ -49,7 +49,7 @@ It decides each [Player action](../foundation/engine-contract.md#player-actions-
 Every Serving Agent has one role, and leaves it only as the role itself says:
 
 1. **Strike team:** it stays in base, rests and trains, and is [Deployed](../mechanics/agents-spec.md#assignments). When it loses a member, the next strongest Agent takes the place, even one who was earning on Contracting.
-2. **Researchers:** Free Agents join Investigations, the most skilled first, so that the clock is answered by the most capable minds. A Researcher is never assigned elsewhere, so no Investigation [loses progress](../mechanics/investigations.md#leaving-an-investigation) by choice of the Basic Autopilot AI.
+2. **Researchers:** Free Agents join Investigations, those of the highest Average level first, so that the clock is answered by the most capable minds. A Researcher is never assigned elsewhere, so no Investigation [loses progress](../mechanics/investigations.md#leaving-an-investigation) by choice of the Basic Autopilot AI.
 3. **Contractors:** Free Agents fill the [Contracting cap](../mechanics/economy-and-upgrades.md#glossary), and leave it only for the Strike team or a Muster.
 4. **Everyone else** rests, and trains while the [Training cap](../mechanics/economy-and-upgrades.md#glossary) has a place.
 
@@ -61,7 +61,7 @@ In each [Turn](../foundation/engine-contract.md#player-actions-and-turns) the Ba
 
 ## Equipping
 
-The best gear goes to the Agents deployed to fight first and then to the strongest Agents, and returns to the strongest once the team is back. An Agent carries a Weapon only when the Agency can feed it, because [a Combat rating reads the Weapon, never the Ammo](../mechanics/combat.md#combat-rating): a rifle without rounds is rated as a rifle but fights as the [Fallback Weapon](../mechanics/combat.md#ammo).
+The best gear goes to the Agents deployed to fight first and then to the strongest Agents, and returns to the strongest once the team is back. An Agent carries a Weapon only when the Agency has the rounds that go with it. The strength of a team would not tell that they are missing, because [a Combat rating reads the Weapon, never the Ammo](../mechanics/combat.md#combat-rating).
 
 ## Deploying and mustering
 
@@ -77,7 +77,7 @@ Research is what the clock runs against, so the Basic Autopilot AI runs several 
 
 1. **A Lead that creates no Mission site,** because its completion alone advances progression, e.g. an interrogation that unlocks gear.
 2. **A Lead that creates a Mission site at the Next rung of its Faction.** The Basic Autopilot AI climbs every rung rather than skipping one through a shortcut, because each first win raises the Contracting cap and discovers the next interrogation.
-3. **A Lead that creates a Mission site of a kind it has already won at,** to farm money, funding, [Experience](../mechanics/agents-spec.md#growth), and a reduction of [Panic](../mechanics/domain-model.md#campaign-standing). It farms when no new rung is in reach, or when Panic has grown so high that it matters more than a new rung.
+3. **A Lead that creates a Mission site of a kind it has already won at,** to farm money, funding, [Attribute points](../mechanics/attributes.md#glossary) for its Agents, and a reduction of [Panic](../mechanics/domain-model.md#campaign-standing). It farms when no new rung is in reach, or when Panic has grown so high that it matters more than a new rung.
 
 It investigates a Lead that creates a Mission site only when its Strike team could win there, and only one such Lead at a time, so that the Strike team answers one Mission site at a time.
 
@@ -85,11 +85,11 @@ It investigates a Lead that creates a Mission site only when its Strike team cou
 
 The Basic Autopilot AI first keeps its Agents armed and its income growing, then buys strength while the Strength gap is open, then gear for a full team, and then everything else. When it cannot afford the most important purchase yet, it saves for it and buys nothing less important in that Turn, and it always keeps the Savings floor.
 
-- **Arms:** it keeps a reserve of rounds, and a cheap Weapon for every Agent who would otherwise fight with the Fallback Weapon.
+- **Arms:** it keeps a reserve of rounds, and a cheap Weapon for every Agent who would otherwise have only the Fallback Weapon and could not be sent on a Mission.
 - **Hires:** it hires only while enough income is left after the [upkeep](../mechanics/economy-and-upgrades.md#upkeep) of the new Agent. So hires that fill places on Contracting always pay, while hires for the Strike team and for research stop where they would eat the income that buys strength. It raises the [Agent cap](../mechanics/domain-model.md#agency-and-agents) when that alone stops a hire.
-- **Strength:** it buys whatever adds most to the Rested rating of the Strike team for its money: a Weapon, an Armor, or, for a Strike team that fills the [Transport cap](../mechanics/domain-model.md#agency-and-agents), a higher cap with the Agents to fill it.
+- **Strength:** it buys whatever adds most to the Rested rating of the Strike team for its money: a Weapon, an Armor, or, for a Strike team that fills the [Transport cap](../mechanics/domain-model.md#agency-and-agents) where the Team limit leaves room for more, a higher Transport cap with the Agents to fill it.
 - **Gear for a full team:** it raises the Kit level of everyone who could be deployed together, so that Weapons and Armors improve in step.
-- **[Upgrades](../mechanics/domain-model.md#agency-and-agents) of rates** come last and one at a time, so that money left over after strength is not spent all at once on rates that change little. Only while many Agents are recovering does faster health recovery come sooner.
+- **[Upgrades](../mechanics/domain-model.md#agency-and-agents) of rates** come last and one at a time, so that money left over after strength is not spent all at once on rates that change little. Only while many Agents are recovering does a faster recovery of their [Health](../mechanics/attributes.md#glossary) come sooner.
 
 It sells what nobody is to wear, but for a few Items kept as spares.
 
@@ -118,7 +118,7 @@ The [Game build](../foundation/core-concepts.md#game-build-and-content) offers t
 | Spare Items | How many Items of each Weapon and Armor that no Agent is to wear are kept rather than sold. |
 | Rest share | The share of the Serving Agents, in percent, expected to be resting or on Recovery. Raise it, and the Basic Autopilot AI hires more Agents for the same work. |
 | Least net income | The least income in money each Turn, after upkeep, that a hire may leave. Raise it, and the Agency grows more slowly and has more to spend on strength. |
-| Recovery share | The share of the Serving Agents on Recovery, in percent, above which faster health recovery is worth buying. |
+| Recovery share | The share of the Serving Agents on Recovery, in percent, above which a faster recovery of their Health is worth buying. |
 | Savings floor | How many Turns of projected upkeep the Basic Autopilot AI keeps as money. Raise it, and it is safer from running out of money and slower to grow. |
 
 ## Game designer values

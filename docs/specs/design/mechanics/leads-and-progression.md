@@ -61,7 +61,7 @@ The player never sees what discovers a Lead, and an undiscovered Lead is hidden 
 
 # Initiative operation level
 
-The Agency reaches a Faction's harder [Initiative Mission sites](domain-model.md#leads-investigations-mission-sites-and-missions) by winning easier ones first, because a Won Mission discovers the Leads that lead on, unless a Won [Response Mission](domain-model.md#leads-investigations-mission-sites-and-missions) against an [Enemy](domain-model.md#combat) met further along gives it a shortcut. The Initiative operation level counts the steps along the Leads, so that an interface, an [Autopilot AI](../foundation/engine-contract.md#principals-and-access), and balancing tools can tell how far along a Lead or a Mission site is without reading the [Conditions](../foundation/conditions.md#glossary) that discover Leads.
+The Agency reaches a Faction's harder [Initiative Mission sites](domain-model.md#leads-investigations-mission-sites-and-missions) by winning easier ones first, because a Won Mission discovers the Leads that lead on, unless a Won [Response Mission](domain-model.md#leads-investigations-mission-sites-and-missions) against an [Enemy](domain-model.md#combatants) met further along gives it a shortcut. The Initiative operation level counts the steps along the Leads, so that an interface, an [Autopilot AI](../foundation/engine-contract.md#principals-and-access), and balancing tools can tell how far along a Lead or a Mission site is without reading the [Conditions](../foundation/conditions.md#glossary) that discover Leads.
 
 Only Initiative Missions that have to be Won on the way raise the level. A Lead that merely has to be completed adds nothing, and neither does a shortcut through a Response Mission, so the level says how deep into the Faction something lies and not by which way this Agency came. Where several ways lead to the same Lead, the shortest counts, and where several things are required at once, the furthest of them does. So the level is the earliest point at which the Agency can get there, which is what both prioritizing Leads and balancing the Enemies of a Mission site need.
 
@@ -108,7 +108,7 @@ Completing a Lead is what moves the Campaign on. Its `on_completion` says how, t
 | `unlock_contracting` | It opens [Contracting](agents-spec.md#assignments) to the Agency. |
 | `win_campaign` | It wins the Campaign. |
 
-A Lead may do none of these and matter only because completing it discovers the next one, e.g. a Lead that questions a captured [Enemy](domain-model.md#combat) and so finds out where to strike next.
+A Lead may do none of these and matter only because completing it discovers the next one, e.g. a Lead that questions a captured [Enemy](domain-model.md#combatants) and so finds out where to strike next.
 
 # TODOs
 

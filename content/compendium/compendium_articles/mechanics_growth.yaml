@@ -1,0 +1,25 @@
+id: mechanics_growth
+type: CompendiumArticle
+category: mechanics
+title: Growth
+listed_under: AgentArchetype
+section: Agent mechanics
+terms: [Growth, Attribute points]
+body: >-
+  An Agent gets better in two ways: by the Missions they survive, and by Training. Both bring Attribute points to all
+  twelve Attributes alike, and enough of them raise an Attribute to its next level. Each level costs more than the one
+  before it, so a new Agent gets better soon and a master slowly.
+formulas:
+  - label: 'Each Mission survived'
+    text: '+{attribute_parameters.mission_points} Attribute points to each Attribute, whether the Mission is won or lost'
+  - label: 'Each turn of Training'
+    text: '+{agent_parameters.training_points_per_turn} Attribute points to each Attribute, plus Upgrades'
+  - label: 'The first Attribute level'
+    text: 'Costs {attribute_parameters.level_cost} Attribute points'
+  - label: 'Every further Attribute level'
+    text: 'Costs {attribute_parameters.level_cost_growth} times as much as the one before it'
+  - label: 'Part of the way'
+    text: 'Counts as well: halfway to the next level, an Attribute is half a level better'
+  - label: 'When it counts'
+    text: 'From the next turn on'
+see_also: [mechanics_attributes, mechanics_training, mechanics_missions, training_gain_article]

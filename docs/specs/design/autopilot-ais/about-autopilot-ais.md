@@ -22,7 +22,7 @@ A further specification is added for each further Autopilot AI, e.g. one that pu
 
 ## Autopilot Lab
 
-[Autopilot Lab](autopilot-lab.md) answers _how is an Autopilot AI measured?_ A tool plays many Campaigns at once within three minutes, compares variants on the same Campaigns, and gives every Campaign and Combat it reports a setup seed, so that each finding can be played again in the game.
+[Autopilot Lab](autopilot-lab.md) answers _how is an Autopilot AI measured?_ A tool plays many Campaigns at once within fifteen minutes, compares variants on the same Campaigns, and gives every Campaign and every fight it reports a setup seed, so that each finding can be played again in the game.
 
 # How they relate
 

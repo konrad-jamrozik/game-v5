@@ -22,7 +22,7 @@ The Combat simulator V2, the Tactics simulator, and the Test suite screen all re
 | --- | --- | --- |
 | Tactical recording | What the game keeps of one [Tactical combat](../mechanics/tactical-combat.md#combat-map) by itself, so that the fight can be watched as it was, and fought again. | Fight recording; saved fight |
 | Flag | One moment of a Tactical combat that the Game designer marked in order to come back to it, with their note on it. | Bookmark; marker, naming a Flag |
-| Cut-out | A [Drill](screens/tactics-simulator.md#glossary) that is made from one moment of a Tactical recording: the ground around that moment, with everybody on it who was then [Able to fight](../mechanics/combat.md#combatant-condition-in-a-combat), as they stood. | Snippet; excerpt, naming a Cut-out |
+| Cut-out | A [Drill](screens/tactics-simulator.md#glossary) that is made from one moment of a Tactical recording: the ground around that moment, with everybody on it who was then [Able to fight](../mechanics/combat.md#condition-and-strength-in-a-fight), as they stood. | Snippet; excerpt, naming a Cut-out |
 
 # What is recorded
 
@@ -34,6 +34,8 @@ A Tactical recording holds two things, because the rules change from one [Game b
 - **What was seen of it:** where everybody was, what they did, and what the Tactical AI had settled, over its whole time. So the fight can be read even when a later Game build would fight it otherwise.
 
 Whoever watches a Tactical recording must know which of the two they see. So the screen names the Game build that fought it, and says from when on the present one fights it otherwise.
+
+The Tactical combat of a [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) is worked out without a picture, so nothing is seen of it and nothing is recorded. Whoever wants to see it has it [fought again](screens/turn-report-view.md#watching-the-tactical-combat-of-a-mission) from its Tactical setup seed, which the [Turn report](../foundation/campaign-state.md#glossary) holds, and from then on it is a Tactical recording like any other. The same fight is kept only once, however often it is watched.
 
 The newest Tactical recordings are kept, and older ones make room for them, so that they do not grow without end. One with a Flag stays until the Game designer deletes it. A fight of the [Tactical AI test suite](screens/test-suite-screen.md#glossary) can be played again by its test and its seed at any time, so it is recorded only once it has a Flag.
 
@@ -50,7 +52,7 @@ The Tactical recordings are listed where the simulators are opened: what was fou
 From there a fight is taken up in one of three ways, each for a question of its own:
 
 - **Watched:** what happened? The fight shows as it was, with the whole of it beside the moment that is watched.
-- **Fought again:** what would have come of something else? The same [Combatants](../mechanics/domain-model.md#combat) stand on the same [Tiles](../mechanics/tactical-combat.md#combat-map) again, and the Game designer steers them, or lets them fight on another seed or with other values.
+- **Fought again:** what would have come of something else? The same [Combatants](../mechanics/domain-model.md#combatants) stand on the same [Tiles](../mechanics/tactical-combat.md#combat-map) again, and the Game designer steers them, or lets them fight on another seed or with other values.
 - **Opened as a Drill:** does it happen in a small fight too? The moment becomes a Cut-out on the [Tactics simulator](screens/tactics-simulator.md#glossary).
 
 A link leads to one moment of a fight in any browser. It holds everything that is needed, so nothing is sent to a server, and whoever gets it needs nothing else.

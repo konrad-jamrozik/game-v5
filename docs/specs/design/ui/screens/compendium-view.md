@@ -10,7 +10,7 @@
 
 # Overview
 
-The Compendium View is where the Player looks something up without leaving the [Campaign](../../foundation/core-concepts.md#campaign-and-session), e.g. how a hit is decided or what a Soldier is armed with. It is one of the Records [Detail views](../gui.md#glossary) of the [Campaign Screen](campaign-screen.md), and it never shows an article about something the Player may not know yet.
+The Compendium View is where the Player looks something up without leaving the [Campaign](../../foundation/core-concepts.md#campaign-and-session), e.g. what an Attribute is good for or what a Soldier is armed with. It is one of the Records [Detail views](../gui.md#glossary) of the [Campaign Screen](campaign-screen.md), and it never shows an article about something the Player may not know yet.
 
 It reads like a small reference work. The Player narrows from a category to an article, or searches by title, and then moves on through [Article links](../../mechanics/compendium.md#glossary) from one article to the next, with an Article history to return by.
 
@@ -40,14 +40,20 @@ An author decides it in two cases. One is the `section` of a [Mechanics article]
 | Mechanics article | Permitted `section` |
 | --- | --- |
 | Without `listed_under` | `Campaign` or `Leads and Missions`, one of which it must have. |
-| With `listed_under: AgentArchetype` | `Agent mechanics` or `Assignments`. Without one, it is listed among the [Agent](../../mechanics/domain-model.md#agency-and-agents) properties. |
+| With `listed_under: AgentArchetype` | `Agent mechanics`, `Attributes`, or `Assignments`. Without one, it is listed among the [Agent](../../mechanics/domain-model.md#agency-and-agents) properties. |
 | With any other `listed_under` | None. |
 
 The other is the identifier of a [Lead](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions): the article about a Lead that creates no [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) is listed among the Interrogations when the identifier of the Lead starts with `interrogate`.
 
 # Subject order
 
-The Player reads a list of things of one kind as a progression, so the Compendium View lists [Subject articles](../../mechanics/compendium.md#glossary) from the least to the most rather than by title. For most kinds this is the order in which the Game designer wrote the [GDRs](../../foundation/core-concepts.md#game-build-and-content) into their file, so a new [GDR](../../foundation/core-concepts.md#game-build-and-content) belongs there at its place in the progression. Two kinds are ordered by what they are instead: the kinds of [Enemy](../../mechanics/domain-model.md#combat) by how strong they are, and the kinds of [Response Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) by the level of the operation that creates them.
+The Player reads a list of things of one kind as a progression, so the Compendium View lists [Subject articles](../../mechanics/compendium.md#glossary) from the least to the most rather than by title. For most kinds this is the order in which the Game designer wrote the [GDRs](../../foundation/core-concepts.md#game-build-and-content) into their file, so a new [GDR](../../foundation/core-concepts.md#game-build-and-content) belongs there at its place in the progression. Two kinds are ordered by what they are instead: the kinds of [Enemy](../../mechanics/domain-model.md#combatants) by how strong they are, and the kinds of [Response Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) by the level of the operation that creates them.
+
+# Articles about an Attribute
+
+The Player meets the word for an [Attribute level](../../mechanics/attributes.md#glossary) on every screen that shows a person, and the [Stats](../../mechanics/attributes.md#glossary) behind it only on request. So each [Attribute](../../mechanics/attributes.md#glossary) has an article that says what a word is worth, e.g. how many kilograms more a "Superb" Combatant carries than an "Average" one. Below its text stands a table of all Attribute levels that have a word of their own, with what the Stats of the Attribute come to at each.
+
+The [icon of the Attribute](../visual-design.md#attribute-icons) is the Article art, so that the Player learns the icon where the Attribute is explained. The articles stand in the [order of the Attributes](../../mechanics/attributes.md#the-twelve-attributes) and not by title, because every other screen shows the Attributes in that order.
 
 # Following links
 
@@ -59,7 +65,7 @@ Moving from article to article stays within the Compendium View, so it adds noth
 
 A [Subject article](../../mechanics/compendium.md#glossary) describes its subject in words, and every value of the subject comes from the subject [GDR](../../foundation/core-concepts.md#game-build-and-content) itself, so that the Compendium never repeats a number that could go stale. The Data sheet shows those values, chosen and worded for each kind of subject instead of listed as raw properties, so that the Player reads at once what they mean, e.g. whether an effect helps or harms.
 
-A Data sheet also leads on to what its subject has to do with, e.g. from a Weapon to the kinds of [Enemy](../../mechanics/domain-model.md#combat) that carry it, as far as the Player may know them. It says that the [Required progress](../../mechanics/leads-and-progression.md#glossary) of a [Lead](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) is unknown until the Lead is an [Assessed Lead](../../mechanics/investigations.md#glossary).
+A Data sheet also leads on to what its subject has to do with, e.g. from a Weapon to the kinds of [Enemy](../../mechanics/domain-model.md#combatants) that carry it, as far as the Player may know them. It says that the [Required progress](../../mechanics/leads-and-progression.md#glossary) of a [Lead](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) is unknown until the Lead is an [Assessed Lead](../../mechanics/investigations.md#glossary).
 
 It describes a kind of thing and not how the [Campaign](../../foundation/core-concepts.md#campaign-and-session) stands, e.g. the [Upgrades View](upgrades-view.md) shows how often the [Agency](../../mechanics/domain-model.md#agency-and-agents) has bought an Upgrade, and the Data sheet does not.
 
@@ -69,11 +75,11 @@ The Compendium View as the game draws it:
 
 ![Compendium View Screenshot with a Mechanics article](../../../../images/screens/compendium-view.png)
 
-_Captured on 2026-12-12 04:11 UTC._
+_Captured on 2026-12-28 02:17 UTC._
 
 ![Compendium View Screenshot with a Subject article](../../../../images/screens/compendium-view-subject.png)
 
-_Captured on 2026-12-12 04:11 UTC._
+_Captured on 2026-12-28 02:17 UTC._
 
 # TODOs
 

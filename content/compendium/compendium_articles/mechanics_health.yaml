@@ -4,18 +4,20 @@ category: mechanics
 title: Health
 listed_under: AgentArchetype
 section: Agent mechanics
-terms: [health, max health]
+terms: [Health]
 body: >-
-  Health is how much harm an Agent or an Enemy can still take. Hits in a Combat remove it once armor stops absorbing
-  them, and an Agent whose health reaches zero is killed for good. An Agent who has lost health also fights worse until
-  they have healed.
+  Health is how much harm an Agent or an Enemy takes before they die, and it follows from their Toughness. Hits remove it
+  once armor stops absorbing them, and an Agent who has none left is killed for good. An Agent who has lost some of it
+  fights worse until they have healed.
 formulas:
-  - label: 'Max health of an Agent'
-    text: '{field_agent.base_health}'
-  - label: 'Health at zero'
+  - label: 'Health'
+    text: '{tactical_combat_parameters.health_per_level} for each Attribute level of Toughness'
+  - label: 'None left'
     text: 'An Agent is killed; an Enemy is dead'
-  - label: 'Lost health'
-    text: 'Lowers effective skill in proportion: half the health, half the skill'
+  - label: 'Lost Health in a Tactical combat'
+    text: 'Lowers Shooting accuracy, Throwing accuracy, and Melee skill: by {tactical_combat_parameters.wound_levels} Attribute levels for all of it, and by a part of that for a part of it'
   - label: 'Healing'
-    text: 'Only on Recovery, where every Agent who survives a Mission below max health is sent'
-see_also: [mechanics_recovery, mechanics_damage, mechanics_skill, mechanics_equipment]
+    text: 'Only on Recovery, where every Agent who comes back from a Mission with lost Health is sent'
+  - label: 'Growth of Toughness'
+    text: 'Raises the Health an Agent has left as well, and heals nothing'
+see_also: [mechanics_recovery, mechanics_damage, mechanics_attributes, mechanics_equipment]

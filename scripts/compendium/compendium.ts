@@ -79,6 +79,10 @@ export const PLACEHOLDER_SOURCES: Readonly<Record<string, PlaceholderSource>> = 
   AmmoType: { properties: 'every', subjectOnly: false },
   EquipmentParameters: { properties: 'every', subjectOnly: false },
   CombatParameters: { properties: 'every', subjectOnly: false },
+  AttributeParameters: { properties: 'every', subjectOnly: false },
+  TacticalCombatParameters: { properties: 'every', subjectOnly: false },
+  TacticalDetectionParameters: { properties: 'every', subjectOnly: false },
+  TacticalStrainParameters: { properties: 'every', subjectOnly: false },
   EconomyParameters: { properties: 'every', subjectOnly: false },
   Upgrade: { properties: 'every', subjectOnly: false },
   InvestigationParameters: { properties: 'every', subjectOnly: false },
@@ -107,9 +111,26 @@ const ARTICLE_PROPERTIES = [
   'see_also',
   'listed_under',
   'section',
+  'attribute',
   'visible_when',
 ]
 const CATEGORIES: readonly ArticleCategory[] = ['guide', 'mechanics', 'subject']
+
+/** How the property `attribute` of an article names each of the twelve Attributes. */
+const ATTRIBUTE_NAMES: readonly string[] = [
+  'toughness',
+  'strength',
+  'speed',
+  'endurance',
+  'shooting_accuracy',
+  'throwing_accuracy',
+  'melee_skill',
+  'stealth',
+  'perception',
+  'composure',
+  'willpower',
+  'reflexes',
+]
 
 function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -390,6 +411,7 @@ export function loadCompendium(gameData: GameData): Compendium {
   const titles = new Map<string, Article>()
   const subjects = new Map<string, Article>()
   const termOwners = new Map<string, Article>()
+  const attributes = new Map<string, string>()
   // COMP, CompendiumArticle: `listed_under` names a Type that the subject of some Subject article has, or the topic
   // `combat`, and only a guide or mechanics article has it.
   const subjectTypes = new Set(articles.flatMap((article) => (article.subject ? [article.subject.type] : [])))
@@ -409,6 +431,22 @@ export function loadCompendium(gameData: GameData): Compendium {
       findings.push(
         `${gdr.path}: only a mechanics article without listed_under or listed under a Type has a section, and it is a name.`,
       )
+    }
+    // COMP, CompendiumArticle: `attribute` names one of the twelve Attributes, only on a mechanics article, and no two
+    // articles name the same one.
+    const attribute = gdr.properties['attribute']
+    if (attribute !== undefined) {
+      if (
+        gdr.properties['category'] !== 'mechanics' ||
+        typeof attribute !== 'string' ||
+        !ATTRIBUTE_NAMES.includes(attribute)
+      ) {
+        findings.push(`${gdr.path}: only a mechanics article has an attribute, and it names one of the twelve.`)
+      } else {
+        const sameAttribute = attributes.get(attribute)
+        if (sameAttribute) findings.push(`${gdr.path}: ${attribute} already has the article ${sameAttribute}.`)
+        else attributes.set(attribute, gdr.id)
+      }
     }
     const listedUnder = gdr.properties['listed_under']
     if (listedUnder === undefined) continue

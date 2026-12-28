@@ -36,4 +36,4 @@ The Storage View as the game draws it:
 
 ![Storage View Screenshot](../../../../images/screens/storage-view.png)
 
-_Captured on 2026-12-12 04:11 UTC._
+_Captured on 2026-12-28 02:17 UTC._

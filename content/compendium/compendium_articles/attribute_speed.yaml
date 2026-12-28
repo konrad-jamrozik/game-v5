@@ -1,0 +1,19 @@
+id: attribute_speed
+type: CompendiumArticle
+category: mechanics
+title: Speed
+listed_under: AgentArchetype
+section: Attributes
+attribute: speed
+terms: [Speed, Standard pace, Sprint pace]
+body: >-
+  How fast somebody goes, whether they creep, walk, or sprint. Whoever is fast spends less time in the open and is sooner
+  behind the next cover.
+formulas:
+  - label: 'Standard pace'
+    text: '{tactical_combat_parameters.standard_pace} Tiles in each Time Unit, and {tactical_combat_parameters.standard_pace_per_level} more for each Attribute level'
+  - label: 'Sprint pace'
+    text: 'Faster than the Standard pace, but it takes Energy, is heard farther off, and spoils the next shot'
+  - label: 'Slower'
+    text: 'Goes whoever carries more than their Carrying capacity, and whoever is under fire'
+see_also: [attribute_endurance, attribute_strength, attribute_composure]

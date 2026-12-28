@@ -22,7 +22,7 @@ What was known goes stale: an opponent who stepped out of sight may be there or 
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Detection roll | The random outcome by which one [Combatant](domain-model.md#combat) notices a Combatant of the other side whom they have [in sight](tactical-combat.md#position-and-sight), so that this one is [Spotted](tactical-combat.md#position-and-sight), or does not. | Detection check; detection test; perception check |
+| Detection roll | The random outcome by which one [Combatant](domain-model.md#combatants) notices a Combatant of the other side whom they have [in sight](tactical-combat.md#position-and-sight), so that this one is [Spotted](tactical-combat.md#position-and-sight), or does not. | Detection check; detection test; perception check |
 | Detection chance | The [Probability](../foundation/numbers.md#glossary) with which a Detection roll succeeds. | Detection, naming a Detection chance; spotting chance; awareness |
 | Noticing distance | The greatest distance, in [Tiles](tactical-combat.md#combat-map), at which one Combatant notices another who is in the open. | Detection range; Cone size |
 | Hiding distance | The distance from a Combatant, in Tiles, from which on cover hides another from them in full. | Cover distance |

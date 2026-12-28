@@ -45,7 +45,7 @@ Chance in a Campaign must behave like real chance to the player while staying re
 - **One source:** It derives from the Campaign seed, and from nothing outside Campaign state, e.g. not from the clock.
 - **True to its stated chance:** Among Campaigns that differ only in their Campaign seed, it takes each of its possible values as often as the game says. E.g., an outcome with a stated chance of 60% occurs in 60% of such Campaigns, not in all of them or in none.
 - **Independent:** The value of one random outcome says nothing about the value of another, unless the game makes one depend on the other on purpose, e.g. that only an attack that hits does damage. E.g., two attacks that each hit with a chance of 60% both hit with a chance of 36%, and do not always hit or miss together.
-- **Bound to the Player actions:** Only the same ordered Player actions guarantee the same outcomes. After a different Player action, any later random outcome may differ, even one that has nothing to do with it. E.g., an attack misses; the player goes back, hires an [Agent](../mechanics/domain-model.md#agency-and-agents), and makes the same attack, which may now hit.
+- **Bound to the Player actions:** Only the same ordered Player actions guarantee the same outcomes. After a different Player action, any later random outcome may differ, even one that has nothing to do with it. E.g., one Mission site appears; the player goes back, starts an Investigation, and ends the Turn again, and now another Mission site may appear.
 
 # Unique identifiers
 

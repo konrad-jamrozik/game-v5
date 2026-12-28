@@ -26,8 +26,7 @@ Economy and Upgrades builds on [Domain Model](domain-model.md): Domain Model say
 | Increment | How much one acquisition of an Upgrade raises the value it improves: the Upgrade's `increment`. |  |
 | Upgrade bonus | For one effect identifier, what all Acquisitions of the Upgrades with that effect together add to the starting value of the value they improve. |  |
 | Cap Upgrade | An Upgrade that raises the [Agent cap](domain-model.md#agency-and-agents), the [Transport cap](domain-model.md#agency-and-agents), or the Training cap. | Cap effect |
-| Max health Upgrade | An Upgrade that raises the [effective max health](agents-spec.md#combatant-attributes) of [Serving](agents-spec.md#agent-statuses) Agents. | Hit points upgrade |
-| Rate Upgrade | An Upgrade that raises one rate every [Agent](domain-model.md#agency-and-agents) shares: the [training skill gain](agents-spec.md#growth), the [exhaustion](agents-spec.md#combatant-attributes) recovery, or the health recovery percentage. |  |
+| Rate Upgrade | An Upgrade that raises one rate every [Agent](domain-model.md#agency-and-agents) shares: the [Training gain](agents-spec.md#growth), the recovery of [exhaustion](agents-spec.md#condition-of-a-combatant), or that of [Health](attributes.md#glossary). |  |
 | Training cap | The most Agents the Agency can have assigned to [Training](agents-spec.md#assignments) at the same time. |  |
 | Contracting cap | The most Agents the Agency can have assigned to [Contracting](agents-spec.md#assignments) at the same time. | Contracting spots |
 | Contracting unlocked | Whether Contracting is open to the Agency at all; until it is, the [Contracting cap](#contracting-cap) is 0. |  |
@@ -43,9 +42,9 @@ EconomyParameters bundles the values that hiring, upkeep, the Agency's income, a
 | Property | Meaning |
 | --- | --- |
 | `hire_cost` | The money one hire costs. |
-| `upkeep_per_agent` | The money each Serving Agent costs in one [Advance turn](../foundation/engine-contract.md#player-actions-and-turns). |
-| `contracting_income_per_agent` | The money an Agent working on Contracting with [effective skill](agents-spec.md#combatant-attributes) 100 earns in one Advance turn. |
-| `contracting_skill_scale` | How many points of effective skill above or below 100 change what an Agent earns by one whole `contracting_income_per_agent`. Raise it, and skill matters less for income. It is at least 100, so that no Agent costs the Agency money by working. |
+| `upkeep_per_agent` | The money each [Serving](agents-spec.md#agent-statuses) Agent costs in one [Advance turn](../foundation/engine-contract.md#player-actions-and-turns). |
+| `contracting_income_per_agent` | The money that an Agent working on Contracting earns in one Advance turn while they are as good as a new Agent and get all their work done. |
+| `contracting_income_per_level` | How much more an Agent earns for each [Attribute level](attributes.md#glossary) by which their [Average level](attributes.md#glossary) is above that of a new Agent. Raise it, and better Agents are worth more on Contracting. |
 | `base_agent_cap` | The [Agent cap](domain-model.md#agency-and-agents) before any Upgrade. |
 | `base_transport_cap` | The [Transport cap](domain-model.md#agency-and-agents) before any Upgrade. |
 | `base_training_cap` | The Training cap before any Upgrade. |
@@ -61,7 +60,7 @@ Each Upgrade the Agency can buy is one [GDR](../foundation/core-concepts.md#game
 | `name` | The display name of the Upgrade. |
 | `price` | The money one acquisition of the Upgrade costs, the same for each: a whole number of at least 0. |
 | `effect` | What the Upgrade improves: one of the [effect identifiers](#upgrade-effects). Several Upgrades may share one, and what they add then adds up. |
-| `increment` | The Upgrade's Increment: a whole number of at least 0, or for a Rate Upgrade a [Decimal quantity](../foundation/numbers.md#glossary) of at least 0. |
+| `increment` | The Upgrade's Increment, at least 0: a [Decimal quantity](../foundation/numbers.md#glossary) where the Upgrade has Agents recover faster, and otherwise a whole number. |
 | `max_acquisitions` | Optional: the most Acquisitions the Agency can have of the Upgrade, a whole number of at least 1. Absent, the Agency can buy it any number of times. |
 
 ## AgencyArchetype
@@ -123,7 +122,7 @@ In every [Advance turn](../foundation/engine-contract.md#player-actions-and-turn
 
 ## Agency income
 
-The Agency's income is its funding and what each Agent working on Contracting brings in. Work pays more for a skilled Agent and less for a worn-down one, but only gently, so that Contracting stays a dependable source of money.
+The Agency's income is its funding and the [Work contribution](agents-spec.md#work) of each Agent working on Contracting. So Contracting pays more for a better Agent and less for a worn-down one. Chance plays no part in it, so that it is a dependable source of money.
 
 ## Upkeep
 
@@ -143,17 +142,16 @@ Upgrades let the Agency spend money on lasting improvements instead of on more A
 
 ## Upgrade effects
 
-Every Upgrade improves exactly one value, which its `effect` names, for the whole Agency and from the moment it is bought. No Upgrade raises an Agent's weapon damage or armor: the Agent's [equipment](equipment.md#equipping-agents) gives them.
+Every Upgrade improves exactly one value, which its `effect` names, for the whole Agency and from the moment it is bought. No Upgrade makes an Agent better or tougher by itself: that takes [Missions and Training](agents-spec.md#growth). Nor does one raise the damage of an Agent's Weapon or their armor, which their [equipment](equipment.md#equipping-agents) gives them.
 
 | Effect identifier | Kind | The value one acquisition raises by the Upgrade's Increment |
 | --- | --- | --- |
 | `agent_cap` | Cap Upgrade | The Agent cap. |
 | `transport_cap` | Cap Upgrade | The Transport cap. |
 | `training_cap` | Cap Upgrade | The Training cap. |
-| `agent_max_health` | Max health Upgrade | The [effective max health](agents-spec.md#combatant-attributes) of every Serving Agent, and with it the Agent's [current health](agents-spec.md#combatant-attributes). |
-| `training_skill_gain` | Rate Upgrade | The [training skill gain](agents-spec.md#growth): how much [base skill](agents-spec.md#combatant-attributes) an Agent gains at a time on Training. |
-| `exhaustion_recovery` | Rate Upgrade | The [exhaustion](agents-spec.md#combatant-attributes) an Agent loses in each Advance turn of rest. |
-| `health_recovery` | Rate Upgrade | The percent of their effective max health that an Agent on [Recovery](agents-spec.md#assignments) regains in each Advance turn. |
+| `training_gain` | Rate Upgrade | The Training gain: how many [Attribute points](attributes.md#glossary) an Agent on Training earns at a time for each of the twelve Attributes. |
+| `exhaustion_recovery` | Rate Upgrade | The [exhaustion](agents-spec.md#condition-of-a-combatant) an Agent loses in each Advance turn of rest. |
+| `health_recovery` | Rate Upgrade | The percent of their [Health](attributes.md#glossary) that an Agent on [Recovery](agents-spec.md#assignments) regains in each Advance turn. |
 
 An Upgrade that improves the Agents improves all of them alike, those hired after the purchase included.
 

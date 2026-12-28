@@ -30,6 +30,8 @@ Play slows down as a Campaign grows because much of the Implementation's work is
 
 A Turn's cost is roughly the number of Player actions in it times the Per-action cost. Both grow with the [Agency](../../design/mechanics/domain-model.md#agency-and-agents), so a late Turn costs about the square of the number of Agents. The rules of [Advance turn](../../design/foundation/engine-contract.md#player-actions-and-turns) themselves are a small part of it.
 
+The [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map) of the [Missions](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) are the exception. Each takes from a second to more than a minute, by the number of its [Combatants](../../design/mechanics/domain-model.md#combatants), and so longer than everything else in the Turn together. They are suggested to be fought side by side and apart from the GUI, so that the longest of them sets the wait and the screen answers meanwhile.
+
 A Per-action cost is suggested to be proportional to what the Player action changed, never to the size of the [Campaign](../../design/foundation/core-concepts.md#campaign-and-session). The costs that break this, found so far, are:
 
 - **Engine commit:** the invariant check, the [Action results](../../design/foundation/player-api.md#action-results), and the [Current Autosave](../../design/foundation/saves.md#autosave-kinds), which encodes and writes the whole [Campaign save](../../design/foundation/engine-contract.md#persisted-data).
@@ -44,7 +46,7 @@ The targets say when slowness is a defect rather than a cost of a large Campaign
 | --- | --- |
 | A Player action in the GUI, from the click to the updated screen | 100 ms |
 | A control that closes or opens without a Player action, e.g. the [Equipment picker](../../design/ui/screens/agents-view.md#equip-table) | One frame, before any Player action it starts |
-| One Turn played by the [Basic Autopilot AI](../../design/autopilot-ais/basic-autopilot-ai.md) | 100 ms |
+| One Turn played by the [Basic Autopilot AI](../../design/autopilot-ais/basic-autopilot-ai.md), but for the Tactical combats of its Missions | 100 ms |
 | One [Tick](../../design/mechanics/tactical-combat.md#play) of a [Tactical combat](../../design/mechanics/tactical-combat.md#combat-map) of the Tactical combat benchmark on `compound` or `town_block`, so that a frame of the [Combat simulator V2](../../design/ui/screens/combat-simulator-v2.md#glossary) at the Speed 1× is never held up | 30 ms at the slowest |
 | One [Time Unit](../../design/mechanics/tactical-combat.md#play) of the large fight of the Tactical combat benchmark, so that it keeps the Speed 1× | 50 ms on average, and 100 ms at the slowest |
 | A frame of the Combat simulator V2 while a Tactical combat runs at the Speed 1×, whatever its size | 50 ms at the slowest, since the rules are worked out apart from the drawing |
@@ -70,6 +72,8 @@ The benchmarks used so far:
 | Autopilot benchmark | The Basic Autopilot AI for 130 Turns from seed `1-1` with a Reserve share of 10%, about 1,000 Agents at the end | Wall-clock time of the whole run |
 | GUI action benchmark | The Basic Autopilot AI to about Turn 225, then `equipAgent` repeated on one [Agent](../../design/mechanics/domain-model.md#agency-and-agents), each followed by every query the GUI's Campaign screen reads, under a CPU profile | Time of one commit, of each query, and the functions that take it |
 | Tactical combat benchmark | Tactical combats that the [Tactical AI](../../design/mechanics/tactical-ai.md) plays on both sides to their end through the [Session API](../../design/foundation/engine-contract.md#api-surfaces), with the [Attributes](../../design/mechanics/attributes.md#glossary) and the [Explosives](../../design/mechanics/tactical-combat.md#blasts) of their [Combatant archetypes](../../design/mechanics/attributes.md#glossary), over 6 seeds: the [TacticalCombatTeam](../../design/mechanics/attributes.md#tacticalcombatteam) `field_team` against `patrol_team`, 6 against 6, on the CombatMap `compound`, `recruit_team` against `cell_team`, 8 against 8, on `town_block`, and, as a large fight, `hq_garrison_team` against `hq_assault_team`, 30 against 99, on `depot` | Time of each Tick and each Time Unit: the mean, the 99th percentile, and the slowest; the [profile](#profiling-a-tactical-combat) of the slowest |
+
+A benchmark of a Campaign is suggested to have the Tactical combats of its Missions decided at once, as a [Campaign test](../mandatory/campaign-tests.md#glossary) has them. They would otherwise take nearly all of its time, and the Tactical combat benchmark measures them apart.
 
 A Node benchmark leaves out the browser: IndexedDB writes and React rendering are measured in the browser's performance profiler, and a Node figure is a lower bound of the browser's.
 

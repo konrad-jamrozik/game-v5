@@ -29,7 +29,8 @@ export interface TurnRow {
   readonly strike: number
   readonly strikeRating: number
   readonly goal: number
-  readonly meanSkill: number
+  /** The mean Average level of the Serving Agents, e.g. 5.2. */
+  readonly averageLevel: number
   readonly killed: number
   /** Player actions the AI made in the Turn, Advance turn excluded. */
   readonly actions: number
@@ -74,10 +75,12 @@ export interface CampaignResult {
    * and `sold` for what sellItems brought, as a negative amount.
    */
   readonly spent: Record<string, number>
+  /** The Combat margin that the Autopilot AI played with, in percent. */
+  readonly combatMarginPct: number
   /**
    * For each Response Mission site, when it first appeared: its operation level, its Enemies' Combat rating, the
-   * Combat rating of the strongest Deployable Agents within the free Transport cap, how many Deployable Agents there
-   * were against how many its Enemies ask for, and what became of it.
+   * Combat rating of the strongest Deployable Agents within the free Transport cap and its Team limit, how many
+   * Deployable Agents there were against how many its Enemies ask for, and what became of it.
    */
   readonly responses: readonly {
     // The Turn the Lab first saw it Active, and its Mission site archetype.
@@ -90,8 +93,8 @@ export interface CampaignResult {
     readonly needed: number
     readonly outcome: string
   }[]
-  /** Every Combat a Mission of the Campaign fought, in the order fought. */
-  readonly combats: readonly CombatRecord[]
+  /** The Tactical combat of every Mission of the Campaign, in the order fought. */
+  readonly fights: readonly FightRecord[]
   readonly detectors: {
     /** The longest run of Turns with a Contracting cap above 0 and nobody on Contracting. */
     readonly contractingIdleTurns: number
@@ -109,24 +112,26 @@ export interface CampaignResult {
   readonly error: string | null
 }
 
-/** One Combat a Mission fought, as its Combat report gives it. */
-export interface CombatRecord {
+/** The Tactical combat of one Mission, as its Tactical combat report gives it. */
+export interface FightRecord {
   readonly turn: number
   readonly mission: string
   /** The kind of Mission site, Initiative or Response, and its MissionSiteArchetype. */
   readonly kind: string
   readonly archetype: string
-  /** The Combat ratings of the two sides at Combat start. */
+  /** The Combat ratings of the two sides at its start. */
   readonly agentsRating: number
   readonly enemiesRating: number
   readonly agents: number
   readonly enemies: number
   readonly outcome: string
-  readonly rounds: number
+  /** How long it took, in Time Units. */
+  readonly time: number
   readonly agentsDead: number
-  /** Attacks an Agent made with the Fallback Weapon because its rounds had run out. */
-  readonly outOfAmmoAttacks: number
-  /** COMBAT, Combat setup seed: from which the Combat simulator fights this Combat again; none before it existed. */
+  readonly agentsIncapacitated: number
+  readonly enemiesDead: number
+  readonly enemiesIncapacitated: number
+  /** TCOMBAT, Tactical setup seed: from which it is fought again; none for one that the Prologue arranged. */
   readonly setupSeed: string | null
 }
 

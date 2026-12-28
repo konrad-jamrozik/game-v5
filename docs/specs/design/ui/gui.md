@@ -5,7 +5,7 @@
 | Spec ID | GUI |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | Which screens the graphical user interface has and what each is for, how all of them show progress, numbers, Agents, Enemies, and Mission sites, and why, what its settings and developer tools are for, and what the Rank GDRs mean. |
+| Owns | Which screens the graphical user interface has and what each is for, how all of them show progress, numbers, Attributes, Agents, Enemies, and Mission sites, and why, what its settings and developer tools are for, and what the Rank GDRs mean. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -28,10 +28,11 @@ Its screens follow the life of a [Session](../foundation/core-concepts.md#campai
 | Ctrl | The modifier key that a specification names Ctrl, e.g. in "Ctrl+click": the Ctrl key, and on a Mac also the Command key, so that every action held with Ctrl works with the key a Mac uses in its place. |
 | View trail | The places that the Player came through to reach the one shown, most recent last, which [the Escape key retraces](screens/campaign-screen.md#view-trail). |
 | Back control | The button of the open Detail view that [goes back to the last place of the View trail](screens/campaign-screen.md#view-trail), shown while the View trail is not empty. |
-| Enemy label | The name by which the GUI shows an [Enemy](../mechanics/domain-model.md#combat): their EnemyArchetype's name and [their number](#enemy-labels) among the Enemies of that EnemyArchetype at their [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), e.g. "initiate-2". |
+| Enemy label | The name by which the GUI shows an [Enemy](../mechanics/domain-model.md#combatants): their EnemyArchetype's name and [their number](#enemy-labels) among the Enemies of that EnemyArchetype at their [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), e.g. "initiate-2". |
 | Short Enemy label | The [short form](#enemy-labels) of an Enemy label, by the EnemyArchetype's abbreviation, e.g. "init-2", used only where a full one has no room. |
 | Mission site title | The [full name](#mission-site-titles) by which the GUI shows a Mission site wherever it reports what the Mission site's [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) brought, e.g. "Apprehend member · Red Dawn · Initiative · #3". |
-| Rank | The [standing](#ranks) by which the GUI says how skilled an [Agent](../mechanics/domain-model.md#agency-and-agents) is when rested, e.g. "Junior Agent". |
+| Standout Attribute | The [Attribute](../mechanics/attributes.md#glossary) that a person has the highest [Attribute level](../mechanics/attributes.md#glossary) in, where it lies at least one Attribute level above their [Average level](../mechanics/attributes.md#glossary). Somebody who is about as good at everything has none. |
+| Rank | The [standing](#ranks) by which the GUI says how good an [Agent](../mechanics/domain-model.md#agency-and-agents) is, however hurt or tired they are, e.g. "Junior Agent". |
 | Rank insignia | The mark of a Rank, e.g. one chevron, drawn beside the Rank's name and beside an Agent's figure in the [Combat replay](screens/combat-replay.md#figures). |
 
 # Screens
@@ -43,8 +44,8 @@ Each screen of the GUI has a specification of its own. Two are for playing the g
 
 The others are tools of the Game designer, hidden until the Game designer asks for them:
 
-- [Combat Simulator](screens/combat-simulator.md): two teams of the Game designer's choosing fight a [Combat](../mechanics/domain-model.md#combat).
-- [Combat Simulator V2](screens/combat-simulator-v2.md): a [Tactical combat](../mechanics/tactical-combat.md#combat-map) is fought on a [Combat map](../mechanics/tactical-combat.md#combat-map) in three dimensions.
+- [Combat Simulator](screens/combat-simulator.md): two teams of the Game designer's choosing fight a Combat.
+- [Combat Simulator V2](screens/combat-simulator-v2.md): a [Tactical combat](../mechanics/tactical-combat.md#combat-map) is fought on a [Combat map](../mechanics/tactical-combat.md#combat-map) in three dimensions. The Player, too, comes here, to [watch how a Mission went](screens/turn-report-view.md#watching-the-tactical-combat-of-a-mission).
 - [Shooting Simulator](screens/shooting-simulator.md): the shots of one shooter at one target are measured and tuned.
 - [Tactics Simulator](screens/tactics-simulator.md): the Game designer watches how the Tactical AI of each side fights in a small situation, and reads why.
 - [Test Suite Screen](screens/test-suite-screen.md): every fight by which the Tactical AI is judged is listed and watched again.
@@ -94,9 +95,21 @@ Every large number has a comma between each group of three digits, wherever the 
 
 # Decimal quantities shown
 
-The rules read whole numbers, so the GUI shows a [Decimal quantity](../foundation/numbers.md#glossary) as a whole number. It is rounded so that it never reads as having reached a threshold it has not reached, and the Player can trust it at a glance: [exhaustion](../mechanics/agents-spec.md#exhaustion-and-exact-exhaustion) is rounded up and everything else down, e.g. so that an Agent still on [Recovery](../mechanics/agents-spec.md#assignments) never reads as having their full health.
+The rules read whole numbers, so the GUI shows a [Decimal quantity](../foundation/numbers.md#glossary) as a whole number. It is rounded so that it never reads as having reached a threshold it has not reached, and the Player can trust it at a glance: [exhaustion](../mechanics/agents-spec.md#exhaustion-and-exact-exhaustion) is rounded up and everything else down, e.g. so that an Agent still on [Recovery](../mechanics/agents-spec.md#assignments) never reads as having all of their [Health](../mechanics/attributes.md#glossary).
 
-Decimals are shown only for what the Player watches creep toward the next whole number, because rounding would hide it, e.g. the progress an Investigation gains in one Advance turn, [Panic](../mechanics/domain-model.md#campaign-standing), what one more acquisition of a [Rate Upgrade](../mechanics/economy-and-upgrades.md#glossary) brings, and the skill, health, and exhaustion in the [Agent details](screens/agents-view.md#agent-details).
+Decimals are shown only for what the Player watches creep toward the next whole number, because rounding would hide it, e.g. [Panic](../mechanics/domain-model.md#campaign-standing), an [Attribute level](#attributes), and the exhaustion in the [Agent details](screens/agents-view.md#agent-details).
+
+# Attributes
+
+The Player asks on many screens how good somebody is, so the [Attributes](../mechanics/attributes.md#the-twelve-attributes) read the same on all of them: in one order, in the same three groups, and by the same names and short names, e.g. "SHT" for Shooting accuracy.
+
+An [Attribute level](../mechanics/attributes.md#glossary) is a word first, because "Superb" says more than a number. So where there is room the word stands large with the number small beside it, and in a [table](visual-design.md#tables) the number stands alone. The number has one decimal, rounded down, so that nobody reads as having reached a word before they have.
+
+The [colour of an Attribute level](visual-design.md#colours) tells its range. It is the same for all twelve Attributes, so that the Player finds what somebody is good at without reading a number. The [Average level](../mechanics/attributes.md#glossary) has the same colours, and a column that shows it is headed "Level".
+
+Where there is room for one mark only, e.g. on an [Agent badge](screens/agents-view.md#glossary), the GUI shows the Standout Attribute of an Agent, because what an Agent does best says what to send them for. An Agent without one has no mark, so that a mark always tells something.
+
+The [Stats](../mechanics/attributes.md#glossary) are shown only when the Player asks for them. Words are enough to play by, and kilograms and degrees are there for whoever wants to check them.
 
 # EnemyArchetype order
 
@@ -112,15 +125,15 @@ The Player meets Enemies only a few at a time, at one [Mission site](../mechanic
 
 # Ranks
 
-A Rank lets the Player pick out the veterans among the Agents without reading numbers, so it must not change as an Agent is worn down. It therefore follows from the Agent's [base skill](../mechanics/agents-spec.md#combatant-attributes) alone, which neither wounds nor [exhaustion](../mechanics/agents-spec.md#combatant-attributes) lower. An Enemy has no Rank.
+A Rank lets the Player pick out the veterans among the Agents without reading numbers, so it must not change as an Agent is worn down. It therefore follows from the Agent's [Average level](../mechanics/attributes.md#glossary) alone, which neither wounds nor [exhaustion](../mechanics/agents-spec.md#condition-of-a-combatant) lower. An Enemy has no Rank.
 
-Which base skill earns which Rank is content rather than design, so the Ranks come from the Rank [GDRs](../foundation/core-concepts.md#game-build-and-content). An Agent has the highest Rank that their base skill earns, or none when it earns no Rank.
+Which Average level earns which Rank is content rather than design, so the Ranks come from the Rank [GDRs](../foundation/core-concepts.md#game-build-and-content). An Agent has the highest Rank that their Average level earns, or none when it earns no Rank.
 
 | Property | Meaning |
 | --- | --- |
 | `name` | The Rank's name, e.g. "Junior Agent". |
 | `abbreviation` | The Rank's short name for tables, whose columns are narrow, e.g. "Jr Agent". No two Rank GDRs share one. |
-| `min_base_skill` | The least base skill that earns the Rank. No two Rank GDRs share one. |
+| `min_level` | The least Average level that earns the Rank, at least 0. No two Rank GDRs share one. |
 | `mark` | Optional. The kind of mark of which the Rank insignia is made: `chevron`, `bar`, or `star`. A Rank without it has no Rank insignia. |
 | `count` | How many of the mark the Rank insignia holds, from 1 to 3. Present exactly when `mark` is. |
 

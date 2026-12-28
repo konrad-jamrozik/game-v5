@@ -5,18 +5,17 @@ listed_under: combat
 title: Combatant
 terms: [Combatant, Combatants]
 body: >-
-  A Combatant is anyone who takes part in a Combat: each Agent of your deployed team and each Enemy at the Mission site.
-  Agents and Enemies fight by the same rules, with a few differences: only Agents spend rounds of ammo and choose whom
-  they attack, and only Agents can recover afterwards.
+  A Combatant is anyone who takes part in a Tactical combat: each Agent of your deployed team and each Enemy at the
+  Mission site. Agents and Enemies fight by the same rules, and only Agents can recover afterwards.
 formulas:
   - label: 'What they fight with'
-    text: 'Their effective skill, their health, the weapon damage of their weapon, and the armor they wear'
-  - label: 'Effective skill'
-    text: 'Falls as they lose health and tire, so a worn-down Combatant hits less often and is hit more often'
+    text: 'Their twelve Attributes, their weapon, the armor they wear, and the Explosives they carry'
+  - label: 'Wounds'
+    text: 'A Combatant who has lost Health shoots, throws, and strikes worse'
   - label: 'Armor'
-    text: 'Starts each Combat whole and absorbs the damage of hits before their health does'
-  - label: 'Leaving the Combat'
-    text: 'Killed when their health reaches 0, or Incapacitated while still alive'
+    text: 'Starts each Tactical combat whole and absorbs the damage of hits before their Health does'
+  - label: 'Leaving the Tactical combat'
+    text: 'Killed when their Health reaches 0, or Incapacitated while still alive'
   - label: 'An Enemy'
-    text: 'Belongs to their Mission site, never runs out of ammo, and never recovers'
-see_also: [mechanics_able_to_fight, mechanics_combat, mechanics_damage, mechanics_skill, mechanics_health]
+    text: 'Belongs to their Mission site, and never recovers'
+see_also: [mechanics_able_to_fight, mechanics_combat, mechanics_damage, mechanics_attributes, mechanics_health]

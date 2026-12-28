@@ -10,7 +10,7 @@
 
 # Overview
 
-The game often needs to know not only how things are but how they were, e.g. to chart money over the last 200 [Turns](engine-contract.md#player-actions-and-turns) or to report what each [Combat](../mechanics/domain-model.md#combat) did last Turn. A past value usually cannot be recomputed from the present, so the [Campaign](core-concepts.md#campaign-and-session) must keep it.
+The game often needs to know not only how things are but how they were, e.g. to chart money over the last 200 [Turns](engine-contract.md#player-actions-and-turns) or to report how each [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of the last Turn went. A past value usually cannot be recomputed from the present, so the [Campaign](core-concepts.md#campaign-and-session) must keep it.
 
 What a Turn leaves behind is written once, when Advance turn ends it, into the [History](campaign-state.md#glossary): a record of every ended Turn, reduced to bound its size, and a Turn series for each value whose past is charted. The most recent Turn is also kept in full, as the Turn report. Nothing within a Turn writes there, so undo and redo never reach it; the current Turn is shown in the same reduced form, derived from the [Timeline](engine-contract.md#persisted-data). History and Turn Report builds on [Campaign State](campaign-state.md), which places the History and the Turn report in Campaign state and keeps whatever can change during a Turn in the World state instead.
 
@@ -27,9 +27,9 @@ What a Turn leaves behind is written once, when Advance turn ends it, into the [
 
 # Historical fact preservation
 
-A past value cannot always be recovered from its current replacement. E.g., once enemy-1 has lost 3 of their 10 health, their current health of 7 does not tell that they began the fight with 10. So whatever the [Game rules](core-concepts.md#game-build-and-content) or the player will need of the past must be kept as it was, and must not be overwritten with current calculations. A past calculation kept this way is an [Authoritative value](core-concepts.md#value-classification).
+A past value cannot always be recovered from its current replacement. E.g., once enemy-1 has lost 3 of the 10 Health they had left, the 7 they have left now do not tell that they began the fight with 10. So whatever the [Game rules](core-concepts.md#game-build-and-content) or the player will need of the past must be kept as it was, and must not be overwritten with current calculations. A past calculation kept this way is an [Authoritative value](core-concepts.md#value-classification).
 
-Not everything is worth keeping, e.g. not every intermediate result of a calculation. What is kept is decided value by value, e.g. a value whose past the player wants to see in a chart has a [Turn series](#turn-series). Whatever a kept record refers to is kept as well; e.g., once enemy-1 is Retired after the [Combat](../mechanics/domain-model.md#combat) of its [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), a [Combat report](../mechanics/domain-model.md#combat) that names enemy-1 still leads to it.
+Not everything is worth keeping, e.g. not every intermediate result of a calculation. What is kept is decided value by value, e.g. a value whose past the player wants to see in a chart has a [Turn series](#turn-series). Whatever a kept record refers to is kept as well; e.g., once enemy-1 is Retired after the [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) in which they fought, a [Tactical combat report](../mechanics/missions.md#tactical-combat-report) that names enemy-1 still leads to them.
 
 # Turn series
 
@@ -55,7 +55,7 @@ It lists every [Player action](engine-contract.md#player-actions-and-turns) of t
 
 The Open History entry shows the current Turn alongside the ended ones, as it would end if Advance turn were committed now, so that the player can compare what they did so far in this Turn with earlier Turns.
 
-It is not kept but derived from the Timeline, so every Player action, undo, and redo changes it by itself; e.g., undoing the hiring of an Agent removes the hiring from the Action record and the Agent from the Turn-end part, and redoing it puts both back. It has no Turn report part, because no Advance turn has ended the Turn yet; e.g., it holds no Combat. When the player ends the Turn, it becomes the History entry of that Turn, together with the reduced form of the new Turn report.
+It is not kept but derived from the Timeline, so every Player action, undo, and redo changes it by itself; e.g., undoing the hiring of an Agent removes the hiring from the Action record and the Agent from the Turn-end part, and redoing it puts both back. It has no Turn report part, because no Advance turn has ended the Turn yet; e.g., it holds no Tactical combat report. When the player ends the Turn, it becomes the History entry of that Turn, together with the reduced form of the new Turn report.
 
 # Current world state, Turn report, and history
 
@@ -69,7 +69,7 @@ The player can look up what is true now and what happened earlier, one query for
 | The Turn report | What the most recent Advance turn did, or nothing in the first Turn. | Full |
 | The History | Every [History entry](#glossary), in Turn order, followed by the [Open History entry](#glossary). | Reduced |
 
-E.g., a Mission whose Combat has been fought is Retired, so it is found in the Retired world state, while the Combat report of its Combat is found in full in the Turn report after the Advance turn that fought it, and in reduced form in the History. After an undo, the first two show the earlier World state.
+E.g., a Mission that has been fought is Retired, so it is found in the Retired world state, while its Tactical combat report is found in full in the Turn report after the Advance turn in which it was fought, and in reduced form in the History. After an undo, the first two show the earlier World state.
 
 The following two diagrams show one example Campaign, first in the middle of Turn 8 and then after the Advance turn that ends it. The name of each query says what it returns.
 

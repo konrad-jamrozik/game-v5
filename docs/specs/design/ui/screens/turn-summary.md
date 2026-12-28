@@ -27,7 +27,7 @@ The same dialog carries the Special events, with which the game tells its story.
 
 # Summary events
 
-Each [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) created or Expired, each [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) fought, each [Investigation](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) completed or interrupted, and each [Lead](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) discovered is one Summary event. The Mission sites come first, as they do in the [Turn Report View](turn-report-view.md#sections). Each Summary event tells enough that the Player needs the full [Turn report](../../foundation/campaign-state.md#glossary) only for the rest.
+Each [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) created or Expired, each [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) fought, each [Investigation](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) completed or interrupted, and each [Lead](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) discovered is one Summary event. The Mission sites come first, as they do in the [Turn Report View](turn-report-view.md#sections). Each Summary event tells enough that the Player needs the full [Turn report](../../foundation/campaign-state.md#glossary) only for the rest, e.g. that of a Mission also tells which of its Agents have reached a new [Attribute level](../../mechanics/attributes.md#glossary).
 
 An Expired Mission site alone does not bring up the Turn summary, because the [Situation panel](situation-panel.md#groups) already shows it. When the Turn summary is shown for another reason, it shows the Expired Mission sites as well.
 
@@ -35,7 +35,7 @@ The Player who goes on is led through every Summary event and then to the full T
 
 # Links
 
-A Summary event leads to where the Player acts on it. The Player who reads of a new [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) can deploy to it at once, in the [Missions View](missions-view.md). The Player who reads the outcome of a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) can watch how it came about, in its [Combat replay](combat-replay.md#glossary), which is offered where it cannot be overlooked. And when an [Investigation](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) unlocks [Contracting](../../mechanics/agents-spec.md#assignments), the Player learns that this new work is started in the [Agents View](agents-view.md). The [View trail](../gui.md#glossary) leads back from each of them to the Summary event.
+A Summary event leads to where the Player acts on it. The Player who reads of a new [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) can deploy to it at once, in the [Missions View](missions-view.md). The Player who reads the outcome of a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) can [watch how it came about](turn-report-view.md#watching-the-tactical-combat-of-a-mission), which is offered where it cannot be overlooked. And when an [Investigation](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) unlocks [Contracting](../../mechanics/agents-spec.md#assignments), the Player learns that this new work is started in the [Agents View](agents-view.md). The [View trail](../gui.md#glossary) leads back from each of them to the Summary event.
 
 # Showing and dismissing
 
@@ -62,7 +62,7 @@ The Turn Summary as the game draws it:
 
 ![Turn summary Screenshot](../../../../images/screens/turn-summary.png)
 
-_Captured on 2026-12-12 04:11 UTC._
+_Captured on 2026-12-28 02:17 UTC._
 
 # TODOs
 

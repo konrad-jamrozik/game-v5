@@ -9,7 +9,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parentPort, workerData } from 'node:worker_threads'
-import type { CampaignResult, CombatRecord, LabTask, TurnRow } from './protocol.ts'
+import type { CampaignResult, FightRecord, LabTask, TurnRow } from './protocol.ts'
 
 // The engine's types live in the Implementation repo, which this file does not import types from.
 type Any = any
@@ -37,7 +37,9 @@ const booted = (async () => {
 /** The AmmoType IDs, so that a buyItems of only rounds counts as `ammo`. */
 const ammoIds = new Set<string>()
 
-/** The AI with its Player actions counted, by name and argument, for the Turn being played. */
+/** Ticks in a Time Unit, in which a Tactical combat report counts its time. */
+const TICKS_PER_TIME_UNIT = 10
+
 /** The AI with its Player actions counted, by name and argument, and the money of each spending one recorded. */
 function counted(ai: Any, counts: Map<string, number>, spent: Record<string, number>): Any {
   return {
@@ -106,7 +108,7 @@ async function play(task: LabTask): Promise<CampaignResult> {
     maxActionsPerTurn: 0,
   }
   const streaks = { contractingIdle: 0, strikeShort: 0, negativeNet: 0 }
-  const fought: Omit<CombatRecord, 'kind' | 'archetype'>[] = []
+  const fought: Omit<FightRecord, 'kind' | 'archetype'>[] = []
   const seen = new Map<
     string,
     {
@@ -133,25 +135,27 @@ async function play(task: LabTask): Promise<CampaignResult> {
       error = `Turn ${live.turn}: Autopilot disengaged with ${result.reason}${result.detail ? `: ${result.detail}` : ''}`
       break
     }
-    // Every Combat the Advance turn fought, from its Turn report.
+    // The Tactical combat of every Mission the Advance turn fought, from its Turn report.
     const turnReport = ok<Any>(player.queries.getTurnReport())
-    for (const combat of (turnReport?.combatReports ?? []) as Any[]) {
-      const start = (combat.ratings as Any[])[0] ?? { agents: 0, enemies: 0 }
+    for (const fight of (turnReport?.tacticalCombats ?? []) as Any[]) {
+      const count = (side: 'agent' | 'enemy', condition: string | null) =>
+        (fight.combatants as Any[]).filter(
+          (one) => one.side === side && (condition === null || one.final.condition === condition),
+        ).length
       fought.push({
         turn: live.turn,
-        mission: combat.mission,
-        agentsRating: start.agents,
-        enemiesRating: start.enemies,
-        agents: (combat.agents as Any[]).length,
-        enemies: (combat.enemies as Any[]).length,
-        outcome: combat.outcome,
-        rounds: combat.rounds,
-        agentsDead: (combat.participants as Any[]).filter((p) => p.side === 'agent' && p.final?.condition === 'dead')
-          .length,
-        outOfAmmoAttacks: (combat.log as Any[]).filter(
-          (attack) => attack.outOfAmmo !== null && attack.outOfAmmo !== undefined,
-        ).length,
-        setupSeed: combat.setupSeed ?? null,
+        mission: fight.mission,
+        agentsRating: fight.ratingsStart.agents,
+        enemiesRating: fight.ratingsStart.enemies,
+        agents: count('agent', null),
+        enemies: count('enemy', null),
+        outcome: fight.outcome,
+        time: fight.time / TICKS_PER_TIME_UNIT,
+        agentsDead: count('agent', 'dead'),
+        agentsIncapacitated: count('agent', 'incapacitated'),
+        enemiesDead: count('enemy', 'dead'),
+        enemiesIncapacitated: count('enemy', 'incapacitated'),
+        setupSeed: fight.setupSeed,
       })
     }
     // The Turn just played, as the AI left it is gone; the next Turn's start is read instead, with the actions it made.
@@ -186,8 +190,8 @@ async function play(task: LabTask): Promise<CampaignResult> {
       const free = agency.transportCap - agency.deployedAgents
       const team = agents
         .filter((a) => a.deployable)
-        .sort((x, y) => y.effectiveSkill - x.effectiveSkill)
-        .slice(0, Math.max(0, free))
+        .sort((x, y) => (y.combatRating ?? 0) - (x.combatRating ?? 0))
+        .slice(0, Math.max(0, Math.min(free, site.teamLimit)))
         .map((a) => a.id)
       const ready = team.length === 0 ? 0 : ok<Any>(player.queries.previewDeployment(null, team)).teamCombatRating
       seen.set(site.id, {
@@ -218,17 +222,17 @@ async function play(task: LabTask): Promise<CampaignResult> {
       strike: plan.strike.length,
       strikeRating: plan.strikeRating,
       goal: plan.goal?.combatRating ?? 0,
-      meanSkill: agents.length === 0 ? 0 : agents.reduce((s, a) => s + a.skillHundredths, 0) / agents.length / 100,
+      averageLevel: agents.length === 0 ? 0 : agents.reduce((s, a) => s + a.averageLevel, 0) / agents.length / 100,
       killed: (retired.agents as Any[]).filter((a) => a.agentStatus === 'Killed').length,
       actions,
       strikeWeapon:
         plan.strike.length === 0
           ? 0
-          : (plan.strike as Any[]).reduce((s, a) => s + a.baseWeaponDamage, 0) / plan.strike.length,
+          : (plan.strike as Any[]).reduce((s, a) => s + a.weaponDamage, 0) / plan.strike.length,
       strikeArmor:
         plan.strike.length === 0
           ? 0
-          : (plan.strike as Any[]).reduce((s, a) => s + a.effectiveArmor, 0) / plan.strike.length,
+          : (plan.strike as Any[]).reduce((s, a) => s + a.armorPoints, 0) / plan.strike.length,
       transportCap: agency.transportCap,
       deployed: agency.deployedAgents,
       deployable: agents.filter((a) => a.deployable).length,
@@ -293,10 +297,11 @@ async function play(task: LabTask): Promise<CampaignResult> {
     leadsDiscovered: (retired.leads as Any[]).length,
     upgrades: Object.fromEntries((live.agency.upgrades as Any[]).map((u) => [u.id, u.acquisitions])),
     spent,
-    combats: fought.map((combat) => {
-      const mission = (retired.missions as Any[]).find((m) => m.id === combat.mission)
+    combatMarginPct: thresholds.combatMarginPct,
+    fights: fought.map((fight) => {
+      const mission = (retired.missions as Any[]).find((m) => m.id === fight.mission)
       const site = mission === undefined ? undefined : siteOf.get(mission.missionSite)
-      return { ...combat, kind: site?.kind ?? '?', archetype: site?.archetype ?? '?' }
+      return { ...fight, kind: site?.kind ?? '?', archetype: site?.archetype ?? '?' }
     }),
     responses: [...seen.entries()].map(([id, value]) => {
       const site = siteOf.get(id)

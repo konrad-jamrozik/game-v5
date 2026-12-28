@@ -1,0 +1,21 @@
+id: attribute_reflexes
+type: CompendiumArticle
+category: mechanics
+title: Reflexes
+listed_under: AgentArchetype
+section: Attributes
+attribute: reflexes
+terms: [Reflexes, Reaction time, Handling time]
+body: >-
+  How soon somebody answers what happens, and how fast they swing round, raise their weapon, and aim it. Whoever is
+  quicker shoots first.
+formulas:
+  - label: 'Reaction time'
+    text: 'How long it takes them to answer what they see or hear'
+  - label: 'Handling time'
+    text: 'How long it takes them to swing round, to raise their weapon, and to aim it; longer with a heavy one'
+  - label: 'From Attribute level {tactical_combat_parameters.exact_level} on'
+    text: 'Both are {tactical_combat_parameters.exact_level} ÷ their Attribute level of what they are at Attribute level {tactical_combat_parameters.exact_level}'
+  - label: 'Below it'
+    text: 'Both are longer by {tactical_combat_parameters.low_level_penalty} × what they are at Attribute level {tactical_combat_parameters.exact_level} for each Attribute level they lack'
+see_also: [mechanics_combat, attribute_perception]

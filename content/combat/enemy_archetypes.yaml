@@ -2,79 +2,109 @@ id: initiate
 type: EnemyArchetype
 name: Initiate
 abbreviation: init
-base_skill: 40
-base_health: 20
+description: A believer with a pistol, who has learned little else than to believe.
+level: 2 # in each of the twelve Attributes, as every Enemy has one level for all of them
 weapon: basic_pistol
 armor: basic_clothing
+base_skill: 40 # base_skill and base_health are read by the Combat simulator alone
+base_health: 20
 ---
 id: operative
 type: EnemyArchetype
 name: Operative
 abbreviation: oper
+description: Has done this before, and brings a Submachine gun and a Stun grenade.
+level: 3
+weapon: submachine_gun
+armor: basic_clothing
+explosives: { stun_grenade: 1 }
 base_skill: 60
 base_health: 25
-weapon: combat_pistol
-armor: basic_clothing
 ---
 id: handler
 type: EnemyArchetype
 name: Handler
 abbreviation: hndl
-base_skill: 80
-base_health: 25
+description: Tells the others what to do, and knows how to use a pistol.
+level: 4
 weapon: combat_pistol
 armor: padded_jacket
+explosives: { stun_grenade: 1 }
+base_skill: 80
+base_health: 25
 ---
 id: soldier
 type: EnemyArchetype
 name: Soldier
 abbreviation: sold
+description: A trained soldier.
+level: 5
+weapon: rifle
+armor: padded_jacket
+explosives: { frag_grenade: 1 }
 base_skill: 120
 base_health: 30
-weapon: rifle
-armor: ballistic_vest
 ---
 id: lieutenant
 type: EnemyArchetype
 name: Lieutenant
 abbreviation: ltnt
-base_skill: 140
-base_health: 30
+description: Leads soldiers, and is better than any of them.
+level: 6
 weapon: augmented_rifle
 armor: reinforced_ballistic_vest
+explosives: { frag_grenade: 1 }
+base_skill: 140
+base_health: 30
 ---
 id: elite
 type: EnemyArchetype
 name: Elite
 abbreviation: elit
+description: One of the best there are, in Tactical armor.
+level: 8
+terror: 6 # the points of Morale damage that the first sight of one does
+weapon: augmented_rifle
+armor: tactical_armor
+explosives: { frag_grenade: 2, stun_grenade: 1 }
 base_skill: 250
 base_health: 40
-weapon: machine_gun
-armor: tactical_armor
 ---
 id: commander
 type: EnemyArchetype
 name: Commander
 abbreviation: cmdr
-base_skill: 300
-base_health: 40
+description: Leads elites, with a Laser pistol in hand.
+level: 9
+terror: 8
 weapon: laser_pistol
 armor: battle_suit
+explosives: { stun_grenade: 1 }
+base_skill: 300
+base_health: 40
 ---
 id: high_commander
 type: EnemyArchetype
 name: High commander
 abbreviation: hcmd
-base_skill: 500
-base_health: 50
+description: A Commander who has outlived every other.
+level: 10
+terror: 12
 weapon: laser_rifle
 armor: reinforced_battle_suit
+explosives: { frag_grenade: 2 }
+base_skill: 500
+base_health: 50
 ---
 id: cult_leader
 type: EnemyArchetype
 name: Cult leader
 abbreviation: cldr
-base_skill: 800
-base_health: 80
+description: Thinks that nothing can happen to them, and the sight of them shakes everybody else.
+level: 11
+terror: 25
 weapon: augmented_laser_rifle
 armor: augmented_battle_suit
+explosives: { incendiary_grenade: 2 }
+base_skill: 800
+base_health: 80

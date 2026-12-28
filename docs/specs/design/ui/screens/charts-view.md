@@ -27,8 +27,8 @@ The resources the [Agency](../../mechanics/domain-model.md#agency-and-agents) ru
 | Agent activity | What the Agents were doing. |
 | Money flow | Where the money came from and where it went. Its net flow also counts money that none of its incomes and expenses explains, e.g. money added by a cheat. |
 | Assets | How much money the Agency had, and how close it came to each of its caps. The [Contracting cap](../../mechanics/economy-and-upgrades.md#glossary) is left out until the Player has unlocked [Contracting](../../mechanics/agents-spec.md#assignments). |
-| Agents by [base skill](../../mechanics/agents-spec.md#combatant-attributes) | How skilled the Agents were, how many of them were worn down, and how many were [Killed](../../mechanics/agents-spec.md#agent-statuses), so that a fall in their number shows its losses. Agents are counted by [Rank](../gui.md#glossary), so that the Player reads the chart in the words of the [Agents View](agents-view.md). |
-| [Combat](../../mechanics/domain-model.md#combat) strength | Whether the Agency kept up with its opponents: the [Combat rating](../../mechanics/combat.md#combatant-condition-in-a-combat) of its Agents against that of the [Mission sites](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) that appeared last. |
+| Agents by [Rank](../gui.md#glossary) | How good the Agents were, how many of them were worn down, and how many were [Killed](../../mechanics/agents-spec.md#agent-statuses), so that a fall in their number shows its losses. The Rank stands for how good an [Agent](../../mechanics/domain-model.md#agency-and-agents) is here, so that the Player reads the chart in the words of the [Agents View](agents-view.md). |
+| [Combat ratings](../../mechanics/combat.md#condition-and-strength-in-a-fight) | Whether the Agency kept up with its opponents: the Combat rating of its Agents against that of the [Mission sites](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) that appeared last. |
 
 # Faction charts
 
@@ -40,4 +40,4 @@ The Charts View as the game draws it:
 
 ![Charts View Screenshot](../../../../images/screens/charts-view.png)
 
-_Captured on 2026-12-12 04:11 UTC._
+_Captured on 2026-12-28 02:17 UTC._

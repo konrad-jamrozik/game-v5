@@ -6,18 +6,18 @@ listed_under: AgentArchetype
 section: Assignments
 terms: [Training, Training cap]
 body: >-
-  Training raises an Agent's skill a little every turn. It happens at base, so an Agent on Training can be deployed to
-  a Mission site at once. Only as many Agents can train at one time as the Training cap allows, and a tired Agent may
-  learn nothing in a turn.
+  Training raises all of an Agent's Attributes a little every turn. It happens at base, so an Agent on Training can be
+  deployed to a Mission site at once. Only as many Agents can train at one time as the Training cap allows, and a tired
+  Agent may learn nothing in a turn.
 formulas:
-  - label: 'Skill gained each turn'
-    text: '+{agent_parameters.training_skill_gain_per_turn}, plus Upgrades'
-  - label: 'Chance to gain it'
-    text: 'Certain up to {agent_parameters.exhaustion_free_points} exhaustion; above it, {agent_parameters.skill_penalty_pct_per_exhaustion}% less likely for each further point'
+  - label: 'Gained each turn'
+    text: '+{agent_parameters.training_points_per_turn} Attribute points to each Attribute, plus Upgrades'
+  - label: 'Chance to gain them'
+    text: 'Certain up to {agent_parameters.exhaustion_free_points} exhaustion; above it, {agent_parameters.exhaustion_penalty_pct}% less likely for each further point'
   - label: 'Exhaustion'
     text: '+{agent_parameters.exhaustion_per_training_turn} each turn'
   - label: 'Training cap'
     text: '{economy.base_training_cap} Agents, plus Upgrades'
   - label: 'Moving between Standby and Training'
     text: 'At once, without transit'
-see_also: [mechanics_skill_gain, mechanics_exhaustion, training_cap_article, training_skill_gain_article]
+see_also: [mechanics_growth, mechanics_exhaustion, training_cap_article, training_gain_article]

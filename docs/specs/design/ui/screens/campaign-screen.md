@@ -5,7 +5,7 @@
 | Spec ID | CSCR |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | What the Campaign screen of the graphical user interface is for, how the Player moves from one Detail view to another and back, and why its globe, its status bar, and its Autopilot controls tell what they do. |
+| Owns | What the Campaign screen of the graphical user interface is for, how the Player moves from one Detail view to another and back, and why its globe, its status bar, its Autopilot controls, and the wait for the Missions of a Turn show what they do. |
 | Conventions | [Specification Conventions](../../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -37,7 +37,9 @@ The Player reaches every [Detail view](../gui.md#glossary) in one press, so the 
 
 The Player who reads a wide chart or a long table wants the whole width of the screen, so the [Side panel](../gui.md#glossary) can be put away. It stays away until the Player brings it back, whatever [Campaign](../../foundation/core-concepts.md#campaign-and-session) is loaded.
 
-The [Compendium View](compendium-view.md) and the [Storage View](storage-view.md) go further and cover the status bar too. The Player reading a reference, or weighing a trade across a wide table, needs neither the values of the [Agency](../../mechanics/domain-model.md#agency-and-agents), nor the [Situation panel](situation-panel.md#glossary), nor the navigation. The keys that would end the [Turn](../../foundation/engine-contract.md#player-actions-and-turns), undo, or redo do nothing meanwhile, so that the Campaign never changes behind a screen that hides its values.
+The [Agents View](agents-view.md), the [Compendium View](compendium-view.md), and the [Storage View](storage-view.md) go further and cover the status bar too. The Player comparing Agents, reading a reference, or weighing a trade across a wide table needs neither the values of the [Agency](../../mechanics/domain-model.md#agency-and-agents), nor the [Situation panel](situation-panel.md#glossary), nor the navigation. The key that would end the [Turn](../../foundation/engine-contract.md#player-actions-and-turns) does nothing meanwhile, so that no Turn ends behind a screen that hides how the Campaign stands.
+
+The keys for undo and redo do nothing in the Compendium View and the Storage View either, because both hide the values that an undo or a redo would change. The Agents View shows these values in its own [title row](agents-view.md#title-row), so undo and redo work there.
 
 # View trail
 
@@ -70,21 +72,25 @@ The control that stops Autopilot cannot be hidden while Autopilot plays, because
 
 The Player undoes and redoes with one pair of buttons, within the current [Turn](../../foundation/engine-contract.md#player-actions-and-turns) and across Turns alike, so that they never manage [Campaign saves](../../foundation/engine-contract.md#persisted-data) to go back or forward. Each button names what it takes back or brings back: a single [Player action](../../foundation/engine-contract.md#player-actions-and-turns), a whole Turn, or what [Autopilot](../../foundation/engine-contract.md#autopilot) did. The Player who wants the last Turn back can skip the Player actions made since.
 
+# Waiting for the Missions
+
+The fights of the [Missions](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of a [Turn](../../foundation/engine-contract.md#player-actions-and-turns) take a while to [work out](../../mechanics/missions.md#mission-resolution). The Player who has ended the Turn therefore sees how far each is, e.g. how many of its [Enemies](../../mechanics/domain-model.md#combatants) are out of the fight, and so knows that the game is at work and how much is left to do. The screen takes no order meanwhile, because the Turn is ending.
+
 # Screenshots
 
 The Campaign Screen as the game draws it:
 
 ![Campaign Screenshot](../../../../images/screens/campaign-screen.png)
 
-_Captured on 2026-12-12 04:11 UTC._
+_Captured on 2026-12-28 02:17 UTC._
 
-![Campaign Screenshot with the Agents Detail view open](../../../../images/screens/campaign-screen-view.png)
+![Campaign Screenshot with the Missions View open](../../../../images/screens/campaign-screen-view.png)
 
-_Captured on 2026-12-12 04:11 UTC._
+_Captured on 2026-12-28 02:17 UTC._
 
 ![Settings Screenshot](../../../../images/screens/settings-panel.png)
 
-_Captured on 2026-12-12 04:11 UTC._
+_Captured on 2026-12-28 02:17 UTC._
 
 ![Side panel footer Screenshot with the Autopilot controls expanded](../../../../images/screens/autopilot-footer.png)
 

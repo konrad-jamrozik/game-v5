@@ -4,6 +4,8 @@ kind: initiative
 name: Apprehend member
 first_win_phrase: first apprehension
 expires_in_turns: 3
+combat_map: motel
+team_limit: 12 # the most Agents a Mission there can have
 enemies:
   initiate: 2
   operative: 1
@@ -16,6 +18,8 @@ kind: initiative
 name: Raid safehouse
 first_win_phrase: first successful safehouse raid
 expires_in_turns: 3
+combat_map: suburban_house
+team_limit: 16
 enemies:
   initiate: 4
   operative: 4
@@ -31,6 +35,8 @@ kind: initiative
 name: Raid outpost
 first_win_phrase: first successful outpost raid
 expires_in_turns: 3
+combat_map: forest_outpost
+team_limit: 24
 enemies:
   initiate: 4
   operative: 8
@@ -48,6 +54,8 @@ kind: initiative
 name: Raid logistics hub
 first_win_phrase: first successful logistics hub raid
 expires_in_turns: 3
+combat_map: logistics_hub
+team_limit: 40
 enemies:
   initiate: 6
   operative: 10
@@ -67,6 +75,8 @@ kind: initiative
 name: Raid regional stronghold
 first_win_phrase: first successful regional stronghold raid
 expires_in_turns: 3
+combat_map: stone_fort
+team_limit: 40
 enemies:
   soldier: 24
   elite: 6
@@ -84,6 +94,8 @@ kind: initiative
 name: Raid HQ
 first_win_phrase: first successful HQ raid
 expires_in_turns: 3
+combat_map: temple
+team_limit: 60
 enemies:
   soldier: 32
   elite: 12
@@ -102,6 +114,8 @@ kind: response
 name: Foil recruitment push
 operation_level: 1
 expires_in_turns: 1
+combat_map: community_hall
+team_limit: 12
 enemies:
   initiate: 4
   operative: 1
@@ -112,6 +126,8 @@ kind: response
 name: Foil supply theft
 operation_level: 1
 expires_in_turns: 1
+combat_map: medical_depot
+team_limit: 16
 enemies:
   initiate: 4
   operative: 3
@@ -122,6 +138,8 @@ kind: response
 name: Foil business extortion
 operation_level: 1
 expires_in_turns: 1
+combat_map: restaurant_street
+team_limit: 16
 enemies:
   initiate: 6
   operative: 2
@@ -133,6 +151,8 @@ kind: response
 name: Foil sabotage
 operation_level: 2
 expires_in_turns: 1
+combat_map: substation
+team_limit: 16
 enemies:
   initiate: 2
   operative: 2
@@ -145,6 +165,8 @@ kind: response
 name: Foil VIP assassination
 operation_level: 2
 expires_in_turns: 1
+combat_map: country_hotel
+team_limit: 16
 enemies:
   soldier: 2
   handler: 4
@@ -156,6 +178,8 @@ kind: response
 name: Defend against office raid
 operation_level: 2
 expires_in_turns: 1
+combat_map: agency_office
+team_limit: 24
 enemies:
   initiate: 3
   operative: 3
@@ -169,6 +193,8 @@ kind: response
 name: Foil financial heist
 operation_level: 3
 expires_in_turns: 1
+combat_map: bank_square
+team_limit: 40
 enemies:
   initiate: 12
   operative: 10
@@ -182,6 +208,8 @@ kind: response
 name: Intercept arms deal
 operation_level: 3
 expires_in_turns: 1
+combat_map: desert_airstrip
+team_limit: 40
 enemies:
   initiate: 4
   operative: 8
@@ -195,6 +223,8 @@ kind: response
 name: Foil infrastructure attack
 operation_level: 3
 expires_in_turns: 1
+combat_map: waterworks
+team_limit: 40
 enemies:
   initiate: 8
   operative: 8
@@ -210,6 +240,8 @@ kind: response
 name: Foil prison break
 operation_level: 4
 expires_in_turns: 1
+combat_map: prison
+team_limit: 60
 enemies:
   initiate: 24
   operative: 8
@@ -225,6 +257,8 @@ kind: response
 name: Foil nuclear plant bombing
 operation_level: 4
 expires_in_turns: 1
+combat_map: nuclear_plant
+team_limit: 60
 enemies:
   operative: 16
   soldier: 16
@@ -239,6 +273,8 @@ kind: response
 name: Counter civilian terror
 operation_level: 4
 expires_in_turns: 1
+combat_map: city_centre
+team_limit: 80
 enemies:
   initiate: 30
   operative: 24
@@ -254,6 +290,8 @@ kind: response
 name: Foil bioweapon release
 operation_level: 5
 expires_in_turns: 3
+combat_map: research_campus
+team_limit: 80
 enemies:
   operative: 30
   soldier: 24
@@ -269,6 +307,8 @@ kind: response
 name: Foil warhead launch
 operation_level: 5
 expires_in_turns: 3
+combat_map: missile_base
+team_limit: 60
 enemies:
   soldier: 24
   elite: 16
@@ -282,6 +322,8 @@ kind: response
 name: Defend against HQ assault
 operation_level: 5
 expires_in_turns: 3
+combat_map: agency_headquarters
+team_limit: 80
 enemies:
   initiate: 30
   operative: 20

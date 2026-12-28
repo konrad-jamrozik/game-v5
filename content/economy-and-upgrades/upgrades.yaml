@@ -19,13 +19,13 @@ price: 1000
 effect: training_cap
 increment: 10
 ---
-id: training_skill_gain
+id: training_gain
 type: Upgrade
-name: Training skill gain
+name: Training gain
 price: 1000
-effect: training_skill_gain
-increment: 0.5
-max_acquisitions: 18
+effect: training_gain
+increment: 2 # Attribute points, to each of the twelve Attributes
+max_acquisitions: 20
 ---
 id: exhaustion_recovery
 type: Upgrade

@@ -2,8 +2,8 @@ id: economy
 type: EconomyParameters
 hire_cost: 50
 upkeep_per_agent: 10 # per turn, every Serving Agent
-contracting_income_per_agent: 30 # per turn, each Agent on Contracting
-contracting_skill_scale: 200 # effective skill above 100 that adds one more contracting_income_per_agent
+contracting_income_per_agent: 30 # per turn, each Agent on Contracting who is no better than a Recruit
+contracting_income_per_level: 15 # and this much more for each level of their Average level above that of a Recruit
 base_agent_cap: 20
 base_transport_cap: 8
 base_training_cap: 10

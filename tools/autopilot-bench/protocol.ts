@@ -15,7 +15,7 @@ export interface UpgradeInfo {
 
 /** The game data the Implementation's `agencyCharts` reads beside the History: the Ranks and the AgentParameters. */
 export interface ChartDataInfo {
-  readonly ranks: readonly { readonly name: string; readonly minBaseSkill: number }[]
+  readonly ranks: readonly { readonly name: string; readonly minLevel: number }[]
   readonly agentParameters: Readonly<Record<string, number>>
 }
 
@@ -38,7 +38,7 @@ export type FromWorker =
     }
   | { readonly type: 'failed'; readonly id: string | null; readonly message: string }
 
-/** One Mission fought, read from the Turn report of the Advance turn that fought its Combat. */
+/** One Mission fought, read from the Turn report of the Advance turn that fought it. */
 export interface MissionRecord {
   readonly mission: string
   /** The Turn that Advance turn ended. */
@@ -50,11 +50,11 @@ export interface MissionRecord {
   readonly outcome: string | null
   /** The Agents of the team sent. */
   readonly agents: number
-  /** The Combat rating of each side at Combat start. */
+  /** The Combat rating of each side at the start of the Tactical combat. */
   readonly agentsRating: number | null
   readonly enemiesRating: number | null
   readonly killed: number
-  /** Agents of the team whose final condition in the Combat is Incapacitated. */
+  /** Agents of the team who were Incapacitated at the end of the Tactical combat. */
   readonly incapacitated: number
 }
 
@@ -87,7 +87,7 @@ export interface CampaignStats {
    */
   readonly series: readonly TurnPoint[]
   readonly current: CurrentPoint
-  /** Every Mission site, live and Retired, as the Combat strength chart reads it. */
+  /** Every Mission site, live and Retired, as the Combat ratings chart reads it. */
   readonly sites: readonly {
     readonly id: string
     readonly turnCreated: number
@@ -108,8 +108,8 @@ export interface CampaignStats {
   readonly assignments: Record<string, number>
   /** The Basic Autopilot AI's Rested deployable Agents by the kind of their Current assignment, Standby or Training. */
   readonly restedDeployable: Record<string, number>
-  /** The mean base skill of the Serving Agents. */
-  readonly meanSkill: number
+  /** The mean Average level of the Serving Agents, e.g. 5.2. */
+  readonly averageLevel: number
   /** Acquisitions by Upgrade ID. */
   readonly upgrades: Record<string, number>
   /**
@@ -119,7 +119,7 @@ export interface CampaignStats {
   readonly ratingReady: number
   /** How many Agents that is. */
   readonly ready: number
-  /** The Combat rating of every Serving Agent together at full health and exhaustion 0. */
+  /** The Combat rating of every Serving Agent together with no Health lost and exhaustion 0. */
   readonly ratingFresh: number
   readonly missions: { Response: MissionCounts; Initiative: MissionCounts }
   /** The last four Missions fought, the latest first. */

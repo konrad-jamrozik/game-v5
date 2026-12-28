@@ -20,7 +20,7 @@ Under all of them, exhaustion builds up slowly over the whole fight, and makes E
 
 ## The body
 
-What a [Combatant](domain-model.md#combat) carries, what they have left to spend, and what knocks them out.
+What a [Combatant](domain-model.md#combatants) carries, what they have left to spend, and what knocks them out.
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
@@ -56,11 +56,11 @@ Nobody sprints all the time. A [Sprint step](tactical-combat.md#position-and-sig
 
 A Combatant with too little Energy left for another Sprint step is [Winded](tactical-combat.md#state-of-a-combatant), until they have regained a good part of what they can have. That takes everybody about as long.
 
-Energy, the [exhaustion](agents-spec.md#combatant-attributes) of a fight, Composure damage, Morale damage, and Stun are each a [Decimal quantity](../foundation/numbers.md#glossary), since all of them change little by little.
+Energy, the [exhaustion](agents-spec.md#condition-of-a-combatant) of a fight, Composure damage, Morale damage, and Stun are each a [Decimal quantity](../foundation/numbers.md#glossary), since all of them change little by little.
 
 # Exhaustion of a fight
 
-What a fight takes out of a Combatant does not come back before it ends. Their [exhaustion](agents-spec.md#combatant-attributes) rises slowly as time passes, and faster with all the Energy they spend. A little of it costs nothing. More of it lowers the Energy recovery of the Combatant and does Morale damage that lasts as long as the exhaustion, and through these alone it makes a tired Combatant fight worse: no shot and no Blow is the worse for it directly. One who has too much of it drops, i.e. they are [Incapacitated](combat.md#combatant-condition-in-a-combat) until the fight ends.
+What a fight takes out of a Combatant does not come back before it ends, and an [Agent](domain-model.md#agency-and-agents) takes it home with them. Their [exhaustion](agents-spec.md#condition-of-a-combatant) rises slowly as time passes, and faster with all the Energy they spend. A little of it costs nothing. More of it lowers the Energy recovery of the Combatant and does Morale damage that lasts as long as the exhaustion, and through these alone it makes a tired Combatant fight worse: no shot and no Blow is the worse for it directly. One who has too much of it drops, i.e. they are [Incapacitated](combat.md#condition-and-strength-in-a-fight) until the fight ends.
 
 # Composure damage
 
@@ -72,7 +72,7 @@ In a Turn-based Tactical combat nobody would feel how Composure damage fades, si
 
 # Morale damage
 
-Morale damage answers to what happens and to nothing else: it neither grows nor fades by itself as time passes. A Combatant starts a fight without any but what their exhaustion does. Then these events change it, the first three only for a Combatant who is there to see them, where a Combatant falls when they are no longer [Able to fight](combat.md#combatant-condition-in-a-combat):
+Morale damage answers to what happens and to nothing else: it neither grows nor fades by itself as time passes. A Combatant starts a fight without any but what their exhaustion does. Then these events change it, the first three only for a Combatant who is there to see them, where a Combatant falls when they are no longer [Able to fight](combat.md#condition-and-strength-in-a-fight):
 
 | Event | Morale damage |
 | --- | --- |
@@ -102,7 +102,7 @@ How hard a fight is on those who fight it is content, so that it is tuned withou
 | Property | Meaning |
 | --- | --- |
 | `carrying_capacity` | What each [Attribute level](attributes.md#glossary) of Strength adds to the Carrying capacity, in kilograms. |
-| `armor_weight` | The weight, in kilograms, of each point of [effective armor](agents-spec.md#combatant-attributes). |
+| `armor_weight` | The weight, in kilograms, of each point of [effective armor](combat.md#skill-damage-and-armor). |
 | `least_pace` | The share of their pace that a Combatant keeps however great their Load is, from 0 to 1. |
 | `energy_capacity` | What each Attribute level of Endurance adds to the Energy capacity. |
 | `energy_recovery` | What each Attribute level of Endurance adds to the Energy recovery. |
@@ -144,5 +144,4 @@ How hard a fight is on those who fight it is content, so that it is tuned withou
 # TODOs
 
 - TODO (later): Morale damage that an objective reached and the arrival of others of the side take off.
-- TODO (later): What exhaustion a [Tactical combat](tactical-combat.md#combat-map) leaves an [Agent](domain-model.md#agency-and-agents) of a [Campaign](../foundation/core-concepts.md#campaign-and-session) with.
-- TODO (later): What becomes of an Unconscious [Enemy](domain-model.md#combat) whom the Agents leave with.
+- TODO (later): What becomes of an Unconscious [Enemy](domain-model.md#combatants) whom the Agents leave with.

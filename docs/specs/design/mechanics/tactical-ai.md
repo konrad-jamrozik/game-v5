@@ -20,7 +20,7 @@ The Tactical AI chooses only among what [Tactical Combat](tactical-combat.md) le
 
 ## Deciding
 
-Who decides for a [Combatant](domain-model.md#combat), and what steers the decision.
+Who decides for a [Combatant](domain-model.md#combatants), and what steers the decision.
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ What makes the Combatants of one side fight together.
 | --- | --- | --- |
 | Tactician | What settles, for one side of a Tactical combat, how its Combatants fight together: the Plan kind of each Fire team, where to search, and how many [Explosives](tactical-combat.md#blasts) the Tactical AI may send. | Commander, naming the Tactician; squad leader |
 | Fire team | One of the small groups into which a Tactician divides the Combatants of its side. | Element; squad, naming a Fire team |
-| Team leader | The Combatant who leads a Fire team, i.e. the first one of it, in the order of its side, who is [Able to fight](combat.md#combatant-condition-in-a-combat). They settle the Jobs of the Fire team. | Team lead; point, naming a Team leader |
+| Team leader | The Combatant who leads a Fire team, i.e. the first one of it, in the order of its side, who is [Able to fight](combat.md#condition-and-strength-in-a-fight). They settle the Jobs of the Fire team. | Team lead; point, naming a Team leader |
 | Explosive token | One of the few that a side holds, each of which lets the Tactical AI give one Tactical order that sends an Explosive; one that is spent comes back a while later. | Explosive charge, naming an Explosive token |
 | Search Tile | The Tile toward which a side searches while it knows of no opponent: one that the side has not yet had in sight, near where an opponent was last known, or may have come from. | Waypoint; patrol point |
 
@@ -82,7 +82,7 @@ How the harm that Combatants could do each other is counted.
 
 # Combatants the Tactical AI decides for
 
-The Tactical AI and whoever plays a [Tactical combat](tactical-combat.md#combat-map) share the Combatants, and a Tactical order given by hand comes first. Each side has a Tactical AI of its own, which is on when the fight begins and can be turned off and on again. While it is on, it decides for each Combatant of its side who is [Able to fight](combat.md#combatant-condition-in-a-combat), is not [Unnerved](tactical-combat.md#state-of-a-combatant), and has no Tactical order given by hand. Whoever plays may also set the Stance of one Combatant or of a whole side, and so command them without giving each order.
+The Tactical AI and whoever plays a [Tactical combat](tactical-combat.md#combat-map) share the Combatants, and a Tactical order given by hand comes first. Each side has a Tactical AI of its own, which is on when the fight begins and can be turned off and on again. While it is on, it decides for each Combatant of its side who is [Able to fight](combat.md#condition-and-strength-in-a-fight), is not [Unnerved](tactical-combat.md#state-of-a-combatant), and has no Tactical order given by hand. Whoever plays may also set the Stance of one Combatant or of a whole side, and so command them without giving each order.
 
 The Tactical AI of a side knows what the side knows, and nothing that a side does not know changes what its Combatants do. It reckons with each opponent as the [Contact](tactical-combat.md#position-and-sight) that its side has of them shows them: where that opponent was last seen or heard, which way they then faced, and how badly hurt they were. An opponent whom nobody has noticed or heard counts for nothing, however near they are.
 
@@ -273,7 +273,7 @@ Those who pin act first, then those who attack, and only then those who go in or
 
 # Retreat of the Agents' side
 
-Agents who are losing leave the fight by themselves, on the terms on which they leave a [Combat](domain-model.md#combat): when their side has grown too weak, measured by [Combat rating](combat.md#combatant-condition-in-a-combat) against the opponents it knows of. Whoever plays may cancel that retreat, and the Tactical AI then starts none for the rest of the fight.
+Agents who are losing leave the fight by themselves, on the terms on which they leave a Combat: when their side has grown too weak, measured by [Combat rating](combat.md#condition-and-strength-in-a-fight) against the opponents it knows of. Whoever plays may cancel that retreat, and the Tactical AI then starts none for the rest of the fight.
 
 # Strengths and weaknesses
 

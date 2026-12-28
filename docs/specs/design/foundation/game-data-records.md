@@ -10,9 +10,9 @@
 
 # Overview
 
-A [Game build](core-concepts.md#game-build-and-content) carries a large body of fixed game data, e.g. how much health a Thug starts with, or what the Compendium says about it. Each piece of it is a [Game Data Record](core-concepts.md#game-build-and-content) (GDR), authored as YAML, conforming to a declared [Type](core-concepts.md#data-modeling), and never changed during play. Whatever changes belongs to [Campaign state](core-concepts.md#campaign-and-session) instead, as [Campaign State](campaign-state.md) describes it, so one GDR serves every [Campaign](core-concepts.md#campaign-and-session) at once.
+A [Game build](core-concepts.md#game-build-and-content) carries a large body of fixed game data, e.g. how much Health a Thug has, or what the Compendium says about it. Each piece of it is a [Game Data Record](core-concepts.md#game-build-and-content) (GDR), authored as YAML, conforming to a declared [Type](core-concepts.md#data-modeling), and never changed during play. Whatever changes belongs to [Campaign state](core-concepts.md#campaign-and-session) instead, as [Campaign State](campaign-state.md) describes it, so one GDR serves every [Campaign](core-concepts.md#campaign-and-session) at once.
 
-Because a GDR never changes, what sets one use of it apart from another is how the Game rules and Campaign state relate to it. A GDR can supply starting values when a Campaign or a [Campaign instance](core-concepts.md#campaign-instances) is created, be read by the Game rules whenever a calculation needs it, or be referenced from Campaign state, which may then key its own facts by that GDR's identity. A GDR that the Game rules never read exists only for the player to see. One GDR may serve several purposes at once, e.g. the Thug GDR is the [Archetype](core-concepts.md#campaign-instances) of an [Enemy](../mechanics/domain-model.md#combat) and also supplies its display name.
+Because a GDR never changes, what sets one use of it apart from another is how the Game rules and Campaign state relate to it. A GDR can supply starting values when a Campaign or a [Campaign instance](core-concepts.md#campaign-instances) is created, be read by the Game rules whenever a calculation needs it, or be referenced from Campaign state, which may then key its own facts by that GDR's identity. A GDR that the Game rules never read exists only for the player to see. One GDR may serve several purposes at once, e.g. the Thug GDR is the [Archetype](core-concepts.md#campaign-instances) of an [Enemy](../mechanics/domain-model.md#combatants) and also supplies its display name.
 
 # Glossary
 
@@ -29,10 +29,10 @@ GDRs can serve seven purposes. The purposes can overlap; they do not define sepa
 
 | Purpose | How the engine uses the GDR | Example |
 | --- | --- | --- |
-| [Campaign instance](core-concepts.md#campaign-instances) initialization | [Campaign instance creation](campaign-instances.md#campaign-instance-creation) takes a GDR’s value as the initial value of a property of a new Campaign instance. The player cannot override the value. | A newly hired [Agent](../mechanics/domain-model.md#agency-and-agents) has [base skill](../mechanics/agents-spec.md#combatant-attributes) 100, the value of the new-base-Agent-skill GDR. |
+| [Campaign instance](core-concepts.md#campaign-instances) initialization | [Campaign instance creation](campaign-instances.md#campaign-instance-creation) takes a GDR’s value as the initial value of a property of a new Campaign instance. The player cannot override the value. | A newly hired [Agent](../mechanics/domain-model.md#agency-and-agents) has 100 [Attribute points](../mechanics/attributes.md#glossary) in each Attribute, the value of the new-Agent-Attribute-points GDR. |
 | [Campaign configuration preset](configuration.md#glossary) | Campaign creation takes the GDR’s values as the complete initial [Campaign configuration](campaign-state.md#glossary). Before creation, the engine lets the player override individual values of the selected preset. | A Campaign created from the Hard preset with one override has starting money 80 and investigation difficulty multiplier 2. |
 | Calculation parameter | The engine reads a GDR when computing a [Derived value](core-concepts.md#value-classification). | The engine reads the rate from the Standard contracting GDR to calculate contracting income. |
-| Archetype | A Campaign instance references the GDR as its [Archetype](core-concepts.md#campaign-instances); the GDR supplies shared characteristics and initial values named by [Campaign instance creation](campaign-instances.md#campaign-instance-creation). | A newly created [Enemy](../mechanics/domain-model.md#combat) whose Archetype is Thug has [current health](../mechanics/agents-spec.md#combatant-attributes) 10 and a fresh [Instance ID](campaign-instances.md#glossary). |
+| Archetype | A Campaign instance references the GDR as its [Archetype](core-concepts.md#campaign-instances); the GDR supplies shared characteristics and initial values named by [Campaign instance creation](campaign-instances.md#campaign-instance-creation). | A newly created [Enemy](../mechanics/domain-model.md#combatants) whose Archetype is Thug has 10 [Health](../mechanics/attributes.md#glossary) left and a fresh [Instance ID](campaign-instances.md#glossary). |
 | Referenced GDR | A Campaign instance holds a reference to a GDR other than its Archetype. | An [Investigation](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) holds a reference to the [Lead](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) GDR it pursues. |
 | Key for campaign facts | [Campaign state](core-concepts.md#campaign-and-session) holds facts keyed by a GDR’s identity while the GDR remains immutable. | The engine records completions against a Lead GDR’s identity. |
 | Display content | The [Game rules](core-concepts.md#game-build-and-content) never read the GDR's value; the engine exposes it to the player through [Player API](engine-contract.md#api-surfaces), subject to [Player-visible information](engine-contract.md#api-surfaces) boundaries. | The Thug GDR's display name and description appear in the enemy list and the Compendium. |
@@ -43,7 +43,7 @@ GDRs are authored as YAML files that the [Game build](core-concepts.md#game-buil
 
 Each GDR states its identifier as `id`, its Type as `type`, and then the values of that Type's properties, as the YAML of each worked example shows. An identifier and the name of a property are lowercase words joined by underscores, and no two GDRs of one Type have the same identifier.
 
-The order in which an author writes the keys of a mapping can carry meaning: it is preserved, and a specification may rely on it. E.g., the order in which a MissionSiteArchetype lists its `enemies` is the order of the Enemies in a [Combat](../mechanics/domain-model.md#combat). A decimal value is read as [exactly the number it is written as](numbers.md#exact-evaluation).
+The order in which an author writes the keys of a mapping can carry meaning: it is preserved, and a specification may rely on it. E.g., the order in which a MissionSiteArchetype lists its `enemies` is the order of the Enemies in the fight there. A decimal value is read as [exactly the number it is written as](numbers.md#exact-evaluation).
 
 ## GDR file layout
 
@@ -77,35 +77,35 @@ E.g., an illustrative creation of an Agent hired during play:
 
 | Element | Modeling role | Meaning in this example |
 | --- | --- | --- |
-| Skill | Type | Describes a nonnegative integer base skill. |
-| New base Agent skill | GDR | Has Type Skill and value 100. |
-| Agent hiring | [Campaign instance creation](campaign-instances.md#campaign-instance-creation) | Hiring creates one Agent Campaign instance with a fresh Instance ID and base skill in [State](core-concepts.md#campaign-instances) equal to the new-base-Agent-skill GDR value. |
-| Agent | Campaign instance | The newly created Agent Campaign instance, with base skill 100 in State. |
-| Agent base skill | [Authoritative value](core-concepts.md#value-classification) | Initially 100 in the Agent Campaign instance’s State. |
+| AttributePoints | Type | Describes a nonnegative integer number of Attribute points. |
+| New Agent Attribute points | GDR | Has Type AttributePoints and value 100. |
+| Agent hiring | [Campaign instance creation](campaign-instances.md#campaign-instance-creation) | Hiring creates one Agent Campaign instance with a fresh Instance ID and, for each Attribute, Attribute points in [State](core-concepts.md#campaign-instances) equal to the new-Agent-Attribute-points GDR value. |
+| Agent | Campaign instance | The newly created Agent Campaign instance, with 100 Attribute points in each Attribute in State. |
+| Agent Attribute points | [Authoritative value](core-concepts.md#value-classification) | Initially 100 for each Attribute in the Agent Campaign instance’s State. |
 | New [World state](engine-contract.md#player-actions-and-turns) | World state | Contains the Agent Campaign instance when the hiring action completes. |
 
-E.g., the new-base-Agent-skill GDR as YAML:
+E.g., the new-Agent-Attribute-points GDR as YAML:
 
 ```yaml
-id: new_base_agent_skill
-type: Skill
+id: new_agent_attribute_points
+type: AttributePoints
 value: 100
 ```
 
-New base [Agent](../mechanics/domain-model.md#agency-and-agents) skill is a Campaign instance initialization GDR distinct from the Agent's Archetype so that one value applies to newly hired Agents of every Archetype without being repeated in each Archetype.
+New [Agent](../mechanics/domain-model.md#agency-and-agents) Attribute points is a Campaign instance initialization GDR distinct from the Agent's Archetype so that one value applies to newly hired Agents of every Archetype without being repeated in each Archetype.
 
-The example shows only the [base skill](../mechanics/agents-spec.md#combatant-attributes) initial value; Agent hiring also sets the Agent's other initial values. When the hiring action completes, the new [World state](engine-contract.md#player-actions-and-turns) contains an Agent Campaign instance with a fresh [Instance ID](campaign-instances.md#glossary) and base skill 100 in [State](core-concepts.md#campaign-instances), the value of the new-base-Agent-skill GDR.
+The example shows only the initial value of the [Attribute points](../mechanics/attributes.md#glossary); Agent hiring also sets the Agent's other initial values. When the hiring action completes, the new [World state](engine-contract.md#player-actions-and-turns) contains an Agent Campaign instance with a fresh [Instance ID](campaign-instances.md#glossary) and 100 Attribute points in each Attribute in [State](core-concepts.md#campaign-instances), the value of the new-Agent-Attribute-points GDR.
 
 ```mermaid
 flowchart LR
-    Type["Type: Skill"] -.->|describes| GDR["GDR: New base Agent skill · value 100"]
-    Creation["Agent hiring<br/>base skill starts at the new-base-Agent-skill value"] -->|specifies| Agent["Agent Campaign instance<br/>fresh Instance ID"]
-    GDR -->|initial base skill 100| Agent
-    Agent -->|State contains| Skill["Authoritative value:<br/>base skill 100"]
+    Type["Type: AttributePoints"] -.->|describes| GDR["GDR: New Agent Attribute points · value 100"]
+    Creation["Agent hiring<br/>each Attribute starts at the new-Agent-Attribute-points value"] -->|specifies| Agent["Agent Campaign instance<br/>fresh Instance ID"]
+    GDR -->|100 initial Attribute points in each Attribute| Agent
+    Agent -->|State contains| Points["Authoritative value:<br/>100 Attribute points in each Attribute"]
     Agent -->|included in| State["New World state"]
 ```
 
-If training later raises the Agent's base skill to 110, the engine reads 110 from the Agent Campaign instance’s State. The new-base-Agent-skill GDR still contains the initial value of 100.
+If training later raises the Attribute points of the Agent in each Attribute to 110, the engine reads 110 from the Agent Campaign instance’s State. The new-Agent-Attribute-points GDR still contains the initial value of 100.
 
 # GDR purpose: campaign configuration preset
 
@@ -161,10 +161,10 @@ E.g., an illustrative contracting income calculation for one Agent:
 
 | Element | Modeling role | Meaning in this example |
 | --- | --- | --- |
-| ContractingRate | Type | Describes a nonnegative integer amount of money per point of base skill per Turn. |
-| Standard contracting | GDR | Has Type ContractingRate and value 2 money per point of base skill per Turn. |
-| Agent base skill | Authoritative value | Value in the Agent Campaign instance's State, currently 100. |
-| Contracting income calculation | Formula | Contracting income for one Turn equals the rate multiplied by the Agent's base skill. |
+| ContractingRate | Type | Describes a nonnegative integer amount of money per Attribute point per Turn. |
+| Standard contracting | GDR | Has Type ContractingRate and value 2 money per Attribute point per Turn. |
+| Agent Attribute points | Authoritative value | The Attribute points of the Agent in each Attribute, in the Agent Campaign instance's State, currently 100. |
+| Contracting income calculation | Formula | Contracting income for one Turn equals the rate multiplied by the Attribute points that the Agent has in each Attribute. |
 | Contracting income | Derived value | 2 × 100 = 200 money for this Turn. |
 | Contracting payment | State change | Add contracting income to Agency money. |
 
@@ -173,17 +173,17 @@ E.g., the Standard contracting GDR as YAML:
 ```yaml
 id: standard_contracting
 type: ContractingRate
-value: 2 # money per point of base skill per Turn
+value: 2 # money per Attribute point per Turn
 ```
 
-During "Advance turn" computation, the engine reads the rate of 2 from the Standard contracting GDR, which conforms to Type ContractingRate, and the Agent's base skill of 100, an Authoritative value in Campaign state. The engine applies the contracting income formula to these inputs, producing contracting income of 200, a Derived value. Applying the contracting payment, the engine adds 200 to the campaign's current money; the updated money becomes part of the new World state, which is the result of Turn advancement completion.
+During "Advance turn" computation, the engine reads the rate of 2 from the Standard contracting GDR, which conforms to Type ContractingRate, and the 100 Attribute points that the Agent has in each Attribute, an Authoritative value in Campaign state. The engine applies the contracting income formula to these inputs, producing contracting income of 200, a Derived value. Applying the contracting payment, the engine adds 200 to the campaign's current money; the updated money becomes part of the new World state, which is the result of Turn advancement completion.
 
 ```mermaid
 flowchart LR
     Type["Type: ContractingRate"] -.->|describes| GDR["GDR: Standard contracting · rate 2"]
     GDR -->|rate 2| Engine["Engine applies contracting income formula"]
-    State["Campaign state"] -->|Authoritative value: Agent base skill 100| Engine
-    Formula["Formula: rate × Agent base skill"] -->|specifies calculation| Engine
+    State["Campaign state"] -->|Authoritative value: Agent Attribute points 100| Engine
+    Formula["Formula: rate × Agent Attribute points"] -->|specifies calculation| Engine
     Engine -->|calculates| Total["Derived value: contracting income 200"]
     Total -->|amount to add| Update["Engine updates campaign money"]
     State -->|current money| Update
@@ -202,30 +202,30 @@ E.g., an illustrative creation of two Enemy Campaign instances whose Archetype i
 | --- | --- | --- |
 | Enemy | Type | Describes the Enemy Campaign instances. |
 | EnemyArchetype | Type | Describes the shared enemy characteristics and initial values. |
-| Thug | GDR serving the Archetype purpose | Has Type EnemyArchetype and [base health](../mechanics/agents-spec.md#combatant-attributes) 10. |
-| Enemy creation | [Campaign instance creation](campaign-instances.md#campaign-instance-creation) | A newly created Enemy Campaign instance has a fresh Instance ID, its EnemyArchetype as its Archetype, empty [Constants](core-concepts.md#campaign-instances), and current health in State equal to the Archetype's base health. |
+| Thug | GDR serving the Archetype purpose | Has Type EnemyArchetype and [Health](../mechanics/attributes.md#glossary) 10. |
+| Enemy creation | [Campaign instance creation](campaign-instances.md#campaign-instance-creation) | A newly created Enemy Campaign instance has a fresh Instance ID, its EnemyArchetype as its Archetype, empty [Constants](core-concepts.md#campaign-instances), and Health left in State equal to the Archetype's Health. |
 | enemy-1 and enemy-2 | Campaign instances | Distinct Enemy Campaign instances sharing Thug as their Archetype, with independent State and Constants. |
-| [Current health](../mechanics/agents-spec.md#combatant-attributes) | Authoritative value | Initially 10 in each Enemy Campaign instance’s State. |
+| Health left | Authoritative value | The Health that an Enemy has left, initially 10 in each Enemy Campaign instance’s State. |
 
 E.g., the Thug GDR as YAML, with further illustrative properties that this example does not use:
 
 ```yaml
 id: thug
 type: EnemyArchetype
-base_health: 10
-base_skill: 40
+health: 10
+level: 4
 base_weapon_damage: 8
 is_officer: false
 ```
 
-Each newly created [Enemy](../mechanics/domain-model.md#combat) Campaign instance whose Archetype is Thug has [current health](../mechanics/agents-spec.md#combatant-attributes) 10 in State and its own fresh Instance ID; here the two Instance IDs are enemy-1 and enemy-2. Each belongs to a [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). Both Enemy Campaign instances refer to the same GDR; damaging enemy-1 changes its current health without changing enemy-2 or Thug.
+Each newly created [Enemy](../mechanics/domain-model.md#combatants) Campaign instance whose Archetype is Thug has 10 [Health](../mechanics/attributes.md#glossary) left in State and its own fresh Instance ID; here the two Instance IDs are enemy-1 and enemy-2. Each belongs to a [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). Both Enemy Campaign instances refer to the same GDR; damaging enemy-1 changes the Health that enemy-1 has left without changing enemy-2 or Thug.
 
 ```mermaid
 flowchart LR
     Creation["Enemy creation"] -->|specifies| Enemy1
     Creation -->|specifies| Enemy2
-    Thug["GDR: Thug · base health 10"] -->|Archetype and initial current health| Enemy1["Enemy Campaign instance enemy-1<br/>Archetype: Thug<br/>Instance ID: enemy-1<br/>Constants: empty<br/>State: current health 10"]
-    Thug -->|Archetype and initial current health| Enemy2["Enemy Campaign instance enemy-2<br/>Archetype: Thug<br/>Instance ID: enemy-2<br/>Constants: empty<br/>State: current health 10"]
+    Thug["GDR: Thug · Health 10"] -->|Archetype and initial Health left| Enemy1["Enemy Campaign instance enemy-1<br/>Archetype: Thug<br/>Instance ID: enemy-1<br/>Constants: empty<br/>State: Health left 10"]
+    Thug -->|Archetype and initial Health left| Enemy2["Enemy Campaign instance enemy-2<br/>Archetype: Thug<br/>Instance ID: enemy-2<br/>Constants: empty<br/>State: Health left 10"]
 ```
 
 # GDR purpose: referenced GDR
@@ -341,7 +341,7 @@ E.g., an illustrative Thug enemy and its Compendium article:
 | Element | Modeling role | Meaning in this example |
 | --- | --- | --- |
 | EnemyArchetype | Type | Describes the shared enemy characteristics and initial values, including a display name and a description. |
-| Thug | GDR serving the Archetype and Display content purposes | Has Type EnemyArchetype, [base health](../mechanics/agents-spec.md#combatant-attributes) 10, display name "Thug", and a one-sentence description. |
+| Thug | GDR serving the Archetype and Display content purposes | Has Type EnemyArchetype, [Health](../mechanics/attributes.md#glossary) 10, display name "Thug", and a one-sentence description. |
 | CompendiumArticle | Type | Describes a Compendium article: its text and, for an article about one GDR, a reference to that GDR, its subject. |
 | Thug article | GDR serving the Display content purpose | Has Type CompendiumArticle, body text, and a reference to the Thug GDR, whose display name it is shown under. |
 
@@ -355,7 +355,7 @@ subject: thug
 body: A hired street enforcer with little training and less loyalty.
 ```
 
-The [Combat](../mechanics/domain-model.md#combat) specification reads Thug's base health 10 as its Archetype initial value; the Game rules never read its display name, its description, or the Thug article. Through Player API, the engine exposes the display name and description wherever a Player-visible view shows an Enemy whose Archetype is Thug, and exposes the Thug article in the Compendium once the player is entitled to see it. The purposes overlap: Thug serves the Archetype and Display content purposes at once.
+The [Combat](../mechanics/combat.md) specification reads Thug's Health 10 as its Archetype initial value; the Game rules never read its display name, its description, or the Thug article. Through Player API, the engine exposes the display name and description wherever a Player-visible view shows an Enemy whose Archetype is Thug, and exposes the Thug article in the Compendium once the player is entitled to see it. The purposes overlap: Thug serves the Archetype and Display content purposes at once.
 
 Display content follows these requirements:
 
@@ -366,10 +366,10 @@ Display content follows these requirements:
 
 ```mermaid
 flowchart LR
-    Thug["GDR: Thug<br/>base health 10<br/>display name and description"]
+    Thug["GDR: Thug<br/>Health 10<br/>display name and description"]
     Article["GDR: Thug article<br/>body text"]
     Article -->|subject reference| Thug
-    Thug -->|base health 10| Combat["Game rules: Enemy creation and Combat"]
+    Thug -->|Health 10| Rules["Game rules: Enemy creation and the fight of a Mission"]
     Thug -->|display name and description| PlayerAPI["Player API:<br/>Player-visible information"]
     Article -->|article when Player-visible| PlayerAPI
     PlayerAPI --> UserInterface["A user interface renders it for the player"]

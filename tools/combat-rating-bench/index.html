@@ -1402,8 +1402,7 @@
       function effectiveSkill(g, cv) {
         const penalty = Math.max(
           0,
-          100 -
-            (cv.skill_penalty_pct_per_exhaustion ?? 1) * Math.max(0, g.exhaustion - (cv.exhaustion_free_points ?? 0)),
+          100 - (cv.exhaustion_penalty_pct ?? 1) * Math.max(0, g.exhaustion - (cv.exhaustion_free_points ?? 0)),
         )
         // An Agent hurt in a Combat, with its current health below its max health, fights at that share of its skill.
         const share = g.current === undefined ? 1 : g.current / g.health

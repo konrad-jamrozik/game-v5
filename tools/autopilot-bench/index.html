@@ -894,7 +894,7 @@
         agent_cap: 'Agent cap',
         transport_cap: 'Transport',
         training_cap: 'Training',
-        training_skill_gain: 'Train gain',
+        training_gain: 'Train gain',
         exhaustion_recovery: 'Exh recov',
         health_recovery: 'HP recov',
       }
@@ -1273,11 +1273,11 @@
           ],
           [
             'CR all',
-            'Combat rating of every Serving Agent together at full health and exhaustion 0',
+            'Combat rating of every Serving Agent together with no Health lost and exhaustion 0',
             (s) => `<span style="color:var(--accent-text)">${fmt(s.ratingFresh)}</span>`,
             110,
           ],
-          ['Skill', 'Mean base skill of the Serving Agents', (s) => fmt1(s.meanSkill), 84],
+          ['Level', 'Mean Average level of the Serving Agents', (s) => fmt1(s.averageLevel), 84],
           ['Transport cap', 'Transport cap', (s) => fmt(s.transportCap), 96],
           ['Training cap', 'Training cap', (s) => fmt(s.trainingCap), 90],
           ...UPGRADES.map((u) => [
@@ -1399,14 +1399,14 @@
 
       /**
        * One Mission fought, its fields at fixed widths so that they stand in columns: the Turn, the kind and name of the
-       * Mission site, the Agents sent, the team's Combat rating against the Enemies' at Combat start, the result, and
-       * the Agents Killed and Incapacitated.
+       * Mission site, the Agents sent, the team's Combat rating against the Enemies' at the start of the Tactical combat,
+       * the result, and the Agents Killed and Incapacitated.
        */
       function missionLine(m) {
         const f = (width, html, title, right) =>
           `<span class="f${right ? ' r' : ''}" style="width:${width}px"${title ? ` title="${esc(title)}"` : ''}>${html}</span>`
         return [
-          f(56, `<span class="dim">T</span>${fmt(m.turn)}`, 'The Turn whose Advance turn fought the Combat', true),
+          f(56, `<span class="dim">T</span>${fmt(m.turn)}`, 'The Turn whose Advance turn fought the Mission', true),
           f(92, `<span class="dim">${esc(m.kind)}</span>`),
           f(250, esc(m.name), m.name),
           f(72, `${fmt(m.agents)} <span class="dim">ag</span>`, 'Agents sent', true),
@@ -1418,7 +1418,7 @@
                   (m.enemiesRating > 0
                     ? ` <span class="dim">=</span> ${((m.agentsRating / m.enemiesRating) * 100).toFixed(0)}%`
                     : ''),
-            "The team's Combat rating against the Enemies' at Combat start, and the team's as a percentage of the Enemies'",
+            "The team's Combat rating against the Enemies' at the start, and the team's as a percentage of the Enemies'",
           ),
           f(
             48,
@@ -1430,7 +1430,7 @@
           f(
             92,
             `<span class="${m.incapacitated > 0 ? '' : 'dim'}">${fmt(m.incapacitated)} incap</span>`,
-            'Agents Incapacitated in the Combat',
+            'Agents Incapacitated in the Tactical combat',
             true,
           ),
         ].join('')

@@ -10,7 +10,7 @@
 
 # Overview
 
-How a [Weapon handling](../../mechanics/tactical-combat.md#shots) shoots is a few numbers, and whether they are right shows only at a distance and behind cover: whether a pistol is good at once and poor far off, whether a sniper rifle hits as far as a [Combatant](../../mechanics/domain-model.md#combat) sees, what Sandbags take from a shot, and whether a shot passes over one of its own side who kneels in front. The Shooting simulator is the screen on which the Game designer puts one shooter at any distance from one target who never falls, sees on the ground and through the shooter's sights where their shots would go, and changes the numbers until they are right.
+How a [Weapon handling](../../mechanics/tactical-combat.md#shots) shoots is a few numbers, and whether they are right shows only at a distance and behind cover: whether a pistol is good at once and poor far off, whether a sniper rifle hits as far as a [Combatant](../../mechanics/domain-model.md#combatants) sees, what Sandbags take from a shot, and whether a shot passes over one of its own side who kneels in front. The Shooting simulator is the screen on which the Game designer puts one shooter at any distance from one target who never falls, sees on the ground and through the shooter's sights where their shots would go, and changes the numbers until they are right.
 
 Everything it shows is what a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) would do, because it is one: the screen builds its ground as a Combat map, places the Combatants on it, and has the rules of Tactical combat work out every [Firing cone](../../mechanics/tactical-combat.md#shots) and every [Hit chance](../../mechanics/combat.md#combat-rounds-and-results). Only Fire mode lets its time pass.
 
@@ -20,7 +20,7 @@ It stands beside the [Combat simulator V2](combat-simulator-v2.md): that one sho
 
 | Term | Definition |
 | --- | --- |
-| Shooting simulator | The screen of the GUI on which the Game designer measures the shots of one [Combatant](../../mechanics/domain-model.md#combat) at another who stays, on ground of a few [Pieces](../../mechanics/tactical-combat.md#pieces), and tunes the values of shooting. |
+| Shooting simulator | The screen of the GUI on which the Game designer measures the shots of one [Combatant](../../mechanics/domain-model.md#combatants) at another who stays, on ground of a few [Pieces](../../mechanics/tactical-combat.md#pieces), and tunes the values of shooting. |
 | Sights view | The part of the Shooting simulator that draws what the shooter sees from their [Weapon voxel](../../mechanics/tactical-combat.md#bodies) toward the [Aim point](../../mechanics/tactical-combat.md#shots), with the [Firing cone](../../mechanics/tactical-combat.md#shots) over it. |
 | Second Agent | The Combatant of the side of the shooter whom the Shooting simulator places, where the Game designer asks for it, to stand in the way of a shot. |
 | Shooting values | The [Weapon handlings](../../mechanics/tactical-combat.md#weaponhandling) and the [TacticalCombatParameters](../../mechanics/tactical-combat.md#tacticalcombatparameters) by which the Shooting simulator measures: those of the [Game build](../../foundation/core-concepts.md#game-build-and-content), with the Game designer's edits in place of the values they change. |
@@ -43,7 +43,7 @@ The ground is a bare floor that the screen builds and that is not content, with 
 
 # Shooter, target, and Second Agent
 
-Two shots differ only by what the Game designer sets. The Combatants have full health, no armor, and the [Attributes](../../mechanics/attributes.md#glossary) of a trained soldier, but for those that a control sets. The target is [invincible](../../mechanics/tactical-combat.md#combatants), so that they are shot at again and again, and nothing hides them from the shooter but what stands between the two.
+Two shots differ only by what the Game designer sets. The Combatants are unhurt and wear no armor, and they have the [Attributes](../../mechanics/attributes.md#glossary) of a trained soldier, but for those that a control sets. The target is [invincible](../../mechanics/tactical-combat.md#combatants), so that they are shot at again and again, and nothing hides them from the shooter but what stands between the two.
 
 What is set is what the rules read of a shot: the Weapon and the [Shot type](../../mechanics/tactical-combat.md#shots), how well the shooter shoots and how they last moved, how each of the two holds themselves, and where they stand. The target may be taken to cross the line of the shot. That sets only what the Firing cones are measured for: the target never leaves their [Tile](../../mechanics/tactical-combat.md#combat-map), and their figure walks on the spot in the gait of their [Step type](../../mechanics/tactical-combat.md#position-and-sight).
 
@@ -92,4 +92,4 @@ The Shooting simulator as the game draws it:
 
 ![Shooting simulator Screenshot](../../../../images/screens/shooting-simulator.png)
 
-_Captured on 2026-12-16 18:25 UTC._
+_Captured on 2026-12-28 02:17 UTC._

@@ -5,13 +5,16 @@ listed_under: AgentArchetype
 title: Incapacitated Agent
 terms: [Incapacitated Agent, Incapacitated Agents, incapacitated]
 body: >-
-  An Incapacitated Agent is alive but too weakened or too worn down to fight on in a Combat. They take no further part
-  in it and are no longer attacked. An Agent who would be incapacitated the moment a Combat starts cannot be deployed.
+  An Incapacitated Agent is alive but cannot fight on in a Tactical combat. They take no further part in it, nobody
+  attacks them any more, and they come home with the others, also after a retreat. An Agent who would be incapacitated the
+  moment a Tactical combat starts cannot be deployed.
 formulas:
-  - label: 'Too weakened'
-    text: 'Effective skill at or below {combat_parameters.incapacitation_skill_fraction} × skill'
+  - label: 'Too wounded'
+    text: 'No more than {tactical_combat_parameters.incapacitated_health_share} × their Health left'
   - label: 'Too worn down'
-    text: 'Exhaustion of {agent_parameters.exhaustion_incapacitation} or more'
+    text: 'Exhaustion of {tactical_strain_parameters.collapse_exhaustion} or more'
+  - label: 'Unconscious'
+    text: 'Stunned by a blow or by an Explosive; they may come to again'
   - label: 'Alive'
-    text: 'An Agent whose health reaches 0 is killed, not incapacitated'
+    text: 'An Agent who has no Health left is killed, not incapacitated'
 see_also: [mechanics_combat, mechanics_deployable_agent, mechanics_exhaustion]

@@ -12,7 +12,7 @@
 
 The Autopilot Lab lets an agent study how an [Autopilot AI](../foundation/engine-contract.md#principals-and-access) plays and how balanced the game is, quickly enough that the Game designer waits for the answer rather than for the run. It plays many Campaigns with the [Basic Autopilot AI](basic-autopilot-ai.md) at once, compares variants on the same Campaigns, and returns one compact summary.
 
-Two rules shape it. A run never takes more than three minutes, so the agent sizes each experiment to fit and the Game designer never waits long. And every Campaign and every Combat it reports carries a setup seed, so that the Game designer can play any finding again in the game, e.g. a Mission lost with a team that was rated stronger than the Enemies.
+Two rules shape it. A run never takes more than fifteen minutes, so the agent sizes each experiment to fit and the Game designer never waits long. And every Campaign and every fight it reports carries a setup seed, so that the Game designer can play any finding again in the game, e.g. a Mission lost with a team that was rated stronger than the Enemies.
 
 # Glossary
 
@@ -21,8 +21,8 @@ Two rules shape it. A run never takes more than three minutes, so the agent size
 | Autopilot Lab | The command-line tool `npm run autopilot:lab` of the specification repository, `tools/autopilot-lab/`, that makes Lab runs. |
 | Lab run | One invocation of the Autopilot Lab: one or more Lab variants, each playing the same [Campaigns](../foundation/core-concepts.md#campaign-and-session), and the summary of them. |
 | Lab variant | What plays the Campaigns of a Lab run: an Implementation clone, the [Autopilot AI](../foundation/engine-contract.md#principals-and-access) it offers, and the [Tuning parameters](basic-autopilot-ai.md#glossary) that differ from that Autopilot AI's Game designer values. |
-| Ready rating | Of a [Response Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) when it appears: the [Combat rating](../mechanics/combat.md#combat-rating) of the strongest [Deployable Agents](../mechanics/missions.md#glossary) within the free [Transport cap](../mechanics/domain-model.md#agency-and-agents), as a share of the [Combat rating](../mechanics/combat.md#combatant-condition-in-a-combat) of its Enemies. |
-| Run time limit | The most wall-clock time a Lab run may take: three minutes from its start. |
+| Ready rating | Of a [Response Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) when it appears: the [Combat rating](../mechanics/combat.md#combat-rating) of the strongest [Deployable Agents](../mechanics/missions.md#glossary) within the free [Transport cap](../mechanics/domain-model.md#agency-and-agents) and its [Team limit](../mechanics/missions.md#glossary), as a share of the [Combat rating](../mechanics/combat.md#condition-and-strength-in-a-fight) of its Enemies. |
+| Run time limit | The most wall-clock time a Lab run may take: fifteen minutes from its start. |
 
 # What a Lab run plays
 
@@ -41,8 +41,8 @@ The summary answers the questions of a study at a glance, for each Lab variant:
 - **What goes wrong, and why?** Which kinds of [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) are lost, where the [Panic](../mechanics/domain-model.md#campaign-standing) comes from, what the money is spent on, and how ready the [Agency](../mechanics/domain-model.md#agency-and-agents) was when a [Response Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) appeared, i.e. its Ready rating.
 - **Is it a defect rather than balance?** The Campaigns that raised an error or show a pattern of a faulty Autopilot AI, e.g. the same Upgrade bought many times in one Turn.
 
-Each Campaign also has a record of its own, from which a single Campaign is studied [Turn](../foundation/engine-contract.md#player-actions-and-turns) by Turn and [Combat](../mechanics/domain-model.md#combat) by Combat.
+Each Campaign also has a record of its own, from which a single Campaign is studied [Turn](../foundation/engine-contract.md#player-actions-and-turns) by Turn and [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) by Mission.
 
 # Reproducing a finding
 
-The Game designer must be able to see a finding in the game, so a finding quoted from a Lab run names the [Campaign setup seed](../foundation/configuration.md#glossary), and for a Combat also the [Combat setup seed](../mechanics/combat.md#combat-rounds-and-results). A Campaign created from that seed and played by the same Implementation with the same Autopilot AI and Tuning parameters goes exactly as in the Lab run, because [the same Player actions give the same Campaign](../foundation/determinism-and-randomness.md#determinism). A Combat is seen again in that Campaign, or at once in the [Combat simulator](../ui/screens/combat-simulator.md#glossary), which fights the same Combat from its Combat setup seed.
+The Game designer must be able to see a finding in the game, so a finding quoted from a Lab run names the [Campaign setup seed](../foundation/configuration.md#glossary), and for the fight of a Mission also its [Tactical setup seed](../mechanics/tactical-combat.md#play). A Campaign created from that seed and played by the same Implementation with the same Autopilot AI and Tuning parameters goes exactly as in the Lab run, because [the same Player actions give the same Campaign](../foundation/determinism-and-randomness.md#determinism). The fight of a Mission is watched in that Campaign, or at once on the [Combat simulator V2](../ui/screens/combat-simulator-v2.md#glossary), where the same [Tactical combat](../mechanics/tactical-combat.md#combat-map) is fought again from its Tactical setup seed.

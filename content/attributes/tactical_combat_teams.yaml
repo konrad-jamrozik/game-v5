@@ -3,13 +3,19 @@ type: TacticalCombatTeam
 name: Field team
 side: agents
 combatants: # the Missions of an Agent are how many they have survived; what a line does not name is as in the archetype
-  - { archetype: agent_archetype, count: 3, missions: 5 }
-  - { archetype: agent_archetype, count: 1, missions: 5, weapon: machine_gun, armor: ballistic_vest, explosives: {} }
-  - { archetype: agent_archetype, count: 1, missions: 5, weapon: sniper_rifle, explosives: {} }
-  - archetype: agent_archetype
+  - archetype: field_agent
+    count: 3
+    missions: 5
+    weapon: rifle
+    armor: padded_jacket
+    explosives: { frag_grenade: 1 }
+  - { archetype: field_agent, count: 1, missions: 5, weapon: machine_gun, armor: ballistic_vest }
+  - { archetype: field_agent, count: 1, missions: 5, weapon: sniper_rifle, armor: padded_jacket }
+  - archetype: field_agent
     count: 1
     missions: 5
     weapon: submachine_gun
+    armor: padded_jacket
     explosives: { frag_grenade: 3, incendiary_grenade: 1, rocket: 1 }
 ---
 id: recruit_team
@@ -17,14 +23,14 @@ type: TacticalCombatTeam
 name: Recruits
 side: agents
 combatants:
-  - { archetype: agent_archetype, count: 8, armor: standard_uniform }
+  - { archetype: field_agent, count: 8, weapon: rifle, explosives: { frag_grenade: 1 } }
 ---
 id: veteran_team
 type: TacticalCombatTeam
 name: Veterans
 side: agents
 combatants:
-  - archetype: agent_archetype
+  - archetype: field_agent
     count: 4
     missions: 20
     weapon: augmented_rifle
@@ -36,18 +42,24 @@ type: TacticalCombatTeam
 name: Assault team
 side: agents
 combatants:
-  - archetype: agent_archetype
+  - archetype: field_agent
     count: 3
     missions: 5
     weapon: shotgun
     armor: ballistic_vest
     explosives: { stun_grenade: 2 }
-  - { archetype: agent_archetype, count: 2, missions: 5, weapon: machine_gun, armor: ballistic_vest, explosives: {} }
-  - { archetype: agent_archetype, count: 1, missions: 5, weapon: submachine_gun, explosives: { c4_charge: 1 } }
-  - archetype: agent_archetype
+  - { archetype: field_agent, count: 2, missions: 5, weapon: machine_gun, armor: ballistic_vest }
+  - archetype: field_agent
     count: 1
     missions: 5
     weapon: submachine_gun
+    armor: padded_jacket
+    explosives: { c4_charge: 1 }
+  - archetype: field_agent
+    count: 1
+    missions: 5
+    weapon: submachine_gun
+    armor: padded_jacket
     explosives: { frag_grenade: 3, incendiary_grenade: 1, rocket: 1 }
 ---
 id: hq_garrison_team
@@ -55,21 +67,27 @@ type: TacticalCombatTeam
 name: HQ garrison
 side: agents
 combatants: # the large fight of the Tactical combat benchmark, 30 against the 99 of the HQ assault
-  - archetype: agent_archetype
+  - archetype: field_agent
     count: 4
     missions: 20
     weapon: augmented_rifle
     armor: ballistic_vest
     explosives: { frag_grenade: 1, stun_grenade: 1 }
-  - { archetype: agent_archetype, count: 14, missions: 5 }
-  - { archetype: agent_archetype, count: 4, missions: 5, weapon: machine_gun, armor: ballistic_vest, explosives: {} }
-  - { archetype: agent_archetype, count: 3, missions: 10, weapon: sniper_rifle, explosives: {} }
-  - archetype: agent_archetype
+  - archetype: field_agent
+    count: 14
+    missions: 5
+    weapon: rifle
+    armor: padded_jacket
+    explosives: { frag_grenade: 1 }
+  - { archetype: field_agent, count: 4, missions: 5, weapon: machine_gun, armor: ballistic_vest }
+  - { archetype: field_agent, count: 3, missions: 10, weapon: sniper_rifle, armor: padded_jacket }
+  - archetype: field_agent
     count: 3
     missions: 5
     weapon: submachine_gun
+    armor: padded_jacket
     explosives: { frag_grenade: 3, incendiary_grenade: 1, rocket: 1 }
-  - archetype: agent_archetype
+  - archetype: field_agent
     count: 2
     missions: 5
     weapon: shotgun
@@ -81,50 +99,50 @@ type: TacticalCombatTeam
 name: Patrol
 side: enemies
 combatants:
-  - { archetype: soldier_archetype, count: 5 }
-  - { archetype: lieutenant_archetype, count: 1 }
+  - { archetype: soldier, count: 5 }
+  - { archetype: lieutenant, count: 1 }
 ---
 id: cell_team
 type: TacticalCombatTeam
 name: Cell
 side: enemies
 combatants:
-  - { archetype: initiate_archetype, count: 5 }
-  - { archetype: operative_archetype, count: 2 }
-  - { archetype: handler_archetype, count: 1 }
+  - { archetype: initiate, count: 5 }
+  - { archetype: operative, count: 2 }
+  - { archetype: handler, count: 1 }
 ---
 id: elite_guard_team
 type: TacticalCombatTeam
 name: Elite guard
 side: enemies
 combatants:
-  - { archetype: elite_archetype, count: 4 }
-  - { archetype: commander_archetype, count: 1 }
+  - { archetype: elite, count: 4 }
+  - { archetype: commander, count: 1 }
 ---
 id: every_enemy_team
 type: TacticalCombatTeam
 name: One of each
 side: enemies
 combatants:
-  - { archetype: initiate_archetype, count: 1 }
-  - { archetype: operative_archetype, count: 1 }
-  - { archetype: handler_archetype, count: 1 }
-  - { archetype: soldier_archetype, count: 1 }
-  - { archetype: lieutenant_archetype, count: 1 }
-  - { archetype: elite_archetype, count: 1 }
-  - { archetype: commander_archetype, count: 1 }
-  - { archetype: high_commander_archetype, count: 1 }
-  - { archetype: cult_leader_archetype, count: 1 }
+  - { archetype: initiate, count: 1 }
+  - { archetype: operative, count: 1 }
+  - { archetype: handler, count: 1 }
+  - { archetype: soldier, count: 1 }
+  - { archetype: lieutenant, count: 1 }
+  - { archetype: elite, count: 1 }
+  - { archetype: commander, count: 1 }
+  - { archetype: high_commander, count: 1 }
+  - { archetype: cult_leader, count: 1 }
 ---
 id: hq_assault_team
 type: TacticalCombatTeam
 name: HQ assault
 side: enemies
 combatants:
-  - { archetype: initiate_archetype, count: 36 }
-  - { archetype: operative_archetype, count: 20 }
-  - { archetype: handler_archetype, count: 8 }
-  - { archetype: soldier_archetype, count: 26 }
-  - { archetype: lieutenant_archetype, count: 4 }
-  - { archetype: elite_archetype, count: 4 }
-  - { archetype: high_commander_archetype, count: 1 }
+  - { archetype: initiate, count: 36 }
+  - { archetype: operative, count: 20 }
+  - { archetype: handler, count: 8 }
+  - { archetype: soldier, count: 26 }
+  - { archetype: lieutenant, count: 4 }
+  - { archetype: elite, count: 4 }
+  - { archetype: high_commander, count: 1 }

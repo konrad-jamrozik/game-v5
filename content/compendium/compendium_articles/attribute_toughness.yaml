@@ -1,0 +1,17 @@
+id: attribute_toughness
+type: CompendiumArticle
+category: mechanics
+title: Toughness
+listed_under: AgentArchetype
+section: Attributes
+attribute: toughness
+terms: [Toughness]
+body: >-
+  How much harm somebody takes before they fall. A hit uses up their armor first, so Toughness counts most for whoever
+  wears little of it.
+formulas:
+  - label: 'Health'
+    text: '{tactical_combat_parameters.health_per_level} points for each Attribute level'
+  - label: 'Out of the fight'
+    text: 'With no more than {tactical_combat_parameters.incapacitated_health_share} × their Health left'
+see_also: [mechanics_health, mechanics_damage, mechanics_able_to_fight]

@@ -5,26 +5,24 @@
 | Spec ID | CRPLAY |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | What the Combat replay is for and where the Player reaches it, how it draws the Combatants and their attacks on the Battlefield, and what each way of playing it serves. |
+| Owns | What the Combat replay is for, how it draws the Combatants and their attacks on the Battlefield, what each way of playing it serves, and what its colours of an attack tell. |
 | Conventions | [Specification Conventions](../../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
 
-The Combat replay lets the Player watch a Combat instead of reading it: it plays the Combat log back, attack by attack, as shots between the figures of the Combatants on a Battlefield, so that who fought whom, who wore armor, and who fell is seen at a glance. It is one step away in the [Turn Report View](turn-report-view.md), like the Combat report it is drawn from.
+The Combat replay lets the Player watch a Combat instead of reading it: it plays the Combat log back, attack by attack, as shots between the figures of the Combatants on a Battlefield, so that who fought whom, who wore armor, and who fell is seen at a glance.
 
-It shows only what the Combat report holds and fights nothing again, so in a Campaign it exists only for a Combat whose Combat report the Turn report still holds. Another screen may show the same Combat replay for a Combat report of its own. Where a figure stands decides nothing: the Battlefield is a picture of the Combat, not part of its rules.
+It shows only what the Combat report holds and fights nothing again. Where a figure stands decides nothing: the Battlefield is a picture of the Combat, not part of its rules.
+
+The Combat replay is a part of the [Combat Simulator](combat-simulator.md), the one screen that has Combats fought. The Missions of a Campaign are Tactical combats, in which where somebody stands decides much, so they are watched on the [Combat Simulator V2](combat-simulator-v2.md) instead.
 
 # Glossary
 
 | Term | Definition |
 | --- | --- |
-| Combat replay | The view, e.g. of the Turn Report View, that plays one [Combat](../../mechanics/domain-model.md#combat) back from its [Combat report](../../mechanics/domain-model.md#combat), as attacks between the figures of its [Combatants](../../mechanics/domain-model.md#combat) on the Battlefield. |
-| Battlefield | The square grid of the Combat replay on which one figure stands for each [Combatant](../../mechanics/domain-model.md#combat) of both sides. |
+| Combat replay | The view that plays one Combat back from its [Combat report](../../mechanics/combat.md#combat-rounds-and-results), as attacks between the figures of its [Combatants](../../mechanics/domain-model.md#combatants) on the Battlefield. |
+| Battlefield | The square grid of the Combat replay on which one figure stands for each Combatant of both sides. |
 | Aim lines | The one of the [Options](#options) of the Combat replay that joins each attacker to their defender by a faint dashed line. |
-
-# Watch Combat replay button
-
-The Player reaches the Combat replay from wherever a [Combat](../../mechanics/domain-model.md#combat) is summed up, i.e. from each [Combat report](../../mechanics/domain-model.md#combat) and its row in the Turn Report View, and from the [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) in the [Turn summary](turn-summary.md).
 
 # Battlefield layout
 
@@ -32,20 +30,20 @@ The Battlefield places the two sides apart so that every shot reads as crossing 
 
 Every figure stands apart, so that a shot never reads as aimed at a neighbour: none of the eight cells around a figure holds another figure. A side therefore stands in columns two cells apart, with the figures of a column at least two rows apart; nine such columns of one half still hold more figures than a side of a Combat has.
 
-Each side stands several columns deep, and how near the other side a figure stands follows how strong its Combatant is, so that a side reads as a front line of its weakest with its elite behind them. Among the Combatants of their side, the lower a Combatant's [Combat rating](../../mechanics/combat.md#combatant-condition-in-a-combat) at [Combat start](../../mechanics/combat.md#combat-rounds-and-results), the nearer the other side their figure tends to stand, and the higher, the nearer its own edge of the Battlefield. A side stands seven columns deep, or up to nine when it has more Combatants than seven columns hold. Chance moves a figure a little from the column its Combat rating alone gives it, so that a side of equal Combatants still stands spread over its columns. A column that is full passes a Combatant to the nearest column with room, so that a crowded rank of strength spreads over neighbouring columns.
+Each side stands several columns deep, and how near the other side a figure stands follows how strong its Combatant is, so that a side reads as a front line of its weakest with its elite behind them. Among the Combatants of their side, the lower a Combatant's [Combat rating](../../mechanics/combat.md#condition-and-strength-in-a-fight) at [Combat start](../../mechanics/combat.md#combat-rounds-and-results), the nearer the other side their figure tends to stand, and the higher, the nearer its own edge of the Battlefield. A side stands seven columns deep, or up to nine when it has more Combatants than seven columns hold. Chance moves a figure a little from the column its Combat rating alone gives it, so that a side of equal Combatants still stands spread over its columns. A column that is full passes a Combatant to the nearest column with room, so that a crowded rank of strength spreads over neighbouring columns.
 
 The figures of one column stand evenly spaced around the middle row of the Battlefield: at most four rows apart, so that a column of few figures gathers at the middle, and closer when the column holds more than that fits, down to two rows apart. A column fills from the middle outwards, in order of Combat rating: the highest stands nearest the middle row, and each next one takes the free place nearest it, above before below when two are as near. A column's strongest Combatant therefore stands at its middle, and Combatants of equal strength spread evenly above and below it, e.g. a Cult leader in the back column stands on the middle row with the four Commanders of their column two above and two below them. Combatants of equal Combat rating fill in the fixed order of their side. Columns whose figures stand four rows apart are staggered, each one row below the column before it, so that the names beside the figures have room; the back column, which holds the strongest of a side, stands unshifted, so that a figure at its middle stands on the middle row.
 
 # Figures
 
-A figure shows what the Player must know about its Combatant without a table: whose side they are on, what kind they are, how much health and armor they have left, and how skilled they are.
+A figure shows what the Player must know about its Combatant without a table: whose side they are on, what kind they are, how much [Health](../../mechanics/attributes.md#glossary) and armor they have left, and how skilled they are.
 
-- **Name:** each figure is named beside it, an [Agent](../../mechanics/domain-model.md#agency-and-agents) by their [last name](../gui.md#agent-shown-by-name) and an [Enemy](../../mechanics/domain-model.md#combat) by their [short Enemy label](../gui.md#glossary). A name that would lie over another figure or another name, e.g. in a crowded column, is left out, and the names of a side are placed in its fixed order. The pointer resting on a figure names it in a tooltip, an Agent by their [Agent name](../../mechanics/agents-spec.md#agent-names) and an Enemy by their [Enemy label](../gui.md#enemy-labels), with their health and armor as what is left of what they started the Combat with, e.g. "health 24/30 · armor 12/20", and their [effective skill](../../mechanics/agents-spec.md#effective-skill) at that moment of the Combat out of their base skill, with the share in percent rounded down to one decimal, e.g. "skill 200/300 (66.6%)", and their [Combat rating](../../mechanics/combat.md#combat-rating) at that moment out of their Combat rating at Combat start, with the share shown the same way, e.g. "CR 150/240 (62.5%)", so that how much their wounds and [exhaustion](../../mechanics/agents-spec.md#combatant-attributes) weaken them is read at a glance.
+- **Name:** each figure is named beside it, an [Agent](../../mechanics/domain-model.md#agency-and-agents) by their [last name](../gui.md#agent-shown-by-name) and an [Enemy](../../mechanics/domain-model.md#combatants) by their [short Enemy label](../gui.md#glossary). A name that would lie over another figure or another name, e.g. in a crowded column, is left out, and the names of a side are placed in its fixed order. The pointer resting on a figure names it in a tooltip, an Agent by their [Agent name](../../mechanics/agents-spec.md#agent-names) and an Enemy by their [Enemy label](../gui.md#enemy-labels), with their Health and armor as what is left of what they started the Combat with, e.g. "health 24/30 · armor 12/20", and their [effective skill](../../mechanics/combat.md#skill-damage-and-armor) at that moment of the Combat out of their base skill, with the share in percent rounded down to one decimal, e.g. "skill 200/300 (66.6%)", and their [Combat rating](../../mechanics/combat.md#combat-rating) at that moment out of their Combat rating at Combat start, with the share shown the same way, e.g. "CR 150/240 (62.5%)", so that how much their wounds and [exhaustion](../../mechanics/agents-spec.md#condition-of-a-combatant) weaken them is read at a glance.
 - **Agent:** a circle in Positive.
 - **Enemy:** a shape, a colour, and chevrons inside the shape that say its EnemyArchetype, as [Enemy figures](#enemy-figures) gives them.
-- **Health:** the figure is filled with its colour from the bottom, as far as the Combatant's [current health](../../mechanics/agents-spec.md#combatant-attributes) is of their [effective max health](../../mechanics/agents-spec.md#combatant-attributes), so that it empties from the top as they are hit.
-- **Armor:** a rim around the figure in Text muted, the thicker the more [current armor](../../mechanics/agents-spec.md#combatant-attributes) the Combatant has, so that a hit thins the rim before it empties the figure, and a Combatant with no current armor has no rim.
-- **Condition:** a figure whose Combatant is [Incapacitated](../../mechanics/combat.md#combatant-condition-in-a-combat) is dimmed and has a dashed outline, and that of a dead one is empty and crossed out.
+- **Health:** the figure is filled with its colour from the bottom, as far as the Health that the Combatant has left is of all the Health they can have, so that it empties from the top as they are hit.
+- **Armor:** a rim around the figure in Text muted, the thicker the more [current armor](../../mechanics/combat.md#skill-damage-and-armor) the Combatant has, so that a hit thins the rim before it empties the figure, and a Combatant with no current armor has no rim.
+- **Condition:** a figure whose Combatant is [Incapacitated](../../mechanics/combat.md#condition-and-strength-in-a-fight) is dimmed and has a dashed outline, and that of a dead one is empty and crossed out.
 - **[Rank insignia](../gui.md#glossary):** beside an Agent's figure, that of its [Rank](../gui.md#ranks), as [Rank on the Battlefield](#rank-on-the-battlefield) gives it.
 
 ## Enemy figures
@@ -64,11 +62,11 @@ The shape of an Enemy's figure says how strong its EnemyArchetype is at a glance
 | 8     | Hexagon  | Enemy red    | None            |
 | 9 on  | Heptagon | Enemy violet | None            |
 
-The chevrons are alike in shape and size and stand centred in the shape, two of them one above the other. They are drawn in the figure's colour where the figure is empty and in Background where it is filled, so that they show at any [health](#figures).
+The chevrons are alike in shape and size and stand centred in the shape, two of them one above the other. They are drawn in the figure's colour where the figure is empty and in Background where it is filled, so that they show however much Health is left.
 
 ## Rank on the Battlefield
 
-An Agent's figure shows the Rank insignia of the [Rank](../gui.md#ranks) that their [base skill](../../mechanics/agents-spec.md#combatant-attributes) at [Combat start](../../mechanics/combat.md#combat-rounds-and-results) earns, so that it does not change as the Agent is worn down in the Combat; a [Rank](../gui.md#glossary) without a Rank insignia shows nothing, and the Rank's `name` is not shown. An Enemy's figure has no Rank insignia, because its [shape](#enemy-figures) already says how strong their kind is.
+An Agent of a Combat has a [base skill](../../mechanics/combat.md#skill-damage-and-armor) and no [Attributes](../../mechanics/attributes.md#glossary), so nothing gives them a [Rank](../gui.md#glossary). Their figure shows the Rank insignia that goes with the [Average level](../../mechanics/attributes.md#glossary) that counts as much in a [Combat rating](../../mechanics/combat.md#combat-rating) as this base skill does. It does not change as the Agent is worn down in the Combat. A Rank without a Rank insignia shows nothing, and the Rank's `name` is not shown. An Enemy's figure has no Rank insignia, because its [shape](#enemy-figures) already says how strong their kind is.
 
 # Shots
 
@@ -110,13 +108,11 @@ A laser is seen, so an energy shot glows, which no kinetic shot does: its muzzle
 | `laser_rifle` | Motes in Beam gather at the muzzle. | A thicker beam that holds, flickers, and narrows as it fades, and leaves a faint line behind. | A larger glow and nine embers. |
 | `focused_laser_rifle` | The longest gathering, under a closing ring in Beam fringe. | The thickest beam, with a halo and two wound filaments in Beam fringe, and three rings that run along it. | The largest glow, fifteen embers, a ring that spreads, and the defender outlined in Beam while it fades. |
 
-Within one shot, the streak of a round is the longer and a beam the thicker the higher the attacker's [effective weapon damage](../../mechanics/agents-spec.md#combatant-attributes).
+Within one shot, the streak of a round is the longer and a beam the thicker the higher the attacker's [effective weapon damage](../../mechanics/combat.md#skill-damage-and-armor).
 
 # Whole screen
 
-The Battlefield needs all the room there is, so the Combat replay covers the whole screen it was opened on, on the [Campaign](../../foundation/core-concepts.md#campaign-and-session) screen as on the screen of [Combat Simulator](combat-simulator.md). On the Campaign screen it stays a place of the [View trail](campaign-screen.md#view-trail) all the same, so the Player goes back from it as from any other. But for going back, the Campaign screen takes no keyboard shortcut while the Combat replay is shown, because the Player would not see what the key did.
-
-The Combat report of the same Combat is one step away, so that the Player can read the numbers behind what they watch. The [Combat setup seed](../../mechanics/combat.md#combat-rounds-and-results) of the Combat can be copied, so that the same Combat can be fought again on its own.
+The Battlefield needs all the room there is, so the Combat replay covers the whole screen, and closing it shows again the two teams that fought. The [Combat setup seed](../../mechanics/combat.md#combat-rounds-and-results) of the Combat can be copied, so that the same Combat can be fought again at another time.
 
 # Playback
 
@@ -139,7 +135,11 @@ The Options say how the steps play, e.g. how long one attack takes. They are set
 
 The attack being played is told in words as well, from its attacker and its defender to its result, and so is the [Combat outcome](../../mechanics/combat.md#combat-rounds-and-results) at the end. The result says what a hit took from the defender, and how narrowly the attack hit or missed, as its margin: the difference between its [Hit chance](../../mechanics/combat.md#combat-rounds-and-results) and its [Hit roll](../../mechanics/combat.md#combat-rounds-and-results). Nothing on the screen explains the margin. These words never move the controls below them as the attacks are played.
 
-Beside the attack stand the [Combat ratings](../../mechanics/combat.md#combatant-condition-in-a-combat) of the two sides as of the last Combat round completed.
+Beside the attack stand the [Combat ratings](../../mechanics/combat.md#condition-and-strength-in-a-fight) of the two sides as of the last Combat round completed.
+
+## Combat log colours
+
+Whether a hit or a miss is good for the Player depends on who made the attack, so no colour means "hit" or "damage" by itself. The colours of the [Combat log](../../mechanics/combat.md#combat-rounds-and-results) tell instead whose attack it is, and whom its outcome favours.
 
 # Screenshot
 
@@ -147,9 +147,4 @@ The Combat replay as the game draws it:
 
 ![Combat replay Screenshot](../../../../images/screens/combat-replay.png)
 
-_Captured on 2026-12-12 04:11 UTC._
-
-# TODOs
-
-- TODO (later): Let the Player change a Combat from the Combat replay, e.g. choose whom a Combatant attacks, and have the Advance turn apply the changed result.
-- TODO (later): Make where a figure stands in the [Battlefield layout](#battlefield-layout) matter, e.g. through range, obstacles, and movement.
+_Captured on 2026-12-28 02:17 UTC._

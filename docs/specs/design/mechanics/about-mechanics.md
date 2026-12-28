@@ -16,9 +16,13 @@ Mechanics specifications say what each system of the game is for, how it behaves
 
 [Panic and Endings](panic-and-endings.md) answers _how does a Campaign end?_
 
+## Attributes
+
+[Attributes](attributes.md) answers _what is each Combatant good at?_ Agents and Enemies are measured alike.
+
 ## Agents
 
-[Agents](agents-spec.md) answers _what does an Agent have, and what can they be assigned to do?_
+[Agents](agents-spec.md) answers _what can an Agent be assigned to do, what does it come to, and how do they get better?_
 
 ## Agent Recovery
 
@@ -30,7 +34,7 @@ Mechanics specifications say what each system of the game is for, how it behaves
 
 ## Equipment
 
-[Equipment](equipment.md) answers _what does each Agent carry into a Combat, and where does it come from?_
+[Equipment](equipment.md) answers _what does each Agent carry into a fight, and where does it come from?_
 
 ## Leads and Progression
 
@@ -42,15 +46,11 @@ Mechanics specifications say what each system of the game is for, how it behaves
 
 ## Combat
 
-[Combat](combat.md) answers _how does a Combat play out?_ A Combat is fully automatic, and its result is reproducible.
-
-## Attributes
-
-[Attributes](attributes.md) answers _what is each Combatant good at?_ Only a Tactical combat reads them yet.
+[Combat](combat.md) answers _how strong is a side, and how does a Combat play out?_ A Combat is the short way to work a fight out, in rounds and without any ground, and only the Combat simulator uses it.
 
 ## Tactical Combat
 
-[Tactical Combat](tactical-combat.md) answers _what ground is a clash fought on when position matters, and what can a Combatant do, see, and hit on it as time passes?_ It stands beside Combat, and no Mission is decided by it.
+[Tactical Combat](tactical-combat.md) answers _what ground is a Mission fought on, and what can a Combatant do, see, and hit on it as time passes?_
 
 ## Tactical Detection
 
@@ -94,11 +94,11 @@ A document's layer is one after the latest layer among the Mechanics documents i
 
 A document in an earlier layer states what its things are and what can happen to them. A document in a later layer states when it happens and by how much. A document may link to those later details, but never depends on them.
 
-E.g., Agents states what current health and base health are and that current health can go down and up. The Combat specification states how a Combat lowers current health, and Agent Recovery states how it goes back up.
+E.g., Agents states that an Agent can lose Health and regain it. Tactical Combat states how a fight takes it from them, and Agent Recovery states how it comes back.
 
 A document therefore uses only the terms it owns and terms owned in earlier layers. A term that documents of several layers use belongs in Domain Model, e.g. Agent status or Upgrade.
 
-E.g., Missions uses terms of Combat, which is in layer 3, so Missions is in layer 4.
+E.g., Missions uses terms of Tactical Combat, so Missions is in a later layer than Tactical Combat.
 
 <!-- generated:family-diagram:start -->
 
@@ -117,7 +117,8 @@ _Generated from the links between the specifications by `npm run docs:generate`;
 # Why these boundaries
 
 - **Agents versus the documents that change an Agent:** what an Agent is and has is told in Agents alone, so no higher document gives an Agent anything more.
-- **Combat versus Missions:** a Combat's resolution is kept separate from its Consequences, so Combat can be tested and tuned without the Campaign around it.
+- **Combat versus Tactical Combat:** what a Weapon, an Armor, and a Combat rating are is the same however a fight is worked out, so Combat states it once, and Tactical Combat adds the ground and the time.
+- **Tactical Combat versus Missions:** how a fight goes is kept separate from its Consequences, so that it can be tested and tuned without the Campaign around it.
 - **Leads and Progression versus Investigations:** what is available is separated from how the player pursues it, so the progression graph can change without touching how an Investigation progresses.
 - **Panic and Endings versus the rest:** campaign-wide state (panic and the ending predicates) belongs to no single system.
 - **Domain Model versus the other Mechanics documents:** Domain Model holds each concept's definition and the rules relating one concept to another; what a single concept has and does on its own belongs to the Mechanics document that details it. E.g., that an Agent's Assignment places the Agent in a Current team is in Domain Model, and the Agent statuses are in Agents. A statement belongs where the first of these questions that answers yes places it:

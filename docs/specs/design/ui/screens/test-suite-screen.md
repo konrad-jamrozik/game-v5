@@ -20,7 +20,7 @@ It is the [Combat simulator V2](combat-simulator-v2.md) itself, as the [Tactics 
 | --- | --- | --- |
 | Test suite screen | The screen of the GUI on which the Game designer sees how the Tactical AI does in the Tactical AI test suite, and watches any fight of a Test run again. | Test simulator; benchmark screen |
 | Tactical AI test suite | All Tactical AI tests and the Normal maps. | Benchmark suite |
-| Tactical AI test | A small [Tactical combat](../../mechanics/tactical-combat.md#combat-map) about one thing that the Tactical AI must do right, on ground of its own, with its [Combatants](../../mechanics/domain-model.md#combat) and its Test expectations. | Tactical AI benchmark; scenario, naming a Tactical AI test |
+| Tactical AI test | A small [Tactical combat](../../mechanics/tactical-combat.md#combat-map) about one thing that the Tactical AI must do right, on ground of its own, with its [Combatants](../../mechanics/domain-model.md#combatants) and its Test expectations. | Tactical AI benchmark; scenario, naming a Tactical AI test |
 | Test expectation | One thing that must come of a Tactical AI test or of a Normal map, and in what share of its fights. | Benchmark expectation; pass criterion; assertion, naming a Test expectation |
 | Nonsense | What a Combatant or a side does that no fight can call for, e.g. going to and fro between two Tiles. | Stupid behaviour; weird behaviour |
 | Test tier | One of the groups of Tactical AI tests that are gone through in order, from the simplest to the hardest. | Benchmark tier; test level; stage, naming a Test tier |

@@ -28,9 +28,9 @@ See also: [Upgrades](#upgrades) · [Money and funding](#money-and-funding)
 
 Source: `content/compendium/compendium_articles/guide_missions.yaml`
 
-A [Mission site](#mission-sites) is a place where Enemies wait, and it expires after a few [turns](#turns). [Deploy](#missions) a team to it and the [Combat](#combat) is fought when the turn advances. A won Mission brings its rewards; a lost or ignored one can raise [Panic](#panic). [Tired](#exhaustion) [Agents](#agents) fight worse, so check exhaustion before you deploy, and compare your team's [Combat rating](#combat-rating) with the Enemies'. Agents who survive a Mission gain [skill](#skill), win or lose.
+A [Mission site](#mission-sites) is a place where Enemies wait, and it expires after a few [turns](#turns). [Deploy](#missions) a team to it, and the [Tactical combat](#tactical-combat) is fought when the turn advances. A won Mission brings its rewards; a lost or ignored one can raise [Panic](#panic). [Tired](#exhaustion) [Agents](#agents) fight worse, so check exhaustion before you deploy, and compare your team's [Combat rating](#combat-rating) with the Enemies'. Agents who survive a Mission get better at everything, win or lose.
 
-See also: [Mission sites](#mission-sites) · [Missions](#missions) · [Combat](#combat) · [Retreat](#retreat)
+See also: [Mission sites](#mission-sites) · [Missions](#missions) · [Tactical combat](#tactical-combat) · [Retreat](#retreat)
 
 ### Following Leads
 
@@ -52,7 +52,7 @@ See also: [Panic](#panic) · [Faction operations](#faction-operations) · [Winni
 
 Source: `content/compendium/compendium_articles/guide_agents.yaml`
 
-Every [Agent](#agents) has one [Assignment](#assignments) at a time. On Standby they rest and wait for orders, [Contracting](#contracting) earns [money](#money-and-funding), [Training](#training) raises [skill](#skill), an [Investigation](#investigations) follows a [Lead](#leads), and a [Mission](#missions) fights at a [Mission site](#mission-sites). [Wounded](#recovery) Agents go to Recovery until they have healed. Sending an Agent away from base or calling them back costs a [turn](#turns) [in transit](#transit), so change Assignments with care, and let Agents rest before their [exhaustion](#exhaustion) builds up.
+Every [Agent](#agents) has one [Assignment](#assignments) at a time. On Standby they rest and wait for orders, [Contracting](#contracting) earns [money](#money-and-funding), [Training](#training) raises their [Attributes](#attributes), an [Investigation](#investigations) follows a [Lead](#leads), and a [Mission](#missions) fights at a [Mission site](#mission-sites). [Wounded](#recovery) Agents go to Recovery until they have healed. Sending an Agent away from base or calling them back costs a [turn](#turns) [in transit](#transit), so change Assignments with care, and let Agents rest before their [exhaustion](#exhaustion) builds up.
 
 See also: [Assignments](#assignments) · [Transit](#transit) · [Exhaustion](#exhaustion)
 
@@ -62,65 +62,33 @@ See also: [Assignments](#assignments) · [Transit](#transit) · [Exhaustion](#ex
 
 Source: `content/compendium/compendium_articles/mechanics_able_to_fight.yaml`
 
-A [Combatant](#combatant) able to fight is alive and not [Incapacitated](#incapacitated-agent): they still attack on their [Combat turn](#combat-turn), and they can still be attacked. A side that has no Combatant able to fight has lost the [Combat](#combat). An Incapacitated Combatant is alive, so an Incapacitated Agent survives the Combat.
+A [Combatant](#combatant) able to fight is alive and not [Incapacitated](#incapacitated-agent). A side that has no Combatant able to fight has lost the [Tactical combat](#tactical-combat). An Incapacitated Combatant is alive, so an Incapacitated Agent comes home.
 
 | Formulas |  |
 | --- | --- |
-| Able to fight | [Health](#health) above 0, and neither of the two conditions below |
-| Too weakened | [Effective skill](#skill) at or below 0.1 × skill |
+| Able to fight | [Health](#health) above 0, and none of the three conditions below |
+| Too [wounded](#recovery) | No more than 0.1 × their Health left |
 | Too worn down | [Exhaustion](#exhaustion) of 100 or more |
-| Checked | For every Combatant when the Combat starts, and for the defender and the attacker after each attack |
-| Once Incapacitated | Stays so until the Combat ends, and neither attacks nor is attacked |
+| Unconscious | Stunned, by a blow or by an Explosive, as much as the Health they have left; they may come to again |
+| Checked | At every moment of the Tactical combat |
 | In the [Combat rating](#combat-rating) | Only Combatants able to fight add to the Combat rating of their side |
 
 See also: [Combatant](#combatant) · [Incapacitated Agent](#incapacitated-agent) · [Combat outcome](#combat-outcome) · [Exhaustion](#exhaustion)
-
-### Agent target selection
-
-Source: `content/compendium/compendium_articles/mechanics_agent_target_selection.yaml`
-
-An [Agent](#agents) picks their target at random, but is drawn to an Enemy they are likely but not certain to hit, and away from an Enemy with so little [health](#health) and [armor](#damage) left that much of a hit would be wasted on them. So the Agent neither wastes attacks on long shots nor spends them all finishing off the weakest Enemy. Every Enemy [able to fight](#able-to-fight) can still be the Agent's target.
-
-| Formulas |  |
-| --- | --- |
-| Candidates | Every Enemy able to fight at that moment |
-| Chance to be picked | An Enemy's selection weight ÷ the sum of the selection weights of every candidate |
-| Hit-chance weight | 100 minus one for each whole hundredth by which the [hit chance](#hit-chance) on the Enemy lies above or below 0.8 |
-| Usefulness | The share of the Agent's weapon damage that the Enemy's health and armor can still take, at most 1 |
-| Selection weight | Hit-chance weight × usefulness, rounded up, so at least 1 |
-
-See also: [Enemy target selection](#enemy-target-selection) · [Hit chance](#hit-chance) · [Damage](#damage) · [Combat turn](#combat-turn)
 
 ### Agents
 
 Source: `content/compendium/compendium_articles/mechanics_agents.yaml`
 
-Agents are the people of your Agency. Each one has [skill](#skill), [health](#health), and [exhaustion](#exhaustion), carries a weapon, and has one [Assignment](#assignments) at a time. You start with a small team and [hire](#hiring-and-upkeep) more as your [money](#money-and-funding) allows.
-
-| Formulas            |                                                                                         |
-| ------------------- | --------------------------------------------------------------------------------------- |
-| Starting team       | 8 Agents, ready for orders on the first [turn](#turns), each armed with a Combat pistol |
-| A new Agent         | Skill 100, health 30, no exhaustion                                                     |
-| A hired Agent       | Starts on Standby, armed with only a Knife, and arrives next turn                       |
-| Killed or dismissed | The Agent is gone for good, and their skill with them                                   |
-
-See also: [Skill](#skill) · [Health](#health) · [Exhaustion](#exhaustion) · [Assignments](#assignments) · [Hiring and upkeep](#hiring-and-upkeep) · [Deployable Agent](#deployable-agent) · [Fit to start work](#fit-to-start-work) · [In base Agent](#in-base-agent) · [Away Agent](#away-agent) · [Rested Agent](#rested-agent) · [Recovering Agent](#recovering-agent) · [Incapacitated Agent](#incapacitated-agent) · [Field agent](#field-agent)
-
-### Ammo in a Combat
-
-Source: `content/compendium/compendium_articles/mechanics_ammo_in_combat.yaml`
-
-Your [Agents](#agents) fight with the [rounds](#equipment-and-storage) of ammo the Agency has in Storage. An Agent whose rounds run out fights on with their [knife](#knife) until the [Combat](#combat) ends. Enemies never run out.
+Agents are the people of your Agency. Each one has twelve [Attributes](#attributes), [Health](#health), and [exhaustion](#exhaustion), carries a weapon, and has one [Assignment](#assignments) at a time. You start with a small team and [hire](#hiring-and-upkeep) more as your [money](#money-and-funding) allows.
 
 | Formulas |  |
 | --- | --- |
-| Each attack of an Agent | Spends one round of the ammo their weapon uses, hit or miss |
-| The last round | The attack that spends it still hits with the weapon |
-| Out of ammo | The Agent's [weapon damage](#damage) becomes that of their knife, in their attacks and in their [Combat rating](#combat-rating) |
-| A weapon without ammo | Spends nothing, e.g. a knife |
-| Shared | Every Agent whose weapon uses one ammo draws on the same rounds |
+| Starting team | 8 Agents, ready for orders on the first [turn](#turns), each armed with a Combat pistol |
+| A new Agent | An Attribute level of 3 in every Attribute, and no exhaustion |
+| A hired Agent | Starts on Standby, armed with only a Knife, and arrives next turn; equip them before you [deploy](#missions) them |
+| Killed or dismissed | The Agent is gone for good, and all they have learned with them |
 
-See also: [Equipment and Storage](#equipment-and-storage) · [Damage](#damage) · [Knife](#knife)
+See also: [Attributes](#attributes) · [Growth](#growth) · [Health](#health) · [Exhaustion](#exhaustion) · [Assignments](#assignments) · [Hiring and upkeep](#hiring-and-upkeep) · [Deployable Agent](#deployable-agent) · [Fit to start work](#fit-to-start-work) · [In base Agent](#in-base-agent) · [Away Agent](#away-agent) · [Rested Agent](#rested-agent) · [Recovering Agent](#recovering-agent) · [Incapacitated Agent](#incapacitated-agent) · [Field agent](#field-agent)
 
 ### Assignments
 
@@ -139,6 +107,32 @@ Every [Agent](#agents) has exactly one Assignment: Standby, [Contracting](#contr
 
 See also: [Contracting](#contracting) · [Training](#training) · [Investigations](#investigations) · [Missions](#missions) · [Recovery](#recovery) · [Transit](#transit)
 
+### Attributes
+
+Source: `content/compendium/compendium_articles/mechanics_attributes.yaml`
+
+Twelve Attributes say what an [Agent](#agents) or an Enemy is good at. Each has an Attribute level: a number from 0 up, and a word for it, e.g. 5.2, which is Average. Most of them count in a [Tactical combat](#tactical-combat) alone. How well an Agent works goes by their Average level, i.e. by how good they are on the whole.
+
+| Formulas |  |
+| --- | --- |
+| [Toughness](#toughness) | How much harm they take before they fall |
+| [Strength](#strength) | How much they carry with ease, and how far they throw |
+| [Speed](#speed) | How fast they go |
+| [Endurance](#endurance) | How long they can sprint, and how soon they have their breath back |
+| [Shooting accuracy](#shooting-accuracy) | How near to where they aim their shots go |
+| [Throwing accuracy](#throwing-accuracy) | How near to where they throw an Explosive it comes down |
+| [Melee skill](#melee-skill) | How well they strike hand to hand, and how well they ward off such a strike |
+| [Stealth](#stealth) | How near they come unnoticed, and how little is heard of them |
+| [Perception](#perception) | How far they see, and how soon they notice or hear an opponent |
+| [Composure](#composure) | How much fire they bear before they keep their head down |
+| [Willpower](#willpower) | How much loss and fear they bear before they may lose their nerve |
+| [Reflexes](#reflexes) | How soon they answer what happens, and how fast they bring a weapon to bear |
+| Average level | The average of the twelve; [Contracting](#contracting), [Investigations](#investigations), and an Agent's Rank go by it |
+| A new Agent | An Attribute level of 3 in every Attribute |
+| An Enemy | Equally good at all twelve, so that one number tells how dangerous they are |
+
+See also: [Growth](#growth) · [Health](#health) · [Exhaustion](#exhaustion) · [Tactical combat](#tactical-combat)
+
 ### Away Agent
 
 Source: `content/compendium/compendium_articles/mechanics_away_agent.yaml`
@@ -152,147 +146,82 @@ An Away Agent is not at your Agency's base, whatever their [health](#health) and
 
 See also: [In base Agent](#in-base-agent) · [Assignments](#assignments) · [Transit](#transit)
 
-### Combat
-
-Source: `content/compendium/compendium_articles/mechanics_combat.yaml`
-
-A Combat is fought in [rounds](#equipment-and-storage). In each round every [Agent](#agents) attacks once, then every Enemy still [able to fight](#able-to-fight) attacks once, the most skilled of each side first. Enemies attack any Agent able to fight, at random. Agents choose at random too, but favour an Enemy they are likely but not certain to hit, and one with enough [health](#health) left to take a full hit. The Combat ends the moment one side can no longer fight, or after a round in which your team [retreats](#retreat).
-
-| Formulas |  |
-| --- | --- |
-| Who fights | Your [deployed](#missions) team against the Enemies at the [Mission site](#mission-sites); you give no orders once it starts |
-| Each round | The [Agents' phase](#combat-phase), then the Enemies' phase; each [Combatant](#combatant) able to fight takes one [Combat turn](#combat-turn) and attacks once |
-| Each attack | +1 [exhaustion](#exhaustion) for the attacker and +0 for the defender, hit or miss |
-| End of the Combat | As soon as no Enemy or no Agent is able to fight, or after a round in which the team retreats |
-
-See also: [Combatant](#combatant) · [Combat round](#combat-round) · [Hit chance](#hit-chance) · [Agent target selection](#agent-target-selection) · [Combat outcome](#combat-outcome) · [Combat rating](#combat-rating) · [Damage](#damage) · [Retreat](#retreat) · [Combat report](#combat-report)
-
 ### Combat outcome
 
 Source: `content/compendium/compendium_articles/mechanics_combat_outcome.yaml`
 
-Every [Combat](#combat) ends with one Combat outcome, which decides whether its [Mission](#missions) is won. The Combat stops at once when one side has no [Combatant](#combatant) [able to fight](#able-to-fight), even in the middle of a phase, and your team may also withdraw between [rounds](#equipment-and-storage).
+Every [Tactical combat](#tactical-combat) ends with one Combat outcome, which decides whether its [Mission](#missions) is won. It ends the moment one side has no [Combatant](#combatant) [able to fight](#able-to-fight), and your team may also [retreat](#retreat).
 
 | Formulas |  |
 | --- | --- |
 | Won | No Enemy is able to fight: the Mission is won |
 | Wiped | No [Agent](#agents) of your team is able to fight: the Mission is lost |
-| [Retreated](#retreat) | Your team withdrew after a round: the Mission is lost, but the survivors come home |
-| Checked | Won and Wiped after every attack, in that order; Retreated after the [Enemies' phase](#combat-phase) of each round |
+| Retreated | Your team went back to where it came from: the Mission is lost, but the survivors come home |
 | Both sides out at once | Won, because it is checked first |
-| Before any attack | A Combat in which no Enemy, or no Agent, is able to fight when it starts ends at once, with 0 rounds |
+| Neither side finds the other | Retreated, once it has gone on for too long |
 
-See also: [Retreat](#retreat) · [Able to fight](#able-to-fight) · [Missions](#missions) · [Combat report](#combat-report)
-
-### Combat phase
-
-Source: `content/compendium/compendium_articles/mechanics_combat_phase.yaml`
-
-Each [Combat round](#combat-round) has two phases: the Agents' phase, in which every [Agent](#agents) takes their [Combat turn](#combat-turn), and then the Enemies' phase, in which every Enemy does. Within a phase the most skilled [Combatant](#combatant) goes first, so a strong Agent often strikes before a weaker one is put at risk.
-
-| Formulas          |                                                                                                  |
-| ----------------- | ------------------------------------------------------------------------------------------------ |
-| Agents' phase     | Each Agent of your team takes one Combat turn                                                    |
-| Enemies' phase    | Each Enemy takes one Combat turn                                                                 |
-| Phase order       | From the highest to the lowest [effective skill](#skill) at the start of the phase               |
-| Ties              | The Combatant listed earlier in their side goes first                                            |
-| Set for the phase | The order does not change within a phase, even when a Combatant is hit and loses effective skill |
-
-See also: [Combat round](#combat-round) · [Combat turn](#combat-turn) · [Skill](#skill)
+See also: [Retreat](#retreat) · [Able to fight](#able-to-fight) · [Missions](#missions) · [Tactical combat report](#tactical-combat-report)
 
 ### Combat rating
 
 Source: `content/compendium/compendium_articles/mechanics_combat_rating.yaml`
 
-A Combat rating measures how strong a side is in a [Combat](#combat), so that you can weigh your team against the Enemies before you [deploy](#missions) it. [Effective skill](#skill) carries most of it, and a rating factor adjusts it for how hard a [Combatant](#combatant) hits, how much harm they can take, and how much their [armor](#damage) absorbs. Your team also weighs it during a Combat, to decide whether to [retreat](#retreat).
+A Combat rating measures how strong a side is in a fight, so that you can weigh your team against the Enemies before you [deploy](#missions) it. [Shooting accuracy](#shooting-accuracy) carries most of it, and a rating factor adjusts it for how hard a [Combatant](#combatant) hits, how much harm they can take, and how much their [armor](#damage) absorbs. Your team also weighs it during a [Tactical combat](#tactical-combat), to decide whether to [retreat](#retreat).
 
 | Formulas |  |
 | --- | --- |
-| Rating factor | Half the sum of weapon damage ÷ 10, [max health](#health) ÷ 30, and armor ÷ 20 |
-| At the rating bases | A Combatant with weapon damage 10, max health 30, and no armor has a rating factor of 1 |
-| [Exhaustion](#exhaustion) factor | 1 up to exhaustion 70; each point above it takes 1/30 of the whole Combat rating, on top of what exhaustion already takes from effective skill |
-| One Combatant | Their effective skill × their rating factor × their exhaustion factor, rounded down |
-| A side | The sum of effective skill × rating factor × exhaustion factor over its Combatants [able to fight](#able-to-fight), × its [Team Combat rating adjustment](#team-combat-rating-adjustment), rounded down once |
+| Shooting | 20 × Shooting accuracy × the share of their [Health](#health) that a Combatant has left, rounded down to hundredths |
+| Rating factor | Half the sum of weapon damage ÷ 10, Health ÷ 30, and armor ÷ 20 |
+| [Exhaustion](#exhaustion) factor | 1 up to exhaustion 70; each point above it takes 1/30 of the whole Combat rating |
+| One Combatant | Their shooting × their rating factor × their exhaustion factor, rounded down |
+| A side | The sum of shooting × rating factor × exhaustion factor over its Combatants [able to fight](#able-to-fight), × its [Team Combat rating adjustment](#team-combat-rating-adjustment), rounded down once |
 | Enemies: Team Combat rating adjustment | n ^ (1.3 − 1), where n is the number of Combatants able to fight, so that a larger side counts for more than its sum |
-| Your team: Team Combat rating adjustment | The Enemies' adjustment × (1 − 0.25 × the Gini coefficient of your [Agents](#agents)' effective skill), so that a team carried by a few skilled Agents counts for less: four Agents of skill 300 lose nothing, while Agents of skill 900, 100, 100, and 100 have a Gini coefficient of 0.5 |
+| Your team: Team Combat rating adjustment | The Enemies' adjustment × (1 − 0.25 × the Gini coefficient of your [Agents](#agents)' shooting), so that a team carried by a few good Agents counts for less |
 | [Incapacitated](#incapacitated-agent) Combatants | Add nothing to the Combat rating of their side |
-| Base Combat rating | An Agent's effective skill alone, shown beside their Combat rating so that you can see how much their [equipment](#equipment-and-storage) and [Upgrades](#upgrades) add |
 
-See also: [Combat](#combat) · [Team Combat rating adjustment](#team-combat-rating-adjustment) · [Retreat](#retreat) · [Damage](#damage) · [Skill](#skill) · [Missions](#missions)
-
-### Combat report
-
-Source: `content/compendium/compendium_articles/mechanics_combat_report.yaml`
-
-Every [Combat](#combat) leaves a Combat report, a full account from which you can follow every attack: who attacked whom, the [hit chance](#hit-chance) and the hit roll, the [damage](#damage), and who fell. The [Turn](#turns) report holds it, and the Combat replay plays it back as shots between the figures of the [Combatants](#combatant).
-
-| Formulas |  |
-| --- | --- |
-| Outcome | The [Combat outcome](#combat-outcome) and the number of [rounds](#equipment-and-storage) |
-| Combatants | Each with their values at the start and at the end, the damage they dealt and took, and, for an [Agent](#agents), what they learned |
-| [Combat ratings](#combat-rating) | Of each side at the start and after every round |
-| Ammo | The rounds at hand at the start and left at the end |
-| Combat log | Every attack, in order |
-| Kept | In full in the Turn report of its turn; a short summary in the History for the rest of the Campaign |
-
-See also: [Combat outcome](#combat-outcome) · [Hit chance](#hit-chance) · [Combat rating](#combat-rating)
-
-### Combat round
-
-Source: `content/compendium/compendium_articles/mechanics_combat_round.yaml`
-
-A Combat round is one pass of a [Combat](#combat) in which every [Combatant](#combatant) [able to fight](#able-to-fight) attacks once. Your [Agents](#agents) act first, in the [Agents' phase](#combat-phase), and the Enemies answer in the Enemies' phase. [Rounds](#equipment-and-storage) follow one another until the Combat ends.
-
-| Formulas |  |
-| --- | --- |
-| Numbered | From 1; a Combat that ends as it starts has 0 rounds |
-| Parts | The Agents' phase, then the Enemies' phase |
-| Effects of an attack | Apply at once, so an Enemy killed in the Agents' phase does not attack in the Enemies' phase of the same round |
-| After each round | Your team weighs whether to [retreat](#retreat) |
-| How many | No limit: every attack tires someone, so the Combatants of one side are in the end too worn down to fight |
-
-See also: [Combat phase](#combat-phase) · [Combat turn](#combat-turn) · [Retreat](#retreat) · [Combat](#combat)
-
-### Combat turn
-
-Source: `content/compendium/compendium_articles/mechanics_combat_turn.yaml`
-
-A Combat turn is one [Combatant](#combatant)'s part in a phase: they pick a target and attack that target once. A Combat turn is not a [turn](#turns) of the Campaign: a whole [Combat](#combat), with all its [rounds](#equipment-and-storage), is fought within one turn.
-
-| Formulas |  |
-| --- | --- |
-| [Able to fight](#able-to-fight) | Selects a target among the Combatants of the other side able to fight, and attacks them once |
-| Not able to fight | Does nothing |
-| The attack | Hits with its [hit chance](#hit-chance); a hit deals [damage](#damage), and the attack tires both sides, hit or miss |
-| Ends the Combat | When the attack leaves one side with no Combatant able to fight; no further Combat turn is taken |
-
-See also: [Combat phase](#combat-phase) · [Hit chance](#hit-chance) · [Agent target selection](#agent-target-selection) · [Enemy target selection](#enemy-target-selection) · [Damage](#damage)
+See also: [Tactical combat](#tactical-combat) · [Team Combat rating adjustment](#team-combat-rating-adjustment) · [Retreat](#retreat) · [Damage](#damage) · [Attributes](#attributes) · [Missions](#missions)
 
 ### Combatant
 
 Source: `content/compendium/compendium_articles/mechanics_combatant.yaml`
 
-A Combatant is anyone who takes part in a [Combat](#combat): each [Agent](#agents) of your [deployed](#missions) team and each Enemy at the [Mission site](#mission-sites). Agents and Enemies fight by the same rules, with a few differences: only Agents spend [rounds](#equipment-and-storage) of ammo and choose whom they attack, and only Agents can recover afterwards.
+A Combatant is anyone who takes part in a [Tactical combat](#tactical-combat): each [Agent](#agents) of your [deployed](#missions) team and each Enemy at the [Mission site](#mission-sites). Agents and Enemies fight by the same rules, and only Agents can recover afterwards.
 
 | Formulas |  |
 | --- | --- |
-| What they fight with | Their [effective skill](#skill), their [health](#health), the [weapon damage](#damage) of their weapon, and the armor they wear |
-| Effective skill | Falls as they lose health and tire, so a worn-down Combatant hits less often and is hit more often |
-| Armor | Starts each Combat whole and absorbs the damage of hits before their health does |
-| Leaving the Combat | Killed when their health reaches 0, or [Incapacitated](#incapacitated-agent) while still alive |
-| An Enemy | Belongs to their Mission site, never [runs out of ammo](#ammo-in-a-combat), and never recovers |
+| What they fight with | Their twelve [Attributes](#attributes), their weapon, the [armor](#damage) they wear, and the Explosives they carry |
+| Wounds | A Combatant who has lost [Health](#health) shoots, throws, and strikes worse |
+| Armor | Starts each Tactical combat whole and absorbs the damage of hits before their Health does |
+| Leaving the Tactical combat | Killed when their Health reaches 0, or [Incapacitated](#incapacitated-agent) while still alive |
+| An Enemy | Belongs to their Mission site, and never recovers |
 
-See also: [Able to fight](#able-to-fight) · [Combat](#combat) · [Damage](#damage) · [Skill](#skill) · [Health](#health)
+See also: [Able to fight](#able-to-fight) · [Tactical combat](#tactical-combat) · [Damage](#damage) · [Attributes](#attributes) · [Health](#health)
+
+### Composure
+
+Source: `content/compendium/compendium_articles/attribute_composure.yaml`
+
+How much fire somebody bears before they keep their head down. Fire that comes close does Composure damage, which spoils their shots and slows their steps until it fades.
+
+| Formulas |  |
+| --- | --- |
+| Ducking threshold | 5 points of Composure damage for each [Attribute level](#attributes); whoever has as much is Ducking, and does not shoot |
+| A shot of an opponent | 10 points where it hits, and less the farther it passes, down to none at 1.5 Tiles |
+| An explosion | Up to 40 points, less the farther off it is |
+| Fading | 1.4% of the Ducking threshold in each Time Unit |
+| Head up again | Once only 0.5 × the Ducking threshold is left |
+
+See also: [Tactical combat](#tactical-combat) · [Willpower](#willpower)
 
 ### Contracting
 
 Source: `content/compendium/compendium_articles/mechanics_contracting.yaml`
 
-Contracting sends an [Agent](#agents) out to work for [money](#money-and-funding). It is your steady income beside funding, and it pays a little more for a skilled Agent and a little less for a [tired](#exhaustion) one. An Agent on Contracting is away from base, so getting them back for a [Mission](#missions) takes a [turn](#turns). Only as many Agents can contract at once as the Contracting cap allows.
+Contracting sends an [Agent](#agents) out to work for [money](#money-and-funding). It is your steady income beside funding, and it pays more for a better Agent and less for a [tired](#exhaustion) one. An Agent on Contracting is away from base, so getting them back for a [Mission](#missions) takes a [turn](#turns). Only as many Agents can contract at once as the Contracting cap allows.
 
 | Formulas |  |
 | --- | --- |
-| Income of one Agent each turn | 30 × (1 + ([effective skill](#skill) − 100) ÷ 200) |
+| Income of one Agent each turn | (30 + 15 × ([Average level](#attributes) − 3)) × Work capacity |
 | Total | The income of every Agent on Contracting is added up, then rounded down |
 | Exhaustion | +1 each turn, after the income is paid |
 | Contracting cap | 0 until a [Lead](#leads) unlocks Contracting; then 4 Agents |
@@ -305,19 +234,18 @@ See also: [Money and funding](#money-and-funding) · [Exhaustion](#exhaustion) �
 
 Source: `content/compendium/compendium_articles/mechanics_damage.yaml`
 
-A hit deals damage to its target. How much depends on the weapon of the attacker, with some luck either way. The armor of the target absorbs the damage first, and only what armor does not absorb removes [health](#health). The weapon and the armor an [Agent](#agents) wears decide both, and an Agent whose [rounds](#equipment-and-storage) run out hits with their [knife](#knife).
+A shot that hits deals damage to whoever it hits. How much depends on the weapon of the attacker, with some luck either way. The armor of the target absorbs the damage first, and only what armor does not absorb removes [Health](#health).
 
 | Formulas |  |
 | --- | --- |
 | Damage of a hit | A whole number from weapon damage × (1 − 0.5), rounded up, to weapon damage × (1 + 0.5), rounded down; each is equally likely |
-| Weapon damage of an Agent | That of the weapon they wear, or of their knife once their rounds run out |
-| Armor of an Agent | That of the armor they wear |
-| Armor of an Enemy | That of the armor they wear |
-| Armor in a hit | The damage first lowers armor, down to zero; only the rest removes health |
-| Lost armor | Costs no health and no [effective skill](#skill), and is whole again at the start of the next [Combat](#combat) |
-| A miss | No damage |
+| Damage of a blow, hand to hand | The same of 10, whatever the weapon; a blow also stuns |
+| Armor | That of the armor a [Combatant](#combatant) wears |
+| Armor in a hit | The damage first lowers armor, down to zero; only the rest removes Health |
+| Lost armor | Costs no Health, and is whole again at the start of the next [Tactical combat](#tactical-combat) |
+| A miss | No damage, but it keeps heads down where it passes close |
 
-See also: [Combat](#combat) · [Health](#health) · [Equipment and Storage](#equipment-and-storage) · [Knife](#knife) · [Combat pistol](#combat-pistol) · [Standard uniform](#standard-uniform) · [Basic pistol](#basic-pistol) · [Rifle](#rifle) · [Augmented rifle](#augmented-rifle) · [Machine gun](#machine-gun) · [Laser pistol](#laser-pistol) · [Laser rifle](#laser-rifle)
+See also: [Tactical combat](#tactical-combat) · [Health](#health) · [Equipment and Storage](#equipment-and-storage) · [Knife](#knife) · [Combat pistol](#combat-pistol) · [Standard uniform](#standard-uniform) · [Basic pistol](#basic-pistol) · [Rifle](#rifle) · [Augmented rifle](#augmented-rifle) · [Machine gun](#machine-gun) · [Laser pistol](#laser-pistol) · [Laser rifle](#laser-rifle)
 
 ### Deployable Agent
 
@@ -328,37 +256,41 @@ A Deployable Agent is one you can send to a [Mission site](#mission-sites) right
 | Formulas |  |
 | --- | --- |
 | Where they are | [In base](#in-base-agent), on [Standby](#assignments) or [Training](#training), and not [in transit](#transit) |
-| How worn down they may be | Not so worn down that they would be [incapacitated](#incapacitated-agent) the moment the [Combat](#combat) starts |
+| What they carry | Any weapon but a Knife |
+| How worn down they may be | Not so worn down that they would be [incapacitated](#incapacitated-agent) the moment the [Tactical combat](#tactical-combat) starts |
 | Never deployable | An [Agent](#agents) in transit, deployed, [recovering](#recovery), on [Contracting](#contracting), or on an [Investigation](#investigations) |
 
 See also: [In base Agent](#in-base-agent) · [Incapacitated Agent](#incapacitated-agent) · [Missions](#missions)
 
-### Enemy target selection
+### Endurance
 
-Source: `content/compendium/compendium_articles/mechanics_enemy_target_selection.yaml`
+Source: `content/compendium/compendium_articles/attribute_endurance.yaml`
 
-Enemies have no such judgement as your [Agents](#agents): an Enemy strikes at whichever Agent is in reach, so the Enemy's attacks spread evenly over your team. A larger team shares the Enemies' attacks among more Agents.
+How long somebody can sprint, and how soon they have their breath back. Sprinting, throwing, and striking take Energy, and it comes back while they do anything else.
 
-| Formulas            |                                                                         |
-| ------------------- | ----------------------------------------------------------------------- |
-| Candidates          | Every Agent of your team [able to fight](#able-to-fight) at that moment |
-| Chance to be picked | Equal for each candidate                                                |
+| Formulas          |                                                                                  |
+| ----------------- | -------------------------------------------------------------------------------- |
+| Energy capacity   | 10 points for each [Attribute level](#attributes)                                |
+| What takes Energy | A Tile at a sprint takes 1 point, a throw 1.5, and a blow 3                      |
+| Energy recovery   | 0.05 points in each Time Unit for each Attribute level, but none during a sprint |
+| Out of breath     | Whoever has none left cannot sprint until 0.25 × their Energy capacity is back   |
 
-See also: [Agent target selection](#agent-target-selection) · [Combat turn](#combat-turn) · [Team Combat rating adjustment](#team-combat-rating-adjustment)
+See also: [Exhaustion](#exhaustion) · [Speed](#speed)
 
 ### Equipment and Storage
 
 Source: `content/compendium/compendium_articles/mechanics_equipment.yaml`
 
-The Agency keeps its weapons, [armor](#damage), and rounds in Storage. Each [Agent](#agents) wears one weapon and one armor from it, and you can swap them at any time. Every attack an Agent makes with a gun spends one round from Storage, and every [Mission](#missions) of a [turn](#turns) draws on the same rounds, in the order you deployed them. An Agent whose rounds run out fights on with their [knife](#knife). A won Mission brings back the weapons of the Enemies and a few of their rounds; a lost one can cost your Agents their gear.
+The Agency keeps its weapons, [armor](#damage), and rounds in Storage. Each [Agent](#agents) wears one weapon and one armor from it, and you can swap them at any time. Better armor weighs more, and so do the bigger weapons, so give them to those who are strong enough. A won [Mission](#missions) brings back the weapons of the Enemies and a few of their rounds; a lost one can cost your Agents their gear.
 
 | Formulas |  |
 | --- | --- |
 | Selling | Brings 0.5 of the price, rounded down for the whole sale |
 | Buying | At the full price, once an interrogation has shown where to get it |
-| Running out | An Agent with no round left attacks with their Knife until the [Combat](#combat) ends |
-| No gear | An Agent with no other weapon fights with their Knife, and one with no other armor wears their Standard uniform |
-| Low on rounds | Fewer than 10 rounds in Storage for each Agent whose weapon uses them |
+| No gear | An Agent with no other weapon has their Knife, with which nobody is deployed, and one with no other armor wears their Standard uniform |
+| What an Agent carries with ease | 5 kg for each [Attribute level](#attributes) of [Strength](#strength); whoever carries more goes slower |
+| Weight of armor | 0.3 kg for each point of armor |
+| Rounds | No Mission uses any up yet |
 | Spoils of war | Every weapon of the Enemies of a won Mission, each with 0 to 4 rounds |
 | [Retreat](#retreat) | The gear of the Agents killed is lost |
 | [Wiped](#combat-outcome) | The gear of the whole team is lost |
@@ -376,39 +308,17 @@ Exhaustion measures how tired an [Agent](#agents) is. Work and fighting raise it
 | Each [turn](#turns) of [Contracting](#contracting) | +1 |
 | Each turn of [Training](#training) | +1 |
 | Each turn on an [Investigation](#investigations) | +1 |
-| Each attack made in a [Combat](#combat) | +1, hit or miss |
-| Each attack defended against | +0, hit or miss |
-| Each [Mission](#missions) survived | +15, and +1 for each 1% of the team that was killed, rounded up |
+| In a [Tactical combat](#tactical-combat) | +0.01 for each Time Unit, ten of which are a second, and more for whoever sprints, throws, or strikes |
+| Each [Mission](#missions) survived | +15, and +1 for each 1% of the team that was killed, rounded up, on top of what the Tactical combat cost |
 | Each turn on Standby or Recovery | −5, plus [Upgrades](#upgrades), never below 0 |
 | [In transit](#transit) or deployed | No rest |
-| [Skill](#skill) penalty | −1% of skill for each point above 30 |
+| Work capacity: the share of their work that an Agent does | 100% up to 30 exhaustion, then 1% less for each point above it, down to 0% |
+| In a fight | Each point above 30 has an Agent lose their nerve sooner and get their breath back more slowly |
 | New work can start at most at | 30; deploying to a [Mission site](#mission-sites) needs only that the Agent could still fight |
 | Work ends at | 70 or more: after that turn's work the Agent is sent to Standby |
 | [Unable to fight](#able-to-fight) at | 100 or more |
 
-See also: [Recovery](#recovery) · [Skill](#skill) · [Assignments](#assignments) · [Exhaustion recovery](#exhaustion-recovery)
-
-### Experience
-
-Source: `content/compendium/compendium_articles/mechanics_experience.yaml`
-
-[Agents](#agents) gain Experience by living through [Missions](#missions). In a [Combat](#combat) an Agent earns Experience from every attack they make and from every attack made on them, and they earn more for surviving the Mission, most of all the first few times. An Agent killed in the Combat keeps nothing. Every point of Experience an Agent gains raises their [skill](#skill) by one point; see [Skill gain](#skill-gain).
-
-| Formulas                      |                                                                        |
-| ----------------------------- | ---------------------------------------------------------------------- |
-| Each attack made that hits    | +4                                                                     |
-| Each attack made that misses  | +2                                                                     |
-| Each time the Agent is hit    | +1                                                                     |
-| Each time the Agent is missed | +2                                                                     |
-| First Mission survived        | +30                                                                    |
-| Second Mission survived       | +25                                                                    |
-| Third Mission survived        | +20                                                                    |
-| Every later Mission survived  | +15                                                                    |
-| Won or lost                   | Survivors gain the same either way                                     |
-| Skill gained                  | +1 skill for each point of Experience                                  |
-| When it counts                | Experience is added after the Combat, so it helps from the next job on |
-
-See also: [Skill gain](#skill-gain) · [Missions](#missions) · [Combat](#combat)
+See also: [Recovery](#recovery) · [Assignments](#assignments) · [Exhaustion recovery](#exhaustion-recovery)
 
 ### Faction operations
 
@@ -452,25 +362,43 @@ An [Agent](#agents) who is Fit to start work is [rested](#rested-agent) and heal
 | Formulas |  |
 | --- | --- |
 | Exhaustion | At most 30 |
-| [Health](#health) | Full: no health lost |
+| [Health](#health) | None of it lost |
 | Deploying to a [Mission site](#mission-sites) | Needs no fitness to start work, only that the Agent could still fight |
 
 See also: [Exhaustion](#exhaustion) · [Health](#health) · [Assignments](#assignments) · [Rested Agent](#rested-agent)
+
+### Growth
+
+Source: `content/compendium/compendium_articles/mechanics_growth.yaml`
+
+An [Agent](#agents) gets better in two ways: by the [Missions](#missions) they survive, and by [Training](#training). Both bring Attribute points to all twelve [Attributes](#attributes) alike, and enough of them raise an Attribute to its next level. Each level costs more than the one before it, so a new Agent gets better soon and a master slowly.
+
+| Formulas                        |                                                                                |
+| ------------------------------- | ------------------------------------------------------------------------------ |
+| Each Mission survived           | +200 Attribute points to each Attribute, whether the Mission is won or lost    |
+| Each [turn](#turns) of Training | +10 Attribute points to each Attribute, plus [Upgrades](#upgrades)             |
+| The first Attribute level       | Costs 100 Attribute points                                                     |
+| Every further Attribute level   | Costs 1.5 times as much as the one before it                                   |
+| Part of the way                 | Counts as well: halfway to the next level, an Attribute is half a level better |
+| When it counts                  | From the next turn on                                                          |
+
+See also: [Attributes](#attributes) · [Training](#training) · [Missions](#missions) · [Training gain](#training-gain)
 
 ### Health
 
 Source: `content/compendium/compendium_articles/mechanics_health.yaml`
 
-Health is how much harm an [Agent](#agents) or an Enemy can still take. Hits in a [Combat](#combat) remove it once [armor](#damage) stops absorbing them, and an Agent whose health reaches zero is killed for good. An Agent who has lost health also fights worse until they have healed.
+Health is how much harm an [Agent](#agents) or an Enemy takes before they die, and it follows from their [Toughness](#toughness). Hits remove it once [armor](#damage) stops absorbing them, and an Agent who has none left is killed for good. An Agent who has lost some of it fights worse until they have healed.
 
 | Formulas |  |
 | --- | --- |
-| Max health of an Agent | 30 |
-| Health at zero | An Agent is killed; an Enemy is dead |
-| Lost health | Lowers [effective skill](#skill) in proportion: half the health, half the skill |
-| Healing | Only on [Recovery](#recovery), where every Agent who survives a [Mission](#missions) below max health is sent |
+| Health | 10 for each [Attribute level](#attributes) of Toughness |
+| None left | An Agent is killed; an Enemy is dead |
+| Lost Health in a [Tactical combat](#tactical-combat) | Lowers [Shooting accuracy](#shooting-accuracy), [Throwing accuracy](#throwing-accuracy), and [Melee skill](#melee-skill): by 4 Attribute levels for all of it, and by a part of that for a part of it |
+| Healing | Only on [Recovery](#recovery), where every Agent who comes back from a [Mission](#missions) with lost Health is sent |
+| [Growth](#growth) of Toughness | Raises the Health an Agent has left as well, and heals nothing |
 
-See also: [Recovery](#recovery) · [Damage](#damage) · [Skill](#skill) · [Equipment and Storage](#equipment-and-storage)
+See also: [Recovery](#recovery) · [Damage](#damage) · [Attributes](#attributes) · [Equipment and Storage](#equipment-and-storage)
 
 ### Hiring and upkeep
 
@@ -487,21 +415,6 @@ Hiring adds an [Agent](#agents) to your Agency for a one-time cost, and every Ag
 | Dismissing | Only an Agent on Standby who is not in transit; they never return |
 
 See also: [Agents](#agents) · [Money and funding](#money-and-funding) · [Agent cap](#agent-cap)
-
-### Hit chance
-
-Source: `content/compendium/compendium_articles/mechanics_hit_chance.yaml`
-
-The hit chance is how likely one attack is to hit. It depends only on how the attacker's [effective skill](#skill) compares with the defender's: equal skill gives an even chance, and twice the skill hits four times in five. No attack is ever certain to hit or to miss.
-
-| Formulas |  |
-| --- | --- |
-| Chance to hit | A² ÷ (A² + D²), rounded down to a tenth of a percent and kept from 0.1% to 99.9%, where A is the effective skill of the attacker and D that of the defender |
-| Read when | At the moment of the attack, so wounds and [exhaustion](#exhaustion) taken earlier in the [Combat](#combat) count |
-| Hit roll | A number from 0 to 999 that the [Combat report](#combat-report) shows beside each attack; the attack hits when it is below the hit chance in tenths of a percent |
-| A hit | Deals [damage](#damage) |
-
-See also: [Damage](#damage) · [Skill](#skill) · [Agent target selection](#agent-target-selection) · [Combat report](#combat-report)
 
 ### In base Agent
 
@@ -520,32 +433,34 @@ See also: [Away Agent](#away-agent) · [Assignments](#assignments) · [Transit](
 
 Source: `content/compendium/compendium_articles/mechanics_incapacitated_agent.yaml`
 
-An Incapacitated Agent is alive but too weakened or too worn down to fight on in a [Combat](#combat). They take no further part in it and are no longer attacked. An [Agent](#agents) who would be incapacitated the moment a Combat starts cannot be [deployed](#missions).
+An Incapacitated Agent is alive but cannot fight on in a [Tactical combat](#tactical-combat). They take no further part in it, nobody attacks them any more, and they come home with the others, also after a [retreat](#retreat). An [Agent](#agents) who would be incapacitated the moment a Tactical combat starts cannot be [deployed](#missions).
 
-| Formulas      |                                                                         |
-| ------------- | ----------------------------------------------------------------------- |
-| Too weakened  | [Effective skill](#skill) at or below 0.1 × skill                       |
-| Too worn down | [Exhaustion](#exhaustion) of 100 or more                                |
-| Alive         | An Agent whose [health](#health) reaches 0 is killed, not incapacitated |
+| Formulas                 |                                                              |
+| ------------------------ | ------------------------------------------------------------ |
+| Too [wounded](#recovery) | No more than 0.1 × their [Health](#health) left              |
+| Too worn down            | [Exhaustion](#exhaustion) of 100 or more                     |
+| Unconscious              | Stunned by a blow or by an Explosive; they may come to again |
+| Alive                    | An Agent who has no Health left is killed, not incapacitated |
 
-See also: [Combat](#combat) · [Deployable Agent](#deployable-agent) · [Exhaustion](#exhaustion)
+See also: [Tactical combat](#tactical-combat) · [Deployable Agent](#deployable-agent) · [Exhaustion](#exhaustion)
 
 ### Investigations
 
 Source: `content/compendium/compendium_articles/mechanics_investigations.yaml`
 
-An Investigation is a team of [Agents](#agents) following a [Lead](#leads). Each [turn](#turns) the team adds progress from its [skill](#skill), and when the progress reaches a hidden target the Investigation completes and takes effect, e.g. by revealing a [Mission site](#mission-sites). Pulling Agents out loses progress, and pulling them all out abandons the Investigation.
+An Investigation is a team of [Agents](#agents) following a [Lead](#leads). Each [turn](#turns) every Agent of the team brings some progress, and when the progress reaches a hidden target the Investigation completes and takes effect, e.g. by revealing a [Mission site](#mission-sites). Pulling Agents out loses progress, and pulling them all out abandons the Investigation.
 
 | Formulas |  |
 | --- | --- |
-| Progress each turn | (Effective skill of the whole team ÷ 100) × team efficiency, rounded down to hundredths |
+| What one Agent brings each turn | (1 + 1 × ([Average level](#attributes) − 3)) × [Work capacity](#exhaustion), rounded down to hundredths |
+| Progress each turn | The sum of what every Agent of the team brings, × team efficiency, rounded down to hundredths |
 | Team efficiency | n^0.8 ÷ n for n Agents at work: 1 for one Agent, and less for each Agent as the team grows |
 | Target | From the required progress of the Lead up to 150% of it, set at the start and hidden |
 | Assessment | At 25% of the required progress you learn the required progress and the range of the target |
-| Removing Agents | Progress × (effective skill that stays ÷ effective skill before), rounded down |
+| Removing Agents | Progress × (what those who stay bring ÷ what the whole team brought), rounded down |
 | Removing every Agent | The Investigation is abandoned; a new one starts from zero |
 | Completion | The effect of the Lead takes place, e.g. a Mission site appears, and the team goes to [Standby](#assignments), [in transit](#transit) |
-| [Exhaustion](#exhaustion) | +1 for each Agent each turn of work |
+| Exhaustion | +1 for each Agent each turn of work |
 | Joining | Agents are in transit for a turn before they add progress |
 
 See also: [Leads](#leads) · [Mission sites](#mission-sites) · [Exhaustion](#exhaustion) · [Following Leads](#following-leads)
@@ -566,6 +481,20 @@ A Lead is a trail your [Agents](#agents) can follow. An [Investigation](#investi
 | One at a time     | A Lead has at most one Investigation under way                                          |
 
 See also: [Investigations](#investigations) · [Mission sites](#mission-sites) · [Following Leads](#following-leads)
+
+### Melee skill
+
+Source: `content/compendium/compendium_articles/attribute_melee_skill.yaml`
+
+How well somebody strikes hand to hand, and how well they ward off such a strike. Only the difference between the two counts, so two beginners hit each other as often as two masters do.
+
+| Formulas |  |
+| --- | --- |
+| Strike chance | A² ÷ (A² + D²), where A is 1.2 to the power of their Melee skill, and D is 1.2 to the power of that of their target |
+| A blow that hits | Deals the [damage](#damage) of 10 whatever their weapon, and brings 42 points of Stun |
+| Wounds | Count like missing [Attribute levels](#attributes): 4 for all of their [Health](#health), and a part of that for a part of it |
+
+See also: [Damage](#damage) · [Able to fight](#able-to-fight)
 
 ### Mission sites
 
@@ -589,18 +518,20 @@ See also: [Missions](#missions) · [Faction operations](#faction-operations) · 
 
 Source: `content/compendium/compendium_articles/mechanics_missions.yaml`
 
-A Mission is your team's one attempt at a [Mission site](#mission-sites). You deploy [Agents](#agents) from base, the [Combat](#combat) is fought when the [turn](#turns) advances, and the Mission is won if no Enemy is left [able to fight](#able-to-fight). Win or lose, the survivors come home [tired](#exhaustion) and a little more skilled.
+A Mission is your team's one attempt at a [Mission site](#mission-sites). You deploy [Agents](#agents) from base, the [Tactical combat](#tactical-combat) is fought when the [turn](#turns) advances, and the Mission is won if no Enemy is left [able to fight](#able-to-fight). Win or lose, the survivors come home [tired](#exhaustion) and better at everything they do.
 
 | Formulas |  |
 | --- | --- |
-| Who can deploy | Agents on [Standby](#assignments) or [Training](#training), however tired, unless too worn down to fight |
+| Who can deploy | Agents on [Standby](#assignments) or [Training](#training) who carry any weapon but a Knife, however tired, unless too worn down to fight |
 | Transport cap | 8 Agents deployed at one time, over all Missions, plus [Upgrades](#upgrades) |
+| Team limit | Each Mission site takes only as many Agents as its Combat map has room for |
 | Won | No Enemy is able to fight; the rewards of the Mission site apply |
 | Lost | The team [retreats](#retreat), or no Agent is able to fight; no reward, and a [Faction operation](#faction-operations) that was not stopped applies its penalty |
-| Exhaustion of survivors | +15, and +1 for each 1% of the team that was killed, rounded up |
-| After the Combat | Survivors below [max health](#health) go to [Recovery](#recovery), the others to Standby; all are [in transit](#transit) for a turn |
+| What survivors learn | +200 [Attribute points](#growth) to each [Attribute](#attributes) |
+| Exhaustion of survivors | +15, and +1 for each 1% of the team that was killed, rounded up, on top of what the Tactical combat cost |
+| After the Tactical combat | Survivors who have lost [Health](#health) go to [Recovery](#recovery), the others to Standby; all are [in transit](#transit) for a turn |
 
-See also: [Mission sites](#mission-sites) · [Combat](#combat) · [Retreat](#retreat) · [Experience](#experience) · [Transport cap](#transport-cap)
+See also: [Mission sites](#mission-sites) · [Tactical combat](#tactical-combat) · [Retreat](#retreat) · [Growth](#growth) · [Transport cap](#transport-cap)
 
 ### Money and funding
 
@@ -634,17 +565,32 @@ Panic measures how frightened the world is, from 0% to 100%. [Faction operations
 
 See also: [Faction operations](#faction-operations) · [Winning and losing](#winning-and-losing) · [Keeping Panic down](#keeping-panic-down)
 
+### Perception
+
+Source: `content/compendium/compendium_articles/attribute_perception.yaml`
+
+How far somebody sees and shoots, how soon they notice an opponent, and how much they hear. It counts against the [Stealth](#stealth) of whoever might be noticed.
+
+| Formulas |  |
+| --- | --- |
+| Sight range | 25 Tiles, and 1 more for each [Attribute level](#attributes) |
+| Noticing distance | 20 Tiles for an opponent who walks, and 2 more for each Attribute level of Perception above their Stealth |
+| Hiding distance | 3 Tiles, and 2 more for each Attribute level; only from there on does cover hide an opponent in full |
+| Hearing | 0.5 Tiles farther for each Attribute level of Perception above the Stealth of whoever is heard |
+
+See also: [Stealth](#stealth) · [Tactical combat](#tactical-combat)
+
 ### Recovering Agent
 
 Source: `content/compendium/compendium_articles/mechanics_recovering_agent.yaml`
 
-A Recovering Agent has come home [wounded](#recovery) from a [Mission](#missions) and has arrived on Recovery, where they heal and rest. They are [in base](#in-base-agent), but they cannot be given orders until they are back at [max health](#health).
+A Recovering Agent has come home [wounded](#recovery) from a [Mission](#missions) and has arrived on Recovery, where they heal and rest. They are [in base](#in-base-agent), but they cannot be given orders until they have all their [Health](#health) back.
 
 | Formulas   |                                                                                       |
 | ---------- | ------------------------------------------------------------------------------------- |
 | Recovering | On Recovery and no longer [in transit](#transit)                                      |
 | Orders     | None: they cannot be deployed, sent away, trained, or [dismissed](#hiring-and-upkeep) |
-| Leaving    | Back on [Standby](#assignments) at once when their health is full                     |
+| Leaving    | Back on [Standby](#assignments) at once when they have all their Health back          |
 
 See also: [Recovery](#recovery) · [In base Agent](#in-base-agent) · [Health](#health)
 
@@ -652,29 +598,44 @@ See also: [Recovery](#recovery) · [In base Agent](#in-base-agent) · [Health](#
 
 Source: `content/compendium/compendium_articles/mechanics_recovery.yaml`
 
-An [Agent](#agents) who comes back from a [Mission](#missions) with lost [health](#health) goes to Recovery and stays there until they are back at max health. You cannot send an Agent to Recovery or take them off early. A [recovering Agent](#recovering-agent) also rests, so their [exhaustion](#exhaustion) falls.
+An [Agent](#agents) who comes back from a [Mission](#missions) with lost [Health](#health) goes to Recovery and stays there until they have all of it back. You cannot send an Agent to Recovery or take them off early. A [recovering Agent](#recovering-agent) also rests, so their [exhaustion](#exhaustion) falls.
 
 | Formulas |  |
 | --- | --- |
-| Health regained each [turn](#turns) | 2% of max health, plus [Upgrades](#upgrades), rounded up to hundredths |
+| Health regained each [turn](#turns) | 2% of all the Health the Agent can have, plus [Upgrades](#upgrades), rounded up to hundredths |
 | Exhaustion lost each turn | 5, plus Upgrades, as on [Standby](#assignments) |
-| First healing | A survivor arrives the turn after the [Combat](#combat) and starts to heal the turn after that |
-| At max health | The Agent returns to Standby at once, without [transit](#transit) |
+| First healing | A survivor arrives the turn after the [Tactical combat](#tactical-combat) and starts to heal the turn after that |
+| Once healed | The Agent returns to Standby at once, without [transit](#transit) |
 | While on Recovery | No orders, no [income](#money-and-funding), no [Training](#training), no dismissal; [upkeep](#hiring-and-upkeep) is still paid |
 
 See also: [Health](#health) · [Exhaustion](#exhaustion) · [Health recovery](#health-recovery) · [Exhaustion recovery](#exhaustion-recovery)
+
+### Reflexes
+
+Source: `content/compendium/compendium_articles/attribute_reflexes.yaml`
+
+How soon somebody answers what happens, and how fast they swing round, raise their weapon, and aim it. Whoever is quicker shoots first.
+
+| Formulas |  |
+| --- | --- |
+| Reaction time | How long it takes them to answer what they see or hear |
+| Handling time | How long it takes them to swing round, to raise their weapon, and to aim it; longer with a heavy one |
+| From [Attribute level](#attributes) 5 on | Both are 5 ÷ their Attribute level of what they are at Attribute level 5 |
+| Below it | Both are longer by 0.2 × what they are at Attribute level 5 for each Attribute level they lack |
+
+See also: [Tactical combat](#tactical-combat) · [Perception](#perception)
 
 ### Rested Agent
 
 Source: `content/compendium/compendium_articles/mechanics_rested_agent.yaml`
 
-A Rested Agent has no [exhaustion](#exhaustion) left, so more rest cannot make them any fresher. Their [health](#health) may still be low.
+A Rested Agent has no [exhaustion](#exhaustion) left, so more rest cannot make them any fresher. They may still have lost [Health](#health).
 
 | Formulas |  |
 | --- | --- |
 | Exhaustion | 0 |
 | Getting there | Each [turn](#turns) on [Standby](#assignments) or [Recovery](#recovery) lowers exhaustion by 5, plus [Upgrades](#upgrades) |
-| Max [combat rating](#combat-rating) | The combat rating the [Agent](#agents) would have if they were Rested and had lost no health |
+| Max [combat rating](#combat-rating) | The combat rating the [Agent](#agents) would have if they were Rested and had lost no Health |
 
 See also: [Exhaustion](#exhaustion) · [Fit to start work](#fit-to-start-work) · [Combat rating](#combat-rating)
 
@@ -682,76 +643,166 @@ See also: [Exhaustion](#exhaustion) · [Fit to start work](#fit-to-start-work) �
 
 Source: `content/compendium/compendium_articles/mechanics_retreat.yaml`
 
-Your team does not fight to the last [Agent](#agents). After each round of a [Combat](#combat) it weighs how the fight is going, and it retreats when it has lost much of its strength while the Enemies keep enough of theirs. A retreat loses the [Mission](#missions) but saves the survivors.
+Your team does not fight to the last [Agent](#agents). It weighs at every moment how the fight is going, and it retreats when it has lost much of its [Combat rating](#combat-rating) while the Enemies keep enough of theirs. A retreat loses the [Mission](#missions) but saves the survivors.
 
 | Formulas |  |
 | --- | --- |
-| The team retreats when both hold | Its [Combat rating](#combat-rating) is below 0.4 × what it was at the start, and the Combat rating of the Enemies is at least 0.9 × that of the team now |
-| Checked | After each round, once both sides have attacked |
+| The team retreats when both hold | Its Combat rating is below 0.4 × what it was at the start, and the Combat rating of the Enemies it knows of is at least 0.9 × that of the team now |
+| Getting away | Every Agent [able to fight](#able-to-fight) goes back to where the team came from; the [Tactical combat](#tactical-combat) ends once all are there |
 | Result | The Mission is lost |
 | [Exhaustion](#exhaustion) | Survivors gain as much as after any other Mission |
 
-See also: [Combat](#combat) · [Combat outcome](#combat-outcome) · [Missions](#missions)
+See also: [Tactical combat](#tactical-combat) · [Combat outcome](#combat-outcome) · [Missions](#missions)
 
-### Skill
+### Shooting accuracy
 
-Source: `content/compendium/compendium_articles/mechanics_skill.yaml`
+Source: `content/compendium/compendium_articles/attribute_shooting_accuracy.yaml`
 
-Skill is how good an [Agent](#agents) is at everything they do: earning [money](#money-and-funding), investigating, and fighting. [Training](#training) and [Missions](#missions) raise it for good, and nothing lowers it. Lost [health](#health) and [exhaustion](#exhaustion) reduce how much of their skill an Agent can use, until they have healed and [rested](#rested-agent); what is left is their effective skill.
+How near to where somebody aims their shots go. Every shot strays somewhere within their Firing cone, and the better they shoot, the narrower it is.
 
 | Formulas |  |
 | --- | --- |
-| Effective skill | Skill × (health ÷ max health) × exhaustion factor, rounded down |
-| Exhaustion factor | 100% up to 30 exhaustion, then 1% less for each point above it, down to 0% |
-| Used for | [Contracting](#contracting) income, [Investigation](#investigations) progress, and every attack and defense in a [Combat](#combat) |
-| Enemies | The same rule applies to every Enemy |
+| Firing cone from [Attribute level](#attributes) 5 on | The Spread of their weapon × 5 ÷ their Attribute level |
+| Firing cone below it | The Spread of their weapon, and 0.2 × that more for each Attribute level they lack |
+| Wounds | Count like missing Attribute levels: 4 for all of their [Health](#health), and a part of that for a part of it |
 
-See also: [Skill gain](#skill-gain) · [Health](#health) · [Exhaustion](#exhaustion)
+See also: [Tactical combat](#tactical-combat) · [Combat rating](#combat-rating) · [Composure](#composure)
 
-### Skill gain
+### Speed
 
-Source: `content/compendium/compendium_articles/mechanics_skill_gain.yaml`
+Source: `content/compendium/compendium_articles/attribute_speed.yaml`
 
-An [Agent](#agents)'s [skill](#skill) rises in two ways: by [Training](#training), and by the [Experience](#experience) they gain from the [Missions](#missions) they survive. Every point of Experience becomes one point of skill.
+How fast somebody goes, whether they creep, walk, or sprint. Whoever is fast spends less time in the open and is sooner behind the next cover.
 
-| Formulas                        |                                |
-| ------------------------------- | ------------------------------ |
-| Each [turn](#turns) of Training | +1, plus [Upgrades](#upgrades) |
-| Each point of Experience        | +1                             |
+| Formulas      |                                                                                                    |
+| ------------- | -------------------------------------------------------------------------------------------------- |
+| Standard pace | 0.2 Tiles in each Time Unit, and 0.02 more for each [Attribute level](#attributes)                 |
+| Sprint pace   | Faster than the Standard pace, but it takes Energy, is heard farther off, and spoils the next shot |
+| Slower        | Goes whoever carries more than their [Carrying capacity](#strength), and whoever is under fire     |
 
-See also: [Skill](#skill) · [Training](#training) · [Experience](#experience) · [Training skill gain](#training-skill-gain)
+See also: [Endurance](#endurance) · [Strength](#strength) · [Composure](#composure)
+
+### Stealth
+
+Source: `content/compendium/compendium_articles/attribute_stealth.yaml`
+
+How near somebody comes before an opponent notices them, and how little is heard of them. It counts against the [Perception](#perception) of that opponent.
+
+| Formulas |  |
+| --- | --- |
+| Noticing distance | 20 Tiles for whoever walks, 16 for whoever creeps or stands still, and 25 for whoever sprints |
+| Noise | A step is heard 5 Tiles off, a cautious one 1, and one at a sprint 8 |
+| Better than their Perception | Each [Attribute level](#attributes) of Stealth above it takes 2 Tiles off the Noticing distance and 0.5 off the Noise, and each below it adds as much |
+| A shot | Is heard 40 Tiles off, whoever fires it |
+
+See also: [Perception](#perception) · [Tactical combat](#tactical-combat)
+
+### Strength
+
+Source: `content/compendium/compendium_articles/attribute_strength.yaml`
+
+How much somebody carries with ease, and how far they throw. Heavy [armor](#damage) and the bigger weapons are for the strong, because whoever carries too much goes slower.
+
+| Formulas |  |
+| --- | --- |
+| Carrying capacity | 5 kg for each [Attribute level](#attributes) |
+| Too heavy a load | Takes the share off their pace that it lies above their Carrying capacity, e.g. a tenth for a tenth too much |
+| Throw range | 10 Tiles, and 1 more for each Attribute level |
+
+See also: [Equipment and Storage](#equipment-and-storage) · [Throwing accuracy](#throwing-accuracy)
+
+### Tactical combat
+
+Source: `content/compendium/compendium_articles/mechanics_combat.yaml`
+
+A Tactical combat decides a [Mission](#missions). It is fought on the Combat map of the [Mission site](#mission-sites), where both sides act at the same time: they go from cover to cover, shoot, throw Explosives, and strike hand to hand. Each side knows only of the opponents whom it has seen or heard. Your [Agents](#agents) know their trade and decide for themselves what they do.
+
+| Formulas |  |
+| --- | --- |
+| Who fights | Your deployed team against every Enemy at the Mission site, each side from its own part of the Combat map |
+| A shot | Strays a little, and hits the first thing in its way, e.g. a wall, its target, or somebody behind them |
+| Cover | Stops the shots that hit it, so whoever kneels behind it is hard to hit, until an opponent comes round it |
+| Fire that comes close | Keeps heads down: whoever is shot at too much stops shooting for a while, whether they are hit or not |
+| Loss and fear | May cost a [Combatant](#combatant) their nerve, so that they freeze, run, or shoot wildly for a while |
+| Hearing | A shot is heard 40 Tiles off, and it tells who fired it |
+| Tiles and Time Units | A Tile of the Combat map is a metre wide, and ten Time Units are a second |
+| End of the Tactical combat | As soon as no Enemy or no Agent is [able to fight](#able-to-fight), or once your team has [retreated](#retreat) |
+
+See also: [Combatant](#combatant) · [Attributes](#attributes) · [Combat outcome](#combat-outcome) · [Combat rating](#combat-rating) · [Damage](#damage) · [Retreat](#retreat) · [Tactical combat report](#tactical-combat-report)
+
+### Tactical combat report
+
+Source: `content/compendium/compendium_articles/mechanics_combat_report.yaml`
+
+Every [Tactical combat](#tactical-combat) leaves a Tactical combat report, which tells how it ended and what became of each [Combatant](#combatant). The [Turn](#turns) report holds it, and from there you can watch the whole Tactical combat again.
+
+| Formulas |  |
+| --- | --- |
+| Outcome | The [Combat outcome](#combat-outcome), and how long the Tactical combat took |
+| Combatants | Each with their [Health](#health), their [armor](#damage), and their [exhaustion](#exhaustion) at the start and at the end, the damage they dealt and took, and who killed them |
+| [Combat ratings](#combat-rating) | Of each side at the start and at the end |
+| Kept | In full in the Turn report of its turn; a short summary in the History for the rest of the Campaign |
+
+See also: [Combat outcome](#combat-outcome) · [Combat rating](#combat-rating)
 
 ### Team Combat rating adjustment
 
 Source: `content/compendium/compendium_articles/mechanics_team_combat_rating_adjustment.yaml`
 
-A side is worth more than the sum of its [Combatants](#combatant), because more Combatants share the other side's attacks. Your team is also worth less when a few skilled [Agents](#agents) carry it, because every Agent dies to the same harm whatever their [skill](#skill), so such a team loses most of its strength with its first few dead. The Team Combat rating adjustment multiplies the [Combat rating](#combat-rating) of a side by both.
+A side is worth more than the sum of its [Combatants](#combatant), because more Combatants share the fire of the other side. Your team is also worth less when a few good [Agents](#agents) carry it, because every Agent falls to a few hits whoever they are, so such a team is worth little once the first few of them are dead. The Team Combat rating adjustment multiplies the [Combat rating](#combat-rating) of a side by both.
 
 | Formulas |  |
 | --- | --- |
 | Team size factor | n ^ (1.3 − 1), where n is the number of Combatants of the side [able to fight](#able-to-fight) |
-| Skill evenness factor | 1 − 0.25 × the Gini coefficient of your Agents' effective skill |
-| Gini coefficient | 0 when every Agent has the same effective skill, and nearer 1 the more of it a few Agents hold: Agents of skill 900, 100, 100, and 100 have 0.5 |
+| Skill evenness factor | 1 − 0.25 × the Gini coefficient of your Agents' shooting, as the Combat rating counts it |
+| Gini coefficient | 0 when every Agent shoots equally well, and nearer 1 the more of it a few Agents hold: Agents of [Shooting accuracy](#shooting-accuracy) 9, 1, 1, and 1 have 0.5 |
 | Enemies | The team size factor |
 | Your team | The team size factor × the skill evenness factor |
 
-See also: [Combat rating](#combat-rating) · [Enemy target selection](#enemy-target-selection) · [Skill](#skill)
+See also: [Combat rating](#combat-rating) · [Attributes](#attributes)
+
+### Throwing accuracy
+
+Source: `content/compendium/compendium_articles/attribute_throwing_accuracy.yaml`
+
+How near to where somebody throws an Explosive it comes down. The farther the throw, the farther off it may land.
+
+| Formulas |  |
+| --- | --- |
+| Throw scatter from [Attribute level](#attributes) 5 on | At most 0.1 × the distance × 5 ÷ their Attribute level |
+| Throw scatter below it | At most 0.1 × the distance, and 0.2 × that more for each Attribute level they lack |
+| Wounds | Count like missing Attribute levels: 4 for all of their [Health](#health), and a part of that for a part of it |
+
+See also: [Tactical combat](#tactical-combat) · [Strength](#strength)
+
+### Toughness
+
+Source: `content/compendium/compendium_articles/attribute_toughness.yaml`
+
+How much harm somebody takes before they fall. A hit uses up their [armor](#damage) first, so Toughness counts most for whoever wears little of it.
+
+| Formulas          |                                                   |
+| ----------------- | ------------------------------------------------- |
+| [Health](#health) | 10 points for each [Attribute level](#attributes) |
+| Out of the fight  | With no more than 0.1 × their Health left         |
+
+See also: [Health](#health) · [Damage](#damage) · [Able to fight](#able-to-fight)
 
 ### Training
 
 Source: `content/compendium/compendium_articles/mechanics_training.yaml`
 
-Training raises an [Agent](#agents)'s [skill](#skill) a little every [turn](#turns). It happens at base, so an Agent on Training can be [deployed](#missions) to a [Mission site](#mission-sites) at once. Only as many Agents can train at one time as the Training cap allows, and a [tired](#exhaustion) Agent may learn nothing in a turn.
+Training raises all of an [Agent](#agents)'s [Attributes](#attributes) a little every [turn](#turns). It happens at base, so an Agent on Training can be [deployed](#missions) to a [Mission site](#mission-sites) at once. Only as many Agents can train at one time as the Training cap allows, and a [tired](#exhaustion) Agent may learn nothing in a turn.
 
 | Formulas |  |
 | --- | --- |
-| Skill gained each turn | +1, plus [Upgrades](#upgrades) |
-| Chance to gain it | Certain up to 30 exhaustion; above it, 1% less likely for each further point |
+| Gained each turn | +10 [Attribute points](#growth) to each Attribute, plus [Upgrades](#upgrades) |
+| Chance to gain them | Certain up to 30 exhaustion; above it, 1% less likely for each further point |
 | Exhaustion | +1 each turn |
 | Training cap | 10 Agents, plus Upgrades |
 | Moving between [Standby](#assignments) and Training | At once, without [transit](#transit) |
 
-See also: [Skill gain](#skill-gain) · [Exhaustion](#exhaustion) · [Training cap](#training-cap) · [Training skill gain](#training-skill-gain)
+See also: [Growth](#growth) · [Exhaustion](#exhaustion) · [Training cap](#training-cap) · [Training gain](#training-gain)
 
 ### Transit
 
@@ -767,7 +818,7 @@ Source: `content/compendium/compendium_articles/mechanics_transit.yaml`
 | Deploying to a [Mission site](#mission-sites) | No transit on the way there; survivors are in transit on the way back |
 | A hired Agent | In transit to Standby |
 | Leaving [Recovery](#recovery) | No transit |
-| While in transit | No [income](#money-and-funding), no [skill gain](#skill-gain), no progress, no healing, and no rest |
+| While in transit | No [income](#money-and-funding), no Training, no progress, no healing, and no rest |
 
 See also: [Assignments](#assignments)
 
@@ -781,9 +832,9 @@ The game is played in turns. During a turn you give orders, and each takes effec
 | --- | --- |
 | 1. Income | Funding and [Contracting](#contracting) income are added to your money |
 | 2. Upkeep | Upkeep is paid for every [Agent](#agents) |
-| 3. [Training](#training) | Agents on Training gain [skill](#skill) |
+| 3. [Training](#training) | Agents on Training gain [Attribute points](#growth) |
 | 4. [Investigations](#investigations) | Investigations gain progress, and those that reach their target complete |
-| 5. [Missions](#missions) | Every [Combat](#combat) is fought, and the rewards and penalties of each Mission apply |
+| 5. [Missions](#missions) | Every [Tactical combat](#tactical-combat) is fought, and the rewards and penalties of each Mission apply |
 | 6. [Mission sites](#mission-sites) | Open Mission sites count down, and those out of time expire |
 | 7. [Factions](#factions) | Factions grow more active and carry out [operations](#faction-operations) |
 | 8. Rest | Agents on [Recovery](#recovery) heal, and Agents on [Standby](#assignments) or Recovery lose [exhaustion](#exhaustion) |
@@ -797,17 +848,33 @@ See also: [A turn at the Agency](#a-turn-at-the-agency) · [Winning and losing](
 
 Source: `content/compendium/compendium_articles/mechanics_upgrades.yaml`
 
-Upgrades are permanent improvements bought with [money](#money-and-funding). Each purchase adds a fixed amount to one thing: a cap of the Agency or how fast every [Agent](#agents) trains, rests, or heals. An Upgrade can be bought any number of times.
+Upgrades are permanent improvements bought with [money](#money-and-funding). Each purchase adds a fixed amount to one thing: a cap of the Agency or how fast every [Agent](#agents) trains, rests, or heals. You can buy an Upgrade again and again, though a few of them only so many times.
 
 | Formulas                                 |                                                                |
 | ---------------------------------------- | -------------------------------------------------------------- |
 | Price                                    | Fixed for each Upgrade; it never rises                         |
-| Buying again                             | Every purchase adds the same amount, without limit             |
+| Buying again                             | Every purchase adds the same amount                            |
 | Caps                                     | Raised at once                                                 |
 | [Training](#training), rest, and healing | Faster from the next [turn](#turns)                            |
 | Who benefits                             | Every Agent, including those [hired](#hiring-and-upkeep) later |
 
-See also: [Agent cap](#agent-cap) · [Transport cap](#transport-cap) · [Training cap](#training-cap) · [Training skill gain](#training-skill-gain) · [Exhaustion recovery](#exhaustion-recovery) · [Health recovery](#health-recovery)
+See also: [Agent cap](#agent-cap) · [Transport cap](#transport-cap) · [Training cap](#training-cap) · [Training gain](#training-gain) · [Exhaustion recovery](#exhaustion-recovery) · [Health recovery](#health-recovery)
+
+### Willpower
+
+Source: `content/compendium/compendium_articles/attribute_willpower.yaml`
+
+How much loss and fear somebody bears before they may lose their nerve. Whoever does freezes, flees, or shoots wildly for a while, and takes no part in what their side does.
+
+| Formulas |  |
+| --- | --- |
+| Nerve threshold | 10 points of Morale damage for each [Attribute level](#attributes); the more somebody has above it, the likelier they lose their nerve |
+| Somebody of their side falls | Up to 20 points, and less in a large team |
+| A wound | 40 points for all of their [Health](#health), and a part of that for a part of it |
+| An opponent falls | Takes up to 10 points off again |
+| [Exhaustion](#exhaustion) above 30 | Adds 0.5 for each point |
+
+See also: [Tactical combat](#tactical-combat) · [Exhaustion](#exhaustion) · [Composure](#composure)
 
 ### Winning and losing
 
@@ -833,13 +900,15 @@ Source: `content/compendium/compendium_articles/field_agent_article.yaml`
 
 The backbone of the Agency: a trained [operative](#operative) who can investigate, earn [money](#money-and-funding) on contract, train, or fight. Every [Agent](#agents) you [hire](#hiring-and-upkeep) starts as a Field agent and grows through [Training](#training) and the [Missions](#missions) they survive.
 
-| `field_agent` | AgentArchetype     |
-| ------------- | ------------------ |
-| `name`        | `Field agent`      |
-| `base_skill`  | `100`              |
-| `base_health` | `30`               |
-| `weapon`      | `combat_pistol`    |
-| `armor`       | `standard_uniform` |
+| `field_agent` | AgentArchetype                                                                |
+| ------------- | ----------------------------------------------------------------------------- |
+| `name`        | `Field agent`                                                                 |
+| `description` | `Somebody the Agency hired, the better the more Missions they have survived.` |
+| `level`       | `3`                                                                           |
+| `weapon`      | `combat_pistol`                                                               |
+| `armor`       | `standard_uniform`                                                            |
+| `base_skill`  | `100`                                                                         |
+| `base_health` | `30`                                                                          |
 
 ## Subject articles: AmmoType
 
@@ -847,7 +916,7 @@ The backbone of the Agency: a trained [operative](#operative) who can investigat
 
 Source: `content/compendium/compendium_articles/laser_pistol_battery_article.yaml`
 
-Power cells for the [laser pistol](#laser-pistol). Each attack an [Agent](#agents) makes with such a weapon spends one.
+Power cells for the [laser pistol](#laser-pistol).
 
 | `laser_pistol_battery` | AmmoType               |
 | ---------------------- | ---------------------- |
@@ -860,7 +929,7 @@ See also: [Equipment and Storage](#equipment-and-storage)
 
 Source: `content/compendium/compendium_articles/laser_rifle_battery_article.yaml`
 
-Power cells for the [laser rifle](#laser-rifle) and the [augmented laser rifle](#augmented-laser-rifle). Each attack an [Agent](#agents) makes with such a weapon spends one.
+Power cells for the [laser rifle](#laser-rifle) and the [augmented laser rifle](#augmented-laser-rifle).
 
 | `laser_rifle_battery` | AmmoType              |
 | --------------------- | --------------------- |
@@ -873,7 +942,7 @@ See also: [Equipment and Storage](#equipment-and-storage)
 
 Source: `content/compendium/compendium_articles/machine_gun_ammo_article.yaml`
 
-Belts of [rounds](#equipment-and-storage) for the [machine gun](#machine-gun). Each attack an [Agent](#agents) makes with such a weapon spends one.
+Belts of [rounds](#equipment-and-storage) for the [machine gun](#machine-gun).
 
 | `machine_gun_ammo` | AmmoType           |
 | ------------------ | ------------------ |
@@ -886,7 +955,7 @@ See also: [Equipment and Storage](#equipment-and-storage)
 
 Source: `content/compendium/compendium_articles/pistol_ammo_article.yaml`
 
-[Rounds](#equipment-and-storage) for the [basic pistol](#basic-pistol) and the [combat pistol](#combat-pistol). Each attack an [Agent](#agents) makes with such a weapon spends one.
+[Rounds](#equipment-and-storage) for the [basic pistol](#basic-pistol) and the [combat pistol](#combat-pistol).
 
 | `pistol_ammo` | AmmoType      |
 | ------------- | ------------- |
@@ -899,7 +968,7 @@ See also: [Equipment and Storage](#equipment-and-storage)
 
 Source: `content/compendium/compendium_articles/rifle_ammo_article.yaml`
 
-[Rounds](#equipment-and-storage) for the [rifle](#rifle) and the [augmented rifle](#augmented-rifle). Each attack an [Agent](#agents) makes with such a weapon spends one.
+[Rounds](#equipment-and-storage) for the [rifle](#rifle) and the [augmented rifle](#augmented-rifle).
 
 | `rifle_ammo` | AmmoType     |
 | ------------ | ------------ |
@@ -1003,7 +1072,7 @@ A [battle suit](#battle-suit) with extra plating, built to breach a defended pos
 
 Source: `content/compendium/compendium_articles/standard_uniform_article.yaml`
 
-The uniform the Agency issues to every [Agent](#agents), with an [armor](#damage) of 0. An Agent wears it whenever they wear no other armor, and nobody can take it away. In a [Combat](#combat), a hit wears down armor before it removes any [health](#health), and armor is whole again for the next Combat.
+The uniform the Agency issues to every [Agent](#agents), with an [armor](#damage) of 0. An Agent wears it whenever they wear no other armor, and nobody can take it away. In a Combat, a hit wears down armor before it removes any [health](#health), and armor is whole again for the next Combat.
 
 | `standard_uniform` | Armor              |
 | ------------------ | ------------------ |
@@ -1031,14 +1100,18 @@ Source: `content/compendium/compendium_articles/commander_article.yaml`
 
 A senior officer who directs the larger [operations](#faction-operations) of a cult, and fights as well as several [Soldiers](#soldier).
 
-| `commander`    | EnemyArchetype |
-| -------------- | -------------- |
-| `name`         | `Commander`    |
-| `abbreviation` | `cmdr`         |
-| `base_skill`   | `300`          |
-| `base_health`  | `40`           |
-| `weapon`       | `laser_pistol` |
-| `armor`        | `battle_suit`  |
+| `commander`    | EnemyArchetype                               |
+| -------------- | -------------------------------------------- |
+| `name`         | `Commander`                                  |
+| `abbreviation` | `cmdr`                                       |
+| `description`  | `Leads elites, with a Laser pistol in hand.` |
+| `level`        | `9`                                          |
+| `terror`       | `8`                                          |
+| `weapon`       | `laser_pistol`                               |
+| `armor`        | `battle_suit`                                |
+| `explosives`   | `{"stun_grenade":1}`                         |
+| `base_skill`   | `300`                                        |
+| `base_health`  | `40`                                         |
 
 ### Cult leader
 
@@ -1046,14 +1119,18 @@ Source: `content/compendium/compendium_articles/cult_leader_article.yaml`
 
 The heart of a cult, guarded in its headquarters. Only a strong, [rested](#rested-agent) team should face the Cult leader, who must be captured and interrogated before the cult can be ended.
 
-| `cult_leader`  | EnemyArchetype          |
-| -------------- | ----------------------- |
-| `name`         | `Cult leader`           |
-| `abbreviation` | `cldr`                  |
-| `base_skill`   | `800`                   |
-| `base_health`  | `80`                    |
-| `weapon`       | `augmented_laser_rifle` |
-| `armor`        | `augmented_battle_suit` |
+| `cult_leader`  | EnemyArchetype                                                                         |
+| -------------- | -------------------------------------------------------------------------------------- |
+| `name`         | `Cult leader`                                                                          |
+| `abbreviation` | `cldr`                                                                                 |
+| `description`  | `Thinks that nothing can happen to them, and the sight of them shakes everybody else.` |
+| `level`        | `11`                                                                                   |
+| `terror`       | `25`                                                                                   |
+| `weapon`       | `augmented_laser_rifle`                                                                |
+| `armor`        | `augmented_battle_suit`                                                                |
+| `explosives`   | `{"incendiary_grenade":2}`                                                             |
+| `base_skill`   | `800`                                                                                  |
+| `base_health`  | `80`                                                                                   |
 
 ### Elite
 
@@ -1061,14 +1138,18 @@ Source: `content/compendium/compendium_articles/elite_article.yaml`
 
 A hand-picked veteran, far more dangerous than a [Soldier](#soldier). Only well-trained [Agents](#agents) meet an Elite on even terms.
 
-| `elite`        | EnemyArchetype   |
-| -------------- | ---------------- |
-| `name`         | `Elite`          |
-| `abbreviation` | `elit`           |
-| `base_skill`   | `250`            |
-| `base_health`  | `40`             |
-| `weapon`       | `machine_gun`    |
-| `armor`        | `tactical_armor` |
+| `elite`        | EnemyArchetype                                  |
+| -------------- | ----------------------------------------------- |
+| `name`         | `Elite`                                         |
+| `abbreviation` | `elit`                                          |
+| `description`  | `One of the best there are, in Tactical armor.` |
+| `level`        | `8`                                             |
+| `terror`       | `6`                                             |
+| `weapon`       | `augmented_rifle`                               |
+| `armor`        | `tactical_armor`                                |
+| `explosives`   | `{"frag_grenade":2,"stun_grenade":1}`           |
+| `base_skill`   | `250`                                           |
+| `base_health`  | `40`                                            |
 
 ### Handler
 
@@ -1076,14 +1157,17 @@ Source: `content/compendium/compendium_articles/handler_article.yaml`
 
 A junior officer who runs a cell of [Initiates](#initiate) and [Operatives](#operative).
 
-| `handler`      | EnemyArchetype  |
-| -------------- | --------------- |
-| `name`         | `Handler`       |
-| `abbreviation` | `hndl`          |
-| `base_skill`   | `80`            |
-| `base_health`  | `25`            |
-| `weapon`       | `combat_pistol` |
-| `armor`        | `padded_jacket` |
+| `handler`      | EnemyArchetype                                                |
+| -------------- | ------------------------------------------------------------- |
+| `name`         | `Handler`                                                     |
+| `abbreviation` | `hndl`                                                        |
+| `description`  | `Tells the others what to do, and knows how to use a pistol.` |
+| `level`        | `4`                                                           |
+| `weapon`       | `combat_pistol`                                               |
+| `armor`        | `padded_jacket`                                               |
+| `explosives`   | `{"stun_grenade":1}`                                          |
+| `base_skill`   | `80`                                                          |
+| `base_health`  | `25`                                                          |
 
 ### High commander
 
@@ -1091,29 +1175,35 @@ Source: `content/compendium/compendium_articles/high_commander_article.yaml`
 
 One of the few who answer only to the [Cult leader](#cult-leader). A High commander is a match for a whole team of new [Agents](#agents).
 
-| `high_commander` | EnemyArchetype           |
-| ---------------- | ------------------------ |
-| `name`           | `High commander`         |
-| `abbreviation`   | `hcmd`                   |
-| `base_skill`     | `500`                    |
-| `base_health`    | `50`                     |
-| `weapon`         | `laser_rifle`            |
-| `armor`          | `reinforced_battle_suit` |
+| `high_commander` | EnemyArchetype                              |
+| ---------------- | ------------------------------------------- |
+| `name`           | `High commander`                            |
+| `abbreviation`   | `hcmd`                                      |
+| `description`    | `A Commander who has outlived every other.` |
+| `level`          | `10`                                        |
+| `terror`         | `12`                                        |
+| `weapon`         | `laser_rifle`                               |
+| `armor`          | `reinforced_battle_suit`                    |
+| `explosives`     | `{"frag_grenade":2}`                        |
+| `base_skill`     | `500`                                       |
+| `base_health`    | `50`                                        |
 
 ### Initiate
 
 Source: `content/compendium/compendium_articles/initiate_article.yaml`
 
-A new recruit of a hostile cult, with more zeal than [skill](#skill). Initiates are dangerous mainly in numbers.
+A new recruit of a hostile cult, with more zeal than skill. Initiates are dangerous mainly in numbers.
 
-| `initiate`     | EnemyArchetype   |
-| -------------- | ---------------- |
-| `name`         | `Initiate`       |
-| `abbreviation` | `init`           |
-| `base_skill`   | `40`             |
-| `base_health`  | `20`             |
-| `weapon`       | `basic_pistol`   |
-| `armor`        | `basic_clothing` |
+| `initiate`     | EnemyArchetype                                                           |
+| -------------- | ------------------------------------------------------------------------ |
+| `name`         | `Initiate`                                                               |
+| `abbreviation` | `init`                                                                   |
+| `description`  | `A believer with a pistol, who has learned little else than to believe.` |
+| `level`        | `2`                                                                      |
+| `weapon`       | `basic_pistol`                                                           |
+| `armor`        | `basic_clothing`                                                         |
+| `base_skill`   | `40`                                                                     |
+| `base_health`  | `20`                                                                     |
 
 ### Lieutenant
 
@@ -1121,44 +1211,53 @@ Source: `content/compendium/compendium_articles/lieutenant_article.yaml`
 
 An officer who [leads](#leads) [Soldiers](#soldier) in the field, and fights a little better than those under command.
 
-| `lieutenant`   | EnemyArchetype              |
-| -------------- | --------------------------- |
-| `name`         | `Lieutenant`                |
-| `abbreviation` | `ltnt`                      |
-| `base_skill`   | `140`                       |
-| `base_health`  | `30`                        |
-| `weapon`       | `augmented_rifle`           |
-| `armor`        | `reinforced_ballistic_vest` |
+| `lieutenant`   | EnemyArchetype                                    |
+| -------------- | ------------------------------------------------- |
+| `name`         | `Lieutenant`                                      |
+| `abbreviation` | `ltnt`                                            |
+| `description`  | `Leads soldiers, and is better than any of them.` |
+| `level`        | `6`                                               |
+| `weapon`       | `augmented_rifle`                                 |
+| `armor`        | `reinforced_ballistic_vest`                       |
+| `explosives`   | `{"frag_grenade":1}`                              |
+| `base_skill`   | `140`                                             |
+| `base_health`  | `30`                                              |
 
 ### Operative
 
 Source: `content/compendium/compendium_articles/operative_article.yaml`
 
-A cult member trusted with real work. Operatives shoot straighter than [Initiates](#initiate) and stand beside them in most fights.
+A cult member trusted with real work, and about as good as an [Agent](#agents) whom you have just [hired](#hiring-and-upkeep). Operatives shoot straighter than [Initiates](#initiate) and stand beside them in most fights.
 
-| `operative`    | EnemyArchetype   |
-| -------------- | ---------------- |
-| `name`         | `Operative`      |
-| `abbreviation` | `oper`           |
-| `base_skill`   | `60`             |
-| `base_health`  | `25`             |
-| `weapon`       | `combat_pistol`  |
-| `armor`        | `basic_clothing` |
+| `operative`    | EnemyArchetype                                                          |
+| -------------- | ----------------------------------------------------------------------- |
+| `name`         | `Operative`                                                             |
+| `abbreviation` | `oper`                                                                  |
+| `description`  | `Has done this before, and brings a Submachine gun and a Stun grenade.` |
+| `level`        | `3`                                                                     |
+| `weapon`       | `submachine_gun`                                                        |
+| `armor`        | `basic_clothing`                                                        |
+| `explosives`   | `{"stun_grenade":1}`                                                    |
+| `base_skill`   | `60`                                                                    |
+| `base_health`  | `25`                                                                    |
 
 ### Soldier
 
 Source: `content/compendium/compendium_articles/soldier_article.yaml`
 
-A seasoned fighter, roughly a match for a newly [hired](#hiring-and-upkeep) [Agent](#agents). Soldiers guard the places a [Faction](#factions) cannot afford to lose.
+A seasoned fighter, and clearly better than an [Agent](#agents) whom you have just [hired](#hiring-and-upkeep). Soldiers guard the places a [Faction](#factions) cannot afford to lose.
 
-| `soldier`      | EnemyArchetype   |
-| -------------- | ---------------- |
-| `name`         | `Soldier`        |
-| `abbreviation` | `sold`           |
-| `base_skill`   | `120`            |
-| `base_health`  | `30`             |
-| `weapon`       | `rifle`          |
-| `armor`        | `ballistic_vest` |
+| `soldier`      | EnemyArchetype       |
+| -------------- | -------------------- |
+| `name`         | `Soldier`            |
+| `abbreviation` | `sold`               |
+| `description`  | `A trained soldier.` |
+| `level`        | `5`                  |
+| `weapon`       | `rifle`              |
+| `armor`        | `padded_jacket`      |
+| `explosives`   | `{"frag_grenade":1}` |
+| `base_skill`   | `120`                |
+| `base_health`  | `30`                 |
 
 ## Subject articles: FactionArchetype
 
@@ -1874,6 +1973,8 @@ A cult member has been found, lightly guarded. Bring the member in before the tr
 | `name`             | `Apprehend member`             |
 | `first_win_phrase` | `first apprehension`           |
 | `expires_in_turns` | `3`                            |
+| `combat_map`       | `motel`                        |
+| `team_limit`       | `12`                           |
 | `enemies`          | `{"initiate":2,"operative":1}` |
 | `on_win`           | `[{"money":50}]`               |
 
@@ -1889,6 +1990,8 @@ A cult is bringing terror to the streets of a city. End it before the city break
 | `name` | `Counter civilian terror` |
 | `operation_level` | `4` |
 | `expires_in_turns` | `1` |
+| `combat_map` | `city_centre` |
+| `team_limit` | `80` |
 | `enemies` | `{"initiate":30,"operative":24,"soldier":16,"elite":2,"handler":10,"lieutenant":4,"commander":1}` |
 
 ### Defend against HQ assault
@@ -1903,6 +2006,8 @@ A cult has found your headquarters and is coming with everything it has. If the 
 | `name` | `Defend against HQ assault` |
 | `operation_level` | `5` |
 | `expires_in_turns` | `3` |
+| `combat_map` | `agency_headquarters` |
+| `team_limit` | `80` |
 | `enemies` | `{"initiate":30,"operative":20,"soldier":20,"elite":10,"handler":10,"lieutenant":4,"commander":4,"high_commander":1}` |
 
 ### Defend against office raid
@@ -1917,6 +2022,8 @@ A cult is about to storm one of your field offices. Hold it.
 | `name`                       | `Defend against office raid`                                          |
 | `operation_level`            | `2`                                                                   |
 | `expires_in_turns`           | `1`                                                                   |
+| `combat_map`                 | `agency_office`                                                       |
+| `team_limit`                 | `24`                                                                  |
 | `enemies`                    | `{"initiate":3,"operative":3,"soldier":4,"handler":2,"lieutenant":1}` |
 
 ### Foil bioweapon release
@@ -1931,6 +2038,8 @@ A cult is ready to release a plague it has bred. If it gets out, the Campaign is
 | `name` | `Foil bioweapon release` |
 | `operation_level` | `5` |
 | `expires_in_turns` | `3` |
+| `combat_map` | `research_campus` |
+| `team_limit` | `80` |
 | `enemies` | `{"operative":30,"soldier":24,"elite":8,"handler":6,"lieutenant":6,"commander":3,"high_commander":1}` |
 
 ### Foil business extortion
@@ -1945,6 +2054,8 @@ A cult is squeezing local businesses for [money](#money-and-funding). Break the 
 | `name`                    | `Foil business extortion`                  |
 | `operation_level`         | `1`                                        |
 | `expires_in_turns`        | `1`                                        |
+| `combat_map`              | `restaurant_street`                        |
+| `team_limit`              | `16`                                       |
 | `enemies`                 | `{"initiate":6,"operative":2,"handler":1}` |
 
 ### Foil financial heist
@@ -1959,6 +2070,8 @@ A cult is after a fortune that would fund it for years. Stop the heist before th
 | `name`                 | `Foil financial heist`                                                  |
 | `operation_level`      | `3`                                                                     |
 | `expires_in_turns`     | `1`                                                                     |
+| `combat_map`           | `bank_square`                                                           |
+| `team_limit`           | `40`                                                                    |
 | `enemies`              | `{"initiate":12,"operative":10,"soldier":4,"handler":6,"lieutenant":1}` |
 
 ### Foil infrastructure attack
@@ -1973,6 +2086,8 @@ A cult is about to strike a power grid or a water supply. Whole cities depend on
 | `name` | `Foil infrastructure attack` |
 | `operation_level` | `3` |
 | `expires_in_turns` | `1` |
+| `combat_map` | `waterworks` |
+| `team_limit` | `40` |
 | `enemies` | `{"initiate":8,"operative":8,"soldier":6,"elite":2,"handler":4,"lieutenant":2,"commander":1}` |
 
 ### Foil nuclear plant bombing
@@ -1987,6 +2102,8 @@ A cult means to blow up a nuclear plant. If it blows, a whole region is poisoned
 | `name`                       | `Foil nuclear plant bombing`                                                       |
 | `operation_level`            | `4`                                                                                |
 | `expires_in_turns`           | `1`                                                                                |
+| `combat_map`                 | `nuclear_plant`                                                                    |
+| `team_limit`                 | `60`                                                                               |
 | `enemies`                    | `{"operative":16,"soldier":16,"elite":6,"handler":4,"lieutenant":4,"commander":1}` |
 
 ### Foil prison break
@@ -2001,6 +2118,8 @@ A cult is storming a prison to free its captured fighters. If they walk out, the
 | `name` | `Foil prison break` |
 | `operation_level` | `4` |
 | `expires_in_turns` | `1` |
+| `combat_map` | `prison` |
+| `team_limit` | `60` |
 | `enemies` | `{"initiate":24,"operative":8,"soldier":12,"elite":4,"handler":6,"lieutenant":3,"commander":1}` |
 
 ### Foil recruitment push
@@ -2015,6 +2134,8 @@ A cult is recruiting openly. Break up the rally before the cult grows.
 | `name`                  | `Foil recruitment push`        |
 | `operation_level`       | `1`                            |
 | `expires_in_turns`      | `1`                            |
+| `combat_map`            | `community_hall`               |
+| `team_limit`            | `12`                           |
 | `enemies`               | `{"initiate":4,"operative":1}` |
 
 ### Foil sabotage
@@ -2029,6 +2150,8 @@ A cult plans to strike critical infrastructure. Stop the saboteurs before the bl
 | `name`             | `Foil sabotage`                                        |
 | `operation_level`  | `2`                                                    |
 | `expires_in_turns` | `1`                                                    |
+| `combat_map`       | `substation`                                           |
+| `team_limit`       | `16`                                                   |
 | `enemies`          | `{"initiate":2,"operative":2,"soldier":2,"handler":1}` |
 
 ### Foil supply theft
@@ -2043,6 +2166,8 @@ A cult is stealing supplies to arm its members. Catch the thieves before the goo
 | `name`              | `Foil supply theft`            |
 | `operation_level`   | `1`                            |
 | `expires_in_turns`  | `1`                            |
+| `combat_map`        | `medical_depot`                |
+| `team_limit`        | `16`                           |
 | `enemies`           | `{"initiate":4,"operative":3}` |
 
 ### Foil VIP assassination
@@ -2057,6 +2182,8 @@ A cult has marked a public figure for death. Reach the killers before they reach
 | `name`                   | `Foil VIP assassination`                   |
 | `operation_level`        | `2`                                        |
 | `expires_in_turns`       | `1`                                        |
+| `combat_map`             | `country_hotel`                            |
+| `team_limit`             | `16`                                       |
 | `enemies`                | `{"soldier":2,"handler":4,"lieutenant":1}` |
 
 ### Foil warhead launch
@@ -2071,6 +2198,8 @@ A cult has seized a nuclear warhead and the means to launch it. If it flies, the
 | `name`                | `Foil warhead launch`                                                       |
 | `operation_level`     | `5`                                                                         |
 | `expires_in_turns`    | `3`                                                                         |
+| `combat_map`          | `missile_base`                                                              |
+| `team_limit`          | `60`                                                                        |
 | `enemies`             | `{"soldier":24,"elite":16,"lieutenant":6,"commander":3,"high_commander":1}` |
 
 ### Intercept arms deal
@@ -2085,6 +2214,8 @@ A cult is buying military weapons. Hit the exchange before the shipment changes 
 | `name`                | `Intercept arms deal`                                                  |
 | `operation_level`     | `3`                                                                    |
 | `expires_in_turns`    | `1`                                                                    |
+| `combat_map`          | `desert_airstrip`                                                      |
+| `team_limit`          | `40`                                                                   |
 | `enemies`             | `{"initiate":4,"operative":8,"soldier":10,"handler":4,"lieutenant":3}` |
 
 ### Raid HQ
@@ -2099,6 +2230,8 @@ The final assault on the headquarters of a cult. Winning it puts the [Cult leade
 | `name`             | `Raid HQ`                                                                                   |
 | `first_win_phrase` | `first successful HQ raid`                                                                  |
 | `expires_in_turns` | `3`                                                                                         |
+| `combat_map`       | `temple`                                                                                    |
+| `team_limit`       | `60`                                                                                        |
 | `enemies`          | `{"soldier":32,"elite":12,"lieutenant":6,"commander":4,"high_commander":2,"cult_leader":1}` |
 | `on_win`           | `[{"money":100000},{"funding":300},{"panic":-20}]`                                          |
 
@@ -2114,6 +2247,8 @@ The hub that keeps the cult supplied. Taking it will hurt the cult for a long ti
 | `name` | `Raid logistics hub` |
 | `first_win_phrase` | `first successful logistics hub raid` |
 | `expires_in_turns` | `3` |
+| `combat_map` | `logistics_hub` |
+| `team_limit` | `40` |
 | `enemies` | `{"initiate":6,"operative":10,"soldier":6,"elite":2,"handler":4,"lieutenant":2,"commander":1}` |
 | `on_win` | `[{"money":10000},{"funding":60},{"panic":-5}]` |
 
@@ -2129,6 +2264,8 @@ A fortified outpost where the cult gathers its people. Expect a determined defen
 | `name`             | `Raid outpost`                                                        |
 | `first_win_phrase` | `first successful outpost raid`                                       |
 | `expires_in_turns` | `3`                                                                   |
+| `combat_map`       | `forest_outpost`                                                      |
+| `team_limit`       | `24`                                                                  |
 | `enemies`          | `{"initiate":4,"operative":8,"soldier":2,"handler":3,"lieutenant":1}` |
 | `on_win`           | `[{"money":4000},{"funding":30},{"panic":-2}]`                        |
 
@@ -2144,6 +2281,8 @@ A fortress that a [high commander](#high-commander) rules like a small kingdom. 
 | `name`                     | `Raid regional stronghold`                                                 |
 | `first_win_phrase`         | `first successful regional stronghold raid`                                |
 | `expires_in_turns`         | `3`                                                                        |
+| `combat_map`               | `stone_fort`                                                               |
+| `team_limit`               | `40`                                                                       |
 | `enemies`                  | `{"soldier":24,"elite":6,"lieutenant":4,"commander":2,"high_commander":1}` |
 | `on_win`                   | `[{"money":30000},{"funding":150},{"panic":-10}]`                          |
 
@@ -2159,6 +2298,8 @@ Storm the safehouse of a cult before it is moved. Expect it to be well guarded.
 | `name`             | `Raid safehouse`                              |
 | `first_win_phrase` | `first successful safehouse raid`             |
 | `expires_in_turns` | `3`                                           |
+| `combat_map`       | `suburban_house`                              |
+| `team_limit`       | `16`                                          |
 | `enemies`          | `{"initiate":4,"operative":4,"handler":1}`    |
 | `on_win`           | `[{"money":500},{"funding":10},{"panic":-1}]` |
 
@@ -2218,19 +2359,19 @@ Enlarges the [training](#training) grounds so that more [Agents](#agents) can be
 | `effect`       | `training_cap` |
 | `increment`    | `10`           |
 
-### Training skill gain
+### Training gain
 
-Source: `content/compendium/compendium_articles/training_skill_gain_article.yaml`
+Source: `content/compendium/compendium_articles/training_gain_article.yaml`
 
 Better instructors and simulators make every [Agent](#agents) on [Training](#training) learn faster.
 
-| `training_skill_gain` | Upgrade               |
-| --------------------- | --------------------- |
-| `name`                | `Training skill gain` |
-| `price`               | `1000`                |
-| `effect`              | `training_skill_gain` |
-| `increment`           | `0.5`                 |
-| `max_acquisitions`    | `18`                  |
+| `training_gain`    | Upgrade         |
+| ------------------ | --------------- |
+| `name`             | `Training gain` |
+| `price`            | `1000`          |
+| `effect`           | `training_gain` |
+| `increment`        | `2`             |
+| `max_acquisitions` | `20`            |
 
 ### Transport cap
 
@@ -2309,7 +2450,7 @@ A full-size handgun built for a fight, with a larger magazine than a [basic pist
 
 Source: `content/compendium/compendium_articles/knife_article.yaml`
 
-Every [Agent](#agents) carries one, and nobody can take it away. An Agent with no other weapon fights with it, and so does an Agent whose [rounds](#equipment-and-storage) run out in the middle of a [Combat](#combat).
+Every [Agent](#agents) carries one, and nobody can take it away. It is no match for a gun, though: whoever has nothing else stays at home until you give them a better weapon.
 
 | `knife`              | Weapon  |
 | -------------------- | ------- |

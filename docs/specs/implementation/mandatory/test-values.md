@@ -17,7 +17,7 @@ The Game designer retunes the game often, e.g. by changing the hire cost of an A
 | Term | Definition |
 | --- | --- |
 | Retunable value | A value that the Game designer tunes rather than a rule fixes: a value that a [GDR](../../design/foundation/core-concepts.md#game-build-and-content) of the [Game build](../../design/foundation/core-concepts.md#game-build-and-content) holds, e.g. the hire cost of an Agent, or the Game designer value of a [Tuning parameter](../../design/autopilot-ais/basic-autopilot-ai.md#glossary). |
-| Fixture value | A value that a test sets in the setup it runs against, e.g. the skill of a Combatant it builds or a GDR it replaces, instead of taking it from the Game build. |
+| Fixture value | A value that a test sets in the setup it runs against, e.g. the Attribute levels of a Combatant it builds or a GDR it replaces, instead of taking it from the Game build. |
 
 # Expected values
 

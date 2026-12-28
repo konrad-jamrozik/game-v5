@@ -1,0 +1,43 @@
+id: mechanics_attributes
+type: CompendiumArticle
+category: mechanics
+title: Attributes
+listed_under: AgentArchetype
+section: Attributes
+terms: [Attribute, Attributes, Attribute level, Attribute levels, Average level]
+body: >-
+  Twelve Attributes say what an Agent or an Enemy is good at. Each has an Attribute level: a number from 0 up, and a
+  word for it, e.g. 5.2, which is Average. Most of them count in a Tactical combat alone. How well an Agent works goes by
+  their Average level, i.e. by how good they are on the whole.
+formulas:
+  - label: 'Toughness'
+    text: 'How much harm they take before they fall'
+  - label: 'Strength'
+    text: 'How much they carry with ease, and how far they throw'
+  - label: 'Speed'
+    text: 'How fast they go'
+  - label: 'Endurance'
+    text: 'How long they can sprint, and how soon they have their breath back'
+  - label: 'Shooting accuracy'
+    text: 'How near to where they aim their shots go'
+  - label: 'Throwing accuracy'
+    text: 'How near to where they throw an Explosive it comes down'
+  - label: 'Melee skill'
+    text: 'How well they strike hand to hand, and how well they ward off such a strike'
+  - label: 'Stealth'
+    text: 'How near they come unnoticed, and how little is heard of them'
+  - label: 'Perception'
+    text: 'How far they see, and how soon they notice or hear an opponent'
+  - label: 'Composure'
+    text: 'How much fire they bear before they keep their head down'
+  - label: 'Willpower'
+    text: 'How much loss and fear they bear before they may lose their nerve'
+  - label: 'Reflexes'
+    text: 'How soon they answer what happens, and how fast they bring a weapon to bear'
+  - label: 'Average level'
+    text: "The average of the twelve; Contracting, Investigations, and an Agent's Rank go by it"
+  - label: 'A new Agent'
+    text: 'An Attribute level of {field_agent.level} in every Attribute'
+  - label: 'An Enemy'
+    text: 'Equally good at all twelve, so that one number tells how dangerous they are'
+see_also: [mechanics_growth, mechanics_health, mechanics_exhaustion, mechanics_combat]

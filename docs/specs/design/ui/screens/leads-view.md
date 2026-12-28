@@ -20,11 +20,11 @@ The [Discovered Leads](../../mechanics/leads-and-progression.md#glossary) are gr
 
 How much progress a Lead may require is shown only once it is an [Assessed Lead](../../mechanics/investigations.md#glossary). Until then the list shows nothing in its place, because saying of every such Lead that the range is unknown tells the Player nothing.
 
-For the selected Lead, the Player sees what its completion does, e.g. which [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) it creates and how many [Enemies](../../mechanics/domain-model.md#combat) wait there, and whether it can be investigated again.
+For the selected Lead, the Player sees what its completion does, e.g. which [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) it creates and how many [Enemies](../../mechanics/domain-model.md#combatants) wait there, and whether it can be investigated again.
 
 # Team
 
-The Player staffs the [Investigation](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of the selected [Lead](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) in the same view, adding [Agents](../../mechanics/domain-model.md#agency-and-agents) or recalling them. Only Agents who can start at once are offered. Their [Assignment](../../mechanics/domain-model.md#agency-and-agents) is not shown, because each of them can start the Investigation from the one they have.
+The Player staffs the [Investigation](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of the selected [Lead](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) in the same view, adding [Agents](../../mechanics/domain-model.md#agency-and-agents) or recalling them. Only Agents who can start at once are offered. Each of them stands there with their [Average level](../../mechanics/attributes.md#glossary) and their [exhaustion](../../mechanics/agents-spec.md#condition-of-a-combatant), because these two decide how much they [contribute](../../mechanics/agents-spec.md#work-contribution). Their [Assignment](../../mechanics/domain-model.md#agency-and-agents) is not shown, because each of them can start the Investigation from the one they have.
 
 While the Player picks Agents, the view estimates how much progress the whole team would make each [Turn](../../foundation/engine-contract.md#player-actions-and-turns). It leads to the [Agents View](agents-view.md) and back, so that the Player can look an [Agent](../../mechanics/domain-model.md#agency-and-agents) over, or rest or free others, before staffing.
 
@@ -34,4 +34,4 @@ The Leads View as the game draws it:
 
 ![Leads View Screenshot, reached from the Turn Report View](../../../../images/screens/leads-view.png)
 
-_Captured on 2026-12-12 04:11 UTC._
+_Captured on 2026-12-28 02:17 UTC._

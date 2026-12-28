@@ -5,16 +5,16 @@
 | Spec ID | TCOMBAT |
 | Family | Mechanics |
 | Audience | Engine designer, Content designer, Implementer |
-| Owns | What a Tactical combat is and why it goes as it does, from the ground of its Combat map to its end, and what the PieceKind, PieceMaterial, CombatMap, WeaponHandling, Explosive, and TacticalCombatParameters GDRs mean. |
+| Owns | What a Tactical combat is and why it goes as it does, from the ground of its Combat map to its end and its result, and what the PieceKind, PieceMaterial, CombatMap, WeaponHandling, Explosive, and TacticalCombatParameters GDRs mean. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
 
-In a [Combat](domain-model.md#combat), where a Combatant stands means nothing: every Combatant can attack every opponent. A Tactical combat gives the clash a place, a Combat map, where the ground decides whom a Combatant can reach, what they see, and what shields them.
+Who wins a fight depends on where it is fought. A Tactical combat gives the clash between the two sides a place, a Combat map, where the ground decides whom a Combatant can reach, what they see, and what shields them. So a weaker side that holds the better ground may win.
 
 A Combat map is a grid of square Tiles, and everything that shapes the ground is a Piece, which stands on the Edge between two Tiles, as a Wall does, or on a Tile, as Sandbags do. Everything a Combatant does is a Tactical action that takes time, and the two sides act at the same time or by turns, as the Combat mode says. A shot is a straight line that strays while the weapon is unsettled and hits the first thing in its way, and the Blast of an Explosive harms whom no shot reaches. Neither side sees everything: each knows of its opponents only what its Combatants have come to notice.
 
-Tactical combat stands beside Combat, and decides no [Mission](domain-model.md#leads-investigations-mission-sites-and-missions). A hit means the same in both, but its Combatants are its own, each with twelve [Attributes](attributes.md) in place of one skill. It is being built in a tool of the Game designer.
+Every [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) is fought as a Tactical combat, with the [Tactical AI](tactical-ai.md) in command of both sides. Tactical Combat builds on [Attributes](attributes.md), which says how good each Combatant is.
 
 # Glossary
 
@@ -24,7 +24,7 @@ The ground of a Tactical combat and its parts.
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Tactical combat | An armed clash between the Agents' side and the [Enemies' side](combat.md#combatant-condition-in-a-combat) on a Combat map, in which where each [Combatant](domain-model.md#combat) stands decides what they can do and what protects them. | Combat V2; positional Combat |
+| Tactical combat | An armed clash between the Agents' side and the [Enemies' side](combat.md#condition-and-strength-in-a-fight) on a Combat map, in which where each [Combatant](domain-model.md#combatants) stands decides what they can do and what protects them. | Combat V2; positional Combat |
 | Combat map | The ground a Tactical combat is fought on: a rectangle of Tiles, the Pieces that stand on it, and one Starting area for each side. | Battle map; level |
 | Tile | One square of a Combat map, 1 metre on a side. | Cell; square, naming a Tile |
 | Edge | One side of a Tile: the line between two neighbouring Tiles, or between a Tile and the rim of the Combat map. | Boundary or border, naming an Edge |
@@ -87,6 +87,7 @@ Where a Combatant stands, where they go, and what they see.
 | Standard step | The Step type of middling speed, which a Combatant makes with their weapon lowered. | Normal step; default step |
 | Sprint step | The fastest Step type, which a Combatant makes with their weapon lowered. | Dash; charge |
 | Standard pace | How many Tiles a Combatant goes in a Time Unit by Standard steps: the [Stat](attributes.md#glossary) that the pace of every Step type follows. | Movement speed; walking speed |
+| Sprint pace | How many Tiles a Combatant goes in a Time Unit by Sprint steps: a Stat that follows their Standard pace. | Running speed; top speed |
 | Path | A sequence of Steps of one Step type, each from the Tile that the Step before it reached. | Route |
 | Rotation | The Tactical action by which a Combatant takes the Facing 45° to the left or to the right of the one they have. | Turn, naming a Rotation |
 | Kneeling | What a Combatant is while they are down on one knee: lower and steadier than otherwise, and unable to make a Step. | Crouched; crouching; prone |
@@ -119,7 +120,7 @@ The weapon a shot is made with, the ways it is made, its parts, and where it goe
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Weapon handling | What a Tactical combat reads of one [Weapon](domain-model.md#combat): one WeaponHandling [GDR](../foundation/core-concepts.md#game-build-and-content), which says how long the parts of a shot with the Weapon take, how far its shots stray, which Shot types it offers, and how soon and for how long its Magazine has to be refilled. | Tactical weapon |
+| Weapon handling | What a Tactical combat reads of one [Weapon](combat.md#weapon): one WeaponHandling [GDR](../foundation/core-concepts.md#game-build-and-content), which says how long the parts of a shot with the Weapon take, how far its shots stray, which Shot types it offers, and how soon and for how long its Magazine has to be refilled. | Tactical weapon |
 | Shot type | One of the six ways a Combatant shoots: the Hip shot, the Snap shot, the Aimed shot, the Scoped shot, the Burst, or the Full auto. | Fire mode |
 | Hip shot | The Shot type made with the weapon at the hip and with no time spent on its Aim. | Point shot; unaimed shot; hip fire |
 | Snap shot | The Shot type with a short Aim and one shot. | Standard shot; quick shot |
@@ -227,7 +228,7 @@ What a Voxel is made of says whether it stops a shot, and many kinds are made of
 
 # Starting areas
 
-Each side needs ground of its own to stand on before the first attack. A Combat map has two Starting areas, one for the [Agents' side](combat.md#combatant-condition-in-a-combat) and one for the [Enemies' side](combat.md#combatant-condition-in-a-combat), which share no Tile.
+Each side needs ground of its own to stand on before the first attack. A Combat map has two Starting areas, one for the [Agents' side](combat.md#condition-and-strength-in-a-fight) and one for the [Enemies' side](combat.md#condition-and-strength-in-a-fight), which share no Tile.
 
 A Starting area may be far larger than a side needs, e.g. 4 Tiles deep along a whole side of the Combat map, and a side starts together. So it starts in one Starting location, which reaches farther for a larger side, so that its Combatants have room to spread out.
 
@@ -242,7 +243,7 @@ A Combat map that leaves a side nowhere to stand, or walls part of the ground of
 
 # CombatMap
 
-Which Combat maps a [Game build](../foundation/core-concepts.md#game-build-and-content) offers is content, so each is one [GDR](../foundation/core-concepts.md#game-build-and-content) of [Type](../foundation/core-concepts.md#data-modeling) CombatMap, in a [directory of one file per GDR](../foundation/game-data-records.md#gdr-file-layout). It serves the Display content purpose: no rule of a [Campaign](../foundation/core-concepts.md#campaign-and-session) reads it, and every one is a valid Combat map. The file draws the Edge pieces and the Starting areas as text, one character for each Edge or Tile, so that the Content designer reads the layout off the file, and it lists the Tile objects, each of which may fill several Tiles and be turned. Rows run from north to south, and the characters of a row from west to east. A Tile is named by its column `x`, counted from 0 at the west, and its row `y`, counted from 0 at the north.
+Which Combat maps a [Game build](../foundation/core-concepts.md#game-build-and-content) offers is content, so each is one [GDR](../foundation/core-concepts.md#game-build-and-content) of [Type](../foundation/core-concepts.md#data-modeling) CombatMap, in a [directory of one file per GDR](../foundation/game-data-records.md#gdr-file-layout). It serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose, since the ground decides how a [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) goes, and every one is a valid Combat map. The file draws the Edge pieces and the Starting areas as text, one character for each Edge or Tile, so that the Content designer reads the layout off the file, and it lists the Tile objects, each of which may fill several Tiles and be turned. Rows run from north to south, and the characters of a row from west to east. A Tile is named by its column `x`, counted from 0 at the west, and its row `y`, counted from 0 at the north.
 
 | Property | Meaning |
 | --- | --- |
@@ -269,7 +270,7 @@ Each Tactical combat passes once through Placement, then the fight, then [its en
 
 ## Combatants
 
-Whoever starts a Tactical combat supplies its Combatants, so that it needs no [Campaign](../foundation/core-concepts.md#campaign-and-session). They are Combatants of its own, and nothing of them comes from an [Agent](domain-model.md#agency-and-agents) or an [Enemy](domain-model.md#combat) of a Campaign, although one of the Agents' side is still called an Agent, and one of the Enemies' side an Enemy. Each side has at least one, and a Tile holds at most one who is [Able to fight](combat.md#combatant-condition-in-a-combat). A Combatant has their [Attributes](attributes.md#the-twelve-attributes), a Weapon for which there is a Weapon handling, an Armor, and the Explosives they carry, and they may come into the fight wounded or exhausted.
+Whoever starts a Tactical combat supplies its Combatants. For a [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) they are the [Agents](domain-model.md#agency-and-agents) sent there and the [Enemies](domain-model.md#combatants) of the [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions), as they are at that moment. A simulator makes its own, so that it needs no [Campaign](../foundation/core-concepts.md#campaign-and-session), and calls them Agents and Enemies too. Each side has at least one, and a Tile holds at most one who is [Able to fight](combat.md#condition-and-strength-in-a-fight). A Combatant has their [Attributes](attributes.md#the-twelve-attributes), a Weapon for which there is a Weapon handling, an Armor, and the Explosives they carry, and they may come into the fight wounded or exhausted.
 
 A Combatant may be made invincible, e.g. so that a shot at a target who stays is measured again and again: they are hit like any other, and nothing that happens to them wears them down.
 
@@ -295,7 +296,7 @@ In a Simultaneous Tactical combat time is cut into spans too short for either si
 
 ## Phases
 
-A Turn-based Tactical combat is divided as a [Combat](domain-model.md#combat) is, into Combat rounds of an Agents' phase and an [Enemies' phase](combat.md#combat-rounds-and-results), and each Phase lasts until its side ends it. One Tactical order after another is carried out whole, by the state in which those before it left the fight, so a side also chooses which of its Combatants goes first. E.g., the second of two who shoot at one opponent knows whether the first has brought the opponent down.
+A Turn-based Tactical combat is divided as a [Combat](combat.md) is, into Combat rounds of an Agents' phase and an [Enemies' phase](combat.md#combat-rounds-and-results), and each Phase lasts until its side ends it. One Tactical order after another is carried out whole, by the state in which those before it left the fight, so a side also chooses which of its Combatants goes first. E.g., the second of two who shoot at one opponent knows whether the first has brought the opponent down.
 
 Every Combatant has the same time in each Phase, so that none does twice as much as another. What a Combatant does takes as long as in a Simultaneous Tactical combat, so a Combatant of high [Speed](attributes.md#the-twelve-attributes) goes farther, since each of their Steps takes less. They also aim in the same way, except that time passes for the shooter alone: an Aim narrows the Spread just as fast, and a further shot at the same target starts from where the last one left the weapon. Only what a Volley costs differs. It takes its Shot cost, which stands for the Raise, the Aim, and the Recover together, so that how many shots fit into a Phase is set for each Shot type. It is the same for everybody, so [Reflexes](attributes.md#the-twelve-attributes) shorten no Handling time here and count for Reaction shots instead. To raise or lower the weapon takes nothing by itself.
 
@@ -331,7 +332,7 @@ A Combatant makes themselves small, or reaches past what shields them, and both 
 
 A shot is stopped by what stands in its way and hits what it reaches, so a Combatant has a body with a shape, and a weapon at one place of it. The body is the Voxels that the figure by which the Combatant is drawn fills, without the weapon itself. So what is seen of a Combatant is what a shot hits, and a shot passes between their legs, past their head, and between their arm and their side as it would.
 
-The body follows from the Facing of the Combatant, from whether they are Kneeling and have a Lean, from their Weapon and how high they hold it, and from their Armor: one with more [effective armor](agents-spec.md#combatant-attributes) wears more, so that they are the easier to hit. Kneeling makes them low enough for Sandbags to hide half of them. Beside a Piece that a Kneeling Combatant would otherwise not see over, e.g. a Half-wall, they kneel up, i.e. they rise just far enough to look over that Piece. One who is Lying low is the lowest of all.
+The body follows from the Facing of the Combatant, from whether they are Kneeling and have a Lean, from their Weapon and how high they hold it, and from their Armor: one with more [effective armor](combat.md#skill-damage-and-armor) wears more, so that they are the easier to hit. Kneeling makes them low enough for Sandbags to hide half of them. Beside a Piece that a Kneeling Combatant would otherwise not see over, e.g. a Half-wall, they kneel up, i.e. they rise just far enough to look over that Piece. One who is Lying low is the lowest of all.
 
 The Weapon voxel is the Voxel from which a Combatant sees their target and from which their shots leave. It stands over the middle of the Combatant's Tile, nearer the ground while they are Kneeling, and with a Lean over the next Tile. A Hip shot leaves from a Weapon voxel of its own, which is as low as the hip and goes less far out with a Lean.
 
@@ -415,11 +416,11 @@ E.g., a shot at a target who kneels behind Sandbags is aimed at the half that sh
 
 ## Effects of a shot
 
-A hit does what a [hit of an attack](combat.md#attacks) of a [Combat](domain-model.md#combat) does, first to armor and then to [Health](attributes.md#glossary), so that it means the same in both. A shot gives no [Experience](agents-spec.md#growth) and spends no [Ammo](combat.md#ammo). It also does [Composure damage](tactical-strain.md#composure-damage) to the opponents it passes or hits.
+A hit does what a [hit of an attack](combat.md#attacks) of a [Combat](combat.md) does, first to armor and then to [Health](attributes.md#glossary), so that it means the same in both. A shot also does [Composure damage](tactical-strain.md#composure-damage) to the opponents it passes or hits.
 
 ## Combatants out of the fight
 
-A Combatant can be out of a fight that they live through. They are [Incapacitated](combat.md#combatant-condition-in-a-combat) when their wounds leave them too small a share of their [Health](attributes.md#glossary), when they [drop from exhaustion](tactical-strain.md#exhaustion-of-a-fight), or while they are Unconscious, which is the only one of the three that they recover from before the Tactical combat ends.
+A Combatant can be out of a fight that they live through. They are [Incapacitated](combat.md#condition-and-strength-in-a-fight) when their wounds leave them too small a share of their [Health](attributes.md#glossary), when they [drop from exhaustion](tactical-strain.md#exhaustion-of-a-fight), or while they are Unconscious, which is the only one of the three that they recover from before the Tactical combat ends.
 
 A Combatant who is dead or Incapacitated drops their Tactical order and what they were doing, and they are neither a target nor in the way of a shot. They hold their Tile no longer, so that no fallen Combatant closes a Doorway.
 
@@ -476,9 +477,15 @@ A fight can keep a Combatant from what they would otherwise do, for a while and 
 
 A Tactical combat ends the moment one side can no longer fight, when the Agents have left the ground, or when it has gone on too long. Its [Combat outcome](combat.md#combat-rounds-and-results), which is final, is one of three:
 
-- **Won:** no [Enemy](domain-model.md#combat) is Able to fight.
+- **Won:** no [Enemy](domain-model.md#combatants) is Able to fight.
 - **Wiped:** no [Agent](domain-model.md#agency-and-agents) is Able to fight.
 - **Retreated:** the Agents' side is retreating and all its Combatants Able to fight are back in its Starting area, so the Agents retreat from where they came in. It is also the Combat outcome of a Tactical combat that has run out of time.
+
+# Result of a Tactical combat
+
+What a Tactical combat came to is told apart from how it went, so that a [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) is settled by it without anybody watching. The result holds the Combat outcome and how long the fight took. Of each Combatant it holds how much of their Health and their armor they have left, how worn down they are, whether they are Able to fight, Incapacitated, or dead, and how much harm they did and took. Of one who is dead it also tells who killed them: an opponent, one of their own side, or nobody where flames did it.
+
+The Health they have lost and their [exhaustion](agents-spec.md#condition-of-a-combatant) stay with those who live. Whatever else [wore on them](tactical-strain.md) ends with the fight, so that everybody starts the next one afresh.
 
 # Tactical log
 
@@ -566,14 +573,14 @@ What an [Attribute level](attributes.md#glossary) comes to, how long a Tactical 
 | `full_auto` | The same of the Full auto. |
 | `burst_interval` | The time between two Fires of one Volley. Raise it, and a Burst and a Full auto last longer. |
 | `scoped_sight_angle` | How far, in degrees to either side of the direction to their target, a shooter sees during the Aim of a Scoped shot, which is no farther than they see otherwise. |
-| `incapacitated_health_share` | The share of their Health at or below which the [current health](agents-spec.md#combatant-attributes) of a Combatant leaves them Incapacitated. At 0 wounds only kill. |
+| `incapacitated_health_share` | The share of their Health down to which wounds leave a Combatant Incapacitated. At 0 wounds only kill. |
 | `kneeling_aim_factor` | How many times as fast the Aim of a Kneeling shooter narrows the Spread, at least 1. |
 | `kneeling_kick_factor` | The share of the `kick` of their Weapon that widens the Spread of a Kneeling shooter, from 0 to 1. |
 | `unseen_attacker_spread` | What the Firing cone of the shot of an Unseen attacker is multiplied by, at most 1. Lower it, and a shot from behind hits more often. |
 | `unspotted_spread` | What the Firing cone of a shot at a target who is not Spotted is multiplied by, at least 1. |
 | `unsteadiness_half_time` | The time in which half of what a Step left of Unsteadiness fades. Raise it, and a Combatant who has just run takes longer to steady. |
 | `blow_time` | How long a Blow lasts. |
-| `blow_damage` | What stands for the [effective weapon damage](agents-spec.md#combatant-attributes) of the striker in a Blow that hits, whatever their Weapon. |
+| `blow_damage` | What stands for the [effective weapon damage](combat.md#skill-damage-and-armor) of the striker in a Blow that hits, whatever their Weapon. |
 | `throw_scatter` | How far at the most, in Tiles for each Tile of the distance thrown, an Explosive that a trained soldier throws comes down from where it is thrown. |
 | `burn_interval` | The time from one burn of a Combatant on a Burning Tile to the next. Raise it, and flames do less harm. |
 | `burn_damage` | The damage of one burn, before any armor. |
@@ -600,10 +607,8 @@ Each of `hip_shot`, `snap_shot`, `aimed_shot`, `scoped_shot`, `burst`, and `full
 
 # TODOs
 
-- TODO (later): What becomes of an Incapacitated Agent when the Agents retreat.
 - TODO (later): A Combatant whose Weapon has no Weapon handling, e.g. one armed with a knife alone, and a Blow that is as good as their Weapon.
-- TODO (later): How many magazines a Combatant carries, and the Ammo that the shots of a Tactical combat spend.
+- TODO (later): How many magazines a Combatant carries, and the [Ammo](combat.md#ammo) that the shots of a Tactical combat spend.
 - TODO (later): A Combatant who lies prone.
 - TODO (later): A shot that goes through a Piece or a body, and a Voxel column that a shot breaks, e.g. the shot of a rail gun.
-- TODO (later): Tactical combat in a Campaign.
 - TODO (later): The look of a kind of Piece as a 3D model that the Game designer imports from Tripo as a glTF file, drawn over its Voxels.

@@ -20,7 +20,7 @@ The fights are also the memory of what the Tactical AI once did wrong. When it p
 
 A [Tactical AI test](../../design/ui/screens/test-suite-screen.md#glossary) shows one thing and leaves out whatever else could go wrong, so that a failure names its own reason. The Implementation holds them all, each with what it shows and what must come of it, and they are fought in both [Combat modes](../../design/mechanics/tactical-combat.md#play).
 
-- **Small:** its ground must be no larger, and its [Combatants](../../design/mechanics/domain-model.md#combat) no more, than what it shows needs, so that a whole [Test tier](../../design/ui/screens/test-suite-screen.md#glossary) takes seconds.
+- **Small:** its ground must be no larger, and its [Combatants](../../design/mechanics/domain-model.md#combatants) no more, than what it shows needs, so that a whole [Test tier](../../design/ui/screens/test-suite-screen.md#glossary) takes seconds.
 - **Plain:** it is a [Drill](../../design/ui/screens/tactics-simulator.md#glossary), so everything that it is not about is kept plain. The Combatants whom the Tactical AI has to beat stay where the test needs them.
 - **The same every time:** it must be fought on the same seeds in every [Test run](../../design/ui/screens/test-suite-screen.md#glossary). Combatants who may go where they want start a little elsewhere on each seed, so that nothing is passed by an arrangement that happens to suit the Tactical AI.
 

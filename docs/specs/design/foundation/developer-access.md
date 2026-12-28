@@ -32,7 +32,7 @@ It may break the rules of play but not the world: one that would leave the Campa
 
 # Random outcome overrides
 
-A random outcome override fixes a random outcome in advance, so that whoever tests the game can see any outcome at will, without playing until chance brings it. The Session controller names a random outcome and one of its possible values, and when that random outcome is next decided, it takes that value instead of one derived from the [Campaign seed](determinism-and-randomness.md#glossary). E.g., the Session controller fixes the next attack of an [Agent](../mechanics/domain-model.md#agency-and-agents) to hit, and then ends the [Turn](engine-contract.md#player-actions-and-turns).
+A random outcome override fixes a random outcome in advance, so that whoever tests the game can see any outcome at will, without playing until chance brings it. The Session controller names a random outcome and one of its possible values, and when that random outcome is next decided, it takes that value instead of one derived from the [Campaign seed](determinism-and-randomness.md#glossary). E.g., the Session controller fixes how much progress the next Investigation of a Lead requires, and then starts it. It reaches what the Campaign itself leaves to chance, but not what is decided within a fight that has a seed of its own, e.g. the Tactical combat of a Mission.
 
 An override is a [Player cheat action](#player-cheat-actions), so [Determinism](determinism-and-randomness.md#determinism) still holds: replaying the same Player actions replays the same overrides.
 

@@ -22,7 +22,7 @@ The Development loop needs a few things from the Implementation that no play of 
 
 ## Campaign Tests
 
-[Campaign Tests](campaign-tests.md) answers _how much play may a test simulate?_ A test that plays Campaigns with an Autopilot AI stays short and checks only that play runs, never balance; balance is studied in Balancing runs, which an agent makes only when the Game designer asks.
+[Campaign Tests](campaign-tests.md) answers _how much play may a test simulate?_ A test that plays Campaigns with an Autopilot AI stays short, has its Missions decided without a fight, and checks only that play runs, never balance; balance is studied in Balancing runs, which an agent makes only when the Game designer asks.
 
 ## Test Values
 
@@ -38,7 +38,7 @@ The Development loop needs a few things from the Implementation that no play of 
 
 # How they relate
 
-Implementation Placement is the base: every other Mandatory specification constrains files or tests of the Implementation repo it defines. Each Mandatory specification otherwise draws on the Design specifications whose files or rules it concerns, e.g. Rule Reuse on Developer Access and Combat. Campaign Tests and Tactical AI Tests both limit how play is simulated to judge an AI: the first keeps such play out of the tests of a Campaign, and the second says which play judges the AI of a Tactical combat.
+Implementation Placement is the base: every other Mandatory specification constrains files or tests of the Implementation repo it defines. Each Mandatory specification otherwise draws on the Design specifications whose files or rules it concerns, e.g. Rule Reuse on Developer Access and Tactical Combat. Campaign Tests and Tactical AI Tests both limit how play is simulated to judge an AI: the first keeps such play out of the tests of a Campaign, and the second says which play judges the AI of a Tactical combat.
 
 <!-- generated:family-diagram:start -->
 

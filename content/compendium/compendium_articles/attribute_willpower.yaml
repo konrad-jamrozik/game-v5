@@ -1,0 +1,23 @@
+id: attribute_willpower
+type: CompendiumArticle
+category: mechanics
+title: Willpower
+listed_under: AgentArchetype
+section: Attributes
+attribute: willpower
+terms: [Willpower, Morale damage, Nerve threshold]
+body: >-
+  How much loss and fear somebody bears before they may lose their nerve. Whoever does freezes, flees, or shoots wildly
+  for a while, and takes no part in what their side does.
+formulas:
+  - label: 'Nerve threshold'
+    text: '{tactical_strain_parameters.nerve_threshold} points of Morale damage for each Attribute level; the more somebody has above it, the likelier they lose their nerve'
+  - label: 'Somebody of their side falls'
+    text: 'Up to {tactical_strain_parameters.fall_morale_damage_most} points, and less in a large team'
+  - label: 'A wound'
+    text: '{tactical_strain_parameters.wound_morale_damage} points for all of their Health, and a part of that for a part of it'
+  - label: 'An opponent falls'
+    text: 'Takes up to {tactical_strain_parameters.win_morale_damage_most} points off again'
+  - label: 'Exhaustion above {tactical_strain_parameters.exhaustion_free}'
+    text: 'Adds {tactical_strain_parameters.exhaustion_morale_damage} for each point'
+see_also: [mechanics_combat, mechanics_exhaustion, attribute_composure]

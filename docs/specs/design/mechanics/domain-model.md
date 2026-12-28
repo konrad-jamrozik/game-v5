@@ -55,17 +55,15 @@ The work the Agency discovers and undertakes. [Investigations](investigations.md
 | Progress point | The unit in which Investigation progress, and the work a Lead takes to investigate, are counted. |  |
 | Lead availability | Whether a Lead may be investigated now, as far as its discovery, its own earlier results, and its Faction allow. |  |
 
-## Combat
+## Combatants
 
-A Combat, its participants, and its [retained](../foundation/world-history.md#glossary) results.
+Those who fight one another.
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Combat | One armed clash between the Agents deployed to a Mission site and the Enemies there, fought in full within one [Advance turn](../foundation/engine-contract.md#player-actions-and-turns), or the same clash fought for a developer tool on Agents and Enemies it supplies. | Battle; skirmish; fight, as a noun. Ordinary verbs, e.g. "Agents fight Enemies", remain valid. |
-| Combatant | An Agent or an Enemy as a participant in a Combat, or one of those who fight a [Tactical combat](tactical-combat.md). |  |
-| Combatant Role Type | What an Agent or an Enemy must have in order to be a Combatant, and what they gain while a Combat lasts. |  |
-| Enemy | An opponent present at one Mission site, whom the Agency's Agents fight in a Combat. |  |
-| Combat report | The record of how a Combat went, kept as part of the [Turn report](../foundation/campaign-state.md#glossary) of the Advance turn that fought it and used to determine its Mission's Consequences. | Battle result |
+| Combatant | An Agent or an Enemy as somebody who fights, in a Mission or in a simulator. |  |
+| Combatant Role Type | What an Agent or an Enemy must have in order to be a Combatant, and what they gain while a fight lasts. |  |
+| Enemy | An opponent present at one Mission site, whom the Agents deployed there fight. |  |
 
 ## Factions
 
@@ -88,7 +86,7 @@ How the Campaign as a whole stands, which no single concept owns. [Panic and End
 
 ## Turn advancement steps
 
-The stages of Advance turn. [Turn Advancement](turn-advancement.md) states every step and their order.
+The stages of [Advance turn](../foundation/engine-contract.md#player-actions-and-turns). [Turn Advancement](turn-advancement.md) states every step and their order.
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
@@ -110,17 +108,16 @@ Some concepts come into being and change during a Campaign, some are game data t
 | Faction | Campaign instance Type | [Exactly one](#initial-campaign-state) per FactionArchetype supplied by the [Game build](../foundation/core-concepts.md#game-build-and-content) | [Factions](factions.md) |
 | Combatant Role Type | [Role Type](../foundation/campaign-instances.md#glossary) adopted by Agent and Enemy; not a Campaign instance Type | No Campaign instances | [Combatant Role Type](agents-spec.md#combatant-role-type) in Agents |
 | Lead | GDR serving the Referenced [GDR](../foundation/core-concepts.md#game-build-and-content) and Key for campaign facts [purposes](../foundation/game-data-records.md#purposes-of-gdrs) | Not a Campaign instance | [Leads and Progression](leads-and-progression.md) |
-| Combat report | Part of the Turn report of the Advance turn in which its Combat was fought; not a Campaign instance and not part of any Mission | Exactly one per fought Combat, so at most one per Mission | [Combat report](combat.md#combat-report) in Combat |
+| [Tactical combat report](missions.md#tactical-combat-report) | Part of the [Turn report](../foundation/campaign-state.md#glossary) of the Advance turn that resolved its Mission; not a Campaign instance and not part of any Mission | Exactly one per resolved Mission | [Tactical combat report](missions.md#tactical-combat-report) in Missions |
 | Faction operation occurrence | Values in the [Constants](../foundation/core-concepts.md#campaign-instances) of the Response Mission site it creates, whose [Instance ID](../foundation/campaign-instances.md#glossary) identifies it; not a Campaign instance | Exactly one per Response Mission site that game data did not create at a fixed turn number | [Faction operation occurrence generation](factions.md#faction-operation-occurrence-generation) in Factions |
 | Weapon GDRs | GDRs | Not Campaign instances | [Weapon](combat.md#weapon) in Combat |
 | Armor GDRs | GDRs | Not Campaign instances | [Armor](combat.md#armor) in Combat |
 | AmmoType GDRs | GDRs | Not Campaign instances | [AmmoType](combat.md#ammotype) in Combat |
 | DetachedCombatTeam GDRs | GDRs serving the Display content purpose | Not Campaign instances | [DetachedCombatTeam](combat.md#detachedcombatteam) in Combat |
-| CombatantArchetype GDRs | GDRs serving the Calculation parameter purpose | Not Campaign instances | [CombatantArchetype](attributes.md#combatantarchetype) in Attributes |
 | TacticalCombatTeam GDRs | GDRs serving the Display content purpose | Not Campaign instances | [TacticalCombatTeam](attributes.md#tacticalcombatteam) in Attributes |
-| PieceKind GDRs | GDRs serving the Display content purpose | Not Campaign instances | [PieceKind](tactical-combat.md#piecekind) in Tactical Combat |
-| PieceMaterial GDRs | GDRs serving the Display content purpose | Not Campaign instances | [PieceMaterial](tactical-combat.md#piecematerial) in Tactical Combat |
-| CombatMap GDRs | GDRs serving the Display content purpose | Not Campaign instances | [CombatMap](tactical-combat.md#combatmap) in Tactical Combat |
+| PieceKind GDRs | GDRs serving the Calculation parameter purpose | Not Campaign instances | [PieceKind](tactical-combat.md#piecekind) in Tactical Combat |
+| PieceMaterial GDRs | GDRs serving the Calculation parameter purpose | Not Campaign instances | [PieceMaterial](tactical-combat.md#piecematerial) in Tactical Combat |
+| CombatMap GDRs | GDRs serving the Calculation parameter purpose | Not Campaign instances | [CombatMap](tactical-combat.md#combatmap) in Tactical Combat |
 | WeaponHandling GDRs | GDRs serving the Calculation parameter purpose | Not Campaign instances | [WeaponHandling](tactical-combat.md#weaponhandling) in Tactical Combat |
 | Explosive GDRs | GDRs serving the Calculation parameter purpose | Not Campaign instances | [Explosive](tactical-combat.md#explosive) in Tactical Combat |
 | Upgrade GDRs | GDRs | Not Campaign instances | [Upgrades](economy-and-upgrades.md#upgrades) in Economy and Upgrades |
@@ -148,7 +145,7 @@ flowchart TD
     MissionSites -->|each retains| Origin["Investigation origin, Faction operation occurrence origin, or origin in game data"]
     Missions -->|each takes place at one| MissionSites
     Missions -->|each holds| Team["Current team"]
-    CampaignState -->|Turn report holds one per Combat fought in the latest Advance turn| Result["Combat reports"]
+    CampaignState -->|Turn report holds one per Mission resolved in the latest Advance turn| Result["Tactical combat reports"]
     Result -->|each names its| Missions
 ```
 

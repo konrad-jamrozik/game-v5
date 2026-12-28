@@ -44,4 +44,4 @@ The Main Menu as the game draws it:
 
 ![Main menu Screenshot](../../../../images/screens/main-menu.png)
 
-_Captured on 2026-12-12 04:11 UTC._
+_Captured on 2026-12-28 02:17 UTC._

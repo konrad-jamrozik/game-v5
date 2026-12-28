@@ -1,0 +1,19 @@
+id: attribute_melee_skill
+type: CompendiumArticle
+category: mechanics
+title: Melee skill
+listed_under: AgentArchetype
+section: Attributes
+attribute: melee_skill
+terms: [Melee skill, Strike chance]
+body: >-
+  How well somebody strikes hand to hand, and how well they ward off such a strike. Only the difference between the two
+  counts, so two beginners hit each other as often as two masters do.
+formulas:
+  - label: 'Strike chance'
+    text: 'A² ÷ (A² + D²), where A is {tactical_combat_parameters.strike_growth} to the power of their Melee skill, and D is {tactical_combat_parameters.strike_growth} to the power of that of their target'
+  - label: 'A blow that hits'
+    text: 'Deals the damage of {tactical_combat_parameters.blow_damage} whatever their weapon, and brings {tactical_strain_parameters.blow_stun} points of Stun'
+  - label: 'Wounds'
+    text: 'Count like missing Attribute levels: {tactical_combat_parameters.wound_levels} for all of their Health, and a part of that for a part of it'
+see_also: [mechanics_damage, mechanics_able_to_fight]

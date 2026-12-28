@@ -2,13 +2,13 @@ id: rank_rookie
 type: Rank
 name: Rookie
 abbreviation: Rookie
-min_base_skill: 100
+min_level: 0 # of the Average level
 ---
 id: rank_junior_agent
 type: Rank
 name: Junior Agent
 abbreviation: Jr Agent
-min_base_skill: 150
+min_level: 4
 mark: chevron
 count: 1
 ---
@@ -16,7 +16,7 @@ id: rank_agent
 type: Rank
 name: Agent
 abbreviation: Agent
-min_base_skill: 200
+min_level: 5
 mark: chevron
 count: 2
 ---
@@ -24,7 +24,7 @@ id: rank_senior_agent
 type: Rank
 name: Senior Agent
 abbreviation: Sr Agent
-min_base_skill: 250
+min_level: 6
 mark: chevron
 count: 3
 ---
@@ -32,7 +32,7 @@ id: rank_lieutenant
 type: Rank
 name: Lieutenant
 abbreviation: Lt
-min_base_skill: 325
+min_level: 7
 mark: bar
 count: 1
 ---
@@ -40,7 +40,7 @@ id: rank_captain
 type: Rank
 name: Captain
 abbreviation: Capt
-min_base_skill: 400
+min_level: 8
 mark: bar
 count: 2
 ---
@@ -48,7 +48,7 @@ id: rank_major
 type: Rank
 name: Major
 abbreviation: Maj
-min_base_skill: 500
+min_level: 9
 mark: bar
 count: 3
 ---
@@ -56,7 +56,7 @@ id: rank_colonel
 type: Rank
 name: Colonel
 abbreviation: Col
-min_base_skill: 600
+min_level: 10
 mark: star
 count: 1
 ---
@@ -64,7 +64,7 @@ id: rank_commander
 type: Rank
 name: Commander
 abbreviation: Cmdr
-min_base_skill: 750
+min_level: 11
 mark: star
 count: 2
 ---
@@ -72,6 +72,6 @@ id: rank_high_commander
 type: Rank
 name: High Commander
 abbreviation: Hi Cmdr
-min_base_skill: 900
+min_level: 12
 mark: star
 count: 3

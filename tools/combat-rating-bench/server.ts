@@ -77,7 +77,7 @@ function loadGdr() {
   const agentCombatNames = [
     'exhaustion_incapacitation',
     'exhaustion_free_points',
-    'skill_penalty_pct_per_exhaustion',
+    'exhaustion_penalty_pct',
     'exhaustion_per_attack',
     'exhaustion_per_defense',
   ]

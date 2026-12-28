@@ -46,7 +46,7 @@ Each Sound means one thing:
 | `shot-` followed by a kind of shot with a hyphen for each underscore, e.g. `shot-light-pistol` | That a Weapon of that kind fires. |
 | `hit-blade`, `hit-kinetic`, `hit-energy` | That a shot of that kind hits somebody. |
 | `miss-kinetic-1`, `miss-kinetic-2`, `miss-kinetic-3` | That a kinetic shot passes its target. The three differ in pitch, so that one miss after another does not repeat the same Sound. |
-| `hit-blow`, `miss-blow` | That a [Blow](../mechanics/tactical-combat.md#shots) hits a [Combatant](../mechanics/domain-model.md#combat), or hits none. |
+| `hit-blow`, `miss-blow` | That a [Blow](../mechanics/tactical-combat.md#shots) hits a [Combatant](../mechanics/domain-model.md#combatants), or hits none. |
 | `release-thrown`, `release-launched`, `release-set` | That an [Explosive](../mechanics/tactical-combat.md#blasts) with that `delivery` is on its way. |
 | `blast-` followed by a `blast` of an Explosive, e.g. `blast-frag` | That an Explosive with that `blast` bursts. |
 | `break-wood`, `break-metal`, `break-glass` | That a Blast breaks what is made of wood, of metal, or of glass. |
@@ -83,7 +83,7 @@ Many attacks may play at once, and a wall of Sounds would say less than a few, s
 
 ## Tactical combat Sounds
 
-A [Tactical combat](../mechanics/tactical-combat.md#combat-map) is heard as a [Combat](../mechanics/domain-model.md#combat) is in the Combat replay, by the same Sounds and within the same limits, with Sounds of its own for a Blow, for an Explosive, and for what a Blast breaks. Two things differ:
+A [Tactical combat](../mechanics/tactical-combat.md#combat-map) is heard as a Combat is in the Combat replay, by the same Sounds and within the same limits, with Sounds of its own for a Blow, for an Explosive, and for what a Blast breaks. Two things differ:
 
 - **A shot that hits nobody** is heard only as it is fired, because most shots of a Tactical combat hit nobody, and their Sounds would drown the others.
 - **A Blast** is what a fight turns on, so it is heard however many other Sounds are playing.

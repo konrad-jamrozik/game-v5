@@ -81,7 +81,7 @@ A Derived value is calculated from the current Campaign state and GDRs alone, ne
 
 Which values are Authoritative is the Engine designer's choice, because the player can see the difference.
 
-E.g., current health always equals base health minus damage taken, and a level-up raises base health by 5. If [base health](../mechanics/agents-spec.md#combatant-attributes) and [damage taken](../mechanics/combat.md#combat-rounds-and-results) are Authoritative, [current health](../mechanics/agents-spec.md#combatant-attributes) rises by 5. If base health and current health are Authoritative, damage taken rises by 5 instead.
+E.g., the Health that an Agent has left always equals their [Health](../mechanics/attributes.md#glossary) minus their [Health lost](../mechanics/agents-spec.md#condition-of-a-combatant), and getting better raises their Health by 5. If Health and Health lost are Authoritative, the Health they have left rises by 5. If Health and the Health they have left are Authoritative, Health lost rises by 5 instead.
 
 How a value comes about fixes its classification, so no separate label is needed. The classification is independent of mutability, of player visibility, and of what an implementation stores.
 

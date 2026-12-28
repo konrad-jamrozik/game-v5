@@ -1,0 +1,19 @@
+id: attribute_strength
+type: CompendiumArticle
+category: mechanics
+title: Strength
+listed_under: AgentArchetype
+section: Attributes
+attribute: strength
+terms: [Strength, Carrying capacity, Throw range]
+body: >-
+  How much somebody carries with ease, and how far they throw. Heavy armor and the bigger weapons are for the strong,
+  because whoever carries too much goes slower.
+formulas:
+  - label: 'Carrying capacity'
+    text: '{tactical_strain_parameters.carrying_capacity} kg for each Attribute level'
+  - label: 'Too heavy a load'
+    text: 'Takes the share off their pace that it lies above their Carrying capacity, e.g. a tenth for a tenth too much'
+  - label: 'Throw range'
+    text: '{tactical_combat_parameters.throw_range} Tiles, and {tactical_combat_parameters.throw_range_per_level} more for each Attribute level'
+see_also: [mechanics_equipment, attribute_throwing_accuracy]

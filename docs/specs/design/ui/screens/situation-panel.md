@@ -22,7 +22,7 @@ The Situation panel keeps the work under way and the work waiting for the Player
 
 The Situation panel answers three questions, each with a group of its own. A group with nothing to show is left out.
 
-- **Who can work?** How many [Agents](../../mechanics/domain-model.md#agency-and-agents) are [Rested](../../mechanics/agents-spec.md#combatant-attributes), i.e. ready for the hardest work, and how many places for [Training](../../mechanics/agents-spec.md#assignments) are free.
+- **Who can work?** How many [Agents](../../mechanics/domain-model.md#agency-and-agents) are [Rested](../../mechanics/agents-spec.md#condition-of-a-combatant), i.e. ready for the hardest work, and how many places for [Training](../../mechanics/agents-spec.md#assignments) are free.
 - **What must be answered?** The [Mission sites](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) to which the Player can still deploy, with how long each will be there. The group counts only these, because only they wait for a decision.
 - **What is under way?** The Active [Investigations](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), each with its [Progress circle](../gui.md#glossary) and its [Completion estimate](../gui.md#glossary).
 
@@ -36,4 +36,4 @@ The Situation Panel as the game draws it:
 
 ![Situation Screenshot](../../../../images/screens/situation-panel.png)
 
-_Captured on 2026-12-12 04:11 UTC._
+_Captured on 2026-12-28 02:17 UTC._

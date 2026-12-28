@@ -10,11 +10,11 @@
 
 # Overview
 
-What an [Agent](domain-model.md#agency-and-agents) carries into a [Combat](domain-model.md#combat) is the [Agency](domain-model.md#agency-and-agents)'s own stock, not a gift of the game. The Agency keeps its Weapons, Armors, and rounds in its Storage, and each Agent wears one Weapon and one Armor taken from it. So the Player decides who gets the best of a limited stock.
+What an [Agent](domain-model.md#agency-and-agents) carries into a fight is the [Agency](domain-model.md#agency-and-agents)'s own stock, not a gift of the game. The Agency keeps its Weapons, Armors, and rounds in its Storage, and each Agent wears one Weapon and one Armor taken from it. So the Player decides who gets the best of a limited stock.
 
-Better gear is earned by fighting. An interrogation shows the Agency where to buy an Item, a Won [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) brings the [Enemies](domain-model.md#combat)' Weapons back as spoils, and a lost one can cost the Agents' gear.
+Better gear is earned by fighting. An interrogation shows the Agency where to buy an Item, a Won [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) brings the [Enemies](domain-model.md#combatants)' Weapons back as spoils, and a lost one can cost the Agents' gear.
 
-Equipment builds on [Combat](combat.md), which says what a Weapon, an Armor, and a round do in a Combat; Equipment says how the Agency comes to have them and who carries them.
+Equipment builds on [Combat](combat.md) and [Missions](missions.md). Combat says what a Weapon and an Armor are, Missions says where they are put to use, and Equipment says how the Agency comes to have them and who carries them.
 
 # Glossary
 
@@ -33,7 +33,7 @@ Equipment builds on [Combat](combat.md), which says what a Weapon, an Armor, and
 
 # Equipment GDRs
 
-What an Item and a round cost, and which interrogation unlocks them, are game data, so that the Agency's stock can be rebalanced without changing a rule. The [Weapon](combat.md#weapon), [Armor](combat.md#armor), and [AmmoType](combat.md#ammotype) GDRs of [Combat](domain-model.md#combat) carry these properties, and EquipmentParameters holds the rest.
+What an Item and a round cost, and which interrogation unlocks them, are game data, so that the Agency's stock can be rebalanced without changing a rule. The [Weapon](combat.md#weapon), [Armor](combat.md#armor), and [AmmoType](combat.md#ammotype) GDRs carry these properties, and EquipmentParameters holds the rest.
 
 ## EquipmentParameters
 
@@ -65,7 +65,7 @@ Being Unlocked governs only buying: the Agency can equip and sell an Item it has
 
 Every [Serving](agents-spec.md#agent-statuses) Agent wears exactly one Weapon and one Armor, each either an Item or the Fallback Weapon or Fallback Armor. The Player may change either at any time, whatever the Agent is doing, even when they are [Deployed](agents-spec.md#assignments) already. An Item that is put on comes out of Storage, and the one it replaces goes back, so gear passes from Agent to Agent without loss.
 
-The Fallback Weapon and the Fallback Armor never come from Storage and never run out, so that no Agent is ever without a Weapon and an Armor.
+The Fallback Weapon and the Fallback Armor never come from Storage and never run out, so that no Agent is ever without a Weapon and an Armor. The Fallback Weapon is no good for a [Mission](domain-model.md#leads-investigations-mission-sites-and-missions), though: an Agent who has nothing better is not [Capable for deployment](missions.md#glossary).
 
 ## Equipment of new and departing Agents
 
@@ -77,21 +77,21 @@ The Agency buys Unlocked Items and rounds at their `price`, as many as it can pa
 
 # Selling Items
 
-The Agency can sell any Item and any rounds it owns, Unlocked or not, for a share of their `price`. Selling may also take Items off the Agents who wear them, from the least skilled first, and leaves those with the Fallback Weapon or the Fallback Armor.
+The Agency can sell any Item and any rounds it owns, Unlocked or not, for a share of their `price`. Selling may also take Items off the Agents who wear them, from those of the lowest [Average level](attributes.md#glossary) first, and leaves those with the Fallback Weapon or the Fallback Armor.
 
 # Ammo short
 
-The Agency should not send Agents into a [Combat](domain-model.md#combat) with too few rounds for their Weapons, and nothing else warns the Player of it, because no [Combat rating](combat.md#combatant-condition-in-a-combat) reads the rounds in Storage. So each AmmoType is Ammo short or not, for the Player to see. It depends on how many Agents carry a Weapon that uses it, but on no more of them than the [Transport cap](domain-model.md#agency-and-agents) lets fight at once.
+The Agency should not send Agents on a [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) with too few rounds for their Weapons, and nothing else warns the Player of it, because no [Combat rating](combat.md#condition-and-strength-in-a-fight) reads the rounds in Storage. So each AmmoType is Ammo short or not, for the Player to see. It depends on how many Agents carry a Weapon that uses it, but on no more of them than the [Transport cap](domain-model.md#agency-and-agents) lets fight at once.
 
 # Mission equipment
 
-A [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) settles the equipment of its team when it is resolved, so that winning pays and losing costs gear. [Ammo](combat.md#ammo) is spent attack by attack in the Combat and is never lost otherwise.
+A [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) settles the equipment of its team when it is resolved, so that winning pays and losing costs gear. The rounds in Storage are left as they are, whatever the team shoots.
 
 ## Mission equipment losses
 
 What becomes of the Items worn by the Agents of the team depends on the [Combat outcome](combat.md#combat-rounds-and-results): whoever holds the field keeps the gear of the fallen.
 
-| Combat outcome | Agents Killed in the Combat | Survivors |
+| Combat outcome | Agents Killed in the Mission | Survivors |
 | --- | --- | --- |
 | Won | Their Items go into Storage as Recovered Items. | Keep their Items. |
 | Retreated | Their Items are lost. | Keep their Items. |
@@ -99,9 +99,10 @@ What becomes of the Items worn by the Agents of the team depends on the [Combat 
 
 ## Spoils of war
 
-A Won Mission brings back what the [Enemies](domain-model.md#combat) carried, except their Armor, which the fight has ruined. For every [Enemy](domain-model.md#combat) of the [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions), whatever became of them, the Agency gains their Weapon, if that is an Item, and a few rounds for it. So Weapons can be won, and Armor only bought.
+A Won Mission brings back what the [Enemies](domain-model.md#combatants) carried, except their Armor, which the fight has ruined. For every [Enemy](domain-model.md#combatants) of the [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions), whatever became of them, the Agency gains their Weapon, if that is an Item, and a few rounds for it. So Weapons can be won, and Armor only bought.
 
 # TODOs
 
 - TODO (later): Armor taken as spoils of war, e.g. a chance that an Enemy's Armor survives the fight.
-- TODO (later): Ammo that Enemies spend.
+- TODO (later): The [Ammo](combat.md#ammo) that a Mission [uses up](#mission-equipment), that of the Enemies included.
+- TODO (later): [Explosives](tactical-combat.md#explosive) that the Agents of a Mission carry.

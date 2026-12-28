@@ -54,9 +54,9 @@
     <path class="turn" d="M520,62 H482" marker-end="url(#ahm)"/>
     <text class="el" x="501" y="28">survives, hurt</text>
     <path class="turn" d="M720,62 H948" marker-end="url(#ahm)"/>
-    <text class="el" x="835" y="55">dies in Combat</text>
+    <text class="el" x="835" y="55">dies in Mission</text>
     <path class="turn" d="M620,84 V168" marker-end="url(#ahm)"/>
-    <text class="el" x="628" y="140" text-anchor="start">survives, full health</text>
+    <text class="el" x="628" y="140" text-anchor="start">survives, unhurt</text>
     <path class="turn" d="M160,84 V168" marker-end="url(#ahm)"/>
     <text class="el" x="168" y="122" text-anchor="start">healed</text>
     <path class="turn" d="M1150,482 H1200 V180 H722" marker-end="url(#ahm)"/>

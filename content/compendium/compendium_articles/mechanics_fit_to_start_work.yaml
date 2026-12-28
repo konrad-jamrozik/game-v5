@@ -11,7 +11,7 @@ formulas:
   - label: 'Exhaustion'
     text: 'At most {agent_parameters.exhaustion_work_start_max}'
   - label: 'Health'
-    text: 'Full: no health lost'
+    text: 'None of it lost'
   - label: 'Deploying to a Mission site'
     text: 'Needs no fitness to start work, only that the Agent could still fight'
 see_also: [mechanics_exhaustion, mechanics_health, mechanics_assignments, mechanics_rested_agent]

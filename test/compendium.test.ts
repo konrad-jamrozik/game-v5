@@ -146,6 +146,23 @@ describe('Compendium article GDR validation', () => {
     }
   })
 
+  test('reports an attribute that is none of the twelve, on another article, or explained twice', () => {
+    const explaining = (id: string, title: string, attribute: string): SourceFile =>
+      mechanics(id, title, ['body: Text.', `attribute: ${attribute}`])
+    const speed = explaining('attribute_speed', 'Speed', 'speed')
+    expect(findingsOf([speed, explaining('attribute_melee_skill', 'Melee skill', 'melee_skill')])).toEqual([])
+    const none = 'only a mechanics article has an attribute, and it names one of the twelve.'
+    expect(findingsOf([explaining('attribute_luck', 'Luck', 'luck')])).toEqual([
+      `${ARTICLES}/attribute_luck.yaml: ${none}`,
+    ])
+    expect(
+      findingsOf([article('guide_speed', ['category: guide', 'title: Guide', 'body: Text.', 'attribute: speed'])]),
+    ).toEqual([`${ARTICLES}/guide_speed.yaml: ${none}`])
+    expect(findingsOf([speed, explaining('attribute_swiftness', 'Swiftness', 'speed')])).toEqual([
+      `${ARTICLES}/attribute_swiftness.yaml: speed already has the article attribute_speed.`,
+    ])
+  })
+
   test('reports a placeholder that names nothing, a hidden property, or a wrong index', () => {
     const cases: readonly (readonly [string, string])[] = [
       ['{nothing.value}', 'names no GDR'],

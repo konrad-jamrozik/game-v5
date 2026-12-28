@@ -1,0 +1,23 @@
+id: attribute_composure
+type: CompendiumArticle
+category: mechanics
+title: Composure
+listed_under: AgentArchetype
+section: Attributes
+attribute: composure
+terms: [Composure, Composure damage, Ducking threshold]
+body: >-
+  How much fire somebody bears before they keep their head down. Fire that comes close does Composure damage, which
+  spoils their shots and slows their steps until it fades.
+formulas:
+  - label: 'Ducking threshold'
+    text: '{tactical_strain_parameters.ducking_threshold} points of Composure damage for each Attribute level; whoever has as much is Ducking, and does not shoot'
+  - label: 'A shot of an opponent'
+    text: '{tactical_strain_parameters.shot_composure_damage} points where it hits, and less the farther it passes, down to none at {tactical_strain_parameters.composure_damage_radius} Tiles'
+  - label: 'An explosion'
+    text: 'Up to {tactical_strain_parameters.blast_composure_damage} points, less the farther off it is'
+  - label: 'Fading'
+    text: '{tactical_strain_parameters.composure_fade}% of the Ducking threshold in each Time Unit'
+  - label: 'Head up again'
+    text: 'Once only {tactical_strain_parameters.ducking_end} × the Ducking threshold is left'
+see_also: [mechanics_combat, attribute_willpower]

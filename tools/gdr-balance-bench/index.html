@@ -630,6 +630,9 @@
         'rifle',
         'augmented_rifle',
         'machine_gun',
+        'submachine_gun',
+        'shotgun',
+        'sniper_rifle',
         'laser_pistol',
         'laser_rifle',
         'augmented_laser_rifle',
@@ -649,7 +652,7 @@
         'agent_cap',
         'transport_cap',
         'training_cap',
-        'training_skill_gain',
+        'training_gain',
         'exhaustion_recovery',
         'health_recovery',
       ]
@@ -683,23 +686,24 @@
       }
       const BASE = {
         standard: { starting_money: 500, starting_funding: 20 },
-        field_agent: { base_skill: 100, base_health: 30, weapon: 'combat_pistol', armor: 'standard_uniform' },
+        field_agent: { level: 3, base_skill: 100, base_health: 30, weapon: 'combat_pistol', armor: 'standard_uniform' },
         agent_parameters: {
           initial_roster_size: 8,
           exhaustion_incapacitation: 100,
           exhaustion_free_points: 30,
-          skill_penalty_pct_per_exhaustion: 1,
+          exhaustion_penalty_pct: 1,
           exhaustion_per_attack: 1,
-          exhaustion_per_defense: 1,
-          exhaustion_per_mission: 5,
+          exhaustion_per_defense: 0,
+          exhaustion_per_mission: 15,
           exhaustion_per_pct_killed: 1,
-          training_skill_gain_per_turn: 1,
-          experience_per_attack_hit: 4,
-          experience_per_attack_miss: 2,
-          experience_per_defense_hit: 1,
-          experience_per_defense_miss: 2,
-          experience_per_mission_survived: [30, 25, 20, 15],
+          exhaustion_per_contracting_turn: 1,
+          exhaustion_per_training_turn: 1,
+          exhaustion_per_investigation_turn: 1,
+          exhaustion_work_start_max: 30,
+          exhaustion_work_limit: 70,
+          training_points_per_turn: 10,
         },
+        attribute_parameters: { level_cost: 100, level_cost_growth: 1.5, mission_points: 200 },
         combat_parameters: {
           weapon_damage_range: 0.5,
           retreat_below_agent_rating_fraction: 0.5,
@@ -715,26 +719,41 @@
           hire_cost: 50,
           upkeep_per_agent: 10,
           contracting_income_per_agent: 30,
-          contracting_skill_scale: 200,
+          contracting_income_per_level: 15,
           base_agent_cap: 20,
           base_transport_cap: 8,
           base_training_cap: 10,
         },
         investigation_parameters: {
+          progress_per_agent: 1,
+          progress_per_level: 1,
           team_efficiency_exponent: 0.8,
           required_progress_max_pct: 150,
           assessment_threshold_pct: 25,
         },
         endings: { defeat_at_panic_pct: 100 },
-        initiate: { base_skill: 40, base_health: 20, weapon: 'basic_pistol', armor: 'basic_clothing' },
-        operative: { base_skill: 60, base_health: 25, weapon: 'combat_pistol', armor: 'basic_clothing' },
-        handler: { base_skill: 80, base_health: 25, weapon: 'combat_pistol', armor: 'padded_jacket' },
-        soldier: { base_skill: 120, base_health: 30, weapon: 'rifle', armor: 'ballistic_vest' },
-        lieutenant: { base_skill: 140, base_health: 30, weapon: 'augmented_rifle', armor: 'reinforced_ballistic_vest' },
-        elite: { base_skill: 250, base_health: 40, weapon: 'machine_gun', armor: 'tactical_armor' },
-        commander: { base_skill: 300, base_health: 40, weapon: 'laser_pistol', armor: 'battle_suit' },
-        high_commander: { base_skill: 500, base_health: 50, weapon: 'laser_rifle', armor: 'reinforced_battle_suit' },
+        initiate: { level: 2, base_skill: 40, base_health: 20, weapon: 'basic_pistol', armor: 'basic_clothing' },
+        operative: { level: 3, base_skill: 60, base_health: 25, weapon: 'submachine_gun', armor: 'basic_clothing' },
+        handler: { level: 4, base_skill: 80, base_health: 25, weapon: 'combat_pistol', armor: 'padded_jacket' },
+        soldier: { level: 5, base_skill: 120, base_health: 30, weapon: 'rifle', armor: 'padded_jacket' },
+        lieutenant: {
+          level: 6,
+          base_skill: 140,
+          base_health: 30,
+          weapon: 'augmented_rifle',
+          armor: 'reinforced_ballistic_vest',
+        },
+        elite: { level: 8, base_skill: 250, base_health: 40, weapon: 'augmented_rifle', armor: 'tactical_armor' },
+        commander: { level: 9, base_skill: 300, base_health: 40, weapon: 'laser_pistol', armor: 'battle_suit' },
+        high_commander: {
+          level: 10,
+          base_skill: 500,
+          base_health: 50,
+          weapon: 'laser_rifle',
+          armor: 'reinforced_battle_suit',
+        },
         cult_leader: {
+          level: 11,
           base_skill: 800,
           base_health: 80,
           weapon: 'augmented_laser_rifle',
@@ -754,13 +773,16 @@
         rifle: { base_weapon_damage: 14 },
         augmented_rifle: { base_weapon_damage: 16 },
         machine_gun: { base_weapon_damage: 20 },
+        submachine_gun: { base_weapon_damage: 9 },
+        shotgun: { base_weapon_damage: 18 },
+        sniper_rifle: { base_weapon_damage: 26 },
         laser_pistol: { base_weapon_damage: 22 },
         laser_rifle: { base_weapon_damage: 28 },
         augmented_laser_rifle: { base_weapon_damage: 32 },
         agent_cap: { price: 2000, increment: 20 },
         transport_cap: { price: 1500, increment: 8 },
         training_cap: { price: 1000, increment: 10 },
-        training_skill_gain: { price: 1000, increment: 0.5 },
+        training_gain: { price: 1000, increment: 2 },
         exhaustion_recovery: { price: 1000, increment: 1 },
         health_recovery: { price: 1000, increment: 1 },
         red_dawn: { initial_lasts_turns: [0, 0] },
@@ -987,6 +1009,7 @@
         ['configuration/campaign_configurations.yaml', ['standard']],
         ['agents/agent_archetypes.yaml', ['field_agent']],
         ['agents/agent_parameters.yaml', ['agent_parameters']],
+        ['attributes/attribute_parameters.yaml', ['attribute_parameters']],
         ['combat/combat_parameters.yaml', ['combat_parameters']],
         ['combat/enemy_archetypes.yaml', EN],
         ['combat/weapons.yaml', WP],
@@ -1015,13 +1038,13 @@
         trials: 100,
         team: true,
         inv_n: 4,
-        inv_skill: 100,
+        inv_level: 3,
         win: 70,
         turns: 200,
         base: false,
         /* The beelining Investigation teams of the Initiative Missions chart, and whether the Combat rating chart shows their sites. */
         bl_n: 4,
-        bl_skill: 100,
+        bl_level: 3,
         bl_teams: 3,
         initcr: false,
         /* Whether the money and Funding charts draw their cumulative lines. */
@@ -1157,14 +1180,14 @@
           cp = 'combat_parameters'
         const h = []
         /* Combat */
-        h.push(`<section id="combat"><div class="shead"><h2>Combat</h2><p>How strong each side is, and so how large a team each Mission site demands. The table at the end has the engine fight every site with the test team, as many times as the test team's Combats per site.</p></div>
+        h.push(`<section id="combat"><div class="shead"><h2>Combat</h2><p>How strong each side is in a Combat, which only the Combat simulator fights: the Missions of a Campaign are Tactical combats, so the win rates and team sizes below do not hold for them. The table at the end has the engine fight every site with the test team, as many times as the test team's Combats per site.</p></div>
   <div class="cols"><div class="col">
-  ${panel('Enemy archetypes', 'content/combat/enemy_archetypes.yaml', `<div class="tw"><table><tr><th>Enemy</th><th>base_skill</th><th>base_health</th><th>weapon</th><th>armor</th><th class="d">damage roll</th><th class="d">base_armor</th><th class="d" title="1 + the health, armor, and weapon damage terms, as Combat rating states">Rating factor</th><th class="d" title="One Enemy at full health: base skill × rating factor, rounded down">Combat rating</th></tr>${EN.map((e) => `<tr><td class="name">${title(e)}</td><td>${inp(e + '.base_skill')}</td><td>${inp(e + '.base_health', { min: 1 })}</td><td>${sel(e + '.weapon', WP)}</td><td>${sel(e + '.armor', AR)}</td><td class="d" id="dr_${e}"></td><td class="d" id="da_${e}"></td><td class="d" id="df_${e}"></td><td class="d" id="dc_${e}"></td></tr>`).join('')}</table></div>`)}
+  ${panel('Enemy archetypes', 'content/combat/enemy_archetypes.yaml', `<div class="tw"><table><tr><th>Enemy</th><th title="Their level in each of the twelve Attributes, which a Tactical combat reads">level</th><th title="Read by the Combat simulator alone, as is base_health">base_skill</th><th>base_health</th><th>weapon</th><th>armor</th><th class="d">damage roll</th><th class="d">base_armor</th><th class="d" title="1 + the health, armor, and weapon damage terms, as Combat rating states">Rating factor</th><th class="d" title="One Enemy at full health: base skill × rating factor, rounded down">Combat rating</th></tr>${EN.map((e) => `<tr><td class="name">${title(e)}</td><td>${inp(e + '.level')}</td><td>${inp(e + '.base_skill')}</td><td>${inp(e + '.base_health', { min: 1 })}</td><td>${sel(e + '.weapon', WP)}</td><td>${sel(e + '.armor', AR)}</td><td class="d" id="dr_${e}"></td><td class="d" id="da_${e}"></td><td class="d" id="df_${e}"></td><td class="d" id="dc_${e}"></td></tr>`).join('')}</table></div>`)}
   ${panel('Weapons', 'content/combat/weapons.yaml', `<div class="tw"><table><tr><th>Weapon</th><th>base_weapon_damage</th><th class="d">damage roll</th><th class="d">used by</th></tr>${WP.map((w) => `<tr><td class="name">${title(w)}</td><td>${inp(w + '.base_weapon_damage', { min: 1 })}</td><td class="d" id="wr_${w}"></td><td class="d" id="wu_${w}" style="font-family:var(--body);white-space:normal"></td></tr>`).join('')}</table></div>`)}
   ${panel('Armors', 'content/combat/armors.yaml', `<div class="tw"><table><tr><th>Armor</th><th>base_armor</th><th class="d">used by</th></tr>${AR.map((w) => `<tr><td class="name">${title(w)}</td><td>${inp(w + '.base_armor')}</td><td class="d" id="au_${w}" style="font-family:var(--body);white-space:normal"></td></tr>`).join('')}</table></div>`)}
   </div><div class="col">
   ${panel('Combat parameters', 'content/combat/combat_parameters.yaml', row(cp + '.weapon_damage_range', 'damage roll is base damage ± this fraction', { step: 0.05 }) + row(cp + '.retreat_below_agent_rating_fraction', 'Agents retreat below this fraction of their starting Combat rating…', { step: 0.05 }) + row(cp + '.retreat_at_enemy_to_agent_rating', "…while Enemies hold at least this ratio of the Agents' rating", { step: 0.05 }) + row(cp + '.incapacitation_skill_fraction', 'Incapacitated at this fraction of base skill or less', { step: 0.05 }) + row(cp + '.rating_base_health', 'effective max health at which the health term of the rating factor is 1') + row(cp + '.rating_base_armor', 'effective armor at which the armor term of the rating factor is 1') + row(cp + '.rating_base_weapon_damage', 'effective weapon damage at which the attack term of the rating factor is 1') + row(cp + '.rating_team_size_exponent', 'a side of n Combatants able to fight is rated n ^ (this − 1) times the sum of what each adds', { min: 1, step: 0.05 }) + extra(cp))}
-  ${panel('Field agent and Combat exhaustion', 'content/agents/agent_archetypes.yaml · agent_parameters.yaml', `<div class="kv"><span class="k"><code>field_agent.base_skill</code><small>a newly hired Agent</small></span>${inp('field_agent.base_skill')}</div><div class="kv"><span class="k"><code>field_agent.base_health</code><small></small></span>${inp('field_agent.base_health', { min: 1 })}</div><div class="kv"><span class="k"><code>field_agent.weapon</code><small></small></span>${sel('field_agent.weapon', WP)}</div><div class="kv"><span class="k"><code>field_agent.armor</code><small>the test team's added armor adds to its base armor</small></span>${sel('field_agent.armor', AR)}</div>` + row(ap + '.exhaustion_per_attack', 'to the attacker, hit or miss') + row(ap + '.exhaustion_per_defense', 'to the defender, hit or miss') + row(ap + '.exhaustion_free_points', 'exhaustion up to this costs no skill') + row(ap + '.skill_penalty_pct_per_exhaustion', '% of skill lost per point above the free points', { step: 0.5 }) + row(ap + '.exhaustion_incapacitation', 'Incapacitated at this exhaustion'))}
+  ${panel('Field agent and Combat exhaustion', 'content/agents/agent_archetypes.yaml · agent_parameters.yaml', `<div class="kv"><span class="k"><code>field_agent.base_skill</code><small>a newly hired Agent</small></span>${inp('field_agent.base_skill')}</div><div class="kv"><span class="k"><code>field_agent.base_health</code><small></small></span>${inp('field_agent.base_health', { min: 1 })}</div><div class="kv"><span class="k"><code>field_agent.weapon</code><small></small></span>${sel('field_agent.weapon', WP)}</div><div class="kv"><span class="k"><code>field_agent.armor</code><small>the test team's added armor adds to its base armor</small></span>${sel('field_agent.armor', AR)}</div>` + row(ap + '.exhaustion_per_attack', 'to the attacker, hit or miss') + row(ap + '.exhaustion_per_defense', 'to the defender, hit or miss') + row(ap + '.exhaustion_free_points', 'exhaustion up to this costs no Work capacity, and no skill in a Combat') + row(ap + '.exhaustion_penalty_pct', '% of Work capacity, or of skill in a Combat, lost per point above the free points', { step: 0.5 }) + row(ap + '.exhaustion_incapacitation', 'Incapacitated at this exhaustion'))}
   </div></div>
   ${panel('Test team', 'not a GDR: the team every Mission site below is fought with', `<div class="ctl">${tin('n', 'Agents', { min: 1, max: 300 })}${tin('skill', 'Base skill', { min: 1 })}${tin('added_damage', 'Added weapon damage', { add: true })}${tin('added_armor', 'Added armor', { add: true })}${tin('target', 'Target win %', { min: 1, max: 100 })}${tin('trials', 'Combats per site', { min: 1, max: 10000 })}${tcheck('team', 'Find team for target')}</div><div class="teamcr" id="teamcr"></div><div class="note" id="teamnote"></div><div class="note" id="simstatus"></div>`, 'read')}
   ${panel(
@@ -1182,17 +1205,17 @@
   )}
   </section>`)
         /* Agents */
-        h.push(`<section id="agents"><div class="shead"><h2>Agents</h2><p>How long an Agent can work before it tires, how fast it rests and heals, and how fast it grows.</p></div><div class="cols"><div class="col">
-  ${panel('Work, growth and experience', 'content/agents/agent_parameters.yaml', row(ap + '.initial_roster_size', 'Agents at campaign creation') + row(ap + '.exhaustion_per_mission', 'to every survivor') + row(ap + '.exhaustion_per_pct_killed', 'per 1% of the team Killed') + row(ap + '.training_skill_gain_per_turn', 'base skill per Turn of Training', { step: 0.1 }) + row(ap + '.experience_per_attack_hit', '') + row(ap + '.experience_per_attack_miss', '') + row(ap + '.experience_per_defense_hit', '') + row(ap + '.experience_per_defense_miss', '') + [0, 1, 2, 3].map((i) => row(ap + '.experience_per_mission_survived.' + i, ['first Mission survived', 'second', 'third', 'every later one'][i])).join('') + extra(ap))}
-  ${panel('Recovery', 'content/agent-recovery/recovery_parameters.yaml', row('recovery.health_recovery_pct_per_turn', '% of effective max health per Turn', { step: 0.1 }) + row('recovery.exhaustion_recovery_per_turn', 'on Standby or Recovery', { step: 0.5 }) + extra('recovery'))}
+        h.push(`<section id="agents"><div class="shead"><h2>Agents</h2><p>How long an Agent can work before they tire, how fast they rest and heal, and how fast they grow.</p></div><div class="cols"><div class="col">
+  ${panel('Work and growth', 'content/agents/agent_archetypes.yaml · agent_parameters.yaml · attributes/attribute_parameters.yaml', `<div class="kv"><span class="k"><code>field_agent.level</code><small>a Recruit's, in each of the twelve Attributes</small></span>${inp('field_agent.level')}</div>` + row(ap + '.initial_roster_size', 'Agents at campaign creation') + row(ap + '.exhaustion_per_mission', 'to every survivor, on top of what the fight cost them') + row(ap + '.exhaustion_per_pct_killed', 'per 1% of the team Killed') + row(ap + '.exhaustion_per_contracting_turn', '') + row(ap + '.exhaustion_per_training_turn', '') + row(ap + '.exhaustion_per_investigation_turn', '') + row(ap + '.exhaustion_work_start_max', 'nobody more exhausted than this starts work') + row(ap + '.exhaustion_work_limit', 'an Agent this exhausted stops working') + row(ap + '.training_points_per_turn', 'Attribute points per Turn of Training, to each Attribute') + row('attribute_parameters.level_cost', 'Attribute points from level 0 to 1') + row('attribute_parameters.level_cost_growth', 'each further level costs this many times the one before', { min: 1, step: 0.05 }) + row('attribute_parameters.mission_points', 'Attribute points per Mission survived, to each Attribute') + extra(ap) + extra('attribute_parameters'))}
+  ${panel('Recovery', 'content/agent-recovery/recovery_parameters.yaml', row('recovery.health_recovery_pct_per_turn', '% of the Health per Turn', { step: 0.1 }) + row('recovery.exhaustion_recovery_per_turn', 'on Standby or Recovery', { step: 0.5 }) + extra('recovery'))}
   </div><div class="col">
-  ${panel('Effective skill by exhaustion', '', `<div class="chart" id="ch_skill"></div>`, 'read')}
+  ${panel('Work capacity by exhaustion', '', `<div class="chart" id="ch_skill"></div>`, 'read')}
   ${panel('What these values cause', '', `<div id="o_agents"></div>`, 'read')}
   </div></div></section>`)
         /* Economy */
         h.push(`<section id="economy"><div class="shead"><h2>Economy</h2><p>What an Agent earns and costs, and what Upgrades cost in Turns of work.</p></div><div class="cols"><div class="col">
-  ${panel('Starting money and economy', 'content/configuration/campaign_configurations.yaml · economy-and-upgrades/economy_parameters.yaml', `<div class="kv"><span class="k"><code>standard.starting_money</code><small></small></span>${inp('standard.starting_money')}</div><div class="kv"><span class="k"><code>standard.starting_funding</code><small>income every Turn</small></span>${inp('standard.starting_funding')}</div>` + row('economy.hire_cost', '') + row('economy.upkeep_per_agent', 'every Serving Agent, every Turn') + row('economy.contracting_income_per_agent', 'at effective skill 100') + row('economy.contracting_skill_scale', 'effective skill above 100 that adds one more contracting income', { min: 100 }) + row('economy.base_agent_cap', '') + row('economy.base_transport_cap', 'Agents that can be Deployed at once') + row('economy.base_training_cap', '') + extra('economy'))}
-  ${panel('Upgrades', 'content/economy-and-upgrades/upgrades.yaml', `<div class="tw"><table><tr><th>Upgrade</th><th>price</th><th>increment</th><th class="d">Contractor-Turns</th></tr>${UP.map((u) => `<tr><td class="name">${title(u)}</td><td>${inp(u + '.price')}</td><td>${inp(u + '.increment', { step: 0.1 })}</td><td class="d" id="ut_${u}"></td></tr>`).join('')}</table></div><div class="note">Contractor-Turns is the price divided by what one skill-100 Agent on Contracting earns after its own upkeep.</div>`)}
+  ${panel('Starting money and economy', 'content/configuration/campaign_configurations.yaml · economy-and-upgrades/economy_parameters.yaml', `<div class="kv"><span class="k"><code>standard.starting_money</code><small></small></span>${inp('standard.starting_money')}</div><div class="kv"><span class="k"><code>standard.starting_funding</code><small>income every Turn</small></span>${inp('standard.starting_funding')}</div>` + row('economy.hire_cost', '') + row('economy.upkeep_per_agent', 'every Serving Agent, every Turn') + row('economy.contracting_income_per_agent', 'from a Recruit') + row('economy.contracting_income_per_level', "more for each level of their Average level above a Recruit's") + row('economy.base_agent_cap', '') + row('economy.base_transport_cap', 'Agents that can be Deployed at once') + row('economy.base_training_cap', '') + extra('economy'))}
+  ${panel('Upgrades', 'content/economy-and-upgrades/upgrades.yaml', `<div class="tw"><table><tr><th>Upgrade</th><th>price</th><th>increment</th><th class="d">Contractor-Turns</th></tr>${UP.map((u) => `<tr><td class="name">${title(u)}</td><td>${inp(u + '.price')}</td><td>${inp(u + '.increment', { step: 0.1 })}</td><td class="d" id="ut_${u}"></td></tr>`).join('')}</table></div><div class="note">Contractor-Turns is the price divided by what one Recruit on Contracting earns after their own upkeep.</div>`)}
   </div><div class="col">
   ${panel('What these values cause', '', `<div id="o_econ"></div>`, 'read')}
   </div></div></section>`)
@@ -1200,8 +1223,8 @@
         h.push(`<section id="leads"><div class="shead"><h2>Leads and Investigations</h2><p>How many Turns of investigating stand between the Agency and each step of the Victory path.</p></div><div class="cols"><div class="col">
   ${panel('Required progress', 'content/leads-and-progression/leads.yaml · each &lt;faction&gt; row sets the Lead of all three Factions', `<div class="tw"><table><tr><th>Lead</th><th>required_progress</th><th class="d">Actual range</th><th class="d">Turns</th></tr>${LEADS.map((l) => `<tr><td><code>${esc(l[0])}</code></td><td>${inp(l[0] + '.required_progress', { min: 1 })}</td><td class="d" id="lr_${sid(l[0])}"></td><td class="d" id="lt_${sid(l[0])}"></td></tr>`).join('')}</table></div>`)}
   </div><div class="col">
-  ${panel('Investigation parameters', 'content/investigations/investigation_parameters.yaml', row('investigation_parameters.team_efficiency_exponent', 'a team of n works at n^e / n per member', { step: 0.05 }) + row('investigation_parameters.required_progress_max_pct', 'Actual required progress is drawn from 100% to this', { min: 100, step: 5 }) + row('investigation_parameters.assessment_threshold_pct', 'progress at which the requirement is revealed', { step: 5 }) + extra('investigation_parameters'))}
-  ${panel('Investigating team', 'not a GDR: the team the Turns column assumes', `<div class="ctl">${tin('inv_n', 'Agents', { min: 1 })}${tin('inv_skill', 'Effective skill each', { min: 1 })}</div>`, 'read')}
+  ${panel('Investigation parameters', 'content/investigations/investigation_parameters.yaml', row('investigation_parameters.progress_per_agent', 'progress points per Turn from a Recruit') + row('investigation_parameters.progress_per_level', "more for each level of their Average level above a Recruit's") + row('investigation_parameters.team_efficiency_exponent', 'a team of n works at n^e / n per member', { step: 0.05 }) + row('investigation_parameters.required_progress_max_pct', 'Actual required progress is drawn from 100% to this', { min: 100, step: 5 }) + row('investigation_parameters.assessment_threshold_pct', 'progress at which the requirement is revealed', { step: 5 }) + extra('investigation_parameters'))}
+  ${panel('Investigating team', 'not a GDR: the team the Turns column assumes', `<div class="ctl">${tin('inv_n', 'Agents', { min: 1 })}${tin('inv_level', 'Average level each', { step: 0.5 })}</div>`, 'read')}
   ${panel('What these values cause', '', `<div id="o_leads"></div>`, 'read')}
   </div></div></section>`)
         /* Factions */
@@ -1261,7 +1284,7 @@
       fold(
         'init',
         'Money and Funding from Initiative Missions, Investigation teams beelining',
-        `<div class="ctl">${tin('bl_n', 'Agents per team', { min: 1 })}${tin('bl_skill', 'Effective skill each', { min: 1 })}${tin('bl_teams', 'Teams at once, 1 per Faction', { min: 1, max: 3 })}${tcheck('init_cum', 'Show cumulative lines')}</div><div class="op-legend">${[
+        `<div class="ctl">${tin('bl_n', 'Agents per team', { min: 1 })}${tin('bl_level', 'Average level each', { step: 0.5 })}${tin('bl_teams', 'Teams at once, 1 per Faction', { min: 1, max: 3 })}${tcheck('init_cum', 'Show cumulative lines')}</div><div class="op-legend">${[
           [MONEY_COLOR, 3, `Money from won Initiative Missions, per ${OP_BUCKET} Turns`],
           [MONEY_COLOR, 1.25, 'Money, cumulative', 'init'],
           [FUNDING_COLOR, 3, `Funding change, per ${OP_BUCKET} Turns`],
@@ -1323,7 +1346,7 @@
         'incapacitation_skill_fraction',
         'exhaustion_incapacitation',
         'exhaustion_free_points',
-        'skill_penalty_pct_per_exhaustion',
+        'exhaustion_penalty_pct',
         'exhaustion_per_attack',
         'exhaustion_per_defense',
         'rating_base_health',
@@ -1410,9 +1433,14 @@
       }
       /* Parameter GDRs whose values the YAML may add to: a value on disk that this page does not know gets a row of its own. */
       const KNOWN = {}
-      ;['combat_parameters', 'agent_parameters', 'recovery', 'economy', 'investigation_parameters'].forEach(
-        (id) => (KNOWN[id] = Object.keys(BASE[id])),
-      )
+      ;[
+        'combat_parameters',
+        'agent_parameters',
+        'attribute_parameters',
+        'recovery',
+        'economy',
+        'investigation_parameters',
+      ].forEach((id) => (KNOWN[id] = Object.keys(BASE[id])))
       const extra = (id) =>
         Object.keys(cur[id])
           .filter((k) => !KNOWN[id].includes(k) && typeof cur[id][k] === 'number')
@@ -1861,9 +1889,8 @@
         $('teamnote').textContent =
           `Each Agent: health ${f(th, 0)}, armor ${f(ta, 0)}, damage roll ${tlo}–${thi}, effective skill ${f(tr.agent, 0)}, Combat rating alone ${f(rateSide(tr.adds, 1), 0)}.`
         /* agents */
-        const pen = (x) =>
-          Math.max(0, 100 - a.skill_penalty_pct_per_exhaustion * Math.max(0, x - a.exhaustion_free_points))
-        const xm = a.exhaustion_incapacitation + 10,
+        const pen = (x) => Math.max(0, 100 - a.exhaustion_penalty_pct * Math.max(0, x - a.exhaustion_free_points))
+        const xm = a.exhaustion_incapacitation,
           pts = []
         for (let x = 0; x <= xm; x++) pts.push([x, pen(x)])
         lineChart($('ch_skill'), {
@@ -1871,39 +1898,55 @@
           xmax: xm,
           ymax: 100,
           xl: 'Exhaustion',
-          label: 'Effective skill as a percentage of base skill, by exhaustion',
-          vl: [{ x: a.exhaustion_incapacitation, label: 'Incapacitated' }],
-          fmt: (p) => `exhaustion ${p[0]} → ${f(p[1], 0)}% of base skill`,
+          label: 'Work capacity in percent, by exhaustion',
+          vl: [{ x: a.exhaustion_work_limit, label: 'stops working' }],
+          fmt: (p) => `exhaustion ${p[0]} → Work capacity ${f(p[1], 0)}%`,
         })
         const rec = cur.recovery,
-          // Work adds no exhaustion, so only a Mission tires an Agent: a survivor gains exhaustion_per_mission, plus
-          // what its Combat added, and must rest to 0 before it can start work again.
           restAfter = (x) =>
             rec.exhaustion_recovery_per_turn > 0 ? Math.ceil(x / rec.exhaustion_recovery_per_turn) : Infinity
-        const xp = a.experience_per_mission_survived,
-          hr = Math.ceil(rec.health_recovery_pct_per_turn * th - 1e-9) / 100
+        /* ATTR, Attribute points: what the levels up to `level` cost together, and the level that so many points reach. */
+        const ats = cur.attribute_parameters,
+          growth = Math.max(1.0001, ats.level_cost_growth),
+          pointsOf = (level) => (ats.level_cost * (Math.pow(growth, level) - 1)) / (growth - 1),
+          levelOf = (points) => Math.log(1 + (points * (growth - 1)) / ats.level_cost) / Math.log(growth),
+          recruit = cur.field_agent.level,
+          next = pointsOf(recruit + 1) - pointsOf(recruit),
+          afterMissions = (n) => levelOf(pointsOf(recruit) + n * ats.mission_points)
+        const share = rec.health_recovery_pct_per_turn
         $('o_agents').innerHTML = out([
-          ['Turns of work an Agent can do without rest', 'Unlimited <small>work adds no exhaustion</small>'],
           [
-            'Turns of rest after a Mission, before it can start work',
+            'Turns of Contracting from rested to the work limit',
+            a.exhaustion_per_contracting_turn > 0
+              ? f(Math.ceil(a.exhaustion_work_limit / a.exhaustion_per_contracting_turn), 0)
+              : 'never reached',
+          ],
+          [
+            'Turns of rest after a Mission, back to 0 exhaustion',
             f(restAfter(a.exhaustion_per_mission), 0) +
               ' <small>at the least, from the Mission exhaustion alone</small>',
           ],
-          ['Turns of rest from the skill-penalty threshold to 0', f(restAfter(a.exhaustion_free_points), 0)],
-          ['Turns on Recovery after losing half its health', f(Math.ceil(th / 2 / hr - 1e-9), 0)],
-          ['Turns on Recovery from 1 health', f(Math.ceil((th - 1) / hr - 1e-9), 0)],
           [
-            'Base skill from 10 Turns of Training',
-            `+${f(10 * a.training_skill_gain_per_turn, 1)} <small>before Upgrades; an Agent on Training is always fully rested, so it gains every Turn</small>`,
+            'Turns of rest from the work limit until work can start',
+            f(restAfter(a.exhaustion_work_limit - a.exhaustion_work_start_max), 0),
           ],
           [
-            'Experience for surviving Missions 1 to 4',
-            xp.join(' · ') + ` <small>= +${xp.reduce((x, y) => x + y, 0)} skill</small>`,
+            'Turns on Recovery after losing half their Health',
+            f(share > 0 ? Math.ceil(50 / share - 1e-9) : Infinity, 0),
           ],
           [
-            'Experience per 10 attacks made, half of them hits',
-            f(5 * a.experience_per_attack_hit + 5 * a.experience_per_attack_miss, 0),
+            'Turns on Recovery after losing nearly all of it',
+            f(share > 0 ? Math.ceil(100 / share - 1e-9) : Infinity, 0),
           ],
+          [
+            `Turns of Training from level ${f(recruit, 1)} to ${f(recruit + 1, 1)}`,
+            `${f(a.training_points_per_turn > 0 ? Math.ceil(next / a.training_points_per_turn - 1e-9) : Infinity, 0)} <small>before Upgrades, when rested</small>`,
+          ],
+          [
+            `Missions from level ${f(recruit, 1)} to ${f(recruit + 1, 1)}`,
+            f(ats.mission_points > 0 ? Math.ceil(next / ats.mission_points - 1e-9) : Infinity, 0),
+          ],
+          ['Level after 1, 4, 10, and 25 Missions', [1, 4, 10, 25].map((n) => f(afterMissions(n), 1)).join(' · ')],
         ])
         /* economy */
         const net = e.contracting_income_per_agent - e.upkeep_per_agent,
@@ -1911,15 +1954,11 @@
           st = cur.standard,
           idle = n0 * e.upkeep_per_agent - st.starting_funding
         $('o_econ').innerHTML = out([
-          ['One skill-100 contractor nets, per Turn', f(net, 1)],
-          [
-            'A contractor of skill 200 nets',
-            f(e.contracting_income_per_agent * (1 + 100 / e.contracting_skill_scale) - e.upkeep_per_agent, 1),
-          ],
-          [
-            'A contractor of skill 0 nets',
-            f(e.contracting_income_per_agent * (1 - 100 / e.contracting_skill_scale) - e.upkeep_per_agent, 1),
-          ],
+          ['A Recruit on Contracting nets, per Turn', f(net, 1)],
+          ...[5, 8].map((level) => [
+            `An Agent of level ${level} on Contracting nets, per Turn`,
+            f(net + e.contracting_income_per_level * (level - cur.field_agent.level), 1),
+          ]),
           ['Turns for a hire to repay its cost by Contracting', f(net > 0 ? e.hire_cost / net : Infinity, 1)],
           ['Idle Agents one contractor pays for', f(e.upkeep_per_agent > 0 ? net / e.upkeep_per_agent : Infinity, 2)],
           [
@@ -1964,8 +2003,17 @@
         })
         /* leads */
         const ip = cur.investigation_parameters,
-          /* The progress per Turn of a team of n members of the given effective skill, in hundredths. */
-          gainOf = (n, skill) => Math.floor((n * skill * Math.pow(n, ip.team_efficiency_exponent)) / n + 1e-9),
+          /* INVSTG, Progress gain: what a rested Agent of an Average level adds per Turn, in hundredths. */
+          memberGain = (level) =>
+            Math.max(
+              0,
+              Math.floor(
+                100 * (ip.progress_per_agent + ip.progress_per_level * (level - cur.field_agent.level)) + 1e-9,
+              ),
+            ),
+          /* The progress per Turn of a team of n rested members of the given Average level, in hundredths. */
+          gainOf = (n, level) =>
+            Math.floor((n * memberGain(level) * Math.pow(n, ip.team_efficiency_exponent)) / n + 1e-9),
           /* The mean Turns each Lead takes such a team, over its Actual required progress range. */
           leadTurns = (gain) => {
             const o = {}
@@ -1978,7 +2026,7 @@
             })
             return o
           },
-          gain = gainOf(T.inv_n, T.inv_skill),
+          gain = gainOf(T.inv_n, T.inv_level),
           turns = leadTurns(gain)
         LEADS.forEach((l) => {
           const R = cur[l[0]].required_progress,
@@ -1989,7 +2037,7 @@
         const fac = LEADS.slice(1, 19).reduce((x, l) => x + turns[l[0]], 0),
           c0 = turns.criminal_organizations,
           pe = turns.peace_on_earth,
-          solo = T.inv_skill * 1
+          solo = memberGain(T.inv_level)
         $('o_leads').innerHTML =
           out([
             ['Progress this team adds per Turn', f(gain / 100, 2)],
@@ -2001,7 +2049,7 @@
             ['Whole Victory path, one team, Factions in turn', f(c0 + 3 * fac + pe, 0)],
             ['Whole Victory path, three such teams side by side', f(c0 + fac + pe, 0)],
           ]) +
-          `<div class="note" style="margin-top:8px">Turns are the mean over the Actual required progress range, for members at full skill. They leave out transit and the Missions between Leads.</div>`
+          `<div class="note" style="margin-top:8px">Turns are the mean over the Actual required progress range, for rested members. They leave out transit and the Missions between Leads.</div>`
         /* factions */
         const opPanic = (k) => (k < EXISTENTIAL ? cur['operation_level_' + k].on_ignored_or_lost.panic : 0)
         const lv = {}
@@ -2201,7 +2249,7 @@
          * for one such team; the Initiative Mission site it creates is Won in the last Turn before it expires, and that
          * discovers the next Lead. Each event lands on the Turn its fractional time falls in.
          */
-        const blTurns = leadTurns(gainOf(T.bl_n, T.bl_skill)),
+        const blTurns = leadTurns(gainOf(T.bl_n, T.bl_level)),
           path = LEADS.slice(1, 19),
           wins = [],
           /* When each team is free: every Faction's first Lead waits for Criminal organizations. */

@@ -1,0 +1,21 @@
+id: attribute_stealth
+type: CompendiumArticle
+category: mechanics
+title: Stealth
+listed_under: AgentArchetype
+section: Attributes
+attribute: stealth
+terms: [Stealth, Noticing distance]
+body: >-
+  How near somebody comes before an opponent notices them, and how little is heard of them. It counts against the
+  Perception of that opponent.
+formulas:
+  - label: 'Noticing distance'
+    text: '{tactical_detection_parameters.standard_noticing_distance} Tiles for whoever walks, {tactical_detection_parameters.cautious_noticing_distance} for whoever creeps or stands still, and {tactical_detection_parameters.sprint_noticing_distance} for whoever sprints'
+  - label: 'Noise'
+    text: 'A step is heard {tactical_detection_parameters.standard_noise} Tiles off, a cautious one {tactical_detection_parameters.cautious_noise}, and one at a sprint {tactical_detection_parameters.sprint_noise}'
+  - label: 'Better than their Perception'
+    text: 'Each Attribute level of Stealth above it takes {tactical_detection_parameters.noticing_distance_per_level} Tiles off the Noticing distance and {tactical_detection_parameters.noise_per_level} off the Noise, and each below it adds as much'
+  - label: 'A shot'
+    text: 'Is heard {tactical_detection_parameters.fire_noise} Tiles off, whoever fires it'
+see_also: [attribute_perception, mechanics_combat]

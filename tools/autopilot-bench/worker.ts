@@ -83,24 +83,20 @@ function readMissions(campaign: Campaign) {
   }
   campaign.missionsReadTurn = report.turn
   for (const mission of report.missions as Any[]) {
-    const combat = (report.combatReports as Any[]).find((c) => c.mission === mission.mission)
-    const start = combat?.ratings?.find((r: Any) => r.round === 0) ?? combat?.ratings?.[0]
+    const fight = (report.tacticalCombats as Any[]).find((c) => c.mission === mission.mission)
+    const agents = ((fight?.combatants ?? []) as Any[]).filter((one) => one.side === 'agent')
     campaign.recentMissions.unshift({
       mission: mission.mission,
       turn: report.turn,
       name: archetypeNames.get(mission.missionSiteArchetype) ?? mission.missionSiteArchetype,
       kind: mission.kind,
       result: mission.result,
-      outcome: combat?.outcome ?? null,
-      agents: combat?.agents?.length ?? 0,
-      agentsRating: start?.agents ?? null,
-      enemiesRating: start?.enemies ?? null,
+      outcome: fight?.outcome ?? null,
+      agents: agents.length,
+      agentsRating: fight?.ratingsStart.agents ?? null,
+      enemiesRating: fight?.ratingsStart.enemies ?? null,
       killed: (mission.killed as Any[]).length,
-      incapacitated:
-        combat === undefined
-          ? 0
-          : (combat.participants as Any[]).filter((p) => p.side === 'agent' && p.final.condition === 'incapacitated')
-              .length,
+      incapacitated: agents.filter((one) => one.final.condition === 'incapacitated').length,
     })
   }
   campaign.recentMissions.length = Math.min(campaign.recentMissions.length, RECENT_MISSIONS)
@@ -131,7 +127,7 @@ async function boot() {
   const levels = ok<Any>(scratch.developer.queries.getInitiativeOperationLevels()).missionSiteArchetypes as Any[]
   const data = ok<Any>(scratch.player.queries.getGameData())
   const chartData = {
-    ranks: (data.ranks as Any[]).map((r) => ({ name: r.name as string, minBaseSkill: r.minBaseSkill as number })),
+    ranks: (data.ranks as Any[]).map((r) => ({ name: r.name as string, minLevel: r.minLevel as number })),
     agentParameters: data.agentParameters as Record<string, number>,
   }
   for (const a of data.missionSiteArchetypes as Any[]) {
@@ -179,12 +175,11 @@ function statsOf(campaign: Campaign): CampaignStats {
       agents.map((a) => a.id),
     ),
   ).teamCombatRating as number
-  // The Combat rating at full health and exhaustion 0: each Agent's effective skill is then its base skill, rounded
-  // down. Whatever the engine adds on top of the sum of effective skills, e.g. a bonus for Upgrades, is carried over
-  // as the ratio of its rating to that sum.
-  const skillNow = agents.reduce((s, a) => s + (a.ableToFight ? (a.effectiveSkill as number) : 0), 0)
-  const skillFresh = agents.reduce((s, a) => s + Math.floor((a.skillHundredths as number) / 100), 0)
-  const ratingFresh = Math.round(skillFresh * (skillNow > 0 ? ratingNow / skillNow : 1))
+  // The Combat rating with no Health lost and exhaustion 0: the sum of the Rested Combat ratings of the Agents. What the
+  // engine makes of the sum for a whole side, e.g. for its size, is carried over from its rating of them as they are now.
+  const sumNow = agents.reduce((s, a) => s + ((a.combatRating as number | null) ?? 0), 0)
+  const sumRested = agents.reduce((s, a) => s + ((a.restedCombatRating as number | null) ?? 0), 0)
+  const ratingFresh = Math.round(sumRested * (sumNow > 0 ? ratingNow / sumNow : 1))
   // The Agents the Basic Autopilot AI may form a team of for a Mission site: its Rested deployable Agents.
   const ready = agents.filter(isDeployable)
   const ratingReady = ratingOf(player, ready)
@@ -258,8 +253,8 @@ function statsOf(campaign: Campaign): CampaignStats {
     trainingCap: agency.trainingCap,
     assignments,
     restedDeployable,
-    meanSkill:
-      agents.length === 0 ? 0 : agents.reduce((s, a) => s + (a.skillHundredths as number), 0) / agents.length / 100,
+    averageLevel:
+      agents.length === 0 ? 0 : agents.reduce((s, a) => s + (a.averageLevel as number), 0) / agents.length / 100,
     upgrades: Object.fromEntries((agency.upgrades as Any[]).map((u) => [u.id, u.acquisitions as number])),
     ratingReady,
     ready: ready.length,

@@ -10,7 +10,7 @@
 
 # Overview
 
-The Player learns the game by playing it, but needs somewhere to look things up: what to do first, how a hit is decided, or what an Enemy is. The Compendium is that reference, written by the Game designer as game data. It is a set of Compendium articles, each a [Game Data Record](../foundation/core-concepts.md#game-build-and-content) (GDR) that serves only the [Display content purpose](../foundation/game-data-records.md#gdr-purpose-display-content): no rule of the game reads an article, so adding, removing, or rewriting one never changes gameplay.
+The Player learns the game by playing it, but needs somewhere to look things up: what to do first, what an Attribute is good for, or what an Enemy is. The Compendium is that reference, written by the Game designer as game data. It is a set of Compendium articles, each a [Game Data Record](../foundation/core-concepts.md#game-build-and-content) (GDR) that serves only the [Display content purpose](../foundation/game-data-records.md#gdr-purpose-display-content): no rule of the game reads an article, so adding, removing, or rewriting one never changes gameplay.
 
 Two principles shape every article. An article never states a value of the game itself: where its text needs one, a Placeholder names the GDR property that holds it, so no article can disagree with the game data. And an article never tells the Player more than the Player may know: an article about one GDR, its subject, becomes Player-visible only when its subject does, e.g. once a [Lead](domain-model.md#leads-investigations-mission-sites-and-missions) is discovered, and nothing in another article gives away that it exists.
 
@@ -45,8 +45,9 @@ Each Compendium article is one GDR of [Type](../foundation/core-concepts.md#game
 | `formulas` | Only for a Mechanics article, and required: the rows of its table, in their order. Each row has a `label` and a `text`, both templated text: what the row is about, and its formula or effect. |
 | `terms` | Optional: the Article terms of the article, each a word or phrase, e.g. the singular and the plural of its subject. Upper and lower case make no difference, and no two articles share an Article term. Without it, no other article links to the article by itself. |
 | `see_also` | Optional: the identifiers of other Compendium articles to which the article points the Player although its text does not mention them, in their order. |
-| `listed_under` | Optional, only for a Guide article or a Mechanics article: where a user interface lists the article instead of with the other articles of its `category`. It is the name of a Type about whose GDRs there are Subject articles, e.g. `AgentArchetype`, to list the article with those, or `combat`, to list it with the other articles on how a [Combat](domain-model.md#combat) is fought. The article keeps the shape of its `category`. |
+| `listed_under` | Optional, only for a Guide article or a Mechanics article: where a user interface lists the article instead of with the other articles of its `category`. It is the name of a Type about whose GDRs there are Subject articles, e.g. `AgentArchetype`, to list the article with those, or `combat`, to list it with the other articles on how a fight goes. The article keeps the shape of its `category`. |
 | `section` | Only for a Mechanics article, and required for one without `listed_under`: the name of the group of related mechanics in which a user interface lists the article, e.g. `Campaign`. The user interface sets which names there are, and there are none for `combat`. |
+| `attribute` | Optional, only for a Mechanics article: the [Attribute](attributes.md#glossary) that the article explains, by its name in lower case with underscores, e.g. `shooting_accuracy`. A user interface can then add what each [Attribute level](attributes.md#glossary) of it brings. No two articles explain the same one. |
 | `visible_when` | Optional: a [Condition](../foundation/conditions.md#glossary) that must hold for the article to be Player-visible, e.g. that the Lead which profiles a Faction has been completed. It may ask only `lead_completed`. |
 
 Templated text is plain text that may contain [Placeholders](#placeholders). An article contains no other markup: no headings, lists, emphasis, or links.
@@ -63,8 +64,8 @@ body: Exhaustion measures how tired an Agent is. Work and fighting raise it, and
 formulas:
   - label: Each Mission survived
     text: '+{agent_parameters.exhaustion_per_mission}'
-  - label: Skill penalty
-    text: '−{agent_parameters.skill_penalty_pct_per_exhaustion}% of skill for each point above {agent_parameters.exhaustion_free_points}'
+  - label: Work capacity
+    text: '{agent_parameters.exhaustion_penalty_pct}% less for each point above {agent_parameters.exhaustion_free_points}'
 see_also: [mechanics_recovery]
 ---
 id: soldier_article
@@ -72,7 +73,7 @@ type: CompendiumArticle
 category: subject
 subject: soldier
 terms: [Soldier, Soldiers]
-body: A seasoned fighter, roughly a match for a newly hired Agent.
+body: A seasoned fighter, and clearly better than a newly hired Agent.
 ```
 
 ## Article categories
@@ -95,32 +96,36 @@ A Placeholder keeps a value of the game out of authored text: the article says w
 | `{gdr_id.property.N}` | Entry N of the list that is the value of that property, where entry 1 is the first. |
 | `{subject.property}` and `{subject.property.N}` | The same, read from the subject of the Subject article that contains the Placeholder. |
 
-A Placeholder shows a number, a text, or, for a reference to another GDR, the `name` of that GDR; it cannot show a whole list or a mapping. It calculates nothing and adds no unit, so the author writes every unit and operator around it, e.g. `{recovery.health_recovery_pct_per_turn}%`, or `{combat_parameters.incapacitation_skill_fraction} × skill` for a fraction. A brace that is to appear as a brace is written twice.
+A Placeholder shows a number, a text, or, for a reference to another GDR, the `name` of that GDR; it cannot show a whole list or a mapping. It calculates nothing and adds no unit, so the author writes every unit and operator around it, e.g. `{recovery.health_recovery_pct_per_turn}%`, or `{equipment.sale_price_fraction} × the price` for a fraction. A brace that is to appear as a brace is written twice.
 
-The value is always that of the game data and never that of the [Campaign](../foundation/core-concepts.md#campaign-and-session) being played. E.g., `{recovery.health_recovery_pct_per_turn}` shows the health recovery before any [Upgrade](domain-model.md#agency-and-agents), whatever Upgrades the Agency has bought.
+The value is always that of the game data and never that of the [Campaign](../foundation/core-concepts.md#campaign-and-session) being played. E.g., `{recovery.health_recovery_pct_per_turn}` shows the Health recovery before any [Upgrade](domain-model.md#agency-and-agents), whatever Upgrades the Agency has bought.
 
 ### Placeholder sources
 
 A Placeholder may show only what the Player may know wherever the article is shown. So a Placeholder of any form may name the properties of a Type whose Forms cell is Any, while those of the other Types may be named only by `{subject.…}` in a Subject article whose subject is the GDR.
 
-| Type                    | Properties a Placeholder may name                  | Forms              |
-| ----------------------- | -------------------------------------------------- | ------------------ |
-| AgentArchetype          | Every property                                     | Any                |
-| AgentParameters         | Every property                                     | Any                |
-| RecoveryParameters      | Every property                                     | Any                |
-| EnemyArchetype          | Every property                                     | Any                |
-| Weapon                  | `name`, `base_weapon_damage`, `price`, `ammo_type` | Any                |
-| Armor                   | `name`, `base_armor`, `price`                      | Any                |
-| AmmoType                | Every property                                     | Any                |
-| EquipmentParameters     | Every property                                     | Any                |
-| CombatParameters        | Every property                                     | Any                |
-| EconomyParameters       | Every property                                     | Any                |
-| Upgrade                 | Every property                                     | Any                |
-| InvestigationParameters | Every property                                     | Any                |
-| EndingParameters        | Every property                                     | Any                |
-| FactionArchetype        | `name`                                             | `{subject.…}` only |
-| Lead                    | `name`, `description`                              | `{subject.…}` only |
-| MissionSiteArchetype    | `name`, `expires_in_turns`                         | `{subject.…}` only |
+| Type                        | Properties a Placeholder may name                  | Forms              |
+| --------------------------- | -------------------------------------------------- | ------------------ |
+| AgentArchetype              | Every property                                     | Any                |
+| AgentParameters             | Every property                                     | Any                |
+| RecoveryParameters          | Every property                                     | Any                |
+| EnemyArchetype              | Every property                                     | Any                |
+| Weapon                      | `name`, `base_weapon_damage`, `price`, `ammo_type` | Any                |
+| Armor                       | `name`, `base_armor`, `price`                      | Any                |
+| AmmoType                    | Every property                                     | Any                |
+| EquipmentParameters         | Every property                                     | Any                |
+| CombatParameters            | Every property                                     | Any                |
+| AttributeParameters         | Every property                                     | Any                |
+| TacticalCombatParameters    | Every property                                     | Any                |
+| TacticalDetectionParameters | Every property                                     | Any                |
+| TacticalStrainParameters    | Every property                                     | Any                |
+| EconomyParameters           | Every property                                     | Any                |
+| Upgrade                     | Every property                                     | Any                |
+| InvestigationParameters     | Every property                                     | Any                |
+| EndingParameters            | Every property                                     | Any                |
+| FactionArchetype            | `name`                                             | `{subject.…}` only |
+| Lead                        | `name`, `description`                              | `{subject.…}` only |
+| MissionSiteArchetype        | `name`, `expires_in_turns`                         | `{subject.…}` only |
 
 A GDR of the last three Types may still be hidden from the Player, and then so is the Subject article about it, which is why only that article may name its properties. A property that the Player learns later than the GDR itself, or never, is in no row, e.g. the `required_progress` of a Lead and the `unlocked_by` of a Weapon.
 
@@ -132,7 +137,7 @@ An article that the Player cannot read yet is absent, never shown as missing: no
 
 ## Met subjects
 
-The Player may know the values of every kind of [Enemy](domain-model.md#combat), Weapon, Armor, and [Ammo](combat.md#ammo) at any time, so that a [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) or a [Combat report](domain-model.md#combat) can always name them. An article about each of them from the first [Turn](../foundation/engine-contract.md#player-actions-and-turns) would still tell too much, e.g. which Enemy, with which Weapon and Armor, waits at the end of the Campaign.
+The Player may know the values of every kind of [Enemy](domain-model.md#combatants), Weapon, Armor, and [Ammo](combat.md#ammo) at any time, so that a [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) or a [Tactical combat report](missions.md#tactical-combat-report) can always name them. An article about each of them from the first [Turn](../foundation/engine-contract.md#player-actions-and-turns) would still tell too much, e.g. which Enemy, with which Weapon and Armor, waits at the end of the Campaign.
 
 So the article about one waits until the Player has met its subject. An Enemy is met once the Player knows of a kind of Mission site where they stand. A Weapon or an Armor is met once a met Enemy carries it, or once the [Agency](domain-model.md#agency-and-agents) can buy it or has one, while those of a new [Agent](domain-model.md#agency-and-agents), the [Fallback Weapon](combat.md#ammo), and the [Fallback Armor](equipment.md#glossary) are met from the start. Ammo is met with a Weapon that fires it.
 
@@ -140,7 +145,7 @@ So the article about one waits until the Player has met its subject. An Enemy is
 
 Links between articles are found by rule, as in a reference work in which the first mention of a topic links to its page: an author writes no link, and a new article is linked from every article that mentions it. So an article only lists the Article terms by which others mention it, and where one Article term contains another, e.g. "Mission site" and "Mission", the longer one counts. What a Placeholder inserts is never a mention.
 
-A user interface can use the Article terms in the same way to link a word of its own to the article that explains it, e.g. the label "Skill" of a table.
+A user interface can use the Article terms in the same way to link a word of its own to the article that explains it, e.g. the label "Health" of a table.
 
 # Coverage of parameter GDRs
 

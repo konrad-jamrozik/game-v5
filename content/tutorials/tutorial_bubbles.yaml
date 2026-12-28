@@ -54,7 +54,7 @@ type: TutorialBubble
 anchor: agents_view.assign_to
 title: Assign to
 text: >-
-  Select Agents in the table, then choose their work. Training raises skill and Standby rests them. Leads are
+  Select Agents in the table, then choose their work. Training raises their Attributes and Standby rests them. Leads are
   investigated from the Leads View.
 article: mechanics_assignments
 ---
@@ -63,7 +63,7 @@ type: TutorialBubble
 anchor: agents_view.equip
 title: Equip
 text: >-
-  Give Agents Weapons and Armor from Storage. Better equipment wins Combats that skill alone would lose.
+  Give Agents Weapons and Armor from Storage. A newly hired Agent has only a knife, with which nobody is deployed.
 article: mechanics_equipment
 ---
 id: agents_view_exhaustion_column_bubble
@@ -80,6 +80,7 @@ type: TutorialBubble
 anchor: missions_view.deploy_combat_rating
 title: Combat rating
 text: >-
-  How strong the checked Agents are as a team, and what share that is of the Enemies' Combat rating. At 110% or more
-  your team has a good chance to win, but no share guarantees it: every attack hits or misses at random.
+  How strong the checked Agents are as a team, and what share that is of the Enemies' Combat rating. The Enemies wait on
+  ground they know, so at 200% the odds are about even, and at 300% your team has a good chance to win. No share
+  guarantees it.
 article: mechanics_combat_rating

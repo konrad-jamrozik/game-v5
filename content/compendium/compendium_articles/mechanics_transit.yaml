@@ -22,5 +22,5 @@ formulas:
   - label: 'Leaving Recovery'
     text: 'No transit'
   - label: 'While in transit'
-    text: 'No income, no skill gain, no progress, no healing, and no rest'
+    text: 'No income, no Training, no progress, no healing, and no rest'
 see_also: [mechanics_assignments]

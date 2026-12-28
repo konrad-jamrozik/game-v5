@@ -1,0 +1,21 @@
+id: attribute_perception
+type: CompendiumArticle
+category: mechanics
+title: Perception
+listed_under: AgentArchetype
+section: Attributes
+attribute: perception
+terms: [Perception, Sight range, Hiding distance]
+body: >-
+  How far somebody sees and shoots, how soon they notice an opponent, and how much they hear. It counts against the
+  Stealth of whoever might be noticed.
+formulas:
+  - label: 'Sight range'
+    text: '{tactical_combat_parameters.sight_range} Tiles, and {tactical_combat_parameters.sight_range_per_level} more for each Attribute level'
+  - label: 'Noticing distance'
+    text: '{tactical_detection_parameters.standard_noticing_distance} Tiles for an opponent who walks, and {tactical_detection_parameters.noticing_distance_per_level} more for each Attribute level of Perception above their Stealth'
+  - label: 'Hiding distance'
+    text: '{tactical_detection_parameters.hiding_distance} Tiles, and {tactical_detection_parameters.hiding_distance_per_level} more for each Attribute level; only from there on does cover hide an opponent in full'
+  - label: 'Hearing'
+    text: '{tactical_detection_parameters.noise_per_level} Tiles farther for each Attribute level of Perception above the Stealth of whoever is heard'
+see_also: [attribute_stealth, mechanics_combat]

@@ -34,7 +34,7 @@ The Campaign is won by working through the Leads of all three Factions and then 
 
 Completing the Lead Criminal organizations discovers the first Lead of every Faction. From there the path of one Faction climbs six tiers. In each tier a locate Lead creates one Initiative Mission site, and a Won [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) there discovers the tier's follow-up Lead, whose completion discovers the locate Lead of the next tier. The number of a tier is the [Initiative operation level](../mechanics/leads-and-progression.md#glossary) of its locate Lead.
 
-Every follow-up Lead questions a captured [Enemy](../mechanics/domain-model.md#combat), as a simplification of the story, whatever became of every such Enemy in the [Combat](../mechanics/domain-model.md#combat), e.g. `interrogate_red_dawn_handler`. From tier 2 on, that Enemy is the officer its tier first brings into play, and any Won Mission against the Faction where such an officer stood discovers the follow-up Lead, so a Won [Response Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) can skip the Agency ahead along the path.
+Every follow-up Lead questions a captured [Enemy](../mechanics/domain-model.md#combatants), as a simplification of the story, whatever became of every such Enemy in the fight, e.g. `interrogate_red_dawn_handler`. From tier 2 on, that Enemy is the officer its tier first brings into play, and any Won Mission against the Faction where such an officer stood discovers the follow-up Lead, so a Won [Response Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) can skip the Agency ahead along the path.
 
 Between tiers 1 and 2 stands the profile Lead of the Faction: the follow-up Lead of tier 1 discovers it, and its completion discovers the locate Lead of tier 2. The follow-up Lead of tier 6 discovers the Terminate Lead of the Faction, whose completion makes the Faction Eliminated. Once all three Terminate Leads are completed, Peace on Earth is discovered, and its completion wins the Campaign.
 
@@ -55,13 +55,9 @@ The NameLists are the agent name lists of [The X-Com Files](https://github.com/S
 - **Blank names:** a last name that is only spaces, e.g. one of those that give an Indonesian one name only, is the empty last name, and a space that ends a name is dropped, e.g. in the Tajik and Uzbek "Aliddin".
 - **Too long:** a few female first names of `Spanish.nam`, e.g. "María de los Ángeles", are left out, because some last name of that list makes an [Agent name that is too long](../mechanics/agents-spec.md#namelist) with each.
 
-## Economy and Upgrades GDRs
-
-No [Upgrade](../mechanics/domain-model.md#agency-and-agents) of the GDRs is a [Max health Upgrade](../mechanics/economy-and-upgrades.md#glossary): Agents grow sturdier through armor, which costs them no [effective skill](../mechanics/agents-spec.md#combatant-attributes) when hit, rather than through more health.
-
 ## Equipment GDRs
 
-The Agency's gear climbs the same ladder as its opponents: each [Item](../mechanics/equipment.md#glossary) is the Weapon or Armor of one rank of Enemy, and the interrogation of that rank's officer, of any Faction, [unlocks](../mechanics/equipment.md#unlocked-items) buying it, so better Armor is only ever bought, since it is never taken as spoils. The two pistols and their [Ammo](../mechanics/combat.md#ammo) are [Unlocked](../mechanics/equipment.md#glossary) from the start, and the Agency issues the combat pistol and the standard uniform to every [Agent](../mechanics/domain-model.md#agency-and-agents) of its initial roster, while an Agent it hires comes with only the knife, their [Fallback Weapon](../mechanics/combat.md#ammo), and the standard uniform, to be armed from [Storage](../mechanics/equipment.md#glossary).
+The Agency's gear climbs the same ladder as its opponents: each [Item](../mechanics/equipment.md#glossary) stands on the rung of one officer, whose interrogation, in any Faction, [unlocks](../mechanics/equipment.md#unlocked-items) buying it. Better Armor is only ever bought, since it is never taken as spoils. The two pistols and their [Ammo](../mechanics/combat.md#ammo) are [Unlocked](../mechanics/equipment.md#glossary) from the start, and the Agency issues the combat pistol and the standard uniform to every [Agent](../mechanics/domain-model.md#agency-and-agents) of its initial roster, while an Agent it hires comes with only the knife, their [Fallback Weapon](../mechanics/combat.md#ammo), and the standard uniform, to be armed from [Storage](../mechanics/equipment.md#glossary).
 
 ## Leads and Progression GDRs
 
@@ -73,21 +69,23 @@ The Agency can win a [Mission site](../mechanics/domain-model.md#leads-investiga
 
 The three Factions share every MissionSiteArchetype, and each supplies only its own Leads, so no MissionSiteArchetype's `name` names a Faction, e.g. Raid safehouse.
 
+Each MissionSiteArchetype has a [Combat map](../mechanics/tactical-combat.md#combat-map) of its own, made by hand, which shows what a Mission there is about, e.g. a fenced outpost. The Enemies are inside that place, and hardly ever at the rim of the ground. How many Enemies there are sets the size of the Combat map, and that size sets the [Team limit](../mechanics/missions.md#glossary).
+
 Only a Terminate Lead makes a Faction Eliminated: no `on_win` of a MissionSiteArchetype holds an `eliminate_faction` [Effect](../foundation/effect-lists.md#glossary).
 
 One ScheduledMissionSite opens every Campaign with a Foil recruitment push of Red Dawn, so that the Player meets a [Response Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) early and on a known [Turn](../foundation/engine-contract.md#player-actions-and-turns), before Red Dawn's first [Faction operation occurrence](../mechanics/domain-model.md#factions) can come.
 
 ## Combat GDRs
 
-The EnemyArchetypes form a ladder, and each tier of the Victory path brings its next rungs into play. Among the rank and file, a soldier roughly matches a newly hired [Agent](../mechanics/domain-model.md#agency-and-agents), the initiate and the operative are weaker, and an elite is about twice as skilled as a soldier. Each has an officer: the handler leads initiates and operatives, the lieutenant leads soldiers, and the commander leads elites. Above them stand the high commander and the cult leader, who leads a Faction and is met only at its headquarters.
+The EnemyArchetypes form a ladder, and each tier of the Victory path brings its next rungs into play. The rank and file are the initiate, the operative, the soldier, and the elite, and each has an officer: the handler leads initiates and operatives, the lieutenant leads soldiers, and the commander leads elites. Above them stand the high commander and the cult leader, who leads a Faction and is met only at its headquarters.
 
 ## Attributes GDRs
 
-The nine kinds of Enemy that a Campaign knows are nine rungs of one ladder, and each has one [Attribute level](../mechanics/attributes.md#glossary) for all twelve [Attributes](../mechanics/attributes.md#glossary), so that one number tells the Player how dangerous an Enemy is. An Agent starts below a Soldier, about as good as an Operative, and it takes them several survived Missions to draw level.
+The nine kinds of Enemy that a Campaign knows are nine rungs of one ladder, and each has one [Attribute level](../mechanics/attributes.md#glossary) for all twelve [Attributes](../mechanics/attributes.md#glossary), so that one number tells the Player how dangerous an Enemy is. A new Agent starts below a Soldier, about as good as an Operative, and it takes them several survived Missions to draw level.
 
-One [Combatant archetype](../mechanics/attributes.md#glossary) stands for every Agent. What tells two Agents apart is how many Missions they have survived and what they carry, e.g. a machine gun or several [Explosives](../mechanics/tactical-combat.md#blasts), and never a kind of their own.
+One [Combatant archetype](../mechanics/attributes.md#glossary) stands for every Agent. What tells two Agents apart is how many Missions they have survived, how much they have trained, and what they carry, e.g. a machine gun, and never a kind of their own.
 
-The heaviest gear is for those who have grown strong enough: a Recruit carries a rifle and a ballistic vest with ease, and a machine gun with the same vest is already too much for them.
+The heaviest gear is for those who have grown strong enough: a new Agent carries a rifle and a ballistic vest with ease, and a machine gun with the same vest is already too much for them.
 
 ## Factions GDRs
 
@@ -97,11 +95,11 @@ Each [Faction operation level](../mechanics/factions.md#glossary), the existenti
 
 ## Compendium GDRs
 
-Every AgentArchetype, EnemyArchetype, Weapon, Armor, AmmoType, Upgrade, FactionArchetype, Lead, and MissionSiteArchetype of the GDRs has a [Subject article](../mechanics/compendium.md#glossary). Each mechanic the Player meets has one Mechanics article, with the formulas of that mechanic.
+Every AgentArchetype, EnemyArchetype, Armor, AmmoType, [Upgrade](../mechanics/domain-model.md#agency-and-agents), FactionArchetype, Lead, and MissionSiteArchetype of the GDRs has a [Subject article](../mechanics/compendium.md#glossary), and so has every Weapon that the Agency can have. Each mechanic the Player meets has one Mechanics article, with the formulas of that mechanic, and so has each of the twelve Attributes.
 
 An article has `visible_when` only where it would otherwise come before its subject: the article of a Faction waits until its profile Lead is completed, and the Contracting article until the Lead that unlocks Contracting is.
 
-The identifier of a [Guide article](../mechanics/compendium.md#glossary) starts with `guide_`, that of a Mechanics article with `mechanics_`, and that of a Subject article is the identifier of its subject followed by `_article`, so that no article's identifier equals that of another GDR. The identifiers carry no meaning beyond that.
+The identifier of a [Guide article](../mechanics/compendium.md#glossary) starts with `guide_`, that of a Mechanics article with `mechanics_`, or with `attribute_` where it explains an [Attribute](../mechanics/attributes.md#glossary), and that of a Subject article is the identifier of its subject followed by `_article`, so that no article's identifier equals that of another GDR. The identifiers carry no meaning beyond that.
 
 Every value of a GDR that an article states is a [Placeholder](../mechanics/compendium.md#glossary). Only a number that is part of a rule itself is written out, e.g. a constant of a formula.
 
@@ -118,7 +116,7 @@ The GDRs are authored in YAML files under the `content/` directory at the reposi
 | `content/investigations/` | [Investigations](../mechanics/investigations.md) | `investigation_archetypes.yaml`, `investigation_parameters.yaml` |
 | `content/missions/` | [Missions](../mechanics/missions.md) | `mission_site_archetypes.yaml`, `mission_archetypes.yaml`, `scheduled_mission_sites.yaml` |
 | `content/combat/` | [Combat](../mechanics/combat.md) | `enemy_archetypes.yaml`, `weapons.yaml`, `armors.yaml`, `ammo_types.yaml`, `combat_parameters.yaml` |
-| `content/attributes/` | [Attributes](../mechanics/attributes.md) | `combatant_archetypes.yaml`, `tactical_combat_teams.yaml`, `attribute_parameters.yaml` |
+| `content/attributes/` | [Attributes](../mechanics/attributes.md) | `tactical_combat_teams.yaml`, `attribute_parameters.yaml` |
 | `content/tactical-combat/` | [Tactical Combat](../mechanics/tactical-combat.md) | `tactical_combat_parameters.yaml`, `weapon_handlings.yaml`, `explosives.yaml`, `piece_materials.yaml`, the directory `piece_kinds/`, with one file for each PieceKind, and the directory `combat_maps/`, with one file for each CombatMap |
 | `content/tactical-detection/` | [Tactical Detection](../mechanics/tactical-detection.md) | `tactical_detection_parameters.yaml` |
 | `content/tactical-strain/` | [Tactical Strain](../mechanics/tactical-strain.md) | `tactical_strain_parameters.yaml` |
@@ -143,127 +141,83 @@ Every property of a parameter GDR is either [explained by a Compendium article](
 | `configuration_parameters` | `default_preset` | It names the preset that campaign creation starts from, which the Player sees while creating a Campaign. |
 | `agent_parameters` | `female_name_percent` | It shapes only the [Agent names](../mechanics/agents-spec.md#agent-names), which no rule reads. |
 | `equipment` | `starting_ammo` | It is a mapping, which no Placeholder can show, and the Player sees the rounds it gives in [Storage](../mechanics/equipment.md#glossary) from the first Turn. |
-| `attribute_parameters` | `level_cost` | No Campaign has a [Tactical combat](../mechanics/tactical-combat.md#combat-map), which is fought only in a tool of the Game designer. |
-| `attribute_parameters` | `level_cost_growth` | As for `level_cost`. |
-| `attribute_parameters` | `mission_points` | As for `level_cost`. |
-| `tactical_combat_parameters` | `exact_level` | As for `level_cost`. |
-| `tactical_combat_parameters` | `low_level_penalty` | As for `level_cost`. |
-| `tactical_combat_parameters` | `health_per_level` | As for `level_cost`. |
-| `tactical_combat_parameters` | `wound_levels` | As for `level_cost`. |
-| `tactical_combat_parameters` | `standard_pace` | As for `level_cost`. |
-| `tactical_combat_parameters` | `standard_pace_per_level` | As for `level_cost`. |
-| `tactical_combat_parameters` | `throw_range` | As for `level_cost`. |
-| `tactical_combat_parameters` | `throw_range_per_level` | As for `level_cost`. |
-| `tactical_combat_parameters` | `strike_growth` | As for `level_cost`. |
-| `tactical_combat_parameters` | `sight_range` | As for `level_cost`. |
-| `tactical_combat_parameters` | `sight_range_per_level` | As for `level_cost`. |
-| `tactical_combat_parameters` | `cautious_step` | As for `level_cost`. |
-| `tactical_combat_parameters` | `standard_step` | As for `level_cost`. |
-| `tactical_combat_parameters` | `sprint_step` | As for `level_cost`. |
-| `tactical_combat_parameters` | `door_opening_time` | As for `level_cost`. |
-| `tactical_combat_parameters` | `rotation_time` | As for `level_cost`. |
-| `tactical_combat_parameters` | `kneel_time` | As for `level_cost`. |
-| `tactical_combat_parameters` | `stand_up_time` | As for `level_cost`. |
-| `tactical_combat_parameters` | `lean_time` | As for `level_cost`. |
-| `tactical_combat_parameters` | `hip_raise_share` | As for `level_cost`. |
-| `tactical_combat_parameters` | `hip_shot` | As for `level_cost`. |
-| `tactical_combat_parameters` | `snap_shot` | As for `level_cost`. |
-| `tactical_combat_parameters` | `aimed_shot` | As for `level_cost`. |
-| `tactical_combat_parameters` | `scoped_shot` | As for `level_cost`. |
-| `tactical_combat_parameters` | `burst` | As for `level_cost`. |
-| `tactical_combat_parameters` | `full_auto` | As for `level_cost`. |
-| `tactical_combat_parameters` | `burst_interval` | As for `level_cost`. |
-| `tactical_combat_parameters` | `scoped_sight_angle` | As for `level_cost`. |
-| `tactical_combat_parameters` | `incapacitated_health_share` | As for `level_cost`. |
-| `tactical_combat_parameters` | `kneeling_aim_factor` | As for `level_cost`. |
-| `tactical_combat_parameters` | `kneeling_kick_factor` | As for `level_cost`. |
-| `tactical_combat_parameters` | `unseen_attacker_spread` | As for `level_cost`. |
-| `tactical_combat_parameters` | `unspotted_spread` | As for `level_cost`. |
-| `tactical_combat_parameters` | `unsteadiness_half_time` | As for `level_cost`. |
-| `tactical_combat_parameters` | `blow_time` | As for `level_cost`. |
-| `tactical_combat_parameters` | `blow_damage` | As for `level_cost`. |
-| `tactical_combat_parameters` | `throw_scatter` | As for `level_cost`. |
-| `tactical_combat_parameters` | `burn_interval` | As for `level_cost`. |
-| `tactical_combat_parameters` | `burn_damage` | As for `level_cost`. |
-| `tactical_combat_parameters` | `door_burn_time` | As for `level_cost`. |
-| `tactical_combat_parameters` | `phase_time` | As for `level_cost`. |
-| `tactical_combat_parameters` | `burn_rounds` | As for `level_cost`. |
-| `tactical_combat_parameters` | `ducking_time_share` | As for `level_cost`. |
-| `tactical_combat_parameters` | `reaction_lead` | As for `level_cost`. |
-| `tactical_combat_parameters` | `time_limit` | As for `level_cost`. |
-| `tactical_ai_parameters` | `reaction_delay` | As for `level_cost`. |
-| `tactical_ai_parameters` | `unseen_reaction_delay` | As for `level_cost`. |
-| `tactical_ai_parameters` | `rethink_time` | As for `level_cost`. |
-| `tactical_ai_parameters` | `hold_radius` | As for `level_cost`. |
-| `tactical_ai_parameters` | `unspotted_weight` | As for `level_cost`. |
-| `tactical_ai_parameters` | `ducking_value` | As for `level_cost`. |
-| `tactical_ai_parameters` | `stun_weight` | As for `level_cost`. |
-| `tactical_ai_parameters` | `friendly_fire_weight` | As for `level_cost`. |
-| `tactical_ai_parameters` | `expected_burns` | As for `level_cost`. |
-| `tactical_ai_parameters` | `cover_value` | As for `level_cost`. |
-| `tactical_ai_parameters` | `least_explosive_tokens` | As for `level_cost`. |
-| `tactical_ai_parameters` | `combatants_per_explosive_token` | As for `level_cost`. |
-| `tactical_ai_parameters` | `explosive_token_time` | As for `level_cost`. |
-| `tactical_ai_parameters` | `plan_team_size` | As for `level_cost`. |
-| `tactical_ai_parameters` | `plan_team_distance` | As for `level_cost`. |
-| `tactical_ai_parameters` | `lost_contact_time` | As for `level_cost`. |
-| `tactical_detection_parameters` | `cautious_noticing_distance` | As for `level_cost`. |
-| `tactical_detection_parameters` | `standard_noticing_distance` | As for `level_cost`. |
-| `tactical_detection_parameters` | `sprint_noticing_distance` | As for `level_cost`. |
-| `tactical_detection_parameters` | `noticing_distance_per_level` | As for `level_cost`. |
-| `tactical_detection_parameters` | `certain_angle` | As for `level_cost`. |
-| `tactical_detection_parameters` | `angle_fade` | As for `level_cost`. |
-| `tactical_detection_parameters` | `close_distance` | As for `level_cost`. |
-| `tactical_detection_parameters` | `side_distance` | As for `level_cost`. |
-| `tactical_detection_parameters` | `hiding_distance` | As for `level_cost`. |
-| `tactical_detection_parameters` | `hiding_distance_per_level` | As for `level_cost`. |
-| `tactical_detection_parameters` | `fire_noise` | As for `level_cost`. |
-| `tactical_detection_parameters` | `sprint_noise` | As for `level_cost`. |
-| `tactical_detection_parameters` | `standard_noise` | As for `level_cost`. |
-| `tactical_detection_parameters` | `cautious_noise` | As for `level_cost`. |
-| `tactical_detection_parameters` | `door_noise` | As for `level_cost`. |
-| `tactical_detection_parameters` | `blow_noise` | As for `level_cost`. |
-| `tactical_detection_parameters` | `noise_per_level` | As for `level_cost`. |
-| `tactical_detection_parameters` | `contact_time` | As for `level_cost`. |
-| `tactical_strain_parameters` | `carrying_capacity` | As for `level_cost`. |
-| `tactical_strain_parameters` | `armor_weight` | As for `level_cost`. |
-| `tactical_strain_parameters` | `least_pace` | As for `level_cost`. |
-| `tactical_strain_parameters` | `energy_capacity` | As for `level_cost`. |
-| `tactical_strain_parameters` | `energy_recovery` | As for `level_cost`. |
-| `tactical_strain_parameters` | `sprint_energy` | As for `level_cost`. |
-| `tactical_strain_parameters` | `throw_energy` | As for `level_cost`. |
-| `tactical_strain_parameters` | `blow_energy` | As for `level_cost`. |
-| `tactical_strain_parameters` | `winded_share` | As for `level_cost`. |
-| `tactical_strain_parameters` | `exertion_exhaustion` | As for `level_cost`. |
-| `tactical_strain_parameters` | `fight_exhaustion` | As for `level_cost`. |
-| `tactical_strain_parameters` | `exhaustion_free` | As for `level_cost`. |
-| `tactical_strain_parameters` | `recovery_loss` | As for `level_cost`. |
-| `tactical_strain_parameters` | `exhaustion_morale_damage` | As for `level_cost`. |
-| `tactical_strain_parameters` | `collapse_exhaustion` | As for `level_cost`. |
-| `tactical_strain_parameters` | `shot_composure_damage` | As for `level_cost`. |
-| `tactical_strain_parameters` | `composure_damage_radius` | As for `level_cost`. |
-| `tactical_strain_parameters` | `blast_composure_damage` | As for `level_cost`. |
-| `tactical_strain_parameters` | `blast_reach` | As for `level_cost`. |
-| `tactical_strain_parameters` | `ducking_composure_share` | As for `level_cost`. |
-| `tactical_strain_parameters` | `ducking_threshold` | As for `level_cost`. |
-| `tactical_strain_parameters` | `ducking_end` | As for `level_cost`. |
-| `tactical_strain_parameters` | `composure_fade` | As for `level_cost`. |
-| `tactical_strain_parameters` | `ducking_spread` | As for `level_cost`. |
-| `tactical_strain_parameters` | `ducking_slowdown` | As for `level_cost`. |
-| `tactical_strain_parameters` | `fall_morale_damage` | As for `level_cost`. |
-| `tactical_strain_parameters` | `fall_morale_damage_most` | As for `level_cost`. |
-| `tactical_strain_parameters` | `win_morale_damage` | As for `level_cost`. |
-| `tactical_strain_parameters` | `win_morale_damage_most` | As for `level_cost`. |
-| `tactical_strain_parameters` | `wound_morale_damage` | As for `level_cost`. |
-| `tactical_strain_parameters` | `nerve_threshold` | As for `level_cost`. |
-| `tactical_strain_parameters` | `unnerved_time` | As for `level_cost`. |
-| `tactical_strain_parameters` | `rally_share` | As for `level_cost`. |
-| `tactical_strain_parameters` | `freezing_weight` | As for `level_cost`. |
-| `tactical_strain_parameters` | `fleeing_weight` | As for `level_cost`. |
-| `tactical_strain_parameters` | `firing_wildly_weight` | As for `level_cost`. |
-| `tactical_strain_parameters` | `blow_stun` | As for `level_cost`. |
-| `tactical_strain_parameters` | `stun_fade` | As for `level_cost`. |
-| `tactical_strain_parameters` | `waking_share` | As for `level_cost`. |
+| `equipment` | `ammo_short_rounds_per_agent` | It says only when the Player is warned of [too few rounds](../mechanics/equipment.md#ammo-short), of which no Mission uses up any. |
+| `agent_parameters` | `exhaustion_incapacitation` | Only a [Combat](../mechanics/combat.md) reads it, which nobody but the [Combat simulator](../ui/screens/combat-simulator.md) has fought. |
+| `agent_parameters` | `exhaustion_per_attack` | As for `exhaustion_incapacitation`. |
+| `agent_parameters` | `exhaustion_per_defense` | As for `exhaustion_incapacitation`. |
+| `combat_parameters` | `incapacitation_skill_fraction` | As for `exhaustion_incapacitation`. |
+| `combat_parameters` | `target_preferred_hit_chance` | As for `exhaustion_incapacitation`. |
+| `combat_parameters` | `target_base_weight` | As for `exhaustion_incapacitation`. |
+| `tactical_combat_parameters` | `cautious_step` | It is a detail of how a [Tactical combat](../mechanics/tactical-combat.md#combat-map) goes, which the Player sees in the fight and need not reckon with. |
+| `tactical_combat_parameters` | `standard_step` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `sprint_step` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `door_opening_time` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `rotation_time` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `kneel_time` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `stand_up_time` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `lean_time` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `hip_raise_share` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `hip_shot` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `snap_shot` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `aimed_shot` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `scoped_shot` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `burst` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `full_auto` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `burst_interval` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `scoped_sight_angle` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `kneeling_aim_factor` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `kneeling_kick_factor` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `unseen_attacker_spread` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `unspotted_spread` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `unsteadiness_half_time` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `blow_time` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `burn_interval` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `burn_damage` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `door_burn_time` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `phase_time` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `burn_rounds` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `ducking_time_share` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `reaction_lead` | As for `cautious_step`. |
+| `tactical_combat_parameters` | `time_limit` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `certain_angle` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `angle_fade` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `close_distance` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `side_distance` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `door_noise` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `blow_noise` | As for `cautious_step`. |
+| `tactical_detection_parameters` | `contact_time` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `least_pace` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `exertion_exhaustion` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `recovery_loss` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `blast_reach` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `ducking_composure_share` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `ducking_spread` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `ducking_slowdown` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `fall_morale_damage` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `win_morale_damage` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `unnerved_time` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `rally_share` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `freezing_weight` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `fleeing_weight` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `firing_wildly_weight` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `stun_fade` | As for `cautious_step`. |
+| `tactical_strain_parameters` | `waking_share` | As for `cautious_step`. |
+| `tactical_ai_parameters` | `reaction_delay` | It tunes how the [Tactical AI](../mechanics/tactical-ai.md) weighs what it may do, and is no rule of the fight. |
+| `tactical_ai_parameters` | `unseen_reaction_delay` | As for `reaction_delay`. |
+| `tactical_ai_parameters` | `rethink_time` | As for `reaction_delay`. |
+| `tactical_ai_parameters` | `hold_radius` | As for `reaction_delay`. |
+| `tactical_ai_parameters` | `unspotted_weight` | As for `reaction_delay`. |
+| `tactical_ai_parameters` | `ducking_value` | As for `reaction_delay`. |
+| `tactical_ai_parameters` | `stun_weight` | As for `reaction_delay`. |
+| `tactical_ai_parameters` | `friendly_fire_weight` | As for `reaction_delay`. |
+| `tactical_ai_parameters` | `expected_burns` | As for `reaction_delay`. |
+| `tactical_ai_parameters` | `cover_value` | As for `reaction_delay`. |
+| `tactical_ai_parameters` | `least_explosive_tokens` | As for `reaction_delay`. |
+| `tactical_ai_parameters` | `combatants_per_explosive_token` | As for `reaction_delay`. |
+| `tactical_ai_parameters` | `explosive_token_time` | As for `reaction_delay`. |
+| `tactical_ai_parameters` | `plan_team_size` | As for `reaction_delay`. |
+| `tactical_ai_parameters` | `plan_team_distance` | As for `reaction_delay`. |
+| `tactical_ai_parameters` | `lost_contact_time` | As for `reaction_delay`. |
 
 So whoever adds a property to a parameter GDR also has an article explain it or exempts it here; `npm run compendium:check` reads the exemptions from this table.
 
