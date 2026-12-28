@@ -113,13 +113,13 @@ Some concepts come into being and change during a Campaign, some are game data t
 | Weapon GDRs | GDRs | Not Campaign instances | [Weapon](combat.md#weapon) in Combat |
 | Armor GDRs | GDRs | Not Campaign instances | [Armor](combat.md#armor) in Combat |
 | AmmoType GDRs | GDRs | Not Campaign instances | [AmmoType](combat.md#ammotype) in Combat |
-| DetachedCombatTeam GDRs | GDRs serving the Display content purpose | Not Campaign instances | [DetachedCombatTeam](combat.md#detachedcombatteam) in Combat |
 | TacticalCombatTeam GDRs | GDRs serving the Display content purpose | Not Campaign instances | [TacticalCombatTeam](attributes.md#tacticalcombatteam) in Attributes |
 | PieceKind GDRs | GDRs serving the Calculation parameter purpose | Not Campaign instances | [PieceKind](tactical-combat.md#piecekind) in Tactical Combat |
 | PieceMaterial GDRs | GDRs serving the Calculation parameter purpose | Not Campaign instances | [PieceMaterial](tactical-combat.md#piecematerial) in Tactical Combat |
 | CombatMap GDRs | GDRs serving the Calculation parameter purpose | Not Campaign instances | [CombatMap](tactical-combat.md#combatmap) in Tactical Combat |
 | WeaponHandling GDRs | GDRs serving the Calculation parameter purpose | Not Campaign instances | [WeaponHandling](tactical-combat.md#weaponhandling) in Tactical Combat |
 | Explosive GDRs | GDRs serving the Calculation parameter purpose | Not Campaign instances | [Explosive](tactical-combat.md#explosive) in Tactical Combat |
+| QuickCombatGround GDRs | GDRs serving the Calculation parameter purpose | Not Campaign instances | [QuickCombatGround](quick-combat.md#quickcombatground) in Quick Combat |
 | Upgrade GDRs | GDRs | Not Campaign instances | [Upgrades](economy-and-upgrades.md#upgrades) in Economy and Upgrades |
 | CompendiumArticle GDRs | GDRs serving the Display content purpose | Not Campaign instances | [CompendiumArticle](compendium.md#compendiumarticle) in Compendium |
 | Archetypes of the seven Campaign instance Types | GDRs serving the [Archetype](../foundation/core-concepts.md#campaign-instances) purpose | Not Campaign instances; sharing an Archetype does not limit how many Campaign instances exist | The specification that details each Campaign instance Type |

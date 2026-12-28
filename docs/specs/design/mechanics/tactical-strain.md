@@ -102,7 +102,7 @@ How hard a fight is on those who fight it is content, so that it is tuned withou
 | Property | Meaning |
 | --- | --- |
 | `carrying_capacity` | What each [Attribute level](attributes.md#glossary) of Strength adds to the Carrying capacity, in kilograms. |
-| `armor_weight` | The weight, in kilograms, of each point of [effective armor](combat.md#skill-damage-and-armor). |
+| `armor_weight` | The weight, in kilograms, of each point of [effective armor](combat.md#damage-and-armor). |
 | `least_pace` | The share of their pace that a Combatant keeps however great their Load is, from 0 to 1. |
 | `energy_capacity` | What each Attribute level of Endurance adds to the Energy capacity. |
 | `energy_recovery` | What each Attribute level of Endurance adds to the Energy recovery. |

@@ -17,7 +17,6 @@
     "tools/gdr-balance-bench",
     "tools/autopilot-bench",
     "tools/autopilot-lab",
-    "tools/combat-rating-bench",
     "tools/combat-maps"
   ],
   "rules": {

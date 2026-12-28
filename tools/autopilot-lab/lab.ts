@@ -5,8 +5,8 @@
  *
  * Usage:
  *   node tools/autopilot-lab/lab.ts [--campaigns 20] [--turns 200] [--seeds lab] [--set key=value,...]
- *     [--vs key=value,...] [--impl <clone>] [--impl-b <clone>] [--threads <n>] [--out <folder>] [--json]
- *     [--limit <seconds, at most 900>]
+ *     [--vs key=value,...] [--impl <clone>] [--impl-b <clone>] [--quick] [--quick-b] [--threads <n>] [--out <folder>]
+ *     [--json] [--limit <seconds, at most 900>]
  */
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -53,7 +53,10 @@ const prefix = arg('seeds', 'lab')
 const implA = path.resolve(arg('impl', defaultImpl()))
 const implB = path.resolve(arg('impl-b', implA))
 const paramsA = parseSets(values('set'))
-const comparing = values('vs').length > 0 || implB !== implA
+/** Whether a variant fights each Mission as a Quick combat: both of them, or B alone, which compares it with A. */
+const quickA = flag('quick')
+const quickB = quickA || flag('quick-b')
+const comparing = values('vs').length > 0 || implB !== implA || quickB !== quickA
 const paramsB = { ...paramsA, ...parseSets(values('vs')) }
 const threads = Math.max(1, Number(arg('threads', String(Math.max(1, os.availableParallelism() - 1)))))
 const stamp = new Date().toISOString().replace(/[:.]/g, '-')
@@ -64,10 +67,11 @@ interface Variant {
   readonly name: string
   readonly impl: string
   readonly params: Record<string, unknown>
+  readonly quick: boolean
 }
-const variants: Variant[] = [{ name: 'A', impl: implA, params: paramsA }]
+const variants: Variant[] = [{ name: 'A', impl: implA, params: paramsA, quick: quickA }]
 if (comparing) {
-  variants.push({ name: 'B', impl: implB, params: paramsB })
+  variants.push({ name: 'B', impl: implB, params: paramsB, quick: quickB })
 }
 
 function commitOf(impl: string): string {
@@ -107,6 +111,7 @@ async function run(
     seed: `${prefix}-${i + 1}`,
     turns,
     params: variant.params,
+    quick: variant.quick,
     log: path.join(out, `${variant.name}-${prefix}-${i + 1}.json`),
   }))
   const results: CampaignResult[] = []
@@ -261,7 +266,10 @@ function summarize(
   lines.push('')
   for (const { variant } of runs) {
     const params = Object.keys(variant.params).length === 0 ? 'defaults' : JSON.stringify(variant.params)
-    lines.push(`- **${variant.name}:** ${variant.impl} @ ${commitOf(variant.impl)}; parameters ${params}`)
+    const fights = variant.quick ? 'Quick combats' : 'Tactical combats'
+    lines.push(
+      `- **${variant.name}:** ${variant.impl} @ ${commitOf(variant.impl)}; parameters ${params}; Missions by ${fights}`,
+    )
   }
   lines.push(`- Wall-clock ${seconds.toFixed(1)} s on ${threads} threads; records in ${out}`)
   for (const { variant, cut } of runs) {
@@ -442,7 +450,7 @@ function summarize(
   lines.push('## Missions by the ratio of the Combat ratings at the start')
   lines.push('')
   lines.push(
-    'The Tactical combat of every Mission: how many, the share Lost, retreats included, and of the Agents sent the share dead and the share Incapacitated.',
+    'The Tactical combat of every Mission, or the Quick combat in its place: how many, the share Lost, retreats included, and of the Agents sent the share dead and the share Incapacitated.',
   )
   lines.push('')
   lines.push(

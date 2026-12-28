@@ -54,6 +54,8 @@ interface Campaign {
   readonly seed: string
   /** The parameters of the Basic Autopilot AI, every one of them, as they were at launch. */
   readonly params: Record<string, unknown>
+  /** Whether each of its Missions is fought as a Quick combat. */
+  readonly quickCombats: boolean
   readonly thread: Thread
   state: 'starting' | 'running' | 'idle' | 'failed'
   stats: CampaignStats | null
@@ -193,6 +195,7 @@ async function launch(
   untilTurn: number,
   seeds: { readonly prefix: string } | { readonly exact: string },
   params: Record<string, unknown>,
+  quickCombats: boolean,
 ) {
   const threads = Array.from({ length: Math.min(count, THREADS) }, () => startThread())
   const batch: Batch = { id: batches.length + 1, engine: engineVersion(), createdAt: Date.now(), threads }
@@ -209,6 +212,7 @@ async function launch(
       batch: batch.id,
       seed,
       params,
+      quickCombats,
       thread,
       state: 'starting',
       stats: null,
@@ -225,7 +229,7 @@ async function launch(
   }
   for (const c of created) {
     c.thread.ready.then(
-      () => send(c, { type: 'create', id: c.id, seed: c.seed, params }),
+      () => send(c, { type: 'create', id: c.id, seed: c.seed, params, quickCombats }),
       (e: unknown) => fail(c, `The engine did not start: ${e instanceof Error ? e.message : String(e)}`),
     )
   }
@@ -313,6 +317,7 @@ function view(c: Campaign, have: number) {
     batch: c.batch,
     seed: c.seed,
     params: c.params,
+    quickCombats: c.quickCombats,
     state: c.state,
     stats: c.stats,
     run: c.run,
@@ -370,7 +375,7 @@ const server = http.createServer((req, res) => {
         })
         return
       }
-      await launch(count, untilTurn, seeds, b.params as Record<string, unknown>)
+      await launch(count, untilTurn, seeds, b.params as Record<string, unknown>, b.quickCombats === true)
       json(res, 200, { ok: true })
     } else if (req.method === 'POST' && url === '/api/play') {
       const b = await body(req)

@@ -34,7 +34,7 @@ Its screens follow the life of a [Session](../foundation/core-concepts.md#campai
 | Mission site title | The [full name](#mission-site-titles) by which the GUI shows a Mission site wherever it reports what the Mission site's [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) brought, e.g. "Apprehend member · Red Dawn · Initiative · #3". |
 | Standout Attribute | The [Attribute](../mechanics/attributes.md#glossary) that a person has the highest [Attribute level](../mechanics/attributes.md#glossary) in, where it lies at least one Attribute level above their [Average level](../mechanics/attributes.md#glossary). Somebody who is about as good at everything has none. |
 | Rank | The [standing](#ranks) by which the GUI says how good an [Agent](../mechanics/domain-model.md#agency-and-agents) is, however hurt or tired they are, e.g. "Junior Agent". |
-| Rank insignia | The mark of a Rank, e.g. one chevron, drawn beside the Rank's name and beside an Agent's figure in the [Combat replay](screens/combat-replay.md#figures). |
+| Rank insignia | The mark of a Rank, e.g. one chevron, drawn beside the Rank's name and beside an Agent's figure in the [Quick combat replay](screens/quick-combat-replay.md#figures). |
 
 # Screens
 
@@ -45,7 +45,7 @@ Each screen of the GUI has a specification of its own. Two are for playing the g
 
 The others are tools of the Game designer, hidden until the Game designer asks for them:
 
-- [Combat Simulator](screens/combat-simulator.md): two teams of the Game designer's choosing fight a Combat.
+- [Quick Combat Simulator](screens/quick-combat-simulator.md): two teams of the Game designer's choosing fight [Quick combats](../mechanics/quick-combat.md#glossary).
 - [Combat Simulator V2](screens/combat-simulator-v2.md): a [Tactical combat](../mechanics/tactical-combat.md#combat-map) is fought on a [Combat map](../mechanics/tactical-combat.md#combat-map) in three dimensions. The Player has it as the [Mission screen](screens/combat-simulator-v2.md#mission-screen), on which they play a Mission or watch how one went.
 - [Shooting Simulator](screens/shooting-simulator.md): the shots of one shooter at one target are measured and tuned.
 - [Tactics Simulator](screens/tactics-simulator.md): the Game designer watches how the Tactical AI of each side fights in a small situation, and reads why.

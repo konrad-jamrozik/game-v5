@@ -7,6 +7,8 @@ export interface LabTask {
   readonly turns: number
   /** Tuning parameters that differ from BASIC_AI_THRESHOLDS. */
   readonly params: Record<string, unknown>
+  /** CSCR, Autopilot settings: whether each Mission is fought as a Quick combat in place of the full Tactical combat. */
+  readonly quick: boolean
   /** Where to write the Campaign's record, or none. */
   readonly log: string | null
 }
@@ -93,7 +95,7 @@ export interface CampaignResult {
     readonly needed: number
     readonly outcome: string
   }[]
-  /** The Tactical combat of every Mission of the Campaign, in the order fought. */
+  /** The Tactical combat of every Mission of the Campaign, or the Quick combat in its place, in the order fought. */
   readonly fights: readonly FightRecord[]
   readonly detectors: {
     /** The longest run of Turns with a Contracting cap above 0 and nobody on Contracting. */
@@ -112,7 +114,7 @@ export interface CampaignResult {
   readonly error: string | null
 }
 
-/** The Tactical combat of one Mission, as its Tactical combat report gives it. */
+/** The Tactical combat of one Mission, or the Quick combat in its place, as its Tactical combat report gives it. */
 export interface FightRecord {
   readonly turn: number
   readonly mission: string
@@ -131,7 +133,10 @@ export interface FightRecord {
   readonly agentsIncapacitated: number
   readonly enemiesDead: number
   readonly enemiesIncapacitated: number
-  /** TCOMBAT, Tactical setup seed: from which it is fought again; none for one that the Prologue arranged. */
+  /**
+   * TCOMBAT, Tactical setup seed: from which it is fought again, a Quick combat by the Quick combat simulator; none for
+   * one that the Prologue arranged.
+   */
   readonly setupSeed: string | null
 }
 

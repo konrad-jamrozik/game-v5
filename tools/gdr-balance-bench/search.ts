@@ -1,7 +1,7 @@
 /**
  * The search of one Mission site for the smallest team of the test team's kind that reaches the target win rate.
  *
- * The search is a set of probes, each one batch of Combats of one team size, which server.ts hands to whichever worker
+ * The search is a set of probes, each the Quick combats of one team size, which server.ts hands to whichever worker
  * thread is idle, so that one site's search uses several threads at once. A probe that passes shows that every larger
  * team passes too, and one that fails that every smaller team fails, so the answer lies in [lo, hi]. The first probe is
  * the test team itself, fought in full for its win rate. The search then starts from a size estimated from Combat
@@ -12,26 +12,42 @@
  * still running as covering their size, only when the aimed sizes are taken.
  */
 
+/** Somebody of either side, as the engine takes them for a Quick combat. */
+export interface Person {
+  name: string
+  /** Their level in each Attribute, in hundredths. */
+  attributes: Record<string, number>
+  weapon: string
+  armor: string
+  effectiveWeaponDamage: number
+  effectiveArmor: number
+  explosives: Record<string, number>
+  exhaustion?: number
+  terror?: number
+}
+
 /** One Mission site of a run, as the page sends it. */
 export interface SiteJob {
   type: 'site'
   gen: number
   id: string
-  enemies: unknown[]
-  agent: unknown
+  /** The Combat map of the site, by whose numbers its Quick combats are fought. */
+  map: string
+  enemies: Person[]
+  agent: Person
   n: number
-  gdrValues: Record<string, number>
+  /** The values of the CombatParameters, as edited on the page. */
+  combatParameters: Record<string, number>
   target: number
   /** Whether to search for the smallest team that reaches the target; without it, only the test team is fought. */
   findTeam: boolean
   trials: number
+  /** The site's Team limit. */
   maxn: number
-  /** The Combat rating of the site's Enemies at full health. */
+  /** The Combat rating of the site's Enemies on their ground. */
   rating: number
-  /** What one Agent of the test team adds to its side's sum: its effective skill times its rating factor. */
+  /** The Combat rating of one Agent of the test team. */
   agentRating: number
-  /** `rating_team_size_exponent`: a side of n Combatants is rated n ^ (this − 1) times the sum of what each adds. */
-  teamSizeExponent: number
 }
 
 /**
@@ -40,11 +56,8 @@ export interface SiteJob {
  */
 export const MAX_RUNNING_PER_SITE = 3
 
-/**
- * A solved site's need is used for estimates only from this size up. Below it, a need is too coarse to scale and the
- * need per Combat rating point is higher, e.g. 14 Agents for 1,100 points against 218 for 19,980.
- */
-export const MIN_HINT_NEED = 15
+/** A solved site's need is used for estimates only from this size up, because a smaller one is too coarse to scale. */
+export const MIN_HINT_NEED = 8
 
 /** The first round probes the estimate and this fraction of it either side, since estimates are within about 5%. */
 export const FIRST_ROUND_SPREAD = 0.025
@@ -55,17 +68,18 @@ export interface Hint {
   need: number
 }
 
-/** One probe for a worker thread: a batch of Combats of one team size. */
+/** One probe for a worker thread: the Quick combats of one team size. */
 export interface Probe {
   type: 'probe'
   gen: number
   id: string
   size: number
-  /** Whether to fight all `trials` Combats, for the test team's own win rate, rather than stop once decided. */
+  /** Whether to fight all `trials` Quick combats, for the test team's own win rate, rather than stop once decided. */
   full: boolean
-  enemies: unknown[]
-  agent: unknown
-  gdrValues: Record<string, number>
+  map: string
+  enemies: Person[]
+  agent: Person
+  combatParameters: Record<string, number>
   target: number
   trials: number
 }
@@ -78,7 +92,7 @@ export type ProbeResult =
       id: string
       size: number
       full: boolean
-      /** The number of Combats the probe fought. */
+      /** The number of Quick combats the probe fought. */
       fought: number
       win: number
       killed: number
@@ -87,16 +101,11 @@ export type ProbeResult =
   | { type: 'probe'; gen: number; id: string; size: number; full: boolean; error: string }
 
 /**
- * The team size to start from. A team of n Agents is rated n ^ e times what one adds, e being the team size exponent,
- * so a team of equal strength grows as the Enemies' Combat rating to the power 1 / e. The estimate is the need of the
- * solved site whose Combat rating is closest, scaled by the ratio of the two ratings to that power; with no such site
+ * The team size to start from. The Combat rating of a team is the sum of those of its Agents, so the estimate is the
+ * need of the solved site whose Combat rating is closest, scaled by the ratio of the two ratings; with no such site
  * solved yet, it is the team whose Combat rating equals the Enemies'.
  */
-const inverseExponent = (job: SiteJob): number => 1 / Math.max(1, job.teamSizeExponent || 1)
-
-function teamForRating(job: SiteJob): number {
-  return Math.pow(job.rating / Math.max(1e-9, job.agentRating), inverseExponent(job))
-}
+const teamForRating = (job: SiteJob): number => job.rating / Math.max(1e-9, job.agentRating)
 
 export function defaultEstimate(job: SiteJob): number {
   return Math.min(job.maxn, Math.max(1, Math.round(teamForRating(job))))
@@ -117,24 +126,22 @@ export function estimate(job: SiteJob, hints: readonly Hint[]): number {
       best = hint
     }
   }
-  const guess =
-    best !== null && job.rating > 0
-      ? best.need * Math.pow(job.rating / best.rating, inverseExponent(job))
-      : teamForRating(job)
+  const guess = best !== null && job.rating > 0 ? (best.need * job.rating) / best.rating : teamForRating(job)
   return Math.min(job.maxn, Math.max(1, Math.round(guess)))
 }
 
 /**
- * What a site's answer depends on: its Enemies, the test team, the GDR values, and the target, but not the other sites.
- * Two runs whose job has the same key reuse one search.
+ * What a site's answer depends on: its Combat map, its Enemies, the test team, the CombatParameters, and the target, but
+ * not the other sites. Two runs whose job has the same key reuse one search.
  */
 export function searchKey(job: SiteJob): string {
   return JSON.stringify([
     job.id,
+    job.map,
     job.enemies,
     job.agent,
     job.n,
-    job.gdrValues,
+    job.combatParameters,
     job.target,
     job.findTeam,
     job.trials,
@@ -160,7 +167,7 @@ export class SiteSearch {
   readonly running = new Set<number>()
   /** The sizes probed so far, finished or running. */
   readonly tried = new Set<number>()
-  /** The win rate, in percent, each finished probe saw over the Combats it fought. */
+  /** The win rate, in percent, each finished probe saw over the Quick combats it fought. */
   private readonly wins = new Map<number, number>()
   /**
    * The answer once known: a team size, null when no team up to maxn reaches the target, or 'skipped' when the run
@@ -168,7 +175,7 @@ export class SiteSearch {
    */
   need: number | null | 'skipped' | undefined = undefined
   failed: string | null = null
-  /** The number of probes finished so far, i.e. team sizes tried, and of Combats they fought. */
+  /** The number of probes finished so far, i.e. team sizes tried, and of Quick combats they fought. */
   probes = 0
   combats = 0
   private baseSent = false

@@ -20,13 +20,15 @@ Two rules shape it. A run never takes more than fifteen minutes, so the agent si
 | --- | --- |
 | Autopilot Lab | The command-line tool `npm run autopilot:lab` of the specification repository, `tools/autopilot-lab/`, that makes Lab runs. |
 | Lab run | One invocation of the Autopilot Lab: one or more Lab variants, each playing the same [Campaigns](../foundation/core-concepts.md#campaign-and-session), and the summary of them. |
-| Lab variant | What plays the Campaigns of a Lab run: an Implementation clone, the [Autopilot AI](../foundation/engine-contract.md#principals-and-access) it offers, and the [Tuning parameters](basic-autopilot-ai.md#glossary) that differ from that Autopilot AI's Game designer values. |
+| Lab variant | What plays the Campaigns of a Lab run: an Implementation clone, the [Autopilot AI](../foundation/engine-contract.md#principals-and-access) it offers, the [Tuning parameters](basic-autopilot-ai.md#glossary) that differ from that Autopilot AI's Game designer values, and the kind of [Combat](../mechanics/combat.md#combat-rounds-and-results) that decides the Missions. |
 | Ready rating | Of a [Response Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) when it appears: the [Combat rating](../mechanics/combat.md#combat-rating) of the strongest [Deployable Agents](../mechanics/missions.md#glossary) within the free [Transport cap](../mechanics/domain-model.md#agency-and-agents) and its [Team limit](../mechanics/missions.md#glossary), as a share of the [Combat rating](../mechanics/combat.md#condition-and-strength-in-a-fight) of its Enemies. |
 | Run time limit | The most wall-clock time a Lab run may take: fifteen minutes from its start. |
 
 # What a Lab run plays
 
 Every Lab variant of a Lab run plays the same Campaigns, so that a difference between variants comes from the variants and not from chance. Each Campaign is played as a player would play it with [Autopilot engaged](../foundation/autopilot.md), and the Lab reads it only through [Player API](../foundation/engine-contract.md#api-surfaces).
+
+The [Tactical combats](../mechanics/tactical-combat.md#combat-map) of the Missions take most of the time of a Lab run. So a Lab variant can have them [fought as Quick combats](../mechanics/missions.md#quick-combat-of-a-mission), and a whole Campaign then takes seconds. What such a Lab run finds is an estimate, so a change that is to be kept is confirmed with Tactical combats. Two Lab variants that differ only in this show how far apart the two kinds of Combat lead a Campaign.
 
 # Run time limit
 
@@ -45,4 +47,4 @@ Each Campaign also has a record of its own, from which a single Campaign is stud
 
 # Reproducing a finding
 
-The Game designer must be able to see a finding in the game, so a finding quoted from a Lab run names the [Campaign setup seed](../foundation/configuration.md#glossary), and for the fight of a Mission also its [Tactical setup seed](../mechanics/tactical-combat.md#play). A Campaign created from that seed and played by the same Implementation with the same Autopilot AI and Tuning parameters goes exactly as in the Lab run, because [the same Player actions give the same Campaign](../foundation/determinism-and-randomness.md#determinism). The fight of a Mission is watched in that Campaign, or at once on the [Combat simulator V2](../ui/screens/combat-simulator-v2.md#glossary), where the same [Tactical combat](../mechanics/tactical-combat.md#combat-map) is fought again from its Tactical setup seed.
+The Game designer must be able to see a finding in the game, so a finding quoted from a Lab run names the [Campaign setup seed](../foundation/configuration.md#glossary), and for the fight of a Mission also its [Tactical setup seed](../mechanics/tactical-combat.md#play). A Campaign created from that seed and played by the same Implementation with the same Autopilot AI and Tuning parameters goes exactly as in the Lab run, because [the same Player actions give the same Campaign](../foundation/determinism-and-randomness.md#determinism). The fight of a Mission is watched in that Campaign, or at once on the [Combat simulator V2](../ui/screens/combat-simulator-v2.md#glossary), where the same [Tactical combat](../mechanics/tactical-combat.md#combat-map) is fought again from its Tactical setup seed. The [Quick combat simulator](../ui/screens/quick-combat-simulator.md#glossary) does the same for a [Quick combat](../mechanics/quick-combat.md#glossary).

@@ -36,6 +36,8 @@ A report tells how a fight ended and not how it came to that, so the Player can 
 
 The Player sees exactly the fight that decided the Mission, on the [Mission screen](combat-simulator-v2.md#mission-screen), and with everything that both sides did. Afterwards the Campaign screen is as they left it. The Missions of the [Prologue](../../mechanics/turn-advancement.md#prologue) were arranged and never fought, so there is nothing of them to watch.
 
+A Mission that was fought as a [Quick combat](../../mechanics/missions.md#quick-combat-of-a-mission) is marked so wherever its outcome is told, because the same team might have fared otherwise in a Tactical combat. It is watched in the [Quick combat replay](quick-combat-replay.md).
+
 # New levels
 
 Each [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) and each [Turn](../../foundation/engine-contract.md#player-actions-and-turns) of [Training](../../mechanics/agents-spec.md#assignments) make an [Agent](../../mechanics/domain-model.md#agency-and-agents) a little better. To list every such step would fill the view each Turn, so it tells only who has reached a new whole [Attribute level](../../mechanics/attributes.md#glossary). Agents who have reached the same levels stand together, e.g. under "Level 4" everybody whose twelve Attributes have all come to 4. The name of each leads to their [Agent details](agents-view.md#agent-details).

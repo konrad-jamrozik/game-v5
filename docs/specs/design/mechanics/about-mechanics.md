@@ -46,7 +46,7 @@ Mechanics specifications say what each system of the game is for, how it behaves
 
 ## Combat
 
-[Combat](combat.md) answers _how strong is a side, and how does a Combat play out?_ A Combat is the short way to work a fight out, in rounds and without any ground, and only the Combat simulator uses it.
+[Combat](combat.md) answers _how strong is a side, and what holds in every fight?_ Every fight is a Combat, of one of two kinds: a Tactical combat or a Quick combat.
 
 ## Tactical Combat
 
@@ -63,6 +63,10 @@ Mechanics specifications say what each system of the game is for, how it behaves
 ## Tactical AI
 
 [Tactical AI](tactical-ai.md) answers _what does a Combatant of a Tactical combat do when nobody tells them?_ A side decides in three layers, from what all of it is to do down to each Combatant, and chooses only among what Tactical Combat lets a Combatant do.
+
+## Quick Combat
+
+[Quick Combat](quick-combat.md) answers _how is the same fight worked out by numbers alone, within milliseconds?_ Its numbers are measured from Tactical combats.
 
 ## Map Generation
 
@@ -117,7 +121,7 @@ _Generated from the links between the specifications by `npm run docs:generate`;
 # Why these boundaries
 
 - **Agents versus the documents that change an Agent:** what an Agent is and has is told in Agents alone, so no higher document gives an Agent anything more.
-- **Combat versus Tactical Combat:** what a Weapon, an Armor, and a Combat rating are is the same however a fight is worked out, so Combat states it once, and Tactical Combat adds the ground and the time.
+- **Combat versus Tactical Combat and Quick Combat:** what a Weapon, an Armor, and a Combat rating are is the same however a fight is worked out, so Combat states it once. Tactical Combat adds the ground and the time, and Quick Combat the numbers that stand for them.
 - **Tactical Combat versus Missions:** how a fight goes is kept separate from its Consequences, so that it can be tested and tuned without the Campaign around it.
 - **Leads and Progression versus Investigations:** what is available is separated from how the player pursues it, so the progression graph can change without touching how an Investigation progresses.
 - **Panic and Endings versus the rest:** campaign-wide state (panic and the ending predicates) belongs to no single system.

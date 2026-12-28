@@ -96,7 +96,6 @@ An AgentArchetype is the [Archetype](../foundation/core-concepts.md#campaign-ins
 | `level` | The Attribute level of a new Agent in each of the twelve Attributes, more than 0. |
 | `weapon` | A reference to the [Weapon](combat.md#weapon) a new Agent starts with, except one who is hired, who [comes without it](equipment.md#equipment-of-new-and-departing-agents). |
 | `armor` | A reference to the [Armor](combat.md#armor) that a new Agent wears. |
-| `base_skill`, `base_health` | How good such an Agent is at a [Combat](combat.md) and how much harm they take in one before they die. Only the [Combat simulator](../ui/screens/combat-simulator.md) reads the two. |
 
 ## NameList
 
@@ -115,7 +114,7 @@ A name may stand in a list more than once, and each entry counts, so a name list
 
 ## AgentParameters
 
-AgentParameters bundles the values that say how fast an Agent tires, when tiredness holds them back, and what Training brings them. Each value is a whole number of at least 0 unless its row says otherwise. The last three are read by a [Combat](combat.md) alone, for its Agents and its Enemies alike.
+AgentParameters bundles the values that say how fast an Agent tires, when tiredness holds them back, and what Training brings them. Each value is a whole number of at least 0 unless its row says otherwise.
 
 | Property | Meaning |
 | --- | --- |
@@ -131,9 +130,6 @@ AgentParameters bundles the values that say how fast an Agent tires, when tiredn
 | `exhaustion_work_start_max` | The highest exhaustion at which an Agent is Fit to start work. It is less than `exhaustion_work_limit`, so that an Agent who starts work has some work left in them. |
 | `exhaustion_work_limit` | The exhaustion at which work gives an Agent a Forced return. It is at most the exhaustion at which a Combatant [drops in a fight](tactical-strain.md#exhaustion-of-a-fight), so that work alone never wears an Agent down past the point at which they can still fight. |
 | `training_points_per_turn` | The Training gain before any [Upgrade](domain-model.md#agency-and-agents). Raise it, and Training makes up more for the Missions an Agent was not sent on. |
-| `exhaustion_incapacitation` | The exhaustion from which a Combatant is too worn down to fight on in a [Combat](combat.md): at least `exhaustion_work_limit`. Raise it, and tired Combatants fight on longer. |
-| `exhaustion_per_attack` | The exhaustion a Combatant gains from each attack they make, hit or miss. |
-| `exhaustion_per_defense` | The exhaustion a Combatant gains from each attack made on them, hit or miss. Together with `exhaustion_per_attack` it is at least 1, so that every attack tires someone. |
 
 # Agent status
 

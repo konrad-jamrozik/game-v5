@@ -2,11 +2,8 @@ id: agent_parameters
 type: AgentParameters
 initial_roster_size: 8
 female_name_percent: 10 # the Probability, in percent, that an Agent name is a woman's
-exhaustion_incapacitation: 100
 exhaustion_free_points: 30 # exhaustion up to this takes nothing off the Work capacity
 exhaustion_penalty_pct: 1 # what each point of exhaustion above exhaustion_free_points takes off the Work capacity
-exhaustion_per_attack: 1
-exhaustion_per_defense: 0
 exhaustion_per_mission: 15
 exhaustion_per_pct_killed: 1
 exhaustion_per_contracting_turn: 1

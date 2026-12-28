@@ -2,11 +2,12 @@
  * Local server of the GDR Balance Bench.
  *
  *   node tools/gdr-balance-bench/server.ts [--impl <game-v5-impl-web clone>] [--spec <game-v5 clone>] [--port <number>]
+ *     [--threads <number>]
  *
  * It serves the bench page at http://127.0.0.1:<port>/ and gives it two things from disk, read again on every page
  * load, so nothing is ever rebuilt or republished:
  *   - the GDR values, from the YAML files under <spec>/content;
- *   - the engine, from the TypeScript source under <impl>/src, run on one worker thread per spare CPU core.
+ *   - the engine, from the TypeScript source under <impl>/src, run on several worker threads.
  */
 import http from 'node:http'
 import os from 'node:os'
@@ -36,17 +37,21 @@ const HERE = import.meta.dirname
 const SPEC = path.resolve(arg('spec', path.join(HERE, '../..')))
 const IMPL = path.resolve(arg('impl', path.join(SPEC, '../game-v5-impl-web')))
 const PORT = Number(arg('port', '4717'))
-const THREADS = Math.max(1, os.availableParallelism() - 1)
+// Many more threads would make the engine start more slowly: 12 of them start in half the time of 31.
+const THREADS = Number(arg('threads', String(Math.min(12, Math.max(1, os.availableParallelism() - 1)))))
 
 /* ---------- GDR values from the YAML files ---------- */
 type Doc = Record<string, unknown> & { id: string; type: string }
+
+/** The folders whose GDRs hold no value that the page shows, some of them large. */
+const LEFT_OUT = new Set(['compendium', 'cut', 'combat_maps', 'piece_kinds', 'map-generator'])
 
 function yamlFiles(dir: string): string[] {
   const out: string[] = []
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name)
     if (entry.isDirectory()) {
-      if (entry.name !== 'compendium' && entry.name !== 'cut') {
+      if (!LEFT_OUT.has(entry.name)) {
         out.push(...yamlFiles(full))
       }
     } else if (entry.name.endsWith('.yaml')) {
@@ -70,8 +75,7 @@ function loadGdr(): Record<string, unknown> {
   const numbers = (d: Doc) =>
     Object.fromEntries(
       Object.entries(d).filter(
-        ([k, v]) =>
-          k !== 'level' && (typeof v === 'number' || (Array.isArray(v) && v.every((x) => typeof x === 'number'))),
+        ([, v]) => typeof v === 'number' || (Array.isArray(v) && v.every((x) => typeof x === 'number')),
       ),
     )
   const effects = (list: unknown, keys: string[]) => {
@@ -86,6 +90,7 @@ function loadGdr(): Record<string, unknown> {
     return out
   }
   const enemyIds = docs.filter((d) => d.type === 'EnemyArchetype').map((d) => d.id)
+  const explosiveIds = docs.filter((d) => d.type === 'Explosive').map((d) => d.id)
   const operationLevels = docs
     .filter((d) => d.type === 'FactionOperationLevel')
     .map((d) => d['level'] as number)
@@ -102,15 +107,33 @@ function loadGdr(): Record<string, unknown> {
       case 'EndingParameters':
       case 'Weapon':
       case 'Armor':
+      case 'Explosive':
         out[d.id] = numbers(d)
+        break
+      case 'CombatRatingParameters':
+        out[d.id] = { ...numbers(d), level_growth: d['level_growth'] }
+        break
+      case 'TacticalCombatParameters':
+        // Of the values of the Tactical combats only what a level of Toughness brings, for the Health of everybody.
+        out[d.id] = { health_per_level: d['health_per_level'] }
         break
       case 'Upgrade':
         out[d.id] = { price: d['price'], increment: d['increment'] }
         break
       case 'AgentArchetype':
-      case 'EnemyArchetype':
         out[d.id] = { ...numbers(d), weapon: d['weapon'], armor: d['armor'] }
         break
+      case 'EnemyArchetype': {
+        const carried = (d['explosives'] ?? {}) as Record<string, number>
+        out[d.id] = {
+          terror: 0,
+          ...numbers(d),
+          weapon: d['weapon'],
+          armor: d['armor'],
+          explosives: Object.fromEntries(explosiveIds.map((e) => [e, carried[e] ?? 0])),
+        }
+        break
+      }
       case 'FactionArchetype':
         out[d.id] = { initial_lasts_turns: d['initial_lasts_turns'] }
         break
@@ -143,6 +166,9 @@ function loadGdr(): Record<string, unknown> {
         const site: Record<string, unknown> = {
           kind: d['kind'],
           expires_in_turns: d['expires_in_turns'],
+          combat_map: d['combat_map'],
+          team_limit: d['team_limit'],
+          ground_factor: d['ground_factor'],
           enemies: Object.fromEntries(enemyIds.map((e) => [e, counts[e] ?? 0])),
         }
         if (d['kind'] === 'initiative') {
@@ -222,8 +248,6 @@ interface Slot {
 }
 interface Info {
   initiativeLevels: Record<string, number | null>
-  enemyOrder: Record<string, string[]>
-  combatGdrValueNames: string[] | null
 }
 let pool: Slot[] = []
 let info: Promise<Info> = Promise.reject(new Error('not started'))
@@ -233,7 +257,7 @@ let searches: SiteSearch[] = []
 let hints: Hint[] = []
 let stream: http.ServerResponse | null = null
 
-/** What a site's search took: the time since the run started, the team sizes tried, and the Combats fought. */
+/** What a site's search took: the time since the run started, the team sizes tried, and the Quick combats fought. */
 function effort(search: SiteSearch): { ms: number; probes: number; combats: number } {
   return { ms: Math.round(performance.now() - search.startedAt), probes: search.probes, combats: search.combats }
 }
@@ -277,9 +301,10 @@ function pump(): void {
         id: job.id,
         size: next.size,
         full: next.full,
+        map: job.map,
         enemies: job.enemies,
         agent: job.agent,
-        gdrValues: job.gdrValues,
+        combatParameters: job.combatParameters,
         target: job.target,
         trials: job.trials,
       })
@@ -351,11 +376,7 @@ function startPool(): void {
         }
         if (m.type === 'ready') {
           slot.ready = true
-          resolve({
-            initiativeLevels: m.initiativeLevels!,
-            enemyOrder: m.enemyOrder!,
-            combatGdrValueNames: m.combatGdrValueNames ?? null,
-          })
+          resolve({ initiativeLevels: m.initiativeLevels! })
           pump()
           return
         }

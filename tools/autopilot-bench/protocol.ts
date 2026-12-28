@@ -2,7 +2,14 @@
 
 /** From server.ts to a worker thread. */
 export type ToWorker =
-  | { readonly type: 'create'; readonly id: string; readonly seed: string; readonly params: unknown }
+  | {
+      readonly type: 'create'
+      readonly id: string
+      readonly seed: string
+      readonly params: unknown
+      /** Whether each Mission is fought as a Quick combat in place of the full Tactical combat. */
+      readonly quickCombats: boolean
+    }
   | { readonly type: 'play'; readonly id: string; readonly turns: number }
   | { readonly type: 'stop'; readonly id: string }
   | { readonly type: 'remove'; readonly id: string }
@@ -50,11 +57,11 @@ export interface MissionRecord {
   readonly outcome: string | null
   /** The Agents of the team sent. */
   readonly agents: number
-  /** The Combat rating of each side at the start of the Tactical combat. */
+  /** The Combat rating of each side at the start of the Tactical combat, or of the Quick combat in its place. */
   readonly agentsRating: number | null
   readonly enemiesRating: number | null
   readonly killed: number
-  /** Agents of the team who were Incapacitated at the end of the Tactical combat. */
+  /** Agents of the team who were Incapacitated at its end. */
   readonly incapacitated: number
 }
 

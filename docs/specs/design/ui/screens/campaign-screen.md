@@ -68,7 +68,7 @@ The status bar offers no way to save, so that its values have room. The [Main me
 
 The control that stops Autopilot cannot be hidden while Autopilot plays, because that is when it is needed. When Autopilot has finished, the screen gives no account of what it did, because the Player sees that in the [Campaign](../../foundation/core-concepts.md#campaign-and-session) itself.
 
-The Missions of a Turn take longer than anything else that Autopilot does. So the controls tell meanwhile how many of them are fought already, and nobody takes the wait for a standstill.
+The Missions of a Turn take longer than anything else that Autopilot does. So the controls tell meanwhile how many of them are fought already, and nobody takes the wait for a standstill. Whoever does not want to wait has them fought as [Quick combats](../../mechanics/missions.md#quick-combat-of-a-mission), which they choose here.
 
 # Undo and redo
 

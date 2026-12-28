@@ -1,0 +1,37 @@
+# Measured from Tactical combats by `npm run quick:fit` of the Implementation, which writes this whole file.
+id: quick_combat_model
+type: QuickCombatModel
+cover_share: 0.3 # what cover leaves of a Hit chance
+distance_spread: 0.7
+meeting_distance: 0.25
+meeting_rounds: 4
+vanguard: 3
+crowding_exponent: { agents: 1, enemies: 0.6 }
+opponents_exponent: { agents: 0.75, enemies: 0.7 }
+drawn_fire_exponent: 0.3
+reflexes_exponent: 0.4
+boldness: { agents: 0.12, enemies: 0.5 } # for each level of the Average level
+alertness: 0.1 # for each level of Perception and of Stealth
+pressure: 1.12
+witness_share: 0.337
+explosive_use: 0.8
+blast_neighbours: { agents: 0.0614, enemies: 0.0188 } # for a Blast radius of one Tile
+blast_least: 0.0935
+blast_most: 0.841
+burns: 2.46
+strike_reach: 0.05
+blows: 3
+exhaustion: 0.708 # of one Combat round
+luck: 0.3
+weapons:
+  basic_pistol: { often: 1.06, fires: 3.65, spread: 4.58 }
+  combat_pistol: { often: 1.22, fires: 3.53, spread: 4.38 }
+  rifle: { often: 0.898, fires: 4.43, spread: 3.86 }
+  augmented_rifle: { often: 0.906, fires: 4.8, spread: 3.57 }
+  machine_gun: { often: 0.735, fires: 10.3, spread: 6.85 }
+  submachine_gun: { often: 0.896, fires: 8.87, spread: 4.94 }
+  shotgun: { often: 1.41, fires: 2.34, spread: 2.95 }
+  sniper_rifle: { often: 0.525, fires: 1.49, spread: 2.01 }
+  laser_pistol: { often: 1.08, fires: 4.55, spread: 4.66 }
+  laser_rifle: { often: 1.13, fires: 3.63, spread: 3.76 }
+  augmented_laser_rifle: { often: 0.988, fires: 3.75, spread: 3.43 }

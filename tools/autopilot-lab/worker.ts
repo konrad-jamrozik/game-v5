@@ -129,7 +129,13 @@ async function play(task: LabTask): Promise<CampaignResult> {
       break
     }
     counts.clear()
-    const engaged = ok<Any>(await engine.session.autopilot.engage('basic', { kind: 'turnAdvancements', count: 1 }))
+    const engaged = ok<Any>(
+      await engine.session.autopilot.engage(
+        'basic',
+        { kind: 'turnAdvancements', count: 1 },
+        { quickCombats: task.quick },
+      ),
+    )
     const result = ok<Any>(await engine.session.autopilot.whenDisengaged(engaged.engagementId))
     if (result.reason !== 'limitReached' && result.reason !== 'campaignEnded') {
       error = `Turn ${live.turn}: Autopilot disengaged with ${result.reason}${result.detail ? `: ${result.detail}` : ''}`
@@ -138,6 +144,9 @@ async function play(task: LabTask): Promise<CampaignResult> {
     // The Tactical combat of every Mission the Advance turn fought, from its Turn report.
     const turnReport = ok<Any>(player.queries.getTurnReport())
     for (const fight of (turnReport?.tacticalCombats ?? []) as Any[]) {
+      if (task.quick && fight.quick !== true) {
+        throw new Error(`The Implementation at ${impl} fights no Quick combats.`)
+      }
       const count = (side: 'agent' | 'enemy', condition: string | null) =>
         (fight.combatants as Any[]).filter(
           (one) => one.side === side && (condition === null || one.final.condition === condition),

@@ -870,7 +870,7 @@
       let edited = {}
       let weights = {}
       // `seed`, when not empty, is an exact Campaign seed: the launch plays that one Campaign, e.g. to replay one.
-      let launchForm = { count: 10, untilTurn: 200, seedPrefix: 'seed', seed: '' }
+      let launchForm = { count: 10, untilTurn: 200, seedPrefix: 'seed', seed: '', quickCombats: true }
       let moreTurns = 50
       let STATE = { now: Date.now(), campaigns: [], batches: [] }
       let clockOffset = 0
@@ -1142,6 +1142,7 @@
     <label><span class="lbl">Until turn</span><input type="number" id="l_until" min="1" step="1" value="${esc(launchForm.untilTurn)}" /></label>
     <label><span class="lbl">Seed prefix</span><input class="wide" id="l_seed" value="${esc(launchForm.seedPrefix)}" /></label>
     <label><span class="lbl">Exact seed</span><input class="wide" id="l_exact" placeholder="none" value="${esc(launchForm.seed)}" /></label>
+    <label title="Fights each Mission as a Quick combat, so that a Campaign takes seconds; without it, as a full Tactical combat, so that it takes minutes"><span class="lbl">Quick combats</span><input type="checkbox" id="l_quick" ${launchForm.quickCombats ? 'checked' : ''} /></label>
     <button class="pri" id="launch">Launch</button>
     <span class="note" style="align-self:center">with <span id="launchParams"></span></span>
   </div>
@@ -1355,7 +1356,7 @@
       /** The parts of a Campaign block, by key, so that only the parts that changed are written again. */
       function cellsOf(c) {
         const cells = {}
-        cells.n = `<b>${c.n}</b><span class="dim">seed</span> <code title="The Campaign seed; Load params fills it in as Exact seed">${esc(c.seed)}</code> <span class="dim">· launch ${c.batch}</span>`
+        cells.n = `<b>${c.n}</b><span class="dim">seed</span> <code title="The Campaign seed; Load params fills it in as Exact seed">${esc(c.seed)}</code> <span class="dim">· launch ${c.batch} · ${c.quickCombats ? 'Quick combats' : 'Tactical combats'}</span>`
         cells.params = diffText(c.params) + (c.error ? `<div class="err">${esc(c.error)}</div>` : '')
         const run = c.run
         const turn = c.stats?.turn ?? null
@@ -1732,12 +1733,14 @@
             untilTurn: num('l_until'),
             seedPrefix: $('l_seed').value,
             seed: $('l_exact').value.trim(),
+            quickCombats: $('l_quick').checked,
           }
           moreTurns = num('more')
           seedMode()
           save()
         }
-        for (const id of ['l_count', 'l_until', 'l_seed', 'l_exact', 'more']) $(id).addEventListener('input', remember)
+        for (const id of ['l_count', 'l_until', 'l_seed', 'l_exact', 'l_quick', 'more'])
+          $(id).addEventListener('input', remember)
         seedMode()
         $('launch').addEventListener('click', () => {
           remember()
@@ -1803,9 +1806,10 @@
         $('l_exact').classList.toggle('chg', exact)
       }
 
-      /** Load params: the Campaign's parameters into the Parameters editor, and its seed into Exact seed. */
+      /** Load params: the Campaign's parameters into the Parameters editor, its seed into Exact seed, and Quick combats. */
       function useCampaign(c) {
         $('l_exact').value = c.seed
+        $('l_quick').checked = c.quickCombats
         $('l_exact').dispatchEvent(new Event('input'))
         useParams(c.params)
       }

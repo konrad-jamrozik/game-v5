@@ -31,6 +31,8 @@ function ok<T>(result: Result<T>): T {
 interface Campaign {
   readonly id: string
   readonly engine: Any
+  /** Whether Autopilot fights each Mission as a Quick combat. */
+  readonly quickCombats: boolean
   /** The Agents the Campaign started with, so that the rest are the Agents hired. */
   readonly initialAgents: number
   /** The active Autopilot engagement, while a run is playing. */
@@ -330,7 +332,7 @@ function strikeOf(campaign: Campaign, live: Any, retired: Any): CampaignStats['s
   return {
     size: plan.strike.length as number,
     wanted: plan.strikeWanted as number,
-    rating: plan.strikeRating as number,
+    rating: Math.round(plan.strikeRating as number),
     goal: plan.goal.combatRating as number,
     gap: plan.gap as boolean,
     threat: plan.threat === null ? null : (plan.threat.combatRating as number),
@@ -351,7 +353,7 @@ function report(campaign: Campaign, force: boolean) {
 }
 
 async function create(message: Extract<ToWorker, { type: 'create' }>) {
-  const { id, seed, params } = message
+  const { id, seed, params, quickCombats } = message
   const b = await booted
   const thresholds = { ...b.BASIC_AI_THRESHOLDS, ...(params as object) }
   let n = 0
@@ -381,6 +383,7 @@ async function create(message: Extract<ToWorker, { type: 'create' }>) {
   const campaign: Campaign = {
     id,
     engine,
+    quickCombats,
     initialAgents,
     engagementId: null,
     lastReport: 0,
@@ -402,7 +405,13 @@ async function play(campaign: Campaign, turns: number) {
     port.postMessage({ type: 'done', id: campaign.id, reason: 'campaignEnded', detail: null, stats: statsOf(campaign) })
     return
   }
-  const engaged = ok<Any>(await engine.session.autopilot.engage('basic', { kind: 'turnAdvancements', count: turns }))
+  const engaged = ok<Any>(
+    await engine.session.autopilot.engage(
+      'basic',
+      { kind: 'turnAdvancements', count: turns },
+      { quickCombats: campaign.quickCombats },
+    ),
+  )
   campaign.engagementId = engaged.engagementId
   const result = ok<Any>(await engine.session.autopilot.whenDisengaged(engaged.engagementId))
   campaign.engagementId = null

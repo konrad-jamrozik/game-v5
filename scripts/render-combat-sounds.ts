@@ -1,5 +1,5 @@
 /**
- * Renders the synthesised Combat replay Sounds and Tactical combat Sounds of `assets/sounds/` as WAV files:
+ * Renders the synthesised Quick combat replay Sounds and Tactical combat Sounds of `assets/sounds/` as WAV files:
  * `node scripts/render-combat-sounds.ts`.
  * Each Sound is a recipe of filtered noise bursts and swept tones, and the noise comes from a seeded generator, so the
  * same recipe always renders the same file.

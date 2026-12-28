@@ -901,8 +901,6 @@ The backbone of the Agency: a trained [operative](#operative) who can investigat
 | `level`       | `3`                                                                           |
 | `weapon`      | `combat_pistol`                                                               |
 | `armor`       | `standard_uniform`                                                            |
-| `base_skill`  | `100`                                                                         |
-| `base_health` | `30`                                                                          |
 
 ## Subject articles: AmmoType
 
@@ -1117,8 +1115,6 @@ A senior officer who directs the larger [operations](#faction-operations) of a c
 | `weapon`       | `laser_pistol`                               |
 | `armor`        | `battle_suit`                                |
 | `explosives`   | `{"stun_grenade":1}`                         |
-| `base_skill`   | `300`                                        |
-| `base_health`  | `40`                                         |
 
 ### Cult leader
 
@@ -1136,8 +1132,6 @@ The heart of a cult, guarded in its headquarters. Only a strong, [rested](#reste
 | `weapon`       | `augmented_laser_rifle`                                                                |
 | `armor`        | `augmented_battle_suit`                                                                |
 | `explosives`   | `{"incendiary_grenade":2}`                                                             |
-| `base_skill`   | `800`                                                                                  |
-| `base_health`  | `80`                                                                                   |
 
 ### Elite
 
@@ -1155,8 +1149,6 @@ A hand-picked veteran, far more dangerous than a [Soldier](#soldier). Only well-
 | `weapon`       | `augmented_rifle`                               |
 | `armor`        | `tactical_armor`                                |
 | `explosives`   | `{"frag_grenade":2,"stun_grenade":1}`           |
-| `base_skill`   | `250`                                           |
-| `base_health`  | `40`                                            |
 
 ### Handler
 
@@ -1173,8 +1165,6 @@ A junior officer who runs a cell of [Initiates](#initiate) and [Operatives](#ope
 | `weapon`       | `combat_pistol`                                               |
 | `armor`        | `padded_jacket`                                               |
 | `explosives`   | `{"stun_grenade":1}`                                          |
-| `base_skill`   | `80`                                                          |
-| `base_health`  | `25`                                                          |
 
 ### High commander
 
@@ -1192,8 +1182,6 @@ One of the few who answer only to the [Cult leader](#cult-leader). A High comman
 | `weapon`         | `laser_rifle`                               |
 | `armor`          | `reinforced_battle_suit`                    |
 | `explosives`     | `{"frag_grenade":2}`                        |
-| `base_skill`     | `500`                                       |
-| `base_health`    | `50`                                        |
 
 ### Initiate
 
@@ -1209,8 +1197,6 @@ A new recruit of a hostile cult, with more zeal than skill. Initiates are danger
 | `level`        | `2`                                                                      |
 | `weapon`       | `basic_pistol`                                                           |
 | `armor`        | `basic_clothing`                                                         |
-| `base_skill`   | `40`                                                                     |
-| `base_health`  | `20`                                                                     |
 
 ### Lieutenant
 
@@ -1227,8 +1213,6 @@ An officer who [leads](#leads) [Soldiers](#soldier) in the field, and fights a l
 | `weapon`       | `augmented_rifle`                                 |
 | `armor`        | `reinforced_ballistic_vest`                       |
 | `explosives`   | `{"frag_grenade":1}`                              |
-| `base_skill`   | `140`                                             |
-| `base_health`  | `30`                                              |
 
 ### Operative
 
@@ -1245,8 +1229,6 @@ A cult member trusted with real work, and about as good as an [Agent](#agents) w
 | `weapon`       | `submachine_gun`                                                        |
 | `armor`        | `basic_clothing`                                                        |
 | `explosives`   | `{"stun_grenade":1}`                                                    |
-| `base_skill`   | `60`                                                                    |
-| `base_health`  | `25`                                                                    |
 
 ### Soldier
 
@@ -1263,8 +1245,6 @@ A seasoned fighter, and clearly better than an [Agent](#agents) whom you have ju
 | `weapon`       | `rifle`              |
 | `armor`        | `padded_jacket`      |
 | `explosives`   | `{"frag_grenade":1}` |
-| `base_skill`   | `120`                |
-| `base_health`  | `30`                 |
 
 ## Subject articles: Explosive
 

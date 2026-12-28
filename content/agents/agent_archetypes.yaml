@@ -5,5 +5,3 @@ description: Somebody the Agency hired, the better the more Missions they have s
 level: 3 # a Recruit's, in each of the twelve Attributes
 weapon: combat_pistol
 armor: standard_uniform
-base_skill: 100 # base_skill and base_health are read by the Combat simulator alone
-base_health: 30

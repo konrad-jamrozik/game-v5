@@ -14,6 +14,7 @@ It needs a clone of the Implementation repo `game-v5-impl-web` with its dependen
 npm run autopilot:lab -- --campaigns 20 --turns 400
 npm run autopilot:lab -- --campaigns 20 --turns 400 --vs combatMarginPct=120,researchTeamSize=4
 npm run autopilot:lab -- --campaigns 20 --turns 400 --impl-b <another game-v5-impl-web clone or worktree>
+npm run autopilot:lab -- --campaigns 20 --turns 400 --quick
 ```
 
 | Option | Default | Meaning |
@@ -25,12 +26,16 @@ npm run autopilot:lab -- --campaigns 20 --turns 400 --impl-b <another game-v5-im
 | `--vs` | none | What variant B changes on top of A, in the same form. Giving it, or `--impl-b`, makes the run a comparison. |
 | `--impl` | the sibling clone | The Implementation clone variant A plays with, as it is on disk, uncommitted changes included. |
 | `--impl-b` | `--impl` | The clone variant B plays with, e.g. a worktree with a changed AI or changed game data. |
+| `--quick` | off | Every variant fights its Missions as Quick combats in place of the full Tactical combats. |
+| `--quick-b` | off | Only variant B does, so that the run compares whole Campaigns by the two kinds of fight. |
 | `--threads` | CPU cores less one | Worker threads, shared evenly between the variants. |
 | `--out` | `autopilot-lab/<time>` in the OS temporary folder | Where the records and the summary go. |
 | `--json` | off | Print `summary.json` instead of the Markdown summary. |
 | `--limit` | 900 | The Run time limit in seconds, which may only be shortened. |
 
 A Lab run stops at its Run time limit of fifteen minutes: it stops every Campaign still being played, starts no other, and summarizes only the finished ones, saying at the top how many of each variant it stopped and never started. Nearly all the time goes into the Tactical combats of the Missions, each fought in full, e.g. 1 second for one of 4 Agents against 3 Enemies and more than a minute for one of 80 against 99, so a long Campaign takes minutes on one thread. Each Campaign is played on a thread of its own, and they wait for the same memory, so more than about 12 at once hardly finish sooner.
+
+With `--quick` each Mission is fought as a Quick combat, in milliseconds, so that a whole Campaign takes seconds, e.g. 12 Campaigns of up to 400 Turns finished in 11 seconds. A Quick combat only resembles a Tactical combat, and is lost more often where the Agents are much the stronger side. So use `--quick` to try many changes and to see whole Campaigns, and confirm a change that is kept without it. A comparison with `--quick-b` shows how far the two kinds of fight lead Campaigns apart.
 
 To try a change of game data or of the AI's code, make it in a temporary worktree of the Implementation repo, link or install its `node_modules`, and compare with `--impl-b`. Game data in the Implementation is a copy made by its `npm run sync:spec`, so edit it in the worktree directly for an experiment and put a change that is kept into `content/` of this repository.
 
@@ -43,7 +48,7 @@ Each section has one column per variant:
 - **Missions:** for each kind of Mission site, from the weakest, the Missions Won, Lost, and Expired per Campaign, the share of Campaigns with a win, and the median Turn of the first win.
 - **Panic:** the Panic each Faction operation level added per Campaign by Lost and Expired Response Mission sites, and what Won Missions took away.
 - **Progress and purchases:** Leads completed and discovered, and the acquisitions of each Upgrade, at the end.
-- **Missions by the ratio of the Combat ratings at the start:** the Tactical combat of every Mission, by the Agents' side's Combat rating over the Enemies' at its start, in bands from below 100% to 400% and above: how many, the share Lost, and the share of the Agents sent who were dead or Incapacitated at its end. Then, per variant, the Lost Missions at the Combat margin or above, the strongest first, each with its Campaign, Turn, Mission site, ratio, sides, outcome, and the file of the records folder that holds its Tactical setup seed, which the Combat simulator V2 takes to fight the same Tactical combat again.
+- **Missions by the ratio of the Combat ratings at the start:** the fight of every Mission, by the Agents' side's Combat rating over the Enemies' at its start, in bands from below 100% to 400% and above: how many, the share Lost, and the share of the Agents sent who were dead or Incapacitated at its end. Then, per variant, the Lost Missions at the Combat margin or above, the strongest first, each with its Campaign, Turn, Mission site, ratio, sides, outcome, and the file of the records folder that holds its Tactical setup seed. The Combat simulator V2 fights the same Tactical combat again from it, and the Quick combat simulator the same Quick combat.
 - **Detectors:** how many Campaigns show a pattern that points at a defect rather than at balance, with the worst seed: Contracting idle with a cap above 0, an Upgrade bought 3 or more times in one Turn, Agents with the Fallback Weapon while Storage holds Weapons, a Strike team short of its goal for 50 Turns in a row, projected income below upkeep for 10 Turns in a row, and 200 or more Player actions in one Turn.
 - **Errors:** every Campaign that failed, with the start of its stack.
 
@@ -58,7 +63,7 @@ The records folder holds `summary.md`, `summary.json` with every Campaign's resu
 5. **Judge with enough Campaigns:** compare 20 Campaigns per variant, and repeat a close comparison on a second set of seeds, e.g. `--seeds two`, before calling a difference real; look at the 25th to 75th percentiles as well as the medians. Raise `--turns` to see the late game, e.g. 400.
 6. **Repeat** with the next change, keeping each run's records folder.
 
-Keep every run within its Run time limit: size it from the time per Campaign the last run reported, e.g. fewer Campaigns or fewer Turns, and split a larger experiment into several runs. Run one Lab run per shell command and never two at once, since they slow each other.
+Keep every run within its Run time limit: size it from the time per Campaign the last run reported, e.g. fewer Campaigns or fewer Turns, split a larger experiment into several runs, or play it with `--quick` first. Run one Lab run per shell command and never two at once, since they slow each other.
 
 When the summary lacks a value a question needs, add it to the Lab rather than guessing.
 

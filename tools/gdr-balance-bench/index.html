@@ -410,24 +410,6 @@
         flex-wrap: wrap;
         gap: 10px 18px;
       }
-      /* A number field with what it adds beside it, e.g. the Upgrades' +8 weapon damage. */
-      .ctl .inrow {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .ctl .add {
-        font-family: var(--mono);
-        font-size: 13px;
-        color: var(--muted);
-        white-space: nowrap;
-      }
-      .ico {
-        width: 10px;
-        height: 10px;
-        margin-left: 1px;
-        vertical-align: -1px;
-      }
       .ctl label {
         display: flex;
         flex-direction: column;
@@ -637,6 +619,14 @@
         'laser_rifle',
         'augmented_laser_rifle',
       ]
+      const EX = ['frag_grenade', 'incendiary_grenade', 'stun_grenade', 'rocket', 'c4_charge']
+      const EX_AB = {
+        frag_grenade: 'Frag',
+        incendiary_grenade: 'Inc',
+        stun_grenade: 'Stun',
+        rocket: 'Rock',
+        c4_charge: 'C4',
+      }
       const AR = [
         'standard_uniform',
         'basic_clothing',
@@ -674,7 +664,7 @@
       const site = (kind, lv, exp, en, win) => {
         const e = {}
         EN.forEach((k) => (e[k] = en[k] || 0))
-        const s = { kind, expires_in_turns: exp, enemies: e }
+        const s = { kind, expires_in_turns: exp, combat_map: '', team_limit: 80, ground_factor: 1, enemies: e }
         if (lv) s.level = lv
         if (win) s.on_win = win
         return s
@@ -684,16 +674,18 @@
         if (every) LEVELS.forEach((i) => (o.operation_level_weights[i] = w[i - 1] || 0))
         return o
       }
+      const enemy = (level, weapon, armor, terror = 0) => {
+        const explosives = {}
+        EX.forEach((x) => (explosives[x] = 0))
+        return { level, weapon, armor, terror, explosives }
+      }
       const BASE = {
         standard: { starting_money: 500, starting_funding: 20 },
-        field_agent: { level: 3, base_skill: 100, base_health: 30, weapon: 'combat_pistol', armor: 'standard_uniform' },
+        field_agent: { level: 3, weapon: 'combat_pistol', armor: 'standard_uniform' },
         agent_parameters: {
           initial_roster_size: 8,
-          exhaustion_incapacitation: 100,
           exhaustion_free_points: 30,
           exhaustion_penalty_pct: 1,
-          exhaustion_per_attack: 1,
-          exhaustion_per_defense: 0,
           exhaustion_per_mission: 15,
           exhaustion_per_pct_killed: 1,
           exhaustion_per_contracting_turn: 1,
@@ -706,14 +698,32 @@
         attribute_parameters: { level_cost: 100, level_cost_growth: 1.5, mission_points: 200 },
         combat_parameters: {
           weapon_damage_range: 0.5,
-          retreat_below_agent_rating_fraction: 0.5,
-          retreat_at_enemy_to_agent_rating: 0.8,
-          incapacitation_skill_fraction: 0.1,
-          rating_base_health: 30,
-          rating_base_armor: 20,
-          rating_base_weapon_damage: 10,
-          rating_team_size_exponent: 1.2,
+          retreat_below_agent_rating_fraction: 0.4,
+          retreat_at_enemy_to_agent_rating: 0.9,
         },
+        /* The numbers of the Combat rating, which are measured from Tactical combats and not edited here. */
+        combat_rating_parameters: {
+          base_rating: 100,
+          base_level: 5,
+          base_health: 50,
+          level_growth: {
+            toughness: 1.01,
+            strength: 1.01,
+            speed: 1.01,
+            endurance: 1.01,
+            shooting_accuracy: 1.11,
+            throwing_accuracy: 1.01,
+            melee_skill: 1.01,
+            stealth: 1.02,
+            perception: 1.03,
+            composure: 1.07,
+            willpower: 1.01,
+            reflexes: 1.04,
+          },
+          exhaustion_free_points: 70,
+          exhaustion_span: 30,
+        },
+        tactical_combat_parameters: { health_per_level: 10 },
         recovery: { health_recovery_pct_per_turn: 2, exhaustion_recovery_per_turn: 5 },
         economy: {
           hire_cost: 50,
@@ -732,53 +742,40 @@
           assessment_threshold_pct: 25,
         },
         endings: { defeat_at_panic_pct: 100 },
-        initiate: { level: 2, base_skill: 40, base_health: 20, weapon: 'basic_pistol', armor: 'basic_clothing' },
-        operative: { level: 3, base_skill: 60, base_health: 25, weapon: 'submachine_gun', armor: 'basic_clothing' },
-        handler: { level: 4, base_skill: 80, base_health: 25, weapon: 'combat_pistol', armor: 'padded_jacket' },
-        soldier: { level: 5, base_skill: 120, base_health: 30, weapon: 'rifle', armor: 'padded_jacket' },
-        lieutenant: {
-          level: 6,
-          base_skill: 140,
-          base_health: 30,
-          weapon: 'augmented_rifle',
-          armor: 'reinforced_ballistic_vest',
-        },
-        elite: { level: 8, base_skill: 250, base_health: 40, weapon: 'augmented_rifle', armor: 'tactical_armor' },
-        commander: { level: 9, base_skill: 300, base_health: 40, weapon: 'laser_pistol', armor: 'battle_suit' },
-        high_commander: {
-          level: 10,
-          base_skill: 500,
-          base_health: 50,
-          weapon: 'laser_rifle',
-          armor: 'reinforced_battle_suit',
-        },
-        cult_leader: {
-          level: 11,
-          base_skill: 800,
-          base_health: 80,
-          weapon: 'augmented_laser_rifle',
-          armor: 'augmented_battle_suit',
-        },
+        initiate: enemy(2, 'basic_pistol', 'basic_clothing'),
+        operative: enemy(3, 'submachine_gun', 'basic_clothing'),
+        handler: enemy(4, 'combat_pistol', 'padded_jacket'),
+        soldier: enemy(5, 'rifle', 'padded_jacket'),
+        lieutenant: enemy(6, 'augmented_rifle', 'reinforced_ballistic_vest'),
+        elite: enemy(8, 'augmented_rifle', 'tactical_armor', 6),
+        commander: enemy(9, 'laser_pistol', 'battle_suit', 8),
+        high_commander: enemy(10, 'laser_rifle', 'reinforced_battle_suit', 12),
+        cult_leader: enemy(11, 'augmented_laser_rifle', 'augmented_battle_suit', 25),
         standard_uniform: { base_armor: 0 },
         basic_clothing: { base_armor: 0 },
-        padded_jacket: { base_armor: 5 },
-        ballistic_vest: { base_armor: 20 },
-        reinforced_ballistic_vest: { base_armor: 25 },
-        tactical_armor: { base_armor: 40 },
-        battle_suit: { base_armor: 50 },
-        reinforced_battle_suit: { base_armor: 60 },
-        augmented_battle_suit: { base_armor: 80 },
-        basic_pistol: { base_weapon_damage: 8 },
-        combat_pistol: { base_weapon_damage: 10 },
-        rifle: { base_weapon_damage: 14 },
-        augmented_rifle: { base_weapon_damage: 16 },
-        machine_gun: { base_weapon_damage: 20 },
-        submachine_gun: { base_weapon_damage: 9 },
-        shotgun: { base_weapon_damage: 18 },
-        sniper_rifle: { base_weapon_damage: 26 },
-        laser_pistol: { base_weapon_damage: 22 },
-        laser_rifle: { base_weapon_damage: 28 },
-        augmented_laser_rifle: { base_weapon_damage: 32 },
+        padded_jacket: { base_armor: 5, price: 50 },
+        ballistic_vest: { base_armor: 20, price: 200 },
+        reinforced_ballistic_vest: { base_armor: 25, price: 270 },
+        tactical_armor: { base_armor: 40, price: 500 },
+        battle_suit: { base_armor: 50, price: 1200 },
+        reinforced_battle_suit: { base_armor: 60, price: 2100 },
+        augmented_battle_suit: { base_armor: 80, price: 4000 },
+        basic_pistol: { base_weapon_damage: 8, rating_factor: 0.85, price: 6 },
+        combat_pistol: { base_weapon_damage: 10, rating_factor: 1.05, price: 10 },
+        rifle: { base_weapon_damage: 14, rating_factor: 1, price: 30 },
+        augmented_rifle: { base_weapon_damage: 16, rating_factor: 1.1, price: 80 },
+        machine_gun: { base_weapon_damage: 20, rating_factor: 1.1, price: 140 },
+        submachine_gun: { base_weapon_damage: 9, rating_factor: 1.25, price: 20 },
+        shotgun: { base_weapon_damage: 18, rating_factor: 1.15, price: 25 },
+        sniper_rifle: { base_weapon_damage: 26, rating_factor: 0.8, price: 120 },
+        laser_pistol: { base_weapon_damage: 22, rating_factor: 1.45, price: 300 },
+        laser_rifle: { base_weapon_damage: 28, rating_factor: 1.35, price: 800 },
+        augmented_laser_rifle: { base_weapon_damage: 32, rating_factor: 1.25, price: 1000 },
+        frag_grenade: { rating_factor: 1.3, price: 10 },
+        incendiary_grenade: { rating_factor: 1.15, price: 20 },
+        stun_grenade: { rating_factor: 1.1, price: 8 },
+        rocket: { rating_factor: 1.3, price: 120 },
+        c4_charge: { rating_factor: 1.35, price: 60 },
         agent_cap: { price: 2000, increment: 20 },
         transport_cap: { price: 1500, increment: 8 },
         training_cap: { price: 1000, increment: 10 },
@@ -1014,6 +1011,7 @@
         ['combat/enemy_archetypes.yaml', EN],
         ['combat/weapons.yaml', WP],
         ['combat/armors.yaml', AR],
+        ['tactical-combat/explosives.yaml', EX],
         ['agent-recovery/recovery_parameters.yaml', ['recovery']],
         ['economy-and-upgrades/economy_parameters.yaml', ['economy']],
         ['economy-and-upgrades/upgrades.yaml', UP],
@@ -1030,11 +1028,12 @@
       const clone = (o) => JSON.parse(JSON.stringify(o))
       let cur = clone(BASE)
       const TEAM0 = {
-        n: 4,
-        skill: 100,
-        added_damage: 0,
-        added_armor: 0,
-        target: 90,
+        n: 8,
+        level: 4,
+        weapon: 'combat_pistol',
+        armor: 'standard_uniform',
+        exhaustion: 0,
+        target: 80,
         trials: 100,
         team: true,
         inv_n: 4,
@@ -1062,6 +1061,8 @@
         [70, 'var(--accent)'],
         [90, 'var(--danger)'],
       ]
+      /* How many of each Explosive every Agent of the test team carries: e_frag_grenade and so on. */
+      EX.forEach((x) => (TEAM0['e_' + x] = 0))
       let T = clone(TEAM0)
       const get = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o)
       const set = (o, p, v) => {
@@ -1074,7 +1075,8 @@
           const v = o[k],
             p = pre ? pre + '.' + k : k
           if (v && typeof v === 'object') leaves(v, p, acc)
-          else if (k !== 'kind' && k !== 'level' && v !== null) acc.push(p)
+          /* What a Mission site is, its kind and its Faction operation level, is not a value to balance. */
+          else if (k !== 'kind' && !(k === 'level' && o.kind) && v !== null) acc.push(p)
         }
         return acc
       }
@@ -1160,11 +1162,12 @@
         `<div class="kv"><span class="k"><code>${esc(p.split('.').slice(1).join('.'))}</code><small>${hint}</small></span>${inp(p, o)}</div>`
       const panel = (title, src, body, cls = '') =>
         `<div class="panel ${cls}">${title ? `<h3>${title}</h3>` : ''}${src ? `<div class="src">${src}</div>` : ''}${body}</div>`
-      /* A number field of the test team; `o.add` puts beside it what the value comes to, e.g. the test Agent's weapon damage. */
-      const tin = (k, label, o = {}) => {
-        const field = `<input type="number" id="t_${k}" data-t="${k}" value="${T[k]}" step="${o.step || 1}" min="${o.min ?? 0}"${o.max ? ` max="${o.max}"` : ''}>`
-        return `<label><span class="lbl">${label}</span>${o.add ? `<span class="inrow">${field}<span class="add" id="t_${k}_add"></span></span>` : field}</label>`
-      }
+      /* A number field of a team, e.g. how many Agents the test team has. */
+      const tin = (k, label, o = {}) =>
+        `<label><span class="lbl">${label}</span><input type="number" id="t_${k}" data-t="${k}" value="${T[k]}" step="${o.step || 1}" min="${o.min ?? 0}"${o.max ? ` max="${o.max}"` : ''}></label>`
+      /* A choice of the test team, e.g. their Weapon. */
+      const tsel = (k, label, opts) =>
+        `<label><span class="lbl">${label}</span><select id="t_${k}" data-t="${k}">${opts.map((o) => `<option value="${o}"${o === T[k] ? ' selected' : ''}>${title(o)}</option>`).join('')}</select></label>`
       /* A chart the reader can collapse, e.g. to keep only the one that a reward being edited moves; T.fold remembers it. */
       const fold = (k, title, body) =>
         `<details class="fold" data-fold="${k}"${T.fold && T.fold[k] === false ? '' : ' open'}><summary class="lbl chart-title">${title}</summary>${body}</details>`
@@ -1180,16 +1183,16 @@
           cp = 'combat_parameters'
         const h = []
         /* Combat */
-        h.push(`<section id="combat"><div class="shead"><h2>Combat</h2><p>How strong each side is in a Combat, which only the Combat simulator fights: the Missions of a Campaign are Tactical combats, so the win rates and team sizes below do not hold for them. The table at the end has the engine fight every site with the test team, as many times as the test team's Combats per site.</p></div>
+        h.push(`<section id="combat"><div class="shead"><h2>Combat</h2><p>How strong each side is, and how a fight with the test team ends at every Mission site. The fights are Quick combats, which the engine fights in milliseconds each: they go much like the Tactical combats of a Campaign, but are lost more often where the Agents are much the stronger side, so check with <code>npm run missions:fight</code> of the Implementation what matters.</p></div>
+  ${panel('Enemy archetypes', 'content/combat/enemy_archetypes.yaml', `<div class="tw"><table><tr><th>Enemy</th><th title="Their level in each of the twelve Attributes">level</th><th>weapon</th><th>armor</th>${EX.map((x) => `<th title="explosives.${x}">${EX_AB[x]}</th>`).join('')}<th title="The Morale damage that the first sight of one does">terror</th><th class="d">Health</th><th class="d">armor</th><th class="d">damage roll</th><th class="d" title="One Enemy, unhurt and rested, before the ground of a Mission site counts">Combat rating</th></tr>${EN.map((e) => `<tr><td class="name">${title(e)}</td><td>${inp(e + '.level', { step: 0.5 })}</td><td>${sel(e + '.weapon', WP)}</td><td>${sel(e + '.armor', AR)}</td>${EX.map((x) => `<td class="w">${inp(e + '.explosives.' + x)}</td>`).join('')}<td class="w">${inp(e + '.terror')}</td><td class="d" id="dh_${e}"></td><td class="d" id="da_${e}"></td><td class="d" id="dr_${e}"></td><td class="d" id="dc_${e}"></td></tr>`).join('')}</table></div>`)}
   <div class="cols"><div class="col">
-  ${panel('Enemy archetypes', 'content/combat/enemy_archetypes.yaml', `<div class="tw"><table><tr><th>Enemy</th><th title="Their level in each of the twelve Attributes, which a Tactical combat reads">level</th><th title="Read by the Combat simulator alone, as is base_health">base_skill</th><th>base_health</th><th>weapon</th><th>armor</th><th class="d">damage roll</th><th class="d">base_armor</th><th class="d" title="1 + the health, armor, and weapon damage terms, as Combat rating states">Rating factor</th><th class="d" title="One Enemy at full health: base skill × rating factor, rounded down">Combat rating</th></tr>${EN.map((e) => `<tr><td class="name">${title(e)}</td><td>${inp(e + '.level')}</td><td>${inp(e + '.base_skill')}</td><td>${inp(e + '.base_health', { min: 1 })}</td><td>${sel(e + '.weapon', WP)}</td><td>${sel(e + '.armor', AR)}</td><td class="d" id="dr_${e}"></td><td class="d" id="da_${e}"></td><td class="d" id="df_${e}"></td><td class="d" id="dc_${e}"></td></tr>`).join('')}</table></div>`)}
-  ${panel('Weapons', 'content/combat/weapons.yaml', `<div class="tw"><table><tr><th>Weapon</th><th>base_weapon_damage</th><th class="d">damage roll</th><th class="d">used by</th></tr>${WP.map((w) => `<tr><td class="name">${title(w)}</td><td>${inp(w + '.base_weapon_damage', { min: 1 })}</td><td class="d" id="wr_${w}"></td><td class="d" id="wu_${w}" style="font-family:var(--body);white-space:normal"></td></tr>`).join('')}</table></div>`)}
-  ${panel('Armors', 'content/combat/armors.yaml', `<div class="tw"><table><tr><th>Armor</th><th>base_armor</th><th class="d">used by</th></tr>${AR.map((w) => `<tr><td class="name">${title(w)}</td><td>${inp(w + '.base_armor')}</td><td class="d" id="au_${w}" style="font-family:var(--body);white-space:normal"></td></tr>`).join('')}</table></div>`)}
+  ${panel('Weapons', 'content/combat/weapons.yaml', `<div class="tw"><table><tr><th>Weapon</th><th>base_weapon_damage</th><th>price</th><th class="d">damage roll</th><th class="d" title="What the Weapon multiplies the Combat rating of whoever has it by. It is measured from Tactical combats, so an edited damage does not change it">Rating factor</th><th class="d">used by</th></tr>${WP.map((w) => `<tr><td class="name">${title(w)}</td><td>${inp(w + '.base_weapon_damage', { min: 1 })}</td><td>${inp(w + '.price')}</td><td class="d" id="wr_${w}"></td><td class="d" id="wf_${w}"></td><td class="d" id="wu_${w}" style="font-family:var(--body);white-space:normal"></td></tr>`).join('')}</table></div>`)}
   </div><div class="col">
-  ${panel('Combat parameters', 'content/combat/combat_parameters.yaml', row(cp + '.weapon_damage_range', 'damage roll is base damage ± this fraction', { step: 0.05 }) + row(cp + '.retreat_below_agent_rating_fraction', 'Agents retreat below this fraction of their starting Combat rating…', { step: 0.05 }) + row(cp + '.retreat_at_enemy_to_agent_rating', "…while Enemies hold at least this ratio of the Agents' rating", { step: 0.05 }) + row(cp + '.incapacitation_skill_fraction', 'Incapacitated at this fraction of base skill or less', { step: 0.05 }) + row(cp + '.rating_base_health', 'effective max health at which the health term of the rating factor is 1') + row(cp + '.rating_base_armor', 'effective armor at which the armor term of the rating factor is 1') + row(cp + '.rating_base_weapon_damage', 'effective weapon damage at which the attack term of the rating factor is 1') + row(cp + '.rating_team_size_exponent', 'a side of n Combatants able to fight is rated n ^ (this − 1) times the sum of what each adds', { min: 1, step: 0.05 }) + extra(cp))}
-  ${panel('Field agent and Combat exhaustion', 'content/agents/agent_archetypes.yaml · agent_parameters.yaml', `<div class="kv"><span class="k"><code>field_agent.base_skill</code><small>a newly hired Agent</small></span>${inp('field_agent.base_skill')}</div><div class="kv"><span class="k"><code>field_agent.base_health</code><small></small></span>${inp('field_agent.base_health', { min: 1 })}</div><div class="kv"><span class="k"><code>field_agent.weapon</code><small></small></span>${sel('field_agent.weapon', WP)}</div><div class="kv"><span class="k"><code>field_agent.armor</code><small>the test team's added armor adds to its base armor</small></span>${sel('field_agent.armor', AR)}</div>` + row(ap + '.exhaustion_per_attack', 'to the attacker, hit or miss') + row(ap + '.exhaustion_per_defense', 'to the defender, hit or miss') + row(ap + '.exhaustion_free_points', 'exhaustion up to this costs no Work capacity, and no skill in a Combat') + row(ap + '.exhaustion_penalty_pct', '% of Work capacity, or of skill in a Combat, lost per point above the free points', { step: 0.5 }) + row(ap + '.exhaustion_incapacitation', 'Incapacitated at this exhaustion'))}
+  ${panel('Armors', 'content/combat/armors.yaml', `<div class="tw"><table><tr><th>Armor</th><th>base_armor</th><th>price</th><th class="d">used by</th></tr>${AR.map((w) => `<tr><td class="name">${title(w)}</td><td>${inp(w + '.base_armor')}</td><td>${'price' in BASE[w] ? inp(w + '.price') : ''}</td><td class="d" id="au_${w}" style="font-family:var(--body);white-space:normal"></td></tr>`).join('')}</table></div>`)}
+  ${panel('Explosives', 'content/tactical-combat/explosives.yaml', `<div class="tw"><table><tr><th>Explosive</th><th>price</th><th class="d" title="What each of them multiplies the Combat rating of whoever carries it by, measured like that of a Weapon">Rating factor</th></tr>${EX.map((x) => `<tr><td class="name">${title(x)}</td><td>${inp(x + '.price')}</td><td class="d" id="wf_${x}"></td></tr>`).join('')}</table></div>`)}
+  ${panel('Combat parameters', 'content/combat/combat_parameters.yaml', row(cp + '.weapon_damage_range', 'damage roll is base damage ± this fraction', { step: 0.05 }) + row(cp + '.retreat_below_agent_rating_fraction', 'Agents retreat below this fraction of their starting Combat rating…', { step: 0.05 }) + row(cp + '.retreat_at_enemy_to_agent_rating', "…while Enemies hold at least this ratio of the Agents' rating", { step: 0.05 }) + extra(cp))}
   </div></div>
-  ${panel('Test team', 'not a GDR: the team every Mission site below is fought with', `<div class="ctl">${tin('n', 'Agents', { min: 1, max: 300 })}${tin('skill', 'Base skill', { min: 1 })}${tin('added_damage', 'Added weapon damage', { add: true })}${tin('added_armor', 'Added armor', { add: true })}${tin('target', 'Target win %', { min: 1, max: 100 })}${tin('trials', 'Combats per site', { min: 1, max: 10000 })}${tcheck('team', 'Find team for target')}</div><div class="teamcr" id="teamcr"></div><div class="note" id="teamnote"></div><div class="note" id="simstatus"></div>`, 'read')}
+  ${panel('Test team', 'not a GDR: the team every Mission site below is fought with, as far as its Team limit lets them all come', `<div class="ctl">${tin('n', 'Agents', { min: 1, max: 80 })}${tin('level', 'Level', { min: 0, max: 13, step: 0.5 })}${tsel('weapon', 'Weapon', WP)}${tsel('armor', 'Armor', AR)}${EX.map((x) => tin('e_' + x, title(x), { max: 4 })).join('')}${tin('exhaustion', 'Exhaustion', { max: 99 })}</div><div class="ctl">${tin('target', 'Target win %', { min: 1, max: 100 })}${tin('trials', 'Quick combats per site', { min: 1, max: 10000 })}${tcheck('team', 'Find team for target')}</div><div class="teamcr" id="teamcr"></div><div class="note" id="teamnote"></div><div class="note" id="simstatus"></div>`, 'read')}
   ${panel(
     'Mission sites',
     'content/missions/mission_site_archetypes.yaml',
@@ -1199,14 +1202,14 @@
     ]
       .map(
         ([kind, list]) =>
-          `<h4 class="sites">${kind} Mission sites${list === RESP ? ` <button id="resort" title="Sort each operation level ascending by Rating, from the values as edited">Re-sort</button>` : ''}</h4><div class="tw"><table><tr><th>MissionSiteArchetype</th><th style="text-align:left">Kind</th><th>expires</th>${EN.map((e) => `<th title="${e}">${EN_AB[e]}</th>`).join('')}<th class="d">Enemies</th><th class="d">Rating</th><th class="d" title="This site's Rating divided by the Rating of the row above">× above</th><th class="d" title="Team Combat rating divided by this site's Rating">Team / Rating</th><th class="d">Test team wins</th><th class="d">Agents killed</th><th class="d">Team for target</th><th class="d" title="The Combat rating of the team for target">Its rating</th><th class="d" title="The Combat rating of the team for target divided by this site's Rating">Its rating / Rating</th><th class="d">Transport upgrades</th><th class="d">Search</th></tr>${list.map((s, i) => `<tr${rowClass(s, i, list)}><td class="name">${title(s)}</td><td id="sl_${s}" style="text-align:left;font-family:var(--body);color:var(--text2)">${BASE[s].level ? 'Response · operation level ' + BASE[s].level : 'Initiative'}</td><td>${inp(s + '.expires_in_turns', { min: 1 })}</td>${EN.map((e) => `<td class="w">${inp(s + '.enemies.' + e)}</td>`).join('')}<td class="d" id="sc_${s}"></td><td class="d" id="sr_${s}"></td><td class="d" id="sm_${s}"></td><td class="d" id="sp_${s}"></td><td class="d" id="sw_${s}" style="text-align:left"></td><td class="d" id="sk_${s}"></td><td class="d" id="sn_${s}"></td><td class="d" id="sq_${s}"></td><td class="d" id="sv_${s}"></td><td class="d" id="st_${s}"></td><td class="d" id="sx_${s}"></td></tr>`).join('')}</table></div>`,
+          `<h4 class="sites">${kind} Mission sites${list === RESP ? ` <button id="resort" title="Sort each operation level ascending by Rating, from the values as edited">Re-sort</button>` : ''}</h4><div class="tw"><table><tr><th>MissionSiteArchetype</th><th style="text-align:left">Kind</th><th>expires</th>${EN.map((e) => `<th title="${e}">${EN_AB[e]}</th>`).join('')}<th class="d">Enemies</th><th class="d" title="The most Agents that a Mission there can have">Team limit</th><th class="d" title="The Combat rating of the site's Enemies, unhurt and rested, on their ground">Rating</th><th class="d" title="This site's Rating divided by the Rating of the row above">× above</th><th class="d" title="The Combat rating of the test team, as far as the Team limit lets them come, divided by this site's Rating">Team / Rating</th><th class="d">Test team wins</th><th class="d">Agents dead</th><th class="d" title="The smallest team of the test team's kind that reaches the target">Team for target</th><th class="d" title="The Combat rating of the team for target">Its rating</th><th class="d" title="The Combat rating of the team for target divided by this site's Rating">Its rating / Rating</th><th class="d">Transport upgrades</th><th class="d">Search</th></tr>${list.map((s, i) => `<tr${rowClass(s, i, list)}><td class="name">${title(s)}</td><td id="sl_${s}" style="text-align:left;font-family:var(--body);color:var(--text2)">${BASE[s].level ? 'Response · operation level ' + BASE[s].level : 'Initiative'}</td><td>${inp(s + '.expires_in_turns', { min: 1 })}</td>${EN.map((e) => `<td class="w">${inp(s + '.enemies.' + e)}</td>`).join('')}<td class="d" id="sc_${s}"></td><td class="d" id="sg_${s}"></td><td class="d" id="sr_${s}"></td><td class="d" id="sm_${s}"></td><td class="d" id="sp_${s}"></td><td class="d" id="sw_${s}" style="text-align:left"></td><td class="d" id="sk_${s}"></td><td class="d" id="sn_${s}"></td><td class="d" id="sq_${s}"></td><td class="d" id="sv_${s}"></td><td class="d" id="st_${s}"></td><td class="d" id="sx_${s}"></td></tr>`).join('')}</table></div>`,
       )
       .join(''),
   )}
   </section>`)
         /* Agents */
         h.push(`<section id="agents"><div class="shead"><h2>Agents</h2><p>How long an Agent can work before they tire, how fast they rest and heal, and how fast they grow.</p></div><div class="cols"><div class="col">
-  ${panel('Work and growth', 'content/agents/agent_archetypes.yaml · agent_parameters.yaml · attributes/attribute_parameters.yaml', `<div class="kv"><span class="k"><code>field_agent.level</code><small>a Recruit's, in each of the twelve Attributes</small></span>${inp('field_agent.level')}</div>` + row(ap + '.initial_roster_size', 'Agents at campaign creation') + row(ap + '.exhaustion_per_mission', 'to every survivor, on top of what the fight cost them') + row(ap + '.exhaustion_per_pct_killed', 'per 1% of the team Killed') + row(ap + '.exhaustion_per_contracting_turn', '') + row(ap + '.exhaustion_per_training_turn', '') + row(ap + '.exhaustion_per_investigation_turn', '') + row(ap + '.exhaustion_work_start_max', 'nobody more exhausted than this starts work') + row(ap + '.exhaustion_work_limit', 'an Agent this exhausted stops working') + row(ap + '.training_points_per_turn', 'Attribute points per Turn of Training, to each Attribute') + row('attribute_parameters.level_cost', 'Attribute points from level 0 to 1') + row('attribute_parameters.level_cost_growth', 'each further level costs this many times the one before', { min: 1, step: 0.05 }) + row('attribute_parameters.mission_points', 'Attribute points per Mission survived, to each Attribute') + extra(ap) + extra('attribute_parameters'))}
+  ${panel('Work and growth', 'content/agents/agent_archetypes.yaml · agent_parameters.yaml · attributes/attribute_parameters.yaml', `<div class="kv"><span class="k"><code>field_agent.level</code><small>a Recruit's, in each of the twelve Attributes</small></span>${inp('field_agent.level', { step: 0.5 })}</div><div class="kv"><span class="k"><code>field_agent.weapon</code><small>what a Recruit comes with</small></span>${sel('field_agent.weapon', WP)}</div><div class="kv"><span class="k"><code>field_agent.armor</code><small></small></span>${sel('field_agent.armor', AR)}</div>` + row(ap + '.initial_roster_size', 'Agents at campaign creation') + row(ap + '.exhaustion_free_points', 'exhaustion up to this costs no Work capacity') + row(ap + '.exhaustion_penalty_pct', '% of Work capacity lost per point above the free points', { step: 0.5 }) + row(ap + '.exhaustion_per_mission', 'to every survivor, on top of what the fight cost them') + row(ap + '.exhaustion_per_pct_killed', 'per 1% of the team Killed') + row(ap + '.exhaustion_per_contracting_turn', '') + row(ap + '.exhaustion_per_training_turn', '') + row(ap + '.exhaustion_per_investigation_turn', '') + row(ap + '.exhaustion_work_start_max', 'nobody more exhausted than this starts work') + row(ap + '.exhaustion_work_limit', 'an Agent this exhausted stops working') + row(ap + '.training_points_per_turn', 'Attribute points per Turn of Training, to each Attribute') + row('attribute_parameters.level_cost', 'Attribute points from level 0 to 1') + row('attribute_parameters.level_cost_growth', 'each further level costs this many times the one before', { min: 1, step: 0.05 }) + row('attribute_parameters.mission_points', 'Attribute points per Mission survived, to each Attribute') + extra(ap) + extra('attribute_parameters'))}
   ${panel('Recovery', 'content/agent-recovery/recovery_parameters.yaml', row('recovery.health_recovery_pct_per_turn', '% of the Health per Turn', { step: 0.1 }) + row('recovery.exhaustion_recovery_per_turn', 'on Standby or Recovery', { step: 0.5 }) + extra('recovery'))}
   </div><div class="col">
   ${panel('Work capacity by exhaustion', '', `<div class="chart" id="ch_skill"></div>`, 'read')}
@@ -1303,7 +1306,7 @@
         `Combat rating of Response Missions, P50, P70, and P90 of each ${OP_BUCKET} Turns`,
         `<div class="ctl">${tcheck('initcr', 'Show the highest Initiative Mission Combat rating so far')}</div><div class="op-legend">${CR_PCTS.map(([q, c]) => `<span><i style="background:${c};height:2px;width:16px;vertical-align:middle"></i>P${q}</span>`).join('')}<span><i style="background:var(--danger);height:3px;width:16px;vertical-align:middle"></i>Strongest possible site, more opaque the likelier</span></div><div class="chart" id="ch_cr"></div>`,
       ) +
-      `<div id="o_panic"></div><div class="note">An expected-value estimate with no Faction Eliminated and no Panic reduction from won Initiative Missions: each level lasts its mean duration, operations arrive at the mean interval, each operation's Response Mission site is equally likely to be any of its level's, and every operation not won is ignored or lost. A Response Mission's Combat rating is its Enemies' at full health; the P50, P70, and P90 lines give the Combat rating that half, 70%, and 90% of a 10 Turns' Response Missions are expected not to exceed, each site weighted by its expected count; the band marks the test team's Combat rating. Each red mark gives the Combat rating of the strongest Response Mission site its 10 Turns can bring, and its saturation the chance that site comes at least once in them, taking the operations as a Poisson process. Funding and money count every operation, including the ones after the Campaign may already have been lost. The Initiative Missions chart assumes the set number of Investigation teams, each beelining one Faction's Victory path at a time, the Factions in turn: one team first investigates Criminal organizations, then each Lead takes its mean Turns for that team, and each Initiative Mission site a Lead creates is Won in the last Turn before it expires, which discovers the next Lead. Its Funding change per 10 Turns is the Funding change of the Initiative Missions won in them, and its cumulative Funding all the Funding those wins have paid out so far, each from the Turn it is won in; its Combat rating line is the highest Combat rating of the Initiative Mission sites created so far, so it never falls. Response operations go on as above, with no Faction Eliminated. The Response chart's Funding change per 10 Turns is the change its operations make to the Funding per Turn, Won ones adding and lost ones taking away, not the Funding paid out in those Turns; its cumulative Funding is all the Funding received so far, counting the starting Funding only when its checkbox is on; the money counts only won Response Missions, not the starting money or any spending.</div>`,
+      `<div id="o_panic"></div><div class="note">An expected-value estimate with no Faction Eliminated and no Panic reduction from won Initiative Missions: each level lasts its mean duration, operations arrive at the mean interval, each operation's Response Mission site is equally likely to be any of its level's, and every operation not won is ignored or lost. A Response Mission's Combat rating is that of its Enemies, unhurt and rested, on their ground; the P50, P70, and P90 lines give the Combat rating that half, 70%, and 90% of a 10 Turns' Response Missions are expected not to exceed, each site weighted by its expected count; the band marks the test team's Combat rating. Each red mark gives the Combat rating of the strongest Response Mission site its 10 Turns can bring, and its saturation the chance that site comes at least once in them, taking the operations as a Poisson process. Funding and money count every operation, including the ones after the Campaign may already have been lost. The Initiative Missions chart assumes the set number of Investigation teams, each beelining one Faction's Victory path at a time, the Factions in turn: one team first investigates Criminal organizations, then each Lead takes its mean Turns for that team, and each Initiative Mission site a Lead creates is Won in the last Turn before it expires, which discovers the next Lead. Its Funding change per 10 Turns is the Funding change of the Initiative Missions won in them, and its cumulative Funding all the Funding those wins have paid out so far, each from the Turn it is won in; its Combat rating line is the highest Combat rating of the Initiative Mission sites created so far, so it never falls. Response operations go on as above, with no Faction Eliminated. The Response chart's Funding change per 10 Turns is the change its operations make to the Funding per Turn, Won ones adding and lost ones taking away, not the Funding paid out in those Turns; its cumulative Funding is all the Funding received so far, counting the starting Funding only when its checkbox is on; the money counts only won Response Missions, not the starting money or any spending.</div>`,
     'read',
   )}
   </div></div></section>`)
@@ -1328,108 +1331,72 @@
         return [Math.ceil(w * (1 - r) - 1e-9), Math.floor(w * (1 + r) + 1e-9)]
       }
       const wdmg = (w) => cur[w].base_weapon_damage
-      /* The icons of weapon damage and armor, as the Combat rating bench shows them. */
-      const SWORD =
-        '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" fill="none"><line x1="13.5" y1="2.5" x2="6.5" y2="9.5" stroke-width="2.2"/><line x1="4" y1="8" x2="8" y2="12" stroke-width="1.6"/><line x1="5.5" y1="10.5" x2="2.5" y2="13.5" stroke-width="2"/></g></svg>'
-      const SHIELD =
-        '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 3.5V8c0 3.5-3 5.8-6 6.8C5 13.8 2 11.5 2 8V3.5z" fill="currentColor"/></svg>'
-      const MAXN = 300
       /* LOCAL is what server.ts reported when the page loaded: the engine it runs and the GDR values it read from disk. */
       let ENGINE = '',
         LOCAL = null,
         runCtl = null
-      /* The GDR values a Combat reads, by authored name, as developer.tools.fightCombatBatch takes them. The engine names them; the list below is used only until it has. */
-      const COMBAT_NAMES = [
-        'weapon_damage_range',
-        'retreat_below_agent_rating_fraction',
-        'retreat_at_enemy_to_agent_rating',
-        'incapacitation_skill_fraction',
-        'exhaustion_incapacitation',
-        'exhaustion_free_points',
-        'exhaustion_penalty_pct',
-        'exhaustion_per_attack',
-        'exhaustion_per_defense',
-        'rating_base_health',
-        'rating_base_armor',
-        'rating_base_weapon_damage',
-        'rating_team_size_exponent',
-      ]
       const armorOf = (x) => cur[x].base_armor
+      /* ATTR, Toughness: the Health of somebody of a level. */
+      const healthOf = (level) => level * cur.tactical_combat_parameters.health_per_level
       /*
-       * The test Agent's equipped values: the Field agent's Armor and Weapon, raised by the test team's added armor and
-       * weapon damage, e.g. +4 weapon damage for a Weapon 4 better than the Field agent's.
+       * COMBAT, Combat rating of one person: that of somebody of the base level, multiplied by the growth of every
+       * Attribute for each level above it, by the rating factor of their Weapon and of each Explosive, and by the root
+       * of the harm they can still bear, and less when they are very tired. `rating` is what comes of it.
        */
-      const testAgentArmor = () => Math.max(0, Math.round(armorOf(cur.field_agent.armor) + T.added_armor))
-      const testAgentWeapon = () => Math.max(1, Math.round(wdmg(cur.field_agent.weapon) + T.added_damage))
-      /*
-       * COMBAT, Combat rating: the attack, health, and armor terms of the rating factor, each 1 at its rating base, and the
-       * factor itself, half their sum.
-       */
-      function ratingTerms(health, armor, damage) {
-        const c = cur.combat_parameters,
-          n = (k) => Number(c[k]) || 0
-        const t = {
-          attack: damage / Math.max(1, n('rating_base_weapon_damage')),
-          health: health / Math.max(1, n('rating_base_health')),
-          armor: armor / Math.max(1, n('rating_base_armor')),
-        }
-        t.factor = (t.attack + t.health + t.armor) / 2
+      function ratingTerms({ level, weapon, armor, explosives, exhaustion = 0 }) {
+        const r = cur.combat_rating_parameters,
+          t = {
+            base: r.base_rating,
+            level: Math.pow(
+              Object.values(r.level_growth).reduce((a, g) => a * g, 1),
+              level - r.base_level,
+            ),
+            weapon: cur[weapon].rating_factor,
+            explosives: EX.reduce((a, x) => a * Math.pow(cur[x].rating_factor, explosives[x]), 1),
+            harm: Math.sqrt((healthOf(level) + armorOf(armor)) / r.base_health),
+            tired: Math.max(0, 1 - Math.max(0, exhaustion - r.exhaustion_free_points) / r.exhaustion_span),
+          }
+        t.rating = Math.round(t.base * t.level * t.weapon * t.explosives * t.harm * t.tired)
         return t
       }
-      const teamSizeExponent = () => Number(cur.combat_parameters.rating_team_size_exponent) || 1
-      /*
-       * COMBAT, Combat rating of a side: ⌊n ^ (rating_team_size_exponent − 1) × S⌋, where S is the sum of what each of
-       * its n Combatants able to fight adds, its effective skill times its rating factor. The engine decides the
-       * rounding exactly; a float with a tiny tolerance agrees with it except at a whole-number boundary.
-       */
-      const rateSide = (sum, n) => (n > 0 ? Math.floor(sum * Math.pow(n, teamSizeExponent() - 1) * (1 + 1e-12)) : 0)
-      /* An Enemy at full health: its effective skill, rating factor, and Combat rating. */
-      function enemyRating(x) {
-        const d = cur[x],
-          skill = Math.floor(d.base_skill),
-          t = ratingTerms(d.base_health, armorOf(d.armor), wdmg(d.weapon))
-        return { skill, factor: t.factor, adds: skill * t.factor, rating: rateSide(skill * t.factor, 1) }
-      }
-      /* The Enemies' side of a Mission site at full health. */
+      /* The Enemies' side of a Mission site, unhurt and rested: the sum of their ratings, on their ground. */
       function siteRating(s) {
         let n = 0,
           sum = 0
         EN.forEach((x) => {
           const k = cur[s].enemies[x]
           n += k
-          sum += k * enemyRating(x).adds
+          sum += k * ratingTerms(cur[x]).rating
         })
-        return { n, rating: rateSide(sum, n) }
+        return { n, rating: Math.round(sum * cur[s].ground_factor) }
       }
-      /*
-       * COMBAT, Combat rating: the test team's base Combat rating, the sum of its Agents' effective skills, and its
-       * Combat rating, each Agent's effective skill weighed by its rating factor and the sum by the team size factor.
-       * `agent` is one Agent's effective skill and `adds` what it adds to the sum.
-       */
-      function teamRatings() {
-        const agent = Math.floor(T.skill),
-          n = Math.max(0, Math.round(T.n)),
-          terms = ratingTerms(cur.field_agent.base_health, testAgentArmor(), testAgentWeapon()),
-          adds = agent * terms.factor
-        return {
-          terms,
-          agent,
-          adds,
-          base: n * agent,
-          eff: rateSide(n * adds, n),
-          sizeFactor: n > 0 ? Math.pow(n, teamSizeExponent() - 1) : 0,
-          factor: terms.factor,
+      /* One Agent of the test team, and how many of them come to a Mission site: all of them, or its Team limit. */
+      const testAgent = () => ({
+        level: T.level,
+        weapon: T.weapon,
+        armor: T.armor,
+        explosives: Object.fromEntries(EX.map((x) => [x, Math.round(T['e_' + x])])),
+        exhaustion: T.exhaustion,
+      })
+      const comeTo = (s) => Math.min(Math.round(T.n), cur[s].team_limit)
+      const teamRating = () => Math.round(T.n) * ratingTerms(testAgent()).rating
+      /* Somebody as the engine takes them for a Quick combat, with the values as edited. */
+      const ATTRIBUTES = Object.keys(BASE.combat_rating_parameters.level_growth).map((a) =>
+        a.replace(/_(.)/g, (_, c) => c.toUpperCase()),
+      )
+      function personOf(name, d) {
+        const p = {
+          name,
+          attributes: Object.fromEntries(ATTRIBUTES.map((a) => [a, Math.round(d.level * 100)])),
+          weapon: d.weapon,
+          armor: d.armor,
+          effectiveWeaponDamage: Math.max(1, Math.round(wdmg(d.weapon))),
+          effectiveArmor: Math.max(0, Math.round(armorOf(d.armor))),
+          explosives: Object.fromEntries(EX.filter((x) => d.explosives[x] > 0).map((x) => [x, d.explosives[x]])),
         }
-      }
-      function simParams() {
-        const a = cur.agent_parameters,
-          c = cur.combat_parameters,
-          o = {}
-        ;((ENG && ENG.combatGdrValueNames) || COMBAT_NAMES).forEach((k) => {
-          const v = k in c ? c[k] : a[k]
-          if (typeof v === 'number') o[k] = v
-        })
-        return o
+        if (d.exhaustion) p.exhaustion = d.exhaustion
+        if (d.terror) p.terror = d.terror
+        return p
       }
       /* Parameter GDRs whose values the YAML may add to: a value on disk that this page does not know gets a row of its own. */
       const KNOWN = {}
@@ -1446,7 +1413,7 @@
           .filter((k) => !KNOWN[id].includes(k) && typeof cur[id][k] === 'number')
           .map((k) => row(id + '.' + k, 'read from disk; this page has no description of it', { step: 'any' }))
           .join('')
-      /* ---------- engine: every Combat is fought by the game-v5-impl-web engine on disk, through server.ts ---------- */
+      /* ---------- engine: every Quick combat is fought by the game-v5-impl-web engine on disk, through server.ts ---------- */
       let gen = 0,
         simSig = '',
         ENG = null,
@@ -1500,7 +1467,7 @@
       /* Paints the Combat rating of a site's team for target of `need` Agents, and its ratio to the site's Rating; `blank` when there is none. */
       function paintFit(s, need, blank = '–') {
         const r = siteRating(s).rating,
-          q = need ? rateSide(need * teamRatings().adds, need) : 0
+          q = need ? need * ratingTerms(testAgent()).rating : 0
         cell('sq', s).textContent = need ? f(q, 0) : blank
         cell('sv', s).textContent = need && r ? '×' + f(q / r, 2) : blank
       }
@@ -1519,7 +1486,7 @@
           /* How long the site's search took from the start of the run, and what it fought. */
           const x = cell('sx', s)
           x.innerHTML = `${f(m.ms / 1000, 1)} s <small style="color:var(--muted)">· ${m.probes} ${m.probes === 1 ? 'size' : 'sizes'}</small>`
-          x.title = `${m.probes} team sizes tried, ${f(m.combats, 0)} Combats fought`
+          x.title = `${m.probes} team sizes tried, ${f(m.combats, 0)} Quick combats fought`
         }
         if (m.type === 'need' && m.need === 'skipped') {
           /* Find team for target is off: only the test team was fought. */
@@ -1530,7 +1497,8 @@
         }
         if (m.type === 'need') {
           const need = m.need
-          cell('sn', s).textContent = need ? need : '>' + MAXN
+          cell('sn', s).textContent = need ? need : '>' + cur[s].team_limit
+          cell('sn', s).title = need ? '' : 'Not even as many as the Team limit lets come reach the target'
           paintFit(s, need)
           if (need) {
             const cap = cur.economy.base_transport_cap,
@@ -1585,78 +1553,27 @@
           paintStatus()
           return
         }
-        const fa = cur.field_agent,
-          mh = Math.max(1, Math.round(fa.base_health)),
-          ar = testAgentArmor(),
-          w = testAgentWeapon()
-        const agent = {
-            kind: 'explicit',
-            baseSkill: Math.round(T.skill * 100) / 100,
-            currentHealth: mh,
-            effectiveMaxHealth: mh,
-            exhaustion: 0,
-            effectiveWeaponDamage: w,
-          },
-          gdrValues = simParams(),
-          ratings = teamRatings()
-        /* Effective armor is 0 when an explicit entry leaves it out, so an engine without armor still fights a team with none. */
-        if (ar > 0) agent.effectiveArmor = ar
-        const jobs = SITES.map((s) => {
-          /* Enemies in the order a new Mission site creates them, as the engine reported it. */
-          const order = (ENG.enemyOrder[s] || []).filter((e) => EN.includes(e))
-          EN.forEach((e) => {
-            if (!order.includes(e)) order.push(e)
-          })
-          const enemies = []
-          order.forEach((e) => {
-            const d = cur[e],
-              armor = Math.max(0, Math.round(armorOf(d.armor)))
-            for (let k = 0; k < cur[s].enemies[e]; k++) {
-              const enemy = {
-                kind: 'explicit',
-                baseSkill: d.base_skill,
-                currentHealth: d.base_health,
-                effectiveMaxHealth: d.base_health,
-                exhaustion: 0,
-                effectiveWeaponDamage: wdmg(d.weapon),
-              }
-              if (armor > 0) enemy.effectiveArmor = armor
-              enemies.push(enemy)
-            }
-          })
-          /*
-           * Combat ratings for the search's first estimate: the Enemies' at full health, what one test Agent adds to
-           * its side's sum, and the team size exponent that turns n such Agents into a Combat rating.
-           */
-          return {
+        const agent = personOf('Agent', testAgent()),
+          agentRating = ratingTerms(testAgent()).rating,
+          jobs = SITES.map((s) => ({
             type: 'site',
             id: s,
-            enemies,
+            map: cur[s].combat_map,
+            enemies: EN.flatMap((e) =>
+              Array.from({ length: cur[s].enemies[e] }, (_, k) => personOf(`${title(e)} ${k + 1}`, cur[e])),
+            ),
             agent,
-            n: T.n,
-            gdrValues,
+            n: comeTo(s),
+            combatParameters: cur.combat_parameters,
             target: T.target,
             findTeam: T.team !== false,
             trials: T.trials,
-            maxn: MAXN,
+            maxn: cur[s].team_limit,
+            /* Combat ratings for the search's first estimate. */
             rating: siteRating(s).rating,
-            agentRating: ratings.adds,
-            teamSizeExponent: teamSizeExponent(),
-          }
-        })
-        const sig = JSON.stringify([
-          jobs.map((j) =>
-            j.enemies.map((e) => [e.baseSkill, e.currentHealth, e.effectiveWeaponDamage, e.effectiveArmor]),
-          ),
-          agent,
-          T.n,
-          T.target,
-          T.trials,
-          T.team,
-          gdrValues,
-          cur.economy.base_transport_cap,
-          cur.transport_cap,
-        ])
+            agentRating,
+          }))
+        const sig = JSON.stringify([jobs, cur.economy.base_transport_cap, cur.transport_cap])
         if (sig === simSig) return
         simSig = sig
         gen++
@@ -1664,9 +1581,7 @@
         engineErr = ''
         /* Only a site whose own inputs changed is searched anew; server.ts resends the others' results. */
         const keys = {}
-        jobs.forEach(
-          (j) => (keys[j.id] = JSON.stringify([j.enemies, j.agent, j.n, j.gdrValues, j.target, j.trials, j.maxn])),
-        )
+        jobs.forEach((j) => (keys[j.id] = JSON.stringify({ ...j, rating: 0, agentRating: 0 })))
         const changed = SITES.filter((s) => keys[s] !== siteKeys[s])
         siteKeys = keys
         changed.forEach((s) => {
@@ -1702,7 +1617,7 @@
           cur = clone(BASE)
           LOCAL = j
           ENGINE = j.engine
-          if (j.enemyOrder) ENG = j
+          if (j.initiativeLevels) ENG = j
           else engineErr = j.engineError || 'the engine did not start'
         } catch (e) {
           engineErr =
@@ -1844,11 +1759,11 @@
         EN.forEach((x) => {
           const [lo, hi] = dmgRange(wdmg(cur[x].weapon))
           $('dr_' + x).textContent = lo + '–' + hi
-          const er = enemyRating(x)
+          $('dh_' + x).textContent = f(healthOf(cur[x].level), 0)
           $('da_' + x).textContent = f(armorOf(cur[x].armor), 0)
-          $('df_' + x).textContent = f(er.factor, 3)
-          $('dc_' + x).textContent = f(er.rating, 0)
+          $('dc_' + x).textContent = f(ratingTerms(cur[x]).rating, 0)
         })
+        ;[...WP, ...EX].forEach((x) => ($('wf_' + x).textContent = fx(cur[x].rating_factor, 2)))
         WP.forEach((w) => {
           const [lo, hi] = dmgRange(wdmg(w))
           $('wr_' + w).textContent = lo + '–' + hi
@@ -1861,36 +1776,32 @@
           if (cur.field_agent.armor === w) u.unshift('Agents')
           $('au_' + w).textContent = u.join(', ') || '–'
         })
-        const teamEff = teamRatings().eff
+        const one = ratingTerms(testAgent())
         ;[INIT, RESP].forEach((list) => {
           let prev = null
           list.forEach((s) => {
             const { n: c, rating: r } = siteRating(s)
             $('sc_' + s).textContent = c
+            $('sg_' + s).textContent = f(cur[s].team_limit, 0)
             $('sr_' + s).textContent = f(r, 0)
+            $('sr_' + s).title = `The sum of its Enemies' ratings × ${f(cur[s].ground_factor, 2)} for their ground`
             $('sm_' + s).textContent = prev ? '×' + f(r / prev, 2) : '–'
-            $('sp_' + s).textContent = r ? f((teamEff / r) * 100, 0) + '%' : '–'
+            $('sp_' + s).textContent = r ? f(((comeTo(s) * one.rating) / r) * 100, 0) + '%' : '–'
+            $('sp_' + s).title = `${comeTo(s)} of the test team's ${f(T.n, 0)} Agents`
             prev = r || null
           })
         })
-        const fa = cur.field_agent,
-          tw = testAgentWeapon(),
-          th = fa.base_health,
-          ta = testAgentArmor(),
-          [tlo, thi] = dmgRange(tw)
-        const tr = teamRatings(),
-          pct = (x) => (x >= 0 ? '+' : '−') + f(Math.abs(x) * 100, 1) + '%'
-        $('t_added_damage_add').innerHTML = `= ${f(tw, 0)}${SWORD}`
-        $('t_added_armor_add').innerHTML = `= ${f(ta, 0)}${SHIELD}`
+        const [tlo, thi] = dmgRange(wdmg(T.weapon))
         $('teamcr').innerHTML =
-          `<span><span class="k">Team Combat rating</span><span class="v eff">${f(tr.eff, 0)}</span></span>` +
-          `<span><span class="k">Base, the sum of effective skills</span><span class="v">${f(tr.base, 0)}</span></span>` +
-          `<span class="note">Rating factor ${f(tr.factor, 3)} = (attack ${f(tr.terms.attack, 3)} + health ${f(tr.terms.health, 3)} + armor ${f(tr.terms.armor, 3)}) / 2; team size factor ${f(T.n, 0)} ^ ${f(teamSizeExponent() - 1, 2)} = ${f(tr.sizeFactor, 3)}. The Mission sites' Rating is their Enemies' Combat rating at full health, by the same formula, weighed against the team Combat rating as the game and its Autopilot AI do</span>`
+          `<span><span class="k">Team Combat rating</span><span class="v eff">${f(teamRating(), 0)}</span></span>` +
+          `<span><span class="k">Each Agent</span><span class="v">${f(one.rating, 0)}</span></span>` +
+          `<span class="note">${f(one.base, 0)} × ${fx(one.level, 2)} for their level × ${fx(one.weapon, 2)} for their Weapon × ${fx(one.explosives, 2)} for their Explosives × ${fx(one.harm, 2)} for the harm they can bear × ${fx(one.tired, 2)} for their exhaustion</span>`
         $('teamnote').textContent =
-          `Each Agent: health ${f(th, 0)}, armor ${f(ta, 0)}, damage roll ${tlo}–${thi}, effective skill ${f(tr.agent, 0)}, Combat rating alone ${f(rateSide(tr.adds, 1), 0)}.`
+          `Each Agent: Health ${f(healthOf(T.level), 0)}, armor ${f(armorOf(T.armor), 0)}, damage roll ${tlo}–${thi}.`
         /* agents */
         const pen = (x) => Math.max(0, 100 - a.exhaustion_penalty_pct * Math.max(0, x - a.exhaustion_free_points))
-        const xm = a.exhaustion_incapacitation,
+        /* The most exhaustion anybody can have. */
+        const xm = 100,
           pts = []
         for (let x = 0; x <= xm; x++) pts.push([x, pen(x)])
         lineChart($('ch_skill'), {
@@ -2307,7 +2218,7 @@
         /* One line per percentile, the P50 first so that the hover follows it. */
         const qPts = CR_PCTS.map(([q]) => bpts((b) => b.q[q])),
           crPts = qPts[0],
-          teamCr = teamRatings().eff,
+          teamCr = teamRating(),
           tops = buckets.filter((b) => b.top && b.from <= xmax),
           crMax = Math.max(
             teamCr,
@@ -2591,13 +2502,16 @@
         } else if (el.dataset.t && el.type === 'checkbox') {
           T[el.dataset.t] = el.checked
           later()
+        } else if (el.dataset.t && el.tagName === 'SELECT') {
+          T[el.dataset.t] = el.value
+          later()
         } else if (el.dataset.t) {
           const v = parseFloat(el.value)
           if (!Number.isFinite(v)) return
           const k = el.dataset.t
           T[k] =
             k === 'n' || k === 'inv_n' || k === 'bl_n'
-              ? Math.max(1, Math.min(k === 'n' ? 300 : 99, Math.round(v)))
+              ? Math.max(1, Math.min(k === 'n' ? 80 : 99, Math.round(v)))
               : k === 'bl_teams'
                 ? Math.max(1, Math.min(FA.length, Math.round(v)))
                 : k === 'trials'
@@ -2648,7 +2562,7 @@
 
       /*
        * The GDR values, the engine, and this page are read from disk only when the page loads, so a page left open
-       * across a change on disk, e.g. a pull that changed the Combat rating formula, keeps showing the numbers of the
+       * across a change on disk, e.g. a pull that changed an Enemy's level, keeps showing the numbers of the
        * earlier version. The server's fingerprints of all three are compared with the ones this page was loaded with,
        * and the bar says which changed. A reload keeps the edits, because they are saved in the browser.
        */

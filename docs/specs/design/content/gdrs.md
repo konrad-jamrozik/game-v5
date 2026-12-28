@@ -26,7 +26,7 @@ Meanwhile, every Faction not yet Eliminated creates [Response Mission sites](../
 
 The GDRs supply every kind of [GDR](../foundation/core-concepts.md#game-build-and-content) the Game concepts of Domain Model require, and a GDR left out of them is kept as [Cut content](../foundation/game-data-records.md#glossary). They also supply what the user interface reads from game data: the [Background artwork](../ui/visual-design.md#glossary) of its views, the [Special events](../ui/screens/turn-summary.md#glossary), and the music files left out of the [Soundtrack](../ui/music.md#glossary).
 
-A parameter GDR bundles the values that the rules of one specification read, e.g. a hire cost and an upkeep, instead of supplying each value as a GDR of its own. Its [Type](../foundation/core-concepts.md#data-modeling) name ends in "Parameters".
+A parameter GDR bundles the values that the rules of one specification read, e.g. a hire cost and an upkeep, instead of supplying each value as a GDR of its own. Its [Type](../foundation/core-concepts.md#data-modeling) name ends in "Parameters". The [QuickCombatModel](../mechanics/quick-combat.md#quickcombatmodel) bundles values as well but is no parameter GDR, because no mechanic that the Player plays with reads them.
 
 # Victory path
 
@@ -115,12 +115,13 @@ The GDRs are authored in YAML files under the `content/` directory at the reposi
 | `content/leads-and-progression/` | [Leads and Progression](../mechanics/leads-and-progression.md) | `leads.yaml` |
 | `content/investigations/` | [Investigations](../mechanics/investigations.md) | `investigation_archetypes.yaml`, `investigation_parameters.yaml` |
 | `content/missions/` | [Missions](../mechanics/missions.md) | `mission_site_archetypes.yaml`, `mission_archetypes.yaml`, `scheduled_mission_sites.yaml` |
-| `content/combat/` | [Combat](../mechanics/combat.md) | `enemy_archetypes.yaml`, `weapons.yaml`, `armors.yaml`, `ammo_types.yaml`, `combat_parameters.yaml` |
+| `content/combat/` | [Combat](../mechanics/combat.md) | `enemy_archetypes.yaml`, `weapons.yaml`, `armors.yaml`, `ammo_types.yaml`, `combat_parameters.yaml`, `combat_rating_parameters.yaml` |
 | `content/attributes/` | [Attributes](../mechanics/attributes.md) | `tactical_combat_teams.yaml`, `attribute_parameters.yaml` |
 | `content/tactical-combat/` | [Tactical Combat](../mechanics/tactical-combat.md) | `tactical_combat_parameters.yaml`, `weapon_handlings.yaml`, `explosives.yaml`, `piece_materials.yaml`, the directory `piece_kinds/`, with one file for each PieceKind, and the directory `combat_maps/`, with one file for each CombatMap |
 | `content/tactical-detection/` | [Tactical Detection](../mechanics/tactical-detection.md) | `tactical_detection_parameters.yaml` |
 | `content/tactical-strain/` | [Tactical Strain](../mechanics/tactical-strain.md) | `tactical_strain_parameters.yaml` |
 | `content/tactical-ai/` | [Tactical AI](../mechanics/tactical-ai.md) | `tactical_ai_parameters.yaml` |
+| `content/quick-combat/` | [Quick Combat](../mechanics/quick-combat.md) | `quick_combat_model.yaml`, `quick_combat_grounds.yaml` |
 | `content/equipment/` | [Equipment](../mechanics/equipment.md) | `equipment_parameters.yaml` |
 | `content/agent-recovery/` | [Agent Recovery](../mechanics/agent-recovery.md) | `recovery_parameters.yaml` |
 | `content/factions/` | [Factions](../mechanics/factions.md) | `faction_archetypes.yaml`, `faction_activity_levels.yaml`, `faction_operation_levels.yaml` |
@@ -141,20 +142,6 @@ Every property of a parameter GDR is either [explained by a Compendium article](
 | `configuration_parameters` | `default_preset` | It names the preset that campaign creation starts from, which the Player sees while creating a Campaign. |
 | `agent_parameters` | `female_name_percent` | It shapes only the [Agent names](../mechanics/agents-spec.md#agent-names), which no rule reads. |
 | `equipment` | `starting_ammo` | It is a mapping, which no Placeholder can show, and the Player sees the rounds it gives in [Storage](../mechanics/equipment.md#glossary) from the first Turn. |
-| `agent_parameters` | `exhaustion_incapacitation` | Only a [Combat](../mechanics/combat.md) reads it, which nobody but the [Combat simulator](../ui/screens/combat-simulator.md) has fought. |
-| `agent_parameters` | `exhaustion_per_attack` | As for `exhaustion_incapacitation`. |
-| `agent_parameters` | `exhaustion_per_defense` | As for `exhaustion_incapacitation`. |
-| `combat_parameters` | `incapacitation_skill_fraction` | As for `exhaustion_incapacitation`. |
-| `combat_parameters` | `target_preferred_hit_chance` | As for `exhaustion_incapacitation`. |
-| `combat_parameters` | `target_base_weight` | As for `exhaustion_incapacitation`. |
-| `combat_parameters` | `rating_points_per_level` | As for `exhaustion_incapacitation`. |
-| `combat_parameters` | `rating_base_health` | As for `exhaustion_incapacitation`. |
-| `combat_parameters` | `rating_base_armor` | As for `exhaustion_incapacitation`. |
-| `combat_parameters` | `rating_base_weapon_damage` | As for `exhaustion_incapacitation`. |
-| `combat_parameters` | `rating_team_size_exponent` | As for `exhaustion_incapacitation`. |
-| `combat_parameters` | `rating_agent_skill_gini_penalty` | As for `exhaustion_incapacitation`. |
-| `combat_parameters` | `rating_exhaustion_free_points` | As for `exhaustion_incapacitation`. |
-| `combat_parameters` | `rating_exhaustion_span` | As for `exhaustion_incapacitation`. |
 | `combat_rating_parameters` | `level_growth` | It is a mapping, which no Placeholder can show; the [Combat rating](../mechanics/combat.md#combat-rating) of an Agent shows the Player what comes of it. |
 | `tactical_combat_parameters` | `cautious_step` | It is a detail of how a [Tactical combat](../mechanics/tactical-combat.md#combat-map) goes, which the Player sees in the fight and need not reckon with. |
 | `tactical_combat_parameters` | `standard_step` | As for `cautious_step`. |

@@ -81,15 +81,15 @@ Each colour has one role, so that the same colour always means the same thing ac
 | Border | `#3A382F` | Borders of controls, table header rules, chart baselines, and the top edge of a plain card. |
 | Text | `#E8E4D8` | Primary text and the lines of neutral chart series. |
 | Text secondary | `#B8B3A6` | Supporting prose, e.g. the subtitle on the Main menu. |
-| Text muted | `#9C978A` | Labels, hints, and idle states, e.g. an Agent on standby or a missed attack in the Combat log; the outline of an enabled unchecked checkbox and the tick of a disabled checked one. |
+| Text muted | `#9C978A` | Labels, hints, and idle states, e.g. an Agent on standby or a missed attack in the Attack list; the outline of an enabled unchecked checkbox and the tick of a disabled checked one. |
 | Axis | `#8F8A7D` | Chart axis labels. |
 | Accent | `#FF7A1A` | The primary action, an enabled checked checkbox, the open-Detail-view marker, the card edge of the [Campaign](../foundation/core-concepts.md#campaign-and-session) of the most recent [Campaign save](../foundation/engine-contract.md#persisted-data) on the [Main menu](../foundation/campaign-lifecycle.md#glossary), and [Panic](../mechanics/domain-model.md#campaign-standing). |
 | Accent dim | `#7A4A22` | A partly filled meter segment, and a disabled checked checkbox. |
 | Accent text | `#FF8A33` | Text that needs attention, e.g. a count on a navigation button, the [Health](../mechanics/attributes.md#glossary) of an Agent who has lost half of it, or an expired [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions); and a figure the Player decides by, e.g. a [Combat rating](../mechanics/combat.md#combat-rating) in the [Missions View](screens/missions-view.md#combat-ratings). |
 | On accent | `#1A0B00` | Text on an Accent fill. |
-| Positive | `#B7C77A` | Gains and successes, e.g. income, a won [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), an Agent on an assignment, or a hit by an Agent in the Combat log. |
+| Positive | `#B7C77A` | Gains and successes, e.g. income, a won [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), an Agent on an assignment, or a hit by an Agent in the Attack list. |
 | Positive bright | `#5FE08A` | A figure comfortably past what the Player needs, brighter than Positive, e.g. the Combat rating of a [deployment](screens/missions-view.md#deployment) well above the Enemies' one. |
-| Danger | `#FF7F78` | Losses, destructive actions, and limits, e.g. upkeep, Delete, the [Panic limit](../mechanics/panic-and-endings.md#glossary), and a hit by an Enemy in the Combat log. |
+| Danger | `#FF7F78` | Losses, destructive actions, and limits, e.g. upkeep, Delete, the [Panic limit](../mechanics/panic-and-endings.md#glossary), and a hit by an Enemy in the Attack list. |
 | Danger border | `#5E2A26` | The border of a destructive button. |
 | Warning | `#E3C14B` | Values that need watching before they become a problem, e.g. an Agent's [exhaustion at which they can no longer start work](#agent-condition), or a Mission site that [Expires in the next Advance turn](screens/situation-panel.md#mission-site-urgency); and the outline and text of a weighty button. |
 | Danger deep | `#A3271F` | The far end of the [Danger scale](#danger-scale), e.g. an [Agent](../mechanics/domain-model.md#agency-and-agents) close to death; and a [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) [lost in the most recent Advance turn](screens/situation-panel.md#mission-site-urgency), struck through. |
@@ -102,19 +102,19 @@ Each colour has one role, so that the same colour always means the same thing ac
 | Tutorial gold | `#F2C14E` | What [teaches the Player](tutorials.md), and nothing else. |
 | Notice | `#8FB8D6` | Welcome news that asks for no action, milder than a success in Positive, e.g. a discovered Lead among the events of the History View. |
 | Autopilot | `#B4A0E5` | The outline and text of an [Autopilot](../foundation/engine-contract.md#autopilot) button, which acts on what an [Autopilot AI](../foundation/engine-contract.md#principals-and-access) did. |
-| Agent attack tint | `#B7C77A` at 7% opacity | The fill of a [Combat log](../mechanics/combat.md#combat-rounds-and-results) row [whose attacker is an Agent](screens/combat-replay.md#combat-log-colours). |
-| Enemy attack tint | `#FF7F78` at 7% opacity | The fill of a Combat log row whose attacker is an [Enemy](../mechanics/domain-model.md#combatants). |
-| Enemy yellow | `#E6D54A` | The first of the five colours that tell the [figures](screens/combat-replay.md#enemy-figures) of Enemies of different EnemyArchetypes apart in the [Combat replay](screens/combat-replay.md#glossary), from the weakest shape to the strongest. |
+| Agent attack tint | `#B7C77A` at 7% opacity | The fill of a row of the [Attack list](screens/quick-combat-replay.md#glossary) [whose attacker is an Agent](screens/quick-combat-replay.md#attack-list-colours). |
+| Enemy attack tint | `#FF7F78` at 7% opacity | The fill of a row of the Attack list whose attacker is an [Enemy](../mechanics/domain-model.md#combatants). |
+| Enemy yellow | `#E6D54A` | The first of the five colours that tell the [figures](screens/quick-combat-replay.md#enemy-figures) of Enemies of different EnemyArchetypes apart in the [Quick combat replay](screens/quick-combat-replay.md#glossary), from the weakest shape to the strongest. |
 | Enemy amber | `#F2A93B` | The second of those colours. |
 | Enemy orange | `#F06A32` | The third of those colours. |
 | Enemy red | `#D93A3A` | The fourth of those colours. |
 | Enemy violet | `#A35CE0` | The fifth of those colours. |
-| Tracer | `#FFE9A8` | The sparks of a hit by a blade or a [kinetic shot](screens/combat-replay.md#kinetic-shots) of the Combat replay, and the core of a muzzle flash. |
+| Tracer | `#FFE9A8` | The sparks of a hit by a blade or a [kinetic shot](screens/quick-combat-replay.md#kinetic-shots) of the Quick combat replay, and the core of a muzzle flash. |
 | Muzzle | `#FFFAF0` | The muzzle flash and the round of a kinetic shot, the slash of a blade, and the core of a beam. |
 | Tracer red | `#FF5236` | The round of a kinetic shot that fires a tracer round, and the brackets that close on the defender of a `sighted_rifle`. |
 | Health flash | `#FF0D00` | The flash of a figure in the [Combat simulator V2](screens/combat-simulator-v2.md) whose hit took [Health](../mechanics/attributes.md#glossary). |
 | Brass | `#C9A24A` | The casing a kinetic shot throws. |
-| Beam | `#7FD8F0` | The beam of an [energy shot](screens/combat-replay.md#energy-shots) of the Combat replay, the light that gathers at its muzzle, and the glow and embers of its hit. Also the bar of the [Energy](../mechanics/tactical-strain.md#the-body) of a [Combatant](../mechanics/domain-model.md#combatants) in the [Combat simulator V2](screens/combat-simulator-v2.md#symbols). |
+| Beam | `#7FD8F0` | The beam of an [energy shot](screens/quick-combat-replay.md#energy-shots) of the Quick combat replay, the light that gathers at its muzzle, and the glow and embers of its hit. Also the bar of the [Energy](../mechanics/tactical-strain.md#the-body) of a [Combatant](../mechanics/domain-model.md#combatants) in the [Combat simulator V2](screens/combat-simulator-v2.md#symbols). |
 | Beam fringe | `#B99CFF` | The halo, the filaments, and the closing ring of a `focused_laser_rifle`. |
 | Mono piece | `#B4B4B4` | Every [Piece](../mechanics/tactical-combat.md#pieces) in the [mono colours look](screens/combat-simulator-v2.md#drawing-of-the-pieces). |
 | Mono ground | `#6E6E6E` | The ground of every [Tile](../mechanics/tactical-combat.md#combat-map) in that look. |
@@ -310,7 +310,7 @@ A column that shows a game quantity is wide enough for the widest value that qua
 | Damage, e.g. that of a Weapon or what a Combatant dealt or took in a fight | Three digits, e.g. "123". |
 | Chance, e.g. a hit chance | Two digits and one decimal before the percent sign, e.g. "99.9%". |
 
-A column that shows a value at two moments joined by "→" holds the widest value on both sides, e.g. "123 → 123/123" for a Health and "123 → 123" for an armor. A column that shows several quantities in one value holds the widest value of each, e.g. "99.9% (1,234 vs 1,234)" for a [Hit chance](../mechanics/combat.md#combat-rounds-and-results) with the two effective skills it compares.
+A column that shows a value at two moments joined by "→" holds the widest value on both sides, e.g. "123 → 123/123" for a Health and "123 → 123" for an armor. A column that shows several quantities in one value, e.g. a number and its share in percent, holds the widest value of each.
 
 A table whose rows each have a selection checkbox lets the Player select several rows at once, in these ways:
 
@@ -338,7 +338,7 @@ A table whose rows stand in groups, each under a group row, e.g. the Weapons, Ar
 
 ## Agent condition
 
-Wherever a table shows the [exhaustion](../mechanics/agents-spec.md#condition-of-a-combatant) of an [Agent](../mechanics/domain-model.md#agency-and-agents) or the [Health](../mechanics/attributes.md#glossary) they have left, its colour tells the Player at a glance how worn down the Agent is, so that a tired or hurt Agent stands out before they are sent anywhere. The outcome of an attack in a Combat log is the one exception: its colour says [whom the attack favours](screens/combat-replay.md#combat-log-colours).
+Wherever a table shows the [exhaustion](../mechanics/agents-spec.md#condition-of-a-combatant) of an [Agent](../mechanics/domain-model.md#agency-and-agents) or the [Health](../mechanics/attributes.md#glossary) they have left, its colour tells the Player at a glance how worn down the Agent is, so that a tired or hurt Agent stands out before they are sent anywhere. The outcome of an attack in the Attack list is the one exception: its colour says [whom the attack favours](screens/quick-combat-replay.md#attack-list-colours).
 
 - **Exhaustion:** Text up to [`exhaustion_work_start_max`](../mechanics/agents-spec.md#agentparameters); Warning above it; Accent text from the midpoint of `exhaustion_work_start_max` and `exhaustion_work_limit`, rounded up; and Danger from `exhaustion_work_limit`, with a warning-triangle icon before the value. E.g., with thresholds of 25 and 60, exhaustion 25 is in Text, 26 in Warning, 43 in Accent text, and 60 in Danger with the triangle.
 - **Health left:** the [Danger scale](#danger-scale), with the share of their Health that the Agent has lost as its severity. E.g., 30 of 30 is in Text, 15 of 30 in Accent text, and 1 of 30 almost in Danger deep. The share is taken from the exact values, e.g. 29.40 left of 30 is 98%.
@@ -347,8 +347,7 @@ Wherever a table shows the [exhaustion](../mechanics/agents-spec.md#condition-of
 
 An icon stands for a state, alone wherever words would widen a column and after the words where the room is spare, and the pointer resting on it shows its name.
 
-- **Damage icon, Armor icon, and [Health](../mechanics/attributes.md#glossary) icon:** a sword, a shield, and a heart, drawn as outlines in the colour of the text they mark, standing before a damage outcome, a [current armor](../mechanics/combat.md#skill-damage-and-armor), and the Health somebody has left, e.g. in the Combat log of the [Combat replay](screens/combat-replay.md#glossary), and the sword and the shield also after a weapon damage and an armor, e.g. in the [Agent details](screens/agents-view.md#agent-details).
-- **Out of [Ammo](../mechanics/combat.md#ammo) icon:** an empty cartridge struck through, in Warning, marking an Agent who attacks with the [Fallback Weapon](../mechanics/combat.md#ammo) because their [Ammo](../mechanics/combat.md#ammo) has run out; its tooltip names the Fallback Weapon and the AmmoType that ran out.
+- **Damage icon and Armor icon:** a sword and a shield, drawn as outlines in the colour of the text they mark, standing after the damage of a Weapon and the armor of an Armor, e.g. in the [Storage View](screens/storage-view.md).
 - **In transit icon:** a flying airplane, "✈", in the colour of the text it follows, marking an Agent [In transit](../mechanics/domain-model.md#agency-and-agents). In an [Assignment](../mechanics/domain-model.md#agency-and-agents) column it follows the [Assignment](../mechanics/domain-model.md#agency-and-agents) without the words "In transit".
 
 ## Attribute icons

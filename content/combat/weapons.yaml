@@ -3,7 +3,7 @@ type: Weapon
 name: Knife
 base_weapon_damage: 5 # its Blows do the blow_damage of its Weapon handling. The Fallback Weapon: every Agent always has one, and it is never an Item
 rating_factor: 0.2 # what it multiplies the Combat rating of whoever has it by; measured, like every rating_factor, by `npm run rating:fit` of the Implementation
-shot: blade # how an attack with it looks and sounds in the Combat replay
+shot: blade # how an attack with it looks and sounds in the Quick combat replay
 ---
 id: basic_pistol
 type: Weapon

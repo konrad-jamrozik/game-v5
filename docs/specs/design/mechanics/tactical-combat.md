@@ -297,7 +297,7 @@ In a Simultaneous Tactical combat time is cut into spans too short for either si
 
 ## Phases
 
-A Turn-based Tactical combat is divided as a [Combat](combat.md) is, into Combat rounds of an Agents' phase and an [Enemies' phase](combat.md#combat-rounds-and-results), and each Phase lasts until its side ends it. One Tactical order after another is carried out whole, by the state in which those before it left the fight, so a side also chooses which of its Combatants goes first. E.g., the second of two who shoot at one opponent knows whether the first has brought the opponent down.
+A Turn-based Tactical combat is divided into Combat rounds, each of an Agents' phase and then an [Enemies' phase](combat.md#combat-rounds-and-results), and each Phase lasts until its side ends it. One Tactical order after another is carried out whole, by the state in which those before it left the fight, so a side also chooses which of its Combatants goes first. E.g., the second of two who shoot at one opponent knows whether the first has brought the opponent down.
 
 Every Combatant has the same time in each Phase, so that none does twice as much as another. What a Combatant does takes as long as in a Simultaneous Tactical combat, so a Combatant of high [Speed](attributes.md#the-twelve-attributes) goes farther, since each of their Steps takes less. They also aim in the same way, except that time passes for the shooter alone: an Aim narrows the Spread just as fast, and a further shot at the same target starts from where the last one left the weapon. Only what a Volley costs differs. It takes its Shot cost, which stands for the Raise, the Aim, and the Recover together, so that how many shots fit into a Phase is set for each Shot type. It is the same for everybody, so [Reflexes](attributes.md#the-twelve-attributes) shorten no Handling time here and count for Reaction shots instead. To raise or lower the weapon takes nothing by itself.
 
@@ -333,7 +333,7 @@ A Combatant makes themselves small, or reaches past what shields them, and both 
 
 A shot is stopped by what stands in its way and hits what it reaches, so a Combatant has a body with a shape, and a weapon at one place of it. The body is the Voxels that the figure by which the Combatant is drawn fills, without the weapon itself. So what is seen of a Combatant is what a shot hits, and a shot passes between their legs, past their head, and between their arm and their side as it would.
 
-The body follows from the Facing of the Combatant, from whether they are Kneeling and have a Lean, from their Weapon and how high they hold it, and from their Armor: one with more [effective armor](combat.md#skill-damage-and-armor) wears more, so that they are the easier to hit. Kneeling makes them low enough for Sandbags to hide half of them. Beside a Piece that a Kneeling Combatant would otherwise not see over, e.g. a Half-wall, they kneel up, i.e. they rise just far enough to look over that Piece. One who is Lying low is the lowest of all.
+The body follows from the Facing of the Combatant, from whether they are Kneeling and have a Lean, from their Weapon and how high they hold it, and from their Armor: one with more [effective armor](combat.md#damage-and-armor) wears more, so that they are the easier to hit. Kneeling makes them low enough for Sandbags to hide half of them. Beside a Piece that a Kneeling Combatant would otherwise not see over, e.g. a Half-wall, they kneel up, i.e. they rise just far enough to look over that Piece. One who is Lying low is the lowest of all.
 
 The Weapon voxel is the Voxel from which a Combatant sees their target and from which their shots leave. It stands over the middle of the Combatant's Tile, nearer the ground while they are Kneeling, and with a Lean over the next Tile. A Hip shot leaves from a Weapon voxel of its own, which is as low as the hip and goes less far out with a Lean.
 
@@ -419,7 +419,7 @@ E.g., a shot at a target who kneels behind Sandbags is aimed at the half that sh
 
 ## Effects of a shot
 
-A hit does what a [hit of an attack](combat.md#attacks) of a [Combat](combat.md) does, first to armor and then to [Health](attributes.md#glossary), so that it means the same in both. A shot also does [Composure damage](tactical-strain.md#composure-damage) to the opponents it passes or hits.
+A hit takes [armor first and Health only once the armor is gone](combat.md#damage). A shot also does [Composure damage](tactical-strain.md#composure-damage) to the opponents it passes or hits.
 
 ## Combatants out of the fight
 
@@ -494,11 +494,11 @@ The Health they have lost and their [exhaustion](agents-spec.md#condition-of-a-c
 
 What happened is kept with the Tactical combat, so that it is read back and played again. The Tactical log holds what is worth reading back, and its seed, a short text like a [Campaign seed](../foundation/determinism-and-randomness.md#campaign-seed), decides every random outcome: the same start, the same seed, and the same Tactical inputs at the same times give the same Tactical combat, to the Tick.
 
-So a Tactical combat that somebody has seen can be handed on as one line of text, its Tactical setup seed. The [Combat setup seed](combat.md#combat-setup-seed) does the same for a Combat, but a Tactical combat is steered while it goes on, so its text also tells who did what and when. The text stays short enough for a link in the largest fight too. Another [Game build](../foundation/core-concepts.md#game-build-and-content) may have other rules and make another fight of it, so the text names the Game build it was made in.
+So a Tactical combat that somebody has seen can be handed on as one line of text, its Tactical setup seed. A Tactical combat is steered while it goes on, so the text also tells who did what and when. It stays short enough for a link in the largest fight too. Another [Game build](../foundation/core-concepts.md#game-build-and-content) may have other rules and make another fight of it, so the text names the Game build it was made in.
 
 # WeaponHandling
 
-How a Weapon handles in a Tactical combat is content of its own, apart from what a Combat reads of the Weapon, so that either is tuned without the other. Each Weapon handling is one GDR of Type WeaponHandling, in `weapon_handlings.yaml`, which serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. Every time is in Ticks, and those of the Handling time are what a trained soldier takes, i.e. a Combatant whose [Level factor](attributes.md#glossary) is 1.
+How a Weapon handles in a Tactical combat is content of its own, apart from the damage and the price that the [Weapon](combat.md#weapon) itself has, so that either is tuned without the other. Each Weapon handling is one GDR of Type WeaponHandling, in `weapon_handlings.yaml`, which serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. Every time is in Ticks, and those of the Handling time are what a trained soldier takes, i.e. a Combatant whose [Level factor](attributes.md#glossary) is 1.
 
 A Weapon handling with `shot_types` has every property below that is not optional. One without them is that of a Weapon made for Blows alone, and it has only `weapon`, `raise`, `lower`, `weight`, and, where its Blows do harm of their own, `blow_damage`.
 
@@ -589,7 +589,7 @@ What an [Attribute level](attributes.md#glossary) comes to, how long a Tactical 
 | `unspotted_spread` | What the Firing cone of a shot at a target who is not Spotted is multiplied by, at least 1. |
 | `unsteadiness_half_time` | The time in which half of what a Step left of Unsteadiness fades. Raise it, and a Combatant who has just run takes longer to steady. |
 | `blow_time` | How long a Blow lasts. |
-| `blow_damage` | What stands for the [effective weapon damage](combat.md#skill-damage-and-armor) of the striker in a Blow that hits, with every Weapon whose Weapon handling gives no `blow_damage` of its own. |
+| `blow_damage` | What stands for the [effective weapon damage](combat.md#damage-and-armor) of the striker in a Blow that hits, with every Weapon whose Weapon handling gives no `blow_damage` of its own. |
 | `throw_scatter` | How far at the most, in Tiles for each Tile of the distance thrown, an Explosive that a trained soldier throws comes down from where it is thrown. |
 | `burn_interval` | The time from one burn of a Combatant on a Burning Tile to the next. Raise it, and flames do less harm. |
 | `burn_damage` | The damage of one burn, before any armor. |

@@ -1,0 +1,210 @@
+# Measured from Tactical combats by `npm run quick:fit` of the Implementation, which writes this whole file.
+id: motel_ground
+type: QuickCombatGround
+combat_map: motel
+people: 3
+distance: 14.7
+cover: { agents: 0, enemies: 0.294 }
+room: { agents: 1.61, enemies: 12 }
+first: 0.436
+retreat_rounds: 2.57
+---
+id: suburban_house_ground
+type: QuickCombatGround
+combat_map: suburban_house
+people: 9
+distance: 15.5
+cover: { agents: 0, enemies: 0.252 }
+room: { agents: 1.49, enemies: 4.14 }
+first: 0.54
+retreat_rounds: 4.82
+---
+id: forest_outpost_ground
+type: QuickCombatGround
+combat_map: forest_outpost
+people: 18
+distance: 13.4
+cover: { agents: 0, enemies: 0 }
+room: { agents: 1.8, enemies: 12 }
+first: 0.699
+retreat_rounds: 7.09
+---
+id: logistics_hub_ground
+type: QuickCombatGround
+combat_map: logistics_hub
+people: 31
+distance: 13.7
+cover: { agents: 0, enemies: 0.0162 }
+room: { agents: 0.497, enemies: 1.52 }
+first: 0.545
+retreat_rounds: 3.69
+---
+id: stone_fort_ground
+type: QuickCombatGround
+combat_map: stone_fort
+people: 37
+distance: 12.1
+cover: { agents: 0.147, enemies: 0.331 }
+room: { agents: 0.361, enemies: 0.386 }
+first: 0.818
+retreat_rounds: 2.88
+---
+id: temple_ground
+type: QuickCombatGround
+combat_map: temple
+people: 57
+distance: 14.1
+cover: { agents: 0, enemies: 0.0897 }
+room: { agents: 0.219, enemies: 0.447 }
+first: 0.813
+retreat_rounds: 3.84
+---
+id: community_hall_ground
+type: QuickCombatGround
+combat_map: community_hall
+people: 5
+distance: 11.2
+cover: { agents: 0.125, enemies: 0.0455 }
+room: { agents: 1.89, enemies: 4.46 }
+first: 0.459
+retreat_rounds: 1.64
+---
+id: medical_depot_ground
+type: QuickCombatGround
+combat_map: medical_depot
+people: 7
+distance: 12.8
+cover: { agents: 0.843, enemies: 0.901 }
+room: { agents: 1.11, enemies: 3.27 }
+first: 0.585
+retreat_rounds: 2.2
+---
+id: restaurant_street_ground
+type: QuickCombatGround
+combat_map: restaurant_street
+people: 9
+distance: 17.8
+cover: { agents: 0.511, enemies: 0.837 }
+room: { agents: 2.38, enemies: 7.57 }
+first: 0.506
+retreat_rounds: 0.523
+---
+id: substation_ground
+type: QuickCombatGround
+combat_map: substation
+people: 7
+distance: 13.5
+cover: { agents: 0.0209, enemies: 0.424 }
+room: { agents: 2.03, enemies: 3.36 }
+first: 0.443
+retreat_rounds: 0.5
+---
+id: country_hotel_ground
+type: QuickCombatGround
+combat_map: country_hotel
+people: 7
+distance: 16.5
+cover: { agents: 0, enemies: 0.0304 }
+room: { agents: 3.13, enemies: 8.17 }
+first: 0.526
+retreat_rounds: 0.545
+---
+id: agency_office_ground
+type: QuickCombatGround
+combat_map: agency_office
+people: 13
+distance: 12.8
+cover: { agents: 0.273, enemies: 0.439 }
+room: { agents: 1.74, enemies: 2.33 }
+first: 0.425
+retreat_rounds: 3.8
+---
+id: bank_square_ground
+type: QuickCombatGround
+combat_map: bank_square
+people: 33
+distance: 15.5
+cover: { agents: 0, enemies: 0.437 }
+room: { agents: 0.558, enemies: 2.46 }
+first: 0.636
+retreat_rounds: 6.84
+---
+id: desert_airstrip_ground
+type: QuickCombatGround
+combat_map: desert_airstrip
+people: 29
+distance: 17.1
+cover: { agents: 0, enemies: 0 }
+room: { agents: 1.49, enemies: 2.55 }
+first: 0.697
+retreat_rounds: 10.3
+---
+id: waterworks_ground
+type: QuickCombatGround
+combat_map: waterworks
+people: 31
+distance: 18.6
+cover: { agents: 0, enemies: 0.346 }
+room: { agents: 0.831, enemies: 2.07 }
+first: 0.667
+retreat_rounds: 5.26
+---
+id: prison_ground
+type: QuickCombatGround
+combat_map: prison
+people: 58
+distance: 13.7
+cover: { agents: 0, enemies: 0.0427 }
+room: { agents: 0.412, enemies: 0.837 }
+first: 0.5
+retreat_rounds: 7.35
+---
+id: nuclear_plant_ground
+type: QuickCombatGround
+combat_map: nuclear_plant
+people: 47
+distance: 14.2
+cover: { agents: 0, enemies: 0.0668 }
+room: { agents: 0.869, enemies: 0.485 }
+first: 0.688
+retreat_rounds: 11.9
+---
+id: city_centre_ground
+type: QuickCombatGround
+combat_map: city_centre
+people: 87
+distance: 19.5
+cover: { agents: 0, enemies: 0.125 }
+room: { agents: 0.729, enemies: 0.92 }
+first: 0.636
+retreat_rounds: 12
+---
+id: research_campus_ground
+type: QuickCombatGround
+combat_map: research_campus
+people: 78
+distance: 17
+cover: { agents: 0, enemies: 0.0617 }
+room: { agents: 0.627, enemies: 0.805 }
+first: 0.667
+retreat_rounds: 7.86
+---
+id: missile_base_ground
+type: QuickCombatGround
+combat_map: missile_base
+people: 50
+distance: 16.7
+cover: { agents: 0, enemies: 0.00591 }
+room: { agents: 0.558, enemies: 0.349 }
+first: 0.688
+retreat_rounds: 1.28
+---
+id: agency_headquarters_ground
+type: QuickCombatGround
+combat_map: agency_headquarters
+people: 99
+distance: 14.1
+cover: { agents: 0, enemies: 0.289 }
+room: { agents: 0.402, enemies: 1.01 }
+first: 0.636
+retreat_rounds: 1.18

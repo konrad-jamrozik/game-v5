@@ -12,7 +12,7 @@
 
 The GUI answers the Player's clicks with short sounds, so that the command console feels like a responsive instrument and the Player hears that an order was taken without looking for its effect. Each Sound has one meaning: one Sound answers a Main click, which does something, another answers a Select click, which only chooses what to look at or act on, a third answers a Go back, which leaves or cancels something, and a fourth announces that an Advance turn brought news worth a Turn summary.
 
-The Combat replay and the Combat simulator V2 are where the GUI plays Sounds for what it shows rather than for a click: a fight is watched there, so each shot, Blow, and Blast is heard as it is seen, with Sounds for the Weapon and for the hit.
+The Quick combat replay and the Combat simulator V2 are where the GUI plays Sounds for what it shows rather than for a click: a fight is watched there, so each shot, Blow, and Blast is heard as it is seen, with Sounds for the Weapon and for the hit.
 
 Sounds belong to the [Graphical User Interface](gui.md) alone, like the [Music](music.md) they play over. They read no game state beyond what the GUI already shows, change no [Campaign state](../foundation/core-concepts.md#campaign-and-session), and draw no random outcome of a [Campaign](../foundation/core-concepts.md#campaign-and-session); the [Command-Line Interface](cli.md) plays no sounds. Their two settings are part of [Global configuration](../foundation/engine-contract.md#persisted-data), so a choice the Player makes once applies in every later [Session](../foundation/core-concepts.md#campaign-and-session).
 
@@ -20,8 +20,8 @@ Sounds belong to the [Graphical User Interface](gui.md) alone, like the [Music](
 
 | Term | Definition |
 | --- | --- |
-| Sound | One short sound that the GUI plays in answer to the Player, for an attack of the [Combat replay](screens/combat-replay.md#glossary), or for a shot, a [Blow](../mechanics/tactical-combat.md#shots), or a [Blast](../mechanics/tactical-combat.md#blasts) of a [Tactical combat](../mechanics/tactical-combat.md#combat-map), [supplied as one audio file](#sound-set) and named by its Sound name. |
-| Combat replay Sound | A Sound that the GUI plays [for an attack that the Combat replay plays](#combat-replay-sounds), e.g. `shot-rifle`. |
+| Sound | One short sound that the GUI plays in answer to the Player, for an attack of the [Quick combat replay](screens/quick-combat-replay.md#glossary), or for a shot, a [Blow](../mechanics/tactical-combat.md#shots), or a [Blast](../mechanics/tactical-combat.md#blasts) of a [Tactical combat](../mechanics/tactical-combat.md#combat-map), [supplied as one audio file](#sound-set) and named by its Sound name. |
+| Quick combat replay Sound | A Sound that the GUI plays [for an attack that the Quick combat replay plays](#quick-combat-replay-sounds), e.g. `shot-rifle`. |
 | Tactical combat Sound | A Sound that the GUI plays [for a shot, a Blow, or a Blast of a Tactical combat that the Map view shows](#tactical-combat-sounds), e.g. `hit-energy`. |
 | Sound name | The name of a Sound, which is the name of its file without the extension, e.g. `main-click`. |
 | Sound set | The [Sounds](#sound-set) that the [Game build](../foundation/core-concepts.md#game-build-and-content) supplies for the GUI to play. |
@@ -75,15 +75,15 @@ A Go back leaves what the Player is looking at or cancels what they were about t
 
 An Advance turn that brought news enough for a [Turn summary](screens/turn-summary.md#glossary) is announced with a Sound of its own, so that the news is heard before it is read. It takes the place of the Sound of the Main click, so the Player learns by ear whether there is something to read. Opening the same Turn summary again brings no news and sounds as a Main click.
 
-## Combat replay Sounds
+## Quick combat replay Sounds
 
-The [Combat replay](screens/combat-replay.md) is watched rather than operated, so its Sounds follow what the Player sees: each shot is heard as the Weapon fires, and then as it hits or passes its target. A missed blade or energy shot is heard only as it is made.
+The [Quick combat replay](screens/quick-combat-replay.md) is watched rather than operated, so its Sounds follow what the Player sees: each shot is heard as the Weapon fires, and then as it hits or passes its target. A missed blade or energy shot is heard only as it is made. An Explosive is heard as it is used, and then as it bursts.
 
 Many attacks may play at once, and a wall of Sounds would say less than a few, so only a few play at the same time. Each attack sounds a little higher or lower than authored, so that a Weapon fired again and again does not sound like a machine, and the same attack always sounds the same.
 
 ## Tactical combat Sounds
 
-A [Tactical combat](../mechanics/tactical-combat.md#combat-map) is heard as a Combat is in the Combat replay, by the same Sounds and within the same limits, with Sounds of its own for a Blow, for an Explosive, and for what a Blast breaks. Two things differ:
+A [Tactical combat](../mechanics/tactical-combat.md#combat-map) is heard as a [Quick combat](../mechanics/quick-combat.md#glossary) is in the Quick combat replay, by the same Sounds and within the same limits, with Sounds of its own for a Blow and for what a Blast breaks. Two things differ:
 
 - **A shot that hits nobody** is heard only as it is fired, because most shots of a Tactical combat hit nobody, and their Sounds would drown the others.
 - **A Blast** is what a fight turns on, so it is heard however many other Sounds are playing.

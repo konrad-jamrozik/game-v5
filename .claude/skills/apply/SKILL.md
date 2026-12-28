@@ -5,7 +5,7 @@ description: Carry one change to the game through end to end. Change the specifi
 
 # Apply a change to the game
 
-Use this skill when the Game designer wants something about the game changed, e.g. "/apply the Combat report shows the wrong damage" or "/apply Missions feel too easy", and when asked to bring the Implementation up to date with the specifications.
+Use this skill when the Game designer wants something about the game changed, e.g. "/apply the Tactical combat report shows the wrong damage" or "/apply Missions feel too easy", and when asked to bring the Implementation up to date with the specifications.
 
 Which artifact decides what is owned by [Sources of truth](../../../docs/specs/governance/process/development-loop.md#sources-of-truth), and how feedback is sorted by [Designer feedback](../../../docs/specs/governance/process/development-loop.md#designer-feedback), both in Development Loop. Follow them, and let them win when this skill disagrees.
 
