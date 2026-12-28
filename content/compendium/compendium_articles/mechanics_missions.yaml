@@ -3,11 +3,11 @@ type: CompendiumArticle
 category: mechanics
 title: Missions
 section: Leads and Missions
-terms: [Mission, Missions, deploy, deployed, Transport cap, Team limit]
+terms: [Mission, Missions, deploy, deployed, auto-resolve, auto-resolved, Transport cap, Team limit]
 body: >-
-  A Mission is your team's one attempt at a Mission site. You deploy Agents from base, the Tactical combat is fought when
-  the turn advances, and the Mission is won if no Enemy is left able to fight. Win or lose, the survivors come home tired
-  and better at everything they do.
+  A Mission is your team's one attempt at a Mission site. You deploy Agents from base, and its Tactical combat is fought
+  when you advance the turn. The Mission is won if no Enemy is left able to fight. Win or lose, the survivors come home
+  tired and better at everything they do.
 formulas:
   - label: 'Who can deploy'
     text: 'Agents on Standby or Training who carry any weapon but a {combat_parameters.fallback_weapon}, however tired, unless too worn down to fight'
@@ -15,6 +15,12 @@ formulas:
     text: '{economy.base_transport_cap} Agents deployed at one time, over all Missions, plus Upgrades'
   - label: 'Team limit'
     text: 'Each Mission site takes only as many Agents as its Combat map has room for'
+  - label: 'Play it yourself'
+    text: 'You lead your Agents, who fight on their own until you order something else; the result stands'
+  - label: 'Auto-resolve'
+    text: 'Your Agents fight on their own, by the same rules, and you see the result at once'
+  - label: 'Redo'
+    text: 'Until you advance the next turn, you can fight an auto-resolved Mission again and lead your Agents; the last result counts, and what you did in the new turn is lost'
   - label: 'Won'
     text: 'No Enemy is able to fight; the rewards of the Mission site apply'
   - label: 'Lost'

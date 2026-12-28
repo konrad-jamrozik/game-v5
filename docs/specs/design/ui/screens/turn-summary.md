@@ -35,11 +35,13 @@ The Player who goes on is led through every Summary event and then to the full T
 
 # Links
 
-A Summary event leads to where the Player acts on it. The Player who reads of a new [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) can deploy to it at once, in the [Missions View](missions-view.md). The Player who reads the outcome of a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) can [watch how it came about](turn-report-view.md#watching-the-tactical-combat-of-a-mission), which is offered where it cannot be overlooked. And when an [Investigation](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) unlocks [Contracting](../../mechanics/agents-spec.md#assignments), the Player learns that this new work is started in the [Agents View](agents-view.md). The [View trail](../gui.md#glossary) leads back from each of them to the Summary event.
+A Summary event leads to where the Player acts on it. The Player who reads of a new [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) can deploy to it at once, in the [Missions View](missions-view.md). The Player who reads the outcome of a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) can [watch how it came about](turn-report-view.md#watching-the-tactical-combat-of-a-mission), and redo a Mission that they auto-resolved. Both are offered where they cannot be overlooked. And when an [Investigation](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) unlocks [Contracting](../../mechanics/agents-spec.md#assignments), the Player learns that this new work is started in the [Agents View](agents-view.md). The [View trail](../gui.md#glossary) leads back from each of them to the Summary event.
 
 # Showing and dismissing
 
 The Turn summary follows an [Advance turn](../../foundation/engine-contract.md#player-actions-and-turns) that the Player made, and not a load, an undo, or a redo. Nor does it follow an Advance turn that [Autopilot](../../foundation/engine-contract.md#autopilot) made, so that a long run does not open one Turn summary for each. The one exception is a run of a single [Turn](../../foundation/engine-contract.md#player-actions-and-turns), so that letting Autopilot play one Turn reads like playing it.
+
+After the [Redo of a Mission](../../mechanics/missions.md#redoing-a-mission) the Turn has ended anew, so the Turn summary follows again.
 
 A reopened Turn summary shows the same Summary events with their current values, e.g. how long a new [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) will still be there.
 

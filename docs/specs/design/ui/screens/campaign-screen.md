@@ -5,7 +5,7 @@
 | Spec ID | CSCR |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | What the Campaign screen of the graphical user interface is for, how the Player moves from one Detail view to another and back, and why its globe, its status bar, its Autopilot controls, and the wait for the Missions of a Turn show what they do. |
+| Owns | What the Campaign screen of the graphical user interface is for, how the Player moves from one Detail view to another and back, and why its globe, its status bar, its Autopilot controls, and its Missions dialog show what they do. |
 | Conventions | [Specification Conventions](../../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -68,13 +68,23 @@ The status bar offers no way to save, so that its values have room. The [Main me
 
 The control that stops Autopilot cannot be hidden while Autopilot plays, because that is when it is needed. When Autopilot has finished, the screen gives no account of what it did, because the Player sees that in the [Campaign](../../foundation/core-concepts.md#campaign-and-session) itself.
 
+The Missions of a Turn take longer than anything else that Autopilot does. So the controls tell meanwhile how many of them are fought already, and nobody takes the wait for a standstill.
+
 # Undo and redo
 
 The Player undoes and redoes with one pair of buttons, within the current [Turn](../../foundation/engine-contract.md#player-actions-and-turns) and across Turns alike, so that they never manage [Campaign saves](../../foundation/engine-contract.md#persisted-data) to go back or forward. Each button names what it takes back or brings back: a single [Player action](../../foundation/engine-contract.md#player-actions-and-turns), a whole Turn, or what [Autopilot](../../foundation/engine-contract.md#autopilot) did. The Player who wants the last Turn back can skip the Player actions made since.
 
-# Waiting for the Missions
+# Missions dialog
 
-The fights of the [Missions](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of a [Turn](../../foundation/engine-contract.md#player-actions-and-turns) take a while to [work out](../../mechanics/missions.md#mission-resolution). The Player who has ended the Turn therefore sees how far each is, e.g. how many of its [Enemies](../../mechanics/domain-model.md#combatants) are out of the fight, and so knows that the game is at work and how much is left to do. The screen takes no order meanwhile, because the Turn is ending.
+Nothing decides more of a [Turn](../../foundation/engine-contract.md#player-actions-and-turns) than its [Missions](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). So the Player who ends a Turn with a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) [Deployed](../../mechanics/agents-spec.md#assignments) is first asked [how it is fought](../../mechanics/missions.md#mission-resolution): whether they play it or auto-resolve it. Each Mission has a tab of its own, because each is fought on other ground and for other stakes. The Player who wants to play none of them answers for all at once, and is through in a moment.
+
+- **Before a fight,** the dialog shows the [Combat map](../../mechanics/tactical-combat.md#combat-map) from above, the place where the Agents start, and who stands on each side.
+- **While a Mission is auto-resolved,** the Player sees the fight from above, and by name who is out of it. So they see what becomes of their Agents, and not only a bar that fills.
+- **After a fight,** the Player can watch it on the [Mission screen](combat-simulator-v2.md#glossary), and can redo it there if it was auto-resolved. So they can judge what came of it before its [Consequences](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) reach the Campaign. The Turn goes on once every Mission is fought.
+
+The question often reminds the Player of something they meant to do first. So a way leads back to the Turn as long as no Mission is decided.
+
+The dialog does not appear while [Autopilot](../../foundation/engine-contract.md#autopilot) plays, because an [Autopilot AI](../../foundation/engine-contract.md#principals-and-access) plays no Mission.
 
 # Screenshots
 
@@ -87,6 +97,10 @@ _Captured on 2026-12-28 02:17 UTC._
 ![Campaign Screenshot with the Missions View open](../../../../images/screens/campaign-screen-view.png)
 
 _Captured on 2026-12-28 02:17 UTC._
+
+![Missions dialog Screenshot](../../../../images/screens/missions-dialog.png)
+
+_Captured on 2026-12-28 04:57 UTC._
 
 ![Settings Screenshot](../../../../images/screens/settings-panel.png)
 

@@ -52,7 +52,7 @@ The separately authorized parts of the engine API, detailed in [API hierarchy](#
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Session API | The API surface for Session controller operations over Global configuration, campaign selection, new-[Campaign](core-concepts.md#campaign-and-session) setup, [adjusting the Current campaign during play](configuration.md#changing-campaign-configuration-during-play), Campaign saves, Timeline navigation, Dev mode, and Autopilot. |  |
+| Session API | The API surface for Session controller operations over Global configuration, campaign selection, new-[Campaign](core-concepts.md#campaign-and-session) setup, [adjusting the Current campaign during play](configuration.md#changing-campaign-configuration-during-play), Campaign saves, Timeline navigation, the fights at the end of a Turn, Dev mode, and Autopilot. |  |
 | Player API | The API surface for ordinary gameplay queries and actions; all returned information remains Player-visible information regardless of Dev mode. |  |
 | Player-visible information | Information deliberately exposed by the engine to an ordinary player. Player-visible is its adjective, e.g. "this value is Player-visible"; it names no separate concept. | Player observation; Player observations |
 | Developer API | The separate API surface for full [Campaign state](core-concepts.md#campaign-and-session) inspection, validated Player cheat actions, and Developer tools, available only to the Session controller while Dev mode is enabled. |  |
@@ -104,6 +104,7 @@ Engine API
 │   ├── New-Campaign setup
 │   ├── Adjustment of the Current campaign
 │   ├── Timeline
+│   ├── Fights at the end of a Turn
 │   ├── Dev mode
 │   ├── Autopilot
 │   └── Running a part of the Game rules outside a Campaign
@@ -127,6 +128,7 @@ The following table says what belongs in each part, so that a new operation has 
 | New-Campaign setup | Choosing and editing what a new Campaign starts with. | [Preset selection and edits](configuration.md#preset-selection-and-edits) in Configuration |
 | Adjustment of the Current campaign | Changing its settings during play, other than through a Player action. | [Changing Campaign configuration during play](configuration.md#changing-campaign-configuration-during-play) in Configuration |
 | Timeline | Undo and redo of Player actions within the current Turn, and undo and redo across Turns. | [Action navigation](timeline.md#action-navigation) and [Autosave navigation](timeline.md#autosave-navigation) in Timeline |
+| Fights at the end of a Turn | What each of these fights is fought from, so that the player can lead it before the Advance turn, and fighting one of the last Turn again. | [Mission resolution](../mechanics/missions.md#mission-resolution) in Missions |
 | Dev mode | Enabling and disabling Dev mode. | [Dev mode](developer-access.md#dev-mode) in Developer Access |
 | Autopilot | Finding the Autopilot AIs that are available, engaging Autopilot, watching an Autopilot engagement, and disengaging it. | [Autopilot lifecycle and concurrency](autopilot.md#autopilot-lifecycle-and-concurrency) in Autopilot |
 | Running a part of the Game rules outside a Campaign | Trying out that part on inputs the caller supplies, as a Developer tool does, but with or without a Current campaign and whatever the Dev mode setting is, because it reads only the Game build and changes nothing. | [Developer tools](developer-access.md#developer-tools) in Developer Access |
@@ -203,7 +205,7 @@ The engine divides into Engine subsystems, so that every question about one of t
 | Configuration | API subsystem | [Configuration](configuration.md) | Global configuration, the new-Campaign setup a new Campaign starts from, and [adjusting the Current campaign during play](configuration.md#changing-campaign-configuration-during-play). |
 | Autopilot | API subsystem | [Autopilot](autopilot.md) | Bounded play by an Autopilot AI. |
 | Developer access | API subsystem | [Developer Access](developer-access.md) | Dev mode, full Campaign state inspection, and Player cheat actions for the Session controller. |
-| Turn advancement | API subsystem | [Turn Advancement](../mechanics/turn-advancement.md) | Everything that happens in the world when a Turn ends. |
+| Turn advancement | API subsystem | [Turn Advancement](../mechanics/turn-advancement.md) | Everything that happens in the world when a Turn ends, and the fights that come before it. |
 | Determinism and randomness | Supporting subsystem | [Determinism and Randomness](determinism-and-randomness.md) | Reproducible Campaigns, random outcomes, and unique identifiers. |
 | Numbers | Supporting subsystem | [Numbers](numbers.md) | Quantities, percentages, and chances that come out the same everywhere. |
 

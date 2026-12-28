@@ -21,6 +21,7 @@ Its screens follow the life of a [Session](../foundation/core-concepts.md#campai
 | Detail view | A panel of the [Campaign screen](screens/campaign-screen.md) for one part of the [Campaign](../foundation/core-concepts.md#campaign-and-session) that the Player looks at in detail or acts on, opened from the Side panel over the Globe stage. |
 | Globe stage | The region of the Campaign screen that shows the globe and over which a Detail view opens. |
 | Side panel | The region at the right of the Campaign screen that opens Detail views and holds the summary of the work waiting for the Player. |
+| Missions dialog | The [dialog](screens/campaign-screen.md#missions-dialog) in which the Player who ends a [Turn](../foundation/engine-contract.md#player-actions-and-turns) says how each [Deployed](../mechanics/agents-spec.md#assignments) [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) is fought, and sees what comes of it. |
 | Completion estimate | The range of [Advance turns](../foundation/engine-contract.md#player-actions-and-turns) within which an Active [Investigation](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) [may complete](#completion-estimate) if its projected progress gain stays as it is. |
 | Progress bar | The [bar](#progress-bar) that shows an Investigation's progress against its [Lead](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions)'s required progress. |
 | Progress circle | The [small circle](#progress-circle) that shows an Active Investigation's progress as a share of its Lead's [Required progress](../mechanics/leads-and-progression.md#glossary). |
@@ -45,7 +46,7 @@ Each screen of the GUI has a specification of its own. Two are for playing the g
 The others are tools of the Game designer, hidden until the Game designer asks for them:
 
 - [Combat Simulator](screens/combat-simulator.md): two teams of the Game designer's choosing fight a Combat.
-- [Combat Simulator V2](screens/combat-simulator-v2.md): a [Tactical combat](../mechanics/tactical-combat.md#combat-map) is fought on a [Combat map](../mechanics/tactical-combat.md#combat-map) in three dimensions. The Player, too, comes here, to [watch how a Mission went](screens/turn-report-view.md#watching-the-tactical-combat-of-a-mission).
+- [Combat Simulator V2](screens/combat-simulator-v2.md): a [Tactical combat](../mechanics/tactical-combat.md#combat-map) is fought on a [Combat map](../mechanics/tactical-combat.md#combat-map) in three dimensions. The Player has it as the [Mission screen](screens/combat-simulator-v2.md#mission-screen), on which they play a Mission or watch how one went.
 - [Shooting Simulator](screens/shooting-simulator.md): the shots of one shooter at one target are measured and tuned.
 - [Tactics Simulator](screens/tactics-simulator.md): the Game designer watches how the Tactical AI of each side fights in a small situation, and reads why.
 - [Test Suite Screen](screens/test-suite-screen.md): every fight by which the Tactical AI is judged is listed and watched again.

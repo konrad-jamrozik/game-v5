@@ -32,9 +32,9 @@ The [Tactical combat report](../../mechanics/missions.md#glossary) of a [Mission
 
 # Watching the Tactical combat of a Mission
 
-A report tells how a fight ended and not how it came to that, so the Player can also watch the [Tactical combat](../../mechanics/tactical-combat.md#combat-map) of a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). This is offered wherever the fight is summed up: in the row of the Mission, in its [Tactical combat report](../../mechanics/missions.md#glossary), and in the [Turn summary](turn-summary.md#glossary).
+A report tells how a fight ended and not how it came to that, so the Player can also watch the [Tactical combat](../../mechanics/tactical-combat.md#combat-map) of a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). This is offered wherever the fight is summed up: in the row of the Mission, in its [Tactical combat report](../../mechanics/missions.md#glossary), and in the [Turn summary](turn-summary.md#glossary). A Mission that can be [redone](../../mechanics/missions.md#redoing-a-mission) offers that in the same places, because there the Player finds out that they do not want to leave it at that.
 
-The Player sees exactly the fight that decided the Mission, as a [Tactical recording](../tactical-recordings.md#glossary) on the [Combat simulator V2](combat-simulator-v2.md#glossary). It opens in a tab of its own, so that the [Campaign](../../foundation/core-concepts.md#campaign-and-session) stays as the Player left it. The Missions of the [Prologue](../../mechanics/turn-advancement.md#prologue) were arranged and never fought, so there is nothing of them to watch.
+The Player sees exactly the fight that decided the Mission, on the [Mission screen](combat-simulator-v2.md#mission-screen), and with everything that both sides did. Afterwards the Campaign screen is as they left it. The Missions of the [Prologue](../../mechanics/turn-advancement.md#prologue) were arranged and never fought, so there is nothing of them to watch.
 
 # New levels
 

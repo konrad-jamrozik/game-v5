@@ -7,7 +7,8 @@ terms: [Tactical combat, Tactical combats]
 body: >-
   A Tactical combat decides a Mission. It is fought on the Combat map of the Mission site, where both sides act at the
   same time: they go from cover to cover, shoot, throw Explosives, and strike hand to hand. Each side knows only of the
-  opponents whom it has seen or heard. Your Agents know their trade and decide for themselves what they do.
+  opponents whom it has seen or heard. Your Agents know their trade and decide for themselves what they do, unless you
+  play the Mission and order them otherwise.
 formulas:
   - label: 'Who fights'
     text: 'Your deployed team against every Enemy at the Mission site, each side from its own part of the Combat map'

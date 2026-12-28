@@ -23,10 +23,10 @@ The order of the steps decides who can still act, what still counts, and what is
 | Turn advancement step | What it is about | Why it comes here |
 | --- | --- | --- |
 | Agency income | The [Agency](domain-model.md#agency-and-agents) receives its funding and what its Agents on [Contracting](agents-spec.md#assignments) earn. | First, so that it pays the funding as it stood during the [Turn](../foundation/engine-contract.md#player-actions-and-turns). |
-| Upkeep | The Agency pays for its Agents. | Before any [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) is fought, so that an [Agent](domain-model.md#agency-and-agents) who dies in this Advance turn is still paid for. |
+| Upkeep | The Agency pays for its Agents. | Before the [Missions](domain-model.md#leads-investigations-mission-sites-and-missions) are resolved, so that an [Agent](domain-model.md#agency-and-agents) who dies in this Advance turn is still paid for. |
 | Training | Agents on [Training](agents-spec.md#assignments) get better and tire. | Like all work, before Agent recovery, so that an Agent tires before they rest. |
-| [Investigation progress](domain-model.md#leads-investigations-mission-sites-and-missions) | Each [Investigation](domain-model.md#leads-investigations-mission-sites-and-missions) advances and may complete its [Lead](domain-model.md#leads-investigations-mission-sites-and-missions), which can create a [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) or eliminate a [Faction](domain-model.md#factions). | Before Mission resolution, which then closes whatever has lost its reason to exist, and before Faction activity, so that a Faction it eliminates does nothing more. |
-| Mission resolution | Every [Deployed](agents-spec.md#assignments) Mission is fought and its [Consequences](domain-model.md#leads-investigations-mission-sites-and-missions) apply. Then the Mission sites and Investigations that have lost their reason to exist end. | Before Mission site expiration, so that a team deployed at the last moment still fights, and before Faction activity, for the same reason as Investigation progress. |
+| [Investigation progress](domain-model.md#leads-investigations-mission-sites-and-missions) | Each [Investigation](domain-model.md#leads-investigations-mission-sites-and-missions) advances and may complete its [Lead](domain-model.md#leads-investigations-mission-sites-and-missions), which can create a [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) or eliminate a [Faction](domain-model.md#factions). | Before [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) resolution, which then closes whatever has lost its reason to exist, and before Faction activity, so that a Faction it eliminates does nothing more. |
+| Mission resolution | What came of every [Deployed](agents-spec.md#assignments) Mission applies, with its [Consequences](domain-model.md#leads-investigations-mission-sites-and-missions). Then the Mission sites and Investigations that have lost their reason to exist end. | Before Mission site expiration, so that a team deployed at the last moment still fights, and before Faction activity, for the same reason as Investigation progress. |
 | Mission site expiration | Mission sites that nobody answered come closer to running out, or do. | Before Faction activity, so that the Mission sites which that step creates do not count down yet. |
 | Faction activity | Factions grow more dangerous and carry out operations, each of which creates a Mission site, and so does what the story has [scheduled](missions.md#scheduled-mission-site-creation). | After everything that can eliminate a Faction. |
 | Agent recovery | Agents at rest recover [Health](attributes.md#glossary) and lose [exhaustion](agents-spec.md#condition-of-a-combatant). | After all work and every Mission. |
@@ -35,6 +35,8 @@ The order of the steps decides who can still act, what still counts, and what is
 | Ending check | The [Campaign](../foundation/core-concepts.md#campaign-and-session) is won, is lost, or goes on. | After Panic and money have their final values. |
 | Turn close | The Turn ends, and its number rises by one. A Campaign starts in Turn 1. | Last, whether or not the Campaign has ended. |
 
+The player may take their time to [play a Mission](missions.md#playing-a-mission), but nobody sees the world halfway through an Advance turn. So the Missions are fought before the first step, and Mission resolution applies what came of them. The steps before it touch neither a Deployed Agent nor the Enemies whom they meet, so this makes no difference to a fight.
+
 ## Transit across the steps
 
 An Agent [In transit](domain-model.md#agency-and-agents) is between two [Assignments](domain-model.md#agency-and-agents) and takes part in neither, so every transit costs one Advance turn in which the Agent neither works nor rests. The order of the steps must keep this:
@@ -42,7 +44,7 @@ An Agent [In transit](domain-model.md#agency-and-agents) is between two [Assignm
 - **Departure and arrival:** An Agent sent on their way arrives in the first Advance turn that begins with them In transit, never in the one that sent them. E.g., an Agent assigned to Contracting during Turn 5 arrives in the Advance turn that ends Turn 5 and earns their first income in the one that ends Turn 6.
 - **A destination that ends:** When an Investigation ends while a member is still In transit to it, that member turns back with the rest of the [Current team](domain-model.md#leads-investigations-mission-sites-and-missions), which starts a new transit.
 - **Upkeep counts every [Serving](agents-spec.md#agent-statuses) Agent:** Upkeep is a cost of the Agency, not something an Agent does, so it is paid for an Agent In transit too.
-- **Deployment takes no transit:** Every Mission is fought in the Advance turn that ends the Turn of its deployment, and none waits for a later one.
+- **Deployment takes no transit:** Every Mission is fought at the end of the Turn of its deployment, and none waits for a later one.
 
 ## Same-turn interactions
 

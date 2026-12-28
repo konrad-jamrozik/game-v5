@@ -28,7 +28,7 @@ See also: [Upgrades](#upgrades) · [Money and funding](#money-and-funding)
 
 Source: `content/compendium/compendium_articles/guide_missions.yaml`
 
-A [Mission site](#mission-sites) is a place where Enemies wait, and it expires after a few [turns](#turns). [Deploy](#missions) a team to it, and the [Tactical combat](#tactical-combat) is fought when the turn advances. A won Mission brings its rewards; a lost or ignored one can raise [Panic](#panic). [Tired](#exhaustion) [Agents](#agents) fight worse, so check exhaustion before you deploy, and compare your team's [Combat rating](#combat-rating) with the Enemies'. Agents who survive a Mission get better at everything, win or lose.
+A [Mission site](#mission-sites) is a place where Enemies wait, and it expires after a few [turns](#turns). [Deploy](#missions) a team to it, and advance the turn. You then [lead](#leads) your [Agents](#agents) through the [Tactical combat](#tactical-combat), or auto-resolve the Mission. A won Mission brings its rewards; a lost or ignored one can raise [Panic](#panic). [Tired](#exhaustion) Agents fight worse, so check exhaustion before you deploy, and compare your team's [Combat rating](#combat-rating) with the Enemies'. Agents who survive a Mission get better at everything, win or lose.
 
 See also: [Mission sites](#mission-sites) · [Missions](#missions) · [Tactical combat](#tactical-combat) · [Retreat](#retreat)
 
@@ -518,13 +518,16 @@ See also: [Missions](#missions) · [Faction operations](#faction-operations) · 
 
 Source: `content/compendium/compendium_articles/mechanics_missions.yaml`
 
-A Mission is your team's one attempt at a [Mission site](#mission-sites). You deploy [Agents](#agents) from base, the [Tactical combat](#tactical-combat) is fought when the [turn](#turns) advances, and the Mission is won if no Enemy is left [able to fight](#able-to-fight). Win or lose, the survivors come home [tired](#exhaustion) and better at everything they do.
+A Mission is your team's one attempt at a [Mission site](#mission-sites). You deploy [Agents](#agents) from base, and its [Tactical combat](#tactical-combat) is fought when you advance the [turn](#turns). The Mission is won if no Enemy is left [able to fight](#able-to-fight). Win or lose, the survivors come home [tired](#exhaustion) and better at everything they do.
 
 | Formulas |  |
 | --- | --- |
 | Who can deploy | Agents on [Standby](#assignments) or [Training](#training) who carry any weapon but a Knife, however tired, unless too worn down to fight |
 | Transport cap | 8 Agents deployed at one time, over all Missions, plus [Upgrades](#upgrades) |
 | Team limit | Each Mission site takes only as many Agents as its Combat map has room for |
+| Play it yourself | You [lead](#leads) your Agents, who fight on their own until you order something else; the result stands |
+| Auto-resolve | Your Agents fight on their own, by the same rules, and you see the result at once |
+| Redo | Until you advance the next turn, you can fight an auto-resolved Mission again and lead your Agents; the last result counts, and what you did in the new turn is lost |
 | Won | No Enemy is able to fight; the rewards of the Mission site apply |
 | Lost | The team [retreats](#retreat), or no Agent is able to fight; no reward, and a [Faction operation](#faction-operations) that was not stopped applies its penalty |
 | What survivors learn | +200 [Attribute points](#growth) to each [Attribute](#attributes) |
@@ -715,7 +718,7 @@ See also: [Equipment and Storage](#equipment-and-storage) · [Throwing accuracy]
 
 Source: `content/compendium/compendium_articles/mechanics_combat.yaml`
 
-A Tactical combat decides a [Mission](#missions). It is fought on the Combat map of the [Mission site](#mission-sites), where both sides act at the same time: they go from cover to cover, shoot, throw Explosives, and strike hand to hand. Each side knows only of the opponents whom it has seen or heard. Your [Agents](#agents) know their trade and decide for themselves what they do.
+A Tactical combat decides a [Mission](#missions). It is fought on the Combat map of the [Mission site](#mission-sites), where both sides act at the same time: they go from cover to cover, shoot, throw Explosives, and strike hand to hand. Each side knows only of the opponents whom it has seen or heard. Your [Agents](#agents) know their trade and decide for themselves what they do, unless you play the Mission and order them otherwise.
 
 | Formulas |  |
 | --- | --- |
@@ -826,7 +829,7 @@ See also: [Assignments](#assignments)
 
 Source: `content/compendium/compendium_articles/mechanics_turns.yaml`
 
-The game is played in turns. During a turn you give orders, and each takes effect at once. When you advance the turn, the game works through everything that happens in a fixed order, so that, e.g., this turn's [income](#money-and-funding) arrives before [upkeep](#hiring-and-upkeep) is paid.
+The game is played in turns. During a turn you give orders, and each takes effect at once. When you advance the turn, you first play or [auto-resolve](#missions) your Missions. Then the game works through everything that happens in a fixed order, so that, e.g., this turn's [income](#money-and-funding) arrives before [upkeep](#hiring-and-upkeep) is paid.
 
 | Formulas |  |
 | --- | --- |
@@ -834,7 +837,7 @@ The game is played in turns. During a turn you give orders, and each takes effec
 | 2. Upkeep | Upkeep is paid for every [Agent](#agents) |
 | 3. [Training](#training) | Agents on Training gain [Attribute points](#growth) |
 | 4. [Investigations](#investigations) | Investigations gain progress, and those that reach their target complete |
-| 5. [Missions](#missions) | Every [Tactical combat](#tactical-combat) is fought, and the rewards and penalties of each Mission apply |
+| 5. Missions | Survivors come home, and the rewards and penalties of each Mission apply |
 | 6. [Mission sites](#mission-sites) | Open Mission sites count down, and those out of time expire |
 | 7. [Factions](#factions) | Factions grow more active and carry out [operations](#faction-operations) |
 | 8. Rest | Agents on [Recovery](#recovery) heal, and Agents on [Standby](#assignments) or Recovery lose [exhaustion](#exhaustion) |
