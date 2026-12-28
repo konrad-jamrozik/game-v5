@@ -52,7 +52,7 @@ Before choosing anyone, the Player sees the strongest team that could be sent: f
 
 The Player decides whom to send by comparing the [Combat rating](../../mechanics/combat.md#condition-and-strength-in-a-fight) of the team with that of the [Enemies](../../mechanics/domain-model.md#combatants), so both stand out wherever they are shown. The view states the first as a share of the second, and it states no chance of winning.
 
-A Combat rating counts how well somebody shoots, how hurt and how tired they are, and what they carry, and none of their other [Attributes](../../mechanics/attributes.md#glossary). So it is a first answer, and the [Deploy table](#deploy-table) gives a closer one, by comparing both sides [Attribute](../../mechanics/attributes.md#glossary) by Attribute.
+A Combat rating counts how well somebody [shoots](../../mechanics/tactical-combat.md#play), how hurt and how tired they are, and what they carry, and none of their other [Attributes](../../mechanics/attributes.md#glossary). So it is a first answer, and the [Deploy table](#deploy-table) gives a closer one, by comparing both sides [Attribute](../../mechanics/attributes.md#glossary) by Attribute.
 
 # Deploy table
 
@@ -60,14 +60,14 @@ The Player picks the team where they can also equip it, so choosing a team opens
 
 What a team lacks shows only beside those it will meet. So two rows above the Agents compare the average of the team with that of the [Enemies](../../mechanics/domain-model.md#combatants), [Attribute](../../mechanics/attributes.md#glossary) by Attribute, and mark where the team is clearly better and where it is clearly worse. How much room is left under the [Team limit](../../mechanics/missions.md#glossary) and under the [Transport cap](../../mechanics/domain-model.md#agency-and-agents) stands above them, and the [Combat map](#combat-map-from-above) is one step away.
 
-An [Agent](../../mechanics/domain-model.md#agency-and-agents) who cannot be sent stands in the table too, with the reason, e.g. that they carry only a knife. So the Player can equip them on the spot and then send them.
+An [Agent](../../mechanics/domain-model.md#agency-and-agents) who cannot be sent stands in the table too, with the reason, e.g. that they are too badly wounded, so that the Player does not look for them in vain.
 
 The best [Items](../../mechanics/equipment.md#glossary) of the [Agency](../../mechanics/domain-model.md#agency-and-agents) should go to the Agents it sends, so what can be put on an Agent here reaches beyond [Storage](../../mechanics/equipment.md#glossary):
 
-- **By hand in the Deploy table,** an Item worn by an Agent whom the table does not show counts as available, e.g. by one away on an [Investigation](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). An Item worn by an Agent it does show stays with them, because the Player sees that Agent and equips them by hand.
-- **In the Deploy grid, and by [Best kit](agents-view.md#glossary) in either arrangement,** the team comes first: an Item that any Agent outside the team wears counts as available to the team, so that the Player need not first strip the others.
+- **By hand in the Deploy table,** an Item that an Agent whom the table does not show has on them counts as available, e.g. one of an Agent away on an [Investigation](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). An Item of an Agent it does show stays with them, because the Player sees that Agent and equips them by hand.
+- **In the Deploy grid, and by [Best kit](agents-view.md#glossary) in either arrangement,** the team comes first: an Item that any Agent outside the team has on them counts as available to the team, so that the Player need not first strip the others.
 
-The Agent from whom an Item is taken wears in its place what the team member took off.
+The Agent from whom a Weapon or an Armor is taken wears in its place what the team member took off.
 
 Picking a team weighs how fit and how able each Agent is. So the Deploy grid can order the Agents by their Combat rating, by their [exhaustion](../../mechanics/agents-spec.md#condition-of-a-combatant), or by any one Attribute, and it shows how far apart they are and not only their order. It shows only Agents who can be deployed.
 

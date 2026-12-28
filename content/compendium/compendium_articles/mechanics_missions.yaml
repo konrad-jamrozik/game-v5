@@ -10,7 +10,7 @@ body: >-
   tired and better at everything they do.
 formulas:
   - label: 'Who can deploy'
-    text: 'Agents on Standby or Training who carry any weapon but a {combat_parameters.fallback_weapon}, however tired, unless too worn down to fight'
+    text: 'Agents on Standby or Training, however tired, unless too worn down to fight'
   - label: 'Transport cap'
     text: '{economy.base_transport_cap} Agents deployed at one time, over all Missions, plus Upgrades'
   - label: 'Team limit'

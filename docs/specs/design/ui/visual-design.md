@@ -264,7 +264,7 @@ A [Completion estimate](gui.md#glossary) whose earliest [Advance turn](../founda
 
 A dialog interrupts the screen only for what the Player must see before going on, e.g. what an Advance turn did. It sits centred over a Scrim on a Surface fill with a 2 px Accent top edge, at most 640 px wide, with its title in the Section heading style and its [buttons](#buttons) in one row at the bottom right; the action that dismisses it is primary. Three dialogs differ. The [Turn summary](screens/turn-summary.md#glossary) is wider, for its [Event art](screens/turn-summary.md#glossary), and its control row holds buttons on the left and in the centre as well. The [Missions dialog](screens/campaign-screen.md#missions-dialog) is wider, for the [Combat map](../mechanics/tactical-combat.md#combat-map) that it shows. The [Help dialog](screens/combat-simulator-v2.md#help-dialog) takes almost the whole screen, for its pictures, and closes by its close control. A dialog taller than the window scrolls inside, keeping its title and buttons in view.
 
-The GUI asks the Player to confirm, e.g. a [dismissal](screens/agents-view.md#ordering-agents), a [deletion](screens/main-menu.md), or a [deployment of tired Agents](gui.md#warning-on-deploying-tired-agents), in a dialog of its own, never in a dialog of the browser, so that every confirmation looks like the game. The dialog's title names the action as a question, e.g. "Dismiss 3 Agents?", its body says what the action does, and its buttons are Cancel, a neutral button, and the confirming button, labelled with the action, e.g. Dismiss. The confirming button is destructive when the action cannot be undone, and primary otherwise. Cancel, the Escape key, and a click on the Scrim each close the dialog without the action, as a [Go back](sounds.md#go-back), and the focus starts on Cancel, so that a stray Enter never confirms.
+The GUI asks the Player to confirm, e.g. a [dismissal](screens/agents-view.md#ordering-agents), a [deletion](screens/main-menu.md), or a [deployment that may go badly](gui.md#warning-before-a-deployment), in a dialog of its own, never in a dialog of the browser, so that every confirmation looks like the game. The dialog's title names the action as a question, e.g. "Dismiss 3 Agents?", its body says what the action does, and its buttons are Cancel, a neutral button, and the confirming button, labelled with the action, e.g. Dismiss. The confirming button is destructive when the action cannot be undone, and primary otherwise. Cancel, the Escape key, and a click on the Scrim each close the dialog without the action, as a [Go back](sounds.md#go-back), and the focus starts on Cancel, so that a stray Enter never confirms.
 
 ## Close controls
 
@@ -272,7 +272,7 @@ The Player closes every view opened over a screen the same way and finds its clo
 
 - **Shape:** the close control is a square neutral button, 36 px wide and tall, holding a ✕, never a text button, e.g. one labelled Close.
 - **Place:** it ends the title row of its view, at the right edge of the view's rectangle inset by that view's inner padding, never at the corner of the window when the view is narrower. It sits on the title's line, centred on it, whatever else the row holds, so that the ✕ is at the same place in every Detail view.
-- **Escape:** the Escape key does what the close control of the topmost open view does, except in a Detail view that shows a [Back control](gui.md#glossary), where it [does what the Back control does](screens/campaign-screen.md#view-trail), and except while the [search field of the Compendium View](screens/compendium-view.md#panes) holds text, where it clears that field, and except on the [Combat simulator V2](screens/combat-simulator-v2.md#layout), which it never closes.
+- **Escape:** the Escape key does what the close control of the topmost open view does, except in a Detail view that shows a [Back control](gui.md#glossary), where it [does what the Back control does](screens/campaign-screen.md#view-trail), and except while a list to choose from is open over the view, e.g. that of the Weapons in the [Equip table](screens/agents-view.md#equip-table), where it closes that list, and except while the [search field of the Compendium View](screens/compendium-view.md#panes) holds text, where it clears that field, and except on the [Combat simulator V2](screens/combat-simulator-v2.md#layout), which it never closes.
 
 ## Tables
 
@@ -280,7 +280,7 @@ Tables carry most of the game's data, so they are dense but aligned.
 
 A header row uses the Label style over a Border rule; body rows are separated by Raised dividers. Columns that hold numbers use the Figure style and are right-aligned, their header included. Row actions are [buttons](#buttons) in the last column. Text that encodes a state uses the colour of that state, e.g. Positive for a won Mission, and Text muted for an idle Agent.
 
-A right-click on a table never opens the browser's menu, which offers nothing for the game's data: it does what the table gives it, e.g. equipping the Item last chosen from a [Weapon or Armor cell](screens/agents-view.md#equip-table), and otherwise nothing.
+A right-click on a table never opens the browser's menu, which offers nothing for the game's data: it does what the table gives it, e.g. giving an [Agent](../mechanics/domain-model.md#agency-and-agents) the [Item](../mechanics/equipment.md#glossary) last chosen in the [Equip table](screens/agents-view.md#equip-table), and otherwise nothing.
 
 Every table keeps its header row in view: while its rows scroll, whether the table scrolls on its own or with its view, the header row stays at the top of what is shown, so that the Player always reads which column is which.
 
@@ -306,6 +306,7 @@ A column that shows a game quantity is wide enough for the widest value that qua
 | [Health](../mechanics/attributes.md#glossary) | Three digits, or the Health that somebody has left and all of it where the column shows both, e.g. "123/123". |
 | [Load](../mechanics/tactical-strain.md#the-body) | Two digits and one decimal, followed by the [Carrying capacity](../mechanics/tactical-strain.md#the-body), e.g. "10.5/17". |
 | Armor | Three digits, e.g. "123". |
+| Explosives that an Agent carries | One digit and one letter for each kind, for four kinds, e.g. "1F 1S 1I 1R". |
 | Damage, e.g. that of a Weapon or what a Combatant dealt or took in a fight | Three digits, e.g. "123". |
 | Chance, e.g. a hit chance | Two digits and one decimal before the percent sign, e.g. "99.9%". |
 
@@ -333,7 +334,7 @@ A view may lock a tier above the four, which need not be a column, e.g. the Agen
 
 Only the header of the column of the first tier shows its direction, as ▲ for ascending or ▼ for descending, after its label, in the header's own colour, so that the table names one sort and stays quiet. The first tier is the first column tier, so a locked tier that is no column passes the arrow to the tier under it. The lower tiers still order the rows but show no arrow. A header is never cut short: each column's width holds its header's label together with that arrow.
 
-A table whose rows stand in groups, each under a group row, e.g. the Weapons, Armor, and Ammo of the [Storage View](screens/storage-view.md), lets the Player fold each group, so that a long group does not push the others out of view. Pressing a group row anywhere folds its group, hiding the group's rows, and pressing it again unfolds it. The group row starts with ▾ while its group is unfolded and with ▸ while it is folded, and it keeps what else it shows, e.g. its sums, either way. Every group is unfolded whenever its view opens.
+A table whose rows stand in groups, each under a group row, e.g. the Weapons, Armor, Explosives, and Ammo of the [Storage View](screens/storage-view.md), lets the Player fold each group, so that a long group does not push the others out of view. Pressing a group row anywhere folds its group, hiding the group's rows, and pressing it again unfolds it. The group row starts with ▾ while its group is unfolded and with ▸ while it is folded, and it keeps what else it shows, e.g. its sums, either way. Every group is unfolded whenever its view opens.
 
 ## Agent condition
 
@@ -346,7 +347,7 @@ Wherever a table shows the [exhaustion](../mechanics/agents-spec.md#condition-of
 
 An icon stands for a state, alone wherever words would widen a column and after the words where the room is spare, and the pointer resting on it shows its name.
 
-- **Damage icon, Armor icon, and [Health](../mechanics/attributes.md#glossary) icon:** a sword, a shield, and a heart, drawn as outlines in the colour of the text they mark, standing before a damage outcome, a [current armor](../mechanics/combat.md#skill-damage-and-armor), and the Health somebody has left, e.g. in the Combat log of the [Combat replay](screens/combat-replay.md#glossary), and the sword and the shield also after a weapon damage and an armor, e.g. in the [Equip table](screens/agents-view.md#equip-table).
+- **Damage icon, Armor icon, and [Health](../mechanics/attributes.md#glossary) icon:** a sword, a shield, and a heart, drawn as outlines in the colour of the text they mark, standing before a damage outcome, a [current armor](../mechanics/combat.md#skill-damage-and-armor), and the Health somebody has left, e.g. in the Combat log of the [Combat replay](screens/combat-replay.md#glossary), and the sword and the shield also after a weapon damage and an armor, e.g. in the [Agent details](screens/agents-view.md#agent-details).
 - **Out of [Ammo](../mechanics/combat.md#ammo) icon:** an empty cartridge struck through, in Warning, marking an Agent who attacks with the [Fallback Weapon](../mechanics/combat.md#ammo) because their [Ammo](../mechanics/combat.md#ammo) has run out; its tooltip names the Fallback Weapon and the AmmoType that ran out.
 - **In transit icon:** a flying airplane, "✈", in the colour of the text it follows, marking an Agent [In transit](../mechanics/domain-model.md#agency-and-agents). In an [Assignment](../mechanics/domain-model.md#agency-and-agents) column it follows the [Assignment](../mechanics/domain-model.md#agency-and-agents) without the words "In transit".
 

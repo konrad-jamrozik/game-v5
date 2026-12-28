@@ -2,7 +2,10 @@ id: equipment
 type: EquipmentParameters
 fallback_armor: standard_uniform
 starting_ammo:
-  pistol_ammo: 80 # 10 rounds for each of the 8 Agents of the initial roster
+  pistol_ammo: 400 # 50 rounds, i.e. almost three Magazines, for each of the 8 Agents of the initial roster
+ammo_pack_rounds: 10 # how many rounds the price of an AmmoType buys
+magazines_carried: 6 # the most Magazines of rounds that an Agent takes along to a Mission, the one in their Weapon among them
+explosives_per_agent: 4 # the most Explosives that an Agent carries, of all kinds together
 sale_price_fraction: 0.5
-spoils_ammo_max: 4 # rounds that each Weapon of the spoils of war brings, from 0
-ammo_short_rounds_per_agent: 10
+spoils_ammo_max: 30 # rounds that each Weapon of the spoils of war brings, from 0
+ammo_short_magazines_per_agent: 2

@@ -57,7 +57,7 @@ The NameLists are the agent name lists of [The X-Com Files](https://github.com/S
 
 ## Equipment GDRs
 
-The Agency's gear climbs the same ladder as its opponents: each [Item](../mechanics/equipment.md#glossary) stands on the rung of one officer, whose interrogation, in any Faction, [unlocks](../mechanics/equipment.md#unlocked-items) buying it. Better Armor is only ever bought, since it is never taken as spoils. The two pistols and their [Ammo](../mechanics/combat.md#ammo) are [Unlocked](../mechanics/equipment.md#glossary) from the start, and the Agency issues the combat pistol and the standard uniform to every [Agent](../mechanics/domain-model.md#agency-and-agents) of its initial roster, while an Agent it hires comes with only the knife, their [Fallback Weapon](../mechanics/combat.md#ammo), and the standard uniform, to be armed from [Storage](../mechanics/equipment.md#glossary).
+The Agency's gear climbs the same ladder as its opponents: each [Item](../mechanics/equipment.md#glossary) stands on one rung, and an interrogation of whoever stands there, in any Faction, [unlocks](../mechanics/equipment.md#unlocked-items) buying it. The lowest rung is that of an ordinary member, who tells of the submachine gun, and every other one is that of an officer. Better Armor is only ever bought, since it is never taken as spoils. The two pistols with their [Ammo](../mechanics/combat.md#ammo), the Frag grenade, and the [Stun](../mechanics/tactical-strain.md#the-body) grenade are [Unlocked](../mechanics/equipment.md#glossary) from the start, since even the first Enemies whom the Agency meets throw grenades. The Agency issues the combat pistol and the standard uniform to every [Agent](../mechanics/domain-model.md#agency-and-agents) of its initial roster, while an Agent it hires comes with only the knife, their [Fallback Weapon](../mechanics/combat.md#ammo), and the standard uniform, to be armed from [Storage](../mechanics/equipment.md#glossary).
 
 ## Leads and Progression GDRs
 
@@ -95,7 +95,7 @@ Each [Faction operation level](../mechanics/factions.md#glossary), the existenti
 
 ## Compendium GDRs
 
-Every AgentArchetype, EnemyArchetype, Armor, AmmoType, [Upgrade](../mechanics/domain-model.md#agency-and-agents), FactionArchetype, Lead, and MissionSiteArchetype of the GDRs has a [Subject article](../mechanics/compendium.md#glossary), and so has every Weapon that the Agency can have. Each mechanic the Player meets has one Mechanics article, with the formulas of that mechanic, and so has each of the twelve Attributes.
+Every AgentArchetype, EnemyArchetype, Armor, AmmoType, [Upgrade](../mechanics/domain-model.md#agency-and-agents), FactionArchetype, Lead, and MissionSiteArchetype of the GDRs has a [Subject article](../mechanics/compendium.md#glossary), and so has every Weapon and every [Explosive](../mechanics/tactical-combat.md#blasts) that the Agency can have. Each mechanic the Player meets has one Mechanics article, with the formulas of that mechanic, and so has each of the twelve Attributes.
 
 An article has `visible_when` only where it would otherwise come before its subject: the article of a Faction waits until its profile Lead is completed, and the Contracting article until the Lead that unlocks Contracting is.
 
@@ -141,7 +141,6 @@ Every property of a parameter GDR is either [explained by a Compendium article](
 | `configuration_parameters` | `default_preset` | It names the preset that campaign creation starts from, which the Player sees while creating a Campaign. |
 | `agent_parameters` | `female_name_percent` | It shapes only the [Agent names](../mechanics/agents-spec.md#agent-names), which no rule reads. |
 | `equipment` | `starting_ammo` | It is a mapping, which no Placeholder can show, and the Player sees the rounds it gives in [Storage](../mechanics/equipment.md#glossary) from the first Turn. |
-| `equipment` | `ammo_short_rounds_per_agent` | It says only when the Player is warned of [too few rounds](../mechanics/equipment.md#ammo-short), of which no Mission uses up any. |
 | `agent_parameters` | `exhaustion_incapacitation` | Only a [Combat](../mechanics/combat.md) reads it, which nobody but the [Combat simulator](../ui/screens/combat-simulator.md) has fought. |
 | `agent_parameters` | `exhaustion_per_attack` | As for `exhaustion_incapacitation`. |
 | `agent_parameters` | `exhaustion_per_defense` | As for `exhaustion_incapacitation`. |

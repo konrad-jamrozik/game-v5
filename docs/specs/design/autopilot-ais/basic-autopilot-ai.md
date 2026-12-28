@@ -33,12 +33,12 @@ It decides each [Player action](../foundation/engine-contract.md#player-actions-
 | Strength gap | Whether the Rested rating of the Strike team is below the Strike goal. |
 | Required rating share | The least share of the Combat rating of a [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions)'s Enemies that a team's Combat rating must reach for the Basic Autopilot AI to deploy it there. It starts at the Combat margin and rises by the Loss margin step with each Lost Mission at Mission sites of the same MissionSiteArchetype. |
 | Winning team | A set of Agents whose Combat rating reaches the Required rating share of a Mission site, who are enough for the number of its Enemies, and whom the Transport cap and the Team limit of the Mission site [allow to deploy](../mechanics/missions.md#deploying-agents). |
-| Projected Agent | An Agent on [Standby](../mechanics/agents-spec.md#assignments), [Training](../mechanics/agents-spec.md#assignments), or [Recovery](../mechanics/agents-spec.md#assignments) as they would be after the Recovery lookahead, at the Agency's current rates of [Agent Recovery](../mechanics/agent-recovery.md). Whoever has only the [Fallback Weapon](../mechanics/combat.md#ammo) is none, because they cannot be sent on a Mission. |
+| Projected Agent | An Agent on [Standby](../mechanics/agents-spec.md#assignments), [Training](../mechanics/agents-spec.md#assignments), or [Recovery](../mechanics/agents-spec.md#assignments) as they would be after the Recovery lookahead, at the Agency's current rates of [Agent Recovery](../mechanics/agent-recovery.md). Whoever has only the [Fallback Weapon](../mechanics/combat.md#ammo) is none, because the Basic Autopilot AI sends nobody who has nothing to [shoot](../mechanics/tactical-combat.md#play) with. |
 | Muster | The team that the Basic Autopilot AI [gathers](#deploying-and-mustering) for an [Initiative Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) that [Deployable Agents](../mechanics/missions.md#glossary) alone cannot win yet, from Projected Agents and Contractors. |
 | Contractor | A Serving Agent whose Assignment is [Contracting](../mechanics/agents-spec.md#assignments), In transit to it included. |
 | Researcher | A Serving Agent whose Assignment is an Investigation, In transit to it included. |
 | Free Agent | An Agent who is [Fit to start work](../mechanics/agents-spec.md#assignments), [At assignment](../mechanics/domain-model.md#agency-and-agents) on Standby or Training, and neither of the Strike team nor of the Muster: the Agents the roles may send to work. |
-| Equipping plan | Which Weapon and which Armor each Serving Agent [is to wear](#equipping), with the rounds in [Storage](../mechanics/equipment.md#glossary) as they are. The Buying plan is the same with unlimited rounds of every [Unlocked](../mechanics/equipment.md#glossary) AmmoType. |
+| Equipping plan | Which Weapon and which Armor each Serving Agent [is to wear](#equipping) and which [Explosives](../mechanics/tactical-combat.md#blasts) they are to carry, with the rounds in [Storage](../mechanics/equipment.md#glossary) as they are. The Buying plan is the same with unlimited rounds of every [Unlocked](../mechanics/equipment.md#glossary) AmmoType. |
 | Kit level | How good a Weapon [Item](../mechanics/equipment.md#glossary) is among the Weapon Items, or an Armor Item among the Armor Items, counted so that a Weapon and an Armor that become Unlocked together share a Kit level, e.g. the rifle and the ballistic vest. |
 | Ammo need | Of an AmmoType: the rounds that keep it from being [Ammo short](../mechanics/equipment.md#ammo-short) for the Agents whom a plan gives a Weapon of that AmmoType. |
 | Tuning parameter | One of [the values that the Basic Autopilot AI is built with](#tuning-parameters), e.g. the Combat margin. |
@@ -63,6 +63,8 @@ In each [Turn](../foundation/engine-contract.md#player-actions-and-turns) the Ba
 
 The best gear goes to the Agents deployed to fight first and then to the strongest Agents, and returns to the strongest once the team is back. An Agent carries a Weapon only when the Agency has the rounds that go with it. The strength of a team would not tell that they are missing, because [a Combat rating reads the Weapon, never the Ammo](../mechanics/combat.md#combat-rating).
 
+The Explosives are given out in the same order. Each Agent takes in turn one that stuns and one that harms, so that they can both stop opponents whom they cannot hit and hurt several at once.
+
 ## Deploying and mustering
 
 The Basic Autopilot AI answers the most urgent Mission site first: a [Response Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) before an [Initiative Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), and among the former the one whose loss would cost most. It deploys a Winning team as soon as one can be formed, and nobody otherwise. It takes rested Agents first, and no more than it needs, so that the others stay free for the next Mission site. Each Lost Mission raises the Required rating share, so that a kind of Mission site that the Combat rating underrates is attempted only with ever stronger teams.
@@ -85,7 +87,7 @@ It investigates a Lead that creates a Mission site only when its Strike team cou
 
 The Basic Autopilot AI first keeps its Agents armed and its income growing, then buys strength while the Strength gap is open, then gear for a full team, and then everything else. When it cannot afford the most important purchase yet, it saves for it and buys nothing less important in that Turn, and it always keeps the Savings floor.
 
-- **Arms:** it keeps a reserve of rounds, and a cheap Weapon for every Agent who would otherwise have only the Fallback Weapon and could not be sent on a Mission.
+- **Arms:** it keeps a reserve of rounds, a cheap Weapon for every Agent who would otherwise have only the Fallback Weapon, and Explosives for everyone who could be deployed together.
 - **Hires:** it hires only while enough income is left after the [upkeep](../mechanics/economy-and-upgrades.md#upkeep) of the new Agent. So hires that fill places on Contracting always pay, while hires for the Strike team and for research stop where they would eat the income that buys strength. It raises the [Agent cap](../mechanics/domain-model.md#agency-and-agents) when that alone stops a hire.
 - **Strength:** it buys whatever adds most to the Rested rating of the Strike team for its money: a Weapon, an Armor, or, for a Strike team that fills the [Transport cap](../mechanics/domain-model.md#agency-and-agents) where the Team limit leaves room for more, a higher Transport cap with the Agents to fill it.
 - **Gear for a full team:** it raises the Kit level of everyone who could be deployed together, so that Weapons and Armors improve in step.
@@ -115,6 +117,7 @@ The [Game build](../foundation/core-concepts.md#game-build-and-content) offers t
 | Farming Panic | The Panic, in percent, from which it farms a Won rung even while a new rung is in reach. Raise it, and it farms later. |
 | Ammo reserve | How many rounds of each AmmoType it keeps bought, as a multiple of the Ammo need. |
 | Sidearm price | The most that a Weapon bought for an Agent with the Fallback Weapon may cost, in [money](../mechanics/domain-model.md#campaign-standing). |
+| Explosives each | How many Explosives an Agent is to carry. Raise it, and more money goes into Explosives before the Basic Autopilot AI hires anybody. |
 | Spare Items | How many Items of each Weapon and Armor that no Agent is to wear are kept rather than sold. |
 | Rest share | The share of the Serving Agents, in percent, expected to be resting or on Recovery. Raise it, and the Basic Autopilot AI hires more Agents for the same work. |
 | Least net income | The least income in money each Turn, after upkeep, that a hire may leave. Raise it, and the Agency grows more slowly and has more to spend on strength. |

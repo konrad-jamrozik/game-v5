@@ -63,7 +63,7 @@ type: TutorialBubble
 anchor: agents_view.equip
 title: Equip
 text: >-
-  Give Agents Weapons and Armor from Storage. A newly hired Agent has only a knife, with which nobody is deployed.
+  Give Agents Weapons, Armor, and Explosives from Storage. A newly hired Agent has only a knife.
 article: mechanics_equipment
 ---
 id: agents_view_exhaustion_column_bubble

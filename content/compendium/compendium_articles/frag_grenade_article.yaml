@@ -1,0 +1,9 @@
+id: frag_grenade_article
+type: CompendiumArticle
+category: subject
+subject: frag_grenade
+terms: [Frag grenade, Frag grenades]
+body: >-
+  A thrown grenade that bursts a moment after it lands. It harms everybody near it, friends included, reaches those who
+  kneel behind a low wall, and breaks what they kneel behind.
+see_also: [mechanics_equipment, attribute_throwing_accuracy]

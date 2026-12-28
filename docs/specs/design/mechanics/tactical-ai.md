@@ -32,7 +32,7 @@ Who decides for a [Combatant](domain-model.md#combatants), and what steers the d
 | Fall back | The Stance that sends a Combatant toward the [Starting area](tactical-combat.md#combat-map) of their side, or back to a Tile that it names. | Withdraw; retreat, naming a Stance |
 | Task | What a Combatant does right now to carry out their Stance: Advancing, Overwatching, Flanking, Holding, or Falling back. | Role, naming a Task; activity, naming a Task |
 | Advancing | The Task of a Combatant with the Stance Advance who goes toward the other side and is not Flanking. | Moving, naming a Task |
-| Overwatching | The Task of a Combatant with the Stance Advance who stays on their Tile, ready to shoot at whoever comes into view. | Covering, naming a Task; supporting |
+| Overwatching | The Task of a Combatant with the Stance Advance who stays on their Tile, ready to [shoot](tactical-combat.md#play) at whoever comes into view. | Covering, naming a Task; supporting |
 | Flanking | The Task of a Combatant who goes round the side of an opponent. | Outflanking; enveloping, naming a Task |
 | Holding | The Task of a Combatant who stays near one Tile by their Stance, or who has done all that their [Time left](tactical-combat.md#play) in a [Phase](combat.md#combat-rounds-and-results) allows. | Defending; staying |
 | Falling back | The Task of a Combatant who goes back, toward the Starting area of their side or to a Tile that their Stance names. | Withdrawing; retreating, naming a Task |
@@ -218,6 +218,8 @@ For one Combatant the Tactical AI weighs every Tile that they reach soon, in a P
 - **What their Job asks of them:** how much nearer they come to where they are to go. One who has a good place from which to pin or to hold stays about there.
 - **What the others of their side do:** Spacing, since those who stand together are shot at together and all see the same. Nobody steps into the line of a shot that another is about to make.
 - **What they keep:** a fuller [Magazine](tactical-combat.md#shots), or in a Phase enough Time left for a Reaction shot. So a Combatant reloads while they are not needed, best of all while they are Ducking or out of sight.
+
+Whoever has nothing to shoot with, because their Weapon is a knife or their rounds have run out, can harm an opponent only from right beside them. So they weigh the Tiles beside an opponent as well, and the way there with all that it costs them, and they go when it is worth it, e.g. along a way that nobody watches or while the opponent is Ducking. The opponents reckon with them as with anybody else who has that Weapon, since nobody can tell that another has no rounds left.
 
 Nobody knows who waits where nobody has looked yet, so such ground counts as danger too, and most of all right beside a Doorway. Where much of it comes into view on the way, e.g. as a Combatant opens a Door, they stop, look about, and only then weigh how to go on. What one Combatant has looked at in a Phase, the whole side keeps in mind until the Phase ends.
 

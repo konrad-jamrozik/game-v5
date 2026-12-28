@@ -1,12 +1,17 @@
 id: pistol_ammo
 type: AmmoType
 name: Pistol ammo
-price: 1
+price: 1 # of a pack of ammo_pack_rounds rounds, as every price of an AmmoType
 ---
 id: rifle_ammo
 type: AmmoType
 name: Rifle ammo
 price: 3
+---
+id: shotgun_shells
+type: AmmoType
+name: Shotgun shells
+price: 5
 ---
 id: machine_gun_ammo
 type: AmmoType

@@ -4,27 +4,37 @@ category: mechanics
 title: Equipment and Storage
 listed_under: AgentArchetype
 section: Agent mechanics
-terms: [Storage, equipment, ammo, rounds, spoils of war]
+terms: [Storage, equipment, ammo, rounds, Explosive, Explosives, spoils of war]
 body: >-
-  The Agency keeps its weapons, armor, and rounds in Storage. Each Agent wears one weapon and one armor from it, and you
-  can swap them at any time. Better armor weighs more, and so do the bigger weapons, so give them to those who are strong
-  enough. A won Mission brings back the weapons of the Enemies and a few of their rounds; a lost one can cost your Agents
-  their gear.
+  The Agency keeps its weapons, armor, Explosives, and rounds in Storage. Each Agent has one weapon and one armor from it
+  and a few Explosives, and you can swap them at any time. Better armor weighs more, and so do the bigger weapons, so give
+  them to those who are strong enough. A won Mission brings back what the Enemies fought with; a lost one can cost your
+  Agents their gear.
 formulas:
   - label: 'Selling'
     text: 'Brings {equipment.sale_price_fraction} of the price, rounded down for the whole sale'
   - label: 'Buying'
-    text: 'At the full price, once an interrogation has shown where to get it'
+    text: 'At the full price, for much of it only once an interrogation has shown where to get it'
+  - label: 'Price of rounds'
+    text: 'Always for {equipment.ammo_pack_rounds} of them; the cost of a purchase is rounded up'
   - label: 'No gear'
-    text: 'An Agent with no other weapon has their {combat_parameters.fallback_weapon}, with which nobody is deployed, and one with no other armor wears their {equipment.fallback_armor}'
+    text: 'An Agent with no other weapon has their {combat_parameters.fallback_weapon}, and one with no other armor wears their {equipment.fallback_armor}'
+  - label: 'Explosives of an Agent'
+    text: '{equipment.explosives_per_agent} at most, of all kinds together'
   - label: 'What an Agent carries with ease'
     text: '{tactical_strain_parameters.carrying_capacity} kg for each Attribute level of Strength; whoever carries more goes slower'
   - label: 'Weight of armor'
     text: '{tactical_strain_parameters.armor_weight} kg for each point of armor'
-  - label: 'Rounds'
-    text: 'No Mission uses any up yet'
+  - label: 'Rounds on a Mission'
+    text: 'Each Agent takes {equipment.magazines_carried} full magazines along, or an even share when Storage holds too few; what they shoot is used up'
+  - label: 'Out of rounds'
+    text: 'Whoever has shot their last round can only strike hand to hand and use their Explosives'
+  - label: 'Explosives used up'
+    text: 'The survivors take the same again from Storage, as far as it has them'
+  - label: 'Too few rounds'
+    text: 'Storage warns you once it holds fewer than {equipment.ammo_short_magazines_per_agent} magazines for each Agent who needs them'
   - label: 'Spoils of war'
-    text: 'Every weapon of the Enemies of a won Mission, each with 0 to {equipment.spoils_ammo_max} rounds'
+    text: 'Every weapon of the Enemies of a won Mission, each with 0 to {equipment.spoils_ammo_max} rounds, and the Explosives they had left'
   - label: 'Retreat'
     text: 'The gear of the Agents killed is lost'
   - label: 'Wiped'

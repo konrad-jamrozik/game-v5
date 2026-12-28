@@ -69,7 +69,7 @@ A [Combatant](#combatant) able to fight is alive and not [Incapacitated](#incapa
 | Able to fight | [Health](#health) above 0, and none of the three conditions below |
 | Too [wounded](#recovery) | No more than 0.1 × their Health left |
 | Too worn down | [Exhaustion](#exhaustion) of 100 or more |
-| Unconscious | Stunned, by a blow or by an Explosive, as much as the Health they have left; they may come to again |
+| Unconscious | Stunned, by a blow or by an [Explosive](#equipment-and-storage), as much as the Health they have left; they may come to again |
 | Checked | At every moment of the Tactical combat |
 | In the [Combat rating](#combat-rating) | Only Combatants able to fight add to the Combat rating of their side |
 
@@ -120,7 +120,7 @@ Twelve Attributes say what an [Agent](#agents) or an Enemy is good at. Each has 
 | [Speed](#speed) | How fast they go |
 | [Endurance](#endurance) | How long they can sprint, and how soon they have their breath back |
 | [Shooting accuracy](#shooting-accuracy) | How near to where they aim their shots go |
-| [Throwing accuracy](#throwing-accuracy) | How near to where they throw an Explosive it comes down |
+| [Throwing accuracy](#throwing-accuracy) | How near to where they throw an [Explosive](#equipment-and-storage) it comes down |
 | [Melee skill](#melee-skill) | How well they strike hand to hand, and how well they ward off such a strike |
 | [Stealth](#stealth) | How near they come unnoticed, and how little is heard of them |
 | [Perception](#perception) | How far they see, and how soon they notice or hear an opponent |
@@ -189,7 +189,7 @@ A Combatant is anyone who takes part in a [Tactical combat](#tactical-combat): e
 
 | Formulas |  |
 | --- | --- |
-| What they fight with | Their twelve [Attributes](#attributes), their weapon, the [armor](#damage) they wear, and the Explosives they carry |
+| What they fight with | Their twelve [Attributes](#attributes), their weapon, the [armor](#damage) they wear, and the [Explosives](#equipment-and-storage) they carry |
 | Wounds | A Combatant who has lost [Health](#health) shoots, throws, and strikes worse |
 | Armor | Starts each Tactical combat whole and absorbs the damage of hits before their Health does |
 | Leaving the Tactical combat | Killed when their Health reaches 0, or [Incapacitated](#incapacitated-agent) while still alive |
@@ -239,8 +239,9 @@ A shot that hits deals damage to whoever it hits. How much depends on the weapon
 | Formulas |  |
 | --- | --- |
 | Damage of a hit | A whole number from weapon damage × (1 − 0.5), rounded up, to weapon damage × (1 + 0.5), rounded down; each is equally likely |
-| Damage of a blow, hand to hand | The same of 10, whatever the weapon; a blow also stuns |
+| Damage of a blow, hand to hand | The same of 20 with a Knife, and of 10 with any other weapon; a blow also stuns |
 | Armor | That of the armor a [Combatant](#combatant) wears |
+| An [Explosive](#equipment-and-storage) | Harms everybody near where it bursts, friends included; the farther off somebody is, the less |
 | Armor in a hit | The damage first lowers armor, down to zero; only the rest removes Health |
 | Lost armor | Costs no Health, and is whole again at the start of the next [Tactical combat](#tactical-combat) |
 | A miss | No damage, but it keeps heads down where it passes close |
@@ -281,17 +282,22 @@ See also: [Exhaustion](#exhaustion) · [Speed](#speed)
 
 Source: `content/compendium/compendium_articles/mechanics_equipment.yaml`
 
-The Agency keeps its weapons, [armor](#damage), and rounds in Storage. Each [Agent](#agents) wears one weapon and one armor from it, and you can swap them at any time. Better armor weighs more, and so do the bigger weapons, so give them to those who are strong enough. A won [Mission](#missions) brings back the weapons of the Enemies and a few of their rounds; a lost one can cost your Agents their gear.
+The Agency keeps its weapons, [armor](#damage), Explosives, and rounds in Storage. Each [Agent](#agents) has one weapon and one armor from it and a few Explosives, and you can swap them at any time. Better armor weighs more, and so do the bigger weapons, so give them to those who are strong enough. A won [Mission](#missions) brings back what the Enemies fought with; a lost one can cost your Agents their gear.
 
 | Formulas |  |
 | --- | --- |
 | Selling | Brings 0.5 of the price, rounded down for the whole sale |
-| Buying | At the full price, once an interrogation has shown where to get it |
-| No gear | An Agent with no other weapon has their Knife, with which nobody is deployed, and one with no other armor wears their Standard uniform |
+| Buying | At the full price, for much of it only once an interrogation has shown where to get it |
+| Price of rounds | Always for 10 of them; the cost of a purchase is rounded up |
+| No gear | An Agent with no other weapon has their Knife, and one with no other armor wears their Standard uniform |
+| Explosives of an Agent | 4 at most, of all kinds together |
 | What an Agent carries with ease | 5 kg for each [Attribute level](#attributes) of [Strength](#strength); whoever carries more goes slower |
 | Weight of armor | 0.3 kg for each point of armor |
-| Rounds | No Mission uses any up yet |
-| Spoils of war | Every weapon of the Enemies of a won Mission, each with 0 to 4 rounds |
+| Rounds on a Mission | Each Agent takes 6 full magazines along, or an even share when Storage holds too few; what they shoot is used up |
+| Out of rounds | Whoever has shot their last round can only strike hand to hand and use their Explosives |
+| Explosives used up | The survivors take the same again from Storage, as far as it has them |
+| Too few rounds | Storage warns you once it holds fewer than 2 magazines for each Agent who needs them |
+| Spoils of war | Every weapon of the Enemies of a won Mission, each with 0 to 30 rounds, and the Explosives they had left |
 | [Retreat](#retreat) | The gear of the Agents killed is lost |
 | [Wiped](#combat-outcome) | The gear of the whole team is lost |
 
@@ -435,12 +441,12 @@ Source: `content/compendium/compendium_articles/mechanics_incapacitated_agent.ya
 
 An Incapacitated Agent is alive but cannot fight on in a [Tactical combat](#tactical-combat). They take no further part in it, nobody attacks them any more, and they come home with the others, also after a [retreat](#retreat). An [Agent](#agents) who would be incapacitated the moment a Tactical combat starts cannot be [deployed](#missions).
 
-| Formulas                 |                                                              |
-| ------------------------ | ------------------------------------------------------------ |
-| Too [wounded](#recovery) | No more than 0.1 × their [Health](#health) left              |
-| Too worn down            | [Exhaustion](#exhaustion) of 100 or more                     |
-| Unconscious              | Stunned by a blow or by an Explosive; they may come to again |
-| Alive                    | An Agent who has no Health left is killed, not incapacitated |
+| Formulas                 |                                                                                        |
+| ------------------------ | -------------------------------------------------------------------------------------- |
+| Too [wounded](#recovery) | No more than 0.1 × their [Health](#health) left                                        |
+| Too worn down            | [Exhaustion](#exhaustion) of 100 or more                                               |
+| Unconscious              | Stunned by a blow or by an [Explosive](#equipment-and-storage); they may come to again |
+| Alive                    | An Agent who has no Health left is killed, not incapacitated                           |
 
 See also: [Tactical combat](#tactical-combat) · [Deployable Agent](#deployable-agent) · [Exhaustion](#exhaustion)
 
@@ -491,7 +497,7 @@ How well somebody strikes hand to hand, and how well they ward off such a strike
 | Formulas |  |
 | --- | --- |
 | Strike chance | A² ÷ (A² + D²), where A is 1.2 to the power of their Melee skill, and D is 1.2 to the power of that of their target |
-| A blow that hits | Deals the [damage](#damage) of 10 whatever their weapon, and brings 42 points of Stun |
+| A blow that hits | Deals the [damage](#damage) of 20 with a Knife and of 10 with any other weapon, and brings 42 points of Stun |
 | Wounds | Count like missing [Attribute levels](#attributes): 4 for all of their [Health](#health), and a part of that for a part of it |
 
 See also: [Damage](#damage) · [Able to fight](#able-to-fight)
@@ -522,7 +528,7 @@ A Mission is your team's one attempt at a [Mission site](#mission-sites). You de
 
 | Formulas |  |
 | --- | --- |
-| Who can deploy | Agents on [Standby](#assignments) or [Training](#training) who carry any weapon but a Knife, however tired, unless too worn down to fight |
+| Who can deploy | Agents on [Standby](#assignments) or [Training](#training), however tired, unless too worn down to fight |
 | Transport cap | 8 Agents deployed at one time, over all Missions, plus [Upgrades](#upgrades) |
 | Team limit | Each Mission site takes only as many Agents as its Combat map has room for |
 | Play it yourself | You [lead](#leads) your Agents, who fight on their own until you order something else; the result stands |
@@ -718,7 +724,7 @@ See also: [Equipment and Storage](#equipment-and-storage) · [Throwing accuracy]
 
 Source: `content/compendium/compendium_articles/mechanics_combat.yaml`
 
-A Tactical combat decides a [Mission](#missions). It is fought on the Combat map of the [Mission site](#mission-sites), where both sides act at the same time: they go from cover to cover, shoot, throw Explosives, and strike hand to hand. Each side knows only of the opponents whom it has seen or heard. Your [Agents](#agents) know their trade and decide for themselves what they do, unless you play the Mission and order them otherwise.
+A Tactical combat decides a [Mission](#missions). It is fought on the Combat map of the [Mission site](#mission-sites), where both sides act at the same time: they go from cover to cover, shoot, throw [Explosives](#equipment-and-storage), and strike hand to hand. Each side knows only of the opponents whom it has seen or heard. Your [Agents](#agents) know their trade and decide for themselves what they do, unless you play the Mission and order them otherwise.
 
 | Formulas |  |
 | --- | --- |
@@ -768,7 +774,7 @@ See also: [Combat rating](#combat-rating) · [Attributes](#attributes)
 
 Source: `content/compendium/compendium_articles/attribute_throwing_accuracy.yaml`
 
-How near to where somebody throws an Explosive it comes down. The farther the throw, the farther off it may land.
+How near to where somebody throws an [Explosive](#equipment-and-storage) it comes down. The farther the throw, the farther off it may land.
 
 | Formulas |  |
 | --- | --- |
@@ -958,7 +964,7 @@ See also: [Equipment and Storage](#equipment-and-storage)
 
 Source: `content/compendium/compendium_articles/pistol_ammo_article.yaml`
 
-[Rounds](#equipment-and-storage) for the [basic pistol](#basic-pistol) and the [combat pistol](#combat-pistol).
+[Rounds](#equipment-and-storage) for the [basic pistol](#basic-pistol), the [combat pistol](#combat-pistol), and the [submachine gun](#submachine-gun).
 
 | `pistol_ammo` | AmmoType      |
 | ------------- | ------------- |
@@ -971,12 +977,25 @@ See also: [Equipment and Storage](#equipment-and-storage)
 
 Source: `content/compendium/compendium_articles/rifle_ammo_article.yaml`
 
-[Rounds](#equipment-and-storage) for the [rifle](#rifle) and the [augmented rifle](#augmented-rifle).
+[Rounds](#equipment-and-storage) for the [rifle](#rifle), the [augmented rifle](#augmented-rifle), and the [sniper rifle](#sniper-rifle).
 
 | `rifle_ammo` | AmmoType     |
 | ------------ | ------------ |
 | `name`       | `Rifle ammo` |
 | `price`      | `3`          |
+
+See also: [Equipment and Storage](#equipment-and-storage)
+
+### Shotgun shells
+
+Source: `content/compendium/compendium_articles/shotgun_shells_article.yaml`
+
+Shells full of pellets for the [shotgun](#shotgun).
+
+| `shotgun_shells` | AmmoType         |
+| ---------------- | ---------------- |
+| `name`           | `Shotgun shells` |
+| `price`          | `5`              |
 
 See also: [Equipment and Storage](#equipment-and-storage)
 
@@ -1261,6 +1280,132 @@ A seasoned fighter, and clearly better than an [Agent](#agents) whom you have ju
 | `explosives`   | `{"frag_grenade":1}` |
 | `base_skill`   | `120`                |
 | `base_health`  | `30`                 |
+
+## Subject articles: Explosive
+
+### C4 charge
+
+Source: `content/compendium/compendium_articles/c4_charge_article.yaml`
+
+A heavy pack of [explosive](#equipment-and-storage) that flies less far than a grenade and lies a while before it bursts. It brings down the walls of a small building and harms everybody in it.
+
+| `c4_charge` | Explosive |
+| --- | --- |
+| `name` | `C4 charge` |
+| `delivery` | `thrown` |
+| `range` | `12` |
+| `release_time` | `80` |
+| `flight_time` | `10` |
+| `fuse` | `100` |
+| `breach_radius` | `3.1` |
+| `blast_radius` | `5.5` |
+| `damage` | `120` |
+| `stun` | `50` |
+| `weight` | `4` |
+| `blast` | `charge` |
+| `price` | `60` |
+| `unlocked_by` | `["interrogate_red_dawn_lieutenant","interrogate_exalt_lieutenant","interrogate_black_lotus_lieutenant"]` |
+
+See also: [Equipment and Storage](#equipment-and-storage) · [Throwing accuracy](#throwing-accuracy)
+
+### Frag grenade
+
+Source: `content/compendium/compendium_articles/frag_grenade_article.yaml`
+
+A thrown grenade that bursts a moment after it lands. It harms everybody near it, friends included, reaches those who kneel behind a low wall, and breaks what they kneel behind.
+
+| `frag_grenade`  | Explosive      |
+| --------------- | -------------- |
+| `name`          | `Frag grenade` |
+| `delivery`      | `thrown`       |
+| `range`         | `15`           |
+| `release_time`  | `50`           |
+| `flight_time`   | `8`            |
+| `fuse`          | `60`           |
+| `breach_radius` | `1.15`         |
+| `blast_radius`  | `3.5`          |
+| `damage`        | `40`           |
+| `stun`          | `17`           |
+| `weight`        | `0.4`          |
+| `blast`         | `frag`         |
+| `price`         | `10`           |
+
+See also: [Equipment and Storage](#equipment-and-storage) · [Throwing accuracy](#throwing-accuracy)
+
+### Incendiary grenade
+
+Source: `content/compendium/compendium_articles/incendiary_grenade_article.yaml`
+
+A thrown grenade that bursts as it lands and sets the ground on fire. The flames burn for a while and harm whoever stands in them, so it drives people out of a corner and closes a way.
+
+| `incendiary_grenade` | Explosive |
+| --- | --- |
+| `name` | `Incendiary grenade` |
+| `delivery` | `thrown` |
+| `range` | `15` |
+| `release_time` | `50` |
+| `flight_time` | `8` |
+| `fuse` | `0` |
+| `breach_radius` | `0.75` |
+| `blast_radius` | `1.5` |
+| `damage` | `12` |
+| `burn_radius` | `2.4` |
+| `burn_time` | `700` |
+| `weight` | `0.6` |
+| `blast` | `incendiary` |
+| `price` | `20` |
+| `unlocked_by` | `["interrogate_red_dawn_handler","interrogate_exalt_handler","interrogate_black_lotus_handler"]` |
+
+See also: [Equipment and Storage](#equipment-and-storage) · [Throwing accuracy](#throwing-accuracy)
+
+### Rocket
+
+Source: `content/compendium/compendium_articles/rocket_article.yaml`
+
+Launched from the shoulder, it flies fast and straight, far beyond the reach of any throw, and bursts on the first thing in its way. It opens a wall wide enough to walk through, and with its launcher it is heavy to carry.
+
+| `rocket` | Explosive |
+| --- | --- |
+| `name` | `Rocket` |
+| `delivery` | `launched` |
+| `range` | `40` |
+| `release_time` | `80` |
+| `flight_time` | `2` |
+| `fuse` | `0` |
+| `breach_radius` | `1.9` |
+| `blast_radius` | `3.5` |
+| `damage` | `60` |
+| `stun` | `25` |
+| `weight` | `6` |
+| `blast` | `rocket` |
+| `price` | `120` |
+| `unlocked_by` | `["interrogate_red_dawn_commander","interrogate_exalt_commander","interrogate_black_lotus_commander"]` |
+
+See also: [Equipment and Storage](#equipment-and-storage)
+
+### Stun grenade
+
+Source: `content/compendium/compendium_articles/stun_grenade_article.yaml`
+
+A blinding and deafening grenade that wounds nobody. Whoever is close to it, friend or not, falls unconscious for a while, and the more [Health](#health) somebody has left, the less it does to them.
+
+| `stun_grenade`  | Explosive      |
+| --------------- | -------------- |
+| `name`          | `Stun grenade` |
+| `delivery`      | `thrown`       |
+| `range`         | `15`           |
+| `release_time`  | `50`           |
+| `flight_time`   | `8`            |
+| `fuse`          | `15`           |
+| `breach_radius` | `0`            |
+| `blast_radius`  | `4.5`          |
+| `damage`        | `0`            |
+| `stun`          | `75`           |
+| `weight`        | `0.3`          |
+| `blast`         | `flash`        |
+| `price`         | `8`            |
+
+See also: [Equipment and Storage](#equipment-and-storage) · [Throwing accuracy](#throwing-accuracy)
 
 ## Subject articles: FactionArchetype
 
@@ -2453,7 +2598,7 @@ A full-size handgun built for a fight, with a larger magazine than a [basic pist
 
 Source: `content/compendium/compendium_articles/knife_article.yaml`
 
-Every [Agent](#agents) carries one, and nobody can take it away. It is no match for a gun, though: whoever has nothing else stays at home until you give them a better weapon.
+Every [Agent](#agents) carries one, and nobody can take it away. It is no match for a gun, though: whoever has nothing else must first reach an Enemy before they can harm them, so give your Agents a better weapon before you [deploy](#missions) them.
 
 | `knife`              | Weapon  |
 | -------------------- | ------- |
@@ -2461,7 +2606,7 @@ Every [Agent](#agents) carries one, and nobody can take it away. It is no match 
 | `base_weapon_damage` | `5`     |
 | `shot`               | `blade` |
 
-See also: [Equipment and Storage](#equipment-and-storage)
+See also: [Equipment and Storage](#equipment-and-storage) · [Melee skill](#melee-skill)
 
 ### Laser pistol
 
@@ -2522,3 +2667,48 @@ A reliable long gun for trained fighters.
 | `price` | `30` |
 | `ammo_type` | `rifle_ammo` |
 | `unlocked_by` | `["interrogate_red_dawn_lieutenant","interrogate_exalt_lieutenant","interrogate_black_lotus_lieutenant"]` |
+
+### Shotgun
+
+Source: `content/compendium/compendium_articles/shotgun_article.yaml`
+
+Every shell scatters eight pellets, and each of them can hit. Up close few weapons do more harm; from far away only a pellet or two finds its target.
+
+| `shotgun` | Weapon |
+| --- | --- |
+| `name` | `Shotgun` |
+| `base_weapon_damage` | `18` |
+| `shot` | `shotgun` |
+| `price` | `25` |
+| `ammo_type` | `shotgun_shells` |
+| `unlocked_by` | `["interrogate_red_dawn_handler","interrogate_exalt_handler","interrogate_black_lotus_handler"]` |
+
+### Sniper rifle
+
+Source: `content/compendium/compendium_articles/sniper_rifle_article.yaml`
+
+A long, heavy [rifle](#rifle) for one aimed shot from far away. It takes its time between two shots and holds only a few [rounds](#equipment-and-storage), so whoever carries it wants others in front of them.
+
+| `sniper_rifle` | Weapon |
+| --- | --- |
+| `name` | `Sniper rifle` |
+| `base_weapon_damage` | `26` |
+| `shot` | `sighted_rifle` |
+| `price` | `120` |
+| `ammo_type` | `rifle_ammo` |
+| `unlocked_by` | `["interrogate_red_dawn_lieutenant","interrogate_exalt_lieutenant","interrogate_black_lotus_lieutenant"]` |
+
+### Submachine gun
+
+Source: `content/compendium/compendium_articles/submachine_gun_article.yaml`
+
+A light automatic weapon that fires the [rounds](#equipment-and-storage) of a pistol. It is at its best inside a building; from far away most of its shots go wide, and it empties its magazine quickly.
+
+| `submachine_gun`     | Weapon                                                                                        |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| `name`               | `Submachine gun`                                                                              |
+| `base_weapon_damage` | `9`                                                                                           |
+| `shot`               | `submachine_gun`                                                                              |
+| `price`              | `20`                                                                                          |
+| `ammo_type`          | `pistol_ammo`                                                                                 |
+| `unlocked_by`        | `["interrogate_red_dawn_member","interrogate_exalt_member","interrogate_black_lotus_member"]` |

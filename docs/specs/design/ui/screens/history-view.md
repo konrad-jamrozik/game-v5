@@ -24,7 +24,7 @@ What came of a [Turn](../../foundation/engine-contract.md#player-actions-and-tur
 
 # Player actions list
 
-The [Player actions](../../foundation/engine-contract.md#player-actions-and-turns) of a Turn are one step away, in the order the Player made them. Equal ones made in a row are told as one, e.g. four hires as "Hired 4 Agents", and the [Agents](../../mechanics/domain-model.md#agency-and-agents) concerned are counted rather than named. A cheat is marked as one.
+The [Player actions](../../foundation/engine-contract.md#player-actions-and-turns) of a Turn are one step away, in the order the Player made them. Equal ones made in a row are told as one, e.g. four hires as "Hired 4 Agents", and the [Agents](../../mechanics/domain-model.md#agency-and-agents) concerned are counted rather than named. Player actions in a row that only change one count, e.g. how many Frag grenades an Agent carries, are told as one too, by the count they end at. A cheat is marked as one.
 
 # Screenshot
 

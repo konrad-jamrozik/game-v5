@@ -4,6 +4,6 @@ category: subject
 subject: knife
 terms: [Knife, Knives]
 body: >-
-  Every Agent carries one, and nobody can take it away. It is no match for a gun, though: whoever has nothing else stays
-  at home until you give them a better weapon.
-see_also: [mechanics_equipment]
+  Every Agent carries one, and nobody can take it away. It is no match for a gun, though: whoever has nothing else must
+  first reach an Enemy before they can harm them, so give your Agents a better weapon before you deploy them.
+see_also: [mechanics_equipment, attribute_melee_skill]

@@ -25,7 +25,7 @@ Two principles shape every article. An article never states a value of the game 
 | Placeholder | A marker in the text of a Compendium article that names a GDR property and is replaced by the value of that property. |
 | Article term | A word or phrase that names a Compendium article, so that its first mention in another article links to that article. |
 | Article link | A link from a mention of an Article term, or from a See also entry, to the Compendium article it names. |
-| Met subject | An EnemyArchetype, Weapon, Armor, or AmmoType that the Player [has faced or can foresee facing](#met-subjects) in a [World state](../foundation/engine-contract.md#player-actions-and-turns). |
+| Met subject | An EnemyArchetype, Weapon, Armor, [Explosive](tactical-combat.md#blasts), or AmmoType that the Player [has faced or can foresee facing](#met-subjects) in a [World state](../foundation/engine-contract.md#player-actions-and-turns). |
 | Revealed Compendium | Every Compendium article of the [Game build](../foundation/core-concepts.md#game-build-and-content), each shown [as though every article were Player-visible](#revealed-compendium). |
 
 # Compendium article GDRs
@@ -104,28 +104,30 @@ The value is always that of the game data and never that of the [Campaign](../fo
 
 A Placeholder may show only what the Player may know wherever the article is shown. So a Placeholder of any form may name the properties of a Type whose Forms cell is Any, while those of the other Types may be named only by `{subject.…}` in a Subject article whose subject is the GDR.
 
-| Type                        | Properties a Placeholder may name                  | Forms              |
-| --------------------------- | -------------------------------------------------- | ------------------ |
-| AgentArchetype              | Every property                                     | Any                |
-| AgentParameters             | Every property                                     | Any                |
-| RecoveryParameters          | Every property                                     | Any                |
-| EnemyArchetype              | Every property                                     | Any                |
-| Weapon                      | `name`, `base_weapon_damage`, `price`, `ammo_type` | Any                |
-| Armor                       | `name`, `base_armor`, `price`                      | Any                |
-| AmmoType                    | Every property                                     | Any                |
-| EquipmentParameters         | Every property                                     | Any                |
-| CombatParameters            | Every property                                     | Any                |
-| AttributeParameters         | Every property                                     | Any                |
-| TacticalCombatParameters    | Every property                                     | Any                |
-| TacticalDetectionParameters | Every property                                     | Any                |
-| TacticalStrainParameters    | Every property                                     | Any                |
-| EconomyParameters           | Every property                                     | Any                |
-| Upgrade                     | Every property                                     | Any                |
-| InvestigationParameters     | Every property                                     | Any                |
-| EndingParameters            | Every property                                     | Any                |
-| FactionArchetype            | `name`                                             | `{subject.…}` only |
-| Lead                        | `name`, `description`                              | `{subject.…}` only |
-| MissionSiteArchetype        | `name`, `expires_in_turns`                         | `{subject.…}` only |
+| Type | Properties a Placeholder may name | Forms |
+| --- | --- | --- |
+| AgentArchetype | Every property | Any |
+| AgentParameters | Every property | Any |
+| RecoveryParameters | Every property | Any |
+| EnemyArchetype | Every property | Any |
+| Weapon | `name`, `base_weapon_damage`, `price`, `ammo_type` | Any |
+| Armor | `name`, `base_armor`, `price` | Any |
+| AmmoType | Every property | Any |
+| Explosive | `name`, `damage`, `stun`, `blast_radius`, `burn_radius`, `weight`, `price` | Any |
+| WeaponHandling | `blow_damage` | Any |
+| EquipmentParameters | Every property | Any |
+| CombatParameters | Every property | Any |
+| AttributeParameters | Every property | Any |
+| TacticalCombatParameters | Every property | Any |
+| TacticalDetectionParameters | Every property | Any |
+| TacticalStrainParameters | Every property | Any |
+| EconomyParameters | Every property | Any |
+| Upgrade | Every property | Any |
+| InvestigationParameters | Every property | Any |
+| EndingParameters | Every property | Any |
+| FactionArchetype | `name` | `{subject.…}` only |
+| Lead | `name`, `description` | `{subject.…}` only |
+| MissionSiteArchetype | `name`, `expires_in_turns` | `{subject.…}` only |
 
 A GDR of the last three Types may still be hidden from the Player, and then so is the Subject article about it, which is why only that article may name its properties. A property that the Player learns later than the GDR itself, or never, is in no row, e.g. the `required_progress` of a Lead and the `unlocked_by` of a Weapon.
 
@@ -137,9 +139,9 @@ An article that the Player cannot read yet is absent, never shown as missing: no
 
 ## Met subjects
 
-The Player may know the values of every kind of [Enemy](domain-model.md#combatants), Weapon, Armor, and [Ammo](combat.md#ammo) at any time, so that a [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) or a [Tactical combat report](missions.md#tactical-combat-report) can always name them. An article about each of them from the first [Turn](../foundation/engine-contract.md#player-actions-and-turns) would still tell too much, e.g. which Enemy, with which Weapon and Armor, waits at the end of the Campaign.
+The Player may know the values of every kind of [Enemy](domain-model.md#combatants), Weapon, Armor, [Explosive](tactical-combat.md#blasts), and [Ammo](combat.md#ammo) at any time, so that a [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) or a [Tactical combat report](missions.md#tactical-combat-report) can always name them. An article about each of them from the first [Turn](../foundation/engine-contract.md#player-actions-and-turns) would still tell too much, e.g. which Enemy, with which Weapon and Armor, waits at the end of the Campaign.
 
-So the article about one waits until the Player has met its subject. An Enemy is met once the Player knows of a kind of Mission site where they stand. A Weapon or an Armor is met once a met Enemy carries it, or once the [Agency](domain-model.md#agency-and-agents) can buy it or has one, while those of a new [Agent](domain-model.md#agency-and-agents), the [Fallback Weapon](combat.md#ammo), and the [Fallback Armor](equipment.md#glossary) are met from the start. Ammo is met with a Weapon that fires it.
+So the article about one waits until the Player has met its subject. An Enemy is met once the Player knows of a kind of Mission site where they stand. A Weapon, an Armor, or an Explosive is met once a met Enemy carries it, or once the [Agency](domain-model.md#agency-and-agents) can buy it or has one, while those of a new [Agent](domain-model.md#agency-and-agents), the [Fallback Weapon](combat.md#ammo), and the [Fallback Armor](equipment.md#glossary) are met from the start. Ammo is met with a Weapon that fires it.
 
 # Article links
 

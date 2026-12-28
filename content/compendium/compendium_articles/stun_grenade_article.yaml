@@ -1,0 +1,9 @@
+id: stun_grenade_article
+type: CompendiumArticle
+category: subject
+subject: stun_grenade
+terms: [Stun grenade, Stun grenades]
+body: >-
+  A blinding and deafening grenade that wounds nobody. Whoever is close to it, friend or not, falls unconscious for a
+  while, and the more Health somebody has left, the less it does to them.
+see_also: [mechanics_equipment, attribute_throwing_accuracy]

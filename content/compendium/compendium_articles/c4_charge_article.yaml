@@ -1,0 +1,9 @@
+id: c4_charge_article
+type: CompendiumArticle
+category: subject
+subject: c4_charge
+terms: [C4 charge, C4 charges]
+body: >-
+  A heavy pack of explosive that flies less far than a grenade and lies a while before it bursts. It brings down the
+  walls of a small building and harms everybody in it.
+see_also: [mechanics_equipment, attribute_throwing_accuracy]

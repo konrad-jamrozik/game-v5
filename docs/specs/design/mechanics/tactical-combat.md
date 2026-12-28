@@ -120,7 +120,7 @@ The weapon a shot is made with, the ways it is made, its parts, and where it goe
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Weapon handling | What a Tactical combat reads of one [Weapon](combat.md#weapon): one WeaponHandling [GDR](../foundation/core-concepts.md#game-build-and-content), which says how long the parts of a shot with the Weapon take, how far its shots stray, which Shot types it offers, and how soon and for how long its Magazine has to be refilled. | Tactical weapon |
+| Weapon handling | What a Tactical combat reads of one [Weapon](combat.md#weapon): one WeaponHandling [GDR](../foundation/core-concepts.md#game-build-and-content), which says how long the parts of a shot with the Weapon take, how far its shots stray, which Shot types it offers, and how soon and for how long its Magazine has to be refilled. Of a Weapon without any Shot type, e.g. a knife, it says instead what harm a Blow does. | Tactical weapon |
 | Shot type | One of the six ways a Combatant shoots: the Hip shot, the Snap shot, the Aimed shot, the Scoped shot, the Burst, or the Full auto. | Fire mode |
 | Hip shot | The Shot type made with the weapon at the hip and with no time spent on its Aim. | Point shot; unaimed shot; hip fire |
 | Snap shot | The Shot type with a short Aim and one shot. | Standard shot; quick shot |
@@ -130,6 +130,7 @@ The weapon a shot is made with, the ways it is made, its parts, and where it goe
 | Full auto | The Shot type with a short Aim and many shots in a row. | Automatic fire; spray |
 | Volley | One Aim of a Shot type and the Fires and the Recover that follow it. | Fire sequence; string of fire |
 | Magazine | What a weapon shoots from until it is reloaded, counted in the Fires that it still holds, e.g. the magazine of a rifle, the belt of a machine gun, or the battery of a laser rifle. | Clip; Ammo, naming a Magazine |
+| Spare rounds | The rounds that a Combatant has besides those in their Magazine, from which they refill it. One Fire uses one round. | Reserve ammo; Ammo, naming Spare rounds; spare magazine |
 | Shot cost | What a Combatant spends of their Time left on one Volley of a Shot type. | Shot price |
 | Reaction shot | The Volley with which a Combatant answers what an opponent does in the Phase of that opponent. | Reaction fire; overwatch shot; opportunity fire; interrupt |
 | Raise | The Tactical action by which a Combatant brings their weapon up: to the hip for a Hip shot or a Refill, and before their eyes for every other shot and for a Cautious step. | Presentation; mount; aiming down the sights; bracing, naming a Raise; ready position, naming a raised or a lowered weapon |
@@ -270,7 +271,7 @@ Each Tactical combat passes once through Placement, then the fight, then [its en
 
 ## Combatants
 
-Whoever starts a Tactical combat supplies its Combatants. For a [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) they are the [Agents](domain-model.md#agency-and-agents) sent there and the [Enemies](domain-model.md#combatants) of the [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions), as they are at that moment. A simulator makes its own, so that it needs no [Campaign](../foundation/core-concepts.md#campaign-and-session), and calls them Agents and Enemies too. Each side has at least one, and a Tile holds at most one who is [Able to fight](combat.md#condition-and-strength-in-a-fight). A Combatant has their [Attributes](attributes.md#the-twelve-attributes), a Weapon for which there is a Weapon handling, an Armor, and the Explosives they carry, and they may come into the fight wounded or exhausted.
+Whoever starts a Tactical combat supplies its Combatants. For a [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) they are the [Agents](domain-model.md#agency-and-agents) sent there and the [Enemies](domain-model.md#combatants) of the [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions), as they are at that moment. A simulator makes its own, so that it needs no [Campaign](../foundation/core-concepts.md#campaign-and-session), and calls them Agents and Enemies too. Each side has at least one, and a Tile holds at most one who is [Able to fight](combat.md#condition-and-strength-in-a-fight). A Combatant has their [Attributes](attributes.md#the-twelve-attributes), a Weapon for which there is a Weapon handling, an Armor, the Explosives they carry, and Spare rounds, and they may come into the fight wounded or exhausted. Whoever starts the fight says how many Spare rounds each Combatant has, or that theirs never run out.
 
 A Combatant may be made invincible, e.g. so that a shot at a target who stays is measured again and again: they are hit like any other, and nothing that happens to them wears them down.
 
@@ -378,7 +379,9 @@ Nobody shoots without end. Each Fire takes one from the Magazine, a Volley stops
 
 A Refill takes as long as a trained soldier needs for it under fire, by the scale of the other Tactical actions. With a rifle that is most of a Phase, so that whoever reloads hardly shoots in the same one. A Refill fills the whole Magazine, except that a shotgun is loaded shell by shell, so that each of its Refills adds one Fire. A Refill that is broken off is not lost: the next one goes on from where it stopped, unless the Combatant has made a Fire in between. So what does not fit into one Phase goes on in the next.
 
-Keeping one's head down keeps nobody from reloading. A Combatant with an empty Magazine who is given a Shoot reloads first. No Combatant runs out of magazines, and no side knows how full those of its opponents are.
+Keeping one's head down keeps nobody from reloading. A Combatant with an empty Magazine who is given a Shoot reloads first.
+
+A Refill takes what it puts into the Magazine out of the Spare rounds. Whoever has none of them left and an empty Magazine makes no shot any more in this fight, and only Strikes and Explosives remain to them. An [Agent](domain-model.md#agency-and-agents) on a [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) has [the rounds that the Agency can give them](equipment.md#rounds-for-a-mission). Nobody else ever runs out, since nobody but the [Agency](domain-model.md#agency-and-agents) keeps a stock of rounds. No side knows how full the Magazines of its opponents are, or how many Spare rounds they have left.
 
 ## Spread
 
@@ -428,7 +431,7 @@ A Combatant who is dead or Incapacitated drops their Tactical order and what the
 
 Beside an opponent a weapon is as good as a club, and who fights better hand to hand wins. A Strike reaches an opponent on a Tile to which the striker could step, and it is made by a Blow. The Strike chance rises with the [Melee skill](attributes.md#the-twelve-attributes) of the striker and falls with that of the target, and only the difference between the two counts. A target who does not face the striker is hit for certain, since nobody wards off what they do not see coming.
 
-Whatever the Weapon of the striker, a Blow does the same harm, and it also [stuns](tactical-strain.md#stun) its target.
+A Blow does the same harm with every Weapon that is made for shooting. A Weapon without any Shot type, e.g. a knife, is made for Blows, so that its Blows do harm of their own. Every Blow also [stuns](tactical-strain.md#stun) its target.
 
 # Blasts
 
@@ -483,7 +486,7 @@ A Tactical combat ends the moment one side can no longer fight, when the Agents 
 
 # Result of a Tactical combat
 
-What a Tactical combat came to is told apart from how it went, so that a [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) is settled by it without anybody watching. The result holds the Combat outcome and how long the fight took. Of each Combatant it holds how much of their Health and their armor they have left, how worn down they are, whether they are Able to fight, Incapacitated, or dead, and how much harm they did and took. Of one who is dead it also tells who killed them: an opponent, one of their own side, or nobody where flames did it.
+What a Tactical combat came to is told apart from how it went, so that a [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) is settled by it without anybody watching. The result holds the Combat outcome and how long the fight took. Of each Combatant it holds how much of their Health and their armor, which of their Explosives, and how many of their rounds they have left, how worn down they are, whether they are Able to fight, Incapacitated, or dead, and how much harm they did and took. Of one who is dead it also tells who killed them: an opponent, one of their own side, or nobody where flames did it.
 
 The Health they have lost and their [exhaustion](agents-spec.md#condition-of-a-combatant) stay with those who live. Whatever else [wore on them](tactical-strain.md) ends with the fight, so that everybody starts the next one afresh.
 
@@ -497,6 +500,8 @@ So a Tactical combat that somebody has seen can be handed on as one line of text
 
 How a Weapon handles in a Tactical combat is content of its own, apart from what a Combat reads of the Weapon, so that either is tuned without the other. Each Weapon handling is one GDR of Type WeaponHandling, in `weapon_handlings.yaml`, which serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. Every time is in Ticks, and those of the Handling time are what a trained soldier takes, i.e. a Combatant whose [Level factor](attributes.md#glossary) is 1.
 
+A Weapon handling with `shot_types` has every property below that is not optional. One without them is that of a Weapon made for Blows alone, and it has only `weapon`, `raise`, `lower`, `weight`, and, where its Blows do harm of their own, `blow_damage`.
+
 | Property | Meaning |
 | --- | --- |
 | `weapon` | A reference to the [Weapon](combat.md#weapon) it describes. No two Weapon handlings name the same one. |
@@ -509,12 +514,13 @@ How a Weapon handles in a Tactical combat is content of its own, apart from what
 | `kick` | By how many degrees a Fire widens the Spread. Raise it, and the later shots of a Burst or a Full auto stray farther. |
 | `tracking` | How well the Weapon follows a target who crosses the view: how fast, in degrees for each Time Unit, the target crosses when an Aim narrows the Spread at half its pace. Raise it, and the Weapon follows faster targets. |
 | `range` | The distance, in Tiles, within which the [Tactical AI](tactical-ai.md) brings the Weapon to bear. It limits no shot. |
-| `shot_types` | The Shot types the Weapon offers: a list of at least one of `hip_shot`, `snap_shot`, `aimed_shot`, `scoped_shot`, `burst`, and `full_auto`. |
+| `shot_types` | The Shot types the Weapon offers: a list of at least one of `hip_shot`, `snap_shot`, `aimed_shot`, `scoped_shot`, `burst`, and `full_auto`. Without it, the Weapon offers none. |
 | `shot_costs` | Optional: the Shot cost of a Volley of each of the `shot_types`, in their order. Raise one, and fewer such Volleys fit into a Phase. Without it, a Volley costs what its Aim, its Fires, and its Recover last. |
 | `magazine` | How many Fires a full Magazine of the Weapon holds. Lower it, and whoever shoots a lot reloads more often. |
 | `refill_time` | How long a Refill of the Weapon lasts. Raise it, and nobody shoots for longer when a Magazine is empty. |
 | `refill_fires` | Optional: how many Fires one Refill adds to the Magazine, for a Weapon that is loaded piece by piece. Without it, a Refill fills the whole Magazine. |
 | `weight` | What the Weapon weighs with what goes with it, in kilograms. |
+| `blow_damage` | Optional: what a Blow with the Weapon does in place of the `blow_damage` of [TacticalCombatParameters](#tacticalcombatparameters). |
 | `pellets` | Optional: how many shots one Fire of the Weapon makes, which share its damage, at least 2. Without it, a Fire makes one. |
 | `pellet_spread` | Present exactly when `pellets` is: the least Firing cone, in degrees, of each of those shots, however long the Aim and whoever shoots. |
 
@@ -535,6 +541,8 @@ Which Explosives a Game build has, and how far each reaches, is content, so that
 | `damage` | The damage of its Blast, before any armor, to a Combatant at the Blast point whose whole body it reaches. |
 | `stun` | Optional: how much its Blast [stuns](tactical-strain.md#stun) a Combatant at the Blast point whose whole body it reaches, whatever their armor. |
 | `weight` | What it weighs, in kilograms. |
+| `price` | Optional: the money one of it costs. Only an Explosive with a `price` can be bought, sold, and [kept in store](equipment.md#storage). |
+| `unlocked_by` | Optional, only with a `price`: as for a [Weapon](combat.md#weapon). |
 | `burn_radius` | Optional: the distance, in Tiles, within which its Blast leaves flames. |
 | `burn_time` | Present exactly when `burn_radius` is: how long those Tiles burn in a Simultaneous Tactical combat. |
 | `blast` | How its flight and its Blast look and sound to whoever watches the Tactical combat, and nothing else: `frag`, `incendiary`, `rocket`, `charge`, or `flash`. |
@@ -580,7 +588,7 @@ What an [Attribute level](attributes.md#glossary) comes to, how long a Tactical 
 | `unspotted_spread` | What the Firing cone of a shot at a target who is not Spotted is multiplied by, at least 1. |
 | `unsteadiness_half_time` | The time in which half of what a Step left of Unsteadiness fades. Raise it, and a Combatant who has just run takes longer to steady. |
 | `blow_time` | How long a Blow lasts. |
-| `blow_damage` | What stands for the [effective weapon damage](combat.md#skill-damage-and-armor) of the striker in a Blow that hits, whatever their Weapon. |
+| `blow_damage` | What stands for the [effective weapon damage](combat.md#skill-damage-and-armor) of the striker in a Blow that hits, with every Weapon whose Weapon handling gives no `blow_damage` of its own. |
 | `throw_scatter` | How far at the most, in Tiles for each Tile of the distance thrown, an Explosive that a trained soldier throws comes down from where it is thrown. |
 | `burn_interval` | The time from one burn of a Combatant on a Burning Tile to the next. Raise it, and flames do less harm. |
 | `burn_damage` | The damage of one burn, before any armor. |
@@ -607,8 +615,6 @@ Each of `hip_shot`, `snap_shot`, `aimed_shot`, `scoped_shot`, `burst`, and `full
 
 # TODOs
 
-- TODO (later): A Combatant whose Weapon has no Weapon handling, e.g. one armed with a knife alone, and a Blow that is as good as their Weapon.
-- TODO (later): How many magazines a Combatant carries, and the [Ammo](combat.md#ammo) that the shots of a Tactical combat spend.
 - TODO (later): A Combatant who lies prone.
 - TODO (later): A shot that goes through a Piece or a body, and a Voxel column that a shot breaks, e.g. the shot of a rail gun.
 - TODO (later): The look of a kind of Piece as a 3D model that the Game designer imports from Tripo as a glTF file, drawn over its Voxels.

@@ -67,9 +67,9 @@ The developer tools are for the Game designer and for testing, not for playing t
 
 The Game designer checks content in play by turning on [Reveal hidden content](../foundation/developer-access.md#revealed-presentation), one of the developer tools.
 
-# Warning on deploying tired Agents
+# Warning before a deployment
 
-The engine lets a tired [Agent](../mechanics/domain-model.md#agency-and-agents) be [deployed](../mechanics/missions.md#deploying-agents), so the GUI makes sure the Player does it knowingly: it names each tired Agent of the team and asks to confirm. It is a warning, not a block: whether to send tired Agents stays the choice of the Player.
+The engine lets an [Agent](../mechanics/domain-model.md#agency-and-agents) be [deployed](../mechanics/missions.md#deploying-agents) who is tired, or who would have nothing to [shoot](../mechanics/tactical-combat.md#play) with because they have only a knife or no rounds are left for their Weapon. So the GUI makes sure the Player does it knowingly: it names each such Agent of the team and asks to confirm. It is a warning, not a block: whom to send stays the choice of the Player.
 
 # Progress bar
 

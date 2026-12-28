@@ -85,11 +85,11 @@ Whether a Combatant still takes part in a fight, and how strong they and their s
 
 ## Ammo
 
-What an Agent's Weapon spends in a Combat.
+What an Agent's Weapon spends in a fight.
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Ammo | Rounds of one [AmmoType](#ammotype), counted in whole rounds; in a Combat, one attack by an Agent with a Weapon that has an `ammo_type` [spends one round](#ammo-in-a-combat) of it. | Ammunition, naming the counted rounds |
+| Ammo | Rounds of one [AmmoType](#ammotype), counted in whole rounds, which the Agents use up in a fight; in a Combat, one attack by an Agent with a Weapon that has an `ammo_type` [spends one round](#ammo-in-a-combat) of it. | Ammunition, naming the counted rounds |
 | Fallback Weapon | The Weapon of an Agent who has no other, or whose Ammo has run out in a Combat: `fallback_weapon` of CombatParameters, e.g. a knife. |  |
 
 # Combat GDRs
@@ -123,7 +123,7 @@ A Weapon GDR gives the base weapon damage of the Combatants equipped with it.
 | `base_weapon_damage` | The damage around which every hit with the Weapon lies, in points of Health: a whole number of at least 1. |
 | `shot` | How an attack with the Weapon looks and sounds to the Player, e.g. `rifle`: one of the [shots of the Combat replay](../ui/screens/combat-replay.md#shots). It changes nothing about the attack. |
 | `price` | Optional: the money one of it costs. Only a Weapon with a `price` can be bought, sold, and [kept in store](equipment.md#storage). |
-| `ammo_type` | The identifier of the [AmmoType](#ammotype) that one attack by an Agent with the Weapon spends a round of. A Weapon has it exactly when it has a `price`. |
+| `ammo_type` | The identifier of the [AmmoType](#ammotype) whose rounds an Agent with the Weapon uses up in a fight. A Weapon has it exactly when it has a `price`. |
 | `unlocked_by` | Optional, only with a `price`: the [Leads](domain-model.md#leads-investigations-mission-sites-and-missions) of which any one, once completed, lets the Agency buy the Weapon. Without it, the Agency can buy the Weapon from the start. |
 
 ## Armor
@@ -141,10 +141,10 @@ An Armor GDR gives the base armor of the Combatants equipped with it. Every Comb
 
 Each kind of round a Weapon spends is one GDR of Type AmmoType.
 
-| Property | Meaning                                                  |
-| -------- | -------------------------------------------------------- |
-| `name`   | The display name of the AmmoType.                        |
-| `price`  | The money one round costs: a whole number of at least 1. |
+| Property | Meaning |
+| --- | --- |
+| `name` | The display name of the AmmoType. |
+| `price` | The money that a pack of rounds costs, as many as [EquipmentParameters](equipment.md#equipmentparameters) says: a whole number of at least 1. |
 
 ## CombatParameters
 

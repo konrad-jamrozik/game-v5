@@ -77,6 +77,11 @@ export const PLACEHOLDER_SOURCES: Readonly<Record<string, PlaceholderSource>> = 
   Weapon: { properties: ['name', 'base_weapon_damage', 'price', 'ammo_type'], subjectOnly: false },
   Armor: { properties: ['name', 'base_armor', 'price'], subjectOnly: false },
   AmmoType: { properties: 'every', subjectOnly: false },
+  Explosive: {
+    properties: ['name', 'damage', 'stun', 'blast_radius', 'burn_radius', 'weight', 'price'],
+    subjectOnly: false,
+  },
+  WeaponHandling: { properties: ['blow_damage'], subjectOnly: false },
   EquipmentParameters: { properties: 'every', subjectOnly: false },
   CombatParameters: { properties: 'every', subjectOnly: false },
   AttributeParameters: { properties: 'every', subjectOnly: false },

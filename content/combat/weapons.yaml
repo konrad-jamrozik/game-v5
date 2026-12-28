@@ -1,7 +1,7 @@
 id: knife
 type: Weapon
 name: Knife
-base_weapon_damage: 5 # the Fallback Weapon: every Agent always has one, and it is never an Item
+base_weapon_damage: 5 # by which the Combat rating counts it; its Blows do the blow_damage of its Weapon handling. The Fallback Weapon: every Agent always has one, and it is never an Item
 shot: blade # how an attack with it looks and sounds in the Combat replay
 ---
 id: basic_pistol
@@ -50,20 +50,29 @@ unlocked_by: [interrogate_red_dawn_commander, interrogate_exalt_commander, inter
 id: submachine_gun
 type: Weapon
 name: Submachine gun
-base_weapon_damage: 9 # it has no price, so no Campaign offers it: it is fought with in a Tactical combat only
+base_weapon_damage: 9
 shot: submachine_gun
+price: 20
+ammo_type: pistol_ammo
+unlocked_by: [interrogate_red_dawn_member, interrogate_exalt_member, interrogate_black_lotus_member]
 ---
 id: shotgun
 type: Weapon
 name: Shotgun
-base_weapon_damage: 18 # of all the shots of one Fire together; no price, as for the Submachine gun
+base_weapon_damage: 18 # of all the shots of one Fire together
 shot: shotgun
+price: 25
+ammo_type: shotgun_shells
+unlocked_by: [interrogate_red_dawn_handler, interrogate_exalt_handler, interrogate_black_lotus_handler]
 ---
 id: sniper_rifle
 type: Weapon
 name: Sniper rifle
-base_weapon_damage: 26 # no price, as for the Submachine gun
+base_weapon_damage: 26
 shot: sighted_rifle
+price: 120
+ammo_type: rifle_ammo
+unlocked_by: [interrogate_red_dawn_lieutenant, interrogate_exalt_lieutenant, interrogate_black_lotus_lieutenant]
 ---
 id: laser_pistol
 type: Weapon

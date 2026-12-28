@@ -198,3 +198,11 @@ shot_costs: [125, 175, 275, 425]
 magazine: 30
 refill_time: 400
 weight: 5.5
+---
+id: knife_handling
+type: WeaponHandling
+weapon: knife # nobody shoots with it, so it has none of the properties of a shot
+raise: 20
+lower: 15
+weight: 0.3
+blow_damage: 20 # a Blow with it wounds twice as much as one with the butt of a gun

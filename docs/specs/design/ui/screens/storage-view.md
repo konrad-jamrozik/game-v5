@@ -10,7 +10,7 @@
 
 # Overview
 
-The Storage View is where the Player manages the gear of the [Agency](../../mechanics/domain-model.md#agency-and-agents) in one place: what it owns, how much of it is worn, what it is worth, and what can be bought and sold.
+The Storage View is where the Player manages the gear of the [Agency](../../mechanics/domain-model.md#agency-and-agents) in one place: what it owns, how much of it the Agents have on them, what it is worth, and what can be bought and sold.
 
 It is one of the Operations [Detail views](../gui.md#glossary) of the [Campaign Screen](campaign-screen.md), and it [covers the whole screen](campaign-screen.md#hiding-the-side-panel), so that the gear and the trade stand side by side. What is bought here is put on Agents in the [Agents View](agents-view.md).
 
@@ -22,7 +22,7 @@ What the Agency owns without its being Unlocked, e.g. from [Spoils of war](../..
 
 # Trading
 
-Buying and selling one [Item](../../mechanics/equipment.md#glossary) are the two directions of one count, so each Item has one control for both. The counts of all Items and [Ammo](../../mechanics/combat.md#ammo) are gathered into one trade, so that the Player can sell and buy several kinds at once and see what the trade brings and costs before committing. The sale is made first, so that its money pays for the purchase. A trade needs no confirmation, because it can be undone.
+Buying and selling one [Item](../../mechanics/equipment.md#glossary) are the two directions of one count, so each Item has one control for both. The counts of all Items and [Ammo](../../mechanics/combat.md#ammo) are gathered into one trade, so that the Player can sell and buy several kinds at once and see what the trade brings and costs before committing. The sale is made first, so that its money pays for the purchase. A trade needs no confirmation, because it can be undone. Rounds are traded as many at a time as the `price` of their AmmoType pays for, since one round alone is worth next to nothing.
 
 Selling takes nothing off an [Agent](../../mechanics/domain-model.md#agency-and-agents) unless the Player allows it, anew each time they open the view, and then they see which Agents lose what. The worth of everything the [Agency](../../mechanics/domain-model.md#agency-and-agents) owns therefore stands beside the worth of what is in [Storage](../../mechanics/equipment.md#glossary), i.e. of what can be sold without taking anything off an Agent.
 

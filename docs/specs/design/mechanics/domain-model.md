@@ -24,7 +24,7 @@ The player-controlled organization, its Agents, what each Agent is doing, and wh
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Agency | The organization the player controls in a [Campaign](../foundation/core-concepts.md#campaign-and-session). It holds the money, funding, upgrades, and the Weapons, Armors, and rounds it [keeps in store](equipment.md#storage), and employs the Agents. |  |
+| Agency | The organization the player controls in a [Campaign](../foundation/core-concepts.md#campaign-and-session). It holds the money, funding, upgrades, and the equipment that it [keeps in store](equipment.md#storage), and employs the Agents. |  |
 | Agent | An operative employed by the Agency, whom the player assigns to Investigations and Missions. |  |
 | Assignment | What an Agent is currently assigned to do, e.g. take part in a particular Investigation or Mission. | Current assignment. Assignable, of an Agent, because it names no Assignment: an Agent instead e.g. [can take orders](agents-spec.md#agents-who-can-take-orders), is [Fit to start work](agents-spec.md#glossary), or is a [Deployable Agent](missions.md#glossary). |
 | Agent status | Where an Agent stands with respect to their Assignment and their employment, e.g. still travelling to their Assignment or no longer serving. [Agents](agents-spec.md) states the other Agent statuses. | Task phase; Agent lifecycle state |
