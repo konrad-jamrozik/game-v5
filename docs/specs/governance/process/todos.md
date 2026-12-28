@@ -74,6 +74,26 @@ What was found while the present Tactical AI was built:
 
 Finished when the Tactical AI passes its whole Test run in both Combat modes and the large fight meets its Responsiveness target.
 
+# Make large Tactical combats faster without a screen
+
+- Added: 2026-12-27 20:25 PST
+- T3 thread: Combat V2 headless slowdown
+- T3 thread ID: `ed536eb0-aa6c-49bc-984e-9a0d8bd21f85`
+
+Make a large Tactical combat that is fought to its end without a screen, as in an Autopilot run, take far less time. The page "Large fight speed estimate", <https://claude.ai/artifact/BkhvUcWomGGmtC5n8G8XmZ>, says where the time goes, lists 15 nested loops with their place in the code, estimates what each change saves, and says what is easy to get wrong. By its estimates, the large fight of the Tactical combat benchmark takes 17 s on one core today. All of it is worked out by math: nothing was measured for it and nothing is built.
+
+What the page proposes, in this order:
+
+- Profile one large fight, since the shares of the Tactical AI are only estimated. The Game designer wanted no such run so far, so ask first.
+- Shorten the loops that change no decision, to about 12.5 s.
+- Share what a side has worked out about the Combat map, and weigh stored places in place of every Tile, to about 8 s. The places are also part of "Give the Tactical AI another design for real-time fights", so build them once for both.
+- Look only briefly at most options and play only the best two ahead, to about 3.8 s.
+- Use WebAssembly only if that is not enough.
+
+The Game designer decided on 2026-12-27 that the cores of the machine go to many Autopilot runs at once, one core for each, and that no single fight is split over several cores.
+
+Finished when the Game designer is content with how long the large fight takes without a screen, and the Tactical AI passes its Test run at least as well as before.
+
 # Tune the Turn-based Tactical combat
 
 - Added: 2026-12-23 18:54 PST
