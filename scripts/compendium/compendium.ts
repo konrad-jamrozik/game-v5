@@ -102,6 +102,7 @@ export const PLACEHOLDER_SOURCES: Readonly<Record<string, PlaceholderSource>> = 
     subjectOnly: false,
   },
   QuickCombatModel: { properties: 'every', subjectOnly: false },
+  OddsModel: { properties: 'every', subjectOnly: false },
   TacticalStrainParameters: { properties: 'every', subjectOnly: false },
   EconomyParameters: { properties: 'every', subjectOnly: false },
   Upgrade: { properties: 'every', subjectOnly: false },

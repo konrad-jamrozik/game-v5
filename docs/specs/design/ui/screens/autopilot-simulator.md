@@ -25,7 +25,7 @@ Other questions are about the game as a whole, e.g. how often it is won, or what
 | Launch | The Autopilot runs that were started together. They are all played in the same way and differ only in their seeds. | Batch, naming a Launch; Lab run |
 | Speed-up | The time that the Autopilot runs of a Launch would have taken one after the other, divided by the time that they took at once. | Acceleration, naming a Speed-up |
 | Efficiency | The Speed-up of a Launch divided by the number of its Autopilot runs that went on at once. At 100% they did not slow each other down. |  |
-| Ready rating | Of a [Response Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) when it appears: the [Combat rating](../../mechanics/combat.md#combat-rating) of the strongest [Deployable Agents](../../mechanics/missions.md#glossary) within the free [Transport cap](../../mechanics/domain-model.md#agency-and-agents) and its [Team limit](../../mechanics/missions.md#glossary), as a share of the [Combat rating](../../mechanics/combat.md#condition-and-strength-in-a-fight) of its Enemies. |  |
+| Ready odds | Of a [Response Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) when it appears: the [Odds of a Mission](../../mechanics/odds-of-a-mission.md#glossary) of the strongest [Deployable Agents](../../mechanics/missions.md#glossary) within the free [Transport cap](../../mechanics/domain-model.md#agency-and-agents) and its [Team limit](../../mechanics/missions.md#glossary). |  |
 | What-if | One Combat of an Autopilot run that is fought again many times at once, each time on another seed, and what came of these fights. | Rerun; experiment, naming a What-if |
 
 # Opening the Autopilot simulator
@@ -68,10 +68,10 @@ One Campaign tells a story, and many together answer a question. So the summary 
 
 - **Does the Autopilot AI win?** How the Campaigns ended and when, and how many Missions were not won on the way to a Victory.
 - **Where does it stand over time?** How e.g. [Panic](../../mechanics/domain-model.md#campaign-standing), money, and the strength of the Agents develop from Turn to Turn, and how far the Campaigns differ in that.
-- **What goes wrong, and why?** Which kinds of [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) are lost, where the [Panic](../../mechanics/domain-model.md#campaign-standing) comes from, what the money is spent on, and how ready the [Agency](../../mechanics/domain-model.md#agency-and-agents) was when a [Response Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) appeared, i.e. its Ready rating.
+- **What goes wrong, and why?** Which kinds of [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) are lost, where the [Panic](../../mechanics/domain-model.md#campaign-standing) comes from, what the money is spent on, and how ready the [Agency](../../mechanics/domain-model.md#agency-and-agents) was when a [Response Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) appeared, i.e. its Ready odds.
 - **Is it a defect rather than balance?** Which Autopilot runs failed or show a sign of a faulty Autopilot AI, e.g. the same [Upgrade](../../mechanics/domain-model.md#agency-and-agents) bought many times in one Turn. While there is one, the other answers say little.
 
-An average hides the very Campaigns that are worth a look. So the summary also names single Autopilot runs and Combats, e.g. a Mission that was lost by a team with a much higher Combat rating than the Enemies, and each name leads there.
+An average hides the very Campaigns that are worth a look. So the summary also names single Autopilot runs and Combats, e.g. a Mission that was lost although its odds were good, and each name leads there. It also lays beside each other how many Missions should have been won by their odds and how many were.
 
 Nobody knows how a Campaign would have ended that was stopped or that failed. So only those count that were played to their end, or to the Turn at which the whole Launch was to end, and the summary says how many it leaves out.
 

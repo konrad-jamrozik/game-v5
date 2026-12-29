@@ -160,7 +160,7 @@ An Enemy is a Combatant like an Agent, but they belong to their Mission site alo
 
 # Combat rating
 
-A Combat rating estimates how much a side counts for in a [Tactical combat](tactical-combat.md), so that the player can weigh a team against the Enemies before they send it. Two sides of the same Combat rating have about even odds. In the fight, the Agents' side weighs both sides by it too when it considers retreating.
+A Combat rating estimates how much a side counts for in a [Tactical combat](tactical-combat.md), so that the player can compare Agents, what they carry, and whole teams. In the fight, the Agents' side weighs both sides by it when it considers retreating.
 
 Every Combatant has a Combat rating of their own, and a side has the sum. So an Agent adds the same to every team, whoever else is in it, and somebody dead or Incapacitated adds nothing. Agents and Enemies are rated alike, by four things:
 
@@ -169,7 +169,7 @@ Every Combatant has a Combat rating of their own, and a side has the sum. So an 
 - **What they carry:** the Combat rating of their Weapon and that of each [Explosive](tactical-combat.md#explosive) they still have.
 - **Exhaustion:** high exhaustion lowers it, because somebody close to collapsing does not fight on for long.
 
-A Combat rating is an estimate and no promise. It takes everything for what it is worth on average over all kinds of Mission, while some Weapons are at their best on wide ground and others inside a house. It also reads the Weapon and never the Ammo. What the ground is worth to the Enemies who wait on it is counted where they are met, [with their Mission site](missions.md#deploying-agents).
+A Combat rating is a rough estimate that the player can read, and no promise. It takes everything for what it is worth on average over all kinds of Mission, while some Weapons are at their best on wide ground and others inside a house. It reads the Weapon and never the Ammo. And it knows nothing of the place: Enemies who wait in rooms that they know are harder to beat than the same Enemies on a street, and yet their Combat rating is the same.
 
 **Informative rationale:** The values are measured. In the Implementation, `npm run match-ups:fight` fights the Tactical combats of teams that a player might send, at every kind of Mission site. `npm run rating:compare` tells how well the Combat ratings foretell who wins them, and `npm run rating:fit` finds the values that foretell it best. Of the forms tried, the plain sum foretold it best, and one that counted a larger side for more than its sum foretold it worse. Health and armor count by the square root of their sum, because where everybody can shoot at everybody, twice as many Combatants make up for opponents who each bear four times the harm. The measured exponent lay near one half too.
 
@@ -188,7 +188,7 @@ A Combat rating is like the points that a unit costs in a tabletop wargame, e.g.
 
 Between these lies S⁴ ÷ (1 + S⁴), where S is that share.
 
-[Whether this team will win here](quick-combat.md#odds-of-a-mission) is another question. If the Combat rating answered it too, the same team would count for something else at each Mission site, and nobody could tell why.
+Twice the Combat rating so means clearly stronger in general. [Whether this team will win here](odds-of-a-mission.md) is another question. If the Combat rating answered it too, the same team would count for something else at each Mission site, and nobody could tell why.
 
 ## How the parts are put together
 

@@ -53,7 +53,7 @@ flowchart TD
 | --- | --- | --- | --- |
 | 1. Set the values | Sets rough values that they believe in, e.g. more Attribute points for each Mission | Shows what depends on each value | The Game designer is content with them as a start. They need not be right, because every later stage corrects them. |
 | 2. Estimate | Says how the game should grow, e.g. which level most Agents have by Turn 50 | Works out with the [Campaign estimator](../../design/ui/campaign-estimator.md) what a Player has by each [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns), lays the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) of such a team beside that of the Enemies, and plays the [Limit cases](#limit-cases) | The growth has the shape that the Game designer wants, and the Limit cases allow what the Balance targets ask for |
-| 3. Fight | Approves the teams, and decides about each Weapon that is out of line | Fights [Match-ups](#match-ups), names what is not worth its price, and finds numbers with which the Combat rating and the [Odds of a Mission](../../design/mechanics/quick-combat.md#glossary) foretell the winner better | The Balance targets of tiers 1 and 2 hold |
+| 3. Fight | Approves the teams, and decides about each Weapon that is out of line | Fights [Match-ups](#match-ups) and an [Odds sample](../../design/mechanics/odds-of-a-mission.md#glossary), names what is not worth its price, and finds numbers with which the Combat rating and the [Odds of a Mission](../../design/mechanics/odds-of-a-mission.md#glossary) foretell the winner better | The Balance targets of tiers 1 and 2 hold |
 | 4. Play Campaigns | Watches three Campaigns that the agent names | Has the Basic Autopilot AI play many Campaigns, and finds out why they miss a Balance target | The Balance targets of tiers 3 and 4 hold |
 | 5. Play it | Plays a Campaign themselves | Writes down what was found | The game is fun, which no number can tell |
 
@@ -93,7 +93,7 @@ What measures the game can be wrong too. So when a stage looks bad, the agent mu
 | What may be wrong | What shows it | What has to be done again |
 | --- | --- | --- |
 | What a Player is estimated to have | It lies far from what a Player had in real Campaigns, e.g. in the number of Agents | Stage 2, and stage 3 only where the teams change much |
-| The choice of the [Match-ups](../../design/ui/screens/values-screen.md#glossary) | The winner is foretold badly in Campaigns, and well once some of these Combats have been learned from | [Learning and testing](#learning-and-testing), then stage 4 |
+| The choice of the teams that fight | The winner is foretold badly in Campaigns, and well once some of these Combats have been learned from | [Learning and testing](#learning-and-testing), then stage 4 |
 | The Combat rating or the Odds of a Mission | They stay wrong, also after learning from such Combats | Learning and testing, then stage 4 |
 | The Basic Autopilot AI | The Limit cases allow a Victory and the winner is foretold well, but it still loses, e.g. because it buys badly | Stage 4 |
 | The Tactical AI | Somebody acts foolishly in a fight that was watched. A [Tactical AI test](../../design/ui/screens/test-suite-screen.md#glossary) comes first, then the change. | All of stage 3, then stage 4 |
@@ -108,8 +108,8 @@ The game is balanced when every Balance target holds. Only the Game designer set
 | Before them: the Limit cases | The least share of the Missions Won with which a Campaign can still end in Victory, with the losses that are usual. It can where at least 1 of 10 Campaigns does. | At most 70% | Every Player loses some Missions, and must still be able to win |
 | 1. Weapons and Armor | Pairs of [Items](../../design/mechanics/equipment.md#glossary) of one kind, e.g. of two Weapons, of which the one that costs more wins less often in the same Match-ups, by more than chance explains | None | Whoever pays more has to get more |
 | 1. Weapons and Armor | Such pairs of which the one that costs more does not have the higher Combat rating | None | A Player compares equipment by its Combat rating |
-| 2. Single Missions | The Combat rating: how many more of 100 Combats, or how many fewer, it foretells to be Won than are Won as Tactical combats, where it is off the most, for teams from half to twice the Combat rating of the Enemies | At most 10 | A Player has to be able to read it, so it may be rough, but it must not mislead |
-| 2. Single Missions | The [Odds of a Mission](../../design/mechanics/quick-combat.md#glossary): the same for the [Match-up](../../design/ui/screens/values-screen.md#glossary) in which they are off the most, without what chance explains | What [How exact they are](../../design/mechanics/quick-combat.md#how-exact-they-are) allows | They decide whether a team is sent |
+| 2. Single Missions | The Combat rating: how many more of 100 teams, or how many fewer, it foretells to win than win as Tactical combats. The teams are sorted by what it foretells of them, and the group in which it is off the most counts. | At most 10 | A Player has to be able to read it, so it may be rough, but it must not mislead |
+| 2. Single Missions | The [Odds of a Mission](../../design/mechanics/odds-of-a-mission.md#glossary): the same | At most 5, [as they promise](../../design/mechanics/odds-of-a-mission.md#how-exact-the-odds-are) | They decide whether a team is sent |
 | 3. The first 100 [Turns](../../design/foundation/engine-contract.md#player-actions-and-turns) | Panic after Turn 100 | At most 20% | Later Turns bring more of it, so there has to be room left |
 | 3. The first 100 Turns | [Response Mission sites](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of [Faction operation level](../../design/mechanics/factions.md#glossary) 3 whose [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) is Won | At least half | They are the first that cost much Panic when nobody comes |
 | 3. The first 100 Turns | Serving Agents who wear an Armor other than the [Fallback Armor](../../design/mechanics/equipment.md#glossary) after Turn 100 | At least half | There has to be money for more than Weapons |
@@ -117,7 +117,8 @@ The game is balanced when every Balance target holds. Only the Game designer set
 | 4. Whole Campaigns | The Turn of the Victory | From 250 to 350 | Long enough to build an [Agency](../../design/mechanics/domain-model.md#agency-and-agents) up, and short enough to be played to its end |
 | 4. Whole Campaigns | Victories in which many Missions were not Won | What the [Expectations](../../design/autopilot-ais/autopilot-ai-expectations.md#expectations) demand | What the Limit cases allow has to happen in play too |
 
-- **Tiers 1 and 2** are measured by the Tactical combats of the same [Match-ups](#match-ups), at least 4 of each team. These take hours, so only those are fought again that [a change has made worthless](#what-has-to-be-gone-through-again).
+- **Tier 1** is measured by the Tactical combats of [Match-ups](#match-ups), at least 4 of each team. These take hours, so only those are fought again that [a change has made worthless](#what-has-to-be-gone-through-again).
+- **Tier 2** is measured by the Tactical combats of an Odds sample from which the [Odds model](../../design/mechanics/odds-of-a-mission.md#glossary) has not learned. 300 of them show what is badly wrong. To show that all is right takes some thousands.
 - **Tier 3** is measured by 12 Campaigns that the Basic Autopilot AI plays with Tactical combats, 100 Turns of each. They take some minutes.
 - **Tier 4** is measured by an [Expectations run](../../design/autopilot-ais/autopilot-ai-expectations.md#glossary), which takes some minutes as well.
 - **One value for many Campaigns:** the one that stands in the middle counts. A Campaign that ended earlier counts with how it stood at its end.
@@ -125,7 +126,7 @@ The game is balanced when every Balance target holds. Only the Game designer set
 - **Chance:** a Balance target is met, or missed, only where chance does not explain it. Otherwise it is open, and more has to be played.
 - **The worst of many:** where the worst counts, e.g. of all Match-ups, chance explains more than for a single number. Of 45 numbers that are all right, the worst nearly always looks wrong.
 
-`npm run balance:targets` in the [Implementation repo](implementation-placement.md#glossary) lays each Balance target beside what was measured last with the same values. It plays nothing by itself, so it needs no approval. With `--play` it plays the tiers that are named before it tells of them, and then it is a [Balancing run](balancing.md#glossary).
+`npm run balance:targets` in the [Implementation repo](implementation-placement.md#glossary) lays each Balance target beside what was measured last with the same values. It also says when the values or the rules have changed so much that the Odds model has to learn anew. It plays nothing by itself but a few of the kept Tactical combats, to see whether they still end as they did, so it needs no approval. With `--play` it plays the tiers that are named before it tells of them, and then it is a [Balancing run](balancing.md#glossary).
 
 # Limit cases
 
@@ -150,7 +151,9 @@ They split the balance into two tasks that can be solved one after the other. Th
 
 # Match-ups
 
-What a Weapon is worth cannot be read off its values, and not off a single [Combat](../../design/mechanics/combat.md#combat-rounds-and-results) either. It shows when the same team meets the same [Enemies](../../design/mechanics/domain-model.md#combatants) many times with each Weapon. So whatever measures how well the [Combat rating](../../design/mechanics/combat.md#what-a-higher-combat-rating-is-worth) and the [Odds of a Mission](../../design/mechanics/quick-combat.md#odds-of-a-mission) foretell the winner must use [Match-ups](../../design/ui/screens/values-screen.md#glossary). In a Match-up a single thing is changed, and everything else stays as it is, also the seeds. So whatever changes in the wins comes from that one thing.
+What a Weapon is worth cannot be read off its values, and not off a single [Combat](../../design/mechanics/combat.md#combat-rounds-and-results) either. It shows when the same team meets the same [Enemies](../../design/mechanics/domain-model.md#combatants) many times with each Weapon. So what a single thing is worth must be measured by [Match-ups](../../design/ui/screens/values-screen.md#glossary). In a Match-up that thing alone is changed, and everything else stays as it is, also the seeds. So whatever changes in the wins comes from that one thing.
+
+How well the [Combat rating](../../design/mechanics/combat.md#what-a-higher-combat-rating-is-worth) and the Odds of a Mission foretell the winner is another question. It takes many different teams and not the same one again and again. So an Odds sample answers it, whose teams are [chosen in another way](../../design/mechanics/odds-of-a-mission.md#which-teams-fight).
 
 ## Which Match-ups count
 
@@ -162,11 +165,11 @@ The Combat rating becomes right for the Match-ups that are chosen. So each must 
 
 Everything that can be bought by then is tried in each Match-up, also what looks bad. E.g., for the Weapons, first everybody in the team has the same one. Then only a third of the team has it, and the others keep the usual one, because a Weapon may be good for a few and bad for all. The Armors, the [Explosives](../../design/mechanics/tactical-combat.md#blasts), the [Attributes](../../design/mechanics/attributes.md#glossary), and the [exhaustion](../../design/mechanics/agents-spec.md#condition-of-a-combatant) are tried like that too, each by itself, and so is a team of more or of fewer Agents.
 
-The choice must use neither the Combat rating nor teams that an [Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access) has sent. The Combat rating is what the Match-ups check, and an Autopilot AI chooses its teams by it. E.g., it avoids a Weapon with a low Combat rating, so its Combats could never show that this Combat rating is wrong. Teams that the Player or an Autopilot AI has sent serve only as a last test, because a finished formula has to be right for them too.
+The choice must use neither the Combat rating nor teams that an [Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access) has sent. The Combat rating is what the Match-ups check, and an Autopilot AI chooses its teams by it. E.g., it avoids a Weapon with a low Combat rating, so its Combats could never show that this Combat rating is wrong. Teams that the Player or an Autopilot AI has sent serve only as a last test, because a finished formula has to be right for them too. All of this holds for the teams of an Odds sample as well.
 
 ## Learning and testing
 
-Numbers that were found from some Combats foretell just these Combats well, chance included. Whether they also foretell others shows only in Combats that had no part in finding them. So the Tactical combats are divided into those to learn from, which are most of them, and those to test with. The test tells how far a number is off the [Actual win rate](../../design/mechanics/quick-combat.md#glossary) of the teams. The same Tactical combats serve the Combat rating and the Odds of a Mission, so they are fought only once.
+Numbers that were found from some Combats foretell just these Combats well, chance included. Whether they also foretell others shows only in Combats that had no part in finding them. So the Tactical combats are divided into those to learn from, which are most of them, and those to test with. The test tells how far a number is off the [Actual win rate](../../design/mechanics/odds-of-a-mission.md#glossary) of the teams. The same Tactical combats test the Combat rating and the Odds of a Mission, so they are fought only once.
 
 ```mermaid
 flowchart TD
@@ -194,12 +197,11 @@ flowchart TD
 
 | Step | What is done | With |
 | --- | --- | --- |
-| Fight and keep | All Match-ups are fought as Quick combats, which takes minutes and tells which are open. Then they are fought as [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map), which takes hours. All of them stay [in the folder](../../design/ui/tactical-recordings.md#folder) as one [Match-up run](../../design/ui/screens/values-screen.md#glossary). | `npm run match-ups:fight` |
-| Compare | How often a team should have won by each number is laid beside how often it won, for teams with a lower and with a higher Combat rating than the Enemies, for each Weapon, and for each kind of Mission site. | `npm run rating:compare`, or the [Values screen](../../design/ui/screens/values-screen.md#how-well-the-winner-is-foretold) |
-| Adjust | A command finds the numbers of the formula, or those of Quick combat, that foretell the winner best. | `npm run rating:fit`, or `npm run quick:fit` |
-| Test | Tactical combats are compared that had no part in finding the numbers. | `npm run match-ups:fight` with another seed |
+| Fight and keep | The teams of an Odds sample are drawn with the help of Quick combats, which takes minutes and finds teams whose fight is open. Then each fights one [Tactical combat](../../design/mechanics/tactical-combat.md#combat-map), which takes hours. All of it stays [in the folder](../../design/ui/tactical-recordings.md#folder), also what became of every [Combatant](../../design/mechanics/domain-model.md#combatants). | `npm run odds:fight` |
+| Adjust | A command finds the numbers of the Odds model in the fights to learn from. Another finds those of the Combat rating, in the Tactical combats of a [Match-up run](../../design/ui/screens/values-screen.md#glossary). | `npm run odds:fit`, or `npm run rating:fit` |
+| Test | How often the teams should have won by each number is laid beside how often they won, in fights that had no part in finding the numbers. This is told for each kind of Mission site and for each Weapon as well, because a number that is right on average may still be wrong for one of these. | `npm run odds:compare` |
 
-Every step needs an approved Balancing request but Compare, which has nothing new fought.
+Every step needs an approved Balancing request but the test, which has nothing new fought.
 
 - **A team is on one side only:** Combats of the same team must not be used both to learn from and to test with. Otherwise the test holds teams that the numbers know already.
 - **A test wears out:** whoever adjusts the numbers again and again until they pass the same test has in the end learned from it. Then new Combats are fought for the test, and the old ones join those to learn from.

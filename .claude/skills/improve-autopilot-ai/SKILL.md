@@ -42,7 +42,7 @@ Explain the flaws before changing anything:
 2. Follow the Panic or the money to its sources in the summary, e.g. which Faction operation levels expire unanswered.
 3. Read a few typical Autopilot runs and the worst one Turn by Turn, with `npm run autopilot:read -- <run> --turns`, around the moment things go wrong, e.g. when the Strike team stops keeping up with its goal.
 4. When the summary lacks a value a root cause needs, add it to the summary in the Implementation worktree, commit it on the study branch before any change of the AI, and play the baseline from that commit.
-5. Take the five Lost Missions with the highest ratio of the Agents' Combat rating to the Enemies' at the start of the Combat, over every Campaign of the baseline, from the table "Lost with the Combat margin" of the summary. Read each with `npm run autopilot:read -- <Combat> --log`, and suspect a root cause for each, e.g. Agents so exhausted that they soon collapsed, or a few Agents of high Attribute levels against many Enemies.
+5. Take the five Lost Missions with the best odds, over every Campaign of the baseline, from the table "Lost against the odds" of the summary. Read each with `npm run autopilot:read -- <Combat> --log`, and suspect a root cause for each, e.g. Agents so exhausted that they soon collapsed, or a few Agents of high Attribute levels against many Enemies.
 
 State each root cause as a mechanism with its evidence, e.g. "Response Mission sites of level 4 outrate the Strike team by 3× from Turn 60, and each one that expires adds 10 Panic".
 

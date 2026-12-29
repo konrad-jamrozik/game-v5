@@ -15,7 +15,7 @@ These informative views are derived from the registered Markdown specifications.
 | Governance         | Conventions       | 8              |
 | Governance         | Process           | 3              |
 | Design             | Foundation        | 18             |
-| Design             | Mechanics         | 20             |
+| Design             | Mechanics         | 21             |
 | Design             | Content           | 1              |
 | Design             | UI                | 32             |
 | Design             | Autopilot AIs     | 2              |
@@ -85,7 +85,8 @@ These informative views are derived from the registered Markdown specifications.
 | LEAD | [Leads and Progression](../specs/design/mechanics/leads-and-progression.md) | What a Lead is and what the Lead GDR means, how Leads are discovered, when one can be investigated and what completing it brings, what of it the player does not learn and why, and why the Initiative operation level and the Contracting cap growth exist and what drives them. |
 | MAPGEN | [Map Generation](../specs/design/mechanics/map-generation.md) | What the Map generator is for, what the Generation methods and the Parcel kinds are each meant to be like, what makes a Combat map good to fight on, how part of one is remade, and what the Biome GDRs mean. |
 | MISSION | [Missions](../specs/design/mechanics/missions.md) | Where a Mission site comes from, when it can exist, the lifecycles of the Mission site and the Mission, who can be deployed, how a Mission is fought and when the player can fight it again, what it leaves behind, the Consequences of winning, losing, and ignoring, and what the Mission GDRs mean. |
-| QCOMBAT | [Quick Combat](../specs/design/mechanics/quick-combat.md) | What a Quick combat is for, how it goes without a Combat map, what the Odds of a Mission are, what they foretell, and how they are told, where the numbers of a Quick combat come from, and what the QuickCombatModel and QuickCombatGround GDRs mean. |
+| ODDS | [Odds of a Mission](../specs/design/mechanics/odds-of-a-mission.md) | What the Odds of a Mission are, how the Odds model works them out, how it learns from Tactical combats and is tested by others, how exact the odds have to be, how they are told, and what the OddsModel GDR means. |
+| QCOMBAT | [Quick Combat](../specs/design/mechanics/quick-combat.md) | What a Quick combat is for, how it goes without a Combat map, what the Quick win rate is, where the numbers of a Quick combat come from, and what the QuickCombatModel and QuickCombatGround GDRs mean. |
 | RECOVER | [Agent Recovery](../specs/design/mechanics/agent-recovery.md) | How wounded and worn-down Agents regain the Health they have lost and lose exhaustion, where they must be for it, why it takes the time it takes, and what the RecoveryParameters GDR means. |
 | TAI | [Tactical AI](../specs/design/mechanics/tactical-ai.md) | What the Tactical AI pursues and weighs when it decides for the Combatants of a Tactical combat, how the work is divided between the Tactician of a side, its Team leaders, and each Combatant, what it may know, where it is strong and weak, the terms for all of these, and what the TacticalAiParameters GDR means. |
 | TCOMBAT | [Tactical Combat](../specs/design/mechanics/tactical-combat.md) | What a Tactical combat is and why it goes as it does, from the ground of its Combat map to its end and its result, and what the PieceKind, PieceMaterial, CombatMap, WeaponHandling, Explosive, and TacticalCombatParameters GDRs mean. |
@@ -140,7 +141,7 @@ These informative views are derived from the registered Markdown specifications.
 
 | ID | Document | Owns |
 | --- | --- | --- |
-| AIEXPECT | [Autopilot AI Expectations](../specs/design/autopilot-ais/autopilot-ai-expectations.md) | How well the Basic Autopilot AI must play and why, the share of the Enemies' strength that the game promises the player is enough, and how the Game designer judges both. |
+| AIEXPECT | [Autopilot AI Expectations](../specs/design/autopilot-ais/autopilot-ai-expectations.md) | How well the Basic Autopilot AI must play and why, with which odds the game tells the player that a team is good enough to be sent, and how the Game designer judges both. |
 | BASICAI | [Basic Autopilot AI](../specs/design/autopilot-ais/basic-autopilot-ai.md) | What the Basic Autopilot AI pursues in a Campaign, which roles it gives its Agents, what it weighs when it deploys, researches, and buys, and what each Tuning parameter it is built with means. |
 
 ## Mandatory

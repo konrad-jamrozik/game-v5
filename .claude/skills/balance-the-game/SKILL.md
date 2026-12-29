@@ -41,8 +41,8 @@ Then play what the approval names, e.g. `npm run balance:targets -- --play limit
 | `--play` | What is played | It takes |
 | --- | --- | --- |
 | `limits` | The [Limit cases](../../../docs/specs/implementation/mandatory/balance-pass.md#limit-cases) | Part of an hour |
-| `1` | [Match-ups](../../../docs/specs/implementation/mandatory/balance-pass.md#match-ups) in which the Weapons, the Armors, the Explosives, and the number of the Agents change. They serve tier 2 as well. | Some hours |
-| `2` | Match-ups in which only the number of the Agents changes | Part of an hour |
+| `1` | [Match-ups](../../../docs/specs/implementation/mandatory/balance-pass.md#match-ups) in which the Weapons, the Armors, and the Explosives change | Some hours |
+| `2` | An [Odds sample](../../../docs/specs/design/mechanics/odds-of-a-mission.md#glossary) of 300 teams | Half an hour |
 | `3` | 12 Campaigns with Tactical combats, 100 Turns of each | Some minutes |
 | `4` | An Expectations run | Some minutes |
 
@@ -59,7 +59,7 @@ Only what is at level 2 or 3, only within the approved bounds, and one change at
 1. **Write the change as a [Variant](../../../docs/specs/design/foundation/variants.md#variant-file)** into the folder `variants` beside the Autopilot runs, with why it is tried. There the Game designer finds it on every simulator. A changed rule is tried in a worktree of the Implementation repo instead.
 2. **Say beforehand** which Balance target it should bring closer, and by how much.
 3. **Send it through [the three gates](../../../docs/specs/implementation/mandatory/balance-pass.md#three-gates-for-a-variant),** so that a bad Variant costs seconds or minutes and not hours.
-4. **Measure what is left:** the tier that it concerns, and every tier above, with the same `--seed` as the game as it is, e.g. `npm run balance:targets -- --play 3,4 --variant lasers-cost-more --seed one`. For tiers 1 and 2 name no seed. Then whatever still counts of the last Match-up run is taken over, and only what the change concerns is fought.
+4. **Measure what is left:** the tier that it concerns, and every tier above, with the same `--seed` as the game as it is, e.g. `npm run balance:targets -- --play 3,4 --variant lasers-cost-more --seed one`. For tier 1 name no seed. Then whatever still counts of the last Match-up run is taken over, and only what the change concerns is fought.
 5. **Keep it** only when it brings that Balance target closer by more than chance explains, and misses no other one that was met. The next change is then made on top of it.
 
 After a change to what equipment does, the winners have to be [foretold anew](../foretell-the-winner.md) before the tiers above are played, because the Combat rating and the Odds of a Mission were measured with the old equipment.

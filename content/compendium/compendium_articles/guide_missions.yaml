@@ -5,6 +5,6 @@ title: Fighting Missions
 body: >-
   A Mission site is a place where Enemies wait, and it expires after a few turns. Deploy a team to it, and advance the
   turn. You then lead your Agents through the Tactical combat, or auto-resolve the Mission. A won Mission brings its
-  rewards; a lost or ignored one can raise Panic. Tired Agents fight worse, so check exhaustion before you deploy, and
-  compare your team's Combat rating with the Enemies'. Agents who survive a Mission get better at everything, win or lose.
-see_also: [mechanics_mission_sites, mechanics_missions, mechanics_combat, mechanics_retreat]
+  rewards; a lost or ignored one can raise Panic. Before you deploy, look at the odds of the team you choose, and at how
+  tired it is. Agents who survive a Mission get better at everything, win or lose.
+see_also: [mechanics_mission_sites, mechanics_missions, mechanics_odds, mechanics_combat, mechanics_retreat]

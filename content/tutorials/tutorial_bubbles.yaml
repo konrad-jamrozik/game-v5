@@ -75,11 +75,11 @@ text: >-
   brings it back down, and an Agent too exhausted is not fit to start work.
 article: mechanics_exhaustion
 ---
-id: missions_view_deploy_combat_rating_bubble
+id: missions_view_deploy_odds_bubble
 type: TutorialBubble
-anchor: missions_view.deploy_combat_rating
-title: Combat rating
+anchor: missions_view.deploy_odds
+title: Odds
 text: >-
-  How strong the checked Agents are as a team, and what share that is of the Enemies' Combat rating. At 100% the odds
-  are about even, at 120% your team wins two Missions of three, and at 150% five of six. No share guarantees it.
-article: mechanics_combat_rating
+  How likely the checked Agents are to win here. The bar moves with everybody you add to the team and with everything you
+  give them. The odds are an estimate, and even a team with good odds can lose.
+article: mechanics_odds

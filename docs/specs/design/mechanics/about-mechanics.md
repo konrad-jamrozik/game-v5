@@ -68,6 +68,10 @@ Mechanics specifications say what each system of the game is for, how it behaves
 
 [Quick Combat](quick-combat.md) answers _how is the same fight worked out by numbers alone, within milliseconds?_ Its numbers are measured from Tactical combats.
 
+## Odds of a Mission
+
+[Odds of a Mission](odds-of-a-mission.md) answers _will this team win here?_ It estimates the answer from thousands of Tactical combats that were fought in advance.
+
 ## Map Generation
 
 [Map Generation](map-generation.md) answers _how is a Combat map made by a program rather than by hand?_ It builds on Tactical Combat, whose valid Combat maps it makes.
@@ -122,6 +126,7 @@ _Generated from the links between the specifications by `npm run docs:generate`;
 
 - **Agents versus the documents that change an Agent:** what an Agent is and has is told in Agents alone, so no higher document gives an Agent anything more.
 - **Combat versus Tactical Combat and Quick Combat:** what a Weapon, an Armor, and a Combat rating are is the same however a fight is worked out, so Combat states it once. Tactical Combat adds the ground and the time, and Quick Combat the numbers that stand for them.
+- **Combat versus Odds of a Mission:** a Combat rating says how strong somebody is in general, and has to be simple enough to read. The odds say how likely one team is to win at one place, and have to be right. No single number can do both.
 - **Tactical Combat versus Missions:** how a fight goes is kept separate from its Consequences, so that it can be tested and tuned without the Campaign around it.
 - **Leads and Progression versus Investigations:** what is available is separated from how the player pursues it, so the progression graph can change without touching how an Investigation progresses.
 - **Panic and Endings versus the rest:** campaign-wide state (panic and the ending predicates) belongs to no single system.

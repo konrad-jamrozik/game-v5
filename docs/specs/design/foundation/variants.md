@@ -65,10 +65,10 @@ E.g., with the following Variant the Basic Autopilot AI deploys weaker teams, an
 
 ```yaml
 variant: bolder-teams
-why: Whether a lower Combat margin wins more Campaigns
+why: Whether lower Least odds win more Campaigns
 values:
   basic_autopilot_ai:
-    combat_margin: 110
+    least_odds: 60
   weapons.basic_pistol:
     price: 8
 ```

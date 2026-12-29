@@ -6,7 +6,6 @@ first_win_phrase: first apprehension
 expires_in_turns: 3
 combat_map: motel
 team_limit: 12 # the most Agents a Mission there can have
-ground_factor: 1.7 # what its ground multiplies the Combat rating of its Enemies by
 enemies:
   initiate: 2
   operative: 1
@@ -21,7 +20,6 @@ first_win_phrase: first successful safehouse raid
 expires_in_turns: 3
 combat_map: suburban_house
 team_limit: 16
-ground_factor: 1.2
 enemies:
   initiate: 4
   operative: 4
@@ -39,7 +37,6 @@ first_win_phrase: first successful outpost raid
 expires_in_turns: 3
 combat_map: forest_outpost
 team_limit: 24
-ground_factor: 1.4
 enemies:
   initiate: 4
   operative: 8
@@ -59,7 +56,6 @@ first_win_phrase: first successful logistics hub raid
 expires_in_turns: 3
 combat_map: logistics_hub
 team_limit: 40
-ground_factor: 1.1
 enemies:
   initiate: 6
   operative: 10
@@ -81,7 +77,6 @@ first_win_phrase: first successful regional stronghold raid
 expires_in_turns: 3
 combat_map: stone_fort
 team_limit: 40
-ground_factor: 1.25
 enemies:
   soldier: 24
   elite: 6
@@ -101,7 +96,6 @@ first_win_phrase: first successful HQ raid
 expires_in_turns: 3
 combat_map: temple
 team_limit: 60
-ground_factor: 1.7
 enemies:
   soldier: 32
   elite: 12
@@ -122,7 +116,6 @@ operation_level: 1
 expires_in_turns: 1
 combat_map: community_hall
 team_limit: 12
-ground_factor: 1.15
 enemies:
   initiate: 4
   operative: 1
@@ -135,7 +128,6 @@ operation_level: 1
 expires_in_turns: 1
 combat_map: medical_depot
 team_limit: 16
-ground_factor: 1.2
 enemies:
   initiate: 4
   operative: 3
@@ -148,7 +140,6 @@ operation_level: 1
 expires_in_turns: 1
 combat_map: restaurant_street
 team_limit: 16
-ground_factor: 1.2
 enemies:
   initiate: 6
   operative: 2
@@ -162,7 +153,6 @@ operation_level: 2
 expires_in_turns: 1
 combat_map: substation
 team_limit: 16
-ground_factor: 1.4
 enemies:
   initiate: 2
   operative: 2
@@ -177,7 +167,6 @@ operation_level: 2
 expires_in_turns: 1
 combat_map: country_hotel
 team_limit: 16
-ground_factor: 1.25
 enemies:
   soldier: 2
   handler: 4
@@ -191,7 +180,6 @@ operation_level: 2
 expires_in_turns: 1
 combat_map: agency_office
 team_limit: 24
-ground_factor: 1.45
 enemies:
   initiate: 3
   operative: 3
@@ -207,7 +195,6 @@ operation_level: 3
 expires_in_turns: 1
 combat_map: bank_square
 team_limit: 40
-ground_factor: 1.5
 enemies:
   initiate: 12
   operative: 10
@@ -223,7 +210,6 @@ operation_level: 3
 expires_in_turns: 1
 combat_map: desert_airstrip
 team_limit: 40
-ground_factor: 1.1
 enemies:
   initiate: 4
   operative: 8
@@ -239,7 +225,6 @@ operation_level: 3
 expires_in_turns: 1
 combat_map: waterworks
 team_limit: 40
-ground_factor: 1.1
 enemies:
   initiate: 8
   operative: 8
@@ -257,7 +242,6 @@ operation_level: 4
 expires_in_turns: 1
 combat_map: prison
 team_limit: 60
-ground_factor: 1
 enemies:
   initiate: 24
   operative: 8
@@ -275,7 +259,6 @@ operation_level: 4
 expires_in_turns: 1
 combat_map: nuclear_plant
 team_limit: 60
-ground_factor: 1
 enemies:
   operative: 16
   soldier: 16
@@ -292,7 +275,6 @@ operation_level: 4
 expires_in_turns: 1
 combat_map: city_centre
 team_limit: 80
-ground_factor: 1.1
 enemies:
   initiate: 30
   operative: 24
@@ -310,7 +292,6 @@ operation_level: 5
 expires_in_turns: 3
 combat_map: research_campus
 team_limit: 80
-ground_factor: 1.4
 enemies:
   operative: 30
   soldier: 24
@@ -328,7 +309,6 @@ operation_level: 5
 expires_in_turns: 3
 combat_map: missile_base
 team_limit: 60
-ground_factor: 1.2
 enemies:
   soldier: 24
   elite: 16
@@ -344,7 +324,6 @@ operation_level: 5
 expires_in_turns: 3
 combat_map: agency_headquarters
 team_limit: 80
-ground_factor: 1.9
 enemies:
   initiate: 30
   operative: 20

@@ -68,7 +68,7 @@ The GUI names the parts of its screens that a bubble may stand beside, so that g
 | `agents_view.assign_to` | The controls that give Agents an [Assignment](../mechanics/domain-model.md#agency-and-agents). |
 | `agents_view.equip` | The button that equips Agents. |
 | `agents_view.exhaustion_column` | The [exhaustion](../mechanics/agents-spec.md#condition-of-a-combatant) of the Agents in their table. |
-| `missions_view.deploy_combat_rating` | The [Combat rating](../mechanics/combat.md#condition-and-strength-in-a-fight) of the Agents chosen for a [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), against that of the Enemies, in the [Missions View](screens/missions-view.md). |
+| `missions_view.deploy_odds` | The [Odds of a Mission](../mechanics/odds-of-a-mission.md#glossary) of the Agents chosen for a [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), in the [Missions View](screens/missions-view.md). |
 
 ## When a bubble is there
 

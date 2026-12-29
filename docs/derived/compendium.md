@@ -28,9 +28,9 @@ See also: [Upgrades](#upgrades) · [Money and funding](#money-and-funding)
 
 Source: `content/compendium/compendium_articles/guide_missions.yaml`
 
-A [Mission site](#mission-sites) is a place where Enemies wait, and it expires after a few [turns](#turns). [Deploy](#missions) a team to it, and advance the turn. You then [lead](#leads) your [Agents](#agents) through the [Tactical combat](#tactical-combat), or auto-resolve the Mission. A won Mission brings its rewards; a lost or ignored one can raise [Panic](#panic). [Tired](#exhaustion) Agents fight worse, so check exhaustion before you deploy, and compare your team's [Combat rating](#combat-rating) with the Enemies'. Agents who survive a Mission get better at everything, win or lose.
+A [Mission site](#mission-sites) is a place where Enemies wait, and it expires after a few [turns](#turns). [Deploy](#missions) a team to it, and advance the turn. You then [lead](#leads) your [Agents](#agents) through the [Tactical combat](#tactical-combat), or auto-resolve the Mission. A won Mission brings its rewards; a lost or ignored one can raise [Panic](#panic). Before you deploy, look at the [odds](#odds-of-a-mission) of the team you choose, and at how [tired](#exhaustion) it is. Agents who survive a Mission get better at everything, win or lose.
 
-See also: [Mission sites](#mission-sites) · [Missions](#missions) · [Tactical combat](#tactical-combat) · [Retreat](#retreat)
+See also: [Mission sites](#mission-sites) · [Missions](#missions) · [Odds of a Mission](#odds-of-a-mission) · [Tactical combat](#tactical-combat) · [Retreat](#retreat)
 
 ### Following Leads
 
@@ -168,7 +168,7 @@ See also: [Retreat](#retreat) · [Able to fight](#able-to-fight) · [Missions](#
 
 Source: `content/compendium/compendium_articles/mechanics_combat_rating.yaml`
 
-A Combat rating tells how much somebody counts for in a fight, so that you can weigh your team against the Enemies before you [deploy](#missions) it. Two sides of the same Combat rating have about even odds. Your team also weighs it during a [Tactical combat](#tactical-combat), to decide whether to [retreat](#retreat).
+A Combat rating tells how strong somebody is in general, so that you can compare [Agents](#agents), what they carry, and whole teams. It promises no win: how likely your team is to win at a [Mission site](#mission-sites), the [odds](#odds-of-a-mission) tell. Your team also weighs it during a [Tactical combat](#tactical-combat), to decide whether to [retreat](#retreat).
 
 | Formulas |  |
 | --- | --- |
@@ -179,10 +179,8 @@ A Combat rating tells how much somebody counts for in a fight, so that you can w
 | H, for their [Health](#health) and [armor](#damage) | = √((Health left + armor left) ÷ 50) |
 | T, for their [exhaustion](#exhaustion) | = 1 − (exhaustion − 70) ÷ 30, at least 0 and at most 1 |
 | Combat rating of a side | = the sum of the Combat ratings of its Combatants [able to fight](#able-to-fight) |
-| Combat rating of the Enemies at a [Mission site](#mission-sites) | = the Combat rating of their side × the Ground factor of the Mission site, which its article states, rounded to the nearest whole number; they wait in rooms they know |
-| The odds, as measured | At 80% of the Enemies' Combat rating your team wins about three Missions of ten, at 100% half of them, at 120% two of three, and at 150% five of six |
 
-See also: [Tactical combat](#tactical-combat) · [Retreat](#retreat) · [Damage](#damage) · [Attributes](#attributes) · [Missions](#missions)
+See also: [Odds of a Mission](#odds-of-a-mission) · [Tactical combat](#tactical-combat) · [Retreat](#retreat) · [Damage](#damage) · [Attributes](#attributes) · [Missions](#missions)
 
 ### Combatant
 
@@ -591,6 +589,29 @@ Money pays for [hiring](#hiring-and-upkeep), upkeep, and [Upgrades](#upgrades). 
 
 See also: [Contracting](#contracting) · [Hiring and upkeep](#hiring-and-upkeep) · [Upgrades](#upgrades) · [Winning and losing](#winning-and-losing)
 
+### Odds of a Mission
+
+Source: `content/compendium/compendium_articles/mechanics_odds.yaml`
+
+The odds say how likely your team is to win at a [Mission site](#mission-sites). Think of an adviser who tells you: "My best estimate is 85%, and I am usually within 5 points of it." There are two different uncertainties in that sentence.
+
+| Formulas |  |
+| --- | --- |
+| The 85% are about the battle | Even if the adviser knew the chance perfectly, you could still lose. That is the risk of the [Mission](#missions) itself |
+| The 5 points are about the adviser | They say how well the adviser knows that chance. A better adviser gets closer to it, but the battle does not get any safer |
+| Why the adviser is unsure | They have never seen this team fight, but they know thousands of other fights from war games. And they look only at levels, [Health](#health), [armor](#damage), weapons, [Explosives](#equipment-and-storage), and [exhaustion](#exhaustion) |
+| What to do with it | Decide by the "Good, about 85%", and use the 5 points as a warning of how bad it could be: if you would still go at 80%, then go |
+| Odds to win | = 1 ÷ (1 + (N ÷ S)^d), where the article of the Mission site states N, the Odds strength that wins there every second time, and d; the higher d is, the less luck decides there |
+| S, the Odds strength of your team | = the sum of the Odds strengths of its [Agents](#agents) [able to fight](#able-to-fight) |
+| Odds strength of an Agent | = L × H × T × W × E |
+| L, for their [Attributes](#attributes) | = 1.22^(Average level − 5) |
+| H, for their Health and armor | = 1.54^log₂((Health left + armor left) ÷ 50), so twice as much counts 1.54 times |
+| T, for their exhaustion | = 0.967^((exhaustion − 30) ÷ 10), at most 1 |
+| W, for their weapon | = the number that its article states, e.g. 1 for a Rifle; whoever has no rounds for it counts as if they had only a Knife |
+| E, for their Explosives | = the numbers that the article of each kind states, one for the first of the kind and one for each further, all multiplied with each other; 1 for whoever carries none |
+
+See also: [Combat rating](#combat-rating) · [Missions](#missions) · [Tactical combat](#tactical-combat) · [Combat outcome](#combat-outcome)
+
 ### Panic
 
 Source: `content/compendium/compendium_articles/mechanics_panic.yaml`
@@ -642,7 +663,7 @@ A Quick combat works out in milliseconds what a [Tactical combat](#tactical-comb
 | Who does nothing in a Phase | Whoever is Ducking, has lost their nerve, or is [unable to fight](#able-to-fight) |
 | Whom they attack | The same opponent until that one is unable to fight, and then another by chance, each with the weight K^0.3 ÷ e^(0.1 × ([Stealth](#stealth) − 5)), with the K of that opponent |
 | Chance to find a place to shoot from | = O ÷ (1 + O), in each Combat round |
-| O, their odds | = K × R × J × U × N ÷ M |
+| O, their [odds](#odds-of-a-mission) | = K × R × J × U × N ÷ M |
 | K, for who they are | = w ÷ L^0.4 × e^(b × ([Average level](#attributes) − 5) + 0.1 × ([Perception](#perception) − 5)), where w is the odds that the article of their weapon states, L the Level factor of their [Reflexes](#reflexes), b is 0.12 for an [Agent](#agents) and 0.5 for an Enemy, and e is 2.718 |
 | R, for the room of their side | = the number that the article of the Mission site states |
 | J, for how many have joined the fight | = 1 − a^1.5 × (1 − 3 ÷ the Combatants their side started with), at most 1 |
@@ -968,7 +989,7 @@ How much loss and fear somebody bears before they may lose their nerve. Whoever 
 | A wound | = 40 × [Health](#health) removed ÷ Health |
 | The first sight of an Enemy with Terror | = the Terror of the Enemy, which their article states |
 | An opponent falls | = 80 ÷ the Combatants the other side started with, at most 10, taken off again |
-| Whoever loses their nerve | Freezes, flees, or shoots wildly for 1500 Ticks, i.e. a tenth as many Time Units, with the odds 2 : 2 : 1 |
+| Whoever loses their nerve | Freezes, flees, or shoots wildly for 1500 Ticks, i.e. a tenth as many Time Units, with the [odds](#odds-of-a-mission) 2 : 2 : 1 |
 | Afterwards | M is at most 0.8 × Nerve threshold |
 
 See also: [Tactical combat](#tactical-combat) · [Exhaustion](#exhaustion) · [Composure](#composure)
@@ -2236,7 +2257,6 @@ A cult member has been found, lightly guarded. Bring the member in before the tr
 | `expires_in_turns` | `3`                            |
 | `combat_map`       | `motel`                        |
 | `team_limit`       | `12`                           |
-| `ground_factor`    | `1.7`                          |
 | `enemies`          | `{"initiate":2,"operative":1}` |
 | `on_win`           | `[{"money":50}]`               |
 
@@ -2254,7 +2274,6 @@ A cult is bringing terror to the streets of a city. End it before the city break
 | `expires_in_turns` | `1` |
 | `combat_map` | `city_centre` |
 | `team_limit` | `80` |
-| `ground_factor` | `1.1` |
 | `enemies` | `{"initiate":30,"operative":24,"soldier":16,"elite":2,"handler":10,"lieutenant":4,"commander":1}` |
 
 ### Defend against HQ assault
@@ -2271,7 +2290,6 @@ A cult has found your headquarters and is coming with everything it has. If the 
 | `expires_in_turns` | `3` |
 | `combat_map` | `agency_headquarters` |
 | `team_limit` | `80` |
-| `ground_factor` | `1.9` |
 | `enemies` | `{"initiate":30,"operative":20,"soldier":20,"elite":10,"handler":10,"lieutenant":4,"commander":4,"high_commander":1}` |
 
 ### Defend against office raid
@@ -2288,7 +2306,6 @@ A cult is about to storm one of your field offices. Hold it.
 | `expires_in_turns`           | `1`                                                                   |
 | `combat_map`                 | `agency_office`                                                       |
 | `team_limit`                 | `24`                                                                  |
-| `ground_factor`              | `1.45`                                                                |
 | `enemies`                    | `{"initiate":3,"operative":3,"soldier":4,"handler":2,"lieutenant":1}` |
 
 ### Foil bioweapon release
@@ -2305,7 +2322,6 @@ A cult is ready to release a plague it has bred. If it gets out, the Campaign is
 | `expires_in_turns` | `3` |
 | `combat_map` | `research_campus` |
 | `team_limit` | `80` |
-| `ground_factor` | `1.4` |
 | `enemies` | `{"operative":30,"soldier":24,"elite":8,"handler":6,"lieutenant":6,"commander":3,"high_commander":1}` |
 
 ### Foil business extortion
@@ -2322,7 +2338,6 @@ A cult is squeezing local businesses for [money](#money-and-funding). Break the 
 | `expires_in_turns`        | `1`                                        |
 | `combat_map`              | `restaurant_street`                        |
 | `team_limit`              | `16`                                       |
-| `ground_factor`           | `1.2`                                      |
 | `enemies`                 | `{"initiate":6,"operative":2,"handler":1}` |
 
 ### Foil financial heist
@@ -2339,7 +2354,6 @@ A cult is after a fortune that would fund it for years. Stop the heist before th
 | `expires_in_turns`     | `1`                                                                     |
 | `combat_map`           | `bank_square`                                                           |
 | `team_limit`           | `40`                                                                    |
-| `ground_factor`        | `1.5`                                                                   |
 | `enemies`              | `{"initiate":12,"operative":10,"soldier":4,"handler":6,"lieutenant":1}` |
 
 ### Foil infrastructure attack
@@ -2356,7 +2370,6 @@ A cult is about to strike a power grid or a water supply. Whole cities depend on
 | `expires_in_turns` | `1` |
 | `combat_map` | `waterworks` |
 | `team_limit` | `40` |
-| `ground_factor` | `1.1` |
 | `enemies` | `{"initiate":8,"operative":8,"soldier":6,"elite":2,"handler":4,"lieutenant":2,"commander":1}` |
 
 ### Foil nuclear plant bombing
@@ -2373,7 +2386,6 @@ A cult means to blow up a nuclear plant. If it blows, a whole region is poisoned
 | `expires_in_turns`           | `1`                                                                                |
 | `combat_map`                 | `nuclear_plant`                                                                    |
 | `team_limit`                 | `60`                                                                               |
-| `ground_factor`              | `1`                                                                                |
 | `enemies`                    | `{"operative":16,"soldier":16,"elite":6,"handler":4,"lieutenant":4,"commander":1}` |
 
 ### Foil prison break
@@ -2390,7 +2402,6 @@ A cult is storming a prison to free its captured fighters. If they walk out, the
 | `expires_in_turns` | `1` |
 | `combat_map` | `prison` |
 | `team_limit` | `60` |
-| `ground_factor` | `1` |
 | `enemies` | `{"initiate":24,"operative":8,"soldier":12,"elite":4,"handler":6,"lieutenant":3,"commander":1}` |
 
 ### Foil recruitment push
@@ -2407,7 +2418,6 @@ A cult is recruiting openly. Break up the rally before the cult grows.
 | `expires_in_turns`      | `1`                            |
 | `combat_map`            | `community_hall`               |
 | `team_limit`            | `12`                           |
-| `ground_factor`         | `1.15`                         |
 | `enemies`               | `{"initiate":4,"operative":1}` |
 
 ### Foil sabotage
@@ -2424,7 +2434,6 @@ A cult plans to strike critical infrastructure. Stop the saboteurs before the bl
 | `expires_in_turns` | `1`                                                    |
 | `combat_map`       | `substation`                                           |
 | `team_limit`       | `16`                                                   |
-| `ground_factor`    | `1.4`                                                  |
 | `enemies`          | `{"initiate":2,"operative":2,"soldier":2,"handler":1}` |
 
 ### Foil supply theft
@@ -2441,7 +2450,6 @@ A cult is stealing supplies to arm its members. Catch the thieves before the goo
 | `expires_in_turns`  | `1`                            |
 | `combat_map`        | `medical_depot`                |
 | `team_limit`        | `16`                           |
-| `ground_factor`     | `1.2`                          |
 | `enemies`           | `{"initiate":4,"operative":3}` |
 
 ### Foil VIP assassination
@@ -2458,7 +2466,6 @@ A cult has marked a public figure for death. Reach the killers before they reach
 | `expires_in_turns`       | `1`                                        |
 | `combat_map`             | `country_hotel`                            |
 | `team_limit`             | `16`                                       |
-| `ground_factor`          | `1.25`                                     |
 | `enemies`                | `{"soldier":2,"handler":4,"lieutenant":1}` |
 
 ### Foil warhead launch
@@ -2475,7 +2482,6 @@ A cult has seized a nuclear warhead and the means to launch it. If it flies, the
 | `expires_in_turns`    | `3`                                                                         |
 | `combat_map`          | `missile_base`                                                              |
 | `team_limit`          | `60`                                                                        |
-| `ground_factor`       | `1.2`                                                                       |
 | `enemies`             | `{"soldier":24,"elite":16,"lieutenant":6,"commander":3,"high_commander":1}` |
 
 ### Intercept arms deal
@@ -2492,7 +2498,6 @@ A cult is buying military weapons. Hit the exchange before the shipment changes 
 | `expires_in_turns`    | `1`                                                                    |
 | `combat_map`          | `desert_airstrip`                                                      |
 | `team_limit`          | `40`                                                                   |
-| `ground_factor`       | `1.1`                                                                  |
 | `enemies`             | `{"initiate":4,"operative":8,"soldier":10,"handler":4,"lieutenant":3}` |
 
 ### Raid HQ
@@ -2509,7 +2514,6 @@ The final assault on the headquarters of a cult. Winning it puts the [Cult leade
 | `expires_in_turns` | `3`                                                                                         |
 | `combat_map`       | `temple`                                                                                    |
 | `team_limit`       | `60`                                                                                        |
-| `ground_factor`    | `1.7`                                                                                       |
 | `enemies`          | `{"soldier":32,"elite":12,"lieutenant":6,"commander":4,"high_commander":2,"cult_leader":1}` |
 | `on_win`           | `[{"money":100000},{"funding":300},{"panic":-20}]`                                          |
 
@@ -2527,7 +2531,6 @@ The hub that keeps the cult supplied. Taking it will hurt the cult for a long ti
 | `expires_in_turns` | `3` |
 | `combat_map` | `logistics_hub` |
 | `team_limit` | `40` |
-| `ground_factor` | `1.1` |
 | `enemies` | `{"initiate":6,"operative":10,"soldier":6,"elite":2,"handler":4,"lieutenant":2,"commander":1}` |
 | `on_win` | `[{"money":10000},{"funding":60},{"panic":-5}]` |
 
@@ -2545,7 +2548,6 @@ A fortified outpost where the cult gathers its people. Expect a determined defen
 | `expires_in_turns` | `3`                                                                   |
 | `combat_map`       | `forest_outpost`                                                      |
 | `team_limit`       | `24`                                                                  |
-| `ground_factor`    | `1.4`                                                                 |
 | `enemies`          | `{"initiate":4,"operative":8,"soldier":2,"handler":3,"lieutenant":1}` |
 | `on_win`           | `[{"money":4000},{"funding":30},{"panic":-2}]`                        |
 
@@ -2563,7 +2565,6 @@ A fortress that a [high commander](#high-commander) rules like a small kingdom. 
 | `expires_in_turns`         | `3`                                                                        |
 | `combat_map`               | `stone_fort`                                                               |
 | `team_limit`               | `40`                                                                       |
-| `ground_factor`            | `1.25`                                                                     |
 | `enemies`                  | `{"soldier":24,"elite":6,"lieutenant":4,"commander":2,"high_commander":1}` |
 | `on_win`                   | `[{"money":30000},{"funding":150},{"panic":-10}]`                          |
 
@@ -2581,7 +2582,6 @@ Storm the safehouse of a cult before it is moved. Expect it to be well guarded.
 | `expires_in_turns` | `3`                                           |
 | `combat_map`       | `suburban_house`                              |
 | `team_limit`       | `16`                                          |
-| `ground_factor`    | `1.2`                                         |
 | `enemies`          | `{"initiate":4,"operative":4,"handler":1}`    |
 | `on_win`           | `[{"money":500},{"funding":10},{"panic":-1}]` |
 

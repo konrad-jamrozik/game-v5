@@ -150,7 +150,7 @@ The Options say how the steps play, e.g. how long one attack takes. They are set
 
 The attack being played is told in words as well, from its attacker and its target to its result, and so is the [Combat outcome](../../mechanics/combat.md#combat-rounds-and-results) at the end. They name the chance of a hit and what it follows from, i.e. how good the attacker is, how far away the target is, and whether the target is in cover, and then what the attack took from whom. These words never move the controls below them as the attacks are played.
 
-Beside the attack stand the [Combat ratings](../../mechanics/combat.md#condition-and-strength-in-a-fight) of the two sides as of the last Combat round completed. That of the Enemies counts the [Ground factor](../../mechanics/missions.md#glossary) all the time, so that the two compare as they did before the fight.
+Beside the attack stand the [Combat ratings](../../mechanics/combat.md#condition-and-strength-in-a-fight) of the two sides as of the last Combat round completed.
 
 ## Attack list colours
 

@@ -40,17 +40,20 @@ The setup is among the [view options](combat-simulator.md#view-options) of the C
 
 ## Combat ratings of the teams
 
-How even a fight is should be seen before it is fought, so that the Game designer can tune a team against a Mission site by its numbers. So the [Combat ratings](../../mechanics/combat.md#condition-and-strength-in-a-fight) of both sides, and the one as a share of the other, follow every change of the teams at once and need no fight. That of the Enemies counts the [Ground factor](../../mechanics/missions.md#glossary) of the Combat map, as it does [where a team is chosen](missions-view.md#combat-ratings).
+How even a fight is should be seen before it is fought, so that the Game designer can tune a team against a Mission site by its numbers. So the [Combat ratings](../../mechanics/combat.md#condition-and-strength-in-a-fight) of both sides, and the one as a share of the other, follow every change of the teams at once and need no fight.
 
 # Seed
 
 The same teams with the same seed fight the same Quick combat, so the Game designer sees one again by fighting it again, and another seed shows the same teams fighting another way. A [Tactical setup seed](../../mechanics/tactical-combat.md#play) given in place of the seed sets the teams, the Combat map, and the seed to its own, so that a fight that was seen in one kind of Combat is tried in the other. Where no row can hold one of its Combatants, e.g. an Agent who has trained, or where it was fought with another [Variant](../../foundation/variants.md#glossary) than the one that is tried, the fight is fought just as the Tactical setup seed holds it.
 
-# Odds of the teams
+# How likely the teams are to win
 
-A single Quick combat says little about a team, because chance has a large part in it. So the [Odds of a Mission](../../mechanics/quick-combat.md#odds-of-a-mission) stand beside the Combat ratings and follow every change of the teams as well. The Quick combats from which they come tell more than how many of them are won. So the Game designer also reads how many ended with each [Combat outcome](../../mechanics/combat.md#combat-rounds-and-results), and how many of each side were dead or [Incapacitated](../../mechanics/combat.md#condition-and-strength-in-a-fight) on average.
+Two estimates stand beside the Combat ratings and follow every change of the teams as well:
 
-The seed of the setup has no part in this. It decides only how the one Quick combat goes that the Game designer watches.
+- **[Odds of a Mission](../../mechanics/odds-of-a-mission.md#glossary):** they are the better estimate, but there are none for every fight. They tell only of Agents with what an [Agent](../../mechanics/domain-model.md#agency-and-agents) can have in a Campaign, against the Enemies of a Mission site and on its Combat map.
+- **[Quick win rate](../../mechanics/quick-combat.md#glossary):** it is known for any two teams. The Quick combats from which it comes tell more than how many of them are won. So the Game designer also reads how many ended with each [Combat outcome](../../mechanics/combat.md#combat-rounds-and-results), and how many of each side were dead or [Incapacitated](../../mechanics/combat.md#condition-and-strength-in-a-fight) on average.
+
+The seed of the setup has no part in either. It decides only how the one Quick combat goes that the Game designer watches.
 
 # Screenshot
 

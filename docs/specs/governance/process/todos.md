@@ -214,37 +214,6 @@ How it is done is written in `.claude/skills/foretell-the-winner.md`, and the to
 
 Finished when a Quick combat meets its Balance target: in no Match-up is it Won more than 5 of 100 times more often, or less often, than the Tactical combat. That holds on the whole, but not yet for a team of a given strength or at each Mission site.
 
-# Show the Odds of a Mission in the Campaign
-
-- Added: 2026-12-29 08:50 PST
-- T3 thread: Simulator tooling cleanup
-- T3 thread ID: `1d1f503f-7601-4bb6-b847-31a000e8c126`
-
-Show the Player the Odds of a Mission while they choose the team for it. Today only the simulators show them. This waits until the first Balance pass is over, because the Weapons may change in it, and Quick combat has to be measured again after that. Quick combat also has to be right for strong teams first, or a good team would look risky.
-
-- **For the Player:** the odds stand beside the team as a label, a number, and a bar, and follow every change to the team. The tooltip tells the range and links to an article of the Compendium. Missions View specifies how the Player sees them; what they are and which labels they have is in Quick Combat already.
-- **For the Basic Autopilot AI:** it picks a few teams by their Combat ratings and sends the one with the best odds. It has time for fewer Quick combats than the Player, so its odds are less exact. It still knows nothing that the Player could not know.
-- **For the Compendium:** the article below.
-
-Finished when the Player sees the odds and can read the article, and when the Basic Autopilot AI wins at least as many of 200 Campaigns with the odds as without them, while each Campaign is still played fast enough.
-
-## The article that explains the odds
-
-The Game designer approved this explanation on 2026-12-28 and called it excellent. So keep it, and only fit its numbers and terms to the game:
-
-> **Good, about 87%. Roughly 78 to 96%**
->
-> Think of a commander who tells you: "My best estimate is 87%. I could be wrong about that, but I am 95% confident that the real chance is between 78% and 96%." There are two different uncertainties in that sentence.
->
-> - 87% is about the battle. Even if the commander knew the chance perfectly, you could still lose. That is the risk of the Mission itself.
-> - 78 to 96% is about the commander. It says how well they know that chance. A better commander gives you a narrower range, but the battle does not get any safer.
->
-> The commander has two reasons to be unsure. They played the battle through only 200 times in a war game, and with more games they would be surer. And the war game is not the real battle. Playing it more often does not help with that, only a better war game does.
->
-> What "95% confident" means: if this commander gives you such a range for 100 different Missions, the real chance lies inside it for at least about 95 of them. It is more likely near 87% than near 78% or 96%.
->
-> What to do with it: decide by the "Good, about 87%", and use the range as a warning of how bad it could be. E.g., if you would still go at 78%, then go.
-
 # Make the Combats of the game simpler than those of the simulators
 
 - Added: 2026-12-29 08:50 PST

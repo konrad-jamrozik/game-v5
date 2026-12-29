@@ -1,0 +1,35 @@
+id: mechanics_odds
+type: CompendiumArticle
+category: mechanics
+listed_under: combat
+title: Odds of a Mission
+terms: [Odds of a Mission, odds, Odds strength, Odds strengths]
+body: >-
+  The odds say how likely your team is to win at a Mission site. Think of an adviser who tells you: "My best estimate is
+  85%, and I am usually within 5 points of it." There are two different uncertainties in that sentence.
+formulas:
+  - label: 'The 85% are about the battle'
+    text: 'Even if the adviser knew the chance perfectly, you could still lose. That is the risk of the Mission itself'
+  - label: 'The 5 points are about the adviser'
+    text: 'They say how well the adviser knows that chance. A better adviser gets closer to it, but the battle does not get any safer'
+  - label: 'Why the adviser is unsure'
+    text: 'They have never seen this team fight, but they know thousands of other fights from war games. And they look only at levels, Health, armor, weapons, Explosives, and exhaustion'
+  - label: 'What to do with it'
+    text: 'Decide by the "Good, about 85%", and use the 5 points as a warning of how bad it could be: if you would still go at 80%, then go'
+  - label: 'Odds to win'
+    text: '= 1 ÷ (1 + (N ÷ S)^d), where the article of the Mission site states N, the Odds strength that wins there every second time, and d; the higher d is, the less luck decides there'
+  - label: 'S, the Odds strength of your team'
+    text: '= the sum of the Odds strengths of its Agents able to fight'
+  - label: 'Odds strength of an Agent'
+    text: '= L × H × T × W × E'
+  - label: 'L, for their Attributes'
+    text: '= {odds_model.level}^(Average level − {odds_model.base_level})'
+  - label: 'H, for their Health and armor'
+    text: '= {odds_model.health}^log₂((Health left + armor left) ÷ {odds_model.base_health}), so twice as much counts {odds_model.health} times'
+  - label: 'T, for their exhaustion'
+    text: '= {odds_model.exhaustion}^((exhaustion − {odds_model.exhaustion_free_points}) ÷ 10), at most 1'
+  - label: 'W, for their weapon'
+    text: '= the number that its article states, e.g. {odds_model.weapons.rifle} for a {rifle.name}; whoever has no rounds for it counts as if they had only a {knife.name}'
+  - label: 'E, for their Explosives'
+    text: '= the numbers that the article of each kind states, one for the first of the kind and one for each further, all multiplied with each other; 1 for whoever carries none'
+see_also: [mechanics_combat_rating, mechanics_missions, mechanics_combat, mechanics_combat_outcome]

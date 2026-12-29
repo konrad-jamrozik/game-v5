@@ -5,7 +5,7 @@
 | Spec ID | QCOMBAT |
 | Family | Mechanics |
 | Audience | Engine designer, Content designer, AI designer, Implementer |
-| Owns | What a Quick combat is for, how it goes without a Combat map, what the Odds of a Mission are, what they foretell, and how they are told, where the numbers of a Quick combat come from, and what the QuickCombatModel and QuickCombatGround GDRs mean. |
+| Owns | What a Quick combat is for, how it goes without a Combat map, what the Quick win rate is, where the numbers of a Quick combat come from, and what the QuickCombatModel and QuickCombatGround GDRs mean. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -14,7 +14,7 @@ A [Tactical combat](tactical-combat.md) follows every Step, every look, and ever
 
 The same Combatants fight in it, with the same Attributes, Weapons, Armor, and Explosives, but nobody stands anywhere. What a Combat map means for a fight is put into a few numbers, e.g. how far apart the two sides are on it and how often each of them has cover.
 
-So a Quick combat is an estimate. Its numbers are measured from Tactical combats, so that both kinds are won about as often and cost about as many Agents. A single one may still end unlike the Tactical combat that it stands for. Many of them together tell how likely a team is to win: the Odds of a Mission.
+So a Quick combat is an estimate. Its numbers are measured from Tactical combats, so that both kinds are won about as often and cost about as many Agents. A single one may still end unlike the Tactical combat that it stands for, but the average of many tells something.
 
 Quick Combat builds on Tactical Combat, [Tactical Strain](tactical-strain.md), and [Tactical AI](tactical-ai.md). They say what a shot, a Blast, a wound, or a fright does to a Combatant, and Quick Combat says how often it comes to that.
 
@@ -23,8 +23,7 @@ Quick Combat builds on Tactical Combat, [Tactical Strain](tactical-strain.md), a
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
 | Quick combat | A [Combat](combat.md#combat-rounds-and-results) in which nobody stands anywhere: it is worked out from the [Combatants](domain-model.md#combatants) of both sides and a few numbers that stand for a [Combat map](tactical-combat.md#combat-map), one [Combat round](combat.md#combat-rounds-and-results) after another. | Abstract Combat; simple Combat; Detached Combat |
-| Odds of a Mission | How likely a team of [Agents](domain-model.md#agency-and-agents) is to win at a [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions): the share of [200 Quick combats](#odds-of-a-mission) between this team and the [Enemies](domain-model.md#combatants) there that it wins. | Win chance; win probability; success chance |
-| Actual win rate | How often a team really wins at a Mission site: the share of its [Tactical combats](tactical-combat.md#combat-map) there that are [Won](combat.md#combat-rounds-and-results). Of several teams together it is that share of all their Tactical combats. The [Combat rating](combat.md#condition-and-strength-in-a-fight) and the Odds of a Mission foretell it. | Real win rate; true win rate |
+| Quick win rate | How often a team of Agents wins as a Quick combat at a [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions): the share of [200 Quick combats](#quick-win-rate) against the Enemies there that it wins. | Quick odds; simulated odds |
 
 # Course of a Quick combat
 
@@ -75,41 +74,14 @@ Nobody could tell by looking at a Combat map how much room it gives to a side. S
 
 **Informative rationale:** In the Implementation, `npm run match-ups:fight -- --course` fights Tactical combats of teams that a player might send, at every kind of Mission site, and writes down what happened in each Combat round. `npm run quick:fit` finds the numbers from that and writes them as content. `npm run quick:compare` fights each of those Combats again, many times as a Quick combat, and tells where the two kinds differ.
 
-# Odds of a Mission
+# Quick win rate
 
-A [Combat rating](combat.md#combat-rating) says how strong a team is in general. It knows neither the Combat map nor who waits there, so it cannot say whether the team will win here. E.g., a team that is at its best from close up counts for much, and yet on an open field it may be shot down before it gets close. The Odds of a Mission answer that question. The Mission is fought many times as a Quick combat, each time with other luck, and the wins are counted.
+How likely a team is to win a Mission is told by the Odds of a Mission. They were learned from Tactical combats, but they are known only for what an [Agent](domain-model.md#agency-and-agents) can have in a [Campaign](../foundation/core-concepts.md#campaign-and-session), and only for the values with which these Tactical combats were fought. The Quick win rate estimates the same for any two sides and with any values: they fight many times as a Quick combat, each time with other luck, and the wins are counted. So it serves the Game designer, who tries out what is not in the game yet.
 
-- **Always 200 Quick combats:** they take a fraction of a second. So the odds follow every change to a team, and nobody has to ask for them. None are fought in advance, because hardly any team would find a close match among them, and each change to a Weapon or to a rule would make them out of date.
-- **The same luck before and after a change:** the 200 Quick combats always have the same seeds. So when the odds change, that comes from what was changed, and hardly from chance.
-- **The same for everybody:** whoever asks for the odds of a team at a Mission site gets the same number, e.g. the player and the Game designer.
+- **Always 200 Quick combats:** they take a fraction of a second. So the Quick win rate follows every change to a team, and nobody has to ask for it.
+- **The same luck before and after a change:** the 200 Quick combats always have the same seeds. So when the Quick win rate changes, that comes from what was changed, and hardly from chance.
 
-## How exact they are
-
-The Odds of a Mission are an estimate, for two reasons. The first is that a Quick combat is not a Tactical combat. Of 100 Quick combats a team may win up to 5 more or 5 fewer than of 100 Tactical combats at the same Mission site. The second is that only 200 of them are counted, so chance moves the share as well.
-
-Both together, odds of 90% may be off by about 9 of 100, and odds of 50% by about 11. In 5 of 100 cases they may be off by more. That is exact enough to choose a team by. More Quick combats would not help much, because the first reason would stay.
-
-## How they are told
-
-A bare number looks exact, and people easily take 80% for certain. So the odds are told by a label first and the number beside it, e.g. "Good, about 87%". The range in which the real odds most likely lie is told to whoever asks for more, e.g. "Roughly 78 to 96%, estimated from 200 Quick combats".
-
-| Odds        | Label              |
-| ----------- | ------------------ |
-| 95% to 100% | Excellent          |
-| 90% to 94%  | Very good          |
-| 85% to 89%  | Good               |
-| 80% to 84%  | Somewhat risky     |
-| 70% to 79%  | Risky              |
-| 60% to 69%  | Very risky         |
-| 50% to 59%  | Reckless           |
-| 40% to 49%  | Very reckless      |
-| 30% to 39%  | Extremely reckless |
-| 20% to 29%  | Desperate          |
-| 10% to 19%  | Very desperate     |
-| 1% to 9%    | Almost hopeless    |
-| 0%          | Hopeless           |
-
-The labels are strict, because a [Campaign](../foundation/core-concepts.md#campaign-and-session) is made of many Missions. A team that wins four of five times sounds safe, but whoever always sends such teams loses every fifth Mission.
+It is less exact than the Odds of a Mission, for two reasons. A Quick combat is not a Tactical combat, and at some Mission sites the two end very differently. And only 200 of them are counted, so chance moves the share as well. More of them would not help much, because the first reason would stay.
 
 # QuickCombatModel
 
