@@ -5,7 +5,7 @@
 | Spec ID | QSIM |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | What the Quick combat simulator is for, why it stands apart from a Campaign, what it shares with the rest of the Combat simulator, how the teams it sets against each other come about, and what it tells of many fights at once. |
+| Owns | What the Quick combat simulator is for, why it stands apart from a Campaign, what it shares with the rest of the Combat simulator, how the teams it sets against each other come about, and what it tells of many Quick combats of the same teams. |
 | Conventions | [Specification Conventions](../../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -46,9 +46,11 @@ How even a fight is should be seen before it is fought, so that the Game designe
 
 The same teams with the same seed fight the same Quick combat, so the Game designer sees one again by fighting it again, and another seed shows the same teams fighting another way. A [Tactical setup seed](../../mechanics/tactical-combat.md#play) given in place of the seed sets the teams, the Combat map, and the seed to its own, so that a fight that was seen in one kind of Combat is tried in the other. Where no row can hold one of its Combatants, e.g. an Agent who has trained, or where it was fought with another [Variant](../../foundation/variants.md#glossary) than the one that is tried, the fight is fought just as the Tactical setup seed holds it.
 
-# Odds
+# Odds of the teams
 
-A single fight says little about a team, because chance has a large part in it. So the Game designer can have the same two teams fight many Quick combats at once, each with a seed of its own. What they read is how many of them ended with each [Combat outcome](../../mechanics/combat.md#combat-rounds-and-results), and how many of each side were dead or [Incapacitated](../../mechanics/combat.md#condition-and-strength-in-a-fight) on average.
+A single Quick combat says little about a team, because chance has a large part in it. So the [Odds of a Mission](../../mechanics/quick-combat.md#odds-of-a-mission) stand beside the Combat ratings and follow every change of the teams as well. The Quick combats from which they come tell more than how many of them are won. So the Game designer also reads how many ended with each [Combat outcome](../../mechanics/combat.md#combat-rounds-and-results), and how many of each side were dead or [Incapacitated](../../mechanics/combat.md#condition-and-strength-in-a-fight) on average.
+
+The seed of the setup has no part in this. It decides only how the one Quick combat goes that the Game designer watches.
 
 # Screenshot
 

@@ -5,7 +5,7 @@
 | Spec ID | BALANCE |
 | Family | Mandatory |
 | Audience | Game designer, AI designer, Implementer |
-| Owns | What an agent may measure, try out, and change of the balance of the game, how the Game designer approves it, and where the results go. |
+| Owns | What an agent may measure, try out, and change of the balance of the game, how the Game designer approves it, by which Combats it is measured, and where the results go. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Implementation Specification Conventions](../../governance/conventions/implementation-spec-conventions.md) |
 
 # Overview
@@ -111,6 +111,39 @@ They split the balance into two tasks that can be solved one after the other. Th
 - **A check of everything else:** no Campaign without a Cheat may do better than the best Limit case. Where one does, the game or the measurement has a mistake, which must be found before anything else is measured.
 
 `npm run balance:limits` in the [Implementation repo](implementation-placement.md#glossary) plays them all and prints them as one table. It is a Balancing run like any other, and needs an approved Balancing request.
+
+# Match-ups
+
+What a Weapon is worth cannot be read off its values, and not off a single [Combat](../../design/mechanics/combat.md#combat-rounds-and-results) either. It shows when the same team meets the same [Enemies](../../design/mechanics/domain-model.md#combatants) many times with each Weapon. So whatever measures how well the [Combat rating](../../design/mechanics/combat.md#what-a-higher-combat-rating-is-worth) and the [Odds of a Mission](../../design/mechanics/quick-combat.md#odds-of-a-mission) foretell the winner must use [Match-ups](../../design/ui/screens/values-screen.md#glossary). In a Match-up a single thing is changed, and everything else stays as it is, also the seeds. So whatever changes in the wins comes from that one thing.
+
+## Which Match-ups count
+
+The Combat rating becomes right for the Match-ups that are chosen. So each must be a Combat that a Player might really start. They are built in three steps:
+
+1. **What a Player could have:** for an early, a middle, and a late [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns) it is set how much [money](../../design/mechanics/domain-model.md#campaign-standing) there is for equipment, which [Items](../../design/mechanics/equipment.md#glossary) can be bought by then, how many [Agents](../../design/mechanics/domain-model.md#agency-and-agents) can be sent, and how many Missions they have survived. The [Limit cases](#limit-cases) tell how poor or how rich a Player can be by then.
+2. **Different ways to use it:** from the same means very different teams are built. They are either many weak Agents with two very good ones, or a few very good Agents with very good equipment. Some, but fewer, have somewhat more Agents than are needed. No team is built that no Player would send, e.g. a few new Agents where they cannot win, or new Agents with the best equipment beside very good ones with a knife.
+3. **Only those that are open:** a Match-up that nearly always ends in the same way as a [Quick combat](../../design/mechanics/quick-combat.md#glossary), whatever is changed in it, tells nothing and is left out.
+
+Everything that can be bought by then is tried in each Match-up, also what looks bad. E.g., for the Weapons, first everybody in the team has the same one. Then only a third of the team has it, and the others keep the usual one, because a Weapon may be good for a few and bad for all. The Armors, the [Explosives](../../design/mechanics/tactical-combat.md#blasts), the [Attributes](../../design/mechanics/attributes.md#glossary), and the [exhaustion](../../design/mechanics/agents-spec.md#condition-of-a-combatant) are tried like that too, each by itself.
+
+The choice must use neither the Combat rating nor teams that an [Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access) has sent. The Combat rating is what the Match-ups check, and an Autopilot AI chooses its teams by it. E.g., it avoids a Weapon with a low Combat rating, so its Combats could never show that this Combat rating is wrong. Teams that the Player or an Autopilot AI has sent serve only as a last test, because a finished formula has to be right for them too.
+
+## From Match-ups to better numbers
+
+Better numbers are found in four steps. The same Tactical combats serve the Combat rating and the [Odds of a Mission](../../design/mechanics/quick-combat.md#glossary), so they are fought only once.
+
+| Step | What is done | With |
+| --- | --- | --- |
+| Fight and keep | All Match-ups are fought as Quick combats, which takes minutes and tells which are open. Then they are fought as [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map), which takes hours. All of them stay [in the folder](../../design/ui/tactical-recordings.md#folder) as one [Match-up run](../../design/ui/screens/values-screen.md#glossary). | `npm run match-ups:fight` |
+| Compare | How often a team should have won by each number is laid beside how often it won, for teams with a lower and with a higher Combat rating than the Enemies, for each Weapon, and for each kind of Mission site. | `npm run rating:compare`, or the [Values screen](../../design/ui/screens/values-screen.md#how-well-the-winner-is-foretold) |
+| Adjust | A command finds the numbers of the formula, or those of Quick combat, that foretell the winner best. | `npm run rating:fit`, or `npm run quick:fit` |
+| Check | New Tactical combats are compared, which had no part in finding the numbers. Otherwise the numbers might fit only the chance of the old ones. | `npm run match-ups:fight` with another seed |
+
+Every step needs an approved Balancing request but Compare, which has nothing new fought.
+
+## When Tactical combats no longer count
+
+A Tactical combat tells only of the game in which it was fought. After a change to what equipment does, to a Combat map, to a rule of the Tactical combat, or to the Tactical AI, those that would now go otherwise no longer count, and whatever shows them must say so. A changed formula of the Combat rating leaves them as they are but for one thing: a side considers retreating by it. So formulas may be compared on the old ones, but the one that is chosen must be checked on new ones.
 
 # Results
 

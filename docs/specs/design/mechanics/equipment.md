@@ -79,6 +79,8 @@ An Agent of the initial roster comes with the Weapon and the Armor of their [Age
 
 The Agency buys Unlocked Items and rounds at their `price`, as many as it can pay for, and has them in Storage at once. The `price` of an AmmoType pays for several rounds together, because one round is worth less than the least amount of money there is.
 
+What costs more has to be worth more. Of two Weapons, a team must win more often with the one that has the higher `price`, on average over all the Missions that a player might start, and that one must have the higher [Combat rating](combat.md#condition-and-strength-in-a-fight). The same holds for Armors and for [Explosives](tactical-combat.md#blasts). In a single Combat the cheaper one may still be the better one, e.g. where it suits the ground.
+
 # Selling Items
 
 The Agency can sell any Item and any rounds it owns, Unlocked or not, for a share of their `price`. Selling may also take Items off the Agents who have them, from those of the lowest [Average level](attributes.md#glossary) first. Whoever gives up their Weapon or their Armor in this way is left with the Fallback Weapon or the Fallback Armor.

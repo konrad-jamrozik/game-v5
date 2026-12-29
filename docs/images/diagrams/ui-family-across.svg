@@ -25,18 +25,18 @@
   <text class="legend" x="66" y="36">referenced by</text>
   <rect class="box external" x="182.4" y="25" width="22" height="14" rx="3"/>
   <text class="legend" x="214.4" y="36">another family</text>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1291.7 353.5 C 1291.7 451.3 1424.2 451.3 1424.2 549 L 1424.2 613 C 1424.2 649 1367.3 649 1367.3 685 L 1367.3 749 C 1367.3 785 1292.6 785 1292.6 821 L 1292.6 866 C 1292.6 900.5 1228.6 900.5 1228.6 935"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1366.5 353.5 C 1366.5 451.3 1439 451.3 1439 549 L 1439 613 C 1439 649 1402.4 649 1402.4 685 L 1402.4 749 C 1402.4 785 1426.9 785 1426.9 821 L 1426.9 866 C 1426.9 900.5 1459.4 900.5 1459.4 935"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1085.5 603.5 C 1085.5 644.3 773.8 644.3 773.8 685 L 773.8 749 C 773.8 785 611.6 785 611.6 821 L 611.6 866 C 611.6 902 533.1 902 533.1 938 L 533.1 983 C 533.1 1017.5 461.1 1017.5 461.1 1052"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 569.3 613 C 569.3 649 877.3 649 877.3 685 L 877.3 749 C 877.3 785 998.6 785 998.6 821 L 998.6 866 C 998.6 900.5 880.2 900.5 880.2 935"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 468.2 613 C 468.2 649 78.2 649 78.2 685 L 78.2 749 C 78.2 785 38 785 38 821 L 38 866 C 38 902 89.4 902 89.4 938 L 89.4 983 C 89.4 1017.5 120.7 1017.5 120.7 1052"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 518.8 613 C 518.8 649 342.6 649 342.6 685 L 342.6 749 C 342.6 785 108.1 785 108.1 821 L 108.1 866 C 108.1 902 297.9 902 297.9 938 L 297.9 983 C 297.9 1017.5 357.1 1017.5 357.1 1052"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 756.6 603.5 C 756.6 644.3 510.8 644.3 510.8 685 L 510.8 749 C 510.8 785 135.4 785 135.4 821 L 135.4 866 C 135.4 902 310.7 902 310.7 938 L 310.7 983 C 310.7 1017.5 383.1 1017.5 383.1 1052"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 841.2 603.5 C 841.2 644.3 865.3 644.3 865.3 685 L 865.3 749 C 865.3 785 824.2 785 824.2 821 L 824.2 866 C 824.2 902 617.1 902 617.1 938 L 617.1 983 C 617.1 1017.5 613.9 1017.5 613.9 1052"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1238.8 749 C 1238.8 785 1094.4 785 1094.4 821 L 1094.4 866 C 1094.4 900.5 915.9 900.5 915.9 935"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 458.8 739.5 C 458.8 780.3 836.2 780.3 836.2 821 L 836.2 866 C 836.2 900.5 738.8 900.5 738.8 935"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 394.7 739.5 C 394.7 780.3 26 780.3 26 821 L 26 866 C 26 902 77.4 902 77.4 938 L 77.4 983 C 77.4 1017.5 94.7 1017.5 94.7 1052"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 426.7 739.5 C 426.7 780.3 96.1 780.3 96.1 821 L 96.1 866 C 96.1 902 285.9 902 285.9 938 L 285.9 983 C 285.9 1017.5 331.1 1017.5 331.1 1052"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1291.7 344 C 1291.7 437 1424.2 437 1424.2 530 L 1424.2 594 C 1424.2 630 1367.3 630 1367.3 666 L 1367.3 749 C 1367.3 785 1292.6 785 1292.6 821 L 1292.6 866 C 1292.6 900.5 1228.6 900.5 1228.6 935"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1366.5 344 C 1366.5 437 1439 437 1439 530 L 1439 594 C 1439 630 1402.4 630 1402.4 666 L 1402.4 749 C 1402.4 785 1426.9 785 1426.9 821 L 1426.9 866 C 1426.9 900.5 1459.4 900.5 1459.4 935"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1085.5 584.5 C 1085.5 625.3 773.8 625.3 773.8 666 L 773.8 749 C 773.8 785 611.6 785 611.6 821 L 611.6 866 C 611.6 902 533.1 902 533.1 938 L 533.1 983 C 533.1 1017.5 461.1 1017.5 461.1 1052"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 569.3 594 C 569.3 630 877.3 630 877.3 666 L 877.3 749 C 877.3 785 998.6 785 998.6 821 L 998.6 866 C 998.6 900.5 880.2 900.5 880.2 935"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 468.2 594 C 468.2 630 78.2 630 78.2 666 L 78.2 749 C 78.2 785 38 785 38 821 L 38 866 C 38 902 89.4 902 89.4 938 L 89.4 983 C 89.4 1017.5 120.7 1017.5 120.7 1052"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 518.8 594 C 518.8 630 342.6 630 342.6 666 L 342.6 749 C 342.6 785 108.1 785 108.1 821 L 108.1 866 C 108.1 902 297.9 902 297.9 938 L 297.9 983 C 297.9 1017.5 357.1 1017.5 357.1 1052"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 756.6 584.5 C 756.6 625.3 510.8 625.3 510.8 666 L 510.8 749 C 510.8 785 135.4 785 135.4 821 L 135.4 866 C 135.4 902 310.7 902 310.7 938 L 310.7 983 C 310.7 1017.5 383.1 1017.5 383.1 1052"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 841.2 584.5 C 841.2 625.3 865.3 625.3 865.3 666 L 865.3 749 C 865.3 785 824.2 785 824.2 821 L 824.2 866 C 824.2 902 617.1 902 617.1 938 L 617.1 983 C 617.1 1017.5 613.9 1017.5 613.9 1052"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1238.8 739.5 C 1238.8 780.3 1094.4 780.3 1094.4 821 L 1094.4 866 C 1094.4 900.5 915.9 900.5 915.9 935"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 458.8 730 C 458.8 775.5 836.2 775.5 836.2 821 L 836.2 866 C 836.2 900.5 738.8 900.5 738.8 935"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 394.7 730 C 394.7 775.5 26 775.5 26 821 L 26 866 C 26 902 77.4 902 77.4 938 L 77.4 983 C 77.4 1017.5 94.7 1017.5 94.7 1052"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 426.7 730 C 426.7 775.5 96.1 775.5 96.1 821 L 96.1 866 C 96.1 902 285.9 902 285.9 938 L 285.9 983 C 285.9 1017.5 331.1 1017.5 331.1 1052"/>
   <path class="edge edge-references" marker-end="url(#head-references)" d="M 210.4 749 C 210.4 785 50 785 50 821 L 50 866 C 50 902 101.4 902 101.4 938 L 101.4 983 C 101.4 1017.5 146.7 1017.5 146.7 1052"/>
   <path class="edge edge-references" marker-end="url(#head-references)" d="M 308.2 866 C 308.2 900.5 844.4 900.5 844.4 935"/>
   <path class="edge edge-references" marker-end="url(#head-references)" d="M 233.4 866 C 233.4 902 205.5 902 205.5 938 L 205.5 983 C 205.5 1017.5 172.7 1017.5 172.7 1052"/>
@@ -45,36 +45,36 @@
   <path class="edge edge-references" marker-end="url(#head-references)" d="M 548.4 866 C 548.4 900.5 671 900.5 671 935"/>
   <path class="edge edge-references" marker-end="url(#head-references)" d="M 462.1 866 C 462.1 902 273.9 902 273.9 938 L 273.9 983 C 273.9 1017.5 198.7 1017.5 198.7 1052"/>
   <path class="edge edge-references" marker-end="url(#head-references)" d="M 505.3 866 C 505.3 902 447.4 902 447.4 938 L 447.4 983 C 447.4 1017.5 409.1 1017.5 409.1 1052"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 916.9 113 C 916.9 209.3 1291.7 209.3 1291.7 305.5"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 916.9 113 C 916.9 204.5 1291.7 204.5 1291.7 296"/>
   <path class="edge edge-references" marker-end="url(#head-references)" d="M 838.9 113 C 838.9 147.5 957.3 147.5 957.3 182"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 656.9 113 C 656.9 204.5 564.8 204.5 564.8 296"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 760.9 113 C 760.9 149 776.8 149 776.8 185 L 776.8 477 C 776.8 511.5 485.1 511.5 485.1 546"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 812.9 113 C 812.9 149 824.8 149 824.8 185 L 824.8 477 C 824.8 516.3 756.6 516.3 756.6 555.5"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 890.9 113 C 890.9 149 1184.9 149 1184.9 185 L 1184.9 477 C 1184.9 513 1341.1 513 1341.1 549 L 1341.1 613 C 1341.1 647.5 1202.6 647.5 1202.6 682"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 708.9 113 C 708.9 149 734.9 149 734.9 185 L 734.9 477 C 734.9 513 364.1 513 364.1 549 L 364.1 613 C 364.1 652.3 426.7 652.3 426.7 691.5"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 682.9 113 C 682.9 149 704.4 149 704.4 185 L 704.4 477 C 704.4 513 290.4 513 290.4 549 L 290.4 613 C 290.4 647.5 173 647.5 173 682"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 734.9 113 C 734.9 149 749.3 149 749.3 185 L 749.3 477 C 749.3 513 397.7 513 397.7 549 L 397.7 613 C 397.7 649 522.8 649 522.8 685 L 522.8 749 C 522.8 783.5 233.4 783.5 233.4 818"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 864.9 113 C 864.9 149 1153.7 149 1153.7 185 L 1153.7 477 C 1153.7 513 1225.1 513 1225.1 549 L 1225.1 613 C 1225.1 649 841.3 649 841.3 685 L 841.3 749 C 841.3 783.5 689.1 783.5 689.1 818"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 786.9 113 C 786.9 149 812.8 149 812.8 185 L 812.8 477 C 812.8 513 651.9 513 651.9 549 L 651.9 613 C 651.9 649 657 649 657 685 L 657 749 C 657 783.5 476.5 783.5 476.5 818"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1238.9 113 C 1238.9 209.3 1366.5 209.3 1366.5 305.5"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 656.9 113 C 656.9 199.8 564.8 199.8 564.8 286.5"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 760.9 113 C 760.9 149 776.8 149 776.8 185 L 776.8 458 C 776.8 492.5 485.1 492.5 485.1 527"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 812.9 113 C 812.9 149 824.8 149 824.8 185 L 824.8 458 C 824.8 497.3 756.6 497.3 756.6 536.5"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 890.9 113 C 890.9 149 1184.9 149 1184.9 185 L 1184.9 458 C 1184.9 494 1341.1 494 1341.1 530 L 1341.1 594 C 1341.1 633.3 1202.6 633.3 1202.6 672.5"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 708.9 113 C 708.9 149 734.9 149 734.9 185 L 734.9 458 C 734.9 494 364.1 494 364.1 530 L 364.1 594 C 364.1 638 426.7 638 426.7 682"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 682.9 113 C 682.9 149 704.4 149 704.4 185 L 704.4 458 C 704.4 494 290.4 494 290.4 530 L 290.4 594 C 290.4 628.5 173 628.5 173 663"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 734.9 113 C 734.9 149 749.3 149 749.3 185 L 749.3 458 C 749.3 494 397.7 494 397.7 530 L 397.7 594 C 397.7 630 522.8 630 522.8 666 L 522.8 749 C 522.8 783.5 233.4 783.5 233.4 818"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 864.9 113 C 864.9 149 1153.7 149 1153.7 185 L 1153.7 458 C 1153.7 494 1225.1 494 1225.1 530 L 1225.1 594 C 1225.1 630 841.3 630 841.3 666 L 841.3 749 C 841.3 783.5 689.1 783.5 689.1 818"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 786.9 113 C 786.9 149 812.8 149 812.8 185 L 812.8 458 C 812.8 494 651.9 494 651.9 530 L 651.9 594 C 651.9 630 657 630 657 666 L 657 749 C 657 783.5 476.5 783.5 476.5 818"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1238.9 113 C 1238.9 204.5 1366.5 204.5 1366.5 296"/>
   <path class="edge edge-references" marker-end="url(#head-references)" d="M 1134.9 113 C 1134.9 147.5 1039.5 147.5 1039.5 182"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1160.9 113 C 1160.9 149 1141.7 149 1141.7 185 L 1141.7 477 C 1141.7 516.3 1085.5 516.3 1085.5 555.5"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1030.9 113 C 1030.9 149 788.8 149 788.8 185 L 788.8 477 C 788.8 511.5 552.5 511.5 552.5 546"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1082.9 113 C 1082.9 149 836.8 149 836.8 185 L 836.8 477 C 836.8 516.3 841.2 516.3 841.2 555.5"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1212.9 113 C 1212.9 149 1196.9 149 1196.9 185 L 1196.9 477 C 1196.9 513 1353.1 513 1353.1 549 L 1353.1 613 C 1353.1 647.5 1274.9 647.5 1274.9 682"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1264.9 113 C 1264.9 149 1461.3 149 1461.3 185 L 1461.3 477 C 1461.3 513 1506.5 513 1506.5 549 L 1506.5 613 C 1506.5 647.5 1516.1 647.5 1516.1 682"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1004.9 113 C 1004.9 149 722.9 149 722.9 185 L 722.9 477 C 722.9 513 302.4 513 302.4 549 L 302.4 613 C 302.4 647.5 247.8 647.5 247.8 682"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1056.9 113 C 1056.9 149 800.8 149 800.8 185 L 800.8 477 C 800.8 513 639.9 513 639.9 549 L 639.9 613 C 639.9 649 589.4 649 589.4 685 L 589.4 749 C 589.4 783.5 308.2 783.5 308.2 818"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1186.9 113 C 1186.9 149 1172.9 149 1172.9 185 L 1172.9 477 C 1172.9 513 1238.7 513 1238.7 549 L 1238.7 613 C 1238.7 649 853.3 649 853.3 685 L 853.3 749 C 853.3 783.5 746.7 783.5 746.7 818"/>
-  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1108.9 113 C 1108.9 149 855.1 149 855.1 185 L 855.1 477 C 855.1 513 945.9 513 945.9 549 L 945.9 613 C 945.9 649 723.1 649 723.1 685 L 723.1 749 C 723.1 783.5 534.1 783.5 534.1 818"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1160.9 113 C 1160.9 149 1141.7 149 1141.7 185 L 1141.7 458 C 1141.7 497.3 1085.5 497.3 1085.5 536.5"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1030.9 113 C 1030.9 149 788.8 149 788.8 185 L 788.8 458 C 788.8 492.5 552.5 492.5 552.5 527"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1082.9 113 C 1082.9 149 836.8 149 836.8 185 L 836.8 458 C 836.8 497.3 841.2 497.3 841.2 536.5"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1212.9 113 C 1212.9 149 1196.9 149 1196.9 185 L 1196.9 458 C 1196.9 494 1353.1 494 1353.1 530 L 1353.1 594 C 1353.1 633.3 1274.9 633.3 1274.9 672.5"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1264.9 113 C 1264.9 149 1461.3 149 1461.3 185 L 1461.3 458 C 1461.3 494 1506.5 494 1506.5 530 L 1506.5 594 C 1506.5 633.3 1516.1 633.3 1516.1 672.5"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1004.9 113 C 1004.9 149 722.9 149 722.9 185 L 722.9 458 C 722.9 494 302.4 494 302.4 530 L 302.4 594 C 302.4 628.5 247.8 628.5 247.8 663"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1056.9 113 C 1056.9 149 800.8 149 800.8 185 L 800.8 458 C 800.8 494 639.9 494 639.9 530 L 639.9 594 C 639.9 630 589.4 630 589.4 666 L 589.4 749 C 589.4 783.5 308.2 783.5 308.2 818"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1186.9 113 C 1186.9 149 1172.9 149 1172.9 185 L 1172.9 458 C 1172.9 494 1238.7 494 1238.7 530 L 1238.7 594 C 1238.7 630 853.3 630 853.3 666 L 853.3 749 C 853.3 783.5 746.7 783.5 746.7 818"/>
+  <path class="edge edge-references" marker-end="url(#head-references)" d="M 1108.9 113 C 1108.9 149 855.1 149 855.1 185 L 855.1 458 C 855.1 494 945.9 494 945.9 530 L 945.9 594 C 945.9 630 723.1 630 723.1 666 L 723.1 749 C 723.1 783.5 534.1 783.5 534.1 818"/>
   <rect class="box external" x="630.9" y="68" width="312" height="45" rx="6"/>
   <text class="label" x="786.9" y="94">Foundation family</text>
   <rect class="box external" x="978.9" y="68" width="312" height="45" rx="6"/>
   <text class="label" x="1134.9" y="94">Mechanics family</text>
-  <rect class="box" x="445.2" y="299" width="239.2" height="64" rx="6"/>
-  <text class="label" x="564.8" y="325">CLI — Command-Line Interface</text>
-  <text class="label" x="564.8" y="344">MENU — Main Menu</text>
-  <rect class="box" x="875.1" y="185" width="246.6" height="292" rx="6"/>
+  <rect class="box" x="445.2" y="289.5" width="239.2" height="64" rx="6"/>
+  <text class="label" x="564.8" y="315.5">CLI — Command-Line Interface</text>
+  <text class="label" x="564.8" y="334.5">MENU — Main Menu</text>
+  <rect class="box" x="875.1" y="185" width="246.6" height="273" rx="6"/>
   <text class="label" x="998.4" y="211">AVIEW — Agents View</text>
   <text class="label" x="998.4" y="230">COMPV — Compendium View</text>
   <text class="label" x="998.4" y="249">CSCR — Campaign Screen</text>
@@ -88,27 +88,27 @@
   <text class="label" x="998.4" y="401">SSIM — Shooting Simulator</text>
   <text class="label" x="998.4" y="420">TRVIEW — Turn Report View</text>
   <text class="label" x="998.4" y="439">TUTOR — Tutorials</text>
-  <text class="label" x="998.4" y="458">VALUES — Values Screen</text>
-  <rect class="box" x="1216.9" y="308.5" width="224.4" height="45" rx="6"/>
-  <text class="label" x="1329.1" y="334.5">ASIM — Autopilot Simulator</text>
-  <rect class="box" x="417.7" y="549" width="202.2" height="64" rx="6"/>
-  <text class="label" x="518.8" y="575">CSIM — Combat Simulator</text>
-  <text class="label" x="518.8" y="594">SOUNDS — Sounds</text>
-  <rect class="box" x="671.9" y="558.5" width="254" height="45" rx="6"/>
-  <text class="label" x="798.9" y="584.5">GUI — Graphical User Interface</text>
-  <rect class="box" x="965.9" y="558.5" width="239.2" height="45" rx="6"/>
-  <text class="label" x="1085.5" y="584.5">CRPLAY — Quick Combat Replay</text>
-  <rect class="box" x="98.2" y="685" width="224.4" height="64" rx="6"/>
-  <text class="label" x="210.4" y="711">TREC — Tactical Recordings</text>
-  <text class="label" x="210.4" y="730">TSIM — Tactics Simulator</text>
-  <rect class="box" x="362.6" y="694.5" width="128.2" height="45" rx="6"/>
-  <text class="label" x="426.7" y="720.5">MUSIC — Music</text>
-  <rect class="box" x="1130.3" y="685" width="217" height="64" rx="6"/>
-  <text class="label" x="1238.8" y="711">MAPED — Combat Map Editor</text>
-  <text class="label" x="1238.8" y="730">PCAT — Piece Catalogue</text>
-  <rect class="box" x="1422.4" y="685" width="187.4" height="64" rx="6"/>
-  <text class="label" x="1516.1" y="711">STVIEW — Storage View</text>
-  <text class="label" x="1516.1" y="730">UVIEW — Upgrades View</text>
+  <rect class="box" x="1216.9" y="299" width="224.4" height="45" rx="6"/>
+  <text class="label" x="1329.1" y="325">ASIM — Autopilot Simulator</text>
+  <rect class="box" x="417.7" y="530" width="202.2" height="64" rx="6"/>
+  <text class="label" x="518.8" y="556">CSIM — Combat Simulator</text>
+  <text class="label" x="518.8" y="575">SOUNDS — Sounds</text>
+  <rect class="box" x="671.9" y="539.5" width="254" height="45" rx="6"/>
+  <text class="label" x="798.9" y="565.5">GUI — Graphical User Interface</text>
+  <rect class="box" x="965.9" y="539.5" width="239.2" height="45" rx="6"/>
+  <text class="label" x="1085.5" y="565.5">CRPLAY — Quick Combat Replay</text>
+  <rect class="box" x="98.2" y="666" width="224.4" height="83" rx="6"/>
+  <text class="label" x="210.4" y="692">TREC — Tactical Recordings</text>
+  <text class="label" x="210.4" y="711">TSIM — Tactics Simulator</text>
+  <text class="label" x="210.4" y="730">VALUES — Values Screen</text>
+  <rect class="box" x="362.6" y="685" width="128.2" height="45" rx="6"/>
+  <text class="label" x="426.7" y="711">MUSIC — Music</text>
+  <rect class="box" x="1130.3" y="675.5" width="217" height="64" rx="6"/>
+  <text class="label" x="1238.8" y="701.5">MAPED — Combat Map Editor</text>
+  <text class="label" x="1238.8" y="720.5">PCAT — Piece Catalogue</text>
+  <rect class="box" x="1422.4" y="675.5" width="187.4" height="64" rx="6"/>
+  <text class="label" x="1516.1" y="701.5">STVIEW — Storage View</text>
+  <text class="label" x="1516.1" y="720.5">UVIEW — Upgrades View</text>
   <rect class="box" x="158.6" y="821" width="224.4" height="45" rx="6"/>
   <text class="label" x="270.8" y="847">TSUITE — Test Suite Screen</text>
   <rect class="box" x="419" y="821" width="172.6" height="45" rx="6"/>

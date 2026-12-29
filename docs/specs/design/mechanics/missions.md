@@ -144,7 +144,7 @@ The player deploys one team to an Active Mission site, at once and for good: nob
 
 Two limits hold beside each other. The [Transport cap](domain-model.md#agency-and-agents) says how many Agents can be out on all Missions together, and the Team limit how many of them can go to one Mission site. The Team limit is a limit of the place, and no hint how many Agents a Mission needs.
 
-The player weighs a team against the Enemies by the [Combat rating](combat.md#condition-and-strength-in-a-fight) of each. Enemies who wait in rooms they know are harder to beat than the same Enemies on a street, so theirs counts the Ground factor. An equal Combat rating so means even odds at every Mission site.
+The player weighs a team against the Enemies by the [Combat rating](combat.md#condition-and-strength-in-a-fight) of each. Enemies who wait in rooms they know are harder to beat than the same Enemies on a street, so theirs counts the Ground factor. An equal Combat rating so means even odds on average, wherever the Mission site is. How likely this one team is to win at this one Mission site is a question of its own, which the [Odds of a Mission](quick-combat.md#glossary) answer.
 
 A tired Agent can still be deployed, even one who is not [Fit to start work](agents-spec.md#assignments), because sending a tired team may be the only way to answer a Mission site. Only an Agent who could take no part in the fight, i.e. one who is not Capable for deployment, is never sent.
 
@@ -225,4 +225,5 @@ The [Tactical setup seed](tactical-combat.md#play) of a Mission that is still to
 # TODOs
 
 - TODO (later): Faction suppression as one of the [Consequences](#consequences) of a Mission or a Mission site.
+- TODO (later): The [Odds of a Mission](quick-combat.md#odds-of-a-mission) for the player where they choose a team, and for the [Basic Autopilot AI](../autopilot-ais/basic-autopilot-ai.md). Only the simulators of the Game designer show them yet.
 - TODO (later): A second attempt at a Mission site, as a transition of the [Mission site lifecycle](#mission-site-lifecycle).

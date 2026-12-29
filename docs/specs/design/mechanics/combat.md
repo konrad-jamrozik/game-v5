@@ -171,7 +171,24 @@ Every Combatant has a Combat rating of their own, and a side has the sum. So an 
 
 A Combat rating is an estimate and no promise. It takes everything for what it is worth on average over all kinds of Mission, while some Weapons are at their best on wide ground and others inside a house. It also reads the Weapon and never the Ammo. What the ground is worth to the Enemies who wait on it is counted where they are met, [with their Mission site](missions.md#deploying-agents).
 
-**Informative rationale:** The values are measured. In the Implementation, `npm run fights:sample` fights the Tactical combats of drawn teams at every kind of Mission site, and `npm run rating:fit` finds the values by which the Combat ratings foretell best who wins. Of the forms tried, the plain sum foretold it best, and one that counted a larger side for more than its sum foretold it worse. Health and armor count by the square root of their sum, because where everybody can shoot at everybody, twice as many Combatants make up for opponents who each bear four times the harm. The measured exponent lay near one half too.
+**Informative rationale:** The values are measured. In the Implementation, `npm run match-ups:fight` fights the Tactical combats of teams that a player might send, at every kind of Mission site. `npm run rating:compare` tells how well the Combat ratings foretell who wins them, and `npm run rating:fit` finds the values that foretell it best. Of the forms tried, the plain sum foretold it best, and one that counted a larger side for more than its sum foretold it worse. Health and armor count by the square root of their sum, because where everybody can shoot at everybody, twice as many Combatants make up for opponents who each bear four times the harm. The measured exponent lay near one half too.
+
+## What a higher Combat rating is worth
+
+A Combat rating is like the points that a unit costs in a tabletop wargame, e.g. in Warhammer 40,000. It is one simple number, and it is right on average, over all the Missions that a player might really start, and not in every Combat. The higher the Combat rating of a side is as a share of that of the other side, the more often it wins on average:
+
+| Share of the other side's Combat rating | Combats that the side wins |
+| --------------------------------------- | -------------------------- |
+| 50%                                     | 6%                         |
+| 80%                                     | 29%                        |
+| 100%                                    | 50%                        |
+| 120%                                    | 67%                        |
+| 150%                                    | 84%                        |
+| 200%                                    | 94%                        |
+
+Between these lies S⁴ ÷ (1 + S⁴), where S is that share.
+
+[Whether this team will win here](quick-combat.md#odds-of-a-mission) is another question. If the Combat rating answered it too, the same team would count for something else at each Mission site, and nobody could tell why.
 
 ## How the parts are put together
 
@@ -181,6 +198,8 @@ Whether a better Weapon helps a good Combatant more than a bad one is a question
 - **Adding:** each level, or each thing that they carry, adds the same number of points, whoever has it. Such a formula is easier to read.
 
 Whichever is chosen, nobody counts for less than nothing. Health, armor, and exhaustion always multiply, because they say how long somebody stays in the fight, and what they can do counts only for as long.
+
+The player should be able to read the formula. So its numbers should be round, e.g. 1.25 and never 1.2875, and its parts few. Something is added to it only where that clearly helps to foretell who wins. A simple formula that foretells it a little worse is better than an exact one that nobody understands.
 
 ## Rested and Equipment Combat ratings
 

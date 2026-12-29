@@ -112,6 +112,8 @@ Who fights is set before where they stand. Each Combatant of either side is of o
 
 The Attribute level of a kind of Combatant is tried for all of that kind at once, so that the Game designer tunes a Combatant archetype and not one Combatant. What is changed there belongs to [the Variant that is tried](main-menu.md#the-variant-that-is-tried).
 
+How the two sides measure up should be seen while they are set up, and before anybody fights. So the [Combat ratings](../../mechanics/combat.md#condition-and-strength-in-a-fight) of both sides and the [Odds of a Mission](../../mechanics/quick-combat.md#odds-of-a-mission) follow every change of the teams at once, as if the two sides met on a Mission.
+
 One seed gives one fight: it decides where the Combatants start and how the fight goes. The seed moves on after each Tactical combat, so that the next one starts from other Tiles and goes otherwise. The Game designer may also have a Tactical combat in [Plain view](../../mechanics/tactical-detection.md#glossary), and chooses its [Combat mode](../../mechanics/tactical-combat.md#play), so that the same sides are tried on the same ground both ways.
 
 ## Placement

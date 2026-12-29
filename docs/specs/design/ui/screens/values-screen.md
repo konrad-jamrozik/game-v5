@@ -5,7 +5,7 @@
 | Spec ID | VALUES |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | What the Values screen is for, why it shows the values of the game beside what follows from them, how it has a team fight at every kind of Mission site, and how another formula of the Combat rating is tried on it. |
+| Owns | What the Values screen is for, why it shows the values of the game beside what follows from them, how it has a team fight at every kind of Mission site, how another formula of the Combat rating is tried on it, what a Match-up is, and how the screen tells how well the winner is foretold. |
 | Conventions | [Specification Conventions](../../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -22,6 +22,8 @@ The screen plays no Campaign. How whole Campaigns go with the values is seen on 
 | --- | --- |
 | Values screen | The screen of the GUI on which the Game designer reviews and changes the values of the game, beside what follows from them. |
 | Test team | The Agents, all alike, whom the Values screen has fight at every kind of [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), so that the Game designer sees what their equipment and their level are worth there. |
+| Match-up | A team of [Agents](../../mechanics/domain-model.md#agency-and-agents) set against the [Enemies](../../mechanics/domain-model.md#combatants) of one Mission site, so that the same [Combats](../../mechanics/combat.md#combat-rounds-and-results) are fought again and again with a single thing changed, e.g. the Weapon of everybody in the team. |
+| Match-up run | The Combats of many Match-ups that were fought at once by one command and are kept together under one name. |
 
 # Opening the Values screen
 
@@ -59,3 +61,13 @@ The seeds of these Combats stay the same. So when a result changes, it does so b
 The formula of a [Combat rating](../../mechanics/combat.md#combat-rating) has to foretell who wins, and a Player has to be able to read it. Both are easier to judge when it can be changed. So the Game designer changes not only its numbers here but also its form, among those that [CombatRatingParameters](../../mechanics/combat.md#combatratingparameters) offers. The screen writes the formula out as it then is, and shows which Combat rating it gives an Agent of each level with each Weapon.
 
 Whatever is changed here is the formula of the game for everything that is tried with the [Variant](../../foundation/variants.md#glossary). So a team considers retreating by it, and the [Basic Autopilot AI](../../autopilot-ais/basic-autopilot-ai.md#glossary) chooses its teams by it.
+
+# How well the winner is foretold
+
+Two numbers foretell who wins: the [Combat rating](../../mechanics/combat.md#what-a-higher-combat-rating-is-worth) and the [Odds of a Mission](../../mechanics/quick-combat.md#odds-of-a-mission). Only [Tactical combats](../../mechanics/tactical-combat.md#combat-map) can tell how right they are. So a command has the Match-ups fought and keeps them [where the game finds them](../tactical-recordings.md#folder), and the screen lays beside each other how often the teams should have won by each number and how often they did win. It does so for teams with a lower and with a higher Combat rating than the Enemies, for each Weapon, and for each kind of Mission site, because a number that is right on average may still be wrong for one of these. From the same Combats it works out which Combat rating a Weapon would need, and it names each pair of Weapons of which the one that costs more wins less often.
+
+The Combat ratings are those of the formula as it is on the screen. So the Game designer changes a number and sees at once whether the winner is foretold better. No new Combat is needed for that, because the formula only foretells how they end.
+
+After any other change, the Combats that would now go otherwise no longer count, and the screen says how many these are. E.g., once the damage of a Weapon is changed, they are all Combats in which somebody has it. A changed number of the Quick combat concerns only the odds. A later [Game build](../../foundation/core-concepts.md#game-build-and-content) may fight otherwise in a way that no value tells. So a few of the Tactical combats are fought again there first, and when one of them ends otherwise, none of them counts any more.
+
+The Combat rating becomes right for the teams by which it is measured, so these must be teams that a Player might really send. Only the Game designer can judge that. So the screen also shows which Match-ups there are, and what the teams in them have.

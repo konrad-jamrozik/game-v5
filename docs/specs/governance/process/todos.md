@@ -198,7 +198,7 @@ At most Mission sites the difference is no larger than chance explains. It is la
 
 In this order:
 
-- Fight a new sample at the shares at which Campaigns fight, from 120% to 300%, most of it at the nine Mission sites with at most 18 Enemies. Measure the numbers from it together with the earlier sample, in which most teams are about as strong as the Enemies.
+- Fight a new sample at the shares at which Campaigns fight, from 120% to 300%, most of it at the nine Mission sites with at most 18 Enemies. Measure the numbers from it together with Match-ups in which both sides are about as strong.
 - Look at the first Combat rounds of a small, strong team: how many of it are in the fight by then, how many Enemies shoot at the same Agent, and how much the room on the small Combat maps helps the Enemies.
 - Make a Quick combat more decisive, e.g. by less `luck`, by more `boldness`, or by letting Composure and Reflexes count for more.
 - Break a large fight up into several smaller ones, since on a large Combat map nobody fights everybody.
@@ -207,9 +207,9 @@ In this order:
 - Look at the motel and the forest outpost by themselves. The Enemies' `room` there is 12, the most that was allowed when the numbers were measured. A second run with today's `npm run quick:fit`, which allows 30, went up to 30 at the motel and gave nearly the same numbers elsewhere.
 - Look at the laser pistol, the sniper rifle, and the knife one by one.
 - Fight more at the twelve Mission sites with 29 Enemies or more, of which the sample holds only 9 to 31 fights each.
-- Let `npm run quick:fit -- <samples> --search 1` look for the values that no count gives.
+- Let `npm run quick:fit -- <Match-up runs> --search 1` look for the values that no count gives.
 
-The tools are described in the README of the Implementation, under "Fights of Missions". `npm run fights:sample` fights the sample, `npm run quick:fit` measures the numbers from it, and `npm run quick:compare` lays both kinds of fight beside each other, on request with other values. `npm run autopilot:read` does the same for whole Campaigns, with two Launches of the same seed, one with each kind of Combat. The sample of 1,604 fights takes over an hour. The same options draw the same teams, so the 648 fights can be fought again with `--share 0.5,2 --course`: 24 at each of the twelve larger Mission sites with `--from 3000`, and 40 at each of the others with `--from 5000`. Judge new numbers by fights that had no part in measuring them.
+The tools are described in the README of the Implementation, under "Match-ups". `npm run match-ups:fight -- --course` fights the sample, `npm run quick:fit` measures the numbers from it, and `npm run quick:compare` lays both kinds of fight beside each other, on request with other values. `npm run autopilot:read` does the same for whole Campaigns, with two Launches of the same seed, one with each kind of Combat. The numbers above come from 648 fights of teams that were drawn almost freely. The command that drew them is gone since the [Match-ups](../../implementation/mandatory/balancing.md#match-ups) took its place, so measure anew before comparing with them. Judge new numbers by fights that had no part in measuring them.
 
 Finished when the Game designer is content with how close the two kinds of fight are. The plan asked that both are Won about equally often, within 5 of 100. That holds on the whole, but not yet for a team of a given strength or at each Mission site.
 

@@ -251,7 +251,7 @@ How much it brings does not depend on the Agent, and Upgrades raise it for every
 
 An Agent learns most from the Missions they live through. Every survivor of a Mission earns the same Attribute points for each of the twelve Attributes, whether the Mission is Won or Lost and whatever they did in it.
 
-A Killed Agent takes what they learned with them, so deploying a veteran improves the odds of a Mission but risks losing all that made them one.
+A Killed Agent takes what they learned with them, so with a veteran a team is more likely to win, but it risks losing all that made them one.
 
 # Agent creation
 
