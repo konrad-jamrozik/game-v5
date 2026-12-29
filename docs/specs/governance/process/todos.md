@@ -40,7 +40,7 @@ Open questions for the specification:
 - What the player sees, e.g. a Faction's "escalates no sooner than Turn N", since a delay the player cannot see is not one they can plan around.
 - How it interacts with the Basic Autopilot AI, which already farms Won rungs to lower Panic, and with Operation level spacing, which already keeps level 5 operations 20 Turns apart.
 
-Finished when Factions specifies the mechanic with its GDR values, the Implementation follows it, and an Autopilot Lab run shows whether existential defeats near Turn 150 fall.
+Finished when Factions specifies the mechanic with its GDR values, the Implementation follows it, and a Balancing run shows whether existential defeats near Turn 150 fall.
 
 # Let a quick shooter pay a smaller Shot cost
 
@@ -112,7 +112,7 @@ Finished when the Game designer is content with how a Turn-based Tactical combat
 
 Balance the whole Campaign anew, together with the Game designer, now that every Mission is a Tactical combat. The Game designer wants to help with it, so do not start it alone, and do not tune the Basic Autopilot AI before it. More tuning of the Basic Autopilot AI will hardly help, because the Factions still escalate on the clock that was balanced for the way in which Missions were fought before.
 
-Quick combats make it fast to try values. With `npm run autopilot:lab -- --quick`, twelve whole Campaigns take about ten seconds. They only estimate how the Tactical combats go, see "Bring Quick combat closer to Tactical combat" below, so confirm what is to be kept without `--quick`.
+Quick combats make it fast to try values. With `npm run autopilot:run -- --runs 12` in `game-v5-impl-web`, twelve whole Campaigns take about ten seconds. They only estimate how the Tactical combats go, see "Bring Quick combat closer to Tactical combat" below, so confirm what is to be kept with `--combats tactical`.
 
 How the Basic Autopilot AI fared on 2026-12-28 with Tactical combats, on average over the first 100 Turns of 12 Campaigns:
 
@@ -209,7 +209,7 @@ In this order:
 - Fight more at the twelve Mission sites with 29 Enemies or more, of which the sample holds only 9 to 31 fights each.
 - Let `npm run quick:fit -- <samples> --search 1` look for the values that no count gives.
 
-The tools are described in the README of the Implementation, under "Fights of Missions". `npm run fights:sample` fights the sample, `npm run quick:fit` measures the numbers from it, and `npm run quick:compare` lays both kinds of fight beside each other, on request with other values. `npm run autopilot:lab -- --quick-b` does the same for whole Campaigns. The sample of 1,604 fights takes over an hour. The same options draw the same teams, so the 648 fights can be fought again with `--share 0.5,2 --course`: 24 at each of the twelve larger Mission sites with `--from 3000`, and 40 at each of the others with `--from 5000`. Judge new numbers by fights that had no part in measuring them.
+The tools are described in the README of the Implementation, under "Fights of Missions". `npm run fights:sample` fights the sample, `npm run quick:fit` measures the numbers from it, and `npm run quick:compare` lays both kinds of fight beside each other, on request with other values. `npm run autopilot:read` does the same for whole Campaigns, with two Launches of the same seed, one with each kind of Combat. The sample of 1,604 fights takes over an hour. The same options draw the same teams, so the 648 fights can be fought again with `--share 0.5,2 --course`: 24 at each of the twelve larger Mission sites with `--from 3000`, and 40 at each of the others with `--from 5000`. Judge new numbers by fights that had no part in measuring them.
 
 Finished when the Game designer is content with how close the two kinds of fight are. The plan asked that both are Won about equally often, within 5 of 100. That holds on the whole, but not yet for a team of a given strength or at each Mission site.
 

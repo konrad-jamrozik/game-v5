@@ -57,7 +57,6 @@ When agents run in [T3 Code](https://github.com/pingdotgg/t3code), the skills th
 | `npm run docs:plain` | Print specifications with every link reduced to its label |
 | `npm run specs:budget` | Report, raise, or set the word budget of a specification |
 | `npm run balance:bench` | Serve the [GDR Balance Bench](tools/gdr-balance-bench/README.md), a local page for balancing GDR values |
-| `npm run autopilot:bench` | Serve the [Autopilot Bench](tools/autopilot-bench/README.md), a local page for tuning the Basic Autopilot AI |
 | `npm run maps:make` | Make CombatMaps from plans with [Combat maps from plans](tools/combat-maps/README.md) |
 | `npm run terms:report` | List the first mention of every term in every specification |
 | `npm run lint` | Run code and specification linting |

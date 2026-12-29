@@ -14,11 +14,11 @@ These informative views are derived from the registered Markdown specifications.
 | ------------------ | ----------------- | -------------- |
 | Governance         | Conventions       | 8              |
 | Governance         | Process           | 3              |
-| Design             | Foundation        | 17             |
+| Design             | Foundation        | 18             |
 | Design             | Mechanics         | 20             |
 | Design             | Content           | 1              |
 | Design             | UI                | 30             |
-| Design             | Autopilot AIs     | 3              |
+| Design             | Autopilot AIs     | 2              |
 | Implementation     | Mandatory         | 8              |
 | Implementation     | Guidance          | 6              |
 | Implementation     | Recipes           | 2              |
@@ -65,6 +65,7 @@ These informative views are derived from the registered Markdown specifications.
 | PAPI | [Player API](../specs/design/foundation/player-api.md) | Where the boundary lies between what the player may know of a Campaign and what stays hidden, and what whoever plays can rely on when acting. |
 | SAVES | [Saves](../specs/design/foundation/saves.md) | What a Campaign save is, which Campaign saves the player makes and which the engine writes itself and why, how long each is kept, and which Game builds can load one. |
 | TIMELINE | [Timeline](../specs/design/foundation/timeline.md) | What the Timeline is made of, how undo and redo go back and forward within a Turn and across Turns, and what returning to a World state guarantees. |
+| VARIANT | [Variants](../specs/design/foundation/variants.md) | How the game is played with other values than its own while it stays as it is, what a Variant holds, and what makes its results worth comparing with those of the game. |
 | WHIST | [History and Turn Report](../specs/design/foundation/world-history.md) | What a Campaign remembers about its past, in which form and for how long, and what the player can look up of the present and the past. |
 
 ## Mechanics
@@ -102,7 +103,7 @@ These informative views are derived from the registered Markdown specifications.
 
 | ID | Document | Owns |
 | --- | --- | --- |
-| ASIM | [Autopilot Simulator](../specs/design/ui/screens/autopilot-simulator.md) | What the Autopilot simulator is for, what it keeps of the Campaigns that are played on it, what a Launch tells of its own speed, and how the Game designer learns from one Combat whether it had to end as it did. |
+| ASIM | [Autopilot Simulator](../specs/design/ui/screens/autopilot-simulator.md) | What the Autopilot simulator is for, what it keeps of the Campaigns that are played on it, what a Launch tells of all its Campaigns together and of its own speed, and how the Game designer learns from one Combat whether it had to end as it did. |
 | AVIEW | [Agents View](../specs/design/ui/screens/agents-view.md) | What the Agents View of the Campaign screen is for, the terms of its arrangements of Agents, which question each of its tables and grids answers, and why it lets the Player order, equip, and look over Agents the way it does. |
 | CLI | [Command-Line Interface](../specs/design/ui/cli.md) | What the command-line interface is for, and how far it reaches. |
 | COMPV | [Compendium View](../specs/design/ui/screens/compendium-view.md) | What the Compendium View of the Campaign screen is for, how the Player finds an article and moves from one to the next, why its lists and its Data sheets are the way they are, and which names the section of an article may have. |
@@ -138,7 +139,6 @@ These informative views are derived from the registered Markdown specifications.
 | ID | Document | Owns |
 | --- | --- | --- |
 | AIEXPECT | [Autopilot AI Expectations](../specs/design/autopilot-ais/autopilot-ai-expectations.md) | How well the Basic Autopilot AI must play and why, the share of the Enemies' strength that the game promises the player is enough, and how the Game designer judges both. |
-| ALAB | [Autopilot Lab](../specs/design/autopilot-ais/autopilot-lab.md) | What the Autopilot Lab is for, why its runs are short and its findings can be played again in the game, and which questions its summary answers. |
 | BASICAI | [Basic Autopilot AI](../specs/design/autopilot-ais/basic-autopilot-ai.md) | What the Basic Autopilot AI pursues in a Campaign, which roles it gives its Agents, what it weighs when it deploys, researches, and buys, and what each Tuning parameter it is built with means. |
 
 ## Mandatory

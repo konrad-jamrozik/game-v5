@@ -12,7 +12,7 @@
 
 The [Basic Autopilot AI](basic-autopilot-ai.md) shows what the game asks of a player, so it must win as a sound player would, under the same rules of thumb the game teaches the player, and not by an edge a player cannot see. Three Expectations state this: it wins at least half of its Campaigns; it can still win while losing up to a fifth of its Missions, as a human player is expected to; and it judges a Mission site by the Required rating share the game promises the player.
 
-The Expectations are checked by an Expectations run of the [Autopilot Lab](autopilot-lab.md). An Expectation that is not met shows a defect of the Basic Autopilot AI, or a balance issue of the game, to be fixed; it is never met by changing the share the game promises.
+An Expectations run checks them with many Campaigns, which the [Autopilot simulator](../ui/screens/autopilot-simulator.md#glossary) plays and sums up. An Expectation that is not met shows a defect of the Basic Autopilot AI, or a balance issue of the game, to be fixed; it is never met by changing the share the game promises.
 
 # Glossary
 
@@ -20,7 +20,7 @@ The Expectations are checked by an Expectations run of the [Autopilot Lab](autop
 | --- | --- |
 | Expectation | One of the three things the Basic Autopilot AI must do, as [Expectations](#expectations) states them. |
 | Promised rating share | The [Required rating share](basic-autopilot-ai.md#glossary) the game promises the player: a team whose [Combat rating](../mechanics/combat.md#combat-rating) is at least 120% of the [Combat rating](../mechanics/combat.md#condition-and-strength-in-a-fight) of a [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions)'s Enemies, plus 5 percentage points for each Lost [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) at Mission sites of the same [MissionSiteArchetype](../mechanics/missions.md#missionsitearchetype), is one a player may expect to win. |
-| Expectations run | A run of the Autopilot Lab that plays, with the Basic Autopilot AI and its Game designer values, at least 40 [Campaigns](../foundation/core-concepts.md#campaign-and-session) of the [Game build default preset](../foundation/configuration.md#glossary) on different seeds, each until its [Campaign ending](../mechanics/domain-model.md#campaign-standing) or for 400 [Turns](../foundation/engine-contract.md#player-actions-and-turns). |
+| Expectations run | A [Launch](../ui/screens/autopilot-simulator.md#glossary) that plays, with the Basic Autopilot AI and its Game designer values, at least 40 [Campaigns](../foundation/core-concepts.md#campaign-and-session) of the [Game build default preset](../foundation/configuration.md#glossary) on different seeds, each until its [Campaign ending](../mechanics/domain-model.md#campaign-standing) or for 400 [Turns](../foundation/engine-contract.md#player-actions-and-turns). |
 | Loss share | Of a [Campaign](../foundation/core-concepts.md#campaign-and-session): the share of its [Mission sites](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) that Expired or whose [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) is Lost, among those that Expired or whose Mission is Won or Lost, Initiative and [Response Mission sites](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) alike. |
 
 # Expectations
@@ -35,4 +35,4 @@ Expectation 3 fixes the [Game designer values](basic-autopilot-ai.md#game-design
 
 # Checking the Expectations
 
-The Game designer judges the Expectations from Expectations runs, which an agent makes only when the Game designer has approved one. A failed Expectation is reported with the [Campaign setup seed](../foundation/configuration.md#glossary) of Campaigns that show it, so that the Game designer can play them again. Whether the Basic Autopilot AI decides by the Promised rating share shows in the [Ready ratings](autopilot-lab.md#glossary) of the Mission sites it deployed to and of those it left.
+The Game designer judges the Expectations from Expectations runs, which an agent makes only when the Game designer has approved one. A failed Expectation is reported with the names of [Autopilot runs](../ui/screens/autopilot-simulator.md#glossary) that show it, so that the Game designer can look into them. Whether the Basic Autopilot AI decides by the Promised rating share shows in the [Ready ratings](../ui/screens/autopilot-simulator.md#glossary) of the Mission sites it deployed to and of those it left.

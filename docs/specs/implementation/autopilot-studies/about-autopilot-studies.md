@@ -4,7 +4,7 @@
 
 # What this family is for
 
-How well an Autopilot AI plays can only be measured, and a measurement belongs to one Implementation at one time. The Autopilot Studies family keeps the studies of the Implementation's Autopilot AIs that the Game designer asks for, each on a branch of its own until the Game designer accepts it: what each measured with the Autopilot Lab, the root causes it found, which changes it tried and how they worked, and the balance issues it suggests. Like Guidance, it binds no Implementation; a study's suggestions become rules only through the specifications that own them, e.g. Basic Autopilot AI.
+How well an Autopilot AI plays can only be measured, and a measurement belongs to one Implementation at one time. The Autopilot Studies family keeps the studies of the Implementation's Autopilot AIs that the Game designer asks for, each on a branch of its own until the Game designer accepts it: what each measured, the root causes it found, which changes it tried and how they worked, and the balance issues it suggests. Like Guidance, it binds no Implementation; a study's suggestions become rules only through the specifications that own them, e.g. Basic Autopilot AI.
 
 # Documents
 
@@ -20,7 +20,7 @@ A study answers either a general question or one the Game designer names, e.g. w
 
 # How they relate
 
-A study measures the Autopilot AIs of the Autopilot AIs family with the Autopilot Lab, which that family also describes, against their Autopilot AI Expectations, and makes Balancing runs under Balancing of the Mandatory family.
+A study measures the Autopilot AIs of the Autopilot AIs family with the Autopilot Simulator of the UI family, against their Autopilot AI Expectations, and makes Balancing runs under Balancing of the Mandatory family. The Autopilot Lab that the studies of November 2026 name was the tool for it before the Autopilot Simulator.
 
 <!-- generated:family-diagram:start -->
 

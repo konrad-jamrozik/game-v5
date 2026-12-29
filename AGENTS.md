@@ -40,7 +40,7 @@ To change the Tactical AI of a Tactical combat, i.e. of combat v2, or a rule or 
 
 When the Game designer names something that they saw on the [Autopilot simulator](docs/specs/design/ui/screens/autopilot-simulator.md#names-and-addresses), e.g. the Autopilot run `k3f9-7`, its twelfth Combat `k3f9-7/12`, the What-if `p2w8`, its seventh Tactical combat `p2w8/T7`, or an address that holds one of these names, read it with `npm run autopilot:read -- <name or address>` in `game-v5-impl-web`, and a Tactical combat in more detail with `npm run ai:flag -- <name>`. A What-if can be read only once they have persisted it to disk.
 
-To benchmark, compare, tune, or investigate the Autopilot AI or the game's balance, e.g. "is the new AI better?" or "find good values for the Combat margin", first have a Balancing request approved, as [Balancing the game](#balancing-the-game) says, and then run the Autopilot Lab as [Run a study](tools/autopilot-lab/README.md#run-a-study) directs. To improve the Autopilot AI or evaluate a change to it, use the `improve-autopilot-ai` skill.
+To benchmark, compare, tune, or investigate the Autopilot AI or the game's balance, e.g. "is the new AI better?" or "find good values for the Combat margin", first have a Balancing request approved, as [Balancing the game](#balancing-the-game) says, and then play Autopilot runs as [Run a study](.claude/skills/run-a-study.md) directs. To improve the Autopilot AI or evaluate a change to it, use the `improve-autopilot-ai` skill.
 
 ## Balancing the game
 

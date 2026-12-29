@@ -15,8 +15,6 @@
     ".claude/worktrees",
     "lib/globe",
     "tools/gdr-balance-bench",
-    "tools/autopilot-bench",
-    "tools/autopilot-lab",
     "tools/combat-maps"
   ],
   "rules": {

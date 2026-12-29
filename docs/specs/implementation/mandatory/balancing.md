@@ -20,8 +20,7 @@ So everything that can be balanced is divided into categories, and each category
 | --- | --- |
 | Balance category | One of the [groups of values and rules](#balance-categories) that the Game designer opens or keeps fixed as a whole, e.g. the prices. |
 | Permission level | How far the Game designer has opened a Balance category to an agent: one of the four [levels](#permission-levels) from 0 to 3. |
-| Balance variant | The game with something of a Balance category changed, in order to see what comes of it, e.g. with another price of one Weapon. |
-| Balancing run | A run that measures or tunes the balance of the game or how well an [Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access) plays, with or without a Balance variant, e.g. one that compares how many Campaigns are won with two sets of Tuning parameters, or how often two Weapons win the same Combats. |
+| Balancing run | A run that measures or tunes the balance of the game or how well an [Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access) plays, with or without a [Variant](../../design/foundation/variants.md#glossary), e.g. one that compares how many Campaigns are won with two sets of Tuning parameters, or how often two Weapons win the same Combats. |
 | Balancing request | What an agent [asks the Game designer to approve](#balancing-request) before it makes a Balancing run. |
 
 # Balance categories
@@ -52,17 +51,19 @@ What seems to belong to none of them is treated as a category of its own at leve
 
 Every Balance category is at level 0 unless the Game designer has given it another level, in their own words and before the work starts.
 
-| Permission level | Comment on it | Run Balance variants of it | Change the game |
-| ---------------- | ------------- | -------------------------- | --------------- |
-| 0. Fixed         | No            | No                         | No              |
-| 1. Comment       | Yes           | No                         | No              |
-| 2. Try out       | Yes           | Yes, as approved           | No              |
-| 3. Change        | Yes           | Yes, as approved           | Yes             |
+| Permission level | Comment on it | Play Variants of it | Change the game |
+| ---------------- | ------------- | ------------------- | --------------- |
+| 0. Fixed         | No            | No                  | No              |
+| 1. Comment       | Yes           | No                  | No              |
+| 2. Try out       | Yes           | Yes, as approved    | No              |
+| 3. Change        | Yes           | Yes, as approved    | Yes             |
 
 - **0. Fixed:** the agent must take the category as given. It must not criticize it or suggest another value.
 - **1. Comment:** the agent may say what looks wrong and suggest a value, from runs that were approved for another reason. The suggestion may be a guess, and must then be called one. The agent must not run anything to check it.
-- **2. Try out:** the agent may run the approved Balance variants and suggest what to change from their results. The Game designer decides whether the game is changed.
-- **3. Change:** the agent may choose the best of the approved Balance variants, put it into the game, and go on from there within the approval. At the end it must tell the Game designer everything that it changed.
+- **2. Try out:** the agent may play the approved [Variants](../../design/foundation/variants.md#glossary) and suggest what to change from their results. The Game designer decides whether the game is changed.
+- **3. Change:** the agent may choose the best of the approved [Variants](../../design/foundation/variants.md#glossary), put it into the game, and go on from there within the approval. At the end it must tell the Game designer everything that it changed.
+
+A changed rule is no value, so no Variant can hold it, and it is tried in [a copy of the Implementation](../../design/foundation/variants.md#what-a-variant-changes). Everything that is said here of a Variant holds for such a copy as well.
 
 An approval holds for one Balancing request. Once that work is over, every Balance category is at level 0 again.
 
@@ -74,12 +75,12 @@ An agent must not make a Balancing run before the Game designer has approved a B
 | --- | --- | --- |
 | The question | What the Game designer will know afterwards | Why does the more expensive Weapon often win less? |
 | The levels | The Permission level asked for each Balance category; whatever is not named stays at level 0 | Prices at level 2, what equipment does at level 1 |
-| The Balance variants | What is varied, within which bounds, and how many of them there are at most | Up to 10, each with other prices of the rifles, from half to twice those of today |
+| The Variants | What is varied, within which bounds, and how many of them there are at most | Up to 10, each with other prices of the rifles, from half to twice those of today |
 | The runs | Which Combats or [Campaigns](../../design/foundation/core-concepts.md#campaign-and-session) are played, and how many | 1,000 Quick combats for each, then 200 Tactical combats for the best two |
 | The time | How long it takes at most | 3 hours |
 
 - **What counts as approval:** the Game designer approves the request in chat. Approval of a plan, of a new tool, or of an earlier request is not approval of a run.
-- **Nothing beyond it:** when the work needs another category, a higher level, another Balance variant, or more time, the agent must stop and ask again.
+- **Nothing beyond it:** when the work needs another category, a higher level, another Variant, or more time, the agent must stop and ask again.
 - **A change that the Game designer names:** when they ask for a certain change themselves, e.g. for a new price of one Weapon, that request approves exactly this change. It approves neither a run nor any other change.
 
 ## What needs no request

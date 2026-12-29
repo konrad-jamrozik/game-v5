@@ -55,7 +55,7 @@ Only the Speed 1× must keep its pace and stay smooth. A faster Speed, e.g. 2× 
 
 # Measuring a Performance change
 
-A measurement compares versions rather than promising speeds, so the same benchmark runs before and after the change, on one machine, interleaved, e.g. old, new, old, new, old, new, and the median of each is kept. A machine that is busy with other work, e.g. Autopilot Lab runs, makes runs differ by several seconds, which interleaving exposes.
+A measurement compares versions rather than promising speeds, so the same benchmark runs before and after the change, on one machine, interleaved, e.g. old, new, old, new, old, new, and the median of each is kept. A machine that is busy with other work, e.g. a command that plays whole Campaigns, makes runs differ by several seconds, which interleaving exposes.
 
 A Performance change that is meant to change no rule is suggested to be checked to end every benchmark Campaign in the same [Campaign state](../../design/foundation/core-concepts.md#campaign-and-session), e.g. by comparing a hash of the final Campaign state.
 

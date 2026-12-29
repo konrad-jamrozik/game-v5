@@ -72,6 +72,10 @@ The specifications are listed in reading order; Numbers is read as needed.
 
 [Configuration](configuration.md) answers _where does each setting live, and which value applies?_
 
+## Variants
+
+[Variants](variants.md) answers _how is the game played with other values while it stays as it is?_ It is for whoever tries out a value, and never for a player.
+
 ## Autopilot
 
 [Autopilot](autopilot.md) answers _how does an AI play on the player's behalf?_
@@ -110,5 +114,6 @@ _Generated from the links between the specifications by `npm run docs:generate`;
 - **Effect Lists versus Conditions:** an Effect changes a Campaign and a Condition only asks about one. Because asking changes nothing, Conditions may combine to any depth, while an Effect list stays a plain list, so the two have different rules and change for different reasons.
 - **Engine Contract versus the engine subsystem specifications:** Engine Contract holds only what is true across all engine subsystems, and each engine subsystem has exactly one owning specification, which owns no other. E.g., what undo gives back is told once, in Timeline.
 - **Saves versus Timeline:** Saves holds what most games have: saving, loading, and the Autosaves the engine writes. It needs nothing from Timeline. Timeline holds all undo and redo and builds on Saves. Undo and redo within a Turn work without any Campaign save; undo and redo across Turns load Autosaves, so Timeline uses Saves rather than the reverse.
+- **Configuration versus Variants:** Configuration holds what a player may choose for their own Campaign; a Variant holds what only the Game designer tries out, with values that no player can change.
 - **Numbers:** every mechanic counts in the same exact numbers, so what they are does not belong inside a single one.
 - **Determinism and Randomness versus Engine Contract:** determinism, the Campaign seed, random outcomes, and unique identifiers share one test, whether replay must reproduce a result, and change together, so one document holds them in detail.

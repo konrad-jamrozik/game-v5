@@ -20,13 +20,11 @@ A further specification is added for each further Autopilot AI, e.g. one that pu
 
 [Autopilot AI Expectations](autopilot-ai-expectations.md) answers _how well must the Basic Autopilot AI play?_ It must win half of its Campaigns, still win some while losing a fifth of its Missions, and win by the Required rating share the game promises the player, so that a player can learn from it.
 
-## Autopilot Lab
-
-[Autopilot Lab](autopilot-lab.md) answers _how is an Autopilot AI measured?_ A tool plays many Campaigns at once within fifteen minutes, compares variants on the same Campaigns, and gives every Campaign and every fight it reports a setup seed, so that each finding can be played again in the game.
-
 # How they relate
 
 Basic Autopilot AI uses Autopilot and Engine Contract from the Foundation family for what it may receive and call, and the Mechanics specifications whose values it reads, e.g. Agents, Missions, and Economy and Upgrades. Gameplay Dependency Direction in the Guidance family uses it.
+
+How well an Autopilot AI plays shows only in many Campaigns. The Autopilot Simulator of the UI family plays and sums them up, and Autopilot AI Expectations builds on it.
 
 <!-- generated:family-diagram:start -->
 
