@@ -21,7 +21,7 @@ The Autopilot simulator is a tool of the Game designer and no part of playing th
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
 | Autopilot simulator | The screen of the GUI on which an [Autopilot AI](../../foundation/engine-contract.md#principals-and-access) plays whole [Campaigns](../../foundation/core-concepts.md#campaign-and-session), many at once, and on which each of their [Combats](../../mechanics/combat.md#combat-rounds-and-results) is watched and fought again. | Campaign simulator |
-| Autopilot run | One Campaign that an Autopilot AI plays on the Autopilot simulator, and what is kept of it. | Autopilot game; playthrough |
+| Autopilot run | One Campaign that an Autopilot AI plays, on the Autopilot simulator or by a command, and what is kept of it. | Autopilot game; playthrough |
 | Launch | The Autopilot runs that were started together. | Batch, naming a Launch |
 | Speed-up | The time that the Autopilot runs of a Launch would have taken one after the other, divided by the time that they took at once. | Acceleration, naming a Speed-up |
 | Efficiency | The Speed-up of a Launch divided by the number of its Autopilot runs. At 100% they did not slow each other down. |  |
@@ -43,6 +43,10 @@ The [Campaign seed](../../foundation/determinism-and-randomness.md#glossary) of 
 
 An Autopilot run has no limit of [Turns](../../foundation/engine-contract.md#player-actions-and-turns), because its [Campaign ending](../../mechanics/domain-model.md#campaign-standing) is what the Game designer wants to know. They can stop it at any time, and what was played until then is kept like the others.
 
+## Launched by a command
+
+Whoever works for the Game designer, e.g. an LLM, launches Autopilot runs by a command. These stand in the same list as those of the Game designer, and each Launch says who made it and what for. So the Game designer can look into whatever a report tells them, e.g. watch the very Combat that it names.
+
 ## Speed-up
 
 Autopilot runs that go on at once are done sooner than one after the other, but each of them goes slower than it would alone. How much it is worth to play many at once depends on the computer, so each Launch tells the time that it saved, its Speed-up, and its Efficiency. E.g., where one Autopilot run takes 60 seconds alone and three at once take 70 seconds, the Speed-up is 180 ÷ 70 = 2.57, and the Efficiency is 2.57 ÷ 3 = 86%. Where fewer threads of the computer worked than Autopilot runs went on, the Efficiency is also told for each thread.
@@ -57,7 +61,9 @@ The Game designer should not have to wait for the end of an Autopilot run to lea
 
 An Autopilot run may take long, so it must not be lost with the browser tab. Each one is kept on disk as soon as it ends: in the browser, and in the [folder](../tactical-recordings.md#folder) into which the [Tactical recordings](../tactical-recordings.md#glossary) are written, where whoever works for the Game designer, e.g. an LLM, can read it. The Game designer finds it again on the Autopilot simulator at any later time, until they delete it.
 
-Like a [Tactical recording](../tactical-recordings.md#what-is-recorded), an Autopilot run holds two things, because the rules change from one [Game build](../../foundation/core-concepts.md#game-build-and-content) to the next: what it is played again from, and what was seen of it, i.e. how its Campaign stood at every Turn and how each of its Combats ended. So it can be read even when a later Game build would play it otherwise.
+Like a [Tactical recording](../tactical-recordings.md#what-is-recorded), an Autopilot run holds two things, because the rules change from one [Game build](../../foundation/core-concepts.md#game-build-and-content) to the next: what it is played again from, and what was seen of it, i.e. how its Campaign stood at every Turn, and each of its Combats from beginning to end. So it can be read, and its Combats watched, even when a later Game build would play it otherwise.
+
+Nearly all the room that an Autopilot run takes on disk is taken by its Combats. So once all of them take too much, those of the oldest Autopilot runs make room for new ones, while everything else of these Autopilot runs stays. Such a Combat can still be fought again.
 
 ## Names and addresses
 
@@ -71,6 +77,8 @@ The Game designer has to tell somebody else, e.g. an LLM, which Campaign or whic
 
 The Combats of an Autopilot run are listed in the order in which they were fought. Each can be watched exactly as it went, a Tactical combat as on the [Mission screen](mission-screen.md#glossary) and a Quick combat in the [Quick combat replay](quick-combat-replay.md#glossary). The Game designer can also watch how the same teams fare on another seed, or in the other kind of Combat.
 
+Another Game build may fight the same Combat otherwise, because a rule has changed. The Combat is still shown as it went, and the Autopilot simulator says whether the present Game build would fight it otherwise, and from when on. The Game designer can watch that fight as well. The fights of a [What-if](#what-if) always follow the rules of the present Game build.
+
 # What-if
 
 One more fight on another seed shows what else could have happened, but not how likely it was. So a What-if fights the same Combat up to 50 times at once, each time on another seed. The Game designer chooses how many of these fights are Tactical combats and how many are Quick combats. So a What-if also shows how well a Quick combat stands for a Tactical combat of these two teams.
@@ -83,7 +91,7 @@ The two kinds of Combat stand on the same scale, so that the Game designer compa
 
 ## Persist to disk
 
-Most What-ifs answer a passing question, so a What-if lasts only until the Autopilot simulator is closed. The Game designer can persist one to disk, e.g. so that somebody else analyses what they saw. They are then given the name and the address of each of its fights, by which they say which ones they mean.
+Most What-ifs answer a passing question, so a What-if lasts only until the Autopilot simulator is closed. The Game designer can persist one to disk, e.g. so that somebody else analyses what they saw. Its fights are then kept like the Combats of an Autopilot run, and the Game designer is given the name and the address of each, by which they say which ones they mean.
 
 # TODOs
 

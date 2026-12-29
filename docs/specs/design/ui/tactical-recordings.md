@@ -5,7 +5,7 @@
 | Spec ID | TREC |
 | Family | UI |
 | Audience | UI designer, AI designer, Implementer |
-| Owns | What the game keeps of a Tactical combat by itself, what a Flag and a Cut-out are for, and how the Game designer, and whoever works on the Tactical AI for them, come back to one moment of a fight. |
+| Owns | What the game keeps of a Tactical combat by itself, what a Flag and a Cut-out are for, how the Game designer, and whoever works on the Tactical AI for them, come back to one moment of a fight, and where both find everything that was played for the Game designer. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -51,7 +51,7 @@ The Tactical recordings are listed where the simulators are opened: what was fou
 
 From there a fight is taken up in one of three ways, each for a question of its own:
 
-- **Watched:** what happened? The fight shows as it was, with the whole of it beside the moment that is watched. Where what was seen of it is not held, e.g. of a fight of an [Autopilot run](screens/autopilot-simulator.md#glossary) or one that a link brings, the game first has to fight it again from its Tactical setup seed, which takes seconds for a large one. Nobody waits for the end of that: what is fought already can be watched at once, while a bar tells how far the rest has come.
+- **Watched:** what happened? The fight shows as it was, with the whole of it beside the moment that is watched. Where what was seen of it is not held, e.g. of a fight that a link brings, the game first has to fight it again from its Tactical setup seed, which takes seconds for a large one. Nobody waits for the end of that: what is fought already can be watched at once, while a bar tells how far the rest has come.
 - **Fought again:** what would have come of something else? The same [Combatants](../mechanics/domain-model.md#combatants) stand on the same [Tiles](../mechanics/tactical-combat.md#combat-map) again, and the Game designer steers them, or lets them fight on another seed or with other values.
 - **Opened as a Drill:** does it happen in a small fight too? The moment becomes a Cut-out on the [Tactics simulator](screens/tactics-simulator.md#glossary).
 
@@ -65,7 +65,9 @@ A Cut-out begins a Tactical combat of its own. What the fight had done to anybod
 
 # Folder
 
-Whoever works on the Tactical AI for the Game designer, e.g. an LLM, cannot look into their browser. So the game also writes each Tactical recording into a folder on their computer. They choose it once, and from then on it is enough to say that there is a new Flag. Where the browser wants to be asked again before the game writes there, nothing is lost: the Tactical recordings stay in the browser until the Game designer allows it.
+Whoever works for the Game designer, e.g. an LLM, cannot look into their browser, and the Game designer cannot see what a command has played. So whatever is played for the Game designer is kept in one folder on their computer, e.g. the Tactical recordings and the [Autopilot runs](screens/autopilot-simulator.md#glossary). The game writes there, and so do the commands. From then on a name is all that one has to tell the other, or that there is a new Flag.
+
+The game finds the folder by itself where it is started on the computer that holds the folder. No browser lets a published page do so, and there the Game designer chooses the folder once, and is reminded until they have. Where the browser wants to be asked again before the game writes there, nothing is lost: everything stays in the browser until the Game designer allows it. A browser may also clear what it holds when the disk is full, so the game asks it not to.
 
 # TODOs
 

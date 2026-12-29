@@ -125,7 +125,7 @@ It is never enough to play only the test that is being worked on. A change that 
 
 Most of the time goes into waiting for fights to be played. What counts is how soon a command gives an answer that can be trusted:
 
-- **One command at a time:** each command plays 12 fights at once, and two commands must not run side by side. The fights slow each other, because they all wait for the memory of the machine: on the Game designer's machine 4 fights at once get 0.9 fights done in a second, 12 get 1.9, and 30 only 2.3. Each fight that is played at once takes about 0.4 GB of memory, so a command with 12 of them takes about 5 GB.
+- **One command at a time:** each command plays 12 fights at once and [waits](implementation-placement.md#playing-the-game-many-times) while another one plays. More fights at once would only slow each other, because they all wait for the memory of the machine: on the Game designer's machine 4 fights at once get 0.9 fights done in a second, 12 get 1.9, and 30 only 2.3. Each fight that is played at once takes about 0.4 GB of memory, so a command with 12 of them takes about 5 GB.
 - **Enough seeds:** 60 seeds show a clear mistake, but it takes about 200 to show an improvement. E.g., the same version may go wrong in 13 fights on one lot of 200 seeds, and in 21 on another.
 - **The chance to pass:** what counts is how likely a whole Test run passes, and not how often something holds. E.g., what holds in 90% of all fights passes "in at least 18 of 20 fights" in only two of three Test runs.
 - **Going on meanwhile:** a command reads the code when it starts, so the next change can be written while it runs. With `--code` it plays the code in another folder, e.g. in a Git worktree of an earlier commit.
