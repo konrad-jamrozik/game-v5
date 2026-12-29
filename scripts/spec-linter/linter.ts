@@ -1380,6 +1380,8 @@ function validateTerminology(
           if (sectionName === 'Glossary' && /\breference stored in Constants\b/.test(relationshipText)) {
             relationshipText = relationshipText.replace(/\bfixed target\b|\btarget[’']s State\b/g, '')
           }
+          // A Balance target is what the game has to reach, not the end of a relationship.
+          relationshipText = relationshipText.replace(/\bBalance targets?\b/g, '')
           const match = PROHIBITED_RELATIONSHIP_TERMS.exec(relationshipText)
           if (match) {
             addDiagnostic(

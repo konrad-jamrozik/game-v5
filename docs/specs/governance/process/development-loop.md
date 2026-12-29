@@ -90,6 +90,8 @@ Several tasks of the Development loop recur, and each needs the same few specifi
 | LLM skill | Task |
 | --- | --- |
 | `apply` | Carries one change through a round: [sorts it as Designer feedback](#designer-feedback), changes the specifications when a term, a system, or a dependency changes, changes the Implementation, and publishes both. |
+| `balance-the-game` | Carries out a [Balance pass](../../implementation/mandatory/balancing.md#balance-pass), from the request for approval to the report. |
+| `improve-autopilot-ai` | Studies in many [Campaigns](../../design/foundation/core-concepts.md#campaign-and-session) how an Autopilot AI plays, and proposes what would make it play better. |
 | `spec-review` | Checks specifications against Specification Conventions and against each other. |
 | `add-new-music-track` | Puts the music tracks the Game designer added in order, completing their records and backup, and deploys them through `apply`. |
 

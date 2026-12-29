@@ -146,7 +146,7 @@ These informative views are derived from the registered Markdown specifications.
 
 | ID | Document | Owns |
 | --- | --- | --- |
-| BALANCE | [Balancing](../specs/implementation/mandatory/balancing.md) | What an agent may measure, try out, and change of the balance of the game, how the Game designer approves it, by which Combats it is measured, and where the results go. |
+| BALANCE | [Balancing](../specs/implementation/mandatory/balancing.md) | What an agent may measure, try out, and change of the balance of the game, how the Game designer approves it, when the game is balanced, by which Combats and Campaigns that is measured, how a Balance pass goes, and where the results go. |
 | CTEST | [Campaign Tests](../specs/implementation/mandatory/campaign-tests.md) | How much play an automated test or a verification run of an Implementation may simulate with an Autopilot AI, and what it may check. |
 | LICENSE | [Implementation License](../specs/implementation/mandatory/implementation-license.md) | The license under which each Implementation is published, and the files that state it. |
 | PLACE | [Implementation Placement](../specs/implementation/mandatory/implementation-placement.md) | Where each implementation and everything it needs reside, relative to the Spec repo, and which parts of it have a folder of their own. |

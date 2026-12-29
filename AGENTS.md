@@ -14,6 +14,39 @@ As of 2026-11-14, the environment for this repository is:
 
 Choose verification commands as described in the [Verification](README.md#verification) section of `README.md`. Before declaring repository changes complete, run `npm run check` and report any failures.
 
+## Which procedure for which request
+
+When a request of the Game designer fits a line of this table, follow its procedure from the beginning, also when the request is as short as "Balance the Weapons":
+
+| What the Game designer wants | Procedure |
+| --- | --- |
+| Something about the game changed, e.g. "the report shows the wrong damage" or "set the price of the rifle to 40" | The `apply` skill |
+| The game balanced, or judged by how balanced it is, e.g. "Balance the Weapons" or "can a Campaign be won?" | The `balance-the-game` skill; a Balancing request comes first |
+| The Combat rating or the Odds of a Mission made right, e.g. "the odds of strong teams are too low" | [Foretell the winner better](.claude/skills/foretell-the-winner.md); a Balancing request comes first |
+| An Autopilot AI made better, or explained, e.g. "why does it lose?" or "is the new AI better?" | The `improve-autopilot-ai` skill; a Balancing request comes first |
+| Another question that takes many Campaigns, e.g. "how soon does Panic end a Campaign?" | [Run a study](.claude/skills/run-a-study.md); a Balancing request comes first |
+| The Tactical AI made better, e.g. "they run into the open" or "there is a new Flag" | [Tactical AI Tests](docs/specs/implementation/mandatory/tactical-ai-tests.md), as [Implementing the game](#implementing-the-game) says |
+| The game or a tool made faster, e.g. "late Turns take too long" | [Implementation Performance](docs/specs/implementation/guidance/implementation-performance.md); no value and no result changes with it, so it needs no Balancing request |
+| To know about something that was played, e.g. "what went wrong in `k3f9-7/12`?" | The command that reads [its name](#names-of-what-was-played) |
+| The specifications reviewed | The `spec-review` skill |
+| New music in the game | The `add-new-music-track` skill |
+| Something done later | [Setting work aside](#setting-work-aside) |
+
+### Names of what was played
+
+The Game designer names what they saw in the game, and so does an agent in chat. Reading it plays nothing, so it needs no approval. All of it lies in the folder `tactical_recordings` of the game's folder in the Game designer's OneDrive, beside `performance_traces`. The commands run in `game-v5-impl-web` and find the folder by themselves:
+
+| Name, e.g. | What it names | Command |
+| --- | --- | --- |
+| `k3f9`, `k3f9-7`, `k3f9-7/12` | A Launch, its seventh Autopilot run, and the twelfth Combat of that run | `npm run autopilot:read -- <name>` |
+| `p2w8`, `p2w8/T7` | A What-if, once the Game designer has persisted it to disk, and its seventh Tactical combat | `npm run autopilot:read -- <name>` |
+| `m-k3f9` | A Match-up run | `npm run rating:compare -- <name>` |
+| `bolder-teams` | A Variant, i.e. the file `variants/bolder-teams.yaml` in the folder of all that is played | `--variant <name>` of any command that plays, or of `rating:compare` |
+
+An [address of the Autopilot simulator](docs/specs/design/ui/screens/autopilot-simulator.md#names-and-addresses) is read like the name that it holds. `npm run ai:flag` lists the Flags and tells of one of them, and `npm run ai:flag -- <name or link>` tells more of a single Tactical combat or Tactical recording.
+
+What was seen of a Combat stays as it was, but whatever is fought again follows the rules of today. To have a Combat fought by the rules of the Game build that played it, check out the Implementation commit at the end of the name of that Game build in a temporary `git worktree`, and run `npm run autopilot:read -- <name> --log` there.
+
 ## Editing files and running commands
 
 These rules apply in this repository and in every Implementation repo:
@@ -36,15 +69,13 @@ When changing the Implementation, follow every specification in `docs/specs/impl
 
 To change the game, use the `apply` skill: it changes the specifications when a term, a system, or a dependency changes, changes the Implementation, and publishes both. The exact rules of the game are in the code and nowhere else, as [What belongs in a Design specification](docs/specs/governance/conventions/design-spec-conventions.md#what-belongs-in-a-design-specification) says. Which artifact is the truth for which question is stated under [Sources of truth](docs/specs/governance/process/development-loop.md#sources-of-truth).
 
-To change the Tactical AI of a Tactical combat, i.e. of combat v2, or a rule or a value on which the course of such a fight depends, follow [Tactical AI Tests](docs/specs/implementation/mandatory/tactical-ai-tests.md). Judge it by the Test run alone, e.g. `npm run ai:test -- --mode turnBased` in `game-v5-impl-web`, before any fight on a normal Combat map, and never by fights made up for the purpose. When the Game designer reports that the Tactical AI plays badly, first add a test that shows it and see it fail, and only then change the Tactical AI. When they say that there is a new Flag, read it with `npm run ai:flag` in `game-v5-impl-web`: it tells what happened at the moment they marked, and drafts the test, as [A mistake that no test shows](docs/specs/implementation/mandatory/tactical-ai-tests.md#a-mistake-that-no-test-shows) says. Between two Test runs, work as [Working on the Tactical AI](docs/specs/implementation/mandatory/tactical-ai-tests.md#working-on-the-tactical-ai) describes: it names the command that compares two versions, the one that shows why a Combatant decided something, and what to play after which change.
-
-When the Game designer names something that they saw on the [Autopilot simulator](docs/specs/design/ui/screens/autopilot-simulator.md#names-and-addresses), e.g. the Autopilot run `k3f9-7`, its twelfth Combat `k3f9-7/12`, the What-if `p2w8`, its seventh Tactical combat `p2w8/T7`, or an address that holds one of these names, read it with `npm run autopilot:read -- <name or address>` in `game-v5-impl-web`, and a Tactical combat in more detail with `npm run ai:flag -- <name>`. A What-if can be read only once they have persisted it to disk.
-
-To benchmark, compare, tune, or investigate the Autopilot AI or the game's balance, e.g. "is the new AI better?" or "find good values for the Combat margin", first have a Balancing request approved, as [Balancing the game](#balancing-the-game) says, and then play Autopilot runs as [Run a study](.claude/skills/run-a-study.md) directs. To improve the Autopilot AI or evaluate a change to it, use the `improve-autopilot-ai` skill.
+To change the Tactical AI, or a rule or a value on which the course of a Tactical combat depends, follow [Tactical AI Tests](docs/specs/implementation/mandatory/tactical-ai-tests.md). Judge it by the Test run alone, e.g. `npm run ai:test -- --mode turnBased` in `game-v5-impl-web`, before any fight on a normal Combat map, and never by fights made up for the purpose. When the Game designer reports that the Tactical AI plays badly, first add a test that shows it and see it fail, and only then change the Tactical AI. When they say that there is a new Flag, read it with `npm run ai:flag` in `game-v5-impl-web`: it tells what happened at the moment they marked, and drafts the test, as [A mistake that no test shows](docs/specs/implementation/mandatory/tactical-ai-tests.md#a-mistake-that-no-test-shows) says. Between two Test runs, work as [Working on the Tactical AI](docs/specs/implementation/mandatory/tactical-ai-tests.md#working-on-the-tactical-ai) describes: it names the command that compares two versions, the one that shows why a Combatant decided something, and what to play after which change.
 
 ## Balancing the game
 
 Never change the balance of the game, and never even try out another value, unless the Game designer has approved it beforehand in chat. Every category of values and rules, e.g. the prices or what a Weapon does, is fixed until they give it another Permission level, and a fixed one is not to be criticized either. Before any run that measures or tunes balance or an Autopilot AI, also with unchanged values, send them a Balancing request and wait for the answer. [Balancing](docs/specs/implementation/mandatory/balancing.md) lists the categories, the four levels, and what a request holds.
+
+The game is balanced when its [Balance targets](docs/specs/implementation/mandatory/balancing.md#balance-targets) hold. `npm run balance:targets` in `game-v5-impl-web` lays them beside what was measured last. It plays nothing without `--play`, so it needs no approval without it.
 
 ## Setting work aside
 
@@ -86,4 +117,4 @@ Exceptions: do not commit or push, and leave the whole change set uncommitted in
 
 In either case, tell the user the change set is uncommitted and why.
 
-The `improve-autopilot-ai` skill never uses this standing authorization: it commits only to local study branches and pushes nothing. The `apply` skill never uses this standing authorization for the Spec repo. It changes the Spec repo only as [Spec repo changes in a worktree](.claude/skills/spec-repo-worktree.md) directs: once the design is settled, it pushes to `main` from a worktree, resolves natural conflicts, reports the decisions for the user to review, and escalates only a far-reaching change. It has the user review the design first only when the user's request shows any uncertainty. Change the Implementation only when the user asks for a change to the game, e.g. by invoking the `apply` skill; a request to change or review specifications alone does not include it. The `add-new-music-track` skill is such a request: after pushing new tracks, it deploys them through the `apply` skill.
+The `improve-autopilot-ai` skill never uses this standing authorization: it commits only to local study branches and pushes nothing. The `balance-the-game` skill uses it for nothing but the study that it writes, because values go into the game only through the `apply` skill. The `apply` skill never uses this standing authorization for the Spec repo. It changes the Spec repo only as [Spec repo changes in a worktree](.claude/skills/spec-repo-worktree.md) directs: once the design is settled, it pushes to `main` from a worktree, resolves natural conflicts, reports the decisions for the user to review, and escalates only a far-reaching change. It has the user review the design first only when the user's request shows any uncertainty. Change the Implementation only when the user asks for a change to the game, e.g. by invoking the `apply` skill; a request to change or review specifications alone does not include it. The `add-new-music-track` skill is such a request: after pushing new tracks, it deploys them through the `apply` skill.

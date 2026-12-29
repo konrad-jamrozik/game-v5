@@ -26,7 +26,7 @@ The Development loop needs a few things from the Implementation that no play of 
 
 ## Balancing
 
-[Balancing](balancing.md) answers _what may an agent do to the balance of the game?_ Nothing by itself: it neither changes nor tries out a value, nor measures the balance, before the Game designer has approved that.
+[Balancing](balancing.md) answers _what may an agent do to the balance of the game, and when is the game balanced?_ Nothing before the Game designer has approved it, not even measure it. The game is balanced when every Balance target holds.
 
 ## Test Values
 

@@ -110,9 +110,13 @@ Finished when the Game designer is content with how a Turn-based Tactical combat
 - T3 thread: Attribute scale redesign
 - T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
 
-Balance the whole Campaign anew, together with the Game designer, now that every Mission is a Tactical combat. The Game designer wants to help with it, so do not start it alone, and do not tune the Basic Autopilot AI before it. More tuning of the Basic Autopilot AI will hardly help, because the Factions still escalate on the clock that was balanced for the way in which Missions were fought before.
+Balance the whole Campaign anew, together with the Game designer, now that every Mission is a Tactical combat. This is the first [Balance pass](../../implementation/mandatory/balancing.md#balance-pass), and the `balance-the-game` skill carries it out. The Game designer first tries out all the tools and wants to help with the balance, so do not start it alone, and do not tune the Basic Autopilot AI before it. More tuning of the Basic Autopilot AI will hardly help, because the Factions still escalate on the clock that was balanced for the way in which Missions were fought before.
 
-Quick combats make it fast to try values. With `npm run autopilot:run -- --runs 12` in `game-v5-impl-web`, twelve whole Campaigns take about ten seconds. They only estimate how the Tactical combats go, see "Bring Quick combat closer to Tactical combat" below, so confirm what is to be kept with `--combats tactical`.
+It goes in this order:
+
+1. The Game designer sets the first values on the Values screen.
+2. The formula of the Combat rating is chosen from a short list, as `.claude/skills/foretell-the-winner.md` says.
+3. The Balance tiers follow one after another. The Weapons come first, because after a change to what they do, the Combat rating and the Quick combat have to be measured again.
 
 How the Basic Autopilot AI fared on 2026-12-28 with Tactical combats, on average over the first 100 Turns of 12 Campaigns:
 
@@ -132,13 +136,9 @@ What was found about the values:
 - What a Weapon is worth in a fight has little to do with its price. E.g., the submachine gun for 20 money is worth more than the augmented rifle for 80, the laser pistol for 300 more than the laser rifle for 800, and the sniper rifle for 120 less than the basic pistol for 6.
 - Next to a higher Transport cap, no Armor is worth its money for the Basic Autopilot AI, so nobody wore one by Turn 100.
 
-Open questions:
+How often and by which Turn the Basic Autopilot AI should win is decided since then, and so is that what costs more has to be worth more. The Balance targets say both. What closes the gap is open, e.g. a slower clock of the Factions, higher rewards, or Agents who grow faster.
 
-- How often, and by about which Turn, the Basic Autopilot AI should win a Campaign. Before the Missions became Tactical combats it won 29 to 36 of 40 Campaigns, by about Turn 340.
-- What closes the gap, e.g. a slower clock of the Factions, higher rewards, or Agents who grow faster.
-- Whether the prices of the Weapons and Armors should follow what they are worth in a fight.
-
-Finished when the Game designer is content with how a Campaign plays and with how often the Basic Autopilot AI wins it, with the values in the game data.
+Finished when every Balance target holds, or the Game designer is content without that, with the values in the game data.
 
 # Bring Quick combat closer to Tactical combat
 
@@ -206,12 +206,56 @@ In this order:
 - Find out why the Hit chance falls so early in a Quick combat.
 - Look at the motel and the forest outpost by themselves. The Enemies' `room` there is 12, the most that was allowed when the numbers were measured. A second run with today's `npm run quick:fit`, which allows 30, went up to 30 at the motel and gave nearly the same numbers elsewhere.
 - Look at the laser pistol, the sniper rifle, and the knife one by one.
+- Let the ground count for more than distance, cover, and room. A Quick combat does not know yet that a sword does better in a corridor than on an open field, or that somebody shoots from a tower.
 - Fight more at the twelve Mission sites with 29 Enemies or more, of which the sample holds only 9 to 31 fights each.
 - Let `npm run quick:fit -- <Match-up runs> --search 1` look for the values that no count gives.
 
-The tools are described in the README of the Implementation, under "Match-ups". `npm run match-ups:fight -- --course` fights the sample, `npm run quick:fit` measures the numbers from it, and `npm run quick:compare` lays both kinds of fight beside each other, on request with other values. `npm run autopilot:read` does the same for whole Campaigns, with two Launches of the same seed, one with each kind of Combat. The numbers above come from 648 fights of teams that were drawn almost freely. The command that drew them is gone since the [Match-ups](../../implementation/mandatory/balancing.md#match-ups) took its place, so measure anew before comparing with them. Judge new numbers by fights that had no part in measuring them.
+How it is done is written in `.claude/skills/foretell-the-winner.md`, and the tools are described in the README of the Implementation, under "Match-ups". `npm run match-ups:fight -- --course` fights the sample, `npm run quick:fit` measures the numbers from it, and `npm run quick:compare` lays both kinds of fight beside each other, on request with other values. `npm run autopilot:read` does the same for whole Campaigns, with two Launches of the same seed, one with each kind of Combat. The numbers above come from 648 fights of teams that were drawn almost freely. The command that drew them is gone since the [Match-ups](../../implementation/mandatory/balancing.md#match-ups) took its place, so measure anew before comparing with them. Judge new numbers by fights that had no part in measuring them.
 
-Finished when the Game designer is content with how close the two kinds of fight are. The plan asked that both are Won about equally often, within 5 of 100. That holds on the whole, but not yet for a team of a given strength or at each Mission site.
+Finished when a Quick combat meets its Balance target: in no Match-up is it Won more than 5 of 100 times more often, or less often, than the Tactical combat. That holds on the whole, but not yet for a team of a given strength or at each Mission site.
+
+# Show the Odds of a Mission in the Campaign
+
+- Added: 2026-12-29 08:50 PST
+- T3 thread: Simulator tooling cleanup
+- T3 thread ID: `1d1f503f-7601-4bb6-b847-31a000e8c126`
+
+Show the Player the Odds of a Mission while they choose the team for it. Today only the simulators show them. This waits until the first Balance pass is over, because the Weapons may change in it, and Quick combat has to be measured again after that. Quick combat also has to be right for strong teams first, or a good team would look risky.
+
+- **For the Player:** the odds stand beside the team as a label, a number, and a bar, and follow every change to the team. The tooltip tells the range and links to an article of the Compendium. Missions View specifies how the Player sees them; what they are and which labels they have is in Quick Combat already.
+- **For the Basic Autopilot AI:** it picks a few teams by their Combat ratings and sends the one with the best odds. It has time for fewer Quick combats than the Player, so its odds are less exact. It still knows nothing that the Player could not know.
+- **For the Compendium:** the article below.
+
+Finished when the Player sees the odds and can read the article, and when the Basic Autopilot AI wins at least as many of 200 Campaigns with the odds as without them, while each Campaign is still played fast enough.
+
+## The article that explains the odds
+
+The Game designer approved this explanation on 2026-12-28 and called it excellent. So keep it, and only fit its numbers and terms to the game:
+
+> **Good, about 87%. Roughly 78 to 96%**
+>
+> Think of a commander who tells you: "My best estimate is 87%. I could be wrong about that, but I am 95% confident that the real chance is between 78% and 96%." There are two different uncertainties in that sentence.
+>
+> - 87% is about the battle. Even if the commander knew the chance perfectly, you could still lose. That is the risk of the Mission itself.
+> - 78 to 96% is about the commander. It says how well they know that chance. A better commander gives you a narrower range, but the battle does not get any safer.
+>
+> The commander has two reasons to be unsure. They played the battle through only 200 times in a war game, and with more games they would be surer. And the war game is not the real battle. Playing it more often does not help with that, only a better war game does.
+>
+> What "95% confident" means: if this commander gives you such a range for 100 different Missions, the real chance lies inside it for at least about 95 of them. It is more likely near 87% than near 78% or 96%.
+>
+> What to do with it: decide by the "Good, about 87%", and use the range as a warning of how bad it could be. E.g., if you would still go at 78%, then go.
+
+# Make the Combats of the game simpler than those of the simulators
+
+- Added: 2026-12-29 08:50 PST
+- T3 thread: Simulator tooling cleanup
+- T3 thread ID: `1d1f503f-7601-4bb6-b847-31a000e8c126`
+
+Take out of the Tactical combat and the Quick combat of a Campaign the buttons and the information that a Player does not need there. In a Campaign both have to fit the Reference window, while the simulators, which only the Game designer uses, keep everything and have a much larger window. The two screens are apart from the simulators already, so nothing of these changes with them.
+
+The Game designer wants to look at both in the game first, at the size of the Reference window, which Ctrl+X shows for every screen. So wait for what they say, and then take out what they name.
+
+Finished when nothing is cut off at that size, and a Player can still lead a Tactical combat and follow it.
 
 # Let Agents grow apart from one another
 

@@ -70,13 +70,15 @@ How the code is divided is left to the Implementer, except for what follows. It 
 
 ## Playing the game many times
 
-What a simulator of the [GUI](../../design/ui/gui.md#glossary) shows and what a command of the Implementation measures must be played by the same code, or else neither can be checked by the other. So everything that plays many [Combats](../../design/mechanics/combat.md#combat-rounds-and-results) or whole [Campaigns](../../design/foundation/core-concepts.md#campaign-and-session), and everything that reads what came of them, must reside in one folder, `src/simulators`, which holds no screen and which both use. A new way to play the game many times is added there, and never to the Spec repo.
+What a simulator of the [GUI](../../design/ui/gui.md#glossary) shows and what a command of the Implementation measures must be played by the same code, or else neither can be checked by the other. So everything that plays many [Combats](../../design/mechanics/combat.md#combat-rounds-and-results) or whole [Campaigns](../../design/foundation/core-concepts.md#campaign-and-session), and whatever both work out from the results, must reside in one folder, `src/simulators`, which holds no screen and which both use.
+
+What the Game designer opens to try out the game must be a screen of the game itself, so that all of it is found in one place, also on the published page. A new way to play the game many times is added to `src/simulators`. It must not go into the Spec repo, and it must not be a script that is thrown away afterwards, because then nobody could check its result again.
 
 A command that plays the game many times keeps most of the computer busy, and two of them at once only slow each other down. So each must wait until the one before it is done, and must say for which one it waits. The Game designer works on the same computer meanwhile, so each command must leave them at least one of its cores.
 
 ## A part that may be dropped
 
-A part of the game that the Game designer may still drop can be dropped only while it can be found. So whatever serves the [Turn-based](../../design/mechanics/tactical-combat.md#play) [Combat mode](../../design/mechanics/tactical-combat.md#play) alone must reside in a folder of its own. The page in that folder must say why the part is kept, which files outside the folder know of it, and how it is removed.
+A part of the game that the Game designer may still drop can be dropped only while it can be found. So whatever serves the [Turn-based](../../design/mechanics/tactical-combat.md#play) [Combat mode](../../design/mechanics/tactical-combat.md#play) alone must reside in a folder of its own, one in each layer of the code that needs it. A page in one of these folders must say why the part is kept, which files outside of them know of it, and how it is removed.
 
 ## Unused code
 

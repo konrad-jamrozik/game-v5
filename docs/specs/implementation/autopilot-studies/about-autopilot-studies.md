@@ -6,6 +6,8 @@
 
 How well an Autopilot AI plays can only be measured, and a measurement belongs to one Implementation at one time. The Autopilot Studies family keeps the studies of the Implementation's Autopilot AIs that the Game designer asks for, each on a branch of its own until the Game designer accepts it: what each measured, the root causes it found, which changes it tried and how they worked, and the balance issues it suggests. Like Guidance, it binds no Implementation; a study's suggestions become rules only through the specifications that own them, e.g. Basic Autopilot AI.
 
+It also keeps the study of each Balance pass, which needs no acceptance, because it changes nothing.
+
 # Documents
 
 ## Basic Autopilot AI Study, 2026-11-25

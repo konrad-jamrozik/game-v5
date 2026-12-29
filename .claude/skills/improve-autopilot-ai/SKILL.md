@@ -28,7 +28,7 @@ Then send the Game designer a Balancing request for the whole study: the baselin
 
 ## 2. How it fares now
 
-Play the baseline until its Campaigns end: 200 Campaigns with Quick combats on each of two seeds, and 12 with Tactical combats. Then answer, with ranges, the questions the study's question needs, e.g. for the general question:
+Play the baseline as an [Expectations run](../../../docs/specs/design/autopilot-ais/autopilot-ai-expectations.md#glossary) on each of two seeds, and 12 Campaigns with Tactical combats for their first 100 Turns: `npm run balance:targets -- --play 3,4 --seed one`, and then `--play 4 --seed two`. The command also lays the [Balance targets](../../../docs/specs/implementation/mandatory/balancing.md#balance-targets) of these tiers beside what came of it, i.e. what the Autopilot AI has to reach. Then answer, with ranges, the questions the study's question needs, e.g. for the general question:
 
 - Does any Campaign end in Victory?
 - If not, how many Turns until Defeat, and by which Ending reasons?
@@ -74,7 +74,7 @@ Always write the study as a new document of the Autopilot Studies family in the 
 1. **Review of current performance:** the answers of step 2, with ranges.
 2. **Flaws and root causes:** each mechanism with its evidence and the names of the Autopilot runs that show it; then always a "Top losses by Combat rating ratio" table of the five Lost Missions of step 3.5, each with the name of its Combat, e.g. `k3f9-7/12`, its ratio, Turn, Mission site, Agents against Enemies, Combat outcome, Tactical setup seed, and suspected root cause; and, for a named question, a short "Noticed, out of scope" list.
 3. **Improvements:** every change tried, in the order tried, with its measure before and after on the same seeds; then the rejected ones, each with why; then the proposed ones, each with what it would change in how the AI decides. A study may propose nothing, e.g. when more Agents per Mission win more but cost more than they save.
-4. **Experimental results:** the proposed AI against the baseline on the questions of step 2, and against the [Autopilot AI Expectations](../../../docs/specs/design/autopilot-ais/autopilot-ai-expectations.md). Their Expectations run takes a night, so play it only once, at the end, and only when the approved request holds it.
+4. **Experimental results:** the proposed AI against the baseline on the questions of step 2, and against the [Autopilot AI Expectations](../../../docs/specs/design/autopilot-ais/autopilot-ai-expectations.md). An Expectations run is fought as Quick combats, and the whole Campaigns with Tactical combats that have to confirm it take a night. So play these only once, at the end, and only when the approved request holds them.
 5. **Game balance remarks:** each with its evidence and recommended values, for the opened Balance categories only.
 
 Leave both worktrees in place, e.g. outside T3 Code with `ExitWorktree` and `action: "keep"` for the Spec repo one. In chat, summarize the five sections and give the study document's absolute path, both worktrees' absolute paths, and the study branch name, with the next step: `apply` the proposals of that branch.

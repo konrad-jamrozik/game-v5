@@ -2,7 +2,7 @@
 
 How well an Autopilot AI plays, and how balanced the game is, shows only in many Campaigns. Two commands in the Implementation repo `game-v5-impl-web` play them and sum them up: `npm run autopilot:run` and `npm run autopilot:read`. They do what the [Autopilot simulator](../../docs/specs/design/ui/screens/autopilot-simulator.md) of the game does, and the Game designer finds there whatever they played. The beginning of `scripts/autopilot-run.ts` and of `scripts/autopilot-read.ts` names every option.
 
-This file says how a question is answered with them. It is not a skill: `AGENTS.md` and the `improve-autopilot-ai` skill lead here.
+This file says how a question is answered with them. It is not a skill: `AGENTS.md`, the `balance-the-game` skill, and the `improve-autopilot-ai` skill lead here.
 
 Start only with an approved [Balancing request](../../docs/specs/implementation/mandatory/balancing.md#balancing-request), and stay within its Variants, its runs, and its time.
 

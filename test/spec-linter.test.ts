@@ -580,6 +580,7 @@ describe('specification linter', () => {
     'TypeScript type and target',
     'fixed target',
     'target’s State',
+    'Balance target of a target',
   ])('still rejects competing formal relationship terminology: %s', (term) => {
     const files = withGlossary(
       validCorpus(),
@@ -587,6 +588,15 @@ describe('specification linter', () => {
       `# Glossary\n\n| Term | Definition |\n| --- | --- |\n| Example | A ${term}. |`,
     )
     expect(diagnosticCodes(files)).toContain('SPEC501')
+  })
+
+  test('allows a Balance target in a Glossary, since it names no relationship', () => {
+    const files = withGlossary(
+      validCorpus(),
+      'docs/specs/design/foundation/alpha.md',
+      `# Glossary\n\n| Term | Definition |\n| --- | --- |\n| Balance target | What the game has to reach. A Balance pass measures the Balance targets. |`,
+    )
+    expect(diagnosticCodes(files)).toEqual([])
   })
 
   test('rejects a Relationships section', () => {
