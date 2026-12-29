@@ -47,4 +47,4 @@ Tell the user:
 - both commit links, the result of the Implementation's checks, and how any conflict was resolved;
 - **Decisions to review:** every decision made on the user's behalf, each with the option chosen, the alternatives, and why, most consequential first.
 
-A question for the Game designer that blocks nothing is written as a TODO in the specification that owns its subject, under [Kinds of unspecified content](../../../docs/specs/governance/conventions/spec-conventions.md#kinds-of-unspecified-content); no file collects such questions. Never record a balance result anywhere, under [Campaign Tests](../../../docs/specs/implementation/mandatory/campaign-tests.md).
+A question for the Game designer that blocks nothing is written as a TODO in the specification that owns its subject, under [Kinds of unspecified content](../../../docs/specs/governance/conventions/spec-conventions.md#kinds-of-unspecified-content); no file collects such questions. Never record a balance result anywhere, and change nothing of the balance that the request does not name, under [Balancing](../../../docs/specs/implementation/mandatory/balancing.md).

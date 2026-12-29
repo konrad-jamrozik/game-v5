@@ -19,7 +19,7 @@ These informative views are derived from the registered Markdown specifications.
 | Design             | Content           | 1              |
 | Design             | UI                | 29             |
 | Design             | Autopilot AIs     | 3              |
-| Implementation     | Mandatory         | 7              |
+| Implementation     | Mandatory         | 8              |
 | Implementation     | Guidance          | 6              |
 | Implementation     | Recipes           | 2              |
 | Implementation     | Autopilot Studies | 2              |
@@ -144,7 +144,8 @@ These informative views are derived from the registered Markdown specifications.
 
 | ID | Document | Owns |
 | --- | --- | --- |
-| CTEST | [Campaign Tests](../specs/implementation/mandatory/campaign-tests.md) | How much play an automated test or a verification run of an Implementation may simulate with an Autopilot AI, what it may check, and when Campaigns may be played to study balance. |
+| BALANCE | [Balancing](../specs/implementation/mandatory/balancing.md) | What an agent may measure, try out, and change of the balance of the game, how the Game designer approves it, and where the results go. |
+| CTEST | [Campaign Tests](../specs/implementation/mandatory/campaign-tests.md) | How much play an automated test or a verification run of an Implementation may simulate with an Autopilot AI, and what it may check. |
 | LICENSE | [Implementation License](../specs/implementation/mandatory/implementation-license.md) | The license under which each Implementation is published, and the files that state it. |
 | PLACE | [Implementation Placement](../specs/implementation/mandatory/implementation-placement.md) | Where each implementation and everything it needs reside, relative to the Spec repo. |
 | REUSE | [Rule Reuse](../specs/implementation/mandatory/rule-reuse.md) | That each Developer tool runs the code that play runs, that a rule which another rule reads runs as one implementation, and the tests that show it. |

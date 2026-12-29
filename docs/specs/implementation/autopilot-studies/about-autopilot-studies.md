@@ -20,7 +20,7 @@ A study answers either a general question or one the Game designer names, e.g. w
 
 # How they relate
 
-A study measures the Autopilot AIs of the Autopilot AIs family with the Autopilot Lab, which that family also describes, against their Autopilot AI Expectations, and makes Balancing runs under Campaign Tests of the Mandatory family.
+A study measures the Autopilot AIs of the Autopilot AIs family with the Autopilot Lab, which that family also describes, against their Autopilot AI Expectations, and makes Balancing runs under Balancing of the Mandatory family.
 
 <!-- generated:family-diagram:start -->
 

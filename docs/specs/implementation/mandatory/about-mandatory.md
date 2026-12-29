@@ -22,7 +22,11 @@ The Development loop needs a few things from the Implementation that no play of 
 
 ## Campaign Tests
 
-[Campaign Tests](campaign-tests.md) answers _how much play may a test simulate?_ A test that plays Campaigns with an Autopilot AI stays short, has its Missions decided without a fight, and checks only that play runs, never balance; balance is studied in Balancing runs, which an agent makes only when the Game designer asks.
+[Campaign Tests](campaign-tests.md) answers _how much play may a test simulate?_ A test that plays Campaigns with an Autopilot AI stays short, has its Missions decided without a fight, and checks only that play runs, never balance.
+
+## Balancing
+
+[Balancing](balancing.md) answers _what may an agent do to the balance of the game?_ Nothing by itself: it neither changes nor tries out a value, nor measures the balance, before the Game designer has approved that.
 
 ## Test Values
 
@@ -38,7 +42,7 @@ The Development loop needs a few things from the Implementation that no play of 
 
 # How they relate
 
-Implementation Placement is the base: every other Mandatory specification constrains files or tests of the Implementation repo it defines. Each Mandatory specification otherwise draws on the Design specifications whose files or rules it concerns, e.g. Rule Reuse on Developer Access and Tactical Combat. Campaign Tests and Tactical AI Tests both limit how play is simulated to judge an AI: the first keeps such play out of the tests of a Campaign, and the second says which play judges the AI of a Tactical combat.
+Implementation Placement is the base: every other Mandatory specification constrains files or tests of the Implementation repo it defines. Each Mandatory specification otherwise draws on the Design specifications whose files or rules it concerns, e.g. Rule Reuse on Developer Access and Tactical Combat. Campaign Tests, Balancing, and Tactical AI Tests all limit how play is simulated to judge an AI: the first keeps such play out of the tests of a Campaign, the second leaves it to the Game designer to approve it, and the third says which play judges the AI of a Tactical combat.
 
 <!-- generated:family-diagram:start -->
 
@@ -56,4 +60,4 @@ _Generated from the links between the specifications by `npm run docs:generate`;
 
 # Why these boundaries
 
-Mandatory specifications are kept to constraints that a check of the repository can enforce, so that an Implementation can be updated from changes to the specifications and shared on known terms. Each covers one kind of file, test, or run an implementation keeps, so a change to one never forces a change to the others.
+Mandatory specifications are kept to constraints on the repository and on the work in it, so that an Implementation can be updated from changes to the specifications and shared on known terms. Each covers one kind of file, test, or run an implementation keeps, so a change to one never forces a change to the others.

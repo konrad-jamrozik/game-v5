@@ -10,7 +10,7 @@
 
 # Overview
 
-The Game designer asked how the [Basic Autopilot AI](../../design/autopilot-ais/basic-autopilot-ai.md) fares, why it loses, and whether it can be made to last longer or win. This study answered with [Balancing runs](../mandatory/campaign-tests.md#glossary) of the [Autopilot Lab](../../design/autopilot-ais/autopilot-lab.md), each comparing variants on the same Campaigns. It records one Implementation at one time, so every number below belongs to that Implementation and Game build and goes stale with the next change of either; its value is the mechanisms it found and the order in which they mattered.
+The Game designer asked how the [Basic Autopilot AI](../../design/autopilot-ais/basic-autopilot-ai.md) fares, why it loses, and whether it can be made to last longer or win. This study answered with [Balancing runs](../mandatory/balancing.md#glossary) of the [Autopilot Lab](../../design/autopilot-ais/autopilot-lab.md), each comparing variants on the same Campaigns. It records one Implementation at one time, so every number below belongs to that Implementation and Game build and goes stale with the next change of either; its value is the mechanisms it found and the order in which they mattered.
 
 The Basic Autopilot AI of the study won no Campaign. Four changes to its decisions and a Combat margin of 200% instead of 110% won 26 of 40. The margin carries most of that: the same changes at 110% won 3. Winning at 110% is what the [Autopilot AI Expectations](../../design/autopilot-ais/autopilot-ai-expectations.md) require, so the study leaves that work open.
 

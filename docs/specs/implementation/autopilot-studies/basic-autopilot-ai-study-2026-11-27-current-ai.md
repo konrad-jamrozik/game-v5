@@ -10,7 +10,7 @@
 
 # Overview
 
-The Game designer asked: "I applied some fixes to autopilot AI and changes to CR formula. Can you run autopilot AI as it is right now and report back? Importantly DO NOT ATTEMPT to change handling of CR ratio. Currently it is 120% + allows more for existential threats. Leave it at that, do not try other combinations." This study answered with [Balancing runs](../mandatory/campaign-tests.md#glossary) of the [Autopilot Lab](../../design/autopilot-ais/autopilot-lab.md), leaving the Combat margin and the team for an existential site as they are; its numbers go stale with the next change of the game.
+The Game designer asked: "I applied some fixes to autopilot AI and changes to CR formula. Can you run autopilot AI as it is right now and report back? Importantly DO NOT ATTEMPT to change handling of CR ratio. Currently it is 120% + allows more for existential threats. Leave it at that, do not try other combinations." This study answered with [Balancing runs](../mandatory/balancing.md#glossary) of the [Autopilot Lab](../../design/autopilot-ais/autopilot-lab.md), leaving the Combat margin and the team for an existential site as they are; its numbers go stale with the next change of the game.
 
 The [Basic Autopilot AI](../../design/autopilot-ais/basic-autopilot-ai.md) won 29 of 40 Campaigns. Nine of its 11 defeats came from an existential site that expired because fewer Deployable Agents stood in base than its Enemies ask for, while their Combat rating was up to four times the Enemies'. Planning the Strike team for the Agents the Threat asks for cut the defeats to 4 and won 36 of 40 by Turn 500.
 

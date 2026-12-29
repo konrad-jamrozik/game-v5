@@ -5,7 +5,7 @@ description: Study the Basic Autopilot AI with the Autopilot Lab and propose imp
 
 # Improve the Autopilot AI
 
-This skill is a study that ends in a report and proposals, never in a published change. Read [Run a study](../../../tools/autopilot-lab/README.md#run-a-study) of the Autopilot Lab README first and follow it for every measurement. Asking for this skill is the Game designer's request for Balancing runs under [Campaign Tests](../../../docs/specs/implementation/mandatory/campaign-tests.md#balancing-runs) and for a study of the [Autopilot Studies family](../../../docs/specs/implementation/autopilot-studies/about-autopilot-studies.md).
+This skill is a study that ends in a report and proposals, never in a published change. Read [Run a study](../../../tools/autopilot-lab/README.md#run-a-study) of the Autopilot Lab README first and follow it for every measurement. Asking for this skill approves no run yet: step 0 ends with a Balancing request under [Balancing](../../../docs/specs/implementation/mandatory/balancing.md#balancing-request). It is the Game designer's request for a study of the [Autopilot Studies family](../../../docs/specs/implementation/autopilot-studies/about-autopilot-studies.md).
 
 ## Never push
 
@@ -17,6 +17,8 @@ Before anything else, state the study's question in one sentence:
 
 - **The Game designer named one,** e.g. "evaluate deploying more Agents on Missions": the study answers only that. Its measures, experiments, and root causes are those of the question, e.g. Mission win rate, Agents Killed, and money by team size, and its experiments are variants of the named idea, e.g. teams of 1 and 2 more Agents. A flaw it notices outside the question goes into the report under "Noticed, out of scope", uninvestigated and unchanged.
 - **The Game designer named none:** the question is "why does the Basic Autopilot AI lose, and what makes it win?".
+
+Then send the Game designer a Balancing request for the whole study: the baseline of step 2, the Permission level that each Balance category needs, e.g. both AIs at level 2, the bounds of the variants of step 4, and the time. Start step 1 only once they have approved it, and stay within it. When a root cause calls for something that it does not cover, stop and ask again.
 
 ## 1. Set up the worktrees
 
@@ -57,13 +59,13 @@ The tip of the Implementation study branch is then the proposed AI, and its diff
 
 ## 5. Game balance
 
-Remark as balance, never as AI flaws, on what the study shows no reasonable play can overcome, each with its evidence, e.g.:
+Remark only on a Balance category that the Game designer has opened at level 1 or higher; the report leaves out every other one. Remark as balance, never as AI flaws, on what the study shows no reasonable play can overcome, each with its evidence, e.g.:
 
 - the game appears impossible to win, e.g. a kind of Response Mission site outrates every Agency the economy can pay for by the Turn it first appears;
 - something is too expensive and never worth buying, or so cheap that it is always bought first;
 - a rule or a value dominates every outcome, e.g. one Faction operation level causes nearly all Defeats.
 
-Recommend values for the Game designer to try; change no GDR value or Game designer value.
+Recommend values of these categories for the Game designer to try; change no GDR value or Game designer value.
 
 ## 6. The report
 
@@ -73,6 +75,6 @@ Always write the study as a new document of the Autopilot Studies family in the 
 2. **Flaws and root causes:** each mechanism with its evidence and seeds; then always a "Top losses by Combat rating ratio" table of the five Lost Missions of step 3.5, each with its ratio, Campaign seed, Turn, Mission site, Agents against Enemies, Combat outcome, Tactical setup seed, and suspected root cause; and, for a named question, a short "Noticed, out of scope" list.
 3. **Improvements:** every change tried, in the order tried, with its measure before and after on the same seeds; then the rejected ones, each with why; then the proposed ones, each with what it would change in how the AI decides. A study may propose nothing, e.g. when more Agents per Mission win more but cost more than they save.
 4. **Experimental results:** the proposed AI against the baseline on the questions of step 2, and against the [Autopilot AI Expectations](../../../docs/specs/design/autopilot-ais/autopilot-ai-expectations.md).
-5. **Game balance remarks:** each with its evidence and recommended values.
+5. **Game balance remarks:** each with its evidence and recommended values, for the opened Balance categories only.
 
 Leave both worktrees in place, e.g. outside T3 Code with `ExitWorktree` and `action: "keep"` for the Spec repo one. In chat, summarize the five sections and give the study document's absolute path, both worktrees' absolute paths, and the study branch name, with the next step: `apply` the proposals of that branch.

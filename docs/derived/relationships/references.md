@@ -87,7 +87,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 19 | TSIM Tactics Simulator | ATTR, CORE, CSIM2, DOM, ENG, MAPED, TAI, TCOMBAT, TDETECT, VIS |
 | 19 | WORKPLAN Work Plan | COMBAT, CORE, CRPLAY, CSIM2, CSTATE, DETERM, DOM, ENG, GUI, MUSIC, SOUNDS, TCOMBAT, TSUM, VIS |
 | 20 | AISTUDY4 Basic Autopilot AI Study, 2026-11-27, current AI | AGENT, AIEXPECT, BASICAI, COMBAT, CORE, DOM, ECON, ENG, GDR |
-| 20 | CTEST Campaign Tests | BASICAI, COMBAT, CORE, DOM, ENG, PLACE, TCOMBAT |
+| 20 | CTEST Campaign Tests | COMBAT, CORE, DOM, ENG, PLACE, TCOMBAT |
 | 20 | GLOBE Globe Integration | CORE, ENG, GUI, PLACE |
 | 20 | LICENSE Implementation License | PLACE |
 | 20 | LOOP Development Loop | CORE, ENG, PLACE, VIS |
@@ -95,6 +95,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 20 | TESTVAL Test Values | CORE, PLACE |
 | 20 | TSCOPE Test Scope | PLACE |
 | 20 | TSUITE Test Suite Screen | COMBAT, CORE, CSIM2, DOM, TAI, TCOMBAT, TSIM, VIS |
+| 21 | BALANCE Balancing | AGENT, ATTR, BASICAI, COMBAT, CORE, DOM, ENG, MISSION, QCOMBAT, TCOMBAT, TSUITE |
 | 21 | GDRS GDRs | AGENT, ATTR, COMBAT, COMP, CORE, DOM, EFFECT, ENG, EQUIP, FACTION, GDR, LEAD, LICENSE, MAPGEN, MISSION, MUSIC, TCOMBAT, TSTRAIN, TSUM, VIS |
 | 21 | PERF Implementation Performance | AGENT, ATTR, CORE, CSIM2, CSTATE, CTEST, DOM, ENG, PLACE, SAVES, TAI, TCOMBAT |
 | 21 | TREC Tactical Recordings | COMBAT, CORE, CSIM2, CSTATE, DOM, ENG, TCOMBAT, TSIM, TSUITE |

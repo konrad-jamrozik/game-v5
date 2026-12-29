@@ -48,7 +48,7 @@ Each Test tier needs what the one before it asks for, so a failure in one makes 
 | 4 | A [Fire team](../../design/mechanics/tactical-ai.md#tactician) at a building: who pins which window, how rooms are cleared, and how a house is attacked that is held on every side. |
 | 5 | About twenty Combatants: Fire teams that spread over the [Combat map](../../design/mechanics/tactical-combat.md#combat-map) and come at a building from both sides, and two large sides that meet in the field. |
 
-No Tactical AI can flank where the fire is over before anybody could have gone round. So what fails in the first Test tier must be put right in the rules and values of shooting and of [Composure damage](../../design/mechanics/tactical-strain.md#the-nerve), and what fails in any other in the Tactical AI, unless the fight shows that a rule leaves it no choice.
+No Tactical AI can flank where the fire is over before anybody could have gone round. So what fails in the first Test tier must be put right in the rules and values of shooting and of [Composure damage](../../design/mechanics/tactical-strain.md#the-nerve), and what fails in any other in the Tactical AI, unless the fight shows that a rule leaves it no choice. Such a rule or value is changed only as far as the Game designer has [opened it](balancing.md#permission-levels).
 
 ## The tests in pictures
 
@@ -69,7 +69,7 @@ The [Implementation repo](implementation-placement.md#glossary) holds one comman
 - **All of it:** a new Tactical AI must pass every Test tier and every Normal map before it is published. Only the Game designer may decide that one is published which does not. Where the present one does not yet pass, a change must not make it fail what it passed before.
 - **Nothing else:** the Tactical AI must not be judged by any other fight, seed, or measure, e.g. by a win rate on a few Combat maps chosen for the purpose.
 - **Parts of it:** while the Tactical AI is being changed, the command plays one test, one seed, or the first Test tiers alone, or with another value than that of the content. That finds a mistake, and it judges nothing. [Working on the Tactical AI](#working-on-the-tactical-ai) tells what else helps between two Test runs.
-- **What it found:** the outcome is told to the Game designer in chat, also where it is not passed, with a link to the [Test suite screen](../../design/ui/screens/test-suite-screen.md#glossary), so that they can see every fight of the run for themselves. It is kept nowhere else, as that of a [Balancing run](campaign-tests.md#balancing-runs) is.
+- **What it found:** the outcome is told to the Game designer in chat, also where it is not passed, with a link to the [Test suite screen](../../design/ui/screens/test-suite-screen.md#glossary), so that they can see every fight of the run for themselves. It is kept nowhere else, as that of a [Balancing run](balancing.md#results) is.
 
 ## Normal maps
 
@@ -145,7 +145,7 @@ A Tactical AI that passes every Test run may still play badly, and that is then 
 1. **Name it:** say in one sentence what the Combatant or the side did and what they should have done.
 2. **Write it down as a fight:** make the smallest fight that brings it about, with a Test expectation that it breaks, and put it into the Test tier of what it needs. What would be wrong in every fight becomes a kind of Nonsense instead, so that every fight is searched for it. With `--cut-out`, `npm run ai:flag` drafts such a fight from the moment of a Flag. The draft still holds everybody who stood near, so whoever has nothing to do with the mistake is left out of it, and so is the ground that it does not need.
 3. **See it fail:** the present Tactical AI must fail the new test for the reason that was named. One that it passes does not show the mistake, and is written anew.
-4. **Put it right:** change the Tactical AI, or a rule, until the new test is passed. The Tactical AI must not be changed for the mistake before this.
+4. **Put it right:** change the Tactical AI, or a rule that the Game designer has [opened](balancing.md#permission-levels), until the new test is passed. The Tactical AI must not be changed for the mistake before this.
 5. **Lose nothing:** make the whole Test run, which must be passed as before.
 6. **Publish both together,** with [the tests in pictures](#the-tests-in-pictures) generated again, and tell the Game designer which test was added.
 

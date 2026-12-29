@@ -35,4 +35,4 @@ Expectation 3 fixes the [Game designer values](basic-autopilot-ai.md#game-design
 
 # Checking the Expectations
 
-The Game designer judges the Expectations from Expectations runs, which an agent makes only when the Game designer asks for one. A failed Expectation is reported with the [Campaign setup seed](../foundation/configuration.md#glossary) of Campaigns that show it, so that the Game designer can play them again. Whether the Basic Autopilot AI decides by the Promised rating share shows in the [Ready ratings](autopilot-lab.md#glossary) of the Mission sites it deployed to and of those it left.
+The Game designer judges the Expectations from Expectations runs, which an agent makes only when the Game designer has approved one. A failed Expectation is reported with the [Campaign setup seed](../foundation/configuration.md#glossary) of Campaigns that show it, so that the Game designer can play them again. Whether the Basic Autopilot AI decides by the Promised rating share shows in the [Ready ratings](autopilot-lab.md#glossary) of the Mission sites it deployed to and of those it left.
