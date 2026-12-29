@@ -29,7 +29,7 @@ The Autopilot simulator is a tool of the Game designer and no part of playing th
 
 # Opening the Autopilot simulator
 
-The Autopilot simulator is a tool of the Game designer, as the [Combat simulator V2](combat-simulator-v2.md#glossary) is, so [the same gate](combat-simulator-v2.md#opening-the-combat-simulator-v2) hides both, and a test reaches it without the gate in the same way.
+The Autopilot simulator is a tool of the Game designer, as the [Combat simulator](combat-simulator.md#glossary) is, so [the same gate](combat-simulator.md#opening-the-combat-simulator) hides both, and a test reaches it without the gate in the same way.
 
 # Layout
 
@@ -69,7 +69,7 @@ The Game designer has to tell somebody else, e.g. an LLM, which Campaign or whic
 
 # Watching a Combat
 
-The Combats of an Autopilot run are listed in the order in which they were fought. Each can be watched exactly as it went, a Tactical combat as on the [Mission screen](combat-simulator-v2.md#mission-screen) and a Quick combat in the [Quick combat replay](quick-combat-replay.md#glossary). The Game designer can also watch how the same teams fare on another seed, or in the other kind of Combat.
+The Combats of an Autopilot run are listed in the order in which they were fought. Each can be watched exactly as it went, a Tactical combat as on the [Mission screen](mission-screen.md#glossary) and a Quick combat in the [Quick combat replay](quick-combat-replay.md#glossary). The Game designer can also watch how the same teams fare on another seed, or in the other kind of Combat.
 
 # What-if
 

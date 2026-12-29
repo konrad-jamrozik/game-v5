@@ -5,12 +5,12 @@
 | Spec ID | MAPED |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | What the Map editor of the Combat simulator V2 is for, what a Custom Combat map is and how it becomes content, and why Brushes, Strokes, Regions, and Stamps change a Combat map the way they do. |
+| Owns | What the Map editor of the Combat simulator is for, what a Custom Combat map is and how it becomes content, and why Brushes, Strokes, Regions, and Stamps change a Combat map the way they do. |
 | Conventions | [Specification Conventions](../../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
 
-A [Combat map](../../mechanics/tactical-combat.md#combat-map) is easier drawn than typed: whether a room works shows only once its walls stand. The Map editor lets the Game designer draw a Combat map on the [Map view](combat-simulator-v2.md#glossary) of the [Combat simulator V2](combat-simulator-v2.md#glossary) itself, so that the ground is seen from any side while it is made.
+A [Combat map](../../mechanics/tactical-combat.md#combat-map) is easier drawn than typed: whether a room works shows only once its walls stand. The Map editor lets the Game designer draw a Combat map on the [Map view](combat-simulator.md#glossary) of the [Combat simulator](combat-simulator.md#glossary) itself, so that the ground is seen from any side while it is made.
 
 Editing is painting. The Game designer picks a Brush, which says what to put and where it stands, and presses or drags on the floor; the Map view shows what a Stroke covers before it changes anything. Every change is kept at once and can be undone, and the checks of a valid Combat map stay in view, so that a broken Combat map is noticed when it breaks.
 
@@ -22,7 +22,7 @@ What the Map editor makes is a Custom Combat map, which the browser keeps rather
 
 | Term | Definition |
 | --- | --- |
-| Map editor | The part of the [Combat simulator V2](combat-simulator-v2.md#glossary) in which the Game designer changes a Custom Combat map by Strokes on the [Map view](combat-simulator-v2.md#glossary). |
+| Map editor | The part of the [Combat simulator](combat-simulator.md#glossary) in which the Game designer changes a Custom Combat map by Strokes on the [Map view](combat-simulator.md#glossary). |
 | Custom Combat map | A [Combat map](../../mechanics/tactical-combat.md#combat-map) that the Game designer made in the Map editor and that [Global configuration](../../foundation/engine-contract.md#persisted-data) keeps, rather than the [Game build](../../foundation/core-concepts.md#game-build-and-content). It need not be a [valid Combat map](../../mechanics/tactical-combat.md#valid-combat-maps). |
 | Brush | What a Stroke does: it puts one kind of thing on [Edges](../../mechanics/tactical-combat.md#combat-map) or on [Tiles](../../mechanics/tactical-combat.md#combat-map), or takes away what they hold. |
 | Stroke | One press of the primary mouse button on the Map view, with the drag that follows it, up to the release of the button. |
@@ -31,7 +31,7 @@ What the Map editor makes is a Custom Combat map, which the browser keeps rather
 
 # Custom Combat maps
 
-A [CombatMap](../../mechanics/tactical-combat.md#combatmap) of the [Game build](../../foundation/core-concepts.md#game-build-and-content) is content, and the Map editor never changes one: what it changes is a Custom Combat map, which starts empty, as a copy of any Combat map, from the [Map generator](../../mechanics/map-generation.md#glossary), or from text. The Combat simulator V2 offers the Custom Combat maps beside the CombatMaps of the Game build and fights on them alike, so no two of all these have the same name.
+A [CombatMap](../../mechanics/tactical-combat.md#combatmap) of the [Game build](../../foundation/core-concepts.md#game-build-and-content) is content, and the Map editor never changes one: what it changes is a Custom Combat map, which starts empty, as a copy of any Combat map, from the [Map generator](../../mechanics/map-generation.md#glossary), or from text. The Combat simulator offers the Custom Combat maps beside the CombatMaps of the Game build and fights on them alike, so no two of all these have the same name.
 
 A large Combat map takes the Map generator seconds, so the screen answers meanwhile and the generation can be stopped.
 
@@ -39,7 +39,7 @@ There are any number of Custom Combat maps. They are a [Global configuration](..
 
 # Opening the Map editor
 
-The Map editor is a way of using the Combat simulator V2, not a screen of its own: it stands in the place of the [Combat panel](combat-simulator-v2.md#glossary), and the Map view stays. It cannot be opened while a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) is under way, so that no Stroke changes the ground of one, and closing it loses nothing.
+The Map editor is a way of using the Combat simulator, not a screen of its own: it stands in the place of the [Combat panel](combat-simulator.md#glossary), and the Map view stays. It cannot be opened while a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) is under way, so that no Stroke changes the ground of one, and closing it loses nothing.
 
 # Brushes
 

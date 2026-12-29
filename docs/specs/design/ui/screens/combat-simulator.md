@@ -1,40 +1,39 @@
-# Combat Simulator V2
+# Combat Simulator
 
 | Metadata | Value |
 | --- | --- |
-| Spec ID | CSIM2 |
+| Spec ID | CSIM |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | What the Combat simulator V2 is for, which questions about a Tactical combat it answers, how a Combat map is chosen for one, why its Map view and its Combat panel work as they do, what differs when the Player plays or watches a Mission on it, and how its Map view draws the Pieces, the Combatants, the Blasts, and the marks of a fight. |
+| Owns | What the Combat simulator is for, which questions about a Tactical combat it answers, how a Combat map is chosen for one, why its Map view and its Combat panel work as they do, and how its Map view draws the Pieces, the Combatants, the Blasts, and the marks of a fight. |
 | Conventions | [Specification Conventions](../../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
 
-A [Tactical combat](../../mechanics/tactical-combat.md#combat-map) is decided by where things stand, so it cannot be judged from a table of numbers: the Game designer has to see the ground. The Combat simulator V2 is the screen that shows a [Combat map](../../mechanics/tactical-combat.md#combat-map) in three dimensions, from any side, as the place where Tactical combat is built and tried.
+A [Tactical combat](../../mechanics/tactical-combat.md#combat-map) is decided by where things stand, so it cannot be judged from a table of numbers: the Game designer has to see the ground. The Combat simulator is the screen that shows a [Combat map](../../mechanics/tactical-combat.md#combat-map) in three dimensions, from any side, as the place where Tactical combat is built and tried.
 
 What must be read off the screen is where a Combatant can pass, see, and take cover. So its Map view draws each Piece as what it is, e.g. a wall of brick, and cuts down the walls that would hide a floor. A Tactical combat is set up, fought while the Game designer looks on and steers, and played back on that same view, which also shows what a Combatant sees and why they go where they go.
 
-It is an unfinished tool of the Game designer, so it stays hidden until it is asked for. The Player has part of it as the Mission screen, to play or watch a Mission. [Quick combats](../../mechanics/quick-combat.md#glossary) are tried on the [Quick Combat Simulator](quick-combat-simulator.md). [Combat Map Editor](combat-map-editor.md) and [Piece Catalogue](piece-catalogue.md) work on its Map view, so that both show the ground as it looks in a fight.
+It is an unfinished tool of the Game designer, hidden until it is asked for. The Player plays or watches a Mission on the [Mission Screen](mission-screen.md), made of the same parts. [Quick combats](../../mechanics/quick-combat.md#glossary) are tried on the [Quick Combat Simulator](quick-combat-simulator.md). [Combat Map Editor](combat-map-editor.md) and [Piece Catalogue](piece-catalogue.md) work on its Map view, so that both show the ground as it looks in a fight.
 
 # Glossary
 
 | Term | Definition |
 | --- | --- |
-| Combat simulator V2 | The screen of the GUI that shows a [Combat map](../../mechanics/tactical-combat.md#combat-map) in the Map view, and on which the Game designer builds and tries [Tactical combat](../../mechanics/tactical-combat.md#combat-map). |
-| Mission screen | The Combat simulator V2 [as the Player has it](#mission-screen): over the [Campaign](../../foundation/core-concepts.md#campaign-and-session) screen, and for the Tactical combat of one [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), which they play or watch. |
-| Map selection | The screen over the Combat simulator V2 on which the Game designer [chooses the Combat map](#map-selection). |
+| Combat simulator | The screen of the GUI that shows a [Combat map](../../mechanics/tactical-combat.md#combat-map) in the Map view, and on which the Game designer builds and tries [Tactical combat](../../mechanics/tactical-combat.md#combat-map). |
+| Map selection | The screen over the Combat simulator on which the Game designer [chooses the Combat map](#map-selection). |
 | Map view | The drawing of one Combat map in three dimensions, which the Game designer turns, zooms, and moves. |
 | Crown | A part of a [Tile object](../../mechanics/tactical-combat.md#pieces) whose PieceMaterial, as the variant of its [Piece](../../mechanics/tactical-combat.md#pieces) puts it in place, stops no shot, and that reaches out over the [Tiles](../../mechanics/tactical-combat.md#combat-map) around those the Tile object fills, e.g. the leaves of a tree, which stand over the trunk that stops a shot. |
 | Side colour | The colour by which the Map view and the Combat panel tell what belongs to one side, e.g. the clothes of its Combatants: one for the Agents' side and another for the Enemies' side. |
-| Combat panel | The part of the Combat simulator V2 in which the Game designer sets up a Tactical combat, lets it run, and steers it by [Tactical inputs](../../mechanics/tactical-combat.md#play). |
+| Combat panel | The part of the Combat simulator in which the Game designer sets up a Tactical combat, lets it run, and steers it by [Tactical inputs](../../mechanics/tactical-combat.md#play). |
 | Selection | The [Combatants](../../mechanics/domain-model.md#combatants) of one side who are selected together and are given an [order by pointer](#fight) together; one of them is the selected Combatant, of whom the screen shows more than of the others. |
 | PoV view | The drawing of the Tactical combat from the point of view of the selected Combatant, [over their weapon](#pov-view), with the [Firing cone](../../mechanics/tactical-combat.md#shots) of the shot they aim. |
 | Help dialog | The dialog that explains the screen in words and [in pictures](#help-dialog), as a whole or for one mark of the Map view alone. |
 | Combatant menu | The menu that a click of the secondary mouse button on a Combatant opens. It tells what they do at the moment and how far they are with it, what their [Job](../../mechanics/tactical-ai.md#plan) is, what they carry, what holds them back, and what they do in a [Phase](../../mechanics/combat.md#combat-rounds-and-results), and opens their [PoV view](#pov-view). |
 
-# Opening the Combat simulator V2
+# Opening the Combat simulator
 
-Only the Game designer who has asked for the Combat simulator V2 sees a way to it. The [Simulators dialog](main-menu.md#simulators) offers it while two things are on: a [Global configuration](../../foundation/engine-contract.md#persisted-data) setting of its own, which is off by default and stands among the [developer tools](../gui.md#developer-tools), and [Dev mode](../../foundation/engine-contract.md#principals-and-access). A test must reach the screen with neither, so the address at which the game is opened can name it.
+Only the Game designer who has asked for the Combat simulator sees a way to it. The [Simulators dialog](main-menu.md#simulators) offers it while two things are on: a [Global configuration](../../foundation/engine-contract.md#persisted-data) setting of its own, which is off by default and stands among the [developer tools](../gui.md#developer-tools), and [Dev mode](../../foundation/engine-contract.md#principals-and-access). A test must reach the screen with neither, so the address at which the game is opened can name it.
 
 The Escape key never closes the screen, since it empties the Selection and may be pressed once too often.
 
@@ -42,7 +41,7 @@ The Escape key never closes the screen, since it empties the Selection and may b
 
 The ground is what is judged, so the Map view has the screen, and everything else takes as little of it as it can. The Combat panel can be made narrow or hidden, and what runs a fight and switches the marks of the Map view stands apart from it, so that a fight is run and read with the Combat panel hidden. A legend names what is marked on the Combat map beside its colour, and no Piece, since what a Piece is shows on the Map view.
 
-Like every [tool of the Game designer](../visual-design.md#tools-of-the-game-designer), the screen is designed for a wide monitor. Only the Mission screen has to fit the [Reference window](../visual-design.md#glossary). How the parts that both share look at that size is seen here too, by the [Screen limit](../visual-design.md#glossary).
+Like every [tool of the Game designer](../visual-design.md#tools-of-the-game-designer), the screen is designed for a wide monitor. Some of its parts also serve the Player, who may have only the [Reference window](../visual-design.md#glossary). The [Screen limit](../visual-design.md#glossary) shows here how they look at that size.
 
 ## Help dialog
 
@@ -315,36 +314,8 @@ A side that goes about its opponents together looks like a crowd in which each r
 
 Each of the three is shown and hidden by itself. While the Map view shows only what one side knows, it shows none of the other side.
 
-# Mission screen
-
-The Player fights a [Mission](../../mechanics/missions.md#playing-a-mission) with the same marks and the same orders with which the Game designer tries a Tactical combat, so that what is learned on one screen holds on the other. What differs follows from who is there and what for: the Player fights one Tactical combat, and it counts.
-
-- **Nothing to set up:** the Campaign has decided who fights, where they start, and in which Combat mode. The Player looks at the ground and begins the fight, which stands still until they let it go on.
-- **No second try:** the fight is not begun again on this screen, and no other seed is offered. Whether a Mission can be [redone](../../mechanics/missions.md#redoing-a-mission) is decided outside of it.
-- **One side to lead:** the Player leads the Agents alone. Orders by pointer are on from the start, because the Player came to give them.
-- **Fewer controls:** what serves the building of Tactical combat is left out, e.g. the outlines of the Voxels and the steps of several Ticks. The marks that tell what the Tactical AI has in mind are there and off at first, because they help only somebody who wants to know more. How the Player looks at a fight is kept apart from how the Game designer does, in a Global configuration setting of its own.
-- **Less room:** the Mission screen has to fit the [Reference window](../visual-design.md#glossary), and the Combat simulator V2 does not. So it [may be simpler](../visual-design.md#fights-in-the-game), with fewer buttons and less information.
-
-## What the Player knows
-
-The Enemies act on what they know, so the fight is fair only while the Player knows no more than their Agents. So the Map view, the Combat panel, the Combatant menu, and the Tactical log all tell what the Agents' side knows. During Placement neither an [Enemy](../../mechanics/domain-model.md#combatants) nor their Starting area shows. How many Enemies there are is told, because the [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) has told it already. Whether the Enemies have noticed an [Agent](../../mechanics/domain-model.md#agency-and-agents) is not told, because no Agent could say.
-
-Once the fight has ended, everything shows, and so it does whenever a Mission is watched. By then nothing is left to decide, and the Player learns what they could not see.
-
-## Leaving it
-
-A Player who leaves a fight that is under way [loses it](../../mechanics/missions.md#playing-a-mission), so the screen asks them first. One that has ended leads back to where the Player came from, with what came of it.
-
-## Screenshot
-
-The Mission screen before the fight begins, as the game draws it:
-
-![Mission screen Screenshot](../../../../images/screens/mission-screen.png)
-
-_Captured on 2026-12-28 04:57 UTC._
-
 # TODOs
 
 - TODO (later): Making a new Combatant archetype in the setup, and not only changing one of the Game build.
-- TODO (later): A [Screenshot](../visual-design.md#glossary) of the Combat simulator V2.
+- TODO (later): A [Screenshot](../visual-design.md#glossary) of the Combat simulator.
 - TODO (later): A fight that stops by itself at the moments at which steering it is worth most, e.g. when an opponent comes into view or when a Combatant falls.

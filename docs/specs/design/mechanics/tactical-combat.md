@@ -291,6 +291,8 @@ The time of a Tactical combat is counted in Ticks from the start of the fight. E
 
 Whoever starts a Tactical combat chooses its Combat mode. The ground, the shots, the Blasts, and what wears on a Combatant are the same in both, and only who acts when differs. A Simultaneous one is a rush, in which nobody stops to think. A Turn-based one gives whoever plays a side, and the [Tactical AI](tactical-ai.md) as well, the time to think of all its Combatants together, against opponents who stay where they are meanwhile.
 
+Every [Mission](missions.md#mission-resolution) is fought in the Simultaneous Combat mode. The Turn-based one can be tried on the simulators, until the Game designer has decided whether the game keeps it.
+
 ## Both sides at once
 
 In a Simultaneous Tactical combat time is cut into spans too short for either side to gain by going first. Within such a Tick, too, nobody goes first. Whatever starts in a Tick starts by the state the Tick found, and everything that takes effect in a Tick takes effect together. E.g., two Combatants whose Fires fall in one Tick both make their shot, though each shot leaves the other shooter dead.

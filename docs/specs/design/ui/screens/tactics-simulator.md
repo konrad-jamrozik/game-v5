@@ -12,7 +12,7 @@
 
 How a side fights is decided by its Tactician, and in a large fight on a busy Combat map it is hard to tell why: why a Fire team waits where it does, why a side never flanks, and why one Combatant goes back while another holds. The Tactics simulator is the screen on which the Game designer sets up one situation at a time on small ground built for it, lets both sides decide or forces them by Stances and orders, and reads back the Plans that each Tactician settles on.
 
-It is the [Combat simulator V2](combat-simulator-v2.md) itself, with a Drill in place of the setup and of the choice of a Combat map, and with the Tactics panel in place of the Combat panel, so every control and every mark of that screen works here as it does there. What it adds tells what the Tactical AI settled and why.
+It is the [Combat simulator](combat-simulator.md) itself, with a Drill in place of the setup and of the choice of a Combat map, and with the Tactics panel in place of the Combat panel, so every control and every mark of that screen works here as it does there. What it adds tells what the Tactical AI settled and why.
 
 # Glossary
 
@@ -20,16 +20,16 @@ It is the [Combat simulator V2](combat-simulator-v2.md) itself, with a Drill in 
 | --- | --- |
 | Tactics simulator | The screen of the GUI on which the Game designer sets up a Drill, watches how the Tactical AI of each side fights it, steers it, and reads why each [Combatant](../../mechanics/domain-model.md#combatants) went where they went. |
 | Drill | One situation that the Tactics simulator sets up: a [Combat map](../../mechanics/tactical-combat.md#combat-map), the Combatants of both sides with their [Tiles](../../mechanics/tactical-combat.md#combat-map), [Facings](../../mechanics/tactical-combat.md#position-and-sight), and [Stances](../../mechanics/tactical-ai.md#deciding), whether the Tactical AI plays each side, and whether it opens in [Plain view](../../mechanics/tactical-detection.md#glossary), chosen so that one behaviour of a side, or a few, show. |
-| Tactics panel | The part of the Tactics simulator that stands where the [Combat panel](combat-simulator-v2.md#glossary) of the [Combat simulator V2](combat-simulator-v2.md#glossary) stands, and that holds it in its Fight tab. |
+| Tactics panel | The part of the Tactics simulator that stands where the [Combat panel](combat-simulator.md#glossary) of the [Combat simulator](combat-simulator.md#glossary) stands, and that holds it in its Fight tab. |
 | Tactics values | The [TacticalAiParameters](../../mechanics/tactical-ai.md#tacticalaiparameters), the [TacticalDetectionParameters](../../mechanics/tactical-detection.md#tacticaldetectionparameters), the [TacticalStrainParameters](../../mechanics/tactical-strain.md#tacticalstrainparameters), and the [Combatant archetypes](../../mechanics/attributes.md#glossary) with which the Tactics simulator starts a [Tactical combat](../../mechanics/tactical-combat.md#combat-map): those of the [Game build](../../foundation/core-concepts.md#game-build-and-content), with the Game designer's edits in place of the values they change. |
 
 # Opening the Tactics simulator
 
-The Tactics simulator is a tool of the Game designer, as the Combat simulator V2 is, so [the same gate](combat-simulator-v2.md#opening-the-combat-simulator-v2) hides both, and a test reaches it without the gate in the same way.
+The Tactics simulator is a tool of the Game designer, as the Combat simulator is, so [the same gate](combat-simulator.md#opening-the-combat-simulator) hides both, and a test reaches it without the gate in the same way.
 
 # Layout
 
-The Game designer watches the [Tactical AI](../../mechanics/tactical-ai.md#deciding) more than the ground here, so the screen remembers how it is looked at apart from the Combat simulator V2, in a [Global configuration](../../foundation/engine-contract.md#persisted-data) setting of its own. Until something is changed it opens ready to read the Tactical AI, e.g. in the look of the [Map view](combat-simulator-v2.md#glossary) in which nothing on the ground competes with the marks.
+The Game designer watches the [Tactical AI](../../mechanics/tactical-ai.md#deciding) more than the ground here, so the screen remembers how it is looked at apart from the Combat simulator, in a [Global configuration](../../foundation/engine-contract.md#persisted-data) setting of its own. Until something is changed it opens ready to read the Tactical AI, e.g. in the look of the [Map view](combat-simulator.md#glossary) in which nothing on the ground competes with the marks.
 
 # Drills
 
@@ -41,7 +41,7 @@ Some Drills are there to judge the Tactical AI: something must come of each of t
 
 # Tactics panel
 
-The Tactics panel goes through the same stages of a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) as the [Combat panel](combat-simulator-v2.md#glossary) does. The same Tactical combat can be started again with the Tactics values in force, so that one fight is tried under other numbers: with the same Drill, with the same seed or another, and with nothing that was ordered since it began.
+The Tactics panel goes through the same stages of a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) as the [Combat panel](combat-simulator.md#glossary) does. The same Tactical combat can be started again with the Tactics values in force, so that one fight is tried under other numbers: with the same Drill, with the same seed or another, and with nothing that was ordered since it began.
 
 ## Tactician
 
@@ -49,7 +49,7 @@ What each [Tactician](../../mechanics/tactical-ai.md#tactician) has settled is t
 
 ## Values
 
-The Game designer tries other numbers for how a side decides, what it notices, and what a fight does to its Combatants before they become content, as the [Shooting simulator](shooting-simulator.md#values) does for shooting. The [Attribute level](../../mechanics/attributes.md#glossary) of each kind of Combatant is tried here too, as on the Combat simulator V2, and what is changed on one of the two screens changes nothing on the other. The Tactics values stand for each Tactical combat started from then on, and not for one under way.
+The Game designer tries other numbers for how a side decides, what it notices, and what a fight does to its Combatants before they become content, as the [Shooting simulator](shooting-simulator.md#values) does for shooting. The [Attribute level](../../mechanics/attributes.md#glossary) of each kind of Combatant is tried here too, as on the Combat simulator, and what is changed on one of the two screens changes nothing on the other. The Tactics values stand for each Tactical combat started from then on, and not for one under way.
 
 # TODOs
 

@@ -80,7 +80,7 @@ Nothing decides more of a [Turn](../../foundation/engine-contract.md#player-acti
 
 - **Before a fight,** the dialog shows the [Combat map](../../mechanics/tactical-combat.md#combat-map) from above, the place where the Agents start, and who stands on each side.
 - **While a Mission is auto-resolved,** the Player sees the fight from above, and by name who is out of it. So they see what becomes of their Agents, and not only a bar that fills.
-- **After a fight,** the Player can watch it on the [Mission screen](combat-simulator-v2.md#glossary), and can redo it there if it was auto-resolved. So they can judge what came of it before its [Consequences](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) reach the Campaign. The Turn goes on once every Mission is fought.
+- **After a fight,** the Player can watch it on the [Mission screen](mission-screen.md#glossary), and can redo it there if it was auto-resolved. So they can judge what came of it before its [Consequences](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) reach the Campaign. The Turn goes on once every Mission is fought.
 
 The question often reminds the Player of something they meant to do first. So a way leads back to the Turn as long as no Mission is decided.
 

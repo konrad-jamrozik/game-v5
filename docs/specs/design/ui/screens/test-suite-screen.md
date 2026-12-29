@@ -12,7 +12,7 @@
 
 Whether a Tactical AI fights well is judged by a suite of fights, and the Game designer is told how it did in them. The Test suite screen is where they see it for themselves. It lists every one of those fights, says what came of it, and plays any of them again, move for move and shot for shot as it was judged.
 
-It is the [Combat simulator V2](combat-simulator-v2.md) itself, as the [Tactics simulator](tactics-simulator.md) is, so a fight is looked at with the same controls and the same marks. The two screens differ in what is done with a fight. On the Tactics simulator a fight is steered, and tried again with other values. On the Test suite screen it has been fought already, and it is only watched.
+It is the [Combat simulator](combat-simulator.md) itself, as the [Tactics simulator](tactics-simulator.md) is, so a fight is looked at with the same controls and the same marks. The two screens differ in what is done with a fight. On the Tactics simulator a fight is steered, and tried again with other values. On the Test suite screen it has been fought already, and it is only watched.
 
 # Glossary
 
@@ -29,7 +29,7 @@ It is the [Combat simulator V2](combat-simulator-v2.md) itself, as the [Tactics 
 
 # Opening the Test suite screen
 
-The Test suite screen is a tool of the Game designer, as the [Combat simulator V2](combat-simulator-v2.md#glossary) is, so [the same gate](combat-simulator-v2.md#opening-the-combat-simulator-v2) hides both, and a test reaches it without the gate in the same way. The address of the screen can also name one fight and a moment of it, so that whoever tells the Game designer of a fight gives them a link to it.
+The Test suite screen is a tool of the Game designer, as the [Combat simulator](combat-simulator.md#glossary) is, so [the same gate](combat-simulator.md#opening-the-combat-simulator) hides both, and a test reaches it without the gate in the same way. The address of the screen can also name one fight and a moment of it, so that whoever tells the Game designer of a fight gives them a link to it.
 
 # The same fight
 

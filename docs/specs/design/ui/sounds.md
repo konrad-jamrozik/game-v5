@@ -12,7 +12,7 @@
 
 The GUI answers the Player's clicks with short sounds, so that the command console feels like a responsive instrument and the Player hears that an order was taken without looking for its effect. Each Sound has one meaning: one Sound answers a Main click, which does something, another answers a Select click, which only chooses what to look at or act on, a third answers a Go back, which leaves or cancels something, and a fourth announces that an Advance turn brought news worth a Turn summary.
 
-The Quick combat replay and the Combat simulator V2 are where the GUI plays Sounds for what it shows rather than for a click: a fight is watched there, so each shot, Blow, and Blast is heard as it is seen, with Sounds for the Weapon and for the hit.
+The Quick combat replay and the Combat simulator are where the GUI plays Sounds for what it shows rather than for a click: a fight is watched there, so each shot, Blow, and Blast is heard as it is seen, with Sounds for the Weapon and for the hit.
 
 Sounds belong to the [Graphical User Interface](gui.md) alone, like the [Music](music.md) they play over. They read no game state beyond what the GUI already shows, change no [Campaign state](../foundation/core-concepts.md#campaign-and-session), and draw no random outcome of a [Campaign](../foundation/core-concepts.md#campaign-and-session); the [Command-Line Interface](cli.md) plays no sounds. Their two settings are part of [Global configuration](../foundation/engine-contract.md#persisted-data), so a choice the Player makes once applies in every later [Session](../foundation/core-concepts.md#campaign-and-session).
 

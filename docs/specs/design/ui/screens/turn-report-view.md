@@ -34,7 +34,7 @@ The [Tactical combat report](../../mechanics/missions.md#glossary) of a [Mission
 
 A report tells how a fight ended and not how it came to that, so the Player can also watch the [Tactical combat](../../mechanics/tactical-combat.md#combat-map) of a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). This is offered wherever the fight is summed up: in the row of the Mission, in its [Tactical combat report](../../mechanics/missions.md#glossary), and in the [Turn summary](turn-summary.md#glossary). A Mission that can be [redone](../../mechanics/missions.md#redoing-a-mission) offers that in the same places, because there the Player finds out that they do not want to leave it at that.
 
-The Player sees exactly the fight that decided the Mission, on the [Mission screen](combat-simulator-v2.md#mission-screen), and with everything that both sides did. Afterwards the Campaign screen is as they left it. The Missions of the [Prologue](../../mechanics/turn-advancement.md#prologue) were arranged and never fought, so there is nothing of them to watch.
+The Player sees exactly the fight that decided the Mission, on the [Mission screen](mission-screen.md#glossary), and with everything that both sides did. Afterwards the Campaign screen is as they left it. The Missions of the [Prologue](../../mechanics/turn-advancement.md#prologue) were arranged and never fought, so there is nothing of them to watch.
 
 A Mission that was fought as a [Quick combat](../../mechanics/missions.md#quick-combat-of-a-mission) is marked so wherever its outcome is told, because the same team might have fared otherwise in a Tactical combat. It is watched in the [Quick combat replay](quick-combat-replay.md).
 

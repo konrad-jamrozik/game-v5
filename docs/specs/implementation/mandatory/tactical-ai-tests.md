@@ -79,7 +79,7 @@ Small fights do not show what comes of many things at once, so a Tactical AI tha
 
 A Test run names each thing that went wrong, with the test, the seed, and the [Combat round](../../design/mechanics/combat.md#combat-rounds-and-results). The very same fight is then watched on the Test suite screen, where the [Jobs](../../design/mechanics/tactical-ai.md#plan) marked on the ground and the [Decision trace](../../design/mechanics/tactical-ai.md#deciding) tell what each Combatant was about.
 
-To try the fight with other values or orders, a test is opened in the [Tactics simulator](../../design/ui/screens/tactics-simulator.md#glossary), where it stands among the Drills, and a Normal map in the [Combat simulator V2](../../design/ui/screens/combat-simulator-v2.md#glossary), in the same Combat mode and with the same seed.
+To try the fight with other values or orders, a test is opened in the [Tactics simulator](../../design/ui/screens/tactics-simulator.md#glossary), where it stands among the Drills, and a Normal map in the [Combat simulator](../../design/ui/screens/combat-simulator.md#glossary), in the same Combat mode and with the same seed.
 
 # Working on the Tactical AI
 

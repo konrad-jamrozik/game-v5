@@ -97,7 +97,7 @@ On 2026-12-16 the Design specifications were cut to [what the code cannot say](.
 
 - [Visual Design](../../design/ui/visual-design.md), whole.
 - In [Quick Combat Replay](../../design/ui/screens/quick-combat-replay.md), the sections on how the Battlefield, its figures, and its shots look.
-- In [Combat Simulator V2](../../design/ui/screens/combat-simulator-v2.md), the sections on how [Pieces](../../design/mechanics/tactical-combat.md#pieces), Combatants, and [Blasts](../../design/mechanics/tactical-combat.md#blasts) are drawn on the [Map view](../../design/ui/screens/combat-simulator-v2.md#glossary).
+- In [Combat Simulator](../../design/ui/screens/combat-simulator.md), the sections on how [Pieces](../../design/mechanics/tactical-combat.md#pieces), Combatants, and [Blasts](../../design/mechanics/tactical-combat.md#blasts) are drawn on the [Map view](../../design/ui/screens/combat-simulator.md#glossary).
 - `assets/music/music-taxonomy.md`, which is no [specification](../conventions/spec-conventions.md#specifications).
 
 Writing the art bible ends the quarantine, and the same change splits these texts by one question, who needs to read them:

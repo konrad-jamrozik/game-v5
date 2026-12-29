@@ -47,7 +47,7 @@ The loudness of the music follows the Player's ear rather than the number on the
 
 # Playback
 
-Music plays from the moment the GUI opens until the Session ends, whichever screen is shown, the [Main menu](../foundation/campaign-lifecycle.md#glossary) included, so that it is one continuous background rather than a sound tied to a screen. Creating, loading, or closing a [Campaign](../foundation/core-concepts.md#campaign-and-session) does not interrupt it, and neither does [Autopilot](../foundation/engine-contract.md#autopilot). Only when the Game designer opens the game straight at the [Combat Simulator V2](screens/combat-simulator-v2.md) does no music play, so that a tool opens quietly.
+Music plays from the moment the GUI opens until the Session ends, whichever screen is shown, the [Main menu](../foundation/campaign-lifecycle.md#glossary) included, so that it is one continuous background rather than a sound tied to a screen. Creating, loading, or closing a [Campaign](../foundation/core-concepts.md#campaign-and-session) does not interrupt it, and neither does [Autopilot](../foundation/engine-contract.md#autopilot). Only when the Game designer opens the game straight at the [Combat Simulator](screens/combat-simulator.md) does no music play, so that a tool opens quietly.
 
 The Player should hear every Track before hearing any Track again, and should not hear the same Track twice in a row. So the Tracks are played in rounds, each of every Track once, in an order that chance decides anew.
 
@@ -65,7 +65,7 @@ On the [Campaign Screen](screens/campaign-screen.md) the Music control stands on
 
 ## Music control on the Map view
 
-The Game designer may watch a fight in the [Combat Simulator V2](screens/combat-simulator-v2.md) for a long time, and that screen has no [Settings panel](gui.md#glossary), so the Music control stands over its [Map view](screens/combat-simulator-v2.md#glossary) too.
+The Game designer may watch a fight in the [Combat Simulator](screens/combat-simulator.md) for a long time, and that screen has no [Settings panel](gui.md#glossary), so the Music control stands over its [Map view](screens/combat-simulator.md#glossary) too.
 
 ## Music control in the Settings panel
 

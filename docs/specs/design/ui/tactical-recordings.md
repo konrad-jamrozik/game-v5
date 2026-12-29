@@ -14,7 +14,7 @@ The Game designer sees the Tactical AI play badly while a fight goes on, and a m
 
 A Flag can be gone back to, by the Game designer and by whoever they send it to. There the fight is watched as it was, or fought again, or cut down to the few Combatants it was about. So a mistake that was seen once can be looked into for as long as that takes, and it can become a small fight that shows it every time.
 
-The Combat simulator V2, the Tactics simulator, and the Test suite screen all record in this way, so that it makes no difference on which of them the fight was seen.
+The Combat simulator, the Tactics simulator, and the Test suite screen all record in this way, so that it makes no difference on which of them the fight was seen.
 
 # Glossary
 
@@ -35,13 +35,13 @@ A Tactical recording holds two things, because the rules change from one [Game b
 
 Whoever watches a Tactical recording must know which of the two they see. So the screen names the Game build that fought it, and says from when on the present one fights it otherwise.
 
-The Tactical combat of a [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) can be [fought again](screens/turn-report-view.md#watching-the-tactical-combat-of-a-mission) from its Tactical setup seed, which the [Turn report](../foundation/campaign-state.md#glossary) holds, so the Player needs no Tactical recording of it. On the [Mission screen](screens/combat-simulator-v2.md#mission-screen) the game records, and Flags are set, only in [Dev mode](../foundation/engine-contract.md#principals-and-access), because both serve the Game designer. The same fight is kept only once, however often it is watched.
+The Tactical combat of a [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) can be [fought again](screens/turn-report-view.md#watching-the-tactical-combat-of-a-mission) from its Tactical setup seed, which the [Turn report](../foundation/campaign-state.md#glossary) holds, so the Player needs no Tactical recording of it. On the [Mission screen](screens/mission-screen.md#glossary) the game records, and Flags are set, only in [Dev mode](../foundation/engine-contract.md#principals-and-access), because both serve the Game designer. The same fight is kept only once, however often it is watched.
 
 The newest Tactical recordings are kept, and older ones make room for them, so that they do not grow without end. One with a Flag stays until the Game designer deletes it. A fight of the [Tactical AI test suite](screens/test-suite-screen.md#glossary) can be played again by its test and its seed at any time, so it is recorded only once it has a Flag.
 
 # Flags
 
-A Flag is set while the fight goes on, and it must not cost the Game designer the next moment. So it takes one key, the fight does not stop, and the note can be written later. The Flag also keeps who was selected and what the [Map view](screens/combat-simulator-v2.md#glossary) showed, which tells whom the note is about.
+A Flag is set while the fight goes on, and it must not cost the Game designer the next moment. So it takes one key, the fight does not stop, and the note can be written later. The Flag also keeps who was selected and what the [Map view](screens/combat-simulator.md#glossary) showed, which tells whom the note is about.
 
 It is set only after something was seen. So the fight is watched from a little before the Flag, and all Flags of a fight are shown on its timeline.
 

@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | --- | --- |
-| Spec ID | CSIM |
+| Spec ID | QSIM |
 | Family | UI |
 | Audience | UI designer, Implementer |
 | Owns | What the Quick combat simulator is for, why it stands apart from a Campaign, how the teams it sets against each other come about, and what it tells of many fights at once. |
@@ -14,13 +14,13 @@ Judging how a Quick combat goes, or how the Quick combat replay draws it, takes 
 
 It is a tool for the Game designer and for testing, not part of playing the game, so it can be hidden from the [Main menu](../../foundation/campaign-lifecycle.md#glossary). It has no [Campaign](../../foundation/core-concepts.md#campaign-and-session): it reads only the [Game build](../../foundation/core-concepts.md#game-build-and-content), and nothing it does is saved but its setup, so that the Game designer finds the teams as they were left.
 
-A Quick combat only estimates how a Tactical combat goes. The Tactical combat itself is tried on the [Combat Simulator V2](combat-simulator-v2.md).
+A Quick combat only estimates how a Tactical combat goes. The Tactical combat itself is tried on the [Combat Simulator](combat-simulator.md).
 
 # Glossary
 
-| Term | Definition | Prohibited synonyms |
-| --- | --- | --- |
-| Quick combat simulator | The screen of the GUI on which the Game designer sets up two teams, has [Quick combats](../../mechanics/quick-combat.md#glossary) fought between them, and watches one in the [Quick combat replay](quick-combat-replay.md#glossary). | Combat simulator, which does not tell it from the Combat simulator V2 |
+| Term | Definition |
+| --- | --- |
+| Quick combat simulator | The screen of the GUI on which the Game designer sets up two teams, has [Quick combats](../../mechanics/quick-combat.md#glossary) fought between them, and watches one in the [Quick combat replay](quick-combat-replay.md#glossary). |
 
 # Opening the Quick combat simulator
 
@@ -32,7 +32,7 @@ The Quick combat simulator has no [Campaign](../../foundation/core-concepts.md#c
 
 # Teams
 
-A team should be tried in both kinds of [Combat](../../mechanics/combat.md#combat-rounds-and-results) without setting it up twice in two ways. So a side is set up as it is on the [Combat Simulator V2](combat-simulator-v2.md#setup), in rows of equal [Combatants](../../mechanics/domain-model.md#combatants): what they are, how many Missions they have survived, and what they carry and wear.
+A team should be tried in both kinds of [Combat](../../mechanics/combat.md#combat-rounds-and-results) without setting it up twice in two ways. So a side is set up as it is on the [Combat Simulator](combat-simulator.md#setup), in rows of equal [Combatants](../../mechanics/domain-model.md#combatants): what they are, how many Missions they have survived, and what they carry and wear.
 
 A whole side is filled at once, too: with a [TacticalCombatTeam](../../mechanics/attributes.md#tacticalcombatteam), or the [Enemies' side](../../mechanics/combat.md#condition-and-strength-in-a-fight) with the Enemies whom a new [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of one MissionSiteArchetype would have, who then fight on the [Combat map](../../mechanics/tactical-combat.md#combat-map) of that Mission site. Any other Combat map on which a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) is fought can be chosen as well.
 

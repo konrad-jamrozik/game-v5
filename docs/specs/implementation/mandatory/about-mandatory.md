@@ -10,7 +10,7 @@ The Development loop needs a few things from the Implementation that no play of 
 
 ## Implementation Placement
 
-[Implementation Placement](implementation-placement.md) answers _where does an implementation live?_ It confines each implementation to its own Implementation repo beside the Spec repo, and keeps its copies of the Spec repo's files equal to their originals.
+[Implementation Placement](implementation-placement.md) answers _where does an implementation live?_ It confines each implementation to its own Implementation repo beside the Spec repo, keeps its copies of the Spec repo's files equal to their originals, and gives a folder of its own to what plays the game many times and to what may still be dropped.
 
 ## Implementation License
 

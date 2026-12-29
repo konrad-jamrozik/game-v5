@@ -5,7 +5,7 @@
 | Spec ID | PLACE |
 | Family | Mandatory |
 | Audience | Implementer |
-| Owns | Where each implementation and everything it needs reside, relative to the Spec repo. |
+| Owns | Where each implementation and everything it needs reside, relative to the Spec repo, and which parts of it have a folder of their own. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Implementation Specification Conventions](../../governance/conventions/implementation-spec-conventions.md) |
 
 # Overview
@@ -63,3 +63,19 @@ The [Background artwork](../../design/ui/visual-design.md#glossary) is authored 
 ## Keeping the copies current
 
 A copy that drifts from its original makes the game differ from its design without anyone deciding so, so no copy is edited by hand. The Implementation repo holds one script, run as `npm run sync:spec`, that mirrors every copied file from a commit of the Spec repo: it adds, replaces, and deletes files until each copy equals its original, and with `--check` it only reports the differences. Each commit of the Implementation that follows the specifications names the commit of the Spec repo it follows in a `Spec:` trailer of its message.
+
+# Folders of an Implementation
+
+How the code is divided is left to the Implementer, except for what follows. It was decided because these parts were spread over the code once, and nobody could tell what belonged to them.
+
+## Playing the game many times
+
+What a simulator of the [GUI](../../design/ui/gui.md#glossary) shows and what a command of the Implementation measures must be played by the same code, or else neither can be checked by the other. So everything that plays many [Combats](../../design/mechanics/combat.md#combat-rounds-and-results) or whole [Campaigns](../../design/foundation/core-concepts.md#campaign-and-session), and everything that reads what came of them, must reside in one folder, `src/simulators`, which holds no screen and which both use. A new way to play the game many times is added there, and never to the Spec repo.
+
+## A part that may be dropped
+
+A part of the game that the Game designer may still drop can be dropped only while it can be found. So whatever serves the [Turn-based](../../design/mechanics/tactical-combat.md#play) [Combat mode](../../design/mechanics/tactical-combat.md#play) alone must reside in a folder of its own. The page in that folder must say why the part is kept, which files outside the folder know of it, and how it is removed.
+
+## Unused code
+
+Code that nothing uses misleads whoever reads it next. So `npm run check` must fail while the Implementation holds a function, a value, or a type for others to use that nothing else uses.

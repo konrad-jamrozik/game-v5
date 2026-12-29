@@ -14,7 +14,7 @@ How a [Weapon handling](../../mechanics/tactical-combat.md#shots) shoots is a fe
 
 Everything it shows is what a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) would do, because it is one: the screen builds its ground as a Combat map, places the Combatants on it, and has the rules of Tactical combat work out every [Firing cone](../../mechanics/tactical-combat.md#shots) and every [Hit chance](../../mechanics/combat.md#combat-rounds-and-results). Only Fire mode lets its time pass.
 
-It stands beside the [Combat simulator V2](combat-simulator-v2.md): that one shows whole fights, and the Shooting simulator a single shot.
+It stands beside the [Combat simulator](combat-simulator.md): that one shows whole fights, and the Shooting simulator a single shot.
 
 # Glossary
 
@@ -29,13 +29,13 @@ It stands beside the [Combat simulator V2](combat-simulator-v2.md): that one sho
 
 # Opening the Shooting simulator
 
-The Shooting simulator is a tool of the Game designer, as the [Combat simulator V2](combat-simulator-v2.md#glossary) is, so [the same gate](combat-simulator-v2.md#opening-the-combat-simulator-v2) hides both, and a test reaches it without the gate in the same way.
+The Shooting simulator is a tool of the Game designer, as the [Combat simulator](combat-simulator.md#glossary) is, so [the same gate](combat-simulator.md#opening-the-combat-simulator) hides both, and a test reaches it without the gate in the same way.
 
 # Layout
 
-The shot is judged by how it looks and by its numbers at once, so the [Map view](combat-simulator-v2.md#glossary) of the [Combat simulator V2](combat-simulator-v2.md#glossary), the Sights view, and the controls of the shot stand side by side, and the Sights view stays in sight while the numbers change. Either view can be made the large one, and the controls can take most of the screen, so that all charts or all values are seen at once.
+The shot is judged by how it looks and by its numbers at once, so the [Map view](combat-simulator.md#glossary) of the [Combat simulator](combat-simulator.md#glossary), the Sights view, and the controls of the shot stand side by side, and the Sights view stays in sight while the numbers change. Either view can be made the large one, and the controls can take most of the screen, so that all charts or all values are seen at once.
 
-On request both views draw the outline of every [Voxel](../../mechanics/tactical-combat.md#combat-map) over each Piece and over each Combatant, in their [Side colour](combat-simulator-v2.md#glossary), so that the Game designer sees what a shot meets.
+On request both views draw the outline of every [Voxel](../../mechanics/tactical-combat.md#combat-map) over each Piece and over each Combatant, in their [Side colour](combat-simulator.md#glossary), so that the Game designer sees what a shot meets.
 
 # Ground
 

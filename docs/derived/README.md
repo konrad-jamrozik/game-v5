@@ -17,7 +17,7 @@ These informative views are derived from the registered Markdown specifications.
 | Design             | Foundation        | 17             |
 | Design             | Mechanics         | 20             |
 | Design             | Content           | 1              |
-| Design             | UI                | 29             |
+| Design             | UI                | 30             |
 | Design             | Autopilot AIs     | 3              |
 | Implementation     | Mandatory         | 8              |
 | Implementation     | Guidance          | 6              |
@@ -108,17 +108,18 @@ These informative views are derived from the registered Markdown specifications.
 | COMPV | [Compendium View](../specs/design/ui/screens/compendium-view.md) | What the Compendium View of the Campaign screen is for, how the Player finds an article and moves from one to the next, why its lists and its Data sheets are the way they are, and which names the section of an article may have. |
 | CRPLAY | [Quick Combat Replay](../specs/design/ui/screens/quick-combat-replay.md) | What the Quick combat replay is for, how it draws the Combatants and their attacks on the Battlefield, what each way of playing it serves, and what its colours of an attack tell. |
 | CSCR | [Campaign Screen](../specs/design/ui/screens/campaign-screen.md) | What the Campaign screen of the graphical user interface is for, how the Player moves from one Detail view to another and back, and why its globe, its status bar, its Autopilot controls, and its Missions dialog show what they do. |
-| CSIM | [Quick Combat Simulator](../specs/design/ui/screens/quick-combat-simulator.md) | What the Quick combat simulator is for, why it stands apart from a Campaign, how the teams it sets against each other come about, and what it tells of many fights at once. |
-| CSIM2 | [Combat Simulator V2](../specs/design/ui/screens/combat-simulator-v2.md) | What the Combat simulator V2 is for, which questions about a Tactical combat it answers, how a Combat map is chosen for one, why its Map view and its Combat panel work as they do, what differs when the Player plays or watches a Mission on it, and how its Map view draws the Pieces, the Combatants, the Blasts, and the marks of a fight. |
+| CSIM | [Combat Simulator](../specs/design/ui/screens/combat-simulator.md) | What the Combat simulator is for, which questions about a Tactical combat it answers, how a Combat map is chosen for one, why its Map view and its Combat panel work as they do, and how its Map view draws the Pieces, the Combatants, the Blasts, and the marks of a fight. |
 | CVIEW | [Charts View](../specs/design/ui/screens/charts-view.md) | What the Charts View of the Campaign screen is for, and which question of the Player each chart answers. |
 | GUI | [Graphical User Interface](../specs/design/ui/gui.md) | Which screens the graphical user interface has and what each is for, how all of them show progress, numbers, Attributes, Agents, Enemies, and Mission sites, and why, what its settings and developer tools are for, and what the Rank GDRs mean. |
 | HVIEW | [History View](../specs/design/ui/screens/history-view.md) | What the History View of the Campaign screen is for, and what it tells the Player of each Turn. |
 | LVIEW | [Leads View](../specs/design/ui/screens/leads-view.md) | What the Leads View of the Campaign screen is for, and why it shows Leads and the Agents who may investigate them the way it does. |
-| MAPED | [Combat Map Editor](../specs/design/ui/screens/combat-map-editor.md) | What the Map editor of the Combat simulator V2 is for, what a Custom Combat map is and how it becomes content, and why Brushes, Strokes, Regions, and Stamps change a Combat map the way they do. |
+| MAPED | [Combat Map Editor](../specs/design/ui/screens/combat-map-editor.md) | What the Map editor of the Combat simulator is for, what a Custom Combat map is and how it becomes content, and why Brushes, Strokes, Regions, and Stamps change a Combat map the way they do. |
 | MENU | [Main Menu](../specs/design/ui/screens/main-menu.md) | What the Main menu screen of the graphical user interface is for, and why it offers Campaigns, Campaign saves, and the simulators the way it does. |
+| MSCR | [Mission Screen](../specs/design/ui/screens/mission-screen.md) | What the Mission screen is for, what of the Combat simulator it has and what it leaves out, and what it tells the Player of the Enemies. |
 | MUSIC | [Music](../specs/design/ui/music.md) | What the music of the graphical user interface is for and how it should feel, what the Soundtrack is and how a Track is added to it, when music plays, and what the Player decides about it. |
 | MVIEW | [Missions View](../specs/design/ui/screens/missions-view.md) | What the Missions View of the Campaign screen is for, what its Deploy grid is, and why it shows Mission sites, their Combat maps, teams, and the Items open to a team the way it does. |
-| PCAT | [Piece Catalogue](../specs/design/ui/screens/piece-catalogue.md) | What the Piece catalogue of the Combat simulator V2 is for, what a kind of Piece is set against in it, and why a Piece is broken there as in a fight. |
+| PCAT | [Piece Catalogue](../specs/design/ui/screens/piece-catalogue.md) | What the Piece catalogue of the Combat simulator is for, what a kind of Piece is set against in it, and why a Piece is broken there as in a fight. |
+| QSIM | [Quick Combat Simulator](../specs/design/ui/screens/quick-combat-simulator.md) | What the Quick combat simulator is for, why it stands apart from a Campaign, how the teams it sets against each other come about, and what it tells of many fights at once. |
 | SITP | [Situation Panel](../specs/design/ui/screens/situation-panel.md) | What the Situation panel of the Campaign screen keeps in the Player's view, and why. |
 | SOUNDS | [Sounds](../specs/design/ui/sounds.md) | What the short sounds of the graphical user interface are for and how they should feel, what each Sound of the Sound set means, and when a Sound is worth playing and when not. |
 | SSIM | [Shooting Simulator](../specs/design/ui/screens/shooting-simulator.md) | What the Shooting simulator is for, what it keeps the same so that shots compare, which questions about the Firing cone and the Hit chance each of its parts answers, and how tuned values become content. |
@@ -147,7 +148,7 @@ These informative views are derived from the registered Markdown specifications.
 | BALANCE | [Balancing](../specs/implementation/mandatory/balancing.md) | What an agent may measure, try out, and change of the balance of the game, how the Game designer approves it, and where the results go. |
 | CTEST | [Campaign Tests](../specs/implementation/mandatory/campaign-tests.md) | How much play an automated test or a verification run of an Implementation may simulate with an Autopilot AI, and what it may check. |
 | LICENSE | [Implementation License](../specs/implementation/mandatory/implementation-license.md) | The license under which each Implementation is published, and the files that state it. |
-| PLACE | [Implementation Placement](../specs/implementation/mandatory/implementation-placement.md) | Where each implementation and everything it needs reside, relative to the Spec repo. |
+| PLACE | [Implementation Placement](../specs/implementation/mandatory/implementation-placement.md) | Where each implementation and everything it needs reside, relative to the Spec repo, and which parts of it have a folder of their own. |
 | REUSE | [Rule Reuse](../specs/implementation/mandatory/rule-reuse.md) | That each Developer tool runs the code that play runs, that a rule which another rule reads runs as one implementation, and the tests that show it. |
 | TAITEST | [Tactical AI Tests](../specs/implementation/mandatory/tactical-ai-tests.md) | How the Tactical AI of an Implementation is judged: by which fights, in which order, when, and how a fight is added once the Tactical AI does something wrong that none of them shows. |
 | TESTVAL | [Test Values](../specs/implementation/mandatory/test-values.md) | Where an automated test of an Implementation takes the values it checks against. |
