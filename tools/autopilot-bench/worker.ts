@@ -94,8 +94,8 @@ async function boot() {
   const load = (file: string): Promise<Any> => import(pathToFileURL(path.join(impl, file)).href)
   const { MemoryStorage, createEngine } = await load('src/engine/index.ts')
   const { BASIC_AI_THRESHOLDS, createBasicAutopilotAi } = await load('src/ai/index.ts')
-  chartEntryOf = (await load('src/web/agency-charts.ts')).chartEntryOf
-  const stats = await load('src/web/autopilot-runs/run-stats.ts')
+  chartEntryOf = (await load('src/simulators/runs/turn-entry.ts')).chartEntryOf
+  const stats = await load('src/simulators/runs/run-stats.ts')
   statsOf = stats.statsOf
   statsData = await stats.statsDataOfGameBuild()
   const chartData = {

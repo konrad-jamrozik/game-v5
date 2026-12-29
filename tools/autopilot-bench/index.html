@@ -1558,10 +1558,6 @@
         drawCharts(row, row.campaign)
       }
 
-      /** One readout item, as a key in its colour, its name, and its value. */
-      const itemHtml = (item, sep) =>
-        `${item.color ? `<i class="${item.line ? 'ln' : ''}" style="background:${item.color}"></i>` : sep ? '' : '<i></i>'}${esc(item.name)}${sep ? ` ${fmt(item.value)}` : `<span class="v">${fmt(item.value)}</span>`}`
-
       /** The values of the Turn under the pointer: in the tooltip, or in the readout below a full-screen chart. */
       function hover(e) {
         const tip = $('tip')
@@ -1582,14 +1578,13 @@
         const h = SCENE.hoverRect(scene, turn)
         const hov = svg.querySelector('.hov')
         for (const [k, v] of Object.entries(h)) hov.setAttribute(k, String(v))
-        const items = AGENCY.readout({ turn, ...shown, total }) ?? []
+        const text = AGENCY.readoutText({ turn, ...shown, total })
         if (readout) {
           tip.style.display = 'none'
-          readout.innerHTML =
-            `<b>Turn ${fmt(turn)}</b>: ` + items.map((item) => itemHtml(item, true)).join('<span class="sep">·</span>')
+          readout.textContent = text
           return
         }
-        tip.innerHTML = `<b>Turn ${fmt(turn)}</b><br>` + items.map((item) => itemHtml(item, false)).join('<br>')
+        tip.textContent = text
         tip.style.display = 'block'
         const tw = tip.offsetWidth
         const th = tip.offsetHeight
