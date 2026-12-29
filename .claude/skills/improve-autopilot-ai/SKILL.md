@@ -18,7 +18,7 @@ Before anything else, state the study's question in one sentence:
 - **The Game designer named one,** e.g. "evaluate deploying more Agents on Missions": the study answers only that. Its measures, experiments, and root causes are those of the question, e.g. Mission win rate, Agents Killed, and money by team size, and its experiments are variants of the named idea, e.g. teams of 1 and 2 more Agents. A flaw it notices outside the question goes into the report under "Noticed, out of scope", uninvestigated and unchanged.
 - **The Game designer named none:** the question is "why does the Basic Autopilot AI lose, and what makes it win?".
 
-Then send the Game designer a Balancing request for the whole study: the baseline of step 2, the Permission level that each Balance category needs, e.g. both AIs at level 2, the bounds of the variants of step 4, and the time. Start step 1 only once they have approved it, and stay within it. When a root cause calls for something that it does not cover, stop and ask again.
+Then send the Game designer a Balancing request for the whole study: the baseline of step 2, the Permission level that each Balance category needs, e.g. the Basic Autopilot AI at level 2, the bounds of the variants of step 4, and the time. Start step 1 only once they have approved it, and stay within it. When a root cause calls for something that it does not cover, stop and ask again.
 
 ## 1. Set up the worktrees
 

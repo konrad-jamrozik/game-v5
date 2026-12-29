@@ -42,8 +42,9 @@ The Game designer names these when they say what an agent may do, so each holds 
 | [Combat maps](../../design/mechanics/tactical-combat.md#combat-map) and [Team limits](../../design/mechanics/missions.md#glossary) | The ground of each Combat, and how many Agents may go |
 | How a Combat works | The rules and values of a [Tactical combat](../../design/mechanics/tactical-combat.md#combat-map), e.g. of aiming, Composure, and sight |
 | The formula of the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) | Its form and its numbers |
-| The numbers of [Quick combat](../../design/mechanics/quick-combat.md#glossary) | What brings its results closer to those of a Tactical combat |
-| Both AIs | How the Tactical AI and the Basic Autopilot AI decide, with the [Tuning parameters](../../design/autopilot-ais/basic-autopilot-ai.md#glossary) |
+| The logic of [Quick combat](../../design/mechanics/quick-combat.md#glossary) | How a Quick combat is worked out, with its numbers, e.g. what brings its results closer to those of a Tactical combat |
+| The Tactical AI | How the [Combatants](../../design/mechanics/domain-model.md#combatants) of a Tactical combat decide, with the values that they weigh |
+| The Basic Autopilot AI | How it plays a [Campaign](../../design/foundation/core-concepts.md#campaign-and-session), with its [Tuning parameters](../../design/autopilot-ais/basic-autopilot-ai.md#glossary) |
 
 What seems to belong to none of them is treated as a category of its own at level 0, and the agent asks the Game designer where it belongs.
 
