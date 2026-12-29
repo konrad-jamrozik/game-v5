@@ -11,7 +11,7 @@ body: >-
   they shoot, the narrower it is.
 formulas:
   - label: 'Firing cone'
-    text: '= S × U × F × V × K × L; a pellet of a {shotgun.name} strays by at least {shotgun_handling.pellet_spread}°'
+    text: '= S × U × F × V × K × L'
   - label: 'S, the Spread of their weapon after an Aim'
     text: '= B + (B₀ − B) × 0.5^(n × k ÷ (1 + c ÷ t)), where B₀ is the Spread of the weapon before an Aim, or what an earlier Aim at the same target left of it, and B its best Spread; the article of the weapon states both'
   - label: 'n, the length of the Aim'

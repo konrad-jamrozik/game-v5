@@ -16,8 +16,6 @@ formulas:
     text: '= {tactical_strain_parameters.shot_composure_damage} × (1 − distance ÷ {tactical_strain_parameters.composure_damage_radius}) × D, where distance is how many Tiles off it passes, and 0 where it hits; none from {tactical_strain_parameters.composure_damage_radius} Tiles on'
   - label: 'D, for whoever is Ducking already'
     text: '= {tactical_strain_parameters.ducking_composure_share}, and 1 for anybody else'
-  - label: 'Each pellet of a {shotgun.name}'
-    text: '= the Composure damage of a shot ÷ {shotgun_handling.pellets}'
   - label: 'Composure damage of an explosion'
     text: '= {tactical_strain_parameters.blast_composure_damage} × (1 − distance ÷ ({tactical_strain_parameters.blast_reach} × the radius of the Explosive)), at least 0'
   - label: 'Most Composure damage'

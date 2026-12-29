@@ -61,7 +61,7 @@ combat_rating: 125
 shot: submachine_gun
 price: 20
 ammo_type: pistol_ammo
-unlocked_by: [interrogate_red_dawn_member, interrogate_exalt_member, interrogate_black_lotus_member]
+unlocked_by: [] # never: only the simulators have it
 ---
 id: shotgun
 type: Weapon
@@ -71,7 +71,7 @@ combat_rating: 115
 shot: shotgun
 price: 25
 ammo_type: shotgun_shells
-unlocked_by: [interrogate_red_dawn_handler, interrogate_exalt_handler, interrogate_black_lotus_handler]
+unlocked_by: [] # never: only the simulators have it
 ---
 id: sniper_rifle
 type: Weapon
@@ -81,7 +81,7 @@ combat_rating: 80
 shot: sighted_rifle
 price: 120
 ammo_type: rifle_ammo
-unlocked_by: [interrogate_red_dawn_lieutenant, interrogate_exalt_lieutenant, interrogate_black_lotus_lieutenant]
+unlocked_by: [] # never: only the simulators have it
 ---
 id: laser_pistol
 type: Weapon

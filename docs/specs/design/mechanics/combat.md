@@ -106,7 +106,7 @@ A Weapon GDR gives the base weapon damage of the Combatants equipped with it.
 | `shot` | How an attack with the Weapon looks and sounds to the Player, e.g. `rifle`: one of the [shots of the Quick combat replay](../ui/screens/quick-combat-replay.md#shots). It changes nothing about the attack. |
 | `price` | Optional: the money one of it costs. Only a Weapon with a `price` can be bought, sold, and [kept in store](equipment.md#storage). |
 | `ammo_type` | The identifier of the [AmmoType](#ammotype) whose rounds an Agent with the Weapon uses up in a fight. A Weapon has it exactly when it has a `price`. |
-| `unlocked_by` | Optional, only with a `price`: the [Leads](domain-model.md#leads-investigations-mission-sites-and-missions) of which any one, once completed, lets the Agency buy the Weapon. Without it, the Agency can buy the Weapon from the start. |
+| `unlocked_by` | Optional, only with a `price`: the [Leads](domain-model.md#leads-investigations-mission-sites-and-missions) of which any one, once completed, lets the Agency buy the Weapon. Without it, the Agency can buy the Weapon from the start, and where it lists none, never. |
 
 ## Armor
 

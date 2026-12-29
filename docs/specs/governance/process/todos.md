@@ -133,7 +133,7 @@ How it fared in twelve Campaigns that were played to their end with Quick combat
 
 What was found about the values:
 
-- What a Weapon is worth in a fight has little to do with its price. E.g., the submachine gun for 20 money is worth more than the augmented rifle for 80, the laser pistol for 300 more than the laser rifle for 800, and the sniper rifle for 120 less than the basic pistol for 6.
+- What a Weapon is worth in a fight has little to do with its price. E.g., the combat pistol for 10 money is worth more than the rifle for 30, and the laser pistol for 300 more than the laser rifle for 800.
 - Next to a higher Transport cap, no Armor is worth its money for the Basic Autopilot AI, so nobody wore one by Turn 100.
 
 How often and by which Turn the Basic Autopilot AI should win is decided since then, and so is that what costs more has to be worth more. The Balance targets say both. What closes the gap is open, e.g. a slower clock of the Factions, higher rewards, or Agents who grow faster.

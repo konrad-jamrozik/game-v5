@@ -11,11 +11,10 @@ id: operative
 type: EnemyArchetype
 name: Operative
 abbreviation: oper
-description: Has done this before, and brings a Submachine gun and a Stun grenade.
+description: Has done this before, and brings a Combat pistol.
 level: 3
-weapon: submachine_gun
+weapon: combat_pistol
 armor: basic_clothing
-explosives: { stun_grenade: 1 }
 ---
 id: handler
 type: EnemyArchetype
@@ -25,7 +24,6 @@ description: Tells the others what to do, and knows how to use a pistol.
 level: 4
 weapon: combat_pistol
 armor: padded_jacket
-explosives: { stun_grenade: 1 }
 ---
 id: soldier
 type: EnemyArchetype
@@ -56,7 +54,7 @@ level: 8
 terror: 6 # the points of Morale damage that the first sight of one does
 weapon: augmented_rifle
 armor: tactical_armor
-explosives: { frag_grenade: 2, stun_grenade: 1 }
+explosives: { frag_grenade: 2 }
 ---
 id: commander
 type: EnemyArchetype
@@ -67,7 +65,6 @@ level: 9
 terror: 8
 weapon: laser_pistol
 armor: battle_suit
-explosives: { stun_grenade: 1 }
 ---
 id: high_commander
 type: EnemyArchetype
@@ -89,4 +86,3 @@ level: 11
 terror: 25
 weapon: augmented_laser_rifle
 armor: augmented_battle_suit
-explosives: { incendiary_grenade: 2 }

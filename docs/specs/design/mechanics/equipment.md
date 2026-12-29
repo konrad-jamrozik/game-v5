@@ -59,7 +59,7 @@ Nothing about the stock is hidden, because the Player decides what to equip, buy
 
 # Unlocked Items
 
-The Agency can buy only what its interrogations have shown it where to get. An Item with an `unlocked_by` becomes Unlocked once any one of the [Leads](domain-model.md#leads-investigations-mission-sites-and-missions) that it lists is completed, and an Item without it is Unlocked from the start. An AmmoType becomes Unlocked with the first Weapon that uses it. What is Unlocked stays so for the rest of the [Campaign](../foundation/core-concepts.md#campaign-and-session).
+The Agency can buy only what its interrogations have shown it where to get. An Item with an `unlocked_by` becomes Unlocked once any one of the [Leads](domain-model.md#leads-investigations-mission-sites-and-missions) that it lists is completed, and an Item without it is Unlocked from the start. An Item whose `unlocked_by` lists no Lead is never Unlocked, so that the game data can hold Items that no Campaign has. An AmmoType becomes Unlocked with the first Weapon that uses it. What is Unlocked stays so for the rest of the [Campaign](../foundation/core-concepts.md#campaign-and-session).
 
 The Player does not see what an interrogation will unlock: completing it is how the Player finds out.
 

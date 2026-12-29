@@ -57,11 +57,13 @@ The NameLists are the agent name lists of [The X-Com Files](https://github.com/S
 
 ## Equipment GDRs
 
-The Agency's gear climbs the same ladder as its opponents: each [Item](../mechanics/equipment.md#glossary) stands on one rung, and an interrogation of whoever stands there, in any Faction, [unlocks](../mechanics/equipment.md#unlocked-items) buying it. The lowest rung is that of an ordinary member, who tells of the submachine gun, and every other one is that of an officer. Better Armor is only ever bought, since it is never taken as spoils. The two pistols with their [Ammo](../mechanics/combat.md#ammo), the Frag grenade, and the [Stun](../mechanics/tactical-strain.md#the-body) grenade are [Unlocked](../mechanics/equipment.md#glossary) from the start, since even the first Enemies whom the Agency meets throw grenades. The Agency issues the combat pistol and the standard uniform to every [Agent](../mechanics/domain-model.md#agency-and-agents) of its initial roster, while an Agent it hires comes with only the knife, their [Fallback Weapon](../mechanics/combat.md#ammo), and the standard uniform, to be armed from [Storage](../mechanics/equipment.md#glossary).
+The Agency's gear climbs the same ladder as its opponents: each [Item](../mechanics/equipment.md#glossary) stands on one rung, and an interrogation of whoever stands there, in any Faction, [unlocks](../mechanics/equipment.md#unlocked-items) buying it. One rung is that of a Soldier, who tells of the Frag grenade, and every other one is that of an officer. Better Armor is only ever bought, since it is never taken as spoils. The two pistols with their [Ammo](../mechanics/combat.md#ammo) are [Unlocked](../mechanics/equipment.md#glossary) from the start. The Agency issues the combat pistol and the standard uniform to every [Agent](../mechanics/domain-model.md#agency-and-agents) of its initial roster, while an Agent it hires comes with only the knife, their [Fallback Weapon](../mechanics/combat.md#ammo), and the standard uniform, to be armed from [Storage](../mechanics/equipment.md#glossary).
+
+Some Items stand on no rung, e.g. the shotgun and the rocket. Nobody in a Campaign ever has one, because no interrogation unlocks them and no Enemy carries them. The simulators still have them, so that a kind of gear can be tried out before a Campaign gets it.
 
 ## Leads and Progression GDRs
 
-Every Lead but one lies on the Victory path. The exception is discovered from campaign creation and concerns no Faction, and its completion unlocks [Contracting](../mechanics/agents-spec.md#assignments).
+A few Leads lie beside the Victory path, because each opens something to the Agency and leads to no other Lead. One is discovered from campaign creation and concerns no Faction, and its completion unlocks [Contracting](../mechanics/agents-spec.md#assignments). The others are the interrogations of a Soldier of each Faction, which the first Won Mission against a Soldier brings.
 
 The Agency can win a [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) from a locate Lead any number of times, because these Leads have `investigate_again` `always`. The exception is the locate Lead of the last tier: a Faction's headquarters is won only once. Every Lead that creates no Mission site is completed once.
 
@@ -153,6 +155,8 @@ Every property of a parameter GDR is either [explained by a Compendium article](
 | `tactical_combat_parameters` | `blow_time` | As for `door_opening_time`. |
 | `tactical_combat_parameters` | `door_burn_time` | As for `door_opening_time`. |
 | `tactical_combat_parameters` | `burn_rounds` | As for `door_opening_time`. |
+| `tactical_combat_parameters` | `burn_damage` | Nobody in a Campaign has an [Explosive](../mechanics/tactical-combat.md#blasts) that leaves flames, so the Player never meets any. |
+| `tactical_combat_parameters` | `burn_interval` | As for `burn_damage`. |
 | `tactical_combat_parameters` | `ducking_time_share` | As for `door_opening_time`. |
 | `tactical_combat_parameters` | `reaction_lead` | As for `door_opening_time`. |
 | `tactical_detection_parameters` | `contact_time` | As for `door_opening_time`. |

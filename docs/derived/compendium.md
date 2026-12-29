@@ -211,7 +211,6 @@ How much fire somebody bears before they keep their head down. Fire that comes c
 | Ducking threshold | = 5 × Composure; whoever has as much Composure damage is Ducking, and does not shoot |
 | Composure damage of a shot of an opponent | = 10 × (1 − distance ÷ 1.5) × D, where distance is how many Tiles off it passes, and 0 where it hits; none from 1.5 Tiles on |
 | D, for whoever is Ducking already | = 0.25, and 1 for anybody else |
-| Each pellet of a Shotgun | = the Composure damage of a shot ÷ 8 |
 | Composure damage of an explosion | = 40 × (1 − distance ÷ (2 × the radius of the [Explosive](#equipment-and-storage))), at least 0 |
 | Most Composure damage | = 2 × Ducking threshold |
 | P, how hard fire presses on them | = their Composure damage ÷ their Ducking threshold, at most 1 |
@@ -250,12 +249,11 @@ A shot that hits deals damage to whoever it hits. How much depends on the weapon
 | Formulas |  |
 | --- | --- |
 | Damage of a hit | = a whole number from B × (1 − 0.5), rounded up, to B × (1 + 0.5), rounded down; each is equally likely |
-| B, for a shot | = the weapon damage; a Shotgun makes 8 hits at once, each with the weapon damage ÷ 8 |
+| B, for a shot | = the weapon damage |
 | B, for a blow, hand to hand | = 20 with a Knife, and 10 with any other weapon; a blow also stuns |
 | Armor | That of the armor a [Combatant](#combatant) wears |
 | Damage of an [Explosive](#equipment-and-storage) | = D × (1 − distance ÷ R) × the share of their body that it reaches, rounded down, where D is its damage and R its radius; it harms friends as well |
 | Stun of an Explosive | = the same with its Stun in place of its damage |
-| Flames | = 4 damage every 50 Ticks to whoever stands in them; ten Ticks are a Time Unit |
 | Armor removed | = damage, at most the armor left |
 | Health removed | = damage − armor removed, at most the Health left |
 | Lost armor | Costs no Health, and is whole again at the start of the next [Tactical combat](#tactical-combat) |
@@ -654,7 +652,7 @@ A Quick combat works out in milliseconds what a [Tactical combat](#tactical-comb
 | M, for a crowd of their own | = (Combatants of their side able to fight ÷ S)^x, where x is 1 for Agents and 0.6 for Enemies |
 | S, the size of side the numbers were measured for | = the number that the article of the Mission site states |
 | Distance | = D × (1 + 0.25 × (a − 0.5)) × (1 + 0.7 × r), rounded to whole Tiles, at least 1, where D is the distance that the article of the Mission site states, and r a number from −1 to 1, drawn for each attack |
-| Hit chance of a shot | = (2 × f + g) ÷ 3 × c, where f is the share of the [Firing cone](#shooting-accuracy) that somebody standing in the open fills at that distance, and g the share of the inner half of its width that they fill; each pellet of a Shotgun has that chance by itself |
+| Hit chance of a shot | = (2 × f + g) ÷ 3 × c, where f is the share of the [Firing cone](#shooting-accuracy) that somebody standing in the open fills at that distance, and g the share of the inner half of its width that they fill |
 | c, for cover | = 0.3 for a target who is Ducking or has cover, and 1 for any other; the article of the Mission site states how often each side has cover |
 | Firing cone | = the Spread in a Quick combat that the article of their weapon states × L × (1 + 0.5 × P), with L and P as the article about Shooting accuracy states them |
 | Shots in a Phase | = the number that the article of their weapon states, rounded up or down by chance so that it holds on average, at least 1 and at most the [rounds](#equipment-and-storage) they have left |
@@ -664,7 +662,6 @@ A Quick combat works out in milliseconds what a [Tactical combat](#tactical-comb
 | How many an Explosive reaches | = the target + n × its radius² others of their side on average, where n is 0.0614 for Agents and 0.0188 for Enemies |
 | What it does to each of them | = its [damage](#damage) × s and its Stun × s, each rounded to a whole number, and 40 × (1 + s) ÷ 2 Composure damage, where s is drawn from 0.0935 to 0.841 |
 | Whoever is just out of its reach | Three times as many on average, each with Composure damage from 0 to 40 ÷ 2 |
-| Flames | Burn each of them 2.46 times on average and up to twice as often, with 4 damage each time |
 | Whoever has nothing to shoot with | Comes up to an opponent with a chance of 0.05 in a Combat round, and then makes 3 blows, each with the [Strike chance](#melee-skill) |
 | Damage, Stun, and [Morale damage](#willpower) | As in a Tactical combat, but everybody of a side takes 0.337 × the Morale damage of a fall or of the first sight of an Enemy, whoever sees it |
 | [Exhaustion](#exhaustion) | +0.708 in each Combat round for everybody able to fight |
@@ -758,7 +755,7 @@ How near to where somebody aims their shots go. Every shot strays somewhere with
 
 | Formulas |  |
 | --- | --- |
-| Firing cone | = S × U × F × V × K × L; a pellet of a Shotgun strays by at least 2° |
+| Firing cone | = S × U × F × V × K × L |
 | S, the Spread of their weapon after an Aim | = B + (B₀ − B) × 0.5^(n × k ÷ (1 + c ÷ t)), where B₀ is the Spread of the weapon before an Aim, or what an earlier Aim at the same target left of it, and B its best Spread; the article of the weapon states both |
 | n, the length of the Aim | = 0 for a Hip shot, 1 for a Snap shot, 1 for a Burst, 1 for a Full auto, 3 for an Aimed shot, and 6 for a Scoped shot |
 | k, for how they hold themselves | = 1.5 for whoever kneels, and 1 for whoever stands |
@@ -1053,7 +1050,7 @@ See also: [Equipment and Storage](#equipment-and-storage)
 
 Source: `content/compendium/compendium_articles/pistol_ammo_article.yaml`
 
-[Rounds](#equipment-and-storage) for the [basic pistol](#basic-pistol), the [combat pistol](#combat-pistol), and the [submachine gun](#submachine-gun).
+[Rounds](#equipment-and-storage) for the [basic pistol](#basic-pistol) and the [combat pistol](#combat-pistol).
 
 | `pistol_ammo` | AmmoType      |
 | ------------- | ------------- |
@@ -1066,7 +1063,7 @@ See also: [Equipment and Storage](#equipment-and-storage)
 
 Source: `content/compendium/compendium_articles/rifle_ammo_article.yaml`
 
-[Rounds](#equipment-and-storage) for the [rifle](#rifle), the [augmented rifle](#augmented-rifle), and the [sniper rifle](#sniper-rifle).
+[Rounds](#equipment-and-storage) for the [rifle](#rifle) and the [augmented rifle](#augmented-rifle).
 
 | `rifle_ammo` | AmmoType     |
 | ------------ | ------------ |
@@ -1220,7 +1217,6 @@ A senior officer who directs the larger [operations](#faction-operations) of a c
 | `terror`       | `8`                                          |
 | `weapon`       | `laser_pistol`                               |
 | `armor`        | `battle_suit`                                |
-| `explosives`   | `{"stun_grenade":1}`                         |
 
 ### Cult leader
 
@@ -1237,7 +1233,6 @@ The heart of a cult, guarded in its headquarters. Only a strong, [rested](#reste
 | `terror`       | `25`                                                                                   |
 | `weapon`       | `augmented_laser_rifle`                                                                |
 | `armor`        | `augmented_battle_suit`                                                                |
-| `explosives`   | `{"incendiary_grenade":2}`                                                             |
 
 ### Elite
 
@@ -1254,7 +1249,7 @@ A hand-picked veteran, far more dangerous than a [Soldier](#soldier). Only well-
 | `terror`       | `6`                                             |
 | `weapon`       | `augmented_rifle`                               |
 | `armor`        | `tactical_armor`                                |
-| `explosives`   | `{"frag_grenade":2,"stun_grenade":1}`           |
+| `explosives`   | `{"frag_grenade":2}`                            |
 
 ### Handler
 
@@ -1270,7 +1265,6 @@ A junior officer who runs a cell of [Initiates](#initiate) and [Operatives](#ope
 | `level`        | `4`                                                           |
 | `weapon`       | `combat_pistol`                                               |
 | `armor`        | `padded_jacket`                                               |
-| `explosives`   | `{"stun_grenade":1}`                                          |
 
 ### High commander
 
@@ -1326,15 +1320,14 @@ Source: `content/compendium/compendium_articles/operative_article.yaml`
 
 A cult member trusted with real work, and about as good as an [Agent](#agents) whom you have just [hired](#hiring-and-upkeep). Operatives shoot straighter than [Initiates](#initiate) and stand beside them in most fights.
 
-| `operative`    | EnemyArchetype                                                          |
-| -------------- | ----------------------------------------------------------------------- |
-| `name`         | `Operative`                                                             |
-| `abbreviation` | `oper`                                                                  |
-| `description`  | `Has done this before, and brings a Submachine gun and a Stun grenade.` |
-| `level`        | `3`                                                                     |
-| `weapon`       | `submachine_gun`                                                        |
-| `armor`        | `basic_clothing`                                                        |
-| `explosives`   | `{"stun_grenade":1}`                                                    |
+| `operative`    | EnemyArchetype                                      |
+| -------------- | --------------------------------------------------- |
+| `name`         | `Operative`                                         |
+| `abbreviation` | `oper`                                              |
+| `description`  | `Has done this before, and brings a Combat pistol.` |
+| `level`        | `3`                                                 |
+| `weapon`       | `combat_pistol`                                     |
+| `armor`        | `basic_clothing`                                    |
 
 ### Soldier
 
@@ -1360,23 +1353,23 @@ Source: `content/compendium/compendium_articles/c4_charge_article.yaml`
 
 A heavy pack of [explosive](#equipment-and-storage) that flies less far than a grenade and lies a while before it bursts. It brings down the walls of a small building and harms everybody in it.
 
-| `c4_charge` | Explosive |
-| --- | --- |
-| `name` | `C4 charge` |
-| `delivery` | `thrown` |
-| `range` | `12` |
-| `release_time` | `80` |
-| `flight_time` | `10` |
-| `fuse` | `100` |
-| `breach_radius` | `3.1` |
-| `blast_radius` | `5.5` |
-| `damage` | `120` |
-| `stun` | `50` |
-| `weight` | `4` |
-| `blast` | `charge` |
-| `combat_rating` | `135` |
-| `price` | `60` |
-| `unlocked_by` | `["interrogate_red_dawn_lieutenant","interrogate_exalt_lieutenant","interrogate_black_lotus_lieutenant"]` |
+| `c4_charge`     | Explosive   |
+| --------------- | ----------- |
+| `name`          | `C4 charge` |
+| `delivery`      | `thrown`    |
+| `range`         | `12`        |
+| `release_time`  | `80`        |
+| `flight_time`   | `10`        |
+| `fuse`          | `100`       |
+| `breach_radius` | `3.1`       |
+| `blast_radius`  | `5.5`       |
+| `damage`        | `120`       |
+| `stun`          | `50`        |
+| `weight`        | `4`         |
+| `blast`         | `charge`    |
+| `combat_rating` | `135`       |
+| `price`         | `60`        |
+| `unlocked_by`   | `[]`        |
 
 See also: [Equipment and Storage](#equipment-and-storage) · [Throwing accuracy](#throwing-accuracy)
 
@@ -1386,22 +1379,23 @@ Source: `content/compendium/compendium_articles/frag_grenade_article.yaml`
 
 A thrown grenade that bursts a moment after it lands. It harms everybody near it, friends included, reaches those who kneel behind a low wall, and breaks what they kneel behind.
 
-| `frag_grenade`  | Explosive      |
-| --------------- | -------------- |
-| `name`          | `Frag grenade` |
-| `delivery`      | `thrown`       |
-| `range`         | `15`           |
-| `release_time`  | `50`           |
-| `flight_time`   | `8`            |
-| `fuse`          | `60`           |
-| `breach_radius` | `1.15`         |
-| `blast_radius`  | `3.5`          |
-| `damage`        | `40`           |
-| `stun`          | `17`           |
-| `weight`        | `0.4`          |
-| `blast`         | `frag`         |
-| `combat_rating` | `130`          |
-| `price`         | `10`           |
+| `frag_grenade`  | Explosive                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------ |
+| `name`          | `Frag grenade`                                                                                   |
+| `delivery`      | `thrown`                                                                                         |
+| `range`         | `15`                                                                                             |
+| `release_time`  | `50`                                                                                             |
+| `flight_time`   | `8`                                                                                              |
+| `fuse`          | `60`                                                                                             |
+| `breach_radius` | `1.15`                                                                                           |
+| `blast_radius`  | `3.5`                                                                                            |
+| `damage`        | `40`                                                                                             |
+| `stun`          | `17`                                                                                             |
+| `weight`        | `0.4`                                                                                            |
+| `blast`         | `frag`                                                                                           |
+| `combat_rating` | `130`                                                                                            |
+| `price`         | `10`                                                                                             |
+| `unlocked_by`   | `["interrogate_red_dawn_soldier","interrogate_exalt_soldier","interrogate_black_lotus_soldier"]` |
 
 See also: [Equipment and Storage](#equipment-and-storage) · [Throwing accuracy](#throwing-accuracy)
 
@@ -1411,24 +1405,24 @@ Source: `content/compendium/compendium_articles/incendiary_grenade_article.yaml`
 
 A thrown grenade that bursts as it lands and sets the ground on fire. The flames burn for a while and harm whoever stands in them, so it drives people out of a corner and closes a way.
 
-| `incendiary_grenade` | Explosive |
-| --- | --- |
-| `name` | `Incendiary grenade` |
-| `delivery` | `thrown` |
-| `range` | `15` |
-| `release_time` | `50` |
-| `flight_time` | `8` |
-| `fuse` | `0` |
-| `breach_radius` | `0.75` |
-| `blast_radius` | `1.5` |
-| `damage` | `12` |
-| `burn_radius` | `2.4` |
-| `burn_time` | `700` |
-| `weight` | `0.6` |
-| `blast` | `incendiary` |
-| `combat_rating` | `115` |
-| `price` | `20` |
-| `unlocked_by` | `["interrogate_red_dawn_handler","interrogate_exalt_handler","interrogate_black_lotus_handler"]` |
+| `incendiary_grenade` | Explosive            |
+| -------------------- | -------------------- |
+| `name`               | `Incendiary grenade` |
+| `delivery`           | `thrown`             |
+| `range`              | `15`                 |
+| `release_time`       | `50`                 |
+| `flight_time`        | `8`                  |
+| `fuse`               | `0`                  |
+| `breach_radius`      | `0.75`               |
+| `blast_radius`       | `1.5`                |
+| `damage`             | `12`                 |
+| `burn_radius`        | `2.4`                |
+| `burn_time`          | `700`                |
+| `weight`             | `0.6`                |
+| `blast`              | `incendiary`         |
+| `combat_rating`      | `115`                |
+| `price`              | `20`                 |
+| `unlocked_by`        | `[]`                 |
 
 See also: [Equipment and Storage](#equipment-and-storage) · [Throwing accuracy](#throwing-accuracy)
 
@@ -1438,23 +1432,23 @@ Source: `content/compendium/compendium_articles/rocket_article.yaml`
 
 Launched from the shoulder, it flies fast and straight, far beyond the reach of any throw, and bursts on the first thing in its way. It opens a wall wide enough to walk through, and with its launcher it is heavy to carry.
 
-| `rocket` | Explosive |
-| --- | --- |
-| `name` | `Rocket` |
-| `delivery` | `launched` |
-| `range` | `40` |
-| `release_time` | `80` |
-| `flight_time` | `2` |
-| `fuse` | `0` |
-| `breach_radius` | `1.9` |
-| `blast_radius` | `3.5` |
-| `damage` | `60` |
-| `stun` | `25` |
-| `weight` | `6` |
-| `blast` | `rocket` |
-| `combat_rating` | `130` |
-| `price` | `120` |
-| `unlocked_by` | `["interrogate_red_dawn_commander","interrogate_exalt_commander","interrogate_black_lotus_commander"]` |
+| `rocket`        | Explosive  |
+| --------------- | ---------- |
+| `name`          | `Rocket`   |
+| `delivery`      | `launched` |
+| `range`         | `40`       |
+| `release_time`  | `80`       |
+| `flight_time`   | `2`        |
+| `fuse`          | `0`        |
+| `breach_radius` | `1.9`      |
+| `blast_radius`  | `3.5`      |
+| `damage`        | `60`       |
+| `stun`          | `25`       |
+| `weight`        | `6`        |
+| `blast`         | `rocket`   |
+| `combat_rating` | `130`      |
+| `price`         | `120`      |
+| `unlocked_by`   | `[]`       |
 
 See also: [Equipment and Storage](#equipment-and-storage)
 
@@ -1480,6 +1474,7 @@ A blinding and deafening grenade that wounds nobody. Whoever is close to it, fri
 | `blast`         | `flash`        |
 | `combat_rating` | `110`          |
 | `price`         | `8`            |
+| `unlocked_by`   | `[]`           |
 
 See also: [Equipment and Storage](#equipment-and-storage) · [Throwing accuracy](#throwing-accuracy)
 
@@ -1657,6 +1652,20 @@ The captured member is in custody and frightened. Patient questioning may reveal
 | `required_progress`              | `3`                                                   |
 | `discovered_when`                | `{"mission_won":"apprehend_member"}`                  |
 
+### Interrogate Black Lotus soldier
+
+Source: `content/compendium/compendium_articles/interrogate_black_lotus_soldier_article.yaml`
+
+A [Soldier](#soldier) taken alive. Nobody told them what the cult is planning, but they know where it gets what it fights with.
+
+| `interrogate_black_lotus_soldier` | Lead                                                   |
+| --------------------------------- | ------------------------------------------------------ |
+| `name`                            | `Interrogate Black Lotus soldier`                      |
+| `description`                     | `Extract what the captured Black Lotus soldier knows.` |
+| `faction`                         | `black_lotus`                                          |
+| `required_progress`               | `7`                                                    |
+| `discovered_when`                 | `{"mission_won_with_enemy":"soldier"}`                 |
+
 ### Interrogate Exalt commander
 
 Source: `content/compendium/compendium_articles/interrogate_exalt_commander_article.yaml`
@@ -1741,6 +1750,20 @@ The captured member is in custody and frightened. Patient questioning may reveal
 | `required_progress`        | `3`                                             |
 | `discovered_when`          | `{"mission_won":"apprehend_member"}`            |
 
+### Interrogate Exalt soldier
+
+Source: `content/compendium/compendium_articles/interrogate_exalt_soldier_article.yaml`
+
+A [Soldier](#soldier) taken alive. Nobody told them what the cult is planning, but they know where it gets what it fights with.
+
+| `interrogate_exalt_soldier` | Lead                                             |
+| --------------------------- | ------------------------------------------------ |
+| `name`                      | `Interrogate Exalt soldier`                      |
+| `description`               | `Extract what the captured Exalt soldier knows.` |
+| `faction`                   | `exalt`                                          |
+| `required_progress`         | `7`                                              |
+| `discovered_when`           | `{"mission_won_with_enemy":"soldier"}`           |
+
 ### Interrogate Red Dawn commander
 
 Source: `content/compendium/compendium_articles/interrogate_red_dawn_commander_article.yaml`
@@ -1824,6 +1847,20 @@ The captured member is in custody and frightened. Patient questioning may reveal
 | `faction`                     | `red_dawn`                                         |
 | `required_progress`           | `3`                                                |
 | `discovered_when`             | `{"mission_won":"apprehend_member"}`               |
+
+### Interrogate Red Dawn soldier
+
+Source: `content/compendium/compendium_articles/interrogate_red_dawn_soldier_article.yaml`
+
+A [Soldier](#soldier) taken alive. Nobody told them what the cult is planning, but they know where it gets what it fights with.
+
+| `interrogate_red_dawn_soldier` | Lead                                                |
+| ------------------------------ | --------------------------------------------------- |
+| `name`                         | `Interrogate Red Dawn soldier`                      |
+| `description`                  | `Extract what the captured Red Dawn soldier knows.` |
+| `faction`                      | `red_dawn`                                          |
+| `required_progress`            | `7`                                                 |
+| `discovered_when`              | `{"mission_won_with_enemy":"soldier"}`              |
 
 ### Locate Black Lotus HQ
 
@@ -2780,15 +2817,15 @@ Source: `content/compendium/compendium_articles/shotgun_article.yaml`
 
 Every shell scatters eight pellets, and each of them can hit. Up close few weapons do more harm; from far away only a pellet or two finds its target.
 
-| `shotgun` | Weapon |
-| --- | --- |
-| `name` | `Shotgun` |
-| `base_weapon_damage` | `18` |
-| `combat_rating` | `115` |
-| `shot` | `shotgun` |
-| `price` | `25` |
-| `ammo_type` | `shotgun_shells` |
-| `unlocked_by` | `["interrogate_red_dawn_handler","interrogate_exalt_handler","interrogate_black_lotus_handler"]` |
+| `shotgun`            | Weapon           |
+| -------------------- | ---------------- |
+| `name`               | `Shotgun`        |
+| `base_weapon_damage` | `18`             |
+| `combat_rating`      | `115`            |
+| `shot`               | `shotgun`        |
+| `price`              | `25`             |
+| `ammo_type`          | `shotgun_shells` |
+| `unlocked_by`        | `[]`             |
 
 ### Sniper rifle
 
@@ -2796,15 +2833,15 @@ Source: `content/compendium/compendium_articles/sniper_rifle_article.yaml`
 
 A long, heavy [rifle](#rifle) for one aimed shot from far away. It takes its time between two shots and holds only a few [rounds](#equipment-and-storage), so whoever carries it wants others in front of them.
 
-| `sniper_rifle` | Weapon |
-| --- | --- |
-| `name` | `Sniper rifle` |
-| `base_weapon_damage` | `26` |
-| `combat_rating` | `80` |
-| `shot` | `sighted_rifle` |
-| `price` | `120` |
-| `ammo_type` | `rifle_ammo` |
-| `unlocked_by` | `["interrogate_red_dawn_lieutenant","interrogate_exalt_lieutenant","interrogate_black_lotus_lieutenant"]` |
+| `sniper_rifle`       | Weapon          |
+| -------------------- | --------------- |
+| `name`               | `Sniper rifle`  |
+| `base_weapon_damage` | `26`            |
+| `combat_rating`      | `80`            |
+| `shot`               | `sighted_rifle` |
+| `price`              | `120`           |
+| `ammo_type`          | `rifle_ammo`    |
+| `unlocked_by`        | `[]`            |
 
 ### Submachine gun
 
@@ -2812,12 +2849,12 @@ Source: `content/compendium/compendium_articles/submachine_gun_article.yaml`
 
 A light automatic weapon that fires the [rounds](#equipment-and-storage) of a pistol. It is at its best inside a building; from far away most of its shots go wide, and it empties its magazine quickly.
 
-| `submachine_gun`     | Weapon                                                                                        |
-| -------------------- | --------------------------------------------------------------------------------------------- |
-| `name`               | `Submachine gun`                                                                              |
-| `base_weapon_damage` | `9`                                                                                           |
-| `combat_rating`      | `125`                                                                                         |
-| `shot`               | `submachine_gun`                                                                              |
-| `price`              | `20`                                                                                          |
-| `ammo_type`          | `pistol_ammo`                                                                                 |
-| `unlocked_by`        | `["interrogate_red_dawn_member","interrogate_exalt_member","interrogate_black_lotus_member"]` |
+| `submachine_gun`     | Weapon           |
+| -------------------- | ---------------- |
+| `name`               | `Submachine gun` |
+| `base_weapon_damage` | `9`              |
+| `combat_rating`      | `125`            |
+| `shot`               | `submachine_gun` |
+| `price`              | `20`             |
+| `ammo_type`          | `pistol_ammo`    |
+| `unlocked_by`        | `[]`             |

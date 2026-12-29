@@ -75,6 +75,15 @@ investigate_again: always
 on_completion:
   - create_mission_site: raid_outpost
 ---
+id: interrogate_red_dawn_soldier
+type: Lead
+name: Interrogate Red Dawn soldier
+description: Extract what the captured Red Dawn soldier knows.
+faction: red_dawn
+required_progress: 7
+discovered_when:
+  mission_won_with_enemy: soldier
+---
 id: interrogate_red_dawn_lieutenant
 type: Lead
 name: Interrogate Red Dawn lieutenant
@@ -220,6 +229,15 @@ investigate_again: always
 on_completion:
   - create_mission_site: raid_outpost
 ---
+id: interrogate_exalt_soldier
+type: Lead
+name: Interrogate Exalt soldier
+description: Extract what the captured Exalt soldier knows.
+faction: exalt
+required_progress: 7
+discovered_when:
+  mission_won_with_enemy: soldier
+---
 id: interrogate_exalt_lieutenant
 type: Lead
 name: Interrogate Exalt lieutenant
@@ -364,6 +382,15 @@ discovered_when:
 investigate_again: always
 on_completion:
   - create_mission_site: raid_outpost
+---
+id: interrogate_black_lotus_soldier
+type: Lead
+name: Interrogate Black Lotus soldier
+description: Extract what the captured Black Lotus soldier knows.
+faction: black_lotus
+required_progress: 7
+discovered_when:
+  mission_won_with_enemy: soldier
 ---
 id: interrogate_black_lotus_lieutenant
 type: Lead
