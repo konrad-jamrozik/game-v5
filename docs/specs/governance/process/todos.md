@@ -110,7 +110,7 @@ Finished when the Game designer is content with how a Turn-based Tactical combat
 - T3 thread: Attribute scale redesign
 - T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
 
-Balance the whole Campaign anew, together with the Game designer, now that every Mission is a Tactical combat. This is the first [Balance pass](../../implementation/mandatory/balancing.md#balance-pass), and the `balance-the-game` skill carries it out. The Game designer first tries out all the tools and wants to help with the balance, so do not start it alone, and do not tune the Basic Autopilot AI before it. More tuning of the Basic Autopilot AI will hardly help, because the Factions still escalate on the clock that was balanced for the way in which Missions were fought before.
+Balance the whole Campaign anew, together with the Game designer, now that every Mission is a Tactical combat. This is the first [Balance pass](../../implementation/mandatory/balance-pass.md#rounds-of-a-balance-pass), and the `balance-the-game` skill carries it out. The Game designer first tries out all the tools and wants to help with the balance, so do not start it alone, and do not tune the Basic Autopilot AI before it. More tuning of the Basic Autopilot AI will hardly help, because the Factions still escalate on the clock that was balanced for the way in which Missions were fought before.
 
 It goes in this order:
 
@@ -210,7 +210,7 @@ In this order:
 - Fight more at the twelve Mission sites with 29 Enemies or more, of which the sample holds only 9 to 31 fights each.
 - Let `npm run quick:fit -- <Match-up runs> --search 1` look for the values that no count gives.
 
-How it is done is written in `.claude/skills/foretell-the-winner.md`, and the tools are described in the README of the Implementation, under "Match-ups". `npm run match-ups:fight -- --course` fights the sample, `npm run quick:fit` measures the numbers from it, and `npm run quick:compare` lays both kinds of fight beside each other, on request with other values. `npm run autopilot:read` does the same for whole Campaigns, with two Launches of the same seed, one with each kind of Combat. The numbers above come from 648 fights of teams that were drawn almost freely. The command that drew them is gone since the [Match-ups](../../implementation/mandatory/balancing.md#match-ups) took its place, so measure anew before comparing with them. Judge new numbers by fights that had no part in measuring them.
+How it is done is written in `.claude/skills/foretell-the-winner.md`, and the tools are described in the README of the Implementation, under "Match-ups". `npm run match-ups:fight -- --course` fights the sample, `npm run quick:fit` measures the numbers from it, and `npm run quick:compare` lays both kinds of fight beside each other, on request with other values. `npm run autopilot:read` does the same for whole Campaigns, with two Launches of the same seed, one with each kind of Combat. The numbers above come from 648 fights of teams that were drawn almost freely. The command that drew them is gone since the [Match-ups](../../implementation/mandatory/balance-pass.md#match-ups) took its place, so measure anew before comparing with them. Judge new numbers by fights that had no part in measuring them.
 
 Finished when a Quick combat meets its Balance target: in no Match-up is it Won more than 5 of 100 times more often, or less often, than the Tactical combat. That holds on the whole, but not yet for a team of a given strength or at each Mission site.
 

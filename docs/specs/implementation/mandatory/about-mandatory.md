@@ -26,7 +26,11 @@ The Development loop needs a few things from the Implementation that no play of 
 
 ## Balancing
 
-[Balancing](balancing.md) answers _what may an agent do to the balance of the game, and when is the game balanced?_ Nothing before the Game designer has approved it, not even measure it. The game is balanced when every Balance target holds.
+[Balancing](balancing.md) answers _what may an agent do to the balance of the game?_ Nothing before the Game designer has approved it, not even measure it.
+
+## Balance Pass
+
+[Balance Pass](balance-pass.md) answers _when is the game balanced, and how do the Game designer and an agent bring it there?_ It is balanced when every Balance target holds and it is fun, and its values pass through five stages, from the cheapest to the most expensive one.
 
 ## Test Values
 
@@ -42,7 +46,7 @@ The Development loop needs a few things from the Implementation that no play of 
 
 # How they relate
 
-Implementation Placement is the base: every other Mandatory specification constrains files or tests of the Implementation repo it defines. Each Mandatory specification otherwise draws on the Design specifications whose files or rules it concerns, e.g. Rule Reuse on Developer Access and Tactical Combat. Campaign Tests, Balancing, and Tactical AI Tests all limit how play is simulated to judge an AI: the first keeps such play out of the tests of a Campaign, the second leaves it to the Game designer to approve it, and the third says which play judges the AI of a Tactical combat.
+Implementation Placement is the base: every other Mandatory specification constrains files or tests of the Implementation repo it defines. Each Mandatory specification otherwise draws on the Design specifications whose files or rules it concerns, e.g. Rule Reuse on Developer Access and Tactical Combat. Campaign Tests, Balancing, and Tactical AI Tests all limit how play is simulated to judge an AI: the first keeps such play out of the tests of a Campaign, the second leaves it to the Game designer to approve it, and the third says which play judges the AI of a Tactical combat. Balance Pass builds on Balancing, since whatever it does has to be approved first.
 
 <!-- generated:family-diagram:start -->
 

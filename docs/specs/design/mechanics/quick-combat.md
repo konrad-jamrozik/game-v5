@@ -5,7 +5,7 @@
 | Spec ID | QCOMBAT |
 | Family | Mechanics |
 | Audience | Engine designer, Content designer, AI designer, Implementer |
-| Owns | What a Quick combat is for, how it goes without a Combat map, what the Odds of a Mission are and how they are told, where the numbers of a Quick combat come from, and what the QuickCombatModel and QuickCombatGround GDRs mean. |
+| Owns | What a Quick combat is for, how it goes without a Combat map, what the Odds of a Mission are, what they foretell, and how they are told, where the numbers of a Quick combat come from, and what the QuickCombatModel and QuickCombatGround GDRs mean. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -24,6 +24,7 @@ Quick Combat builds on Tactical Combat, [Tactical Strain](tactical-strain.md), a
 | --- | --- | --- |
 | Quick combat | A [Combat](combat.md#combat-rounds-and-results) in which nobody stands anywhere: it is worked out from the [Combatants](domain-model.md#combatants) of both sides and a few numbers that stand for a [Combat map](tactical-combat.md#combat-map), one [Combat round](combat.md#combat-rounds-and-results) after another. | Abstract Combat; simple Combat; Detached Combat |
 | Odds of a Mission | How likely a team of [Agents](domain-model.md#agency-and-agents) is to win at a [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions): the share of [200 Quick combats](#odds-of-a-mission) between this team and the [Enemies](domain-model.md#combatants) there that it wins. | Win chance; win probability; success chance |
+| Actual win rate | How often a team really wins at a Mission site: the share of its [Tactical combats](tactical-combat.md#combat-map) there that are [Won](combat.md#combat-rounds-and-results). Of several teams together it is that share of all their Tactical combats. The [Combat rating](combat.md#condition-and-strength-in-a-fight) and the Odds of a Mission foretell it. | Real win rate; true win rate |
 
 # Course of a Quick combat
 

@@ -74,9 +74,9 @@ To change the Tactical AI, or a rule or a value on which the course of a Tactica
 
 ## Balancing the game
 
-Never change the balance of the game, and never even try out another value, unless the Game designer has approved it beforehand in chat. Every category of values and rules, e.g. the prices or what a Weapon does, is fixed until they give it another Permission level, and a fixed one is not to be criticized either. Before any run that measures or tunes balance or an Autopilot AI, also with unchanged values, send them a Balancing request and wait for the answer. [Balancing](docs/specs/implementation/mandatory/balancing.md) lists the categories, the four levels, and what a request holds.
+Never change the balance of the game, and never even try out another value, unless the Game designer has approved it beforehand in chat. Every category of values and rules, e.g. the prices or what a Weapon does, is fixed until they give it another Permission level, and a fixed one is not to be criticized either. Before any run that measures or tunes balance or an Autopilot AI, also with unchanged values, send them a Balancing request and wait for the answer. [Balancing](docs/specs/implementation/mandatory/balancing.md) lists the categories, the four levels, and what a request holds, and [Balance Pass](docs/specs/implementation/mandatory/balance-pass.md) says how the approved work goes.
 
-The game is balanced when its [Balance targets](docs/specs/implementation/mandatory/balancing.md#balance-targets) hold. `npm run balance:targets` in `game-v5-impl-web` lays them beside what was measured last. It plays nothing without `--play`, so it needs no approval without it.
+The game is balanced when its [Balance targets](docs/specs/implementation/mandatory/balance-pass.md#balance-targets) hold. `npm run balance:targets` in `game-v5-impl-web` lays them beside what was measured last. It plays nothing without `--play`, so it needs no approval without it.
 
 ## Setting work aside
 

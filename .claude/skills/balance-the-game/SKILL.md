@@ -5,7 +5,7 @@ description: Carry out a Balance pass with the Game designer, from the request f
 
 # Balance the game
 
-[Balancing](../../../docs/specs/implementation/mandatory/balancing.md) owns the rules of this work: what needs approval, the Balance targets, and how a Balance pass goes. Read all of it first, and let it win when this skill disagrees.
+Two specifications own the rules of this work. [Balancing](../../../docs/specs/implementation/mandatory/balancing.md) says what needs approval, and [Balance Pass](../../../docs/specs/implementation/mandatory/balance-pass.md) says when the game is balanced, through which five stages the values pass, and how a Balance pass goes. Read both in full first, and let them win when this skill disagrees.
 
 "Balance the Weapons" is all that the Game designer has to say. The answer to it is a Balancing request, i.e. step 2, and nothing is played before they approve it. One exact change that they name themselves, e.g. "set the price of the rifle to 40", is no Balance pass: use the `apply` skill.
 
@@ -33,12 +33,14 @@ When they approve only a part, or change something, that is what holds.
 
 ## 3. Measure
 
-Play what the approval names, e.g. `npm run balance:targets -- --play limits,3,4 --minutes 40`. It plays the Limit cases and the tiers one after another, and then lays all Balance targets beside what came of it:
+Before each run write down what you expect of it, in numbers, e.g. "about 3 of 12 Campaigns end in Victory". It goes into the report beside what came out.
+
+Then play what the approval names, e.g. `npm run balance:targets -- --play limits,3,4 --minutes 40`. It plays the Limit cases and the tiers one after another, and then lays all Balance targets beside what came of it:
 
 | `--play` | What is played | It takes |
 | --- | --- | --- |
-| `limits` | The [Limit cases](../../../docs/specs/implementation/mandatory/balancing.md#limit-cases) | Part of an hour |
-| `1` | [Match-ups](../../../docs/specs/implementation/mandatory/balancing.md#match-ups) in which the Weapons, the Armors, the Explosives, and the number of the Agents change. They serve tier 2 as well. | Some hours |
+| `limits` | The [Limit cases](../../../docs/specs/implementation/mandatory/balance-pass.md#limit-cases) | Part of an hour |
+| `1` | [Match-ups](../../../docs/specs/implementation/mandatory/balance-pass.md#match-ups) in which the Weapons, the Armors, the Explosives, and the number of the Agents change. They serve tier 2 as well. | Some hours |
 | `2` | Match-ups in which only the number of the Agents changes | Part of an hour |
 | `3` | 12 Campaigns with Tactical combats, 100 Turns of each | Some minutes |
 | `4` | An Expectations run | Some minutes |
@@ -54,13 +56,14 @@ Then read what came of it, in this order:
 Only what is at level 2 or 3, only within the approved bounds, and one change at a time:
 
 1. **Write the change as a [Variant](../../../docs/specs/design/foundation/variants.md#variant-file)** into the folder `variants` beside the Autopilot runs, with why it is tried. There the Game designer finds it on every simulator. A changed rule is tried in a worktree of the Implementation repo instead.
-2. **Say beforehand** which Balance target it should bring closer.
-3. **Measure it:** the tier that it concerns, and every tier above, with the same `--seed` as the game as it is, e.g. `npm run balance:targets -- --play 3,4 --variant lasers-cost-more --seed one`. For tiers 1 and 2 name no seed. Then whatever still counts of the last Match-up run is taken over, and only what the change concerns is fought.
-4. **Keep it** only when it brings that Balance target closer by more than chance explains, and misses no other one that was met. The next change is then made on top of it.
+2. **Say beforehand** which Balance target it should bring closer, and by how much.
+3. **Send it through [the three gates](../../../docs/specs/implementation/mandatory/balance-pass.md#three-gates-for-a-variant),** so that a bad Variant costs seconds or minutes and not hours.
+4. **Measure what is left:** the tier that it concerns, and every tier above, with the same `--seed` as the game as it is, e.g. `npm run balance:targets -- --play 3,4 --variant lasers-cost-more --seed one`. For tiers 1 and 2 name no seed. Then whatever still counts of the last Match-up run is taken over, and only what the change concerns is fought.
+5. **Keep it** only when it brings that Balance target closer by more than chance explains, and misses no other one that was met. The next change is then made on top of it.
 
 After a change to what equipment does, the winners have to be [foretold anew](../foretell-the-winner.md) before the tiers above are played, because the Combat rating and the Odds of a Mission were measured with the old equipment.
 
-Stop when one of the reasons under [When the agent stops](../../../docs/specs/implementation/mandatory/balancing.md#when-the-agent-stops) holds.
+Stop when one of the reasons under [When the agent stops](../../../docs/specs/implementation/mandatory/balance-pass.md#when-the-agent-stops) holds.
 
 ## 5. Confirm
 
@@ -68,7 +71,7 @@ Play the kept Variant and the game as it is once more on a seed that had no part
 
 ## 6. Report
 
-1. **Write the study** `docs/specs/implementation/autopilot-studies/balance-pass-<yyyy-mm-dd>.md`, with the parts of [the report](../../../docs/specs/implementation/mandatory/balancing.md#the-report) as its sections, the Balancing request word for word, and the names of everything that was played. Add it to the family's overview and to `docs/specs/word-budgets.json`, and publish it as `AGENTS.md` says.
+1. **Write the study** `docs/specs/implementation/autopilot-studies/balance-pass-<yyyy-mm-dd>.md`, with the parts of [the report](../../../docs/specs/implementation/mandatory/balance-pass.md#the-report) as its sections, the Balancing request word for word, and the names of everything that was played. Add it to the family's overview and to `docs/specs/word-budgets.json`, and publish it as `AGENTS.md` says.
 2. **Tell the Game designer** the same in chat, in this order: the Balance targets before and after, the suggested values, what was tried and given up, three Autopilot runs to watch, and what you would do next. They look at your Variant beside theirs on the Values screen.
 3. **Let them decide.** What they accept goes into the game through the `apply` skill. What is at level 3 you put into the game the same way without waiting, and name each such change.
 4. From then on everything is at level 0 again. The next round begins with a new request.

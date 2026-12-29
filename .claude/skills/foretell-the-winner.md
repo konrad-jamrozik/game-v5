@@ -2,7 +2,7 @@
 
 Two numbers foretell who wins a Combat: the Combat rating, and the Odds of a Mission, which are counted in Quick combats. This file says how each of them is made right. It is not a skill: `AGENTS.md` and the `balance-the-game` skill lead here.
 
-What right means is owned by [What a higher Combat rating is worth](../../docs/specs/design/mechanics/combat.md#what-a-higher-combat-rating-is-worth), by [How exact they are](../../docs/specs/design/mechanics/quick-combat.md#how-exact-they-are), and by tier 2 of the [Balance targets](../../docs/specs/implementation/mandatory/balancing.md#balance-targets). How better numbers are found is owned by [From Match-ups to better numbers](../../docs/specs/implementation/mandatory/balancing.md#from-match-ups-to-better-numbers). Both numbers are Balance categories of their own, "The formula of the Combat rating" and "The logic of Quick combat". So start only with an approved [Balancing request](../../docs/specs/implementation/mandatory/balancing.md#balancing-request) that has the one you change at level 2.
+What right means is owned by [What a higher Combat rating is worth](../../docs/specs/design/mechanics/combat.md#what-a-higher-combat-rating-is-worth), by [How exact they are](../../docs/specs/design/mechanics/quick-combat.md#how-exact-they-are), and by tier 2 of the [Balance targets](../../docs/specs/implementation/mandatory/balance-pass.md#balance-targets). How better numbers are found is owned by [From Match-ups to better numbers](../../docs/specs/implementation/mandatory/balance-pass.md#learning-and-testing). Both numbers are Balance categories of their own, "The formula of the Combat rating" and "The logic of Quick combat". So start only with an approved [Balancing request](../../docs/specs/implementation/mandatory/balancing.md#balancing-request) that has the one you change at level 2.
 
 Every command below runs in `game-v5-impl-web`, and the beginning of its script names all of its options.
 
@@ -32,4 +32,4 @@ Where an Item that costs more wins less often, do not hide that in the Combat ra
 
 ## Report
 
-Report as [The report](../../docs/specs/implementation/mandatory/balancing.md#the-report) says. Name the Match-up runs, which of them found the numbers, and which one judged them. A value that the Game designer accepts goes into the game through the `apply` skill.
+Report as [The report](../../docs/specs/implementation/mandatory/balance-pass.md#the-report) says. Name the Match-up runs, which of them found the numbers, and which one judged them. A value that the Game designer accepts goes into the game through the `apply` skill.

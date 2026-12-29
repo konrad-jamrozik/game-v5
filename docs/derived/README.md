@@ -19,7 +19,7 @@ These informative views are derived from the registered Markdown specifications.
 | Design             | Content           | 1              |
 | Design             | UI                | 31             |
 | Design             | Autopilot AIs     | 2              |
-| Implementation     | Mandatory         | 8              |
+| Implementation     | Mandatory         | 9              |
 | Implementation     | Guidance          | 6              |
 | Implementation     | Recipes           | 2              |
 | Implementation     | Autopilot Studies | 2              |
@@ -85,7 +85,7 @@ These informative views are derived from the registered Markdown specifications.
 | LEAD | [Leads and Progression](../specs/design/mechanics/leads-and-progression.md) | What a Lead is and what the Lead GDR means, how Leads are discovered, when one can be investigated and what completing it brings, what of it the player does not learn and why, and why the Initiative operation level and the Contracting cap growth exist and what drives them. |
 | MAPGEN | [Map Generation](../specs/design/mechanics/map-generation.md) | What the Map generator is for, what the Generation methods and the Parcel kinds are each meant to be like, what makes a Combat map good to fight on, how part of one is remade, and what the Biome GDRs mean. |
 | MISSION | [Missions](../specs/design/mechanics/missions.md) | Where a Mission site comes from, when it can exist, the lifecycles of the Mission site and the Mission, who can be deployed, how a Mission is fought and when the player can fight it again, what it leaves behind, the Consequences of winning, losing, and ignoring, and what the Mission GDRs mean. |
-| QCOMBAT | [Quick Combat](../specs/design/mechanics/quick-combat.md) | What a Quick combat is for, how it goes without a Combat map, what the Odds of a Mission are and how they are told, where the numbers of a Quick combat come from, and what the QuickCombatModel and QuickCombatGround GDRs mean. |
+| QCOMBAT | [Quick Combat](../specs/design/mechanics/quick-combat.md) | What a Quick combat is for, how it goes without a Combat map, what the Odds of a Mission are, what they foretell, and how they are told, where the numbers of a Quick combat come from, and what the QuickCombatModel and QuickCombatGround GDRs mean. |
 | RECOVER | [Agent Recovery](../specs/design/mechanics/agent-recovery.md) | How wounded and worn-down Agents regain the Health they have lost and lose exhaustion, where they must be for it, why it takes the time it takes, and what the RecoveryParameters GDR means. |
 | TAI | [Tactical AI](../specs/design/mechanics/tactical-ai.md) | What the Tactical AI pursues and weighs when it decides for the Combatants of a Tactical combat, how the work is divided between the Tactician of a side, its Team leaders, and each Combatant, what it may know, where it is strong and weak, the terms for all of these, and what the TacticalAiParameters GDR means. |
 | TCOMBAT | [Tactical Combat](../specs/design/mechanics/tactical-combat.md) | What a Tactical combat is and why it goes as it does, from the ground of its Combat map to its end and its result, and what the PieceKind, PieceMaterial, CombatMap, WeaponHandling, Explosive, and TacticalCombatParameters GDRs mean. |
@@ -146,7 +146,8 @@ These informative views are derived from the registered Markdown specifications.
 
 | ID | Document | Owns |
 | --- | --- | --- |
-| BALANCE | [Balancing](../specs/implementation/mandatory/balancing.md) | What an agent may measure, try out, and change of the balance of the game, how the Game designer approves it, when the game is balanced, by which Combats and Campaigns that is measured, how a Balance pass goes, and where the results go. |
+| BALANCE | [Balancing](../specs/implementation/mandatory/balancing.md) | What an agent may measure, try out, and change of the balance of the game, how the Game designer approves it, and where the results go. |
+| BPASS | [Balance Pass](../specs/implementation/mandatory/balance-pass.md) | When the game is balanced, through which stages the Game designer and an agent bring it there, by which Combats and Campaigns that is measured, how the agent itself is checked, and what a Balance pass reports. |
 | CTEST | [Campaign Tests](../specs/implementation/mandatory/campaign-tests.md) | How much play an automated test or a verification run of an Implementation may simulate with an Autopilot AI, and what it may check. |
 | LICENSE | [Implementation License](../specs/implementation/mandatory/implementation-license.md) | The license under which each Implementation is published, and the files that state it. |
 | PLACE | [Implementation Placement](../specs/implementation/mandatory/implementation-placement.md) | Where each implementation and everything it needs reside, relative to the Spec repo, and which parts of it have a folder of their own. |
