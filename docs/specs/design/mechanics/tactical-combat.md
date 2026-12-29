@@ -496,7 +496,7 @@ The Health they have lost and their [exhaustion](agents-spec.md#condition-of-a-c
 
 What happened is kept with the Tactical combat, so that it is read back and played again. The Tactical log holds what is worth reading back, and its seed, a short text like a [Campaign seed](../foundation/determinism-and-randomness.md#campaign-seed), decides every random outcome: the same start, the same seed, and the same Tactical inputs at the same times give the same Tactical combat, to the Tick.
 
-So a Tactical combat that somebody has seen can be handed on as one line of text, its Tactical setup seed. A Tactical combat is steered while it goes on, so the text also tells who did what and when. It stays short enough for a link in the largest fight too. Another [Game build](../foundation/core-concepts.md#game-build-and-content) may have other rules and make another fight of it, so the text names the Game build it was made in.
+So a Tactical combat that somebody has seen can be handed on as one line of text, its Tactical setup seed. A Tactical combat is steered while it goes on, so the text also tells who did what and when. It stays short enough for a link in the largest fight too. Another [Game build](../foundation/core-concepts.md#game-build-and-content) may have other rules and make another fight of it, so the text names the Game build it was made in. Where it was tried with other values than those of the game, the text holds these as well.
 
 # WeaponHandling
 

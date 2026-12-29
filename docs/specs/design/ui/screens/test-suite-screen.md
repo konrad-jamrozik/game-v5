@@ -29,14 +29,14 @@ It is the [Combat simulator](combat-simulator.md) itself, as the [Tactics simula
 
 # Opening the Test suite screen
 
-The Test suite screen is a tool of the Game designer, as the [Combat simulator](combat-simulator.md#glossary) is, so [the same gate](combat-simulator.md#opening-the-combat-simulator) hides both, and a test reaches it without the gate in the same way. The address of the screen can also name one fight and a moment of it, so that whoever tells the Game designer of a fight gives them a link to it.
+The Test suite screen is a tool of the Game designer, as the [Combat simulator](combat-simulator.md#glossary) is, so [the same gate](combat-simulator.md#opening-the-combat-simulator) hides both, and a test reaches it without the gate in the same way. The address of the screen can also name one fight and a moment of it, so that whoever tells the Game designer of a fight gives them a link to it. The link always opens the fight of the game as it is, also while a [Variant is tried](main-menu.md#the-variant-that-is-tried).
 
 # The same fight
 
 What the Game designer watches proves something only when it is the very fight that was judged. So the code of the Test run itself begins the fight here, plays it on the same seed, and judges it. The whole fight is played out before any of it shows, and what is watched then is its replay.
 
 - **Nobody steers it:** no order and no [Stance](../../mechanics/tactical-ai.md#deciding) can be given here.
-- **The values are those of the Game build:** [Tactics values](tactics-simulator.md#glossary) that are being tried on the [Tactics simulator](tactics-simulator.md#glossary) change nothing here.
+- **The values are those of the Test run:** they are those of the game, unless a Test run is made to judge [the Variant that is tried](main-menu.md#the-variant-that-is-tried). The screen then says so with every result.
 - **It ends where the Test run ended it,** even when neither side had won by then.
 
 The machine makes no difference either. What [Determinism](../../foundation/determinism-and-randomness.md#scope-of-the-guarantee) guarantees across machines holds for a Tactical combat too, so the browser of the Game designer plays the same fight as the machine on which the Test run was made. Another Game build may play another fight, e.g. because its Tactical AI decides otherwise.
@@ -49,7 +49,7 @@ A Test run can be made on the screen as well, in either Combat mode, and it stop
 
 # The fight that is watched
 
-A fight goes on for many [Combat rounds](../../mechanics/combat.md#combat-rounds-and-results), and what decides it is over in moments. So the whole of it is shown beside the moment that is watched: who shot when, who fell, and where there was Nonsense. The replay can be taken to any of these. Why a Combatant did something is read from their [Job](../../mechanics/tactical-ai.md#plan) and from the [Decision trace](../../mechanics/tactical-ai.md#deciding), as on the Tactics simulator.
+A fight goes on for many [Combat rounds](../../mechanics/combat.md#combat-rounds-and-results), and what decides it is over in moments. So the whole of it is shown beside the moment that is watched: who shot when, who fell, and where there was Nonsense. The replay can be taken to any of these. Why a Combatant did something is read from their [Job](../../mechanics/tactical-ai.md#plan) and from the [Decision trace](../../mechanics/tactical-ai.md#deciding), as on the [Tactics simulator](tactics-simulator.md#glossary).
 
 A test that passes on the seeds of the Test run may still have been lucky with them. So the Game designer can have the same test fought on any other seed. Such a fight is played and judged like the others, but it counts for no test.
 

@@ -44,7 +44,7 @@ How even a fight is should be seen before it is fought, so that the Game designe
 
 # Seed
 
-The same teams with the same seed fight the same Quick combat, so the Game designer sees one again by fighting it again, and another seed shows the same teams fighting another way. A [Tactical setup seed](../../mechanics/tactical-combat.md#play) given in place of the seed sets the teams, the Combat map, and the seed to its own, so that a fight that was seen in one kind of Combat is tried in the other. Where no row can hold one of its Combatants, e.g. an Agent who has trained, the fight is fought just as the Tactical setup seed holds it.
+The same teams with the same seed fight the same Quick combat, so the Game designer sees one again by fighting it again, and another seed shows the same teams fighting another way. A [Tactical setup seed](../../mechanics/tactical-combat.md#play) given in place of the seed sets the teams, the Combat map, and the seed to its own, so that a fight that was seen in one kind of Combat is tried in the other. Where no row can hold one of its Combatants, e.g. an Agent who has trained, or where it was fought with another [Variant](../../foundation/variants.md#glossary) than the one that is tried, the fight is fought just as the Tactical setup seed holds it.
 
 # Odds
 
@@ -61,4 +61,3 @@ _Captured on 2026-12-28 14:26 UTC._
 # TODOs
 
 - TODO (later): Limited [Ammo](../../mechanics/combat.md#ammo) in the Quick combat simulator, other than through a [Tactical setup seed](#seed).
-- TODO (later): Changed [GDR](../../foundation/core-concepts.md#game-build-and-content) values in the Quick combat simulator, e.g. another `retreat_below_agent_rating_fraction`.

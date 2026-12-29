@@ -74,7 +74,7 @@ The specifications are listed in reading order; Numbers is read as needed.
 
 ## Variants
 
-[Variants](variants.md) answers _how is the game played with other values while it stays as it is?_ It is for whoever tries out a value, and never for a player.
+[Variants](variants.md) answers _how is the game played with other values, or with a Cheat, while it stays as it is?_ It is for whoever tries something out, and never for a player.
 
 ## Autopilot
 

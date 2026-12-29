@@ -5,14 +5,16 @@
 | Spec ID | VARIANT |
 | Family | Foundation |
 | Audience | Game designer, AI designer, Implementer |
-| Owns | How the game is played with other values than its own while it stays as it is, what a Variant holds, and what makes its results worth comparing with those of the game. |
+| Owns | How the game is played with other values than its own, or with a Cheat, while it stays as it is, what a Variant holds, and what makes its results worth comparing with those of the game. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
 
-Whether another value would make the game better shows only once the game is played with it. But most values that are tried are given up again, so the game itself must not change for a trial. That is what a Variant is for: it is the game as it is, but for the few values that the Variant names.
+Whether another value would make the game better shows only once the game is played with it. But most values that are tried are given up again, so the game itself must not change for a trial. That is what a Variant is for: it is the game as it is, but for the few things that the Variant names.
 
-A Variant has a name, the reason why it is tried, and the changed values. That is little enough to be read at a glance, and it is the same for everybody. So what the Game designer tries on a screen is exactly what a command measures, and a result still says what it was played with after the game has moved on.
+A Variant has a name, the reason why it is tried, and what is different in it. That is little enough to be read at a glance, and it is the same for everybody. So what the Game designer tries on a screen is exactly what a command measures, and a result still says what it was played with after the game has moved on.
+
+Most Variants change values, to find a better one. A few hold a Cheat instead, to find out what the game allows at the most.
 
 [Configuration](configuration.md) is what a player chooses for their own Campaign. A Variant changes what no player can choose, and a player never meets one.
 
@@ -20,19 +22,27 @@ A Variant has a name, the reason why it is tried, and the changed values. That i
 
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
-| Variant | The game with some of its values changed, so that it can be played with them while the game itself stays as it is. It has a name, the reason why it is tried, and the changed values. | Lab variant; Balance variant |
+| Variant | The game with some of its values changed, or with a Cheat, so that it can be played in this way while the game itself stays as it is. It has a name, the reason why it is tried, the changed values, and its Cheats. | Lab variant; Balance variant |
+| Cheat | What a Variant settles beforehand where a rule of the game leaves it open, e.g. that every shot of the Agents hits. Unlike a [Player cheat action](engine-contract.md#player-actions-and-turns), which changes one [Campaign](core-concepts.md#campaign-and-session) at one moment, it holds for all that is played with the Variant. |  |
 
 # What a Variant changes
 
 A Variant names only what it changes. Everything else is as in the game, also after the game has changed, so an old Variant is always tried against the game of today.
 
-It changes values and no rules. Whoever wants to try another rule changes the code in a copy of the Implementation and has that copy play. Its results name the [Game build](core-concepts.md#game-build-and-content) that played them, so that they are told apart from those of the game.
+It can change every value of a [GDR](core-concepts.md#game-build-and-content), and the numbers by which the AIs of the game decide. It changes no rule, except by a Cheat. Whoever wants to try another rule changes the code in a copy of the Implementation and has that copy play. Its results name the [Game build](core-concepts.md#game-build-and-content) that played them, so that they are told apart from those of the game.
+
+# Cheats
+
+Some questions no value can answer, e.g. how much money there is at the most, or how much of a fight is decided by aim. The answer needs somebody who never loses, or who never misses, and a Cheat makes such a one. There are two:
+
+- **Always hitting:** every shot of one side goes where it is aimed, e.g. every shot of the Agents. It misses only somebody who is no longer there to be hit, e.g. since they have gone behind a wall.
+- **Dice in place of Combats:** nobody fights, and dice decide each [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), e.g. so that 70% of them are Won. A [Combat](../mechanics/combat.md#combat-rounds-and-results) also decides who dies, who is hurt, and what is used up, so the Cheat settles that too: either nothing happens to the Agents, or they fare as Agents usually do in a fight that ends in this way.
 
 # The same Variant for everybody
 
 The Game designer puts a Variant together on a screen, and whoever works for them, e.g. an LLM, writes one as a file. Both mean the same thing, because the same code plays both. A name or a value that the game does not have is refused. Otherwise somebody would play the game as it is and take it for the Variant that they meant.
 
-Whatever was played with a Variant keeps the whole of it, and not only its name. So a result always says what it was played with, even when somebody changes the Variant later, or gives its name to another one.
+Whatever was played with a Variant keeps the whole of it, and not only its name. So a result always says what it was played with, even when somebody changes the Variant later, or gives its name to another one. This holds for a single fight too: whoever watches it, or has it fought again, sees it by the values with which it was fought, whatever is being tried at that moment.
 
 # Beside the game
 
@@ -48,9 +58,10 @@ A Variant is written as YAML, as every [GDR](core-concepts.md#game-build-and-con
 | --- | --- |
 | `variant` | The name by which everybody speaks of the Variant, in lowercase words and numbers joined by "-". |
 | `why` | What the Variant is to show, in a few words, for whoever finds a result that was played with it. |
-| `values` | The changed values, each group under the name of what it belongs to. The group `basic_autopilot_ai` holds [Tuning parameters](../autopilot-ais/basic-autopilot-ai.md#glossary) of the [Basic Autopilot AI](../autopilot-ais/basic-autopilot-ai.md#glossary) by their names, in lowercase letters and with "\_" in place of each space. |
+| `values` | The changed values, each group under the [name of what it belongs to](#groups-of-values). Not needed where the Variant has a Cheat. |
+| `cheats` | Its [Cheats](#cheats): `always_hit`, the side whose every shot hits, `agents` or `enemies`, and `missions_by_dice`, with the percentage of the Missions that are `won`, and in `losses` how the Agents fare, where anything is to happen to them. |
 
-E.g., with the following Variant the Basic Autopilot AI deploys weaker teams, and sooner:
+E.g., with the following Variant the Basic Autopilot AI deploys weaker teams, and sooner, and a Basic pistol costs more:
 
 ```yaml
 variant: bolder-teams
@@ -58,8 +69,16 @@ why: Whether a lower Combat margin wins more Campaigns
 values:
   basic_autopilot_ai:
     combat_margin: 110
+  weapons.basic_pistol:
+    price: 8
 ```
 
-# TODOs
+## Groups of values
 
-- TODO (later): The values of [GDRs](core-concepts.md#game-build-and-content) in a [Variant file](#variant-file).
+Each value has the name that it has in the game, so that whoever knows the game finds it, and so that a value found right is written into the game as it stands in the file.
+
+| Group | The values in it |
+| --- | --- |
+| The name of a GDR file without `.yaml`, a dot, and the `id` of a GDR in it, e.g. `weapons.basic_pistol` | The properties of that GDR. A file that holds a single GDR needs no `id`, e.g. `tactical_strain_parameters`. Of a property that holds others, e.g. one with a value for each side, only the changed ones are named. A list is given whole. What is to be missing is given as `null`, e.g. a kind of Enemy that a Mission site is to have no more. |
+| `tactical_ai.weigh` and `tactical_ai.forecast` | The numbers by which the [Tactical AI](../mechanics/tactical-ai.md#layers-of-command) weighs what a [Combatant](../mechanics/domain-model.md#combatants) may do, and by which it looks ahead. They are in no GDR, so only the code tells what each means. |
+| `basic_autopilot_ai` | The [Tuning parameters](../autopilot-ais/basic-autopilot-ai.md#glossary) of the [Basic Autopilot AI](../autopilot-ais/basic-autopilot-ai.md#glossary) by their names, in lowercase letters and with "\_" in place of each space. |

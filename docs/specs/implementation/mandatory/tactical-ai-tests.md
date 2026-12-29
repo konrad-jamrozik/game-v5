@@ -68,7 +68,7 @@ The [Implementation repo](implementation-placement.md#glossary) holds one comman
 - **In order:** the Test tiers must be gone through one after another, and the run must stop after the first that is not passed whole. Whoever changes the Tactical AI must play nothing after it, by the run or by hand, until it is passed.
 - **All of it:** a new Tactical AI must pass every Test tier and every Normal map before it is published. Only the Game designer may decide that one is published which does not. Where the present one does not yet pass, a change must not make it fail what it passed before.
 - **Nothing else:** the Tactical AI must not be judged by any other fight, seed, or measure, e.g. by a win rate on a few Combat maps chosen for the purpose.
-- **Parts of it:** while the Tactical AI is being changed, the command plays one test, one seed, or the first Test tiers alone, or with another value than that of the content. That finds a mistake, and it judges nothing. [Working on the Tactical AI](#working-on-the-tactical-ai) tells what else helps between two Test runs.
+- **Parts of it:** while the Tactical AI is being changed, the command plays one test, one seed, or the first Test tiers alone, or with a [Variant](../../design/foundation/variants.md#glossary). That finds a mistake, and it judges nothing. [Working on the Tactical AI](#working-on-the-tactical-ai) tells what else helps between two Test runs.
 - **What it found:** the outcome is told to the Game designer in chat, also where it is not passed, with a link to the [Test suite screen](../../design/ui/screens/test-suite-screen.md#glossary), so that they can see every fight of the run for themselves. It is kept nowhere else, as that of a [Balancing run](balancing.md#results) is.
 
 ## Normal maps
@@ -94,7 +94,7 @@ A Test run judges the Tactical AI, but it does not tell why a test fails, and it
 | `npm run ai:same` | Did this change alter anything? It plays the tests by the code here and by the code in another folder, in both Combat modes, and names every fight that goes otherwise. |
 | `npm run perf:versus` | Is this version fast enough? It plays the large fight of the Tactical combat benchmark by the code here and by the code in another folder, and compares their times. |
 
-`npm run ai:flag` and `npm run ai:look` also take a Tactical combat of the [Autopilot simulator](../../design/ui/screens/autopilot-simulator.md#names-and-addresses) by its name. The comment at the top of each script explains its options. E.g., `npm run ai:compare -- --mode simultaneous --seeds 1-200 --tiers 1-4 plain "weigh.way=0.3"` compares the present Tactical AI with one that has another value.
+`npm run ai:flag` and `npm run ai:look` also take a Tactical combat of the [Autopilot simulator](../../design/ui/screens/autopilot-simulator.md#names-and-addresses) by its name. The comment at the top of each script explains its options. Each of them that plays fights also takes a [Variant](../../design/foundation/variants.md#variant-file). E.g., `npm run ai:compare -- --mode simultaneous --seeds 1-200 --tiers 1-4 --variant shorter-ways` compares the present Tactical AI with one that has the values of the Variant `shorter-ways`.
 
 ## From a failure to its cause
 

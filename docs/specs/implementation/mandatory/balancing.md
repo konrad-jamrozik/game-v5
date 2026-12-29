@@ -22,6 +22,7 @@ So everything that can be balanced is divided into categories, and each category
 | Permission level | How far the Game designer has opened a Balance category to an agent: one of the four [levels](#permission-levels) from 0 to 3. |
 | Balancing run | A run that measures or tunes the balance of the game or how well an [Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access) plays, with or without a [Variant](../../design/foundation/variants.md#glossary), e.g. one that compares how many Campaigns are won with two sets of Tuning parameters, or how often two Weapons win the same Combats. |
 | Balancing request | What an agent [asks the Game designer to approve](#balancing-request) before it makes a Balancing run. |
+| Limit case | The game played as far as it can go in one direction, so that it shows [what is possible at all](#limit-cases), e.g. a Campaign in which every Mission is Won. |
 
 # Balance categories
 
@@ -89,6 +90,27 @@ Two kinds of work play the game without asking what its balance should be.
 
 - **Tests of the code:** an automated test and every other check of whether the code is right, e.g. `npm run check`, judge no balance and must not be used as a Balancing run.
 - **Work on the Tactical AI:** when the Game designer asks for a change to the Tactical AI, e.g. with a Flag, that request approves changing how the Tactical AI decides, and the runs of [Tactical AI Tests](tactical-ai-tests.md#test-run) that this work needs. Every other Balance category stays at level 0, also when a [Tactical AI test](../../design/ui/screens/test-suite-screen.md#glossary) cannot be passed without it.
+
+# Limit cases
+
+Before anybody tunes a value, the Game designer should know what the game allows at all. E.g., where a Campaign cannot be won even by somebody who wins every Mission, no other price of a rifle will help. So every work on the balance begins with the Limit cases:
+
+| Limit case | How it is played | What it tells |
+| --- | --- | --- |
+| The clock of the [Factions](../../design/mechanics/domain-model.md#factions) alone | It is only worked out | The first [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns) in which each kind of [Mission site](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) can appear, which the Player cannot change |
+| The Player wins no [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) | Dice, with 0% of the Missions Won | How soon [Panic](../../design/mechanics/domain-model.md#campaign-standing) ends the Campaign |
+| The Player wins every Mission, and knows it | Dice, with all Missions Won, and a single [Agent](../../design/mechanics/domain-model.md#agency-and-agents) on each | The most money, and the earliest Victory |
+| The Player wins every Mission, but does not know it | Dice, with all Missions Won, and teams of the usual size | What the teams cost when nothing goes wrong |
+| The Player wins 90%, 80%, 70%, 60%, or 50% of the Missions | Dice, with that share of the Missions Won | With how few Missions Won a Victory is still possible |
+| The Agents always hit, or the Enemies always hit | The Tactical combats of some Campaigns of the game as it is, each fought again with that [Cheat](../../design/foundation/variants.md#glossary) | How much of a Mission is decided by aim, and how much by numbers |
+
+They split the balance into two tasks that can be solved one after the other. The first is a Campaign that can still be won with a certain share of the Missions, and the second is Combats of which a good Player wins that share. As long as both are looked at together, a lost Campaign does not tell which of the two is wrong.
+
+- **With and without losses:** each case that [dice decide](../../design/foundation/variants.md#cheats) must be played twice: once with nothing happening to the Agents, as the best case, and once with the losses that are usual in a Won and in a Lost Mission, counted in Tactical combats.
+- **A true limit, or close to one:** only what is worked out is a true limit. A Campaign that an Autopilot AI plays with a Cheat comes close to one, because somebody else could use the same Cheat better. So the results must say which is which.
+- **A check of everything else:** no Campaign without a Cheat may do better than the best Limit case. Where one does, the game or the measurement has a mistake, which must be found before anything else is measured.
+
+`npm run balance:limits` in the [Implementation repo](implementation-placement.md#glossary) plays them all and prints them as one table. It is a Balancing run like any other, and needs an approved Balancing request.
 
 # Results
 

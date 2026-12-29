@@ -42,7 +42,7 @@ The Game designer says how many Campaigns a Launch plays, e.g. 10 to look into e
 
 They also choose which kind of [Combat](../../mechanics/combat.md#combat-rounds-and-results) decides the Missions. With [Tactical combats](../../mechanics/tactical-combat.md#combat-map) a Campaign goes as the game plays it, and takes long. With [Quick combats](../../mechanics/quick-combat.md#glossary) it takes seconds, and what comes of it is an estimate.
 
-The [Campaign seed](../../foundation/determinism-and-randomness.md#glossary) of each Autopilot run is made from the one seed of the Launch. So the same Launch can be made again, e.g. with the other kind of Combat, or with a [Variant](../../foundation/variants.md#glossary) in place of the game as it is.
+The [Campaign seed](../../foundation/determinism-and-randomness.md#glossary) of each Autopilot run is made from the one seed of the Launch. So the same Launch can be made again, e.g. with the other kind of Combat, or with [the Variant that is tried](main-menu.md#the-variant-that-is-tried) in place of the game as it is.
 
 An Autopilot run goes on until its [Campaign ending](../../mechanics/domain-model.md#campaign-standing), because that is what the Game designer mostly wants to know. Where a question is only about the beginning of a Campaign, the whole Launch can end at an earlier [Turn](../../foundation/engine-contract.md#player-actions-and-turns), and then the answer comes much sooner. The Game designer can also stop an Autopilot run at any time, and what was played until then is kept like the others.
 
@@ -101,7 +101,7 @@ An Autopilot run that was stopped is played again up to that Turn and then goes 
 
 # Watching a Combat
 
-The Combats of an Autopilot run are listed in the order in which they were fought. Each can be watched exactly as it went, a Tactical combat as on the [Mission screen](mission-screen.md#glossary) and a Quick combat in the [Quick combat replay](quick-combat-replay.md#glossary). The Game designer can also watch how the same teams fare on another seed, or in the other kind of Combat.
+The Combats of an Autopilot run are listed in the order in which they were fought. Each can be watched exactly as it went, a Tactical combat as on the [Mission screen](mission-screen.md#glossary) and a Quick combat in the [Quick combat replay](quick-combat-replay.md#glossary). The Game designer can also watch how the same teams fare on another seed, or in the other kind of Combat. Where [dice decided the Missions](../../foundation/variants.md#cheats), nobody fought, so there is nothing to watch of the Campaign itself, but the two teams can still be set against each other.
 
 Another Game build may fight the same Combat otherwise, because a rule has changed. The Combat is still shown as it went, and the Autopilot simulator says whether the present Game build would fight it otherwise, and from when on. The Game designer can watch that fight as well. The fights of a [What-if](#what-if) always follow the rules of the present Game build.
 

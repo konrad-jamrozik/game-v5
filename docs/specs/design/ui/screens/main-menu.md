@@ -38,6 +38,15 @@ The Player is not asked for a name: the GUI names each Campaign it creates for t
 
 The simulators are tools of the Game designer, so one button stands for all of them and takes no more room as they grow in number. It opens the Simulators dialog, which offers the [Autopilot simulator](autopilot-simulator.md#glossary), the [Quick combat simulator](quick-combat-simulator.md#glossary), the [Combat simulator](combat-simulator.md#glossary), the [Shooting simulator](shooting-simulator.md#glossary), the [Tactics simulator](tactics-simulator.md#glossary), and the [Test suite screen](test-suite-screen.md#glossary), each only while the Game designer has it shown. It also lists the [Tactical recordings](../tactical-recordings.md#glossary), so that a fight that was tried on one of these screens is found again where they are opened.
 
+## The Variant that is tried
+
+A value that looks right for a single shot may be wrong for a whole fight, and a value that looks right for a fight may be wrong for a whole [Campaign](../../foundation/core-concepts.md#campaign-and-session). So every simulator offers the same list of [Variants](../../foundation/variants.md#glossary), with the game as it is at its head, and what is chosen on one of them holds for all.
+
+- **Changing a value:** where a simulator shows values that can be changed, a changed one becomes part of the [Variant](../../foundation/variants.md#glossary) that is tried, and holds for everything that begins from then on. What is under way goes on as it began.
+- **Keeping it:** the Game designer gives the Variant a name and a reason to keep it. It is then in the list on every later visit, and in the [folder](../tactical-recordings.md#folder), where whoever works for them finds it by its name. A Variant that somebody else wrote into the folder is in the list as well.
+- **Never by accident:** every simulator always shows which Variant is tried, so that nobody takes it for the game as it is. The game itself is never played with one.
+- **A fight keeps its own:** a fight that is opened again, e.g. from a [Tactical recording](../tactical-recordings.md#glossary), is shown with [the Variant that it was fought with](../../foundation/variants.md#the-same-variant-for-everybody), and the screen names it.
+
 # Screenshot
 
 The Main Menu as the game draws it:

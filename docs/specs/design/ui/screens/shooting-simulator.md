@@ -23,7 +23,7 @@ It stands beside the [Combat simulator](combat-simulator.md): that one shows who
 | Shooting simulator | The screen of the GUI on which the Game designer measures the shots of one [Combatant](../../mechanics/domain-model.md#combatants) at another who stays, on ground of a few [Pieces](../../mechanics/tactical-combat.md#pieces), and tunes the values of shooting. |
 | Sights view | The part of the Shooting simulator that draws what the shooter sees from their [Weapon voxel](../../mechanics/tactical-combat.md#bodies) toward the [Aim point](../../mechanics/tactical-combat.md#shots), with the [Firing cone](../../mechanics/tactical-combat.md#shots) over it. |
 | Second Agent | The Combatant of the side of the shooter whom the Shooting simulator places, where the Game designer asks for it, to stand in the way of a shot. |
-| Shooting values | The [Weapon handlings](../../mechanics/tactical-combat.md#weaponhandling) and the [TacticalCombatParameters](../../mechanics/tactical-combat.md#tacticalcombatparameters) by which the Shooting simulator measures: those of the [Game build](../../foundation/core-concepts.md#game-build-and-content), with the Game designer's edits in place of the values they change. |
+| Shooting values | The [Weapon handlings](../../mechanics/tactical-combat.md#weaponhandling) and the [TacticalCombatParameters](../../mechanics/tactical-combat.md#tacticalcombatparameters) by which the Shooting simulator measures: those of the game, or of [the Variant that is tried](main-menu.md#the-variant-that-is-tried). |
 | Hit count | How many of the shots of one [Volley](../../mechanics/tactical-combat.md#shots) hit the Combatant shot at. |
 | Volley playback | The playing of one Volley of the [Shot type](../../mechanics/tactical-combat.md#shots) on the Shooting simulator's views, from a lowered weapon, as its [Firing cone](../../mechanics/tactical-combat.md#shots) narrows and its [Fires](../../mechanics/tactical-combat.md#shots) follow, without any time of the [Tactical combat](../../mechanics/tactical-combat.md#combat-map) passing. |
 
@@ -76,9 +76,9 @@ Where a Volley makes more than one shot, its Hit chances do not say how many of 
 
 # Values
 
-The Shooting values are tuned where their effect is seen: a value changed stands at once in every Firing cone, Hit chance, chart, and Fire of the screen. The Shooting values can be copied as the text of their [GDR](../../foundation/core-concepts.md#game-build-and-content) files, so that a value found right becomes content.
+The Shooting values are tuned where their effect is seen: a value changed stands at once in every Firing cone, Hit chance, chart, and Fire of the screen. What is changed belongs to [the Variant that is tried](main-menu.md#the-variant-that-is-tried), so a value that is right for one shot can be tried in whole fights at once.
 
-The screen opens as it was left, with the edits, in every later [Session](../../foundation/core-concepts.md#campaign-and-session), by a [Global configuration](../../foundation/engine-contract.md#persisted-data) setting.
+The screen opens as it was left in every later [Session](../../foundation/core-concepts.md#campaign-and-session), by a [Global configuration](../../foundation/engine-contract.md#persisted-data) setting.
 
 # Fire mode
 

@@ -65,7 +65,7 @@ These informative views are derived from the registered Markdown specifications.
 | PAPI | [Player API](../specs/design/foundation/player-api.md) | Where the boundary lies between what the player may know of a Campaign and what stays hidden, and what whoever plays can rely on when acting. |
 | SAVES | [Saves](../specs/design/foundation/saves.md) | What a Campaign save is, which Campaign saves the player makes and which the engine writes itself and why, how long each is kept, and which Game builds can load one. |
 | TIMELINE | [Timeline](../specs/design/foundation/timeline.md) | What the Timeline is made of, how undo and redo go back and forward within a Turn and across Turns, and what returning to a World state guarantees. |
-| VARIANT | [Variants](../specs/design/foundation/variants.md) | How the game is played with other values than its own while it stays as it is, what a Variant holds, and what makes its results worth comparing with those of the game. |
+| VARIANT | [Variants](../specs/design/foundation/variants.md) | How the game is played with other values than its own, or with a Cheat, while it stays as it is, what a Variant holds, and what makes its results worth comparing with those of the game. |
 | WHIST | [History and Turn Report](../specs/design/foundation/world-history.md) | What a Campaign remembers about its past, in which form and for how long, and what the player can look up of the present and the past. |
 
 ## Mechanics
