@@ -42,7 +42,7 @@ The Escape key never closes the screen, since it empties the Selection and may b
 
 The ground is what is judged, so the Map view has the screen, and everything else takes as little of it as it can. The Combat panel can be made narrow or hidden, and what runs a fight and switches the marks of the Map view stands apart from it, so that a fight is run and read with the Combat panel hidden. A legend names what is marked on the Combat map beside its colour, and no Piece, since what a Piece is shows on the Map view.
 
-The Game designer also tries the screen at the size of the [Reference window](../visual-design.md#glossary) without leaving it, by the [Screen limit](../visual-design.md#glossary).
+Like every [tool of the Game designer](../visual-design.md#tools-of-the-game-designer), the screen is designed for a wide monitor. Only the Mission screen has to fit the [Reference window](../visual-design.md#glossary). How the parts that both share look at that size is seen here too, by the [Screen limit](../visual-design.md#glossary).
 
 ## Help dialog
 
@@ -323,6 +323,7 @@ The Player fights a [Mission](../../mechanics/missions.md#playing-a-mission) wit
 - **No second try:** the fight is not begun again on this screen, and no other seed is offered. Whether a Mission can be [redone](../../mechanics/missions.md#redoing-a-mission) is decided outside of it.
 - **One side to lead:** the Player leads the Agents alone. Orders by pointer are on from the start, because the Player came to give them.
 - **Fewer controls:** what serves the building of Tactical combat is left out, e.g. the outlines of the Voxels and the steps of several Ticks. The marks that tell what the Tactical AI has in mind are there and off at first, because they help only somebody who wants to know more. How the Player looks at a fight is kept apart from how the Game designer does, in a Global configuration setting of its own.
+- **Less room:** the Mission screen has to fit the [Reference window](../visual-design.md#glossary), and the Combat simulator V2 does not. So it [may be simpler](../visual-design.md#fights-in-the-game), with fewer buttons and less information.
 
 ## What the Player knows
 

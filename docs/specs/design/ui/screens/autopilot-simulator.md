@@ -33,7 +33,7 @@ The Autopilot simulator is a tool of the Game designer, as the [Combat simulator
 
 # Layout
 
-The Game designer compares up to 50 Autopilot runs with each other and looks into one of them at the same time. The [Reference window](../visual-design.md#glossary) has no room for that. So the Autopilot simulator is made for a wide window and uses the whole of it, and in a smaller one it scrolls.
+The Game designer compares up to 50 Autopilot runs with each other and looks into one of them at the same time. That takes the whole of the wide monitor for which every [tool of the Game designer](../visual-design.md#tools-of-the-game-designer) is designed.
 
 # Launch
 

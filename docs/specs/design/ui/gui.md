@@ -43,7 +43,7 @@ Each screen of the GUI has a specification of its own. Two are for playing the g
 - [Main Menu](screens/main-menu.md): the screen the GUI opens at, where no [Campaign](../foundation/core-concepts.md#campaign-and-session) is current yet.
 - [Campaign Screen](screens/campaign-screen.md): the screen for playing the current Campaign. Its [Situation Panel](screens/situation-panel.md) and its [Turn Summary](screens/turn-summary.md) say what calls for the Player, and each Detail view, e.g. the [Missions View](screens/missions-view.md), is for one part of the Campaign.
 
-The others are tools of the Game designer, hidden until the Game designer asks for them:
+The others are tools of the Game designer, hidden until the Game designer asks for them and [designed for a wide monitor](visual-design.md#tools-of-the-game-designer) rather than for the laptop of a Player:
 
 - [Autopilot Simulator](screens/autopilot-simulator.md): an [Autopilot AI](../foundation/engine-contract.md#principals-and-access) plays whole Campaigns, many at once, and each [Combat](../mechanics/combat.md#combat-rounds-and-results) of them is watched and fought again.
 - [Quick Combat Simulator](screens/quick-combat-simulator.md): two teams of the Game designer's choosing fight [Quick combats](../mechanics/quick-combat.md#glossary).
