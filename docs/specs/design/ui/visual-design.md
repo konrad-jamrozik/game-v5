@@ -44,7 +44,11 @@ The game is played in a browser window on a laptop, so every screen for playing 
 
 ## Tools of the Game designer
 
-The screens that are [tools of the Game designer](gui.md#screens), e.g. the [Autopilot simulator](screens/autopilot-simulator.md#layout), are used by the Game designer alone, at a wide monitor. So each of them is designed for a browser window that fills this monitor, about 2750 px wide and 1000 px tall, and uses the whole of it. Its Screenshot is captured in such a window. It need not fit the Reference window: in a smaller window, or while the Screen limit is on, it may scroll, also sideways.
+The screens that are [tools of the Game designer](gui.md#screens), e.g. the [Autopilot simulator](screens/autopilot-simulator.md#layout), are used by the Game designer alone, at a wide monitor. So each of them is designed for the window that the Game designer has there, 2452 px wide and 929 px tall, and uses the whole of it. It must fit this window as the other screens must fit the Reference window, and its Screenshot is captured in it.
+
+This is the size of the viewport as the browser of the Game designer reports it, on a screen of 2752 × 1152 px, of which 1104 px in height are free for windows, at a device pixel ratio of 1.375.
+
+A tool of the Game designer need not fit the Reference window. In a window smaller than its own, or while the Screen limit is on, it may scroll, also sideways.
 
 ## Fights in the game
 
