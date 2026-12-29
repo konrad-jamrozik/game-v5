@@ -29,7 +29,7 @@ The Values screen is a tool of the Game designer, so [the gate of the simulators
 
 # Layout
 
-What the Game designer weighs against each other stands on one tab: what a fight depends on, the formula of the [Combat rating](../../mechanics/combat.md#condition-and-strength-in-a-fight), the Agents, the money, the [Leads](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), and the Factions. A further tab has every number of the game under the name that it has in a [Variant](../../foundation/variants.md#groups-of-values), so that also what no other tab shows can be found and changed.
+What the Game designer weighs against each other stands on one tab: what a Combat depends on, the formula of the [Combat rating](../../mechanics/combat.md#condition-and-strength-in-a-fight), the Agents, the money, the [Leads](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), and the Factions. A further tab has every number of the rules and of the [Basic Autopilot AI](../../autopilot-ais/basic-autopilot-ai.md#glossary) under the name that it has in a [Variant](../../foundation/variants.md#groups-of-values), so that also what no other tab shows can be found and changed.
 
 A change is easily forgotten once another tab is open. So the changed values stand beside every tab, each with the value of the game, and each can be taken back there.
 
@@ -46,9 +46,9 @@ What follows is worked out by the rules of the game, and never by rules of the s
 
 # The Test team
 
-Whether an [Enemy](../../mechanics/domain-model.md#combatants) is too strong, or a Weapon too weak, shows only in a fight, and a change that helps at one Mission site may spoil another. So the Test team fights at every kind of Mission site, and the screen shows how often it wins and how many of its Agents die. The Game designer sets who is in it and what they carry.
+Whether an [Enemy](../../mechanics/domain-model.md#combatants) is too strong, or a Weapon too weak, shows only in a Combat, and a change that helps at one Mission site may spoil another. So the Test team fights at every kind of Mission site, and the screen shows how often it wins and how many of its Agents die. The Game designer sets who is in it and what they carry.
 
-- **[Quick combats](../../mechanics/quick-combat.md#glossary), at once:** as soon as a value changes on which a fight depends, the Test team fights many [Quick combats](../../mechanics/quick-combat.md#glossary) at each Mission site that the change concerns. All of them together take a second or two, so the Game designer goes on changing values and sees each time what comes of it.
+- **[Quick combats](../../mechanics/quick-combat.md#glossary), at once:** as soon as a value changes on which a Combat depends, the Test team fights many [Quick combats](../../mechanics/quick-combat.md#glossary) at each Mission site that the change concerns. All of them together take a second or two, so the Game designer goes on changing values and sees each time what comes of it.
 - **[Tactical combats](../../mechanics/tactical-combat.md#combat-map), on request:** the Missions of a Campaign are [Tactical combats](../../mechanics/tactical-combat.md#combat-map), and a Quick combat only estimates how one ends. So the Game designer can have the Test team fight Tactical combats as well. These take minutes. So they are fought in the background, those that are over soonest first, and what is known so far already shows.
 - **The team that is needed:** the screen also looks for the smallest number of such Agents who win as often as the Game designer asks. It tells how many Agents a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) calls for, how their Combat rating compares with that of the Enemies, and what it costs to bring them there.
 
