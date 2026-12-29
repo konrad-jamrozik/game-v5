@@ -65,7 +65,7 @@ A Cut-out begins a Tactical combat of its own. What the fight had done to anybod
 
 # Folder
 
-Whoever works for the Game designer, e.g. an LLM, cannot look into their browser, and the Game designer cannot see what a command has played. So whatever is played for the Game designer is kept in one folder on their computer, e.g. the Tactical recordings and the [Autopilot runs](screens/autopilot-simulator.md#glossary), and with it the [Variants](../foundation/variants.md#glossary) that it is played with. The game writes there, and so do the commands. From then on a name is all that one has to tell the other, or that there is a new Flag.
+Whoever works for the Game designer, e.g. an LLM, cannot look into their browser, and the Game designer cannot see what a command has played. So whatever is played for the Game designer is kept in one folder on their computer, e.g. the Tactical recordings, the [Autopilot runs](screens/autopilot-simulator.md#glossary), and the [Test runs](screens/test-suite-screen.md#kept-test-runs), and with it the [Variants](../foundation/variants.md#glossary) that it is played with. The game writes there, and so do the commands. From then on a name is all that one has to tell the other, or that there is a new Flag.
 
 The game finds the folder by itself where it is started on the computer that holds the folder. No browser lets a published page do so, and there the Game designer chooses the folder once, and is reminded until they have. Where the browser wants to be asked again before the game writes there, nothing is lost: everything stays in the browser until the Game designer allows it. A browser may also clear what it holds when the disk is full, so the game asks it not to.
 

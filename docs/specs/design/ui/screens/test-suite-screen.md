@@ -29,7 +29,7 @@ It is the [Combat simulator](combat-simulator.md) itself, as the [Tactics simula
 
 # Opening the Test suite screen
 
-The Test suite screen is a tool of the Game designer, so [the gate of the simulators](main-menu.md#simulators) hides it, and a test reaches it without the gate. The address of the screen can also name one fight and a moment of it, so that whoever tells the Game designer of a fight gives them a link to it. The link always opens the fight of the game as it is, also while a [Variant is tried](main-menu.md#the-variant-that-is-tried).
+The Test suite screen is a tool of the Game designer, so [the gate of the simulators](main-menu.md#simulators) hides it, and a test reaches it without the gate. The address of the screen can also name one fight and a moment of it, or a [Test run that is kept](#kept-test-runs), so that whoever tells the Game designer of either gives them a link to it. A link that names only a fight always opens the fight of the game as it is, also while a [Variant is tried](main-menu.md#the-variant-that-is-tried).
 
 # The same fight
 
@@ -46,6 +46,16 @@ The machine makes no difference either. What [Determinism](../../foundation/dete
 All Tactical AI tests and Normal maps are seen at once, by Test tier, each with all of its fights. So the Game designer sees where the Tactical AI is good and which fights to look at: a fight that broke a Test expectation stands out from the others, and so does one with Nonsense in it. What a test asks for is shown together with how its fights did in it.
 
 A Test run can be made on the screen as well, in either Combat mode, and it stops where any Test run stops. The Game designer may still watch every fight, e.g. one on a Normal map while a Test tier is not passed yet.
+
+## Kept Test runs
+
+Whoever makes a Test run is often not the one who has to look at it. So every whole Test run is kept in the [folder](../tactical-recordings.md#folder) under a name, also one that is not passed. On the screen the Game designer chooses one of them, and is then told how the tests did in that run, and not how they do now. The screen begins with a fight that went wrong, where there is one.
+
+The game goes on changing after a Test run, so the screen must keep apart what was so then and what is so now:
+
+- **The values:** the fights are fought with the [Variant](../../foundation/variants.md#glossary) that the Test run was made with.
+- **A test that has changed:** it is named, and nothing is said of how it did, because it asks for something else by now.
+- **A fight that ends otherwise:** what is watched is fought by the present Game build. Where that ends otherwise than in the Test run, the screen says how it ended then.
 
 # The fight that is watched
 

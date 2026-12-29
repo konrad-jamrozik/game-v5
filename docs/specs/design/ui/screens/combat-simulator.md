@@ -116,6 +116,12 @@ How the two sides measure up should be seen while they are set up, and before an
 
 One seed gives one fight: it decides where the Combatants start and how the fight goes. The seed moves on after each Tactical combat, so that the next one starts from other Tiles and goes otherwise. The Game designer may also have a Tactical combat in [Plain view](../../mechanics/tactical-detection.md#glossary), and chooses its [Combat mode](../../mechanics/tactical-combat.md#play), so that the same sides are tried on the same ground both ways.
 
+### Many Tactical combats
+
+Luck decides much in a single fight, and the odds only estimate how a Tactical combat ends. So the Game designer can also have the two sides fight many Tactical combats, each with a seed of its own, and is told how many of them the Agents win. They are fought in the background, with the [Tactical AI](../../mechanics/tactical-ai.md#layers-of-command) on both sides, so that nobody has to watch them.
+
+Each of them can still be watched. With its seed, the Tactical combat that is set up here is the very same fight. Once the teams, the Combat map, or anything else on which a fight depends is changed, none of them counts any longer.
+
 ## Placement
 
 Placement is done by hand on the Map view, where the [Starting areas](../../mechanics/tactical-combat.md#combat-map) are seen, and opens with each Combatant on the Tile that the seed drew for them.

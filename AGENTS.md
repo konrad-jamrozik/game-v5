@@ -41,9 +41,10 @@ The Game designer names what they saw in the game, and so does an agent in chat.
 | `k3f9`, `k3f9-7`, `k3f9-7/12` | A Launch, its seventh Autopilot run, and the twelfth Combat of that run | `npm run autopilot:read -- <name>` |
 | `p2w8`, `p2w8/T7` | A What-if, once the Game designer has persisted it to disk, and its seventh Tactical combat | `npm run autopilot:read -- <name>` |
 | `m-k3f9` | A Match-up run | `npm run rating:compare -- <name>` |
+| `t-k3f9` | A Test run of the Tactical AI | `npm run ai:test -- <name>` |
 | `bolder-teams` | A Variant, i.e. the file `variants/bolder-teams.yaml` in the folder of all that is played | `--variant <name>` of any command that plays, or of `rating:compare` |
 
-An [address of the Autopilot simulator](docs/specs/design/ui/screens/autopilot-simulator.md#names-and-addresses) is read like the name that it holds. `npm run ai:flag` lists the Flags and tells of one of them, and `npm run ai:flag -- <name or link>` tells more of a single Tactical combat or Tactical recording.
+An [address of the Autopilot simulator](docs/specs/design/ui/screens/autopilot-simulator.md#names-and-addresses) is read like the name that it holds. `npm run ai:flag` lists the Flags and tells of one of them, and `npm run ai:flag -- <name or link>` tells more of a single Tactical combat or Tactical recording. `npm run ai:look -- "<link>"` tells every decision in a fight whose link was copied on the Test suite screen.
 
 What was seen of a Combat stays as it was, but whatever is fought again follows the rules of today. To have a Combat fought by the rules of the Game build that played it, check out the Implementation commit at the end of the name of that Game build in a temporary `git worktree`, and run `npm run autopilot:read -- <name> --log` there.
 
