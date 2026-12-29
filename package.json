@@ -21,7 +21,6 @@
     "docs:link-terms": "node scripts/link-terms.ts",
     "docs:plain": "node scripts/plain-docs.ts",
     "specs:budget": "node scripts/word-budgets.ts",
-    "balance:bench": "node --watch tools/gdr-balance-bench/server.ts",
     "maps:make": "node tools/combat-maps/make.ts",
     "globe": "node lib/globe/scripts/serve.ts",
     "lint": "npm run lint:specs && npm run lint:code",

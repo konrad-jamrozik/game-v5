@@ -6,12 +6,6 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["lib/globe/scripts/serve.ts"],
       "port": 4720
-    },
-    {
-      "name": "gdr-balance-bench",
-      "runtimeExecutable": "node",
-      "runtimeArgs": ["tools/gdr-balance-bench/server.ts"],
-      "port": 4717
     }
   ]
 }
