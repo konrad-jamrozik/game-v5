@@ -548,7 +548,7 @@ Which Explosives a Game build has, and how far each reaches, is content, so that
 | `burn_radius` | Optional: the distance, in Tiles, within which its Blast leaves flames. |
 | `burn_time` | Present exactly when `burn_radius` is: how long those Tiles burn in a Simultaneous Tactical combat. |
 | `blast` | How its flight and its Blast look and sound to whoever watches the Tactical combat, and nothing else: `frag`, `incendiary`, `rocket`, `charge`, or `flash`. |
-| `rating_factor` | The [rating factor](combat.md#condition-and-strength-in-a-fight) of one such Explosive, measured like that of a [Weapon](combat.md#weapon). |
+| `combat_rating` | The [Combat rating](combat.md#condition-and-strength-in-a-fight) of one such Explosive, measured like that of a [Weapon](combat.md#weapon). |
 
 # TacticalCombatParameters
 

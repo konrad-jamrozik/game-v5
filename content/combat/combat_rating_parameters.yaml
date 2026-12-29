@@ -1,9 +1,9 @@
 id: combat_rating_parameters
 type: CombatRatingParameters
-base_rating: 100 # the Combat rating of a rested person of the base level and the base health, with a Weapon whose rating_factor is 1 and without Explosives
+base_rating: 100 # that of the Standard Agent, against which the combat_rating of each Weapon and each Explosive is measured
 base_level: 5
 base_health: 50 # points of Health and of armor, taken together
-level_growth: # what each further level of an Attribute multiplies a Combat rating by
+level_growth: # how many times as high the first level above base_level makes a Combat rating
   toughness: 1.01
   strength: 1.01
   speed: 1.01
@@ -16,5 +16,7 @@ level_growth: # what each further level of an Attribute multiplies a Combat rati
   composure: 1.07
   willpower: 1.01
   reflexes: 1.04
+level_form: multiply # or add: how several levels count together
+item_form: multiply # or add: how the Weapon and the Explosives of somebody count
 exhaustion_free_points: 70 # the exhaustion above which a Combat rating starts to fall
 exhaustion_span: 30 # and over how many points beyond that it falls to 0

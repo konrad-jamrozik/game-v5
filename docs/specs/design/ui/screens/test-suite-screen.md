@@ -29,7 +29,7 @@ It is the [Combat simulator](combat-simulator.md) itself, as the [Tactics simula
 
 # Opening the Test suite screen
 
-The Test suite screen is a tool of the Game designer, as the [Combat simulator](combat-simulator.md#glossary) is, so [the same gate](combat-simulator.md#opening-the-combat-simulator) hides both, and a test reaches it without the gate in the same way. The address of the screen can also name one fight and a moment of it, so that whoever tells the Game designer of a fight gives them a link to it. The link always opens the fight of the game as it is, also while a [Variant is tried](main-menu.md#the-variant-that-is-tried).
+The Test suite screen is a tool of the Game designer, so [the gate of the simulators](main-menu.md#simulators) hides it, and a test reaches it without the gate. The address of the screen can also name one fight and a moment of it, so that whoever tells the Game designer of a fight gives them a link to it. The link always opens the fight of the game as it is, also while a [Variant is tried](main-menu.md#the-variant-that-is-tried).
 
 # The same fight
 

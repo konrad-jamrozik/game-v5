@@ -25,7 +25,7 @@ It is the [Combat simulator](combat-simulator.md) itself, with a Drill in place 
 
 # Opening the Tactics simulator
 
-The Tactics simulator is a tool of the Game designer, as the Combat simulator is, so [the same gate](combat-simulator.md#opening-the-combat-simulator) hides both, and a test reaches it without the gate in the same way.
+The Tactics simulator is a tool of the Game designer, so [the gate of the simulators](main-menu.md#simulators) hides it, and a test reaches it without the gate.
 
 # Layout
 

@@ -47,11 +47,11 @@ Each screen of the GUI has a specification of its own. Three are for playing the
 The others are tools of the Game designer, hidden until the Game designer asks for them and [designed for a wide monitor](visual-design.md#tools-of-the-game-designer) rather than for the laptop of a Player:
 
 - [Autopilot Simulator](screens/autopilot-simulator.md): an [Autopilot AI](../foundation/engine-contract.md#principals-and-access) plays whole Campaigns, which are summed up together, and each [Combat](../mechanics/combat.md#combat-rounds-and-results) of them is watched and fought again.
-- [Quick Combat Simulator](screens/quick-combat-simulator.md): two teams of the Game designer's choosing fight [Quick combats](../mechanics/quick-combat.md#glossary).
-- [Combat Simulator](screens/combat-simulator.md): a [Tactical combat](../mechanics/tactical-combat.md#combat-map) is fought on a [Combat map](../mechanics/tactical-combat.md#combat-map) in three dimensions.
+- [Combat Simulator](screens/combat-simulator.md): two teams of the Game designer's choosing fight a [Tactical combat](../mechanics/tactical-combat.md#combat-map) on a [Combat map](../mechanics/tactical-combat.md#combat-map) in three dimensions, or [Quick combats](../mechanics/quick-combat.md#glossary) in its part for them, the [Quick Combat Simulator](screens/quick-combat-simulator.md).
 - [Shooting Simulator](screens/shooting-simulator.md): the shots of one shooter at one target are measured and tuned.
 - [Tactics Simulator](screens/tactics-simulator.md): the Game designer watches how the Tactical AI of each side fights in a small situation, and reads why.
 - [Test Suite Screen](screens/test-suite-screen.md): every fight by which the Tactical AI is judged is listed and watched again.
+- [Values Screen](screens/values-screen.md): the values of the game are reviewed and changed, beside what follows from them.
 
 # Settings panel
 

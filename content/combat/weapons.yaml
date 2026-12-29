@@ -2,14 +2,14 @@ id: knife
 type: Weapon
 name: Knife
 base_weapon_damage: 5 # its Blows do the blow_damage of its Weapon handling. The Fallback Weapon: every Agent always has one, and it is never an Item
-rating_factor: 0.2 # what it multiplies the Combat rating of whoever has it by; measured, like every rating_factor, by `npm run rating:fit` of the Implementation
+combat_rating: 20 # that of the Standard Agent when they have it; measured, like every combat_rating, by `npm run rating:fit` of the Implementation
 shot: blade # how an attack with it looks and sounds in the Quick combat replay
 ---
 id: basic_pistol
 type: Weapon
 name: Basic pistol
 base_weapon_damage: 8
-rating_factor: 0.85
+combat_rating: 85
 shot: light_pistol
 price: 6
 ammo_type: pistol_ammo
@@ -18,7 +18,7 @@ id: combat_pistol
 type: Weapon
 name: Combat pistol
 base_weapon_damage: 10 # the weapon that the Agents of a new Campaign start with
-rating_factor: 1.05
+combat_rating: 105
 shot: heavy_pistol
 price: 10
 ammo_type: pistol_ammo
@@ -27,7 +27,7 @@ id: rifle
 type: Weapon
 name: Rifle
 base_weapon_damage: 14
-rating_factor: 1
+combat_rating: 100
 shot: rifle
 price: 30
 ammo_type: rifle_ammo
@@ -37,7 +37,7 @@ id: augmented_rifle
 type: Weapon
 name: Augmented rifle
 base_weapon_damage: 16
-rating_factor: 1.1
+combat_rating: 110
 shot: sighted_rifle
 price: 80
 ammo_type: rifle_ammo
@@ -47,7 +47,7 @@ id: machine_gun
 type: Weapon
 name: Machine gun
 base_weapon_damage: 20
-rating_factor: 1.1
+combat_rating: 110
 shot: machine_gun
 price: 140
 ammo_type: machine_gun_ammo
@@ -57,7 +57,7 @@ id: submachine_gun
 type: Weapon
 name: Submachine gun
 base_weapon_damage: 9
-rating_factor: 1.25
+combat_rating: 125
 shot: submachine_gun
 price: 20
 ammo_type: pistol_ammo
@@ -67,7 +67,7 @@ id: shotgun
 type: Weapon
 name: Shotgun
 base_weapon_damage: 18 # of all the shots of one Fire together
-rating_factor: 1.15
+combat_rating: 115
 shot: shotgun
 price: 25
 ammo_type: shotgun_shells
@@ -77,7 +77,7 @@ id: sniper_rifle
 type: Weapon
 name: Sniper rifle
 base_weapon_damage: 26
-rating_factor: 0.8
+combat_rating: 80
 shot: sighted_rifle
 price: 120
 ammo_type: rifle_ammo
@@ -87,7 +87,7 @@ id: laser_pistol
 type: Weapon
 name: Laser pistol
 base_weapon_damage: 22
-rating_factor: 1.45
+combat_rating: 145
 shot: laser_pistol
 price: 300
 ammo_type: laser_pistol_battery
@@ -97,7 +97,7 @@ id: laser_rifle
 type: Weapon
 name: Laser rifle
 base_weapon_damage: 28
-rating_factor: 1.35
+combat_rating: 135
 shot: laser_rifle
 price: 800
 ammo_type: laser_rifle_battery
@@ -108,7 +108,7 @@ id: augmented_laser_rifle
 type: Weapon
 name: Augmented laser rifle
 base_weapon_damage: 32
-rating_factor: 1.25
+combat_rating: 125
 shot: focused_laser_rifle
 price: 1000
 ammo_type: laser_rifle_battery

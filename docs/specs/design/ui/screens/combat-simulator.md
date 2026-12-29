@@ -14,7 +14,7 @@ A [Tactical combat](../../mechanics/tactical-combat.md#combat-map) is decided by
 
 What must be read off the screen is where a Combatant can pass, see, and take cover. So its Map view draws each Piece as what it is, e.g. a wall of brick, and cuts down the walls that would hide a floor. A Tactical combat is set up, fought while the Game designer looks on and steers, and played back on that same view, which also shows what a Combatant sees and why they go where they go.
 
-It is an unfinished tool of the Game designer, hidden until it is asked for. The Player plays or watches a Mission on the [Mission Screen](mission-screen.md), made of the same parts. [Quick combats](../../mechanics/quick-combat.md#glossary) are tried on the [Quick Combat Simulator](quick-combat-simulator.md). [Combat Map Editor](combat-map-editor.md) and [Piece Catalogue](piece-catalogue.md) work on its Map view, so that both show the ground as it looks in a fight.
+It is an unfinished tool of the Game designer, hidden until it is asked for. The Player plays or watches a Mission on the [Mission Screen](mission-screen.md), made of the same parts. A part of it, the [Quick Combat Simulator](quick-combat-simulator.md), is for [Quick combats](../../mechanics/quick-combat.md#glossary). [Combat Map Editor](combat-map-editor.md) and [Piece Catalogue](piece-catalogue.md) work on its Map view, so that both show the ground as it looks in a fight.
 
 # Glossary
 
@@ -33,9 +33,15 @@ It is an unfinished tool of the Game designer, hidden until it is asked for. The
 
 # Opening the Combat simulator
 
-Only the Game designer who has asked for the Combat simulator sees a way to it. The [Simulators dialog](main-menu.md#simulators) offers it while two things are on: a [Global configuration](../../foundation/engine-contract.md#persisted-data) setting of its own, which is off by default and stands among the [developer tools](../gui.md#developer-tools), and [Dev mode](../../foundation/engine-contract.md#principals-and-access). A test must reach the screen with neither, so the address at which the game is opened can name it.
+The Combat simulator is a tool of the Game designer, so [the gate of the simulators](main-menu.md#simulators) hides it, and a test reaches it without the gate.
 
 The Escape key never closes the screen, since it empties the Selection and may be pressed once too often.
+
+# Both kinds of Combat
+
+A team should be tried in both kinds of [Combat](../../mechanics/combat.md#combat-rounds-and-results) without being set up twice. So the Combat simulator has both, and the Game designer switches from one to the other at any time before a fight. Both take the same teams, the same [Combat map](../../mechanics/tactical-combat.md#combat-map), and the same seed.
+
+What each kind shows is a different matter. In a [Quick combat](../../mechanics/quick-combat.md#glossary) nobody stands anywhere, so its part has no Map view and tells of many fights at once instead, as [Quick Combat Simulator](quick-combat-simulator.md) says. All that follows here is about [Tactical combat](../../mechanics/tactical-combat.md#combat-map).
 
 # Layout
 
@@ -53,7 +59,7 @@ A Tactical combat that runs is paused while the Help dialog is open, since nobod
 
 ## View options
 
-How the Game designer looks at a fight seldom changes, so the screen opens as it was last left, in every later [Session](../../foundation/core-concepts.md#campaign-and-session). One Global configuration setting holds what every control of the screen that says how a fight is set up or looked at was last set to, and no such control is left out of it. What the [Game build](../../foundation/core-concepts.md#game-build-and-content) no longer has is dropped from it, e.g. a [Combatant archetype](../../mechanics/attributes.md#glossary) that was taken out of the content.
+How the Game designer looks at a fight seldom changes, so the screen opens as it was last left, in every later [Session](../../foundation/core-concepts.md#campaign-and-session). One [Global configuration](../../foundation/engine-contract.md#persisted-data) setting holds what every control of the screen that says how a fight is set up or looked at was last set to, and no such control is left out of it. What the [Game build](../../foundation/core-concepts.md#game-build-and-content) no longer has is dropped from it, e.g. a [Combatant archetype](../../mechanics/attributes.md#glossary) that was taken out of the content.
 
 # Map selection
 

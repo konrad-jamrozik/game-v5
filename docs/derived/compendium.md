@@ -172,11 +172,11 @@ A Combat rating tells how much somebody counts for in a fight, so that you can w
 
 | Formulas |  |
 | --- | --- |
-| Combat rating of a [Combatant](#combatant) | = 100 × A × H × W × E × T, rounded to the nearest whole number |
+| Combat rating of a [Combatant](#combatant) | = W × A × E × H × T, rounded to the nearest whole number |
+| W, for their weapon | = the Combat rating of the weapon, which its article states, e.g. 20 for a Knife, 105 for a Combat pistol, and 100 for a Rifle |
 | A, for their [Attributes](#attributes) | = 1.01^([Toughness](#toughness) − 5) × 1.01^([Strength](#strength) − 5) × 1.01^([Speed](#speed) − 5) × 1.01^([Endurance](#endurance) − 5) × 1.11^([Shooting accuracy](#shooting-accuracy) − 5) × 1.01^([Throwing accuracy](#throwing-accuracy) − 5) × 1.01^([Melee skill](#melee-skill) − 5) × 1.02^([Stealth](#stealth) − 5) × 1.03^([Perception](#perception) − 5) × 1.07^([Composure](#composure) − 5) × 1.01^([Willpower](#willpower) − 5) × 1.04^([Reflexes](#reflexes) − 5) |
+| E, for their [Explosives](#equipment-and-storage) | = the Combat rating of each Explosive they carry ÷ 100, all multiplied with each other, e.g. 130 ÷ 100 × 130 ÷ 100 for two of the kind Frag grenade; 1 for whoever carries none |
 | H, for their [Health](#health) and [armor](#damage) | = √((Health left + armor left) ÷ 50) |
-| W, for their weapon | = the Rating factor of the weapon, which its article states, e.g. 0.2 for a Knife, 1.05 for a Combat pistol, and 1 for a Rifle |
-| E, for their [Explosives](#equipment-and-storage) | = the Rating factors of all the Explosives they carry, multiplied with each other, e.g. 1.3 × 1.3 for two of the kind Frag grenade; 1 for whoever carries none |
 | T, for their [exhaustion](#exhaustion) | = 1 − (exhaustion − 70) ÷ 30, at least 0 and at most 1 |
 | Combat rating of a side | = the sum of the Combat ratings of its Combatants [able to fight](#able-to-fight) |
 | Combat rating of the Enemies at a [Mission site](#mission-sites) | = the Combat rating of their side × the Ground factor of the Mission site, which its article states, rounded to the nearest whole number; they wait in rooms they know |
@@ -1374,7 +1374,7 @@ A heavy pack of [explosive](#equipment-and-storage) that flies less far than a g
 | `stun` | `50` |
 | `weight` | `4` |
 | `blast` | `charge` |
-| `rating_factor` | `1.35` |
+| `combat_rating` | `135` |
 | `price` | `60` |
 | `unlocked_by` | `["interrogate_red_dawn_lieutenant","interrogate_exalt_lieutenant","interrogate_black_lotus_lieutenant"]` |
 
@@ -1400,7 +1400,7 @@ A thrown grenade that bursts a moment after it lands. It harms everybody near it
 | `stun`          | `17`           |
 | `weight`        | `0.4`          |
 | `blast`         | `frag`         |
-| `rating_factor` | `1.3`          |
+| `combat_rating` | `130`          |
 | `price`         | `10`           |
 
 See also: [Equipment and Storage](#equipment-and-storage) · [Throwing accuracy](#throwing-accuracy)
@@ -1426,7 +1426,7 @@ A thrown grenade that bursts as it lands and sets the ground on fire. The flames
 | `burn_time` | `700` |
 | `weight` | `0.6` |
 | `blast` | `incendiary` |
-| `rating_factor` | `1.15` |
+| `combat_rating` | `115` |
 | `price` | `20` |
 | `unlocked_by` | `["interrogate_red_dawn_handler","interrogate_exalt_handler","interrogate_black_lotus_handler"]` |
 
@@ -1452,7 +1452,7 @@ Launched from the shoulder, it flies fast and straight, far beyond the reach of 
 | `stun` | `25` |
 | `weight` | `6` |
 | `blast` | `rocket` |
-| `rating_factor` | `1.3` |
+| `combat_rating` | `130` |
 | `price` | `120` |
 | `unlocked_by` | `["interrogate_red_dawn_commander","interrogate_exalt_commander","interrogate_black_lotus_commander"]` |
 
@@ -1478,7 +1478,7 @@ A blinding and deafening grenade that wounds nobody. Whoever is close to it, fri
 | `stun`          | `75`           |
 | `weight`        | `0.3`          |
 | `blast`         | `flash`        |
-| `rating_factor` | `1.1`          |
+| `combat_rating` | `110`          |
 | `price`         | `8`            |
 
 See also: [Equipment and Storage](#equipment-and-storage) · [Throwing accuracy](#throwing-accuracy)
@@ -2643,7 +2643,7 @@ A [laser rifle](#laser-rifle) tuned past every safe limit, carried by the one pe
 | --- | --- |
 | `name` | `Augmented laser rifle` |
 | `base_weapon_damage` | `32` |
-| `rating_factor` | `1.25` |
+| `combat_rating` | `125` |
 | `shot` | `focused_laser_rifle` |
 | `price` | `1000` |
 | `ammo_type` | `laser_rifle_battery` |
@@ -2659,7 +2659,7 @@ A [rifle](#rifle) refitted with better sights, a heavier barrel, and stronger [r
 | --- | --- |
 | `name` | `Augmented rifle` |
 | `base_weapon_damage` | `16` |
-| `rating_factor` | `1.1` |
+| `combat_rating` | `110` |
 | `shot` | `sighted_rifle` |
 | `price` | `80` |
 | `ammo_type` | `rifle_ammo` |
@@ -2675,7 +2675,7 @@ A cheap handgun handed to the newest recruits.
 | -------------------- | -------------- |
 | `name`               | `Basic pistol` |
 | `base_weapon_damage` | `8`            |
-| `rating_factor`      | `0.85`         |
+| `combat_rating`      | `85`           |
 | `shot`               | `light_pistol` |
 | `price`              | `6`            |
 | `ammo_type`          | `pistol_ammo`  |
@@ -2690,7 +2690,7 @@ A full-size handgun built for a fight, with a larger magazine than a [basic pist
 | -------------------- | --------------- |
 | `name`               | `Combat pistol` |
 | `base_weapon_damage` | `10`            |
-| `rating_factor`      | `1.05`          |
+| `combat_rating`      | `105`           |
 | `shot`               | `heavy_pistol`  |
 | `price`              | `10`            |
 | `ammo_type`          | `pistol_ammo`   |
@@ -2705,7 +2705,7 @@ Every [Agent](#agents) carries one, and nobody can take it away. It is no match 
 | -------------------- | ------- |
 | `name`               | `Knife` |
 | `base_weapon_damage` | `5`     |
-| `rating_factor`      | `0.2`   |
+| `combat_rating`      | `20`    |
 | `shot`               | `blade` |
 
 See also: [Equipment and Storage](#equipment-and-storage) · [Melee skill](#melee-skill)
@@ -2720,7 +2720,7 @@ A handgun that fires a beam instead of a bullet, reserved for those a cult trust
 | --- | --- |
 | `name` | `Laser pistol` |
 | `base_weapon_damage` | `22` |
-| `rating_factor` | `1.45` |
+| `combat_rating` | `145` |
 | `shot` | `laser_pistol` |
 | `price` | `300` |
 | `ammo_type` | `laser_pistol_battery` |
@@ -2736,7 +2736,7 @@ A long-barrelled laser weapon, rare and devastating.
 | --- | --- |
 | `name` | `Laser rifle` |
 | `base_weapon_damage` | `28` |
-| `rating_factor` | `1.35` |
+| `combat_rating` | `135` |
 | `shot` | `laser_rifle` |
 | `price` | `800` |
 | `ammo_type` | `laser_rifle_battery` |
@@ -2752,7 +2752,7 @@ A fast-firing automatic weapon issued to the best fighters of a cult.
 | --- | --- |
 | `name` | `Machine gun` |
 | `base_weapon_damage` | `20` |
-| `rating_factor` | `1.1` |
+| `combat_rating` | `110` |
 | `shot` | `machine_gun` |
 | `price` | `140` |
 | `ammo_type` | `machine_gun_ammo` |
@@ -2768,7 +2768,7 @@ A reliable long gun for trained fighters.
 | --- | --- |
 | `name` | `Rifle` |
 | `base_weapon_damage` | `14` |
-| `rating_factor` | `1` |
+| `combat_rating` | `100` |
 | `shot` | `rifle` |
 | `price` | `30` |
 | `ammo_type` | `rifle_ammo` |
@@ -2784,7 +2784,7 @@ Every shell scatters eight pellets, and each of them can hit. Up close few weapo
 | --- | --- |
 | `name` | `Shotgun` |
 | `base_weapon_damage` | `18` |
-| `rating_factor` | `1.15` |
+| `combat_rating` | `115` |
 | `shot` | `shotgun` |
 | `price` | `25` |
 | `ammo_type` | `shotgun_shells` |
@@ -2800,7 +2800,7 @@ A long, heavy [rifle](#rifle) for one aimed shot from far away. It takes its tim
 | --- | --- |
 | `name` | `Sniper rifle` |
 | `base_weapon_damage` | `26` |
-| `rating_factor` | `0.8` |
+| `combat_rating` | `80` |
 | `shot` | `sighted_rifle` |
 | `price` | `120` |
 | `ammo_type` | `rifle_ammo` |
@@ -2816,7 +2816,7 @@ A light automatic weapon that fires the [rounds](#equipment-and-storage) of a pi
 | -------------------- | --------------------------------------------------------------------------------------------- |
 | `name`               | `Submachine gun`                                                                              |
 | `base_weapon_damage` | `9`                                                                                           |
-| `rating_factor`      | `1.25`                                                                                        |
+| `combat_rating`      | `125`                                                                                         |
 | `shot`               | `submachine_gun`                                                                              |
 | `price`              | `20`                                                                                          |
 | `ammo_type`          | `pistol_ammo`                                                                                 |

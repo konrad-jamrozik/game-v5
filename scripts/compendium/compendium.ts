@@ -75,13 +75,13 @@ export const PLACEHOLDER_SOURCES: Readonly<Record<string, PlaceholderSource>> = 
   RecoveryParameters: { properties: 'every', subjectOnly: false },
   EnemyArchetype: { properties: 'every', subjectOnly: false },
   Weapon: {
-    properties: ['name', 'base_weapon_damage', 'rating_factor', 'price', 'ammo_type'],
+    properties: ['name', 'base_weapon_damage', 'combat_rating', 'price', 'ammo_type'],
     subjectOnly: false,
   },
   Armor: { properties: ['name', 'base_armor', 'price'], subjectOnly: false },
   AmmoType: { properties: 'every', subjectOnly: false },
   Explosive: {
-    properties: ['name', 'damage', 'stun', 'blast_radius', 'burn_radius', 'rating_factor', 'weight', 'price'],
+    properties: ['name', 'damage', 'stun', 'blast_radius', 'burn_radius', 'combat_rating', 'weight', 'price'],
     subjectOnly: false,
   },
   WeaponHandling: { properties: ['blow_damage', 'pellets', 'pellet_spread'], subjectOnly: false },

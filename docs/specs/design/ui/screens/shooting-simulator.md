@@ -29,7 +29,7 @@ It stands beside the [Combat simulator](combat-simulator.md): that one shows who
 
 # Opening the Shooting simulator
 
-The Shooting simulator is a tool of the Game designer, as the [Combat simulator](combat-simulator.md#glossary) is, so [the same gate](combat-simulator.md#opening-the-combat-simulator) hides both, and a test reaches it without the gate in the same way.
+The Shooting simulator is a tool of the Game designer, so [the gate of the simulators](main-menu.md#simulators) hides it, and a test reaches it without the gate.
 
 # Layout
 

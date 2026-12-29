@@ -30,7 +30,7 @@ Other questions are about the game as a whole, e.g. how often it is won, or what
 
 # Opening the Autopilot simulator
 
-The Autopilot simulator is a tool of the Game designer, as the [Combat simulator](combat-simulator.md#glossary) is, so [the same gate](combat-simulator.md#opening-the-combat-simulator) hides both, and a test reaches it without the gate in the same way.
+The Autopilot simulator is a tool of the Game designer, so [the gate of the simulators](main-menu.md#simulators) hides it, and a test reaches it without the gate.
 
 # Layout
 

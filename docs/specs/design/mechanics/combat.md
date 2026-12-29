@@ -58,10 +58,11 @@ Whether a Combatant still takes part in a fight, and how strong they and their s
 | --- | --- | --- |
 | Incapacitated | Alive but too weakened to take further part in the fight they are in. |  |
 | Able to fight | Alive and not Incapacitated, so still attacking and still liable to be attacked. |  |
-| Rating factor | How many times as high a Weapon, or one [Explosive](tactical-combat.md#explosive), makes the Combat rating of whoever has it: a multiplier above 0. |  |
 | Agents' side | The Agents of one fight, or Agents rated together as if they fought one, e.g. a team previewed for deployment. | Agent team |
 | Enemies' side | The Enemies of one fight, or the Enemies of a [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) rated together. | Enemy team |
-| Combat rating | [How much a Combatant or a side counts for](#combat-rating) in a fight, as one number. That of a Combatant follows from their Attributes, from the Health and the armor they have left, from their [exhaustion](agents-spec.md#condition-of-a-combatant), and from the rating factors of what they carry; that of a side is the sum over its Combatants able to fight. | Combat strength; combat power; effective Combat rating; base Combat rating |
+| Combat rating | [How much a Combatant or a side counts for](#combat-rating) in a fight, as one number. That of a Combatant follows from their Attributes, from the Health and the armor they have left, from their [exhaustion](agents-spec.md#condition-of-a-combatant), and from what they carry; that of a side is the sum over its Combatants able to fight. | Combat strength; combat power; effective Combat rating; base Combat rating |
+| Standard Agent | The Agent by whom equipment is rated: rested, at `base_level` in every [Attribute](attributes.md#glossary) and at `base_health` of the [CombatRatingParameters](#combatratingparameters), without an armor or an [Explosive](tactical-combat.md#explosive), and with a Weapon of the Combat rating `base_rating`, which is therefore theirs too. |  |
+| Combat rating of a Weapon | The Combat rating that the Standard Agent has [with this Weapon](#combat-rating) in place of their own. That of an [Explosive](tactical-combat.md#explosive) is likewise theirs when they carry one of these too, and that of an Armor is theirs when they wear it. | Rating factor |
 | Rested Combat rating | The Combat rating a [Serving](agents-spec.md#agent-statuses) Agent would have if [Rested and unhurt](#rested-and-equipment-combat-ratings). | Max Combat rating |
 | Equipment Combat rating | How much a Serving Agent's equipment [adds to their Combat rating](#rested-and-equipment-combat-ratings) above the issued kit; below 0 when they wear less. | Gear rating |
 
@@ -101,7 +102,7 @@ A Weapon GDR gives the base weapon damage of the Combatants equipped with it.
 | --- | --- |
 | `name` | The display name of the Weapon. |
 | `base_weapon_damage` | The damage around which every hit with the Weapon lies, in points of Health: a whole number of at least 1. |
-| `rating_factor` | The rating factor of the Weapon. It is [measured](#combat-rating) and not chosen, so whoever changes how the Weapon shoots measures it anew. |
+| `combat_rating` | The Combat rating of the Weapon, more than 0. It is [measured](#combat-rating) and not chosen, so whoever changes how the Weapon shoots measures it anew. |
 | `shot` | How an attack with the Weapon looks and sounds to the Player, e.g. `rifle`: one of the [shots of the Quick combat replay](../ui/screens/quick-combat-replay.md#shots). It changes nothing about the attack. |
 | `price` | Optional: the money one of it costs. Only a Weapon with a `price` can be bought, sold, and [kept in store](equipment.md#storage). |
 | `ammo_type` | The identifier of the [AmmoType](#ammotype) whose rounds an Agent with the Weapon uses up in a fight. A Weapon has it exactly when it has a `price`. |
@@ -140,14 +141,16 @@ CombatParameters bundles the numbers that both kinds of Combat share: how far da
 
 ## CombatRatingParameters
 
-CombatRatingParameters bundles the values of a [Combat rating](#combat-rating) that belong to no single Weapon, [Explosive](tactical-combat.md#explosive), or Mission site. They are measured and not chosen.
+CombatRatingParameters bundles the values of a [Combat rating](#combat-rating) that belong to no single Weapon, [Explosive](tactical-combat.md#explosive), or Mission site, and says how a Combat rating is put together. The values are measured and not chosen.
 
 | Property | Meaning |
 | --- | --- |
-| `base_rating` | The Combat rating of whoever is at both bases below and rested, with a Weapon of the rating factor 1 and nothing else that has one. It only sets how large all Combat ratings are. |
+| `base_rating` | The Combat rating of the Standard Agent. It sets how large all Combat ratings are, and that of each Weapon and each [Explosive](tactical-combat.md#explosive) is measured against it. |
 | `base_level` | The Attribute level at which an [Attribute](attributes.md#glossary) neither raises nor lowers a Combat rating. |
 | `base_health` | The same for the Health and the armor that somebody has left, taken together. |
-| `level_growth` | For each of the twelve [Attributes](attributes.md#glossary), how many times as high each further level of it makes a Combat rating: at least 1, since a better level never counts for less. |
+| `level_growth` | For each of the twelve [Attributes](attributes.md#glossary), how many times as high the first level of it above `base_level` makes a Combat rating: at least 1, since a better level never counts for less. |
+| `level_form` | How [several levels count together](#how-the-parts-are-put-together): `multiply` or `add`. |
+| `item_form` | The same for the things that somebody carries, i.e. their Weapon and each [Explosive](tactical-combat.md#explosive). |
 | `exhaustion_free_points` | The exhaustion up to which a Combat rating is whole. |
 | `exhaustion_span` | Over how many points of exhaustion beyond that a Combat rating falls evenly to 0. |
 
@@ -163,12 +166,21 @@ Every Combatant has a Combat rating of their own, and a side has the sum. So an 
 
 - **Attributes:** each level of each of the twelve [Attributes](attributes.md#glossary) raises it by as much as that Attribute is worth in a fight. So Combatants who are good at different things can be compared.
 - **Health and armor:** it reads how much they have left of both together. Whoever bears twice the harm counts for more, but not for twice as much, because they fight longer and not better.
-- **What they carry:** the rating factor of their Weapon and that of each [Explosive](tactical-combat.md#explosive) they still have.
+- **What they carry:** the Combat rating of their Weapon and that of each [Explosive](tactical-combat.md#explosive) they still have.
 - **Exhaustion:** high exhaustion lowers it, because somebody close to collapsing does not fight on for long.
 
 A Combat rating is an estimate and no promise. It takes everything for what it is worth on average over all kinds of Mission, while some Weapons are at their best on wide ground and others inside a house. It also reads the Weapon and never the Ammo. What the ground is worth to the Enemies who wait on it is counted where they are met, [with their Mission site](missions.md#deploying-agents).
 
 **Informative rationale:** The values are measured. In the Implementation, `npm run fights:sample` fights the Tactical combats of drawn teams at every kind of Mission site, and `npm run rating:fit` finds the values by which the Combat ratings foretell best who wins. Of the forms tried, the plain sum foretold it best, and one that counted a larger side for more than its sum foretold it worse. Health and armor count by the square root of their sum, because where everybody can shoot at everybody, twice as many Combatants make up for opponents who each bear four times the harm. The measured exponent lay near one half too.
+
+## How the parts are put together
+
+Whether a better Weapon helps a good Combatant more than a bad one is a question about fights, and only fights can answer it. So the content chooses between two forms, once for the levels of the [Attributes](attributes.md#glossary) and once for what somebody carries:
+
+- **Multiplying:** each level, or each thing that they carry, makes a Combat rating so many times as high. So a better Weapon adds more points to a good Combatant than to a bad one, and each further level adds more points than the one before.
+- **Adding:** each level, or each thing that they carry, adds the same number of points, whoever has it. Such a formula is easier to read.
+
+Whichever is chosen, nobody counts for less than nothing. Health, armor, and exhaustion always multiply, because they say how long somebody stays in the fight, and what they can do counts only for as long.
 
 ## Rested and Equipment Combat ratings
 

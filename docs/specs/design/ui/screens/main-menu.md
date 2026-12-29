@@ -18,7 +18,7 @@ The Main menu is one of the screens that the [Graphical User Interface](../gui.m
 
 | Term | Definition |
 | --- | --- |
-| Simulators dialog | The dialog of the [Main menu](../../foundation/campaign-lifecycle.md#glossary) that offers the screens on which the Game designer tries parts of the game apart from a [Campaign](../../foundation/core-concepts.md#campaign-and-session), e.g. the [Quick combat simulator](quick-combat-simulator.md#glossary). |
+| Simulators dialog | The dialog of the [Main menu](../../foundation/campaign-lifecycle.md#glossary) that offers the screens on which the Game designer tries parts of the game apart from a [Campaign](../../foundation/core-concepts.md#campaign-and-session), e.g. the [Combat simulator](combat-simulator.md#glossary). |
 
 # Campaign saves
 
@@ -36,7 +36,9 @@ The Player is not asked for a name: the GUI names each Campaign it creates for t
 
 # Simulators
 
-The simulators are tools of the Game designer, so one button stands for all of them and takes no more room as they grow in number. It opens the Simulators dialog, which offers the [Autopilot simulator](autopilot-simulator.md#glossary), the [Quick combat simulator](quick-combat-simulator.md#glossary), the [Combat simulator](combat-simulator.md#glossary), the [Shooting simulator](shooting-simulator.md#glossary), the [Tactics simulator](tactics-simulator.md#glossary), and the [Test suite screen](test-suite-screen.md#glossary), each only while the Game designer has it shown. It also lists the [Tactical recordings](../tactical-recordings.md#glossary), so that a fight that was tried on one of these screens is found again where they are opened.
+The simulators are tools of the Game designer, so one button stands for all of them and takes no more room as they grow in number. It opens the Simulators dialog, which offers the [Autopilot simulator](autopilot-simulator.md#glossary), the [Combat simulator](combat-simulator.md#glossary), the [Shooting simulator](shooting-simulator.md#glossary), the [Tactics simulator](tactics-simulator.md#glossary), the [Test suite screen](test-suite-screen.md#glossary), and the [Values screen](values-screen.md#glossary). It also lists the [Tactical recordings](../tactical-recordings.md#glossary), so that a fight that was tried on one of these screens is found again where they are opened.
+
+A Player has no use for them, and only the Game designer who has asked for them sees a way to them. So the button shows only while two things are on: one [Global configuration](../../foundation/engine-contract.md#persisted-data) setting for all of them, which is off by default and stands among the [developer tools](../gui.md#developer-tools), and [Dev mode](../../foundation/engine-contract.md#principals-and-access). A test, or a developer at work on a simulator, must reach it with neither, so the address at which the game is opened can name each of them.
 
 ## The Variant that is tried
 

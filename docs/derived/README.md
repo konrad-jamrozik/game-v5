@@ -17,7 +17,7 @@ These informative views are derived from the registered Markdown specifications.
 | Design             | Foundation        | 18             |
 | Design             | Mechanics         | 20             |
 | Design             | Content           | 1              |
-| Design             | UI                | 30             |
+| Design             | UI                | 31             |
 | Design             | Autopilot AIs     | 2              |
 | Implementation     | Mandatory         | 8              |
 | Implementation     | Guidance          | 6              |
@@ -120,7 +120,7 @@ These informative views are derived from the registered Markdown specifications.
 | MUSIC | [Music](../specs/design/ui/music.md) | What the music of the graphical user interface is for and how it should feel, what the Soundtrack is and how a Track is added to it, when music plays, and what the Player decides about it. |
 | MVIEW | [Missions View](../specs/design/ui/screens/missions-view.md) | What the Missions View of the Campaign screen is for, what its Deploy grid is, and why it shows Mission sites, their Combat maps, teams, and the Items open to a team the way it does. |
 | PCAT | [Piece Catalogue](../specs/design/ui/screens/piece-catalogue.md) | What the Piece catalogue of the Combat simulator is for, what a kind of Piece is set against in it, and why a Piece is broken there as in a fight. |
-| QSIM | [Quick Combat Simulator](../specs/design/ui/screens/quick-combat-simulator.md) | What the Quick combat simulator is for, why it stands apart from a Campaign, how the teams it sets against each other come about, and what it tells of many fights at once. |
+| QSIM | [Quick Combat Simulator](../specs/design/ui/screens/quick-combat-simulator.md) | What the Quick combat simulator is for, why it stands apart from a Campaign, what it shares with the rest of the Combat simulator, how the teams it sets against each other come about, and what it tells of many fights at once. |
 | SITP | [Situation Panel](../specs/design/ui/screens/situation-panel.md) | What the Situation panel of the Campaign screen keeps in the Player's view, and why. |
 | SOUNDS | [Sounds](../specs/design/ui/sounds.md) | What the short sounds of the graphical user interface are for and how they should feel, what each Sound of the Sound set means, and when a Sound is worth playing and when not. |
 | SSIM | [Shooting Simulator](../specs/design/ui/screens/shooting-simulator.md) | What the Shooting simulator is for, what it keeps the same so that shots compare, which questions about the Firing cone and the Hit chance each of its parts answers, and how tuned values become content. |
@@ -132,6 +132,7 @@ These informative views are derived from the registered Markdown specifications.
 | TSUM | [Turn Summary](../specs/design/ui/screens/turn-summary.md) | What the Turn summary dialog of the Campaign screen is for, what a Summary event is, when the Turn summary is shown and why, and what the Special events are for and what the SpecialEvent GDRs mean. |
 | TUTOR | [Tutorials](../specs/design/ui/tutorials.md) | How and why the graphical user interface teaches the Player: what the Tutorial intro and the Tutorial bubbles are for and how they should feel, when a Tutorial bubble is there, what the TutorialBubble GDRs mean, and where one may stand. |
 | UVIEW | [Upgrades View](../specs/design/ui/screens/upgrades-view.md) | What the Upgrades View of the Campaign screen is for, and what it tells the Player of an Upgrade. |
+| VALUES | [Values Screen](../specs/design/ui/screens/values-screen.md) | What the Values screen is for, why it shows the values of the game beside what follows from them, how it has a team fight at every kind of Mission site, and how another formula of the Combat rating is tried on it. |
 | VIS | [Visual Design](../specs/design/ui/visual-design.md) | How the graphical user interface looks: its visual direction, Design tokens, and the styling of its components and charts. |
 
 ## Autopilot AIs

@@ -135,12 +135,14 @@ The GDRs are authored in YAML files under the `content/` directory at the reposi
 
 # Compendium coverage
 
-Every property of a parameter GDR is either [explained by a Compendium article](../mechanics/compendium.md#coverage-of-parameter-gdrs) or exempt from that. The following properties are exempt, because none of them is part of a mechanic the Player plays with, and a Placeholder must not name an exempt property.
+Every property of a parameter GDR is either [explained by a Compendium article](../mechanics/compendium.md#coverage-of-parameter-gdrs) or exempt from that. The following properties are exempt, each for the reason beside it, and a Placeholder must not name an exempt property.
 
 | GDR | Property | Why it is exempt |
 | --- | --- | --- |
 | `configuration_parameters` | `default_preset` | It names the preset that campaign creation starts from, which the Player sees while creating a Campaign. |
 | `agent_parameters` | `female_name_percent` | It shapes only the [Agent names](../mechanics/agents-spec.md#agent-names), which no rule reads. |
+| `combat_rating_parameters` | `level_form` | The article on the [Combat rating](../mechanics/combat.md#combat-rating) writes the formula out in the form that this property gives it, so whoever changes the property writes the formula anew. |
+| `combat_rating_parameters` | `item_form` | As for `level_form`. |
 | `equipment` | `starting_ammo` | It is no part of a formula, and the Player sees the rounds it gives in [Storage](../mechanics/equipment.md#glossary) from the first Turn. |
 | `tactical_combat_parameters` | `door_opening_time` | It is a detail of how a [Tactical combat](../mechanics/tactical-combat.md#combat-map) goes, which the Player sees in the fight, and part of no formula that an article gives. |
 | `tactical_combat_parameters` | `kneel_time` | As for `door_opening_time`. |
