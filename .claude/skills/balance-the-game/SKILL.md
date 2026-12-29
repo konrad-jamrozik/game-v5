@@ -17,7 +17,8 @@ Nothing in this step plays anything new, so it needs no approval.
 
 1. Read the study of the last Balance pass, the newest `balance-pass-*.md` in `docs/specs/implementation/autopilot-studies/`. While there is none, read the task "Balance the Campaign with Tactical combat" in [TODOs](../../../docs/specs/governance/process/todos.md).
 2. Lay the Balance targets beside what was measured last: `npm run balance:targets`. When the Game designer has named a Variant with their values, e.g. `my-prices`, add `--variant my-prices`, here and to every command below.
-3. Find the lowest Balance tier that misses a Balance target or of which nothing is known. When the request names a part of the game, e.g. the Weapons, begin at the tier in which that part is measured.
+3. See how a Campaign goes on average with these values: `npm run balance:estimate`. The [Campaign Estimator](../../../docs/specs/design/ui/campaign-estimator.md) says how far it can be trusted.
+4. Find the lowest Balance tier that misses a Balance target or of which nothing is known. When the request names a part of the game, e.g. the Weapons, begin at the tier in which that part is measured.
 
 ## 2. Ask
 

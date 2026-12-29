@@ -14,7 +14,7 @@ How hard the game is, and how long it takes, lies in more than a thousand number
 
 A value is changed where it is read, and what follows from it changes at once. So the Game designer sees what a change does before anybody plays with it. What is changed belongs to [the Variant that is tried](main-menu.md#the-variant-that-is-tried), so the same values can then be played on every simulator.
 
-The screen plays no Campaign. How whole Campaigns go with the values is seen on the [Autopilot Simulator](autopilot-simulator.md).
+The screen plays no Campaign and only estimates how one goes. How whole Campaigns really go with the values is seen on the [Autopilot Simulator](autopilot-simulator.md).
 
 # Glossary
 
@@ -31,7 +31,7 @@ The Values screen is a tool of the Game designer, so [the gate of the simulators
 
 # Layout
 
-What the Game designer weighs against each other stands on one tab: what a Combat depends on, the formula of the [Combat rating](../../mechanics/combat.md#condition-and-strength-in-a-fight), the Agents, the money, the [Leads](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), and the Factions. A further tab has every number of the rules and of the [Basic Autopilot AI](../../autopilot-ais/basic-autopilot-ai.md#glossary) under the name that it has in a [Variant](../../foundation/variants.md#groups-of-values), so that also what no other tab shows can be found and changed.
+What the Game designer weighs against each other stands on one tab: what a Combat depends on, the formula of the [Combat rating](../../mechanics/combat.md#condition-and-strength-in-a-fight), the Agents, the money, the [Leads](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), the Factions, and a whole [Campaign](../../foundation/core-concepts.md#campaign-and-session). A further tab has every number of the rules and of the [Basic Autopilot AI](../../autopilot-ais/basic-autopilot-ai.md#glossary) under the name that it has in a [Variant](../../foundation/variants.md#groups-of-values), so that also what no other tab shows can be found and changed.
 
 A change is easily forgotten once another tab is open. So the changed values stand beside every tab, each with the value of the game, and each can be taken back there.
 
@@ -43,6 +43,7 @@ The Game designer has questions, and no single value answers them. So each tab w
 - **Money:** after how many Turns has a new Agent earned what it cost to hire them? How many Agents have to earn money so that all the others can be paid?
 - **Leads:** how many Turns does a team need for all [Leads](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of a [Faction](../../mechanics/domain-model.md#factions), and for the whole way to a Victory?
 - **Factions:** from which Turn on does a Faction do what? How do [Panic](../../mechanics/domain-model.md#campaign-standing), the money, and the strength of the Enemies grow over a [Campaign](../../foundation/core-concepts.md#campaign-and-session)?
+- **Campaign:** how do all of these work together? The [Campaign estimator](../campaign-estimator.md) tells what the [Agency](../../mechanics/domain-model.md#agency-and-agents) has by each Turn, for which Missions that is enough, and when the Campaign is won or lost.
 
 What follows is worked out by the rules of the game, and never by rules of the screen that only resemble them. Some answers also depend on what a Player does, or on chance. For these the Game designer sets what is assumed, e.g. how many of the Response Missions are won, and the screen shows what is to be expected on average.
 

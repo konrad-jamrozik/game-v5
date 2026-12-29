@@ -52,12 +52,12 @@ flowchart TD
 | Stage | What the Game designer does | What the agent does | It goes on when |
 | --- | --- | --- | --- |
 | 1. Set the values | Sets rough values that they believe in, e.g. more Attribute points for each Mission | Shows what depends on each value | The Game designer is content with them as a start. They need not be right, because every later stage corrects them. |
-| 2. Estimate | Says how the game should grow, e.g. which level most Agents have by Turn 50 | Works out what a Player has by each [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns), lays the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) of such a team beside that of the Enemies, and plays the [Limit cases](#limit-cases) | The growth has the shape that the Game designer wants, and the Limit cases allow what the Balance targets ask for |
+| 2. Estimate | Says how the game should grow, e.g. which level most Agents have by Turn 50 | Works out with the [Campaign estimator](../../design/ui/campaign-estimator.md) what a Player has by each [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns), lays the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) of such a team beside that of the Enemies, and plays the [Limit cases](#limit-cases) | The growth has the shape that the Game designer wants, and the Limit cases allow what the Balance targets ask for |
 | 3. Fight | Approves the teams, and decides about each Weapon that is out of line | Fights [Match-ups](#match-ups), names what is not worth its price, and finds numbers with which the Combat rating and the [Odds of a Mission](../../design/mechanics/quick-combat.md#glossary) foretell the winner better | The Balance targets of tiers 1 and 2 hold |
 | 4. Play Campaigns | Watches three Campaigns that the agent names | Has the Basic Autopilot AI play many Campaigns, and finds out why they miss a Balance target | The Balance targets of tiers 3 and 4 hold |
 | 5. Play it | Plays a Campaign themselves | Writes down what was found | The game is fun, which no number can tell |
 
-A Balance pass goes through as many of the stages 2 to 4 as the Game designer has approved.
+A Balance pass goes through as many of the stages 2 to 4 as the Game designer has approved. `npm run balance:estimate` in the [Implementation repo](implementation-placement.md#glossary) prints the estimate of stage 2. It plays nothing, so it needs no approval.
 
 ## How the loops stay short
 
@@ -244,7 +244,7 @@ Nothing can be measured without values. E.g., an Autopilot AI needs Combat ratin
 
 Most Variants turn out to be bad, and hours of fights are a high price for finding that out. So each Variant has to pass three gates, from the cheapest to the most expensive one:
 
-1. **An estimate, in seconds:** a Variant that already fails in what can be worked out is not fought at all.
+1. **An estimate, in seconds:** a Variant that already fails in what the [Campaign estimator](../../design/ui/campaign-estimator.md#glossary) works out is not fought at all.
 2. **A small sample, in minutes:** a Variant that is clearly worse than the game as it is stops here.
 3. **The full sample, in hours:** only what is left is measured in full.
 
