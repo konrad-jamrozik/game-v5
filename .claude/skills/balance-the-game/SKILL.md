@@ -66,12 +66,12 @@ This takes longer than all of the runs, and most of it only reads what is kept, 
 1. **Is what measures it right?** Lay the estimate beside what the Campaigns had, e.g. how many Agents after Turn 100. Where the two lie far apart, first correct what the estimator assumes about the Player. Otherwise you repair a healthy game.
 2. **Does the Agency grow as fast as the Factions?** Take a few Turns, e.g. 50, 100, and 150. For each, lay the Combat rating that a team needs at the new Mission sites beside that of the Agents who are ready to go.
 3. **Where do the money and the time of the Agents go?** Add up both by what they were spent on. Whatever lies idle is a cause of its own, e.g. money that nobody spends.
-4. **Does the Basic Autopilot AI play badly?** E.g., it never buys an Armor although it could. No value repairs that. Name it in the report, and leave it to the `improve-autopilot-ai` skill.
+4. **Does the Basic Autopilot AI play badly?** E.g., it never buys an Armor although it could. No value repairs that. Name it in the report, and leave it to the `improve-autopilot-ai` skill. But first make sure that the rules leave it another way. E.g., nobody can be called back from Contracting for a Mission site that Expires in the next Turn, so there the values are the cause. Then work out how much better play could save at most, e.g. at how many Expired Mission sites everybody who was not on Recovery would have been strong enough. Where that is little, the cause lies elsewhere.
 5. **Do the fights go as the values promise?** Compare Agents with different equipment only within the same team and at about the same level. Between teams, everything else differs as well. `npm run autopilot:read -- <Combat> --log` tells what went on in a kept Combat.
 
 Divide each Balance target that is missed into parts that add up to the whole, e.g. "of 42% Panic, 17 points come from Faction operation level 3". Then it shows which cause is worth repairing first. A cause without a number is a guess, and has to be called one.
 
-Doubt whatever surprises you, because most such findings are mistakes in the counting. Work it out in a second way that shares nothing with the first before you report it. And have a new agent look at the raw results, without a word of what you believe. Where it comes to the same, you are probably right, and it also finds what you have overlooked.
+Try a new way of counting on a single Combat or Campaign first, where you can see for yourself whether it is right. Doubt whatever surprises you, because most such findings are mistakes in the counting. Work it out in a second way that shares nothing with the first before you report it. And have a new agent look at the raw results, without a word of what you believe. Where it comes to the same, you are probably right, and it also finds what you have overlooked.
 
 [Run a study](../run-a-study.md) says how a question is answered that takes new Campaigns.
 

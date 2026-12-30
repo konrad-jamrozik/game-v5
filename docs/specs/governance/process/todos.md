@@ -110,35 +110,30 @@ Finished when the Game designer is content with how a Turn-based Tactical combat
 - T3 thread: Attribute scale redesign
 - T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
 
-Balance the whole Campaign anew, together with the Game designer, now that every Mission is a Tactical combat. This is the first [Balance pass](../../implementation/mandatory/balance-pass.md#rounds-of-a-balance-pass), and the `balance-the-game` skill carries it out. The Game designer first tries out all the tools and wants to help with the balance, so do not start it alone, and do not tune the Basic Autopilot AI before it. More tuning of the Basic Autopilot AI will hardly help, because the Factions still escalate on the clock that was balanced for the way in which Missions were fought before.
+Balance the whole Campaign, together with the Game designer, now that every Mission is a Tactical combat. The `balance-the-game` skill carries it out. It begins with the study of the first [Balance pass](../../implementation/mandatory/balance-pass.md#rounds-of-a-balance-pass), [Balance Pass Study, 2026-12-29](../../implementation/autopilot-studies/balance-pass-2026-12-29.md). That Balance pass only measured and changed nothing. Its study says how far the game is from each Balance target and why, and which changes the agent suggests.
 
-It goes in this order:
+The Game designer wants to help with the balance, so do not start it alone. It goes on in this order:
 
-1. The Game designer sets the first values on the Values screen.
-2. The formula of the Combat rating is chosen from a short list, as `.claude/skills/foretell-the-winner.md` says.
-3. The Balance tiers follow one after another. The Weapons come first, because after a change to what they do, the Combat rating has to be measured again, and the Odds model has to learn anew.
-
-How the Basic Autopilot AI fared on 2026-12-28 with Tactical combats, on average over the first 100 Turns of 12 Campaigns:
-
-- It won 21.6 Missions and lost 1.8. Another 10.1 Mission sites Expired, because it had no Winning team for them.
-- It won no Response Mission of the operation levels 3 and 4, whose Enemies have Combat ratings from 3,101 to 10,526. Its Strike team had a Combat rating of 1,600 at Turn 50, 3,200 at Turn 75, and 4,800 at Turn 100.
-- Panic was at 1% at Turn 25, 7% at Turn 50, 19% at Turn 75, and 37% at Turn 100.
-- Its Agents reached an Average level of 4 by Turn 75 and stayed there, because it hires many new ones.
-
-How it fared in twelve Campaigns that were played to their end with Quick combats:
-
-- It lost all of them by Panic, half of them by Turn 146.
-- Most of the Panic came from Mission sites of the operation levels 3 and 4 that Expired. On average it won 0.8 Missions of level 3 in a Campaign, and none of level 4.
-- It won a raid on an outpost in eight of the twelve, and a raid on a logistics hub in none.
-
-What was found about the values:
-
-- What a Weapon is worth in a fight has little to do with its price. E.g., the combat pistol for 10 money is worth more than the rifle for 30, and the laser pistol for 300 more than the laser rifle for 800.
-- Next to a higher Transport cap, no Armor is worth its money for the Basic Autopilot AI, so nobody wore one by Turn 100.
-
-How often and by which Turn the Basic Autopilot AI should win is decided since then, and so is that what costs more has to be worth more. The Balance targets say both. What closes the gap is open, e.g. a slower clock of the Factions, higher rewards, or Agents who grow faster.
+1. They read the study, or the page "First balance report", <https://claude.ai/artifact/WrPDtj61i5b9fA7nPqyPkr>, which tells the same with charts. At its end the page asks them six questions.
+2. They say which suggestions may be tried out, and give the Permission levels for them.
+3. They also decide whether the Basic Autopilot AI is repaired before the values are tuned. On 2026-12-28 they wanted it to wait, and the study gives a reason to begin with it.
+4. The next Balance pass tries out what they approved, and what they accept goes into the game through the `apply` skill.
 
 Finished when every Balance target holds, or the Game designer is content without that, with the values in the game data.
+
+# Let the agent balance the game alone
+
+- Added: 2026-12-29 20:30 PST
+- T3 thread: Quick vs tactical combat
+- T3 thread ID: `5ffe6be4-9fa6-4f33-b9cd-a9e63a994b92`
+
+Let the agent do more of a Balance pass alone, step by step, as [How far the agent is trusted](../../implementation/mandatory/balance-pass.md#how-far-the-agent-is-trusted) says. It begins after the next Balance pass, and goes in this order:
+
+1. The Game designer secretly spoils one value, and a new agent looks for what is wrong.
+2. When the agent finds it, a Balance pass goes on overnight without the Game designer, within what they approved.
+3. Only then decide whether a program that uses the Claude Agent SDK should carry out the Balance passes in place of a T3 thread. It is worth the work when a Balance pass has to go on for days without an open thread, or when several agents should work on one at once. The command `npm run balance:pass` stays the same either way.
+
+Finished when the Game designer has decided about the last step.
 
 # Make the Combats of the game simpler than those of the simulators
 

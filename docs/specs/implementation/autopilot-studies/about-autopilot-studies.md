@@ -18,11 +18,15 @@ It also keeps the study of each Balance pass, which needs no acceptance, because
 
 [Basic Autopilot AI Study, 2026-11-27, current AI](basic-autopilot-ai-study-2026-11-27-current-ai.md) answers how the Basic Autopilot AI fares after the exhaustion factor of the Combat rating and a Combat margin of 120%. It found that an existential site expires when the Strike team is planned for too few Agents.
 
+## Balance Pass Study, 2026-12-29
+
+[Balance Pass Study, 2026-12-29](balance-pass-2026-12-29.md) answers _how far is the game from its Balance targets, and why?_ It found that the Factions grow faster than the Agency, and that the Odds of a Mission can be trusted while the Combat rating cannot yet.
+
 A study answers either a general question or one the Game designer names, e.g. whether to deploy more Agents on Missions. A further study is added as a document of its own, named by its date and by the subject of a named question, rather than by changing an earlier one, so that each stays the record of its time.
 
 # How they relate
 
-A study measures the Autopilot AIs of the Autopilot AIs family with the Autopilot Simulator of the UI family, against their Autopilot AI Expectations, and makes Balancing runs under Balancing of the Mandatory family. The Autopilot Lab that the studies of November 2026 name was the tool for it before the Autopilot Simulator.
+A study measures the Autopilot AIs of the Autopilot AIs family with the Autopilot Simulator of the UI family, against their Autopilot AI Expectations, and makes Balancing runs under Balancing of the Mandatory family. The study of a Balance pass measures the whole game by the Balance targets, which Balance Pass of the Mandatory family owns. The Autopilot Lab that the studies of November 2026 name was the tool for it before the Autopilot Simulator.
 
 <!-- generated:family-diagram:start -->
 

@@ -1,0 +1,301 @@
+# Balance Pass Study, 2026-12-29
+
+| Metadata | Value |
+| --- | --- |
+| Spec ID | BPSTUDY1 |
+| Family | Autopilot Studies |
+| Audience | Game designer, AI designer, Implementer |
+| Owns | What the Balance pass of 2026-12-29 measured of the game with unchanged values: how far it was from its Balance targets and why, how well the Combat rating and the Odds of a Mission foretold the winner, which changes the agent suggests, and where the time went. |
+| Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Implementation Specification Conventions](../../governance/conventions/implementation-spec-conventions.md) |
+
+# Overview
+
+The Game designer asked for a Balance pass that only measures. No value was varied, and nothing was changed but what they had decided before. So this study tells where the game stood on 2026-12-29, and the next Balance pass begins with it. Its numbers go stale with the next change of the game.
+
+The Odds of a Mission kept their promise: they were off by 2 points at most, where 5 are allowed. The Combat rating was off by up to 27, where 10 are allowed. Eight of the eleven Balance targets that the Game designer had named were missed, and the Basic Autopilot AI won none of 200 Campaigns.
+
+The main cause is that the Factions grow faster than the Agency. The first Response Mission sites of operation levels 2 and 3 came 60 to 80 Turns before the first one of that level was Won, and nearly all Panic comes from sites that Expired.
+
+The agent suggests eleven changes, the most important one first. Each number in them is a guess, because no Variant was played. Where the next Balance pass goes on is said at the end.
+
+# Method
+
+Everything was measured with the values of the day and kept, so each number below can be read again by the name of its run. The Game designer has the same results with charts on the page "First balance report", <https://claude.ai/artifact/WrPDtj61i5b9fA7nPqyPkr>.
+
+## What was approved
+
+The Balancing request that the Game designer approved on 2026-12-29:
+
+| Part | What was asked for |
+| --- | --- |
+| The question | Does the odds model work? How far is the game from each target, and why? |
+| The levels | Level 1 for every [Balance category](../mandatory/balancing.md#glossary): comment on everything, try out nothing, change nothing. Changes that you have decided already are made: less equipment, no Ground factor, and the odds and the quick settling for the [Autopilot](../../design/foundation/engine-contract.md#autopilot). |
+| The Variants | None with another value. Only the cheats of the [Limit cases](../mandatory/balance-pass.md#glossary), e.g. that dice decide each Mission. |
+| The runs | About 2,900 [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map) in steps 7 and 8. The Limit cases in step 5. In steps 10 and 12, 12 [Campaigns](../../design/foundation/core-concepts.md#campaign-and-session) with Tactical combats and 200 that are settled quickly. |
+| The time | 30 hours from the start of step 1, for everything, i.e. building and runs, with one core left free |
+
+Every run stayed within it. One thing was done that the request had not named: 116 Tactical combats that had been kept were fought once more, some up to five times, about 480 in all. They had the same seeds and the same ends, and only served to see what each shot hit.
+
+## What was played
+
+The [Balance pass](../mandatory/balance-pass.md#glossary) itself is `b-pjh8`. The [Odds sample](../../design/mechanics/odds-of-a-mission.md#glossary) and the Limit cases were played before it, on the same day. "The middle" is always the median of the Campaigns.
+
+| Name | What it is | Game build | Seeds |
+| --- | --- | --- | --- |
+| `o-d4o0` | The [Odds sample](../../design/mechanics/odds-of-a-mission.md#glossary): 2,860 Tactical combats, each of another team, 2,293 to learn from and 567 to test by | `4882443` | `odds1` |
+| `tyie` | 12 Campaigns of 100 [Turns](../../design/foundation/engine-contract.md#player-actions-and-turns) with 248 Tactical combats, each fought again with Agents who always hit and with Enemies who always hit | `792cb69` | `plan5-1` to `plan5-12` |
+| 16 [Launches](../../design/ui/screens/autopilot-simulator.md#glossary), each named beside [its result](#what-a-won-mission-costs) | The Limit cases, 40 Campaigns each, in which dice decide the Missions | `792cb69` | `plan5-1` to `plan5-40` |
+| `mrpm` | 12 Campaigns of 100 Turns with 262 Tactical combats | `29c1aba` | `pjh8-1` to `pjh8-12` |
+| `i273` | 200 Campaigns of at most 400 Turns whose Missions were settled quickly | `29c1aba` | `pjh8-1` to `pjh8-200` |
+
+# Balance targets
+
+Nothing was changed, so there is one measurement and no comparison.
+
+| Balance target | Wanted | Measured | Result | Likely cause |
+| --- | --- | --- | --- | --- |
+| Least share of the Missions Won with which a Campaign can end in Victory | At most 70% | 100% with the usual losses, 60% without any | Missed | What a Won [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) costs |
+| Pairs of Weapons in which the more expensive one wins less often | None | – | Not measured | No [Match-up run](../../design/ui/screens/values-screen.md#glossary) was approved. For certain, the laser rifle is worse than the laser pistol. |
+| Pairs of Weapons in which the more expensive one has no higher [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) | None | 5 of 28 | Missed | The combat pistol is rated too high, and the three laser Weapons are rated in the wrong order. |
+| The same for Armor | None | 0 of 21 | Met | – |
+| Combat rating: the largest gap to the [Actual win rate](../../design/mechanics/odds-of-a-mission.md#glossary) | At most 10 points | 27 points (15 to 39) | Missed | It rates pistols and several Frag grenades too high, and it promises even odds for equal Combat ratings. |
+| Odds of a Mission: the largest gap to the Actual win rate | At most 5 points | 2 points (0 to 16) | Met. The command calls it open, because chance could still hide a larger gap in one of the ranges. | – |
+| Panic after Turn 100 | At most 20% | 42% (24% to 53%) | Missed | [Mission sites](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of operation levels 3 and 4 that nobody could win yet |
+| Response Missions of operation level 3 that are Won in the first 100 Turns | At least 50% | 0 of 38 | Missed | The Deployable Agents had 31% of the Combat rating of the Enemies there. |
+| Agents who wear Armor after Turn 100 | At least 50% | Nobody in 10 of 12 Campaigns | Missed | Ballistic vests unlock at about Turn 100, and the Basic Autopilot AI buys Armor last. |
+| Campaigns won | At least 80% | 0 of 200 | Missed | Panic ended 169, money below zero 25, and an operation of level 5 ended 12; six had two of these reasons. |
+| Turn of the Victory | 250 to 350 | – | Not measured | There was no Victory. |
+| Victories with at most 70% of the Missions Won | At least one | None | Missed | There was no Victory. |
+
+The targets for [Explosives](../../design/mechanics/tactical-combat.md#blasts) cannot fail any more, because only the Frag grenade can still be bought.
+
+# Why the targets are missed
+
+Most of the missed [Balance targets](../mandatory/balance-pass.md#glossary) have one cause in common: a dangerous Mission site comes long before anybody can win there. What a Won Mission costs is the second one.
+
+## The Factions are far ahead of the Agency
+
+In the 200 Campaigns of `i273`, the first Mission site of each operation level came up and was Won at these Turns:
+
+| Response Mission sites | First one, middle | First one Won, middle | Campaigns in which one was Won | Combat rating with which every second one is Won |
+| --- | --- | --- | --- | --- |
+| Operation level 2 | Turn 27 | Turn 91 | 179 of 200 | 630 to 1,530 |
+| Operation level 3 | Turn 50 | Turn 131 | 78 of 200 | 2,560 to 6,180 |
+| Operation level 4 | Turn 79 | Never | 0 of 200 | 10,400 to 13,100 |
+
+The middle one of these Campaigns had Deployable Agents with a Combat rating of 346 together at Turn 50, 1,423 at Turn 100, and 3,422 at Turn 150. All of its Agents together had 1,725, 3,456, and 7,311.
+
+## Where Panic comes from
+
+On average the 12 Campaigns with Tactical combats stood at 40.2% after Turn 100: 2.6 points from operation level 1, 11.1 from level 2, 15.8 from level 3, and 16.7 from level 4, less 6.0 for Won Initiative Missions. Lost Missions brought only 0.9 of them, and the rest came from sites that Expired.
+
+Better play alone would save little. If everybody who was not on [Recovery](../../design/mechanics/agents-spec.md#assignments) could have gone at once, they would have had 1.5 times the Combat rating of the Enemies at all 28 Expired sites of level 1, at 29 of the 63 of level 2, at 2 of the 38 of level 3, and at none of the 20 of level 4. That is 8 points at most. With the [Transport cap](../../design/mechanics/domain-model.md#agency-and-agents) as it was, it is 4.
+
+## Too few Agents are Deployable, and they are too weak
+
+The Basic Autopilot AI sends only about a quarter of its Agents on each Mission. Four things hold it back:
+
+- **A [Response Mission site](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of operation levels 1 to 4 lasts one Turn.** Calling an [Agent](../../design/mechanics/domain-model.md#agency-and-agents) back from [Contracting](../../design/mechanics/agents-spec.md#assignments) takes one Turn too, so whoever is not Deployable at that moment cannot help.
+- **From Turn 76 to 100,** 36% of the Agents are on Contracting, 18% on Recovery, 16% on [Standby](../../design/mechanics/agents-spec.md#assignments), 11% in [Training](../../design/mechanics/agents-spec.md#assignments), 9% [In transit](../../design/mechanics/domain-model.md#agency-and-agents), 5% on an [Investigation](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), and 5% on a Mission.
+- **Money until Turn 100:** 46,000 come in, of which Contracting brings 33,000. Upkeep takes 31,500, [Upgrades](../../design/mechanics/domain-model.md#agency-and-agents) 10,100, hiring 2,800, and [Items](../../design/mechanics/equipment.md#glossary) 900. The Basic Autopilot AI leaves 1,200 to 1,500 idle all the time.
+- **Losses:** 11% of those who go on a Mission die. The [Average level](../../design/mechanics/attributes.md#glossary) of the middle Agent stays at 3.6 from Turn 50 to Turn 150.
+
+The [Campaign estimator](../../design/ui/campaign-estimator.md#glossary) with the values of today and other assumptions about the Player tells the [Panic](../../design/mechanics/domain-model.md#campaign-standing) after Turn 100 and the end:
+
+| Agents on each Mission         | Teams as strong as today | A third stronger         | Twice as strong          |
+| ------------------------------ | ------------------------ | ------------------------ | ------------------------ |
+| 25%, as the Basic Autopilot AI | 42%, Defeat at Turn 155  | 35%, Victory at Turn 365 | 27%, Victory at Turn 334 |
+| 30%                            | 36%, Defeat at Turn 174  | 30%, Victory at Turn 346 | 23%, Victory at Turn 325 |
+| 35%                            | 31%, Victory at Turn 366 | 27%, Victory at Turn 338 | 20%, Victory at Turn 320 |
+
+It is a little too kind, because the 200 Campaigns ended at Turn 146.
+
+## What a Won Mission costs
+
+Campaigns won of 40, when dice decide the Missions:
+
+| Missions Won | 50% | 60% | 70% | 80% | 90% | 100% |
+| --- | --- | --- | --- | --- | --- | --- |
+| Nobody is hurt | 0, `hw5k` | 6, `x06a` | 19, `976v` | 33, `yyh1` | 36, `047n` | 40, `6pip` |
+| Usual losses: in a Won Mission 6% dead, 5.4% [Incapacitated](../../design/mechanics/combat.md#condition-and-strength-in-a-fight), 31% hurt | 0, `2brc` | 0, `2u2a` | 0, `1na6` | 0, `ybfr` | 1, `y39n` | 19, `zsmg` |
+
+The dice hurt a strong team as much as a weak one, and a Tactical combat does not. Of a team that wins with at least twice the Combat rating of the Enemies 2.7% die, and of a weaker one that wins 8.5%. So the truth lies between the two rows.
+
+With no Mission Won, money falls below zero at Turn 64 (`9mre`), and with the usual losses at Turn 83 (`1bmo`). With every Mission Won by a single Agent, all 40 Campaigns end in Victory (`sfy4`, and `lb40` with the usual losses).
+
+# How well the winner was foretold
+
+A fifth of the Odds sample was set aside for this test, so the [Odds model](../../design/mechanics/odds-of-a-mission.md#glossary) has never seen these Tactical combats.
+
+| In the 567 Tactical combats of the test             | Odds of a Mission | Combat rating | 200 Quick combats |
+| --------------------------------------------------- | ----------------- | ------------- | ----------------- |
+| Off on average, where chance alone makes 2.7 points | 1.3 points        | 16.6 points   | 2.4 points        |
+| Off at most                                         | 2.1 points        | 27.1 points   | 4.3 points        |
+| Winners named                                       | 82%               | 71%           | 75%               |
+| Log loss                                            | 0.382             | 0.588         | 0.503             |
+
+- **In Campaigns:** in the 262 Missions of `mrpm` the odds told 87.7% on average, and 88.5% were Won.
+- **For a single team:** the odds are within 5 points for 76% of the teams, and within 10 for 93%. From 20% to 80% only every second team is within 5.
+- **Where the odds are off beyond chance:** only at Counter civilian terror, where they told 23% and 10% of 29 were Won. Weapons for long distances win up to 6 points more often on open ground than told, and less often on close ground.
+- **Where the Combat rating is off:** at equal Combat ratings the Agents won 26% of 427 Tactical combats. They need 1.3 times that of the Enemies. It is worst for teams with many Frag grenades, which should have won 95% and won 50%.
+- **What helped the odds:** the Average level as a power, [Health](../../design/mechanics/attributes.md#glossary) and armor together, the Weapon, [exhaustion](../../design/mechanics/agents-spec.md#condition-of-a-combatant) above 30 points, and a fixed amount for each Explosive.
+- **Half of the Tactical combats** give a log loss of 0.395 in place of 0.382.
+
+If the Combat rating took all its numbers from the [Odds model](../../design/mechanics/odds-of-a-mission.md#glossary), with even odds at 1.39 times the Combat rating of the Enemies, its largest gap in the same test would be 6 points, and it would name 80% of the winners.
+
+## Missions that are settled quickly
+
+A Campaign whose Missions are settled quickly goes much like one with Tactical combats, in about an eightieth of the time for each Turn.
+
+| After Turn 100, on average  | 12 Campaigns with Tactical combats | 200 settled quickly |
+| --------------------------- | ---------------------------------- | ------------------- |
+| Panic                       | 40.2%                              | 42.4%               |
+| Missions Won, Lost, Expired | 19.3, 2.5, 12.5                    | 17.5, 2.3, 14.0     |
+| Agents                      | 48.8                               | 45.6                |
+
+One fault is known: in a Won Mission at Foil business extortion 1.4 to 1.8% of the Agents die in a Tactical combat, and 8% when it is settled quickly.
+
+# Suggested changes
+
+The causes are measured, and every suggested number is a guess. Suggestions 2 to 4 take their effect on Panic from the estimator above.
+
+| Nr | Change | Today | Suggested | Why | How sure | To be measured again |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | The Factions grow more slowly: `lasts_turns` of the [Faction activity levels](../../design/mechanics/factions.md#glossary) from Faint to War | 20 to 30 Turns | 35 to 50 | The first site of level 3 would come at about Turn 68, of level 4 at Turn 115, and of level 5 at Turn 290 in place of 189. Panic after Turn 100 would be about 15 to 20%. | Sure of the cause | Campaigns |
+| 2 | Rifles and ballistic vests unlock one step earlier | By interrogating a Lieutenant, at about Turn 100 | By interrogating a Handler, at about Turn 50 | Both together make an Agent about twice as strong for 230 money. | Fairly sure; only helps after 6 | Campaigns |
+| 3 | A Mission teaches more: `mission_points` | 200 | 400 | An Agent goes on about two Missions in 100 Turns, and a Recruit needs both for one level. | Fairly sure | Campaigns, later the Odds sample |
+| 4 | Agents recover faster: `health_recovery_pct_per_turn` | 2% | 4% | Nearly a quarter of the Agents are on Recovery from Turn 26 to 75. The Basic Autopilot AI spends 4,750 of 10,125 money for Upgrades on it. | Sure of the cause | Campaigns |
+| 5 | Response Mission sites of operation levels 1 to 4 wait: `expires_in_turns` | 1 Turn | 3 | The 41% of the Agents on Contracting or an Investigation could help. It is worth about 4 points of Panic, and 7 with 8 more places in the Transport cap. | Sure of the cause; it may be on purpose | Campaigns |
+| 6 | The Basic Autopilot AI, before everything else in time | Buys Armor last, leaves money idle, can go bankrupt | A study of these three faults | Six [Balance targets](../mandatory/balance-pass.md#glossary) are measured by it. | Sure | Campaigns |
+| 7 | The Combat rating takes its numbers from the Tactical combats | See the table of the Items | The numbers of the Odds model | Its largest gap falls from 27 to 6 points, and 2 instead of 5 pairs of Weapons stay in the wrong order. | Sure of the direction, each number within a tenth | About 500 Tactical combats, because a side also considers retreating by it |
+| 8 | The laser rifle | 800 money, no [Burst](../../design/mechanics/tactical-combat.md#shots) | A Burst like that of the rifle, 450 money | The laser pistol for 300 is better. | Sure that it is too weak | Its Tactical combats, the Odds model, Campaigns |
+| 9 | The Tactical AI stops shooting at somebody who has gone | 28% of the shots of the Agents | Whoever has shot at a place for a whole [Phase](../../design/mechanics/combat.md#combat-rounds-and-results) without a hit thinks less of it | 16% of the promised hits never come. | Sure | Everything that is fought, so together with 8 |
+| 10 | [Team limit](../../design/mechanics/missions.md#glossary) of the regional stronghold | 40 | 60 | Its Enemies have 3.2 times the Combat rating of those at the logistics hub, which has the same Team limit. | Sure that the step is steep | About 140 Tactical combats, Campaigns |
+| 11 | Reward for a [Response Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of operation level 3 | 600 money | 1,000 | For each 1,000 of the Enemies' Combat rating it pays 131 to 317, level 4 pays 308 to 391. | Sure of the numbers | Campaigns |
+
+# What each Item is worth
+
+The Combat rating of a [Standard Agent](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) with each Item, today and as it would have to be by the Tactical combats:
+
+| Item                      | Price | Today | By the Tactical combats |
+| ------------------------- | ----- | ----- | ----------------------- |
+| Basic pistol              | 6     | 85    | 65 (57 to 74)           |
+| Combat pistol             | 10    | 105   | 75 (69 to 82)           |
+| Rifle                     | 30    | 100   | 100                     |
+| Augmented rifle           | 80    | 110   | 146 (134 to 159)        |
+| Machine gun               | 140   | 110   | 142 (127 to 158)        |
+| Laser pistol              | 300   | 145   | 253 (230 to 278)        |
+| Laser rifle               | 800   | 135   | 202 (182 to 223)        |
+| Augmented laser rifle     | 1,000 | 125   | 272 (243 to 305)        |
+| Padded jacket             | 50    | 105   | 114                     |
+| Ballistic vest            | 200   | 118   | 160                     |
+| Reinforced ballistic vest | 270   | 122   | 177                     |
+| Tactical armor            | 500   | 134   | 228                     |
+| Battle suit               | 1,200 | 141   | 265                     |
+| Reinforced battle suit    | 2,100 | 148   | 303                     |
+| Augmented battle suit     | 4,000 | 161   | 383                     |
+| First Frag grenade        | 10    | 130   | 148                     |
+| Each further one          | 10    | 130   | 114                     |
+
+- **The rifle beats the combat pistol.** In 89 Tactical combats with both in one team, the [Damage dealt](../../design/mechanics/combat.md#combat-rounds-and-results) in each [Combat round](../../design/mechanics/combat.md#combat-rounds-and-results) in which its owner could act was 2.97 with a rifle and 2.07 with a combat pistol. Near the Enemies the rifle is 12% ahead, and far from them 74%. It is not the aiming, because only 3% of its shots are [Aimed shots](../../design/mechanics/tactical-combat.md#shots), but the Burst, to which 90% of them belong. So only the Combat rating of the combat pistol is wrong.
+- **The laser rifle is too weak.** In 27 Tactical combats with both in one team, it was 10.7 beside 12.9 for the laser pistol.
+
+# What makes no sense in the values
+
+What is among the suggested changes is not named again. "Purpose" marks what may be meant so.
+
+- **Frag grenades:** four for 40 money make the Combat rating 2.9 times as high, and the best Armor for 4,000 money 1.6 times.
+- **Training:** one Mission brings as much as 20 Turns of it. The Upgrade [Training gain](../../design/mechanics/agents-spec.md#growth) for 1,000 money brings each of 10 Agents half a Mission more in 50 Turns.
+- **Panic:** a Won Response Mission never lowers it. Purpose.
+- **Outposts** can be raided for ever, for 4,000 money each, and 4 Agents of level 5 find the next one in about 3 Turns. Likely an exploit.
+- **Operations of level 5:** a single one that is Lost or Expires ends the Campaign. One has come in half of all Campaigns by Turn 189.
+- **Turns 1 to 20** have one Mission site at Turn 3 and no other before Turn 11. Purpose.
+- **Exhaustion** lowers the Combat rating only above 70 points, but it counts in a Tactical combat from 30 on.
+- **Upgrades** keep their price for ever, while the income grows.
+- **An HQ raid** pays 100,000 money, when there is hardly anything left to buy.
+- **Commanders and Cult leaders** carry no Explosive, and High commanders carry two. Purpose.
+
+# What was tried and given up
+
+None of these was a change of the game.
+
+- **For the Odds model:** the number of Agents, the two best Agents, Armor against the damage of the Enemies, armor apart from Health, a slope of its own for each Mission site, a start from the [Quick combats](../../design/mechanics/quick-combat.md#glossary), and how clearly a Combat was won. None made it foretell better.
+- **For quick settling:** numbers of its own for each Mission site would need twice as many Tactical combats.
+- **A first Odds sample** was stopped after 23 to 35 Tactical combats, because its Agents had set out with other numbers of rounds than in a Campaign.
+
+# What was foretold, and what came out
+
+The agent wrote down each of these numbers before its run.
+
+| What | Foretold | Came out |
+| --- | --- | --- |
+| Panic after Turn 100, with Tactical combats and settled quickly | 40%, 41% | 42%, 43% |
+| Missions Won by Turn 100, with Tactical combats and settled quickly | 19, 19 | 19.3, 17.5 |
+| Turn of the Defeat | 152 | 146 |
+| Share Won of the Tactical combats | 84% | 88.5% |
+| Every Mission Won without losses: Campaigns won | 95% | 100% |
+| Every Mission Won with the usual losses: Campaigns won | 90% | 48% |
+| 90% of the Missions Won with the usual losses: Campaigns won | 50% | 3% |
+| 70% of the Missions Won without losses: Campaigns won | 25% | 48% |
+| No Mission Won | Panic at Turn 126 | Money below zero at Turn 64 |
+| Agents dead in the Tactical combats of `tyie` | 4% | 11% |
+| Enemies who always hit: Tactical combats that the Agents win | 60% | 9% |
+| Rifle beside combat pistol | Equal | The rifle is better |
+| Time for the Odds sample, the Limit cases, and the Campaigns | 2 h, 20 min, 16 min | 3 h, 32 min, 8 min |
+
+The agent foretold well how the game goes as it is, and badly how it goes under other conditions. Above all, it thought too little of losses. So the causes above are to be trusted more than the sizes of the suggested changes.
+
+The Campaign estimator had said that every Campaign is won, at Turn 256. It had assumed 60% of the Agents on each Mission and few losses. Since then it begins with what the Basic Autopilot AI does.
+
+# Surprises, and what is worth watching
+
+The agent had expected none of the following:
+
+- **28% of the shots of the Agents** go at an [Enemy](../../design/mechanics/domain-model.md#combatants) who has knelt, Ducked, or gone since anybody saw them. Of these 3% hit, where 15% are promised. At an Enemy in sight 25.1% hit, where 25.5% are promised.
+- **Aim decides nearly everything.** Agents who always hit win every Tactical combat of `tyie`, and against Enemies who always hit they win 9%.
+- **The Basic Autopilot AI goes bankrupt** in 25 of 200 Campaigns, because after a Lost [Initiative Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) it neither dismisses anybody nor fills its places on Contracting.
+
+| Name         | Why it is worth watching                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------ |
+| `mrpm-8`     | The best of the 12 Campaigns with Tactical combats: 67 Agents and 20% Panic after Turn 100 |
+| `mrpm-9`     | The worst one: 34 Agents and 64% Panic, 14 sites Expired                                   |
+| `i273-5`     | Bankrupt at Turn 124: of 33 Agents 12 are on Recovery and 7 on Contracting                 |
+| `mrpm-9/9`   | Lost with odds of 86%: one Handler deals 227 damage, and all eight Agents together 154     |
+| `mrpm-10/16` | Lost with odds of 97%: four of six Agents die at a safehouse                               |
+
+# Where the time went
+
+The computer fought and played for 4 h 10 min, on 12 threads with one core left free.
+
+| What | Time | How hard the processor worked |
+| --- | --- | --- |
+| Limit cases | 32 min | – |
+| Drawing the teams of the Odds sample by Quick combats | 6 min 31 s | – |
+| Tactical combats of the Odds sample | 2 h 59 min | 99% of 12 threads at work, 16 ended in a minute |
+| 200 Campaigns settled quickly | 1 min 34 s | 11.7 threads at work |
+| 12 Campaigns with Tactical combats | 6 min 12 s | 9.7 threads at work, idle for 1 min 11 s at the end |
+| Kept Tactical combats fought once more to see each shot | 23 min | – |
+
+| Question | Answer |
+| --- | --- |
+| What was waited for? | About half an hour in all, for the Campaigns and for the kept Tactical combats. The Odds sample was fought while the next steps were built. The ten slowest Tactical combats took 203 to 235 s, nine of them at Defend against HQ assault and one at Foil bioweapon release, with 49 to 64 Agents. The middle one took 30 s. Of the 37 minutes of `b-pjh8` itself, 27 were the agent's own work, above all the search for the causes. |
+| What did it bring? | The Odds model, the [Aftermath model](../../design/mechanics/odds-of-a-mission.md#glossary), the Limit cases, and this measurement. No [Variant](../../design/foundation/variants.md#glossary) was played, so none was dropped. |
+| Were the estimates wrong? | The Campaign estimator was, as said above. It cost no run, because it was corrected afterwards. |
+| Did the processor work hard enough? | Yes for the Odds sample. A Campaign with Tactical combats cannot be split, so some threads were idle at the end. |
+| How much did it help to work side by side? | 31.1 Tactical combats ended in a minute with 12 threads and 5.3 with one, so 5.8 times as many. |
+| What should change next time? | A command that lays out the causes saves up to 27 minutes of the agent's own work. Half as many Tactical combats for a first look after a change of a Weapon save 1 h 30 min. A new way of counting that is first checked on one Tactical combat saves 20 min. |
+
+# Where to go on
+
+Nothing of this begins before the Game designer has answered, and each step waits for the one before it.
+
+1. **The Game designer chooses** which suggestions may be tried and gives the [Permission levels](../mandatory/balancing.md#glossary). Suggestions 1 to 5 need level 2 for the clock of the Factions, Recovery and research, and [Attribute points](../../design/mechanics/attributes.md#glossary), and suggestion 6 needs it for the Basic Autopilot AI.
+2. **The agent would begin with the Basic Autopilot AI,** in a study of its own, because the values would otherwise be tuned to a Player who makes its mistakes. On 2026-12-28 the Game designer had wanted it to wait until the game is balanced, so this is for them to decide.
+3. **Suggestions 1 to 5 are tried each alone,** then the best ones together. They change no Tactical combat, so the Odds sample stays valid, and 200 Campaigns that are settled quickly take 1.5 minutes. At the end 12 Campaigns with Tactical combats check the result.
+4. **Suggestion 7** needs about 500 Tactical combats and no Campaign.
+5. **Suggestions 8 and 9 come last and together,** because each makes the Odds sample stale.
+
+Two rules of the Balance passes themselves are open as well:
+
+- **The Balance target for Response Missions of operation level 3** counts the first 100 Turns. With suggestion 1 the first of them would come at about Turn 68, so the agent would count until Turn 150.
+- **Some values belong to no Balance category,** so nobody may change them: what an Upgrade does, the [Agent cap](../../design/mechanics/domain-model.md#agency-and-agents) at the start, and with how many Agents and with which level, Weapon, and Armor a Campaign starts. The agent suggests a category of their own.
