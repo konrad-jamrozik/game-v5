@@ -21,7 +21,9 @@ Run the targeted checks while iterating. They give faster, narrower feedback tha
 
 | Change | Targeted checks |
 | --- | --- |
-| Specifications under `docs/specs/` | `npm run lint:specs`, then `npm run docs:generate`, and commit the regenerated files in `docs/derived/` and the Family overview diagrams |
+| Specifications under `docs/specs/` | `npm run lint:specs`, then `npm run docs:generate`, and commit the regenerated files in `docs/derived/` and `docs/images/` |
+| Drawings under `visuals/` | `npm run docs:generate`, then `npm run docs:look -- <document>`, and look at the pictures; commit the regenerated files in `docs/images/visuals/` |
+| How the pages look, i.e. `scripts/spec-pages/` or `visuals/kit/` | `npm run docs:generate`, `npm run docs:pages`, and a look at some pages on a wide and on a narrow window |
 | Game data under `content/`, including Compendium articles | `npm run compendium:check`, then `npm run docs:generate`, and commit the regenerated `docs/derived/compendium.md` |
 | Other Markdown or configuration files | `npm run format:check` (or `npm run format` to fix) |
 | Tests in `test/` | `npm test` (or `npm run test:watch`), `npm run lint:code` |
@@ -46,4 +48,4 @@ Run `npm run fix` once after the last edit, review what it changed, e.g. the ter
 
 ## What checks do not prove
 
-The specification linter, the Compendium check, and the derived-view check are deterministic structural checks. They confirm registration, links, references, the resolution and coverage of Compendium articles, and generated views. The Compendium check does not prove that an article states a rule correctly; compare each formula with the code of the Implementation, which holds the exact rule. A clean result does not prove that a specification is semantically correct, that its gameplay is sound, or that it agrees with the [Game Design Brief](game-design-brief.md). Review those properties separately.
+The specification linter, the Compendium check, and the derived-view check are deterministic structural checks. They confirm registration, links, references, the resolution and coverage of Compendium articles, and generated views. The Compendium check does not prove that an article states a rule correctly; compare each formula with the code of the Implementation, which holds the exact rule. The check of the drawings finds a text that touches something and a label that the document does not say, but not a drawing that is wrong or hard to read; look at its picture. A clean result does not prove that a specification is semantically correct, that its gameplay is sound, or that it agrees with the [Game Design Brief](game-design-brief.md). Review those properties separately.

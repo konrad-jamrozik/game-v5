@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="424" viewBox="0 0 1060 424" role="img" aria-label="The number of Campaigns won of 40, by the share of the Missions Won. When nobody is hurt, it rises from none at 50% over 19 of 40 at 70% to all at 100%. With the usual losses, it stays near none up to 90% and reaches 19 of 40 at 100%." data-smallest-text="14">
+<!-- Drawn by visuals/balance-pass-2026-12-29/won-mission-costs.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-axis{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#9C978A}
+.v-smallStrong{font:600 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-first{fill:none;stroke:#4AA3DF;stroke-width:2.5;stroke-linejoin:round}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-hit{fill:transparent}
+.v-second{fill:none;stroke:#F07015;stroke-width:2.5;stroke-linejoin:round}
+.v-secondDot{fill:#F07015;stroke:#0D0D0B;stroke-width:2}
+.v-end{text-anchor:end}
+.v-halo{paint-order:stroke;stroke:#0D0D0B;stroke-width:7px;stroke-linejoin:round}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1060" height="424" fill="#0D0D0B"/>
+<path class="v-base" d="M60 364H860"/>
+<path class="v-grid" d="M60 284H860"/>
+<path class="v-grid" d="M60 204H860"/>
+<path class="v-grid" d="M60 124H860"/>
+<path class="v-grid" d="M60 44H860"/>
+<path class="v-second" d="M90.8 364H244.6H398.5H552.3L706.2 356L860 212"/>
+<path class="v-first" d="M90.8 364L244.6 316L398.5 212L552.3 100L706.2 76L860 44"/>
+<g class="v-tip"><title>Usual losses, 50% of the Missions Won
+0 of 40 Campaigns won</title><circle class="v-secondDot" cx="90.8" cy="364" r="7"/><circle class="v-hit" cx="90.8" cy="364" r="13"/></g>
+<g class="v-tip"><title>Usual losses, 60% of the Missions Won
+0 of 40 Campaigns won</title><circle class="v-secondDot" cx="244.6" cy="364" r="7"/><circle class="v-hit" cx="244.6" cy="364" r="13"/></g>
+<g class="v-tip"><title>Usual losses, 70% of the Missions Won
+0 of 40 Campaigns won</title><circle class="v-secondDot" cx="398.5" cy="364" r="7"/><circle class="v-hit" cx="398.5" cy="364" r="13"/></g>
+<g class="v-tip"><title>Usual losses, 80% of the Missions Won
+0 of 40 Campaigns won</title><circle class="v-secondDot" cx="552.3" cy="364" r="7"/><circle class="v-hit" cx="552.3" cy="364" r="13"/></g>
+<g class="v-tip"><title>Usual losses, 90% of the Missions Won
+1 of 40 Campaigns won</title><circle class="v-secondDot" cx="706.2" cy="356" r="7"/><circle class="v-hit" cx="706.2" cy="356" r="13"/></g>
+<g class="v-tip"><title>Usual losses, 100% of the Missions Won
+19 of 40 Campaigns won</title><circle class="v-secondDot" cx="860" cy="212" r="7"/><circle class="v-hit" cx="860" cy="212" r="13"/></g>
+<g class="v-tip"><title>Nobody is hurt, 50% of the Missions Won
+0 of 40 Campaigns won</title><circle class="v-firstDot" cx="90.8" cy="364" r="7"/><circle class="v-hit" cx="90.8" cy="364" r="13"/></g>
+<g class="v-tip"><title>Nobody is hurt, 60% of the Missions Won
+6 of 40 Campaigns won</title><circle class="v-firstDot" cx="244.6" cy="316" r="7"/><circle class="v-hit" cx="244.6" cy="316" r="13"/></g>
+<g class="v-tip"><title>Nobody is hurt, 70% of the Missions Won
+19 of 40 Campaigns won</title><circle class="v-firstDot" cx="398.5" cy="212" r="7"/><circle class="v-hit" cx="398.5" cy="212" r="13"/></g>
+<g class="v-tip"><title>Nobody is hurt, 80% of the Missions Won
+33 of 40 Campaigns won</title><circle class="v-firstDot" cx="552.3" cy="100" r="7"/><circle class="v-hit" cx="552.3" cy="100" r="13"/></g>
+<g class="v-tip"><title>Nobody is hurt, 90% of the Missions Won
+36 of 40 Campaigns won</title><circle class="v-firstDot" cx="706.2" cy="76" r="7"/><circle class="v-hit" cx="706.2" cy="76" r="13"/></g>
+<g class="v-tip"><title>Nobody is hurt, 100% of the Missions Won
+40 of 40 Campaigns won</title><circle class="v-firstDot" cx="860" cy="44" r="7"/><circle class="v-hit" cx="860" cy="44" r="13"/></g>
+<text class="v-tick v-end" x="50" y="369" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-end" x="50" y="289" textLength="16.8" lengthAdjust="spacingAndGlyphs">10</text>
+<text class="v-tick v-end" x="50" y="209" textLength="16.8" lengthAdjust="spacingAndGlyphs">20</text>
+<text class="v-tick v-end" x="50" y="129" textLength="16.8" lengthAdjust="spacingAndGlyphs">30</text>
+<text class="v-tick v-end" x="50" y="49" textLength="16.8" lengthAdjust="spacingAndGlyphs">40</text>
+<text class="v-tick v-middle" x="90.8" y="386" textLength="25.2" lengthAdjust="spacingAndGlyphs">50%</text>
+<text class="v-tick v-middle" x="244.6" y="386" textLength="25.2" lengthAdjust="spacingAndGlyphs">60%</text>
+<text class="v-tick v-middle" x="398.5" y="386" textLength="25.2" lengthAdjust="spacingAndGlyphs">70%</text>
+<text class="v-tick v-middle" x="552.3" y="386" textLength="25.2" lengthAdjust="spacingAndGlyphs">80%</text>
+<text class="v-tick v-middle" x="706.2" y="386" textLength="25.2" lengthAdjust="spacingAndGlyphs">90%</text>
+<text class="v-tick v-middle" x="860" y="386" textLength="33.6" lengthAdjust="spacingAndGlyphs">100%</text>
+<text class="v-axis" x="60" y="28" textLength="149.8" lengthAdjust="spacingAndGlyphs">Campaigns won, of 40</text>
+<text class="v-axis v-end" x="860" y="410" textLength="93.2" lengthAdjust="spacingAndGlyphs">Missions Won</text>
+<text class="v-smallStrong v-end v-halo" x="846" y="202" textLength="53" lengthAdjust="spacingAndGlyphs">19 of 40</text>
+<text class="v-smallStrong" x="878" y="217" textLength="85.8" lengthAdjust="spacingAndGlyphs">Usual losses</text>
+<text class="v-smallStrong v-end v-halo" x="384.5" y="202" textLength="53" lengthAdjust="spacingAndGlyphs">19 of 40</text>
+<text class="v-smallStrong" x="878" y="49" textLength="100.4" lengthAdjust="spacingAndGlyphs">Nobody is hurt</text>
+</svg>

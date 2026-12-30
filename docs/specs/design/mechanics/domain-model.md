@@ -127,30 +127,7 @@ Some concepts come into being and change during a Campaign, some are game data t
 
 A repeated Investigation of one Lead, or a second Mission site with the same Archetype, is a distinct Campaign instance, and so are a Mission and its Mission site. A concept can include facts hidden from the player.
 
-```mermaid
-flowchart TD
-    CampaignState["Campaign state"] -->|contains one| Agency["Agency"]
-    Agency -->|employs| Agents["Agents"]
-    CampaignState -->|contains| Factions["Factions"]
-    CampaignState -->|contains| Investigations["Investigations"]
-    CampaignState -->|contains| MissionSites["Mission sites"]
-    CampaignState -->|contains| Missions["Missions"]
-    Investigations -->|each investigates| Lead["One Lead GDR"]
-    Agents -->|each has| Assignment["Assignment and Agent status"]
-    Assignment -->|can reference| Investigations
-    Assignment -->|when Deployed, references| Missions
-    Agents -->|each has| Participation["Participation history"]
-    Participation -->|records past| Investigations
-    Participation -->|records past| Missions
-    MissionSites -->|each owns| Enemies["Enemies"]
-    MissionSites -->|each retains| Origin["Investigation origin, Faction operation occurrence origin, or origin in game data"]
-    Missions -->|each takes place at one| MissionSites
-    Missions -->|each holds| Team["Current team"]
-    CampaignState -->|Turn report holds one per Mission resolved in the latest Advance turn| Result["Tactical combat reports"]
-    Result -->|each names its| Missions
-```
-
-Arrows show the labelled relationships, not inheritance.
+![Boxes for the concepts, and lines that say how one relates to another. A Faction carries out a Faction operation occurrence, which creates one Response Mission site; such a Mission site is created by an occurrence or created by game data at a fixed turn number. An Investigation investigates one Lead, which is a GDR, no Campaign instance, and can create one Initiative Mission site. Both kinds are a Mission site and hold Enemies, each present at one Mission site. The Agency, one in every Campaign, employs Agents, each with one Assignment and a Participation history. Agents work as a team on an Investigation, or fight as a team in a Mission. A Mission takes place at one Mission site and leaves a Tactical combat report in the Turn report.](../../../images/visuals/domain-model/relations.svg 'Work reaches the Agency from two sides, by its own Investigations and by the operations of the Factions, and both lead to a Mission site. Each line reads from its start to its arrow.')
 
 ## How concepts relate
 

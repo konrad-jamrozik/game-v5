@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="1000" viewBox="0 0 1060 1000" role="img" aria-label="Both together decide what a Player could have by each Turn, from the estimate, and choose teams and Mission sites that are different on purpose, and only those whose fight is open. The agent does the rest. Fight them all, each team one Tactical combat. Learn from most of them. Test with the others. Adjust the numbers of the Odds model, the Aftermath model, and the Combat rating, with Match-ups for the Combat rating. Compare what they foretell with the Actual win rate. When that is too far off, the numbers are adjusted again. When it is close enough, test once more with Combats of real Campaigns. When these are close enough too, the numbers are right. When they are too far off, half of them join those to learn from, and the other half becomes the test." data-smallest-text="16">
+<!-- Drawn by visuals/balance-pass/learning-and-testing.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-body{font:400 18px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-note{font:400 18px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-title{font:600 23px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-agent{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-back{fill:none;stroke:#4AA3DF;stroke-width:2}
+.v-backHead{fill:#4AA3DF}
+.v-both{fill:#151512;stroke:#FF7A1A;stroke-width:3;stroke-dasharray:10 6}
+.v-final{fill:#22211C}
+.v-go{fill:none;stroke:#E8E4D8;stroke-width:2}
+.v-goHead{fill:#E8E4D8}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1060" height="1000" fill="#0D0D0B"/>
+<path class="v-go" d="M606 92V132"/>
+<path class="v-goHead" d="M606 142L601 131H611Z"/>
+<path class="v-go" d="M606 242V282"/>
+<path class="v-goHead" d="M606 292L601 281H611Z"/>
+<path class="v-go" d="M606 370V403H396V424"/>
+<path class="v-goHead" d="M396 434L391 423H401Z"/>
+<path class="v-go" d="M606 370V403H816V424"/>
+<path class="v-goHead" d="M816 434L811 423H821Z"/>
+<path class="v-go" d="M396 512V566"/>
+<path class="v-goHead" d="M396 576L391 565H401Z"/>
+<path class="v-go" d="M816 512V566"/>
+<path class="v-goHead" d="M816 576L811 565H821Z"/>
+<path class="v-go" d="M204 627H224"/>
+<path class="v-goHead" d="M234 627L223 632V622Z"/>
+<path class="v-go" d="M556 612H644"/>
+<path class="v-goHead" d="M654 612L643 617V607Z"/>
+<path class="v-back" d="M656 644H568"/>
+<path class="v-backHead" d="M558 644L569 639V649Z"/>
+<path class="v-go" d="M736 676V734"/>
+<path class="v-goHead" d="M736 744L731 733H741Z"/>
+<path class="v-go" d="M606 822V878"/>
+<path class="v-goHead" d="M606 888L601 877H611Z"/>
+<path class="v-back" d="M396 784H20V474H224"/>
+<path class="v-backHead" d="M234 474L223 479V469Z"/>
+<path class="v-back" d="M816 784H1032V474H988"/>
+<path class="v-backHead" d="M978 474L989 469V479Z"/>
+<path class="v-back" d="M323.5 974H351.5"/>
+<path class="v-backHead" d="M361.5 974L350.5 979V969Z"/>
+<rect class="v-both" x="397.5" y="17.5" width="417" height="73"/>
+<rect class="v-both" x="397.5" y="145.5" width="417" height="95"/>
+<rect class="v-agent" x="396.8" y="294.8" width="418.5" height="74.5"/>
+<rect class="v-agent" x="236.8" y="436.8" width="318.5" height="74.5"/>
+<rect class="v-agent" x="656.8" y="436.8" width="318.5" height="74.5"/>
+<rect class="v-agent" x="44.8" y="578.8" width="158.5" height="96.5"/>
+<rect class="v-agent" x="236.8" y="578.8" width="318.5" height="96.5"/>
+<rect class="v-agent" x="656.8" y="578.8" width="318.5" height="96.5"/>
+<rect class="v-agent" x="396.8" y="746.8" width="418.5" height="74.5"/>
+<rect class="v-final" x="481" y="890" width="250" height="50"/>
+<rect class="v-both" x="21.5" y="966.5" width="27" height="16"/>
+<rect class="v-agent" x="186.1" y="965.8" width="28.5" height="17.5"/>
+<text class="v-title" x="414" y="49" textLength="202.3" lengthAdjust="spacingAndGlyphs">What a Player could have</text>
+<text class="v-body" x="414" y="76" textLength="244.3" lengthAdjust="spacingAndGlyphs">by each Turn, from the estimate</text>
+<text class="v-title" x="414" y="177" textLength="254.9" lengthAdjust="spacingAndGlyphs">Choose teams and Mission sites</text>
+<text class="v-body" x="414" y="204" textLength="276.4" lengthAdjust="spacingAndGlyphs">different on purpose, and only those</text>
+<text class="v-body" x="414" y="226" textLength="148.5" lengthAdjust="spacingAndGlyphs">whose fight is open</text>
+<text class="v-title" x="414" y="327" textLength="109.3" lengthAdjust="spacingAndGlyphs">Fight them all</text>
+<text class="v-body" x="414" y="354" textLength="240.2" lengthAdjust="spacingAndGlyphs">each team one Tactical combat</text>
+<text class="v-title" x="254" y="469" textLength="45.9" lengthAdjust="spacingAndGlyphs">Learn</text>
+<text class="v-body" x="254" y="496" textLength="143.1" lengthAdjust="spacingAndGlyphs">from most of them</text>
+<text class="v-title" x="674" y="469" textLength="35.3" lengthAdjust="spacingAndGlyphs">Test</text>
+<text class="v-body" x="674" y="496" textLength="116" lengthAdjust="spacingAndGlyphs">with the others</text>
+<text class="v-title" x="62" y="611" textLength="84.2" lengthAdjust="spacingAndGlyphs">Match-ups</text>
+<text class="v-body" x="62" y="638" textLength="115.3" lengthAdjust="spacingAndGlyphs">for the Combat</text>
+<text class="v-body" x="62" y="660" textLength="45.5" lengthAdjust="spacingAndGlyphs">rating</text>
+<text class="v-title" x="254" y="611" textLength="156" lengthAdjust="spacingAndGlyphs">Adjust the numbers</text>
+<text class="v-body" x="254" y="638" textLength="254.9" lengthAdjust="spacingAndGlyphs">of the Odds model, the Aftermath</text>
+<text class="v-body" x="254" y="660" textLength="226" lengthAdjust="spacingAndGlyphs">model, and the Combat rating</text>
+<text class="v-title" x="674" y="611" textLength="71.8" lengthAdjust="spacingAndGlyphs">Compare</text>
+<text class="v-body" x="674" y="638" textLength="171.4" lengthAdjust="spacingAndGlyphs">what they foretell with</text>
+<text class="v-body" x="674" y="660" textLength="143.5" lengthAdjust="spacingAndGlyphs">the Actual win rate</text>
+<text class="v-title" x="414" y="779" textLength="124.9" lengthAdjust="spacingAndGlyphs">Test once more</text>
+<text class="v-body" x="414" y="806" textLength="246.7" lengthAdjust="spacingAndGlyphs">with Combats of real Campaigns</text>
+<text class="v-title v-middle" x="606" y="923" textLength="178.7" lengthAdjust="spacingAndGlyphs">The numbers are right</text>
+<text class="v-note v-middle" x="606" y="667" textLength="77" lengthAdjust="spacingAndGlyphs">too far off</text>
+<text class="v-note" x="750" y="717" textLength="101.7" lengthAdjust="spacingAndGlyphs">close enough</text>
+<text class="v-note" x="620" y="861" textLength="101.7" lengthAdjust="spacingAndGlyphs">close enough</text>
+<text class="v-name" x="35" y="814" textLength="74.2" lengthAdjust="spacingAndGlyphs">Too far off</text>
+<text class="v-note" x="35" y="835" textLength="171" lengthAdjust="spacingAndGlyphs">half of them join those</text>
+<text class="v-note" x="35" y="856" textLength="98.9" lengthAdjust="spacingAndGlyphs">to learn from</text>
+<text class="v-note v-end" x="1017" y="814" textLength="103.1" lengthAdjust="spacingAndGlyphs">the other half</text>
+<text class="v-note v-end" x="1017" y="835" textLength="134.1" lengthAdjust="spacingAndGlyphs">becomes the test</text>
+<text class="v-smallNote" x="60" y="980" textLength="95.4" lengthAdjust="spacingAndGlyphs">Both together</text>
+<text class="v-smallNote" x="225.4" y="980" textLength="68.1" lengthAdjust="spacingAndGlyphs">The agent</text>
+<text class="v-smallNote" x="373.5" y="980" textLength="75.3" lengthAdjust="spacingAndGlyphs">A way back</text>
+</svg>

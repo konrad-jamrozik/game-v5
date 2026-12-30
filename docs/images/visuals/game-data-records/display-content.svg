@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="288" viewBox="0 0 1060 288" role="img" aria-label="From left to right the Game build, the engine, and the User interface. In the Game build stand Thug, with Health 10 and a display name and description, and the Thug article with its body text, which names Thug as its subject. In the Engine, the Game rules read nothing but Health 10. The Player API takes the texts of Thug and the text of the article and hands on what is Player-visible. What the player sees is the display name, the description, and the article." data-smallest-text="16">
+<!-- Drawn by visuals/game-data-records/display-content.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-title{font:600 23px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-box{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-go{fill:none;stroke:#E8E4D8;stroke-width:2}
+.v-goHead{fill:#E8E4D8}
+.v-info{fill:none;stroke:#9C978A;stroke-width:2;stroke-dasharray:6 5}
+.v-infoHead{fill:#9C978A}
+.v-lane{fill:#151512}
+.v-middle{text-anchor:middle}
+.v-ink-soft{fill:#B8B3A6}
+</style>
+<rect width="1060" height="288" fill="#0D0D0B"/>
+<rect class="v-lane" x="20" y="14" width="290" height="260"/>
+<rect class="v-lane" x="400" y="14" width="270" height="260"/>
+<rect class="v-lane" x="760" y="14" width="280" height="260"/>
+<path class="v-go" d="M294 99H404"/>
+<path class="v-goHead" d="M414 99L403 104V94Z"/>
+<path class="v-go" d="M294 132H355V196H404"/>
+<path class="v-goHead" d="M414 196L403 201V191Z"/>
+<path class="v-go" d="M294 225H355V236H404"/>
+<path class="v-goHead" d="M414 236L403 241V231Z"/>
+<path class="v-go" d="M654 213H764"/>
+<path class="v-goHead" d="M774 213L763 218V208Z"/>
+<path class="v-info" d="M76 192V164"/>
+<path class="v-infoHead" d="M76 154L81 165H71Z"/>
+<rect class="v-box" x="36.8" y="66.8" width="256.5" height="84.5"/>
+<rect class="v-box" x="36.8" y="192.8" width="256.5" height="64.5"/>
+<rect class="v-box" x="416.8" y="66.8" width="236.5" height="64.5"/>
+<rect class="v-box" x="416.8" y="170.8" width="236.5" height="84.5"/>
+<rect class="v-box" x="776.8" y="170.8" width="246.5" height="84.5"/>
+<text class="v-title v-ink-soft" x="36" y="46" textLength="88.6" lengthAdjust="spacingAndGlyphs">Game build</text>
+<text class="v-title v-ink-soft" x="416" y="46" textLength="54" lengthAdjust="spacingAndGlyphs">Engine</text>
+<text class="v-title v-ink-soft" x="776" y="46" textLength="114.7" lengthAdjust="spacingAndGlyphs">User interface</text>
+<text class="v-name" x="50" y="94" textLength="34.7" lengthAdjust="spacingAndGlyphs">Thug</text>
+<text class="v-smallBody" x="50" y="117" textLength="62.2" lengthAdjust="spacingAndGlyphs">Health 10</text>
+<text class="v-smallBody" x="50" y="137" textLength="198.5" lengthAdjust="spacingAndGlyphs">display name and description</text>
+<text class="v-name" x="50" y="220" textLength="83.7" lengthAdjust="spacingAndGlyphs">Thug article</text>
+<text class="v-smallBody" x="50" y="243" textLength="63.6" lengthAdjust="spacingAndGlyphs">body text</text>
+<text class="v-name" x="430" y="94" textLength="78" lengthAdjust="spacingAndGlyphs">Game rules</text>
+<text class="v-smallBody" x="430" y="117" textLength="177.5" lengthAdjust="spacingAndGlyphs">read nothing but Health 10</text>
+<text class="v-name" x="430" y="198" textLength="70.3" lengthAdjust="spacingAndGlyphs">Player API</text>
+<text class="v-smallBody" x="430" y="221" textLength="113" lengthAdjust="spacingAndGlyphs">hands on what is</text>
+<text class="v-smallBody" x="430" y="241" textLength="92.4" lengthAdjust="spacingAndGlyphs">Player-visible</text>
+<text class="v-name" x="790" y="198" textLength="146.4" lengthAdjust="spacingAndGlyphs">What the player sees</text>
+<text class="v-smallBody" x="790" y="221" textLength="144.7" lengthAdjust="spacingAndGlyphs">the display name, the</text>
+<text class="v-smallBody" x="790" y="241" textLength="183.2" lengthAdjust="spacingAndGlyphs">description, and the article</text>
+<text class="v-smallNote v-middle" x="351" y="90" textLength="44.6" lengthAdjust="spacingAndGlyphs">Health</text>
+<text class="v-smallNote v-middle" x="381.5" y="187" textLength="35" lengthAdjust="spacingAndGlyphs">texts</text>
+<text class="v-smallNote v-middle" x="381.5" y="227" textLength="27.4" lengthAdjust="spacingAndGlyphs">text</text>
+<text class="v-smallNote" x="88" y="178" textLength="71.3" lengthAdjust="spacingAndGlyphs">its subject</text>
+</svg>

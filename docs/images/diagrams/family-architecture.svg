@@ -1,97 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="832" viewBox="0 0 1120 832" role="img" aria-label="Family architecture. Content builds on Foundation and Mechanics and UI and Mandatory. UI builds on Foundation and Mechanics. Autopilot AIs builds on Foundation and Mechanics and UI. Mandatory builds on Foundation and Mechanics and UI and Autopilot AIs. Guidance builds on Foundation and Mechanics and UI and Autopilot AIs and Mandatory. Recipes builds on Foundation and UI and Mandatory. Autopilot Studies builds on Foundation and Mechanics and UI and Autopilot AIs and Mandatory. Foundation and Mechanics form the game engine.">
-  <title>Family architecture. Content builds on Foundation and Mechanics and UI and Mandatory. UI builds on Foundation and Mechanics. Autopilot AIs builds on Foundation and Mechanics and UI. Mandatory builds on Foundation and Mechanics and UI and Autopilot AIs. Guidance builds on Foundation and Mechanics and UI and Autopilot AIs and Mandatory. Recipes builds on Foundation and UI and Mandatory. Autopilot Studies builds on Foundation and Mechanics and UI and Autopilot AIs and Mandatory. Foundation and Mechanics form the game engine.</title>
-  <style>
-    :root { --bg: #ffffff; --fg: #1b2330; --muted: #5b6676; --line: #8a94a6; --box: #f6f7f9;
-      --engine-bg: #f1f2f5; --found-bg: #dfe5f7; --found-fg: #2d3f8f; --mech-bg: #f7dceb; --mech-fg: #8c2a5d; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #12161d; --fg: #e6eaf0; --muted: #9aa5b5; --line: #7c8698; --box: #1a2029;
-        --engine-bg: #1b2029; --found-bg: #222b4a; --found-fg: #b3c2ff; --mech-bg: #43233b; --mech-fg: #f5afd3; }
-    }
-    text { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; text-anchor: middle; }
-    .bg { fill: var(--bg); }
-    .box { fill: var(--box); stroke: var(--line); stroke-width: 1.3; }
-    .engine { fill: var(--engine-bg); stroke: var(--line); stroke-width: 1.3; }
-    .title { fill: var(--fg); font-size: 17px; font-weight: 600; }
-    .count { fill: var(--muted); font-size: 12.5px; }
-    .engine-title { fill: var(--fg); font-size: 18px; font-weight: 600; }
-    .band-found { fill: var(--found-bg); } .ink-found { fill: var(--found-fg); }
-    .band-mech { fill: var(--mech-bg); } .ink-mech { fill: var(--mech-fg); }
-    .band-name { font-size: 15px; font-weight: 600; }
-    .band-count { font-size: 12.5px; }
-    .arrow { stroke: var(--line); stroke-width: 1.6; fill: none; }
-    .head { fill: var(--line); }
-    .caption { fill: var(--muted); font-size: 12.5px; }
-  </style>
-  <rect class="bg" x="0" y="0" width="1120" height="832"/>
-  <rect class="box" x="28" y="28" width="230" height="66" rx="10"/>
-  <text class="title" x="143" y="56">Content</text>
-  <text class="count" x="143" y="77">1 specification</text>
-  <rect class="box" x="306" y="28" width="230" height="66" rx="10"/>
-  <text class="title" x="421" y="56">Guidance</text>
-  <text class="count" x="421" y="77">6 specifications</text>
-  <rect class="box" x="584" y="28" width="230" height="66" rx="10"/>
-  <text class="title" x="699" y="56">Recipes</text>
-  <text class="count" x="699" y="77">2 specifications</text>
-  <rect class="box" x="862" y="28" width="230" height="66" rx="10"/>
-  <text class="title" x="977" y="56">Autopilot Studies</text>
-  <text class="count" x="977" y="77">3 specifications</text>
-  <rect class="box" x="445" y="164" width="230" height="66" rx="10"/>
-  <text class="title" x="560" y="192">Mandatory</text>
-  <text class="count" x="560" y="213">9 specifications</text>
-  <rect class="box" x="445" y="300" width="230" height="66" rx="10"/>
-  <text class="title" x="560" y="328">Autopilot AIs</text>
-  <text class="count" x="560" y="349">2 specifications</text>
-  <rect class="box" x="445" y="436" width="230" height="66" rx="10"/>
-  <text class="title" x="560" y="464">UI</text>
-  <text class="count" x="560" y="485">32 specifications</text>
-  <rect class="engine" x="240" y="572" width="640" height="166" rx="12"/>
-  <text class="engine-title" x="560" y="599">Game engine</text>
-  <rect class="band-mech" x="294" y="612" width="532" height="52" rx="8"/>
-  <text class="band-name ink-mech" x="560" y="634">Mechanics</text>
-  <text class="band-count ink-mech" x="560" y="652">21 specifications</text>
-  <rect class="band-found" x="254" y="672" width="612" height="52" rx="8"/>
-  <text class="band-name ink-found" x="560" y="694">Foundation</text>
-  <text class="band-count ink-found" x="560" y="712">18 specifications</text>
-  <path class="arrow" d="M 143 94 L 270 564"/>
-  <path class="head" d="M 264 562 L 276 562 L 270 572 Z"/>
-  <path class="arrow" d="M 143 94 L 475 428"/>
-  <path class="head" d="M 469 426 L 481 426 L 475 436 Z"/>
-  <path class="arrow" d="M 143 94 L 475 156"/>
-  <path class="head" d="M 469 154 L 481 154 L 475 164 Z"/>
-  <path class="arrow" d="M 560 502 L 560 564"/>
-  <path class="head" d="M 554 562 L 566 562 L 560 572 Z"/>
-  <path class="arrow" d="M 560 366 L 560 564"/>
-  <path class="head" d="M 554 562 L 566 562 L 560 572 Z"/>
-  <path class="arrow" d="M 560 366 L 560 428"/>
-  <path class="head" d="M 554 426 L 566 426 L 560 436 Z"/>
-  <path class="arrow" d="M 560 230 L 560 564"/>
-  <path class="head" d="M 554 562 L 566 562 L 560 572 Z"/>
-  <path class="arrow" d="M 560 230 L 560 428"/>
-  <path class="head" d="M 554 426 L 566 426 L 560 436 Z"/>
-  <path class="arrow" d="M 560 230 L 560 292"/>
-  <path class="head" d="M 554 290 L 566 290 L 560 300 Z"/>
-  <path class="arrow" d="M 421 94 L 421 564"/>
-  <path class="head" d="M 415 562 L 427 562 L 421 572 Z"/>
-  <path class="arrow" d="M 421 94 L 475 428"/>
-  <path class="head" d="M 469 426 L 481 426 L 475 436 Z"/>
-  <path class="arrow" d="M 421 94 L 475 292"/>
-  <path class="head" d="M 469 290 L 481 290 L 475 300 Z"/>
-  <path class="arrow" d="M 421 94 L 475 156"/>
-  <path class="head" d="M 469 154 L 481 154 L 475 164 Z"/>
-  <path class="arrow" d="M 699 94 L 699 564"/>
-  <path class="head" d="M 693 562 L 705 562 L 699 572 Z"/>
-  <path class="arrow" d="M 699 94 L 645 428"/>
-  <path class="head" d="M 639 426 L 651 426 L 645 436 Z"/>
-  <path class="arrow" d="M 699 94 L 645 156"/>
-  <path class="head" d="M 639 154 L 651 154 L 645 164 Z"/>
-  <path class="arrow" d="M 977 94 L 850 564"/>
-  <path class="head" d="M 844 562 L 856 562 L 850 572 Z"/>
-  <path class="arrow" d="M 977 94 L 645 428"/>
-  <path class="head" d="M 639 426 L 651 426 L 645 436 Z"/>
-  <path class="arrow" d="M 977 94 L 645 292"/>
-  <path class="head" d="M 639 290 L 651 290 L 645 300 Z"/>
-  <path class="arrow" d="M 977 94 L 645 156"/>
-  <path class="head" d="M 639 154 L 651 154 L 645 164 Z"/>
-  <text class="caption" x="560" y="772">Arrows point from a Family to the Families its specifications reference.</text>
-  <text class="caption" x="560" y="794">Every specification also follows the Governance specifications, which are not drawn.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="841" viewBox="0 0 896 841" role="img" aria-label="Family architecture. Content builds on Foundation and Mechanics and UI and Mandatory. UI builds on Foundation and Mechanics. Autopilot AIs builds on Foundation and Mechanics and UI. Mandatory builds on Foundation and Mechanics and UI and Autopilot AIs. Guidance builds on Foundation and Mechanics and UI and Autopilot AIs and Mandatory. Recipes builds on Foundation and UI and Mandatory. Autopilot Studies builds on Foundation and Mechanics and UI and Autopilot AIs and Mandatory. Foundation and Mechanics form the game engine." data-smallest-text="16">
+<!-- Generated by npm run docs:generate; do not edit. -->
+<style>
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-title{font:600 23px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-box{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-link{fill:none;stroke:#B8B3A6;stroke-width:1.3}
+.v-linkHead{fill:#B8B3A6}
+.v-raised{fill:#22211C}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="896" height="841" fill="#0D0D0B"/>
+<g data-ends="autopilot-ais engine"><path class="v-link" d="M367.6 414C367.6 450 365 450 365 486V556C365 587 385 587 385 618"/><path class="v-linkHead" d="M380.5 617h9L385 626Z"/></g>
+<g data-ends="autopilot-ais ui"><path class="v-link" d="M430.9 414C430.9 445 474.6 445 474.6 476"/><path class="v-linkHead" d="M470.1 475h9L474.6 484Z"/></g>
+<g data-ends="autopilot-studies autopilot-ais"><path class="v-link" d="M96 130C96 166 218.9 166 218.9 202V272C218.9 303 351.8 303 351.8 334"/><path class="v-linkHead" d="M347.3 333h9L351.8 342Z"/></g>
+<g data-ends="autopilot-studies engine"><path class="v-link" d="M58 130C58 166 154.4 166 154.4 202V272C154.4 308 195.9 308 195.9 344V414C195.9 450 302.2 450 302.2 486V556C302.2 587 245 587 245 618"/><path class="v-linkHead" d="M240.5 617h9L245 626Z"/></g>
+<g data-ends="autopilot-studies mandatory"><path class="v-link" d="M172 130C172 161 393.9 161 393.9 192"/><path class="v-linkHead" d="M389.4 191h9L393.9 200Z"/></g>
+<g data-ends="autopilot-studies ui"><path class="v-link" d="M134 130C134 166 230.9 166 230.9 202V272C230.9 308 274.3 308 274.3 344V414C274.3 445 447.4 445 447.4 476"/><path class="v-linkHead" d="M442.9 475h9L447.4 484Z"/></g>
+<g data-ends="content engine"><path class="v-link" d="M289.5 130C289.5 166 275.4 166 275.4 202V272C275.4 308 286.3 308 286.3 344V414C286.3 450 330.8 450 330.8 486V556C330.8 587 315 587 315 618"/><path class="v-linkHead" d="M310.5 617h9L315 626Z"/></g>
+<g data-ends="content mandatory"><path class="v-link" d="M384.5 130C384.5 161 431.9 161 431.9 192"/><path class="v-linkHead" d="M427.4 191h9L431.9 200Z"/></g>
+<g data-ends="content ui"><path class="v-link" d="M337 130C337 166 337.9 166 337.9 202V272C337.9 308 512.3 308 512.3 344V414C512.3 445 501.7 445 501.7 476"/><path class="v-linkHead" d="M497.2 475h9L501.7 484Z"/></g>
+<g data-ends="guidance autopilot-ais"><path class="v-link" d="M540 130C540 166 563.9 166 563.9 202V272C563.9 303 446.8 303 446.8 334"/><path class="v-linkHead" d="M442.3 333h9L446.8 342Z"/></g>
+<g data-ends="guidance engine"><path class="v-link" d="M616 130C616 166 633.4 166 633.4 202V272C633.4 308 629.3 308 629.3 344V414C629.3 450 628.3 450 628.3 486V556C628.3 587 595 587 595 618"/><path class="v-linkHead" d="M590.5 617h9L595 626Z"/></g>
+<g data-ends="guidance mandatory"><path class="v-link" d="M502 130C502 161 469.9 161 469.9 192"/><path class="v-linkHead" d="M465.4 191h9L469.9 200Z"/></g>
+<g data-ends="guidance ui"><path class="v-link" d="M578 130C578 166 621.4 166 621.4 202V272C621.4 308 607.2 308 607.2 344V414C607.2 445 556 445 556 476"/><path class="v-linkHead" d="M551.5 475h9L556 484Z"/></g>
+<g data-ends="mandatory autopilot-ais"><path class="v-link" d="M403.4 272C403.4 303 399.3 303 399.3 334"/><path class="v-linkHead" d="M394.8 333h9L399.3 342Z"/></g>
+<g data-ends="mandatory engine"><path class="v-link" d="M450.9 272C450.9 308 524.3 308 524.3 344V414C524.3 450 402.3 450 402.3 486V556C402.3 587 455 587 455 618"/><path class="v-linkHead" d="M450.5 617h9L455 626Z"/></g>
+<g data-ends="mandatory ui"><path class="v-link" d="M498.4 272C498.4 308 558.5 308 558.5 344V414C558.5 445 528.8 445 528.8 476"/><path class="v-linkHead" d="M524.3 475h9L528.8 484Z"/></g>
+<g data-ends="recipes engine"><path class="v-link" d="M828.5 130C828.5 166 735.6 166 735.6 202V272C735.6 308 692.2 308 692.2 344V414C692.2 450 650 450 650 486V556C650 587 665 587 665 618"/><path class="v-linkHead" d="M660.5 617h9L665 626Z"/></g>
+<g data-ends="recipes mandatory"><path class="v-link" d="M733.5 130C733.5 161 507.9 161 507.9 192"/><path class="v-linkHead" d="M503.4 191h9L507.9 200Z"/></g>
+<g data-ends="recipes ui"><path class="v-link" d="M781 130C781 166 710.2 166 710.2 202V272C710.2 308 641.3 308 641.3 344V414C641.3 445 583.1 445 583.1 476"/><path class="v-linkHead" d="M578.6 475h9L583.1 484Z"/></g>
+<g data-ends="ui engine"><path class="v-link" d="M515.3 556C515.3 587 525 587 525 618"/><path class="v-linkHead" d="M520.5 617h9L525 626Z"/></g>
+<g class="v-tip" data-id="autopilot-studies"><title>Builds on: Autopilot AIs, Game engine, Mandatory, UI</title><rect class="v-box" x="20.8" y="60.8" width="188.5" height="68.5"/></g>
+<g class="v-tip" data-id="content"><title>Builds on: Game engine, Mandatory, UI</title><rect class="v-box" x="242.8" y="60.8" width="188.5" height="68.5"/></g>
+<g class="v-tip" data-id="guidance"><title>Builds on: Autopilot AIs, Game engine, Mandatory, UI</title><rect class="v-box" x="464.8" y="60.8" width="188.5" height="68.5"/></g>
+<g class="v-tip" data-id="recipes"><title>Builds on: Game engine, Mandatory, UI</title><rect class="v-box" x="686.8" y="60.8" width="188.5" height="68.5"/></g>
+<g class="v-tip" data-id="mandatory"><title>What builds on it: Autopilot Studies, Content, Guidance, Recipes
+Builds on: Autopilot AIs, Game engine, UI</title><rect class="v-box" x="356.6" y="202.8" width="188.5" height="68.5"/></g>
+<g class="v-tip" data-id="autopilot-ais"><title>What builds on it: Autopilot Studies, Guidance, Mandatory
+Builds on: Game engine, UI</title><rect class="v-box" x="305" y="344.8" width="188.5" height="68.5"/></g>
+<g class="v-tip" data-id="ui"><title>What builds on it: Autopilot AIs, Autopilot Studies, Content, Guidance, Mandatory, Recipes
+Builds on: Game engine</title><rect class="v-box" x="421" y="486.8" width="188.5" height="68.5"/></g>
+<g class="v-tip" data-id="engine"><title>What builds on it: Autopilot AIs, Autopilot Studies, Content, Guidance, Mandatory, Recipes, UI</title><rect class="v-box" x="175.7" y="628.8" width="558.5" height="154.5"/></g>
+<rect class="v-raised" x="229" y="676" width="452" height="44"/>
+<rect class="v-raised" x="189" y="726" width="532" height="44"/>
+<path class="v-link" d="M20 28h25"/>
+<path class="v-linkHead" d="M54 28l-9 -4.5v9Z"/>
+<text class="v-smallNote" x="62" y="33" textLength="61.1" lengthAdjust="spacingAndGlyphs">builds on</text>
+<text class="v-title v-middle" x="115" y="92" textLength="136.1" lengthAdjust="spacingAndGlyphs">Autopilot Studies</text>
+<text class="v-smallNote v-middle" x="115" y="115" textLength="108.5" lengthAdjust="spacingAndGlyphs">3 specifications</text>
+<text class="v-title v-middle" x="337" y="92" textLength="62.5" lengthAdjust="spacingAndGlyphs">Content</text>
+<text class="v-smallNote v-middle" x="337" y="115" textLength="98.3" lengthAdjust="spacingAndGlyphs">1 specification</text>
+<text class="v-title v-middle" x="559" y="92" textLength="74.1" lengthAdjust="spacingAndGlyphs">Guidance</text>
+<text class="v-smallNote v-middle" x="559" y="115" textLength="108.5" lengthAdjust="spacingAndGlyphs">6 specifications</text>
+<text class="v-title v-middle" x="781" y="92" textLength="63.2" lengthAdjust="spacingAndGlyphs">Recipes</text>
+<text class="v-smallNote v-middle" x="781" y="115" textLength="108.8" lengthAdjust="spacingAndGlyphs">2 specifications</text>
+<text class="v-title v-middle" x="450.9" y="234" textLength="84.1" lengthAdjust="spacingAndGlyphs">Mandatory</text>
+<text class="v-smallNote v-middle" x="450.9" y="257" textLength="108.6" lengthAdjust="spacingAndGlyphs">9 specifications</text>
+<text class="v-title v-middle" x="399.3" y="376" textLength="100.9" lengthAdjust="spacingAndGlyphs">Autopilot AIs</text>
+<text class="v-smallNote v-middle" x="399.3" y="399" textLength="108.8" lengthAdjust="spacingAndGlyphs">2 specifications</text>
+<text class="v-title v-middle" x="515.3" y="518" textLength="15.9" lengthAdjust="spacingAndGlyphs">UI</text>
+<text class="v-smallNote v-middle" x="515.3" y="541" textLength="116.9" lengthAdjust="spacingAndGlyphs">32 specifications</text>
+<text class="v-title v-middle" x="455" y="660" textLength="103.4" lengthAdjust="spacingAndGlyphs">Game engine</text>
+<text class="v-name" x="245" y="705" textLength="73.5" lengthAdjust="spacingAndGlyphs">Mechanics</text>
+<text class="v-smallNote v-end" x="665" y="704" textLength="114.3" lengthAdjust="spacingAndGlyphs">21 specifications</text>
+<text class="v-name" x="205" y="755" textLength="78.1" lengthAdjust="spacingAndGlyphs">Foundation</text>
+<text class="v-smallNote v-end" x="705" y="754" textLength="114.1" lengthAdjust="spacingAndGlyphs">18 specifications</text>
+<text class="v-smallNote" x="20" y="816" textLength="574.1" lengthAdjust="spacingAndGlyphs">Every specification also follows the Governance specifications, which are not drawn.</text>
 </svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="372" viewBox="0 0 1110 372" role="img" aria-label="The same Campaign after five steps back: the Current world state is that of the Turn-end Autosave of Turn 4. Five arrows lead forward: to the Engagement Autosave, with which the Autopilot engagement begins, over Turns 5 to 7, as their Autosaves are gone, to the Autopilot Autosave of Turn 8, then to the Disengagement Autosave, to the Turn-end Autosave of Turn 9, and to the Furthest progress Autosave of Turn 10." data-smallest-text="16">
+<!-- Drawn by visuals/timeline/forward-across-turns.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-smallStrong{font:600 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-apart{fill:#151512;stroke:#9C978A;stroke-width:1.5;stroke-dasharray:6 5}
+.v-box{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-go{fill:none;stroke:#E8E4D8;stroke-width:2}
+.v-goHead{fill:#E8E4D8}
+.v-goMark{fill:#0D0D0B;stroke:#E8E4D8;stroke-width:2}
+.v-group{fill:#151512}
+.v-leader{fill:none;stroke:#B8B3A6;stroke-width:1.2}
+.v-nowMark{fill:none;stroke:#FF7A1A;stroke-width:3}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+.v-ink-soft{fill:#B8B3A6}
+</style>
+<rect width="1110" height="372" fill="#0D0D0B"/>
+<rect class="v-group" x="248" y="92" width="516" height="122"/>
+<path class="v-go" d="M20 170H152"/>
+<path class="v-go" d="M236.7 170H296"/>
+<path class="v-go" d="M480 170H632"/>
+<path class="v-go" d="M716.7 170H856"/>
+<path class="v-go" d="M940.7 170H1064"/>
+<path class="v-leader" d="M130 68V170"/>
+<path class="v-leader" d="M268 40V170"/>
+<path class="v-leader" d="M610 68V170"/>
+<path class="v-leader" d="M744 40V170"/>
+<path class="v-leader" d="M834 68V170"/>
+<path class="v-leader" d="M1064 40V170"/>
+<rect class="v-apart" x="296.8" y="139.8" width="182.5" height="60.5"/>
+<rect class="v-box" x="152.8" y="141.8" width="83.2" height="56.5"/>
+<rect class="v-box" x="632.8" y="141.8" width="83.2" height="56.5"/>
+<rect class="v-box" x="856.8" y="141.8" width="83.2" height="56.5"/>
+<path class="v-goMark" d="M37 170a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-goMark" d="M77 170a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-goMark" d="M519 170a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-goMark" d="M563 170a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-goMark" d="M782 170a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-goMark" d="M969 170a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-goMark" d="M1013 170a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-goHead" d="M119 170l11 -11l11 11l-11 11Z"/>
+<path class="v-nowMark" d="M113 170a17 17 0 1 0 34 0a17 17 0 1 0 -34 0Z"/>
+<path class="v-goHead" d="M260 162h16v16h-16Z"/>
+<path class="v-goHead" d="M599 170l11 -11l11 11l-11 11Z"/>
+<path class="v-goMark" d="M736 162h16v16h-16Z"/>
+<path class="v-goHead" d="M823 170l11 -11l11 11l-11 11Z"/>
+<path class="v-goHead" d="M1056 160v20l18 -10Z"/>
+<path class="v-go" d="M136 191C136 270 262 270 262 203"/>
+<path class="v-goHead" d="M257 204h10L262 193Z"/>
+<path class="v-goMark" d="M186 251.8a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z"/>
+<path class="v-go" d="M274 191C274 308 604 308 604 203"/>
+<path class="v-goHead" d="M599 204h10L604 193Z"/>
+<path class="v-goMark" d="M426 280.3a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z"/>
+<path class="v-go" d="M616 191C616 270 738 270 738 203"/>
+<path class="v-goHead" d="M733 204h10L738 193Z"/>
+<path class="v-goMark" d="M664 251.8a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z"/>
+<path class="v-go" d="M750 191C750 270 828 270 828 203"/>
+<path class="v-goHead" d="M823 204h10L828 193Z"/>
+<path class="v-goMark" d="M776 251.8a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z"/>
+<path class="v-go" d="M840 191C840 270 1058 270 1058 203"/>
+<path class="v-goHead" d="M1053 204h10L1058 193Z"/>
+<path class="v-goMark" d="M936 251.8a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z"/>
+<path class="v-goMark" d="M24 349a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-goMark" d="M187 349a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z"/>
+<text class="v-smallStrong v-middle" x="388" y="164" textLength="80.1" lengthAdjust="spacingAndGlyphs">Turns 5 to 7</text>
+<text class="v-smallNote v-middle" x="388" y="186" textLength="169.4" lengthAdjust="spacingAndGlyphs">their Autosaves are gone</text>
+<text class="v-smallStrong v-ink-soft" x="280" y="116" textLength="155.1" lengthAdjust="spacingAndGlyphs">Autopilot engagement</text>
+<text class="v-smallStrong v-middle" x="194.3" y="165" textLength="60.7" lengthAdjust="spacingAndGlyphs">Advance</text>
+<text class="v-smallStrong v-middle" x="194.3" y="185" textLength="28.9" lengthAdjust="spacingAndGlyphs">turn</text>
+<text class="v-smallStrong v-middle" x="674.3" y="165" textLength="60.7" lengthAdjust="spacingAndGlyphs">Advance</text>
+<text class="v-smallStrong v-middle" x="674.3" y="185" textLength="28.9" lengthAdjust="spacingAndGlyphs">turn</text>
+<text class="v-smallStrong v-middle" x="898.3" y="165" textLength="60.7" lengthAdjust="spacingAndGlyphs">Advance</text>
+<text class="v-smallStrong v-middle" x="898.3" y="185" textLength="28.9" lengthAdjust="spacingAndGlyphs">turn</text>
+<text class="v-smallStrong v-middle" x="64" y="146" textLength="44.5" lengthAdjust="spacingAndGlyphs">Turn 4</text>
+<text class="v-smallStrong v-middle" x="548" y="146" textLength="43.7" lengthAdjust="spacingAndGlyphs">Turn 8</text>
+<text class="v-smallStrong v-middle" x="789" y="146" textLength="43.6" lengthAdjust="spacingAndGlyphs">Turn 9</text>
+<text class="v-smallStrong v-middle" x="1000" y="146" textLength="49.8" lengthAdjust="spacingAndGlyphs">Turn 10</text>
+<text class="v-smallStrong v-middle" x="130" y="60" textLength="133.4" lengthAdjust="spacingAndGlyphs">Turn-end Autosave</text>
+<text class="v-smallStrong" x="248" y="32" textLength="157" lengthAdjust="spacingAndGlyphs">Engagement Autosave</text>
+<text class="v-smallStrong v-middle" x="610" y="60" textLength="133.7" lengthAdjust="spacingAndGlyphs">Autopilot Autosave</text>
+<text class="v-smallStrong v-middle" x="744" y="32" textLength="177.8" lengthAdjust="spacingAndGlyphs">Disengagement Autosave</text>
+<text class="v-smallStrong" x="814" y="60" textLength="133.4" lengthAdjust="spacingAndGlyphs">Turn-end Autosave</text>
+<text class="v-smallStrong v-middle" x="130" y="39" textLength="134.8" lengthAdjust="spacingAndGlyphs">Current world state</text>
+<text class="v-smallStrong v-end" x="1094" y="32" textLength="194.4" lengthAdjust="spacingAndGlyphs">Furthest progress Autosave</text>
+<text class="v-smallStrong v-middle" x="199" y="257.3" textLength="5.6" lengthAdjust="spacingAndGlyphs">1</text>
+<text class="v-smallStrong v-middle" x="439" y="285.8" textLength="8.7" lengthAdjust="spacingAndGlyphs">2</text>
+<text class="v-smallStrong v-middle" x="677" y="257.3" textLength="8.4" lengthAdjust="spacingAndGlyphs">3</text>
+<text class="v-smallStrong v-middle" x="789" y="257.3" textLength="9.2" lengthAdjust="spacingAndGlyphs">4</text>
+<text class="v-smallStrong v-middle" x="949" y="257.3" textLength="8.4" lengthAdjust="spacingAndGlyphs">5</text>
+<text class="v-smallNote" x="50" y="354" textLength="97.7" lengthAdjust="spacingAndGlyphs">Timeline entry</text>
+<text class="v-smallStrong v-middle" x="200" y="354.5" textLength="5.6" lengthAdjust="spacingAndGlyphs">1</text>
+<text class="v-smallNote" x="222" y="354" textLength="243.3" lengthAdjust="spacingAndGlyphs">to 5: one step forward after another</text>
+</svg>

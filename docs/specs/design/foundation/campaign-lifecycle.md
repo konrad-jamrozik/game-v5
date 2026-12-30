@@ -25,7 +25,7 @@ A Session plays at most one Campaign at a time, its Current campaign. Creating a
 
 A Session starts when the game starts and ends when the game exits. A newly opened Session is at the Main menu, with no Current campaign and [Dev mode](engine-contract.md#principals-and-access) disabled.
 
-![Campaign lifecycle: a Session starts with no Current campaign, create or load selects one, close removes it, and the Session ends when the game exits](../../../images/diagrams/campaign-lifecycle.svg)
+![The game starts, and the Session is at the Main menu, with no Current campaign. A line "create or load" leads to the Current campaign, i.e. the Session plays it, a loop "create or load another" replaces it, and a line "close" leads back to the Main menu. From both, a line leads to the end, where the game exits: the Session ends, and nothing it holds is persisted.](../../../images/visuals/campaign-lifecycle/session.svg 'A Session goes back and forth between the Main menu and a Current campaign. Only the exit of the game ends it.')
 
 # Campaign selection
 

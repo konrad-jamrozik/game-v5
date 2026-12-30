@@ -53,6 +53,8 @@ When agents run in [T3 Code](https://github.com/pingdotgg/t3code), the skills th
 | `npm run compendium:check` | Check the Compendium articles against the game data                                   |
 | `npm run docs:generate`    | Update views derived from registered specifications                                   |
 | `npm run docs:check`       | Check that derived specification views are current                                    |
+| `npm run docs:pages`       | Build an HTML page for every document into `dist/pages`                               |
+| `npm run docs:look`        | Take pictures of the drawings of a document, as its page shows them                   |
 | `npm run docs:link-terms`  | Link the first mention of every term to its definition                                |
 | `npm run docs:plain`       | Print specifications with every link reduced to its label                             |
 | `npm run specs:budget`     | Report, raise, or set the word budget of a specification                              |
@@ -77,7 +79,13 @@ The [verification guide](docs/verification.md) explains which checks to run for 
 
 ## Derived specification views
 
-The [derived specification catalog](docs/derived/README.md) links an alphabetical glossary, specification relationship graphs, and a preview of the Compendium, i.e. of every in-game reference article with its values and links filled in. These informative Markdown files are generated from the registered specifications, and the Compendium preview from the game data under `content/`; the source specifications and game data remain authoritative. Each spec Family directory also has an `about-<family>.md` overview whose relationship diagrams the same command regenerates between marker comments. After changing a specification, run `npm run docs:generate`. The command also writes the diagrams of each family overview as SVG files in `docs/images/diagrams/`, e.g. `docs/images/diagrams/mechanics-family-within.svg`; do not edit them by hand. Hand-made diagrams also live in `docs/images/diagrams/`, and the Screenshots of the game in `docs/images/screens/`. Commit the resulting files. `npm run docs:check` reports missing, stale, or unexpected files without modifying them, and runs as part of commit and CI checks.
+The [derived specification catalog](docs/derived/README.md) links an alphabetical glossary, specification relationship graphs, and a preview of the Compendium, i.e. of every in-game reference article with its values and links filled in. These informative Markdown files are generated from the registered specifications, and the Compendium preview from the game data under `content/`; the source specifications and game data remain authoritative. Each spec Family directory also has an `about-<family>.md` overview whose relationship diagrams the same command regenerates between marker comments. After changing a specification, run `npm run docs:generate`. The command also writes the diagrams of each family overview as SVG files in `docs/images/diagrams/`, e.g. `docs/images/diagrams/mechanics-family-within.svg`, and every other drawing of the specifications in `docs/images/visuals/`; do not edit them by hand. The Screenshots of the game are in `docs/images/screens/`. Commit the resulting files. `npm run docs:check` reports missing, stale, or unexpected files without modifying them, and runs as part of commit and CI checks.
+
+## Drawings and pages
+
+The specifications are written in Markdown and read as HTML pages, at <https://konrad-jamrozik.github.io/game-v5/>. [Visual Conventions](docs/specs/governance/conventions/visual-conventions.md) says what their drawings, charts, and coloured tables look like and why. Each drawing is a TypeScript file under [`visuals/`](visuals/README.md), whose guide says how to make one.
+
+`npm run docs:pages` builds the pages into `dist/pages`, where any browser opens them from the disk, e.g. `dist/pages/index.html`. `npm run docs:look -- balance-pass` takes a picture of each drawing and each coloured table of that document into `dist/look`, so that whoever changed one can look at it. It uses the Playwright of the Implementation repo `game-v5-impl-web` beside this one.
 
 ## Strictness and tests
 
@@ -101,7 +109,7 @@ The pre-commit hook runs specification linting first, followed by the Compendium
 
 ## CI and updates
 
-Pull requests and pushes to `main` run specification linting, the Compendium check, the derived-view check, formatting, code linting, tests, and type checking. The workflow also supports manual dispatch. Nothing is deployed.
+Pull requests and pushes to `main` run specification linting, the Compendium check, the derived-view check, formatting, code linting, tests, and type checking. A second workflow builds the [pages of the specifications](#drawings-and-pages) on every push to `main` and publishes them on GitHub Pages. Both also support manual dispatch.
 
 Dependencies are pinned and installed reproducibly with `npm ci`. Dependabot opens grouped weekly updates for npm and GitHub Actions; updates require review and are not automatically merged.
 

@@ -9,10 +9,12 @@ import {
   headingSlugs,
   inlineMarkdown,
   isHeading,
+  isImage,
   isLink,
   isParent,
   isTable,
   lineOf,
+  loneImage,
   parseDocument,
   proseText,
   renderedText,
@@ -54,7 +56,7 @@ import type {
   SpecificationRecord,
   WordBudgets,
 } from './types.ts'
-import { countWords, WORD_BUDGETS_PATH } from './word-budgets.ts'
+import { countBudgetWords, countWords, WORD_BUDGETS_PATH } from './word-budgets.ts'
 
 const DEFAULT_SPECIFICATION_ROOT = 'docs/specs'
 const DEFAULT_INDEX_PATH = 'docs/specs/README.md'
@@ -497,18 +499,18 @@ function validateSectionContent(specification: Specification, heading: Heading, 
 }
 
 /**
- * Reports a topic section or topic subsection whose first content is not a paragraph, i.e. one that opens with a list,
- * table, code block, quotation, or subsection instead of a lead.
+ * Reports a topic section or topic subsection whose first content is not a paragraph of text, i.e. one that opens with
+ * a list, table, image, code block, quotation, or subsection instead of a lead.
  */
 function validateLead(specification: Specification, heading: Heading, diagnostics: Diagnostic[]): void {
   const first = sectionNodes(specification.document, heading).find((node) => node.type !== 'html')
-  if (!first || first.type === 'paragraph') return
+  if (!first || (first.type === 'paragraph' && loneImage(first) === undefined)) return
   addDiagnostic(
     diagnostics,
     specification.path,
     heading,
     'SPEC216',
-    `Section "${headingText(heading)}" must open with a lead paragraph before any list, table, or subsection.`,
+    `Section "${headingText(heading)}" must open with a lead paragraph before any list, table, image, or subsection.`,
   )
 }
 
@@ -736,7 +738,7 @@ function validateWordBudgets(parsed: ParsedInput, diagnostics: Diagnostic[]): vo
       )
       continue
     }
-    const words = wordCount(document.content)
+    const words = countBudgetWords(document.content)
     if (words > budget) {
       addDiagnostic(
         diagnostics,
@@ -859,6 +861,8 @@ const NON_FORMULA_LANGUAGES = new Set(['mermaid', 'yaml', 'json', 'html'])
 const EQUATION = /(?<![=<>!])=(?![=>])/
 /** A call or a path of an operation of the engine API, e.g. "loadCampaign(id)" or "session.saves.list". */
 const API_OPERATION = /^(?:[a-z]\w*(?:\.\w+)*\([^()]*\)|(?:session|player|developer)\.\w+(?:\.\w+)*)$/
+/** A call of an operation in the plain text of an image, whose words have no code spans. */
+const API_CALL = /\b[a-z]\w*(?:\.\w+)*\([^()]*\)/
 
 function isCode(node: Node): node is Code | InlineCode {
   return node.type === 'code' || node.type === 'inlineCode'
@@ -873,6 +877,18 @@ function validateLeftToTheCode(parsed: ParsedInput, diagnostics: Diagnostic[]): 
   for (const { path, document } of [...parsed.specifications, ...parsed.overviews]) {
     if (!path.startsWith(`${parsed.specificationRoot}/design/`) || exempt.has(path)) continue
     visit(document.tree, (node) => {
+      if (isImage(node)) {
+        const call = API_CALL.exec(`${node.alt ?? ''} ${node.title ?? ''}`)?.[0]
+        if (call === undefined) return
+        addDiagnostic(
+          diagnostics,
+          path,
+          node,
+          'SPEC615',
+          `The text of an image names "${call}", an operation of the engine API, which the code holds; say what the operation is for.`,
+        )
+        return
+      }
       if (!isCode(node)) return
       const { value } = node
       const language = node.type === 'code' ? node.lang : undefined

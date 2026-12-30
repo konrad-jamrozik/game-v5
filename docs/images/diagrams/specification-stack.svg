@@ -1,181 +1,135 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1032" viewBox="0 0 1000 1032" role="img" aria-label="Specification layers from top to bottom. Mechanics, from its top layer to its bottom layer: Quick Combat; Compendium, Missions, Tactical AI; Agent Recovery, Equipment, Map Generation, Odds of a Mission, Tactical Detection, Tactical Strain, Turn Advancement; Economy and Upgrades, Investigations, Tactical Combat; Combat, Leads and Progression; Agents; Attributes, Factions, Panic and Endings; Domain Model. Foundation, from its top layer to its bottom layer: Configuration; Campaign Lifecycle, Timeline; Autopilot, Campaign Instances, Developer Access, Saves; Determinism and Randomness, Game Data Records, History and Turn Report; Campaign State, Conditions, Numbers, Player API, Variants; Effect Lists, Engine Contract; Core Concepts.">
-  <title>Specification layers from top to bottom. Mechanics, from its top layer to its bottom layer: Quick Combat; Compendium, Missions, Tactical AI; Agent Recovery, Equipment, Map Generation, Odds of a Mission, Tactical Detection, Tactical Strain, Turn Advancement; Economy and Upgrades, Investigations, Tactical Combat; Combat, Leads and Progression; Agents; Attributes, Factions, Panic and Endings; Domain Model. Foundation, from its top layer to its bottom layer: Configuration; Campaign Lifecycle, Timeline; Autopilot, Campaign Instances, Developer Access, Saves; Determinism and Randomness, Game Data Records, History and Turn Report; Campaign State, Conditions, Numbers, Player API, Variants; Effect Lists, Engine Contract; Core Concepts.</title>
-  <style>
-    :root { --bg: #ffffff; --muted: #5b6676; --frame: #c3c9d4; --frame-fill: #f8f9fb;
-      --r0-bg: #e9ebef; --r0-fg: #3d4452;
-      --r1-bg: #e6e9f1; --r1-fg: #384363;
-      --r2-bg: #e2e7f3; --r2-fg: #344175;
-      --r3-bg: #dfe5f5; --r3-fg: #2f4086;
-      --r4-bg: #dfe3f6; --r4-fg: #333c8f;
-      --r5-bg: #e2e1f6; --r5-fg: #403790;
-      --r6-bg: #e5dff6; --r6-fg: #4d3290;
-      --r7-bg: #e8ddf6; --r7-fg: #5a2d91;
-      --r8-bg: #ecdcf3; --r8-fg: #682c82;
-      --r9-bg: #f0dcef; --r9-fg: #772b73;
-      --r10-bg: #f4dbec; --r10-fg: #852a64;
-      --r11-bg: #f7dbe3; --r11-fg: #8e2d51;
-      --r12-bg: #f9dad6; --r12-fg: #923438;
-      --r13-bg: #fbdac8; --r13-fg: #963b1f;
-      --r14-bg: #fdd9bb; --r14-fg: #9a4206; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #12161d; --muted: #9aa5b5; --frame: #3a4352; --frame-fill: #171c24;
-        --r0-bg: #262b34; --r0-fg: #c6ccd6;
-        --r1-bg: #252b3a; --r1-fg: #c1c9e2;
-        --r2-bg: #242b41; --r2-fg: #bbc6ed;
-        --r3-bg: #232b47; --r3-fg: #b6c3f9;
-        --r4-bg: #242a4a; --r4-fg: #b8c1ff;
-        --r5-bg: #29294a; --r5-fg: #c1beff;
-        --r6-bg: #2e274b; --r6-fg: #cbbbff;
-        --r7-bg: #33264b; --r7-fg: #d4b8ff;
-        --r8-bg: #382546; --r8-fg: #ddb5f2;
-        --r9-bg: #3c2442; --r9-fg: #e7b3e6;
-        --r10-bg: #41233d; --r10-fg: #f0b0d9;
-        --r11-bg: #442435; --r11-fg: #f6b1c8;
-        --r12-bg: #46272a; --r12-fg: #f9b6b2;
-        --r13-bg: #49291e; --r13-fg: #fcba9b;
-        --r14-bg: #4b2c13; --r14-fg: #ffbf85; }
-    }
-    text { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; text-anchor: middle; }
-    .bg { fill: var(--bg); }
-    .frame { fill: var(--frame-fill); stroke: var(--frame); stroke-width: 1.2; }
-    .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; }
-    .name { font-size: 19px; font-weight: 600; }
-    .row-label { font-size: 11px; letter-spacing: 0.05em; text-anchor: start; }
-    .chip-text { font-size: 13.5px; }
-    .chip { fill: none; stroke-width: 1.2; }
-    .connector, .caption { fill: var(--muted); font-size: 12.5px; }
-    .fill-r0 { fill: var(--r0-bg); } .ink-r0 { fill: var(--r0-fg); } .stroke-r0 { stroke: var(--r0-fg); }
-    .fill-r1 { fill: var(--r1-bg); } .ink-r1 { fill: var(--r1-fg); } .stroke-r1 { stroke: var(--r1-fg); }
-    .fill-r2 { fill: var(--r2-bg); } .ink-r2 { fill: var(--r2-fg); } .stroke-r2 { stroke: var(--r2-fg); }
-    .fill-r3 { fill: var(--r3-bg); } .ink-r3 { fill: var(--r3-fg); } .stroke-r3 { stroke: var(--r3-fg); }
-    .fill-r4 { fill: var(--r4-bg); } .ink-r4 { fill: var(--r4-fg); } .stroke-r4 { stroke: var(--r4-fg); }
-    .fill-r5 { fill: var(--r5-bg); } .ink-r5 { fill: var(--r5-fg); } .stroke-r5 { stroke: var(--r5-fg); }
-    .fill-r6 { fill: var(--r6-bg); } .ink-r6 { fill: var(--r6-fg); } .stroke-r6 { stroke: var(--r6-fg); }
-    .fill-r7 { fill: var(--r7-bg); } .ink-r7 { fill: var(--r7-fg); } .stroke-r7 { stroke: var(--r7-fg); }
-    .fill-r8 { fill: var(--r8-bg); } .ink-r8 { fill: var(--r8-fg); } .stroke-r8 { stroke: var(--r8-fg); }
-    .fill-r9 { fill: var(--r9-bg); } .ink-r9 { fill: var(--r9-fg); } .stroke-r9 { stroke: var(--r9-fg); }
-    .fill-r10 { fill: var(--r10-bg); } .ink-r10 { fill: var(--r10-fg); } .stroke-r10 { stroke: var(--r10-fg); }
-    .fill-r11 { fill: var(--r11-bg); } .ink-r11 { fill: var(--r11-fg); } .stroke-r11 { stroke: var(--r11-fg); }
-    .fill-r12 { fill: var(--r12-bg); } .ink-r12 { fill: var(--r12-fg); } .stroke-r12 { stroke: var(--r12-fg); }
-    .fill-r13 { fill: var(--r13-bg); } .ink-r13 { fill: var(--r13-fg); } .stroke-r13 { stroke: var(--r13-fg); }
-    .fill-r14 { fill: var(--r14-bg); } .ink-r14 { fill: var(--r14-fg); } .stroke-r14 { stroke: var(--r14-fg); }
-  </style>
-  <rect class="bg" x="0" y="0" width="1000" height="1032"/>
-  <rect class="frame" x="90.6" y="24" width="818.7" height="490" rx="10"/>
-  <text class="eyebrow ink-r14" x="500" y="50">MECHANICS</text>
-  <text class="name ink-r14" x="500" y="77">Game concepts and mechanics</text>
-  <rect class="fill-r14" x="106.6" y="91" width="786.7" height="42" rx="7"/>
-  <text class="row-label ink-r14" x="116.6" y="116">LAYER 8</text>
-  <rect class="chip stroke-r14" x="441.4" y="98" width="117.2" height="28" rx="14"/>
-  <text class="chip-text ink-r14" x="500" y="117">Quick Combat</text>
-  <rect class="fill-r13" x="106.6" y="139" width="786.7" height="42" rx="7"/>
-  <text class="row-label ink-r13" x="116.6" y="164">LAYER 7</text>
-  <rect class="chip stroke-r13" x="342.8" y="146" width="102" height="28" rx="14"/>
-  <text class="chip-text ink-r13" x="393.8" y="165">Compendium</text>
-  <rect class="chip stroke-r13" x="452.8" y="146" width="86.8" height="28" rx="14"/>
-  <text class="chip-text ink-r13" x="496.2" y="165">Missions</text>
-  <rect class="chip stroke-r13" x="547.6" y="146" width="109.6" height="28" rx="14"/>
-  <text class="chip-text ink-r13" x="602.4" y="165">Tactical AI</text>
-  <rect class="fill-r12" x="106.6" y="187" width="786.7" height="78" rx="7"/>
-  <text class="row-label ink-r12" x="116.6" y="230">LAYER 6</text>
-  <rect class="chip stroke-r12" x="230.8" y="194" width="132.4" height="28" rx="14"/>
-  <text class="chip-text ink-r12" x="297" y="213">Agent Recovery</text>
-  <rect class="chip stroke-r12" x="371.2" y="194" width="94.4" height="28" rx="14"/>
-  <text class="chip-text ink-r12" x="418.4" y="213">Equipment</text>
-  <rect class="chip stroke-r12" x="473.6" y="194" width="132.4" height="28" rx="14"/>
-  <text class="chip-text ink-r12" x="539.8" y="213">Map Generation</text>
-  <rect class="chip stroke-r12" x="614" y="194" width="155.2" height="28" rx="14"/>
-  <text class="chip-text ink-r12" x="691.6" y="213">Odds of a Mission</text>
-  <rect class="chip stroke-r12" x="266.8" y="230" width="162.8" height="28" rx="14"/>
-  <text class="chip-text ink-r12" x="348.2" y="249">Tactical Detection</text>
-  <rect class="chip stroke-r12" x="437.6" y="230" width="140" height="28" rx="14"/>
-  <text class="chip-text ink-r12" x="507.6" y="249">Tactical Strain</text>
-  <rect class="chip stroke-r12" x="585.6" y="230" width="147.6" height="28" rx="14"/>
-  <text class="chip-text ink-r12" x="659.4" y="249">Turn Advancement</text>
-  <rect class="fill-r11" x="106.6" y="271" width="786.7" height="42" rx="7"/>
-  <text class="row-label ink-r11" x="116.6" y="296">LAYER 5</text>
-  <rect class="chip stroke-r11" x="266.8" y="278" width="178" height="28" rx="14"/>
-  <text class="chip-text ink-r11" x="355.8" y="297">Economy and Upgrades</text>
-  <rect class="chip stroke-r11" x="452.8" y="278" width="132.4" height="28" rx="14"/>
-  <text class="chip-text ink-r11" x="519" y="297">Investigations</text>
-  <rect class="chip stroke-r11" x="593.2" y="278" width="140" height="28" rx="14"/>
-  <text class="chip-text ink-r11" x="663.2" y="297">Tactical Combat</text>
-  <rect class="fill-r10" x="106.6" y="319" width="786.7" height="42" rx="7"/>
-  <text class="row-label ink-r10" x="116.6" y="344">LAYER 4</text>
-  <rect class="chip stroke-r10" x="367.4" y="326" width="71.6" height="28" rx="14"/>
-  <text class="chip-text ink-r10" x="403.2" y="345">Combat</text>
-  <rect class="chip stroke-r10" x="447" y="326" width="185.6" height="28" rx="14"/>
-  <text class="chip-text ink-r10" x="539.8" y="345">Leads and Progression</text>
-  <rect class="fill-r9" x="106.6" y="367" width="786.7" height="42" rx="7"/>
-  <text class="row-label ink-r9" x="116.6" y="392">LAYER 3</text>
-  <rect class="chip stroke-r9" x="464.2" y="374" width="71.6" height="28" rx="14"/>
-  <text class="chip-text ink-r9" x="500" y="393">Agents</text>
-  <rect class="fill-r8" x="106.6" y="415" width="786.7" height="42" rx="7"/>
-  <text class="row-label ink-r8" x="116.6" y="440">LAYER 2</text>
-  <rect class="chip stroke-r8" x="320" y="422" width="102" height="28" rx="14"/>
-  <text class="chip-text ink-r8" x="371" y="441">Attributes</text>
-  <rect class="chip stroke-r8" x="430" y="422" width="86.8" height="28" rx="14"/>
-  <text class="chip-text ink-r8" x="473.4" y="441">Factions</text>
-  <rect class="chip stroke-r8" x="524.8" y="422" width="155.2" height="28" rx="14"/>
-  <text class="chip-text ink-r8" x="602.4" y="441">Panic and Endings</text>
-  <rect class="fill-r7" x="106.6" y="463" width="786.7" height="42" rx="7"/>
-  <text class="row-label ink-r7" x="116.6" y="488">LAYER 1</text>
-  <rect class="chip stroke-r7" x="441.4" y="470" width="117.2" height="28" rx="14"/>
-  <text class="chip-text ink-r7" x="500" y="489">Domain Model</text>
-  <text class="connector" x="500" y="535">depends on ↓</text>
-  <rect class="frame" x="24" y="548" width="952" height="406" rx="10"/>
-  <text class="eyebrow ink-r6" x="500" y="574">FOUNDATION</text>
-  <text class="name ink-r6" x="500" y="601">The engine</text>
-  <rect class="fill-r6" x="40" y="615" width="920" height="42" rx="7"/>
-  <text class="row-label ink-r6" x="50" y="640">LAYER 7</text>
-  <rect class="chip stroke-r6" x="437.6" y="622" width="124.8" height="28" rx="14"/>
-  <text class="chip-text ink-r6" x="500" y="641">Configuration</text>
-  <rect class="fill-r5" x="40" y="663" width="920" height="42" rx="7"/>
-  <text class="row-label ink-r5" x="50" y="688">LAYER 6</text>
-  <rect class="chip stroke-r5" x="371.2" y="670" width="162.8" height="28" rx="14"/>
-  <text class="chip-text ink-r5" x="452.6" y="689">Campaign Lifecycle</text>
-  <rect class="chip stroke-r5" x="542" y="670" width="86.8" height="28" rx="14"/>
-  <text class="chip-text ink-r5" x="585.4" y="689">Timeline</text>
-  <rect class="fill-r4" x="40" y="711" width="920" height="42" rx="7"/>
-  <text class="row-label ink-r4" x="50" y="736">LAYER 5</text>
-  <rect class="chip stroke-r4" x="253.6" y="718" width="94.4" height="28" rx="14"/>
-  <text class="chip-text ink-r4" x="300.8" y="737">Autopilot</text>
-  <rect class="chip stroke-r4" x="356" y="718" width="162.8" height="28" rx="14"/>
-  <text class="chip-text ink-r4" x="437.4" y="737">Campaign Instances</text>
-  <rect class="chip stroke-r4" x="526.8" y="718" width="147.6" height="28" rx="14"/>
-  <text class="chip-text ink-r4" x="600.6" y="737">Developer Access</text>
-  <rect class="chip stroke-r4" x="682.4" y="718" width="64" height="28" rx="14"/>
-  <text class="chip-text ink-r4" x="714.4" y="737">Saves</text>
-  <rect class="fill-r3" x="40" y="759" width="920" height="42" rx="7"/>
-  <text class="row-label ink-r3" x="50" y="784">LAYER 4</text>
-  <rect class="chip stroke-r3" x="202.2" y="766" width="223.6" height="28" rx="14"/>
-  <text class="chip-text ink-r3" x="314" y="785">Determinism and Randomness</text>
-  <rect class="chip stroke-r3" x="433.8" y="766" width="155.2" height="28" rx="14"/>
-  <text class="chip-text ink-r3" x="511.4" y="785">Game Data Records</text>
-  <rect class="chip stroke-r3" x="597" y="766" width="200.8" height="28" rx="14"/>
-  <text class="chip-text ink-r3" x="697.4" y="785">History and Turn Report</text>
-  <rect class="fill-r2" x="40" y="807" width="920" height="42" rx="7"/>
-  <text class="row-label ink-r2" x="50" y="832">LAYER 3</text>
-  <rect class="chip stroke-r2" x="232.8" y="814" width="132.4" height="28" rx="14"/>
-  <text class="chip-text ink-r2" x="299" y="833">Campaign State</text>
-  <rect class="chip stroke-r2" x="373.2" y="814" width="102" height="28" rx="14"/>
-  <text class="chip-text ink-r2" x="424.2" y="833">Conditions</text>
-  <rect class="chip stroke-r2" x="483.2" y="814" width="79.2" height="28" rx="14"/>
-  <text class="chip-text ink-r2" x="522.8" y="833">Numbers</text>
-  <rect class="chip stroke-r2" x="570.4" y="814" width="102" height="28" rx="14"/>
-  <text class="chip-text ink-r2" x="621.4" y="833">Player API</text>
-  <rect class="chip stroke-r2" x="680.4" y="814" width="86.8" height="28" rx="14"/>
-  <text class="chip-text ink-r2" x="723.8" y="833">Variants</text>
-  <rect class="fill-r1" x="40" y="855" width="920" height="42" rx="7"/>
-  <text class="row-label ink-r1" x="50" y="880">LAYER 2</text>
-  <rect class="chip stroke-r1" x="367.4" y="862" width="117.2" height="28" rx="14"/>
-  <text class="chip-text ink-r1" x="426" y="881">Effect Lists</text>
-  <rect class="chip stroke-r1" x="492.6" y="862" width="140" height="28" rx="14"/>
-  <text class="chip-text ink-r1" x="562.6" y="881">Engine Contract</text>
-  <rect class="fill-r0" x="40" y="903" width="920" height="42" rx="7"/>
-  <text class="row-label ink-r0" x="50" y="928">LAYER 1</text>
-  <rect class="chip stroke-r0" x="437.6" y="910" width="124.8" height="28" rx="14"/>
-  <text class="chip-text ink-r0" x="500" y="929">Core Concepts</text>
-  <text class="caption" x="500" y="980">Some Foundation specifications depend on Mechanics specifications.</text>
-  <text class="caption" x="500" y="1000">Autopilot AIs, Autopilot Studies, UI, Mandatory, Guidance, Content and Recipes specifications sit beside the stack and are not drawn.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1120" viewBox="0 0 1000 1120" role="img" aria-label="Specification layers from top to bottom. Mechanics, from its top layer to its bottom layer: Quick Combat; Compendium, Missions, Tactical AI; Agent Recovery, Equipment, Map Generation, Odds of a Mission, Tactical Detection, Tactical Strain, Turn Advancement; Economy and Upgrades, Investigations, Tactical Combat; Combat, Leads and Progression; Agents; Attributes, Factions, Panic and Endings; Domain Model. Foundation, from its top layer to its bottom layer: Configuration; Campaign Lifecycle, Timeline; Autopilot, Campaign Instances, Developer Access, Saves; Determinism and Randomness, Game Data Records, History and Turn Report; Campaign State, Conditions, Numbers, Player API, Variants; Effect Lists, Engine Contract; Core Concepts." data-smallest-text="16">
+<!-- Generated by npm run docs:generate; do not edit. -->
+<style>
+.v-note{font:400 18px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-title{font:600 23px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-box{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-go{fill:none;stroke:#E8E4D8;stroke-width:2}
+.v-goHead{fill:#E8E4D8}
+.v-group{fill:#151512}
+.v-raised{fill:#22211C}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1000" height="1120" fill="#0D0D0B"/>
+<rect class="v-group" x="90" y="20" width="820" height="532"/>
+<rect class="v-raised" x="106" y="70" width="788" height="48"/>
+<rect class="v-raised" x="106" y="124" width="788" height="48"/>
+<rect class="v-raised" x="106" y="178" width="788" height="88"/>
+<rect class="v-raised" x="106" y="272" width="788" height="48"/>
+<rect class="v-raised" x="106" y="326" width="788" height="48"/>
+<rect class="v-raised" x="106" y="380" width="788" height="48"/>
+<rect class="v-raised" x="106" y="434" width="788" height="48"/>
+<rect class="v-raised" x="106" y="488" width="788" height="48"/>
+<rect class="v-group" x="20" y="610" width="960" height="438"/>
+<rect class="v-raised" x="36" y="660" width="928" height="48"/>
+<rect class="v-raised" x="36" y="714" width="928" height="48"/>
+<rect class="v-raised" x="36" y="768" width="928" height="48"/>
+<rect class="v-raised" x="36" y="822" width="928" height="48"/>
+<rect class="v-raised" x="36" y="876" width="928" height="48"/>
+<rect class="v-raised" x="36" y="930" width="928" height="48"/>
+<rect class="v-raised" x="36" y="984" width="928" height="48"/>
+<path class="v-go" d="M500 552V598"/>
+<path class="v-goHead" d="M500 608L495 597H505Z"/>
+<rect class="v-box" x="440.3" y="78.8" width="119.5" height="30.5"/>
+<rect class="v-box" x="342.3" y="132.8" width="115.5" height="30.5"/>
+<rect class="v-box" x="467.3" y="132.8" width="84.5" height="30.5"/>
+<rect class="v-box" x="561.3" y="132.8" width="96.5" height="30.5"/>
+<rect class="v-box" x="232.3" y="186.8" width="132.5" height="30.5"/>
+<rect class="v-box" x="374.3" y="186.8" width="100.5" height="30.5"/>
+<rect class="v-box" x="484.3" y="186.8" width="131.5" height="30.5"/>
+<rect class="v-box" x="625.3" y="186.8" width="142.5" height="30.5"/>
+<rect class="v-box" x="275.8" y="226.8" width="150.5" height="30.5"/>
+<rect class="v-box" x="435.8" y="226.8" width="124.5" height="30.5"/>
+<rect class="v-box" x="569.8" y="226.8" width="154.5" height="30.5"/>
+<rect class="v-box" x="268.8" y="280.8" width="185.5" height="30.5"/>
+<rect class="v-box" x="463.8" y="280.8" width="121.5" height="30.5"/>
+<rect class="v-box" x="594.8" y="280.8" width="136.5" height="30.5"/>
+<rect class="v-box" x="365.8" y="334.8" width="78.5" height="30.5"/>
+<rect class="v-box" x="453.8" y="334.8" width="180.5" height="30.5"/>
+<rect class="v-box" x="463.3" y="388.8" width="73.5" height="30.5"/>
+<rect class="v-box" x="326.3" y="442.8" width="94.5" height="30.5"/>
+<rect class="v-box" x="430.3" y="442.8" width="84.5" height="30.5"/>
+<rect class="v-box" x="524.3" y="442.8" width="149.5" height="30.5"/>
+<rect class="v-box" x="439.8" y="496.8" width="120.5" height="30.5"/>
+<rect class="v-box" x="440.8" y="668.8" width="118.5" height="30.5"/>
+<rect class="v-box" x="373.8" y="722.8" width="159.5" height="30.5"/>
+<rect class="v-box" x="542.8" y="722.8" width="83.5" height="30.5"/>
+<rect class="v-box" x="253.8" y="776.8" width="88.5" height="30.5"/>
+<rect class="v-box" x="351.8" y="776.8" width="163.5" height="30.5"/>
+<rect class="v-box" x="524.8" y="776.8" width="146.5" height="30.5"/>
+<rect class="v-box" x="680.8" y="776.8" width="65.5" height="30.5"/>
+<rect class="v-box" x="200.8" y="830.8" width="233.5" height="30.5"/>
+<rect class="v-box" x="443.8" y="830.8" width="158.5" height="30.5"/>
+<rect class="v-box" x="611.8" y="830.8" width="187.5" height="30.5"/>
+<rect class="v-box" x="233.8" y="884.8" width="133.5" height="30.5"/>
+<rect class="v-box" x="376.8" y="884.8" width="98.5" height="30.5"/>
+<rect class="v-box" x="484.8" y="884.8" width="87.5" height="30.5"/>
+<rect class="v-box" x="581.8" y="884.8" width="93.5" height="30.5"/>
+<rect class="v-box" x="684.8" y="884.8" width="81.5" height="30.5"/>
+<rect class="v-box" x="374.8" y="938.8" width="105.5" height="30.5"/>
+<rect class="v-box" x="489.8" y="938.8" width="135.5" height="30.5"/>
+<rect class="v-box" x="437.3" y="992.8" width="125.5" height="30.5"/>
+<text class="v-title" x="106" y="54" textLength="84.6" lengthAdjust="spacingAndGlyphs">Mechanics</text>
+<text class="v-note" x="204.6" y="54" textLength="238.6" lengthAdjust="spacingAndGlyphs">Game concepts and mechanics</text>
+<text class="v-smallNote" x="120" y="99" textLength="49.8" lengthAdjust="spacingAndGlyphs">Layer 8</text>
+<text class="v-smallBody v-middle" x="500" y="99" textLength="94.4" lengthAdjust="spacingAndGlyphs">Quick Combat</text>
+<text class="v-smallNote" x="120" y="153" textLength="49" lengthAdjust="spacingAndGlyphs">Layer 7</text>
+<text class="v-smallBody v-middle" x="400" y="153" textLength="90.9" lengthAdjust="spacingAndGlyphs">Compendium</text>
+<text class="v-smallBody v-middle" x="509.5" y="153" textLength="59.1" lengthAdjust="spacingAndGlyphs">Missions</text>
+<text class="v-smallBody v-middle" x="609.5" y="153" textLength="71.6" lengthAdjust="spacingAndGlyphs">Tactical AI</text>
+<text class="v-smallNote" x="120" y="227" textLength="49.7" lengthAdjust="spacingAndGlyphs">Layer 6</text>
+<text class="v-smallBody v-middle" x="298.5" y="207" textLength="107.5" lengthAdjust="spacingAndGlyphs">Agent Recovery</text>
+<text class="v-smallBody v-middle" x="424.5" y="207" textLength="75.1" lengthAdjust="spacingAndGlyphs">Equipment</text>
+<text class="v-smallBody v-middle" x="550" y="207" textLength="106.8" lengthAdjust="spacingAndGlyphs">Map Generation</text>
+<text class="v-smallBody v-middle" x="696.5" y="207" textLength="117.9" lengthAdjust="spacingAndGlyphs">Odds of a Mission</text>
+<text class="v-smallBody v-middle" x="351" y="247" textLength="125.3" lengthAdjust="spacingAndGlyphs">Tactical Detection</text>
+<text class="v-smallBody v-middle" x="498" y="247" textLength="99.2" lengthAdjust="spacingAndGlyphs">Tactical Strain</text>
+<text class="v-smallBody v-middle" x="647" y="247" textLength="129.3" lengthAdjust="spacingAndGlyphs">Turn Advancement</text>
+<text class="v-smallNote" x="120" y="301" textLength="49.7" lengthAdjust="spacingAndGlyphs">Layer 5</text>
+<text class="v-smallBody v-middle" x="361.5" y="301" textLength="160.9" lengthAdjust="spacingAndGlyphs">Economy and Upgrades</text>
+<text class="v-smallBody v-middle" x="524.5" y="301" textLength="96.7" lengthAdjust="spacingAndGlyphs">Investigations</text>
+<text class="v-smallBody v-middle" x="663" y="301" textLength="111.6" lengthAdjust="spacingAndGlyphs">Tactical Combat</text>
+<text class="v-smallNote" x="120" y="355" textLength="50.2" lengthAdjust="spacingAndGlyphs">Layer 4</text>
+<text class="v-smallBody v-middle" x="405" y="355" textLength="53.6" lengthAdjust="spacingAndGlyphs">Combat</text>
+<text class="v-smallBody v-middle" x="544" y="355" textLength="155.5" lengthAdjust="spacingAndGlyphs">Leads and Progression</text>
+<text class="v-smallNote" x="120" y="409" textLength="49.7" lengthAdjust="spacingAndGlyphs">Layer 3</text>
+<text class="v-smallBody v-middle" x="500" y="409" textLength="48.2" lengthAdjust="spacingAndGlyphs">Agents</text>
+<text class="v-smallNote" x="120" y="463" textLength="50" lengthAdjust="spacingAndGlyphs">Layer 2</text>
+<text class="v-smallBody v-middle" x="373.5" y="463" textLength="69.6" lengthAdjust="spacingAndGlyphs">Attributes</text>
+<text class="v-smallBody v-middle" x="472.5" y="463" textLength="59.6" lengthAdjust="spacingAndGlyphs">Factions</text>
+<text class="v-smallBody v-middle" x="599" y="463" textLength="124.7" lengthAdjust="spacingAndGlyphs">Panic and Endings</text>
+<text class="v-smallNote" x="120" y="517" textLength="47.1" lengthAdjust="spacingAndGlyphs">Layer 1</text>
+<text class="v-smallBody v-middle" x="500" y="517" textLength="95.6" lengthAdjust="spacingAndGlyphs">Domain Model</text>
+<text class="v-note" x="516" y="587" textLength="88.9" lengthAdjust="spacingAndGlyphs">depends on</text>
+<text class="v-title" x="36" y="644" textLength="89.8" lengthAdjust="spacingAndGlyphs">Foundation</text>
+<text class="v-note" x="139.8" y="644" textLength="84.7" lengthAdjust="spacingAndGlyphs">The engine</text>
+<text class="v-smallNote" x="50" y="689" textLength="49" lengthAdjust="spacingAndGlyphs">Layer 7</text>
+<text class="v-smallBody v-middle" x="500" y="689" textLength="93.8" lengthAdjust="spacingAndGlyphs">Configuration</text>
+<text class="v-smallNote" x="50" y="743" textLength="49.7" lengthAdjust="spacingAndGlyphs">Layer 6</text>
+<text class="v-smallBody v-middle" x="453.5" y="743" textLength="134.2" lengthAdjust="spacingAndGlyphs">Campaign Lifecycle</text>
+<text class="v-smallBody v-middle" x="584.5" y="743" textLength="59" lengthAdjust="spacingAndGlyphs">Timeline</text>
+<text class="v-smallNote" x="50" y="797" textLength="49.7" lengthAdjust="spacingAndGlyphs">Layer 5</text>
+<text class="v-smallBody v-middle" x="298" y="797" textLength="63" lengthAdjust="spacingAndGlyphs">Autopilot</text>
+<text class="v-smallBody v-middle" x="433.5" y="797" textLength="138.1" lengthAdjust="spacingAndGlyphs">Campaign Instances</text>
+<text class="v-smallBody v-middle" x="598" y="797" textLength="121.7" lengthAdjust="spacingAndGlyphs">Developer Access</text>
+<text class="v-smallBody v-middle" x="713.5" y="797" textLength="40.7" lengthAdjust="spacingAndGlyphs">Saves</text>
+<text class="v-smallNote" x="50" y="851" textLength="50.2" lengthAdjust="spacingAndGlyphs">Layer 4</text>
+<text class="v-smallBody v-middle" x="317.5" y="851" textLength="208.1" lengthAdjust="spacingAndGlyphs">Determinism and Randomness</text>
+<text class="v-smallBody v-middle" x="523" y="851" textLength="133.8" lengthAdjust="spacingAndGlyphs">Game Data Records</text>
+<text class="v-smallBody v-middle" x="705.5" y="851" textLength="162.3" lengthAdjust="spacingAndGlyphs">History and Turn Report</text>
+<text class="v-smallNote" x="50" y="905" textLength="49.7" lengthAdjust="spacingAndGlyphs">Layer 3</text>
+<text class="v-smallBody v-middle" x="300.5" y="905" textLength="108.6" lengthAdjust="spacingAndGlyphs">Campaign State</text>
+<text class="v-smallBody v-middle" x="426" y="905" textLength="73.7" lengthAdjust="spacingAndGlyphs">Conditions</text>
+<text class="v-smallBody v-middle" x="528.5" y="905" textLength="62.5" lengthAdjust="spacingAndGlyphs">Numbers</text>
+<text class="v-smallBody v-middle" x="628.5" y="905" textLength="68.5" lengthAdjust="spacingAndGlyphs">Player API</text>
+<text class="v-smallBody v-middle" x="725.5" y="905" textLength="57" lengthAdjust="spacingAndGlyphs">Variants</text>
+<text class="v-smallNote" x="50" y="959" textLength="50" lengthAdjust="spacingAndGlyphs">Layer 2</text>
+<text class="v-smallBody v-middle" x="427.5" y="959" textLength="80.1" lengthAdjust="spacingAndGlyphs">Effect Lists</text>
+<text class="v-smallBody v-middle" x="557.5" y="959" textLength="110.6" lengthAdjust="spacingAndGlyphs">Engine Contract</text>
+<text class="v-smallNote" x="50" y="1013" textLength="47.1" lengthAdjust="spacingAndGlyphs">Layer 1</text>
+<text class="v-smallBody v-middle" x="500" y="1013" textLength="100.7" lengthAdjust="spacingAndGlyphs">Core Concepts</text>
+<text class="v-smallNote" x="20" y="1078" textLength="475.9" lengthAdjust="spacingAndGlyphs">Some Foundation specifications depend on Mechanics specifications.</text>
+<text class="v-smallNote" x="20" y="1100" textLength="898.9" lengthAdjust="spacingAndGlyphs">Autopilot AIs, Autopilot Studies, UI, Mandatory, Guidance, Content and Recipes specifications sit beside the stack and are not drawn.</text>
 </svg>

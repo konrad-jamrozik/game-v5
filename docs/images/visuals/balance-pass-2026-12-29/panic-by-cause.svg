@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="346" viewBox="0 0 1060 346" role="img" aria-label="Where the Panic after Turn 100 comes from, bar after bar. The four operation levels raise it, Won Initiative Missions lower it a little, and it ends at 40.2%. Wanted: at most 20%." data-smallest-text="14">
+<!-- Drawn by visuals/balance-pass-2026-12-29/panic-by-cause.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallStrong{font:600 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-value{font:500 16px "JetBrains Mono", Consolas, monospace;fill:#E8E4D8}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-firstFill{fill:#4AA3DF}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-ideal{fill:none;stroke:#E8E4D8;stroke-width:1.5;stroke-dasharray:5 5}
+.v-leader{fill:none;stroke:#B8B3A6;stroke-width:1.2}
+.v-secondFill{fill:#F07015}
+.v-thirdFill{fill:#B8B3A6}
+.v-end{text-anchor:end}
+.v-halo{paint-order:stroke;stroke:#0D0D0B;stroke-width:7px;stroke-linejoin:round}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1060" height="346" fill="#0D0D0B"/>
+<path class="v-base" d="M236 40V310"/>
+<path class="v-grid" d="M388 40V310"/>
+<path class="v-grid" d="M540 40V310"/>
+<path class="v-grid" d="M692 40V310"/>
+<path class="v-grid" d="M844 40V310"/>
+<path class="v-grid" d="M996 40V310"/>
+<path class="v-leader" d="M275.5 74V95"/>
+<path class="v-leader" d="M444.2 119V140"/>
+<path class="v-leader" d="M684.4 164V185"/>
+<path class="v-leader" d="M938.2 209V230"/>
+<path class="v-leader" d="M847 254V275"/>
+<path class="v-ideal" d="M540 34V310"/>
+<g class="v-tip"><title>Operation level 1: +2.6 points</title><path class="v-secondFill" d="M236 50h35.5q4 0 4 4v16q0 4 -4 4h-35.5Z"/></g>
+<g class="v-tip"><title>Operation level 2: +11.1 points</title><path class="v-secondFill" d="M275.5 95h164.7q4 0 4 4v16q0 4 -4 4h-164.7Z"/></g>
+<g class="v-tip"><title>Operation level 3: +15.8 points</title><path class="v-secondFill" d="M444.2 140h236.2q4 0 4 4v16q0 4 -4 4h-236.2Z"/></g>
+<g class="v-tip"><title>Operation level 4: +16.7 points</title><path class="v-secondFill" d="M684.4 185h249.8q4 0 4 4v16q0 4 -4 4h-249.8Z"/></g>
+<g class="v-tip"><title>Won Initiative Missions: −6.0 points</title><path class="v-firstFill" d="M938.2 230h-87.2q-4 0 -4 4v16q0 4 4 4h87.2Z"/></g>
+<g class="v-tip"><title>After Turn 100: 40.2%</title><path class="v-thirdFill" d="M236 275h607q4 0 4 4v16q0 4 -4 4h-607Z"/></g>
+<text class="v-tick v-middle" x="236" y="332" textLength="16.8" lengthAdjust="spacingAndGlyphs">0%</text>
+<text class="v-tick v-middle" x="388" y="332" textLength="25.2" lengthAdjust="spacingAndGlyphs">10%</text>
+<text class="v-tick v-middle" x="540" y="332" textLength="25.2" lengthAdjust="spacingAndGlyphs">20%</text>
+<text class="v-tick v-middle" x="692" y="332" textLength="25.2" lengthAdjust="spacingAndGlyphs">30%</text>
+<text class="v-tick v-middle" x="844" y="332" textLength="25.2" lengthAdjust="spacingAndGlyphs">40%</text>
+<text class="v-tick v-middle" x="996" y="332" textLength="25.2" lengthAdjust="spacingAndGlyphs">50%</text>
+<text class="v-smallBody v-end" x="222" y="68" textLength="110.9" lengthAdjust="spacingAndGlyphs">Operation level 1</text>
+<text class="v-value v-halo" x="285.5" y="68" textLength="38.4" lengthAdjust="spacingAndGlyphs">+2.6</text>
+<text class="v-smallBody v-end" x="222" y="113" textLength="113.8" lengthAdjust="spacingAndGlyphs">Operation level 2</text>
+<text class="v-value v-halo" x="454.2" y="113" textLength="48" lengthAdjust="spacingAndGlyphs">+11.1</text>
+<text class="v-smallBody v-end" x="222" y="158" textLength="113.5" lengthAdjust="spacingAndGlyphs">Operation level 3</text>
+<text class="v-value v-halo" x="694.4" y="158" textLength="48" lengthAdjust="spacingAndGlyphs">+15.8</text>
+<text class="v-smallBody v-end" x="222" y="203" textLength="114.1" lengthAdjust="spacingAndGlyphs">Operation level 4</text>
+<text class="v-value v-halo" x="948.2" y="203" textLength="48" lengthAdjust="spacingAndGlyphs">+16.7</text>
+<text class="v-smallBody v-end" x="222" y="248" textLength="156.4" lengthAdjust="spacingAndGlyphs">Won Initiative Missions</text>
+<text class="v-value v-halo" x="948.2" y="248" textLength="38.4" lengthAdjust="spacingAndGlyphs">−6.0</text>
+<text class="v-smallStrong v-end" x="222" y="293" textLength="98.4" lengthAdjust="spacingAndGlyphs">After Turn 100</text>
+<text class="v-value v-halo" x="857" y="293" textLength="48" lengthAdjust="spacingAndGlyphs">40.2%</text>
+<text class="v-smallStrong v-middle" x="540" y="26" textLength="149.3" lengthAdjust="spacingAndGlyphs">Wanted: at most 20%</text>
+</svg>

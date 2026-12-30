@@ -1,6 +1,7 @@
+import { Canvas, measure, type Rect } from '../../visuals/kit/canvas.ts'
 import { FAMILY_KIND } from '../spec-linter/overviews.ts'
 import type { SpecificationCorpus, SpecificationFamily, SpecificationRecord } from '../spec-linter/types.ts'
-import { computeLayers } from './svg-diagram.ts'
+import { computeLayers, generatedSvg } from './svg-diagram.ts'
 
 /** The generated layer diagram of the Foundation and Mechanics specifications, linked from the specification index. */
 export const STACK_DIAGRAM_PATH = 'docs/images/diagrams/specification-stack.svg'
@@ -101,117 +102,38 @@ export function computeStackLayout(corpus: SpecificationCorpus): StackLayout {
 }
 
 const WIDTH = 1000
-const MARGIN = 24
-const BAND_WIDTH_SHARE: Readonly<Record<string, number>> = { Mechanics: 0.86, Foundation: 1 }
-const BAND_PADDING_Y = 14
-const BAND_PADDING_X = 16
-const EYEBROW_HEIGHT = 18
-const NAME_HEIGHT = 30
-const ROW_PADDING_Y = 7
+const MARGIN = 20
+/** How far a Family is drawn narrower than the one below it, on each side. */
+const BAND_STEP = 70
+const BAND_PADDING = 16
+const BAND_HEADER = 50
+const BAND_GAP = 58
+const ROW_PADDING = 8
 const ROW_GAP = 6
-const ROW_LABEL_WIDTH = 64
-const CHIP_HEIGHT = 28
+const ROW_LABEL_WIDTH = 78
+const CHIP_HEIGHT = 32
 const CHIP_GAP = 8
-const CHIP_FONT_WIDTH = 7.6
-const CHIP_PADDING_X = 13
-const CONNECTOR_HEIGHT = 34
-const CAPTION_HEIGHT = 20
+const CHIP_PADDING = 13
+const NOTE_LINE = 22
 
-/** Gradient stops from the bottom row of the stack to its top: gray, blue, violet, rose, orange. */
-const LIGHT_STOPS: readonly (readonly [string, string])[] = [
-  ['#e9ebef', '#3d4452'],
-  ['#dde4f6', '#2d3f8f'],
-  ['#e8ddf6', '#5a2d91'],
-  ['#f6dbea', '#8c2a5d'],
-  ['#fdd9bb', '#9a4206'],
-]
-const DARK_STOPS: readonly (readonly [string, string])[] = [
-  ['#262b34', '#c6ccd6'],
-  ['#222b4a', '#b3c2ff'],
-  ['#33264b', '#d4b8ff'],
-  ['#43233b', '#f5afd3'],
-  ['#4b2c13', '#ffbf85'],
-]
-
-function hexToRgb(hex: string): readonly [number, number, number] {
-  const value = Number.parseInt(hex.slice(1), 16)
-  return [(value >> 16) & 255, (value >> 8) & 255, value & 255]
+interface Chip {
+  readonly title: string
+  readonly width: number
 }
 
-function mix(stops: readonly (readonly [string, string])[], position: number, part: 0 | 1): string {
-  const scaled = Math.min(Math.max(position, 0), 1) * (stops.length - 1)
-  const index = Math.min(Math.floor(scaled), stops.length - 2)
-  const fraction = scaled - index
-  const from = hexToRgb(stops[index]?.[part] ?? '#000000')
-  const to = hexToRgb(stops[index + 1]?.[part] ?? '#000000')
-  const channel = (offset: 0 | 1 | 2): string =>
-    Math.round(from[offset] + (to[offset] - from[offset]) * fraction)
-      .toString(16)
-      .padStart(2, '0')
-  return `#${channel(0)}${channel(1)}${channel(2)}`
-}
-
-function styleSheet(rowCount: number): string {
-  const light: string[] = []
-  const dark: string[] = []
-  const classes: string[] = []
-  for (let row = 0; row < rowCount; row += 1) {
-    const position = rowCount === 1 ? 0 : row / (rowCount - 1)
-    const name = String(row)
-    light.push(`--r${name}-bg: ${mix(LIGHT_STOPS, position, 0)}; --r${name}-fg: ${mix(LIGHT_STOPS, position, 1)};`)
-    dark.push(`--r${name}-bg: ${mix(DARK_STOPS, position, 0)}; --r${name}-fg: ${mix(DARK_STOPS, position, 1)};`)
-    classes.push(
-      `.fill-r${name} { fill: var(--r${name}-bg); } .ink-r${name} { fill: var(--r${name}-fg); } .stroke-r${name} { stroke: var(--r${name}-fg); }`,
-    )
-  }
-  return `
-    :root { --bg: #ffffff; --muted: #5b6676; --frame: #c3c9d4; --frame-fill: #f8f9fb;
-      ${light.join('\n      ')} }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #12161d; --muted: #9aa5b5; --frame: #3a4352; --frame-fill: #171c24;
-        ${dark.join('\n        ')} }
-    }
-    text { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; text-anchor: middle; }
-    .bg { fill: var(--bg); }
-    .frame { fill: var(--frame-fill); stroke: var(--frame); stroke-width: 1.2; }
-    .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; }
-    .name { font-size: 19px; font-weight: 600; }
-    .row-label { font-size: 11px; letter-spacing: 0.05em; text-anchor: start; }
-    .chip-text { font-size: 13.5px; }
-    .chip { fill: none; stroke-width: 1.2; }
-    .connector, .caption { fill: var(--muted); font-size: 12.5px; }
-    ${classes.join('\n    ')}
-  `
-}
-
-function escapeXml(value: string): string {
-  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-}
-
-function number(value: number): string {
-  return String(Math.round(value * 10) / 10)
-}
-
-function chipWidth(title: string): number {
-  return title.length * CHIP_FONT_WIDTH + CHIP_PADDING_X * 2
-}
-
-/** Splits the chip titles into lines that fit `width`. */
-function chipLines(titles: readonly string[], width: number): string[][] {
-  const lines: string[][] = []
-  let line: string[] = []
-  let lineWidth = 0
+/** Splits the titles of a layer into lines of boxes that fit `width`. */
+function chipLines(titles: readonly string[], width: number): readonly (readonly Chip[])[] {
+  const lines: Chip[][] = []
+  let used = Number.POSITIVE_INFINITY
   for (const title of titles) {
-    const next = chipWidth(title)
-    if (line.length > 0 && lineWidth + CHIP_GAP + next > width) {
-      lines.push(line)
-      line = []
-      lineWidth = 0
+    const chip = { title, width: Math.ceil(measure(title, 'smallBody')) + CHIP_PADDING * 2 }
+    if (used + CHIP_GAP + chip.width > width) {
+      lines.push([])
+      used = -CHIP_GAP
     }
-    lineWidth += (line.length > 0 ? CHIP_GAP : 0) + next
-    line.push(title)
+    used += CHIP_GAP + chip.width
+    lines.at(-1)?.push(chip)
   }
-  if (line.length > 0) lines.push(line)
   return lines
 }
 
@@ -223,102 +145,77 @@ function joinTitles(titles: readonly string[]): string {
 /** Renders the layer diagram of the Foundation and Mechanics specifications as an SVG document. */
 export function renderStackDiagram(corpus: SpecificationCorpus): string {
   const layout = computeStackLayout(corpus)
-  const inner = WIDTH - MARGIN * 2
-  const totalRows = layout.bands.reduce((sum, band) => sum + band.rows.length, 0)
-  // Gradient row 0 is the bottom row of the stack; the top row of the stack has the highest number.
-  let gradientRow = totalRows
-  const parts: string[] = []
-  const summaries: string[] = []
   let y = MARGIN
-  for (const [index, band] of layout.bands.entries()) {
-    if (index > 0) {
-      parts.push(
-        `  <text class="connector" x="${number(WIDTH / 2)}" y="${number(y + CONNECTOR_HEIGHT / 2 + 4)}">depends on ↓</text>`,
-      )
-      y += CONNECTOR_HEIGHT
-    }
-    const width = inner * (BAND_WIDTH_SHARE[band.family] ?? 1)
-    const x = (WIDTH - width) / 2
-    const rowFullWidth = width - BAND_PADDING_X * 2
-    const rowLines = band.rows.map((row) =>
-      chipLines(
+  const bands = layout.bands.map((band, index) => {
+    const x = MARGIN + (layout.bands.length - 1 - index) * BAND_STEP
+    const w = WIDTH - 2 * x
+    const chipsWidth = w - 2 * BAND_PADDING - 2 * ROW_LABEL_WIDTH
+    const top = y
+    y += BAND_HEADER
+    const rows = band.rows.map((row, rowIndex) => {
+      const lines = chipLines(
         row.map((member) => member.title),
-        rowFullWidth - ROW_LABEL_WIDTH * 2,
-      ),
-    )
-    const rowHeights = rowLines.map(
-      (lines) => ROW_PADDING_Y * 2 + lines.length * CHIP_HEIGHT + (lines.length - 1) * CHIP_GAP,
-    )
-    const headerColor = String(gradientRow - 1)
-    const rowsHeight = rowHeights.reduce((sum, rowHeight) => sum + rowHeight, 0) + ROW_GAP * (band.rows.length - 1)
-    const height = BAND_PADDING_Y * 2 + EYEBROW_HEIGHT + NAME_HEIGHT + rowsHeight
-    parts.push(
-      `  <rect class="frame" x="${number(x)}" y="${number(y)}" width="${number(width)}" height="${number(height)}" rx="10"/>`,
-    )
-    const eyebrow = band.family.toUpperCase()
-    const name = BAND_NAMES[band.family] ?? band.family
-    const ink = `ink-r${headerColor}`
-    let cursor = y + BAND_PADDING_Y + 12
-    parts.push(
-      `  <text class="eyebrow ${ink}" x="${number(WIDTH / 2)}" y="${number(cursor)}">${escapeXml(eyebrow)}</text>`,
-    )
-    cursor += EYEBROW_HEIGHT + 9
-    parts.push(`  <text class="name ${ink}" x="${number(WIDTH / 2)}" y="${number(cursor)}">${escapeXml(name)}</text>`)
-    cursor += NAME_HEIGHT - 16
-    for (const [rowIndex, lines] of rowLines.entries()) {
-      gradientRow -= 1
-      const color = String(gradientRow)
-      const rowHeight = rowHeights[rowIndex] ?? 0
-      const rowX = x + BAND_PADDING_X
-      parts.push(
-        `  <rect class="fill-r${color}" x="${number(rowX)}" y="${number(cursor)}" width="${number(rowFullWidth)}" height="${number(rowHeight)}" rx="7"/>`,
-        `  <text class="row-label ink-r${color}" x="${number(rowX + 10)}" y="${number(cursor + rowHeight / 2 + 4)}">LAYER ${String(band.rows.length - rowIndex)}</text>`,
+        chipsWidth,
       )
-      let lineY = cursor + ROW_PADDING_Y
-      for (const line of lines) {
-        const lineWidth = line.reduce((sum, title) => sum + chipWidth(title), 0) + CHIP_GAP * (line.length - 1)
-        let chipX = (WIDTH - lineWidth) / 2
-        for (const title of line) {
-          const chip = chipWidth(title)
-          parts.push(
-            `  <rect class="chip stroke-r${color}" x="${number(chipX)}" y="${number(lineY)}" width="${number(chip)}" height="${String(CHIP_HEIGHT)}" rx="14"/>`,
-            `  <text class="chip-text ink-r${color}" x="${number(chipX + chip / 2)}" y="${number(lineY + 19)}">${escapeXml(title)}</text>`,
-          )
-          chipX += chip + CHIP_GAP
-        }
-        lineY += CHIP_HEIGHT + CHIP_GAP
-      }
-      cursor += rowHeight + ROW_GAP
-    }
-    summaries.push(
-      `${band.family}, from its top layer to its bottom layer: ${band.rows
-        .map((row) => row.map((member) => member.title).join(', '))
-        .join('; ')}`,
-    )
-    y += height
-  }
-  const captions = [
+      const h = 2 * ROW_PADDING + lines.length * (CHIP_HEIGHT + CHIP_GAP) - CHIP_GAP
+      const rect: Rect = { x: x + BAND_PADDING, y, w: w - 2 * BAND_PADDING, h }
+      y += h + ROW_GAP
+      return { rect, lines, layer: band.rows.length - rowIndex }
+    })
+    y += BAND_PADDING - ROW_GAP
+    const rect: Rect = { x, y: top, w, h: y - top }
+    y += BAND_GAP
+    return { ...band, rect, rows, members: band.rows }
+  })
+  const notes = [
     layout.foundationIndependent
       ? 'No Foundation specification depends on a Mechanics specification.'
       : 'Some Foundation specifications depend on Mechanics specifications.',
+    ...(layout.besideFamilies.length > 0
+      ? [`${joinTitles(layout.besideFamilies)} specifications sit beside the stack and are not drawn.`]
+      : []),
   ]
-  if (layout.besideFamilies.length > 0) {
-    captions.push(`${joinTitles(layout.besideFamilies)} specifications sit beside the stack and are not drawn.`)
+  const notesTop = y - BAND_GAP + 30
+  const canvas = new Canvas(WIDTH, notesTop + (notes.length - 1) * NOTE_LINE + MARGIN)
+
+  for (const [index, { family, rect, rows }] of bands.entries()) {
+    canvas.area(rect, 'group')
+    const name = BAND_NAMES[family] ?? ''
+    canvas.text(rect.x + BAND_PADDING, rect.y + 34, family, 'title')
+    canvas.text(rect.x + BAND_PADDING + measure(family, 'title') + 14, rect.y + 34, name, 'note')
+    for (const row of rows) {
+      canvas.area(row.rect, 'raised')
+      const middle = row.rect.y + row.rect.h / 2
+      canvas.text(row.rect.x + 14, middle + 5, `Layer ${String(row.layer)}`, 'smallNote')
+      for (const [lineIndex, line] of row.lines.entries()) {
+        const lineWidth = line.reduce((sum, chip) => sum + chip.width + CHIP_GAP, -CHIP_GAP)
+        let x = (WIDTH - lineWidth) / 2
+        for (const { title, width } of line) {
+          const top = row.rect.y + ROW_PADDING + lineIndex * (CHIP_HEIGHT + CHIP_GAP)
+          canvas.box({ x, y: top, w: width, h: CHIP_HEIGHT }, 'box', { padding: 6 })
+          canvas.text(x + width / 2, top + 21, title, 'smallBody', { anchor: 'middle' })
+          x += width + CHIP_GAP
+        }
+      }
+    }
+    const below = bands[index + 1]
+    if (below !== undefined) {
+      const x = WIDTH / 2
+      canvas.arrow([
+        { x, y: rect.y + rect.h },
+        { x, y: below.rect.y },
+      ])
+      canvas.text(x + 16, rect.y + rect.h + BAND_GAP / 2 + 6, 'depends on', 'note')
+    }
   }
-  y += 14
-  for (const caption of captions) {
-    parts.push(`  <text class="caption" x="${number(WIDTH / 2)}" y="${number(y + 12)}">${escapeXml(caption)}</text>`)
-    y += CAPTION_HEIGHT
+  for (const [index, note] of notes.entries()) {
+    canvas.text(MARGIN, notesTop + index * NOTE_LINE, note, 'smallNote')
   }
-  const height = y + MARGIN
-  const label = `Specification layers from top to bottom. ${summaries.join('. ')}.`
-  return [
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${String(WIDTH)}" height="${number(height)}" viewBox="0 0 ${String(WIDTH)} ${number(height)}" role="img" aria-label="${escapeXml(label)}">`,
-    `  <title>${escapeXml(label)}</title>`,
-    `  <style>${styleSheet(totalRows)}</style>`,
-    `  <rect class="bg" x="0" y="0" width="${String(WIDTH)}" height="${number(height)}"/>`,
-    ...parts,
-    '</svg>',
-    '',
-  ].join('\n')
+  const summaries = bands.map(
+    ({ family, members }) =>
+      `${family}, from its top layer to its bottom layer: ${members
+        .map((row) => row.map((member) => member.title).join(', '))
+        .join('; ')}`,
+  )
+  return generatedSvg(canvas.finish(), `Specification layers from top to bottom. ${summaries.join('. ')}.`)
 }

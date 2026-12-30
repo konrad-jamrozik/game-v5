@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="248" viewBox="0 0 1060 248" role="img" aria-label="How many of the shots of the Agents should hit and how many did, by what the Enemy has done since anybody saw them. At an Enemy in sight, and at one who is still as they were, both are about equal. At an Enemy who has knelt or Ducked, and at one who has gone, far fewer hit than should." data-smallest-text="14">
+<!-- Drawn by visuals/balance-pass-2026-12-29/promised-hits.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-hit{fill:transparent}
+.v-join{fill:none;stroke:#3A382F;stroke-width:4}
+.v-secondDot{fill:#F07015;stroke:#0D0D0B;stroke-width:2}
+.v-end{text-anchor:end}
+.v-halo{paint-order:stroke;stroke:#0D0D0B;stroke-width:7px;stroke-linejoin:round}
+.v-middle{text-anchor:middle}
+.v-ink-ink{fill:#E8E4D8}
+</style>
+<rect width="1060" height="248" fill="#0D0D0B"/>
+<path class="v-base" d="M320 48V208"/>
+<path class="v-grid" d="M421.7 48V208"/>
+<path class="v-grid" d="M523.3 48V208"/>
+<path class="v-grid" d="M625 48V208"/>
+<path class="v-grid" d="M726.7 48V208"/>
+<path class="v-grid" d="M828.3 48V208"/>
+<path class="v-grid" d="M930 48V208"/>
+<path class="v-join" d="M830.4 68H838.5"/>
+<path class="v-join" d="M523.3 108H529.4"/>
+<path class="v-join" d="M407.4 148H679.9"/>
+<path class="v-join" d="M348.5 188H515.2"/>
+<path class="v-secondDot" d="M320 19a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-firstDot" d="M440.4 19a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<g class="v-tip"><title>In sight: 62% of the shots
+Should hit: 25.5%
+Did hit: 25.1%</title><circle class="v-secondDot" cx="838.5" cy="68" r="7"/><circle class="v-hit" cx="838.5" cy="68" r="13"/></g>
+<g class="v-tip"><title>In sight: 62% of the shots
+Should hit: 25.5%
+Did hit: 25.1%</title><circle class="v-firstDot" cx="830.4" cy="68" r="7"/><circle class="v-hit" cx="830.4" cy="68" r="13"/></g>
+<g class="v-tip"><title>Still as they were: 10% of the shots
+Should hit: 10.3%
+Did hit: 10%</title><circle class="v-secondDot" cx="529.4" cy="108" r="7"/><circle class="v-hit" cx="529.4" cy="108" r="13"/></g>
+<g class="v-tip"><title>Still as they were: 10% of the shots
+Should hit: 10.3%
+Did hit: 10%</title><circle class="v-firstDot" cx="523.3" cy="108" r="7"/><circle class="v-hit" cx="523.3" cy="108" r="13"/></g>
+<g class="v-tip"><title>Has knelt or Ducked: 18% of the shots
+Should hit: 17.7%
+Did hit: 4.3%</title><circle class="v-secondDot" cx="679.9" cy="148" r="7"/><circle class="v-hit" cx="679.9" cy="148" r="13"/></g>
+<g class="v-tip"><title>Has knelt or Ducked: 18% of the shots
+Should hit: 17.7%
+Did hit: 4.3%</title><circle class="v-firstDot" cx="407.4" cy="148" r="7"/><circle class="v-hit" cx="407.4" cy="148" r="13"/></g>
+<g class="v-tip"><title>Has gone: 10% of the shots
+Should hit: 9.6%
+Did hit: 1.4%</title><circle class="v-secondDot" cx="515.2" cy="188" r="7"/><circle class="v-hit" cx="515.2" cy="188" r="13"/></g>
+<g class="v-tip"><title>Has gone: 10% of the shots
+Should hit: 9.6%
+Did hit: 1.4%</title><circle class="v-firstDot" cx="348.5" cy="188" r="7"/><circle class="v-hit" cx="348.5" cy="188" r="13"/></g>
+<text class="v-smallNote v-end" x="252" y="24" textLength="124.2" lengthAdjust="spacingAndGlyphs">Share of the shots</text>
+<text class="v-smallNote" x="342" y="24" textLength="68.4" lengthAdjust="spacingAndGlyphs">Should hit</text>
+<text class="v-smallNote" x="462.4" y="24" textLength="43.8" lengthAdjust="spacingAndGlyphs">Did hit</text>
+<text class="v-tick v-middle" x="320" y="230" textLength="16.8" lengthAdjust="spacingAndGlyphs">0%</text>
+<text class="v-tick v-middle" x="421.7" y="230" textLength="16.8" lengthAdjust="spacingAndGlyphs">5%</text>
+<text class="v-tick v-middle" x="523.3" y="230" textLength="25.2" lengthAdjust="spacingAndGlyphs">10%</text>
+<text class="v-tick v-middle" x="625" y="230" textLength="25.2" lengthAdjust="spacingAndGlyphs">15%</text>
+<text class="v-tick v-middle" x="726.7" y="230" textLength="25.2" lengthAdjust="spacingAndGlyphs">20%</text>
+<text class="v-tick v-middle" x="828.3" y="230" textLength="25.2" lengthAdjust="spacingAndGlyphs">25%</text>
+<text class="v-tick v-middle" x="930" y="230" textLength="25.2" lengthAdjust="spacingAndGlyphs">30%</text>
+<text class="v-smallBody v-end" x="200" y="74" textLength="50" lengthAdjust="spacingAndGlyphs">In sight</text>
+<text class="v-tick v-end" x="252" y="73" textLength="25.2" lengthAdjust="spacingAndGlyphs">62%</text>
+<text class="v-tick v-halo v-ink-ink" x="852.5" y="73" textLength="42" lengthAdjust="spacingAndGlyphs">25.5%</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="816.4" y="73" textLength="42" lengthAdjust="spacingAndGlyphs">25.1%</text>
+<text class="v-smallBody v-end" x="200" y="114" textLength="115.1" lengthAdjust="spacingAndGlyphs">Still as they were</text>
+<text class="v-tick v-end" x="252" y="113" textLength="25.2" lengthAdjust="spacingAndGlyphs">10%</text>
+<text class="v-tick v-halo v-ink-ink" x="543.4" y="113" textLength="42" lengthAdjust="spacingAndGlyphs">10.3%</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="509.3" y="113" textLength="25.2" lengthAdjust="spacingAndGlyphs">10%</text>
+<text class="v-smallBody v-end" x="200" y="154" textLength="135.2" lengthAdjust="spacingAndGlyphs">Has knelt or Ducked</text>
+<text class="v-tick v-end" x="252" y="153" textLength="25.2" lengthAdjust="spacingAndGlyphs">18%</text>
+<text class="v-tick v-halo v-ink-ink" x="693.9" y="153" textLength="42" lengthAdjust="spacingAndGlyphs">17.7%</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="393.4" y="153" textLength="33.6" lengthAdjust="spacingAndGlyphs">4.3%</text>
+<text class="v-smallBody v-end" x="200" y="194" textLength="63" lengthAdjust="spacingAndGlyphs">Has gone</text>
+<text class="v-tick v-end" x="252" y="193" textLength="25.2" lengthAdjust="spacingAndGlyphs">10%</text>
+<text class="v-tick v-halo v-ink-ink" x="529.2" y="193" textLength="33.6" lengthAdjust="spacingAndGlyphs">9.6%</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="334.5" y="193" textLength="33.6" lengthAdjust="spacingAndGlyphs">1.4%</text>
+</svg>

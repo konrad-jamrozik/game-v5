@@ -27,7 +27,7 @@ A statement belongs in a [Design specification](spec-conventions.md#specificatio
 3. **The outline of a system:** what it does, what it depends on, and in which direction, e.g. that a heavier parcel costs more to send and a regular customer pays less.
 4. **An invariant:** something the [Player](spec-conventions.md#participants) would notice if it broke, that holds only because several rules work together, and that the [Game designer](spec-conventions.md#participants) has confirmed. [Invariants](#invariants) says how each condition is meant.
 5. **The meaning of a property of game data:** what it is, its unit, what raising it does, and any limit on it that carries meaning. A reader must be able to author a game data file without opening the code.
-6. **The structure of the game:** its layers, its core concepts, and the diagrams and worked examples that explain them.
+6. **The structure of the game:** its layers, its core concepts, and the [Visuals](spec-conventions.md#specifications) and worked examples that explain them.
 
 A statement is left to the code, or to the game data files, when it is one of these:
 
@@ -36,6 +36,8 @@ A statement is left to the code, or to the game data files, when it is one of th
 3. **A value:** it lives in the game data file that holds it.
 4. **The details of a screen:** its controls, keys, layout, and wording.
 5. **Technical shape:** how state is stored, the operations of the engine API, and how errors are reported.
+
+A Visual may show a value of the game all the same, when [its drawing reads the value from the game data](visual-conventions.md#making-a-visual). Tuning the value then changes the drawing without an edit, and the words beside it still leave the value out.
 
 ## When it is not clear
 
@@ -53,9 +55,9 @@ An outline names influences, not numbers, and consequences, not conditions. E.g.
 
 ## Structure of a game concept
 
-Some facts about a concept are part of its outline although they look technical, because every other specification builds on them: how many of it there are and in what scope, when it comes into existence, which states it passes through, and which other concepts it belongs to. State them in prose, a table, or a diagram, once, in the specification that owns the concept.
+Some facts about a concept are part of its outline although they look technical, because every other specification builds on them: how many of it there are and in what scope, when it comes into existence, which states it passes through, and which other concepts it belongs to. State them in prose, in a table, or by a Visual, once, in the specification that owns the concept.
 
-The states of a concept and the transitions between them may be given as a transition table or a diagram, e.g. that an Order is placed, then paid, then shipped. The exact condition of a transition is left to the code.
+The states of a concept and the transitions between them may be given as a transition table or by a Visual, e.g. that an Order is placed, then paid, then shipped. The exact condition of a transition is left to the code.
 
 ## Invariants
 

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1166" height="706" viewBox="0 0 1166 706" role="img" aria-label="Three columns: the Base Assignments, i.e. Training and Standby; In transit, which takes one Advance turn; and the Away Assignments, i.e. Contracting and an Investigation. Between Training and Standby the player assigns them at once, and a Forced return leads from Training to Standby. From the Base Assignments the player assigns them to Contracting or to an Investigation, and after transit they arrive. From the Away Assignments the player recalls them to Standby, and they travel back. They travel back without an order as well: by a Forced return, or the Investigation ends, which also turns around those still In transit to it. From the Base Assignments the player deploys them at once, and they are Deployed. After the Mission they travel to Standby when unhurt, and to Recovery when hurt, from where they are back on Standby once healed; or they die, and are Killed. From Standby the player dismisses them, and they are Dismissed." data-smallest-text="16">
+<!-- Drawn by visuals/agents-spec/assignment-changes.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-title{font:600 23px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-apart{fill:#151512;stroke:#9C978A;stroke-width:1.5;stroke-dasharray:6 5}
+.v-box{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-final{fill:#22211C}
+.v-go{fill:none;stroke:#E8E4D8;stroke-width:2}
+.v-goHead{fill:#E8E4D8}
+.v-info{fill:none;stroke:#9C978A;stroke-width:2;stroke-dasharray:6 5}
+.v-infoHead{fill:#9C978A}
+.v-lane{fill:#151512}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+.v-ink-soft{fill:#B8B3A6}
+</style>
+<rect width="1166" height="706" fill="#0D0D0B"/>
+<rect class="v-lane" x="40" y="72" width="270" height="344"/>
+<rect class="v-lane" x="440" y="72" width="280" height="474"/>
+<rect class="v-lane" x="850" y="72" width="270" height="208"/>
+<path class="v-go" d="M90 192V336"/>
+<path class="v-goHead" d="M90 346L85 335H95Z"/>
+<path class="v-goHead" d="M90 182L95 193H85Z"/>
+<path class="v-info" d="M222 180V336"/>
+<path class="v-infoHead" d="M222 346L217 335H227Z"/>
+<path class="v-go" d="M310 196H424V156H448"/>
+<path class="v-goHead" d="M458 156L447 161V151Z"/>
+<path class="v-go" d="M310 196H424V236H448"/>
+<path class="v-goHead" d="M458 236L447 241V231Z"/>
+<path class="v-info" d="M700 156H858"/>
+<path class="v-infoHead" d="M868 156L857 161V151Z"/>
+<path class="v-info" d="M700 236H858"/>
+<path class="v-infoHead" d="M868 236L857 241V231Z"/>
+<path class="v-info" d="M500 260V336"/>
+<path class="v-infoHead" d="M500 346L495 335H505Z"/>
+<path class="v-go" d="M908 280V358H712"/>
+<path class="v-goHead" d="M702 358L713 353V363Z"/>
+<path class="v-info" d="M984 280V386H712"/>
+<path class="v-infoHead" d="M702 386L713 381V391Z"/>
+<path class="v-go" d="M175 72V38H1146V502H1112"/>
+<path class="v-goHead" d="M1102 502L1113 497V507Z"/>
+<path class="v-info" d="M984 478V386"/>
+<path class="v-info" d="M870 502H712"/>
+<path class="v-infoHead" d="M702 502L713 497V507Z"/>
+<path class="v-info" d="M985 526V579"/>
+<path class="v-infoHead" d="M985 589L980 578H990Z"/>
+<path class="v-info" d="M460 372H302"/>
+<path class="v-infoHead" d="M292 372L303 367V377Z"/>
+<path class="v-info" d="M460 502H302"/>
+<path class="v-infoHead" d="M292 502L303 497V507Z"/>
+<path class="v-info" d="M175 478V408"/>
+<path class="v-infoHead" d="M175 398L180 409H170Z"/>
+<path class="v-go" d="M60 372H18V616H83"/>
+<path class="v-goHead" d="M93 616L82 621V611Z"/>
+<path class="v-go" d="M470.2 682H498.2"/>
+<path class="v-goHead" d="M508.2 682L497.2 687V677Z"/>
+<path class="v-info" d="M681.7 682H709.7"/>
+<path class="v-infoHead" d="M719.7 682L708.7 687V677Z"/>
+<rect class="v-box" x="60.8" y="132.8" width="228.5" height="46.5"/>
+<rect class="v-box" x="60.8" y="348.8" width="228.5" height="46.5"/>
+<rect class="v-apart" x="60.8" y="478.8" width="228.5" height="46.5"/>
+<rect class="v-apart" x="460.8" y="132.8" width="238.5" height="46.5"/>
+<rect class="v-apart" x="460.8" y="212.8" width="238.5" height="46.5"/>
+<rect class="v-apart" x="460.8" y="348.8" width="238.5" height="46.5"/>
+<rect class="v-apart" x="460.8" y="478.8" width="238.5" height="46.5"/>
+<rect class="v-box" x="870.8" y="132.8" width="228.5" height="46.5"/>
+<rect class="v-box" x="870.8" y="212.8" width="228.5" height="46.5"/>
+<rect class="v-apart" x="870.8" y="478.8" width="228.5" height="46.5"/>
+<rect class="v-final" x="95" y="591" width="160" height="50"/>
+<rect class="v-final" x="905" y="591" width="160" height="50"/>
+<rect class="v-box" x="20.8" y="673.8" width="28.5" height="17.5"/>
+<rect class="v-apart" x="293.1" y="673.8" width="28.5" height="17.5"/>
+<text class="v-title v-ink-soft" x="56" y="104" textLength="146.5" lengthAdjust="spacingAndGlyphs">Base Assignments</text>
+<text class="v-title v-ink-soft" x="456" y="104" textLength="73.1" lengthAdjust="spacingAndGlyphs">In transit</text>
+<text class="v-smallNote v-end" x="704" y="104" textLength="119" lengthAdjust="spacingAndGlyphs">one Advance turn</text>
+<text class="v-title v-ink-soft" x="866" y="104" textLength="150.2" lengthAdjust="spacingAndGlyphs">Away Assignments</text>
+<text class="v-name v-middle" x="175" y="163" textLength="57.9" lengthAdjust="spacingAndGlyphs">Training</text>
+<text class="v-name v-middle" x="175" y="379" textLength="56.5" lengthAdjust="spacingAndGlyphs">Standby</text>
+<text class="v-name v-middle" x="175" y="509" textLength="65" lengthAdjust="spacingAndGlyphs">Recovery</text>
+<text class="v-name v-middle" x="580" y="163" textLength="99.7" lengthAdjust="spacingAndGlyphs">to Contracting</text>
+<text class="v-name v-middle" x="580" y="243" textLength="130.4" lengthAdjust="spacingAndGlyphs">to an Investigation</text>
+<text class="v-name v-middle" x="580" y="379" textLength="74.5" lengthAdjust="spacingAndGlyphs">to Standby</text>
+<text class="v-name v-middle" x="580" y="509" textLength="83" lengthAdjust="spacingAndGlyphs">to Recovery</text>
+<text class="v-name v-middle" x="985" y="163" textLength="81.7" lengthAdjust="spacingAndGlyphs">Contracting</text>
+<text class="v-name v-middle" x="985" y="243" textLength="112.4" lengthAdjust="spacingAndGlyphs">an Investigation</text>
+<text class="v-name v-middle" x="985" y="509" textLength="63.7" lengthAdjust="spacingAndGlyphs">Deployed</text>
+<text class="v-title v-middle" x="175" y="624" textLength="82.1" lengthAdjust="spacingAndGlyphs">Dismissed</text>
+<text class="v-title v-middle" x="985" y="624" textLength="44.2" lengthAdjust="spacingAndGlyphs">Killed</text>
+<text class="v-smallNote" x="102" y="257" textLength="67.6" lengthAdjust="spacingAndGlyphs">the player</text>
+<text class="v-smallNote" x="102" y="277" textLength="90.6" lengthAdjust="spacingAndGlyphs">assigns them</text>
+<text class="v-smallNote" x="234" y="257" textLength="48.5" lengthAdjust="spacingAndGlyphs">Forced</text>
+<text class="v-smallNote" x="234" y="277" textLength="42.6" lengthAdjust="spacingAndGlyphs">return</text>
+<text class="v-smallNote" x="320" y="168" textLength="67.6" lengthAdjust="spacingAndGlyphs">the player</text>
+<text class="v-smallNote" x="320" y="188" textLength="90.6" lengthAdjust="spacingAndGlyphs">assigns them</text>
+<text class="v-smallNote v-middle" x="785" y="147" textLength="72.5" lengthAdjust="spacingAndGlyphs">they arrive</text>
+<text class="v-smallNote v-middle" x="785" y="227" textLength="72.5" lengthAdjust="spacingAndGlyphs">they arrive</text>
+<text class="v-smallNote" x="512" y="306" textLength="151.1" lengthAdjust="spacingAndGlyphs">the Investigation ends</text>
+<text class="v-smallNote" x="738" y="349" textLength="154.7" lengthAdjust="spacingAndGlyphs">the player recalls them</text>
+<text class="v-smallNote" x="996" y="316" textLength="141.6" lengthAdjust="spacingAndGlyphs">Forced return, or the</text>
+<text class="v-smallNote" x="996" y="336" textLength="125.4" lengthAdjust="spacingAndGlyphs">Investigation ends</text>
+<text class="v-smallNote v-middle" x="592" y="27" textLength="162.3" lengthAdjust="spacingAndGlyphs">the player deploys them</text>
+<text class="v-smallNote" x="996" y="434" textLength="45.4" lengthAdjust="spacingAndGlyphs">unhurt</text>
+<text class="v-smallNote v-middle" x="785" y="493" textLength="28.4" lengthAdjust="spacingAndGlyphs">hurt</text>
+<text class="v-smallNote" x="996" y="564" textLength="54.1" lengthAdjust="spacingAndGlyphs">they die</text>
+<text class="v-smallNote v-middle" x="375" y="363" textLength="72.5" lengthAdjust="spacingAndGlyphs">they arrive</text>
+<text class="v-smallNote v-middle" x="375" y="493" textLength="72.5" lengthAdjust="spacingAndGlyphs">they arrive</text>
+<text class="v-smallNote" x="187" y="444" textLength="45.6" lengthAdjust="spacingAndGlyphs">healed</text>
+<text class="v-smallNote" x="30" y="564" textLength="177.9" lengthAdjust="spacingAndGlyphs">the player dismisses them</text>
+<text class="v-smallNote" x="60" y="688" textLength="202.4" lengthAdjust="spacingAndGlyphs">An Agent who can take orders</text>
+<text class="v-smallNote" x="332.4" y="688" textLength="107.8" lengthAdjust="spacingAndGlyphs">one who cannot</text>
+<text class="v-smallNote" x="520.2" y="688" textLength="131.5" lengthAdjust="spacingAndGlyphs">The player orders it</text>
+<text class="v-smallNote" x="731.7" y="688" textLength="160.8" lengthAdjust="spacingAndGlyphs">An Advance turn does it</text>
+</svg>

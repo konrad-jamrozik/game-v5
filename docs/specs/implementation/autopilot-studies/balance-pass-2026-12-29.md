@@ -20,7 +20,7 @@ The agent suggests eleven changes, the most important one first. Each number in 
 
 # Method
 
-Everything was measured with the values of the day and kept, so each number below can be read again by the name of its run. The Game designer has the same results with charts on the page "First balance report", <https://claude.ai/artifact/WrPDtj61i5b9fA7nPqyPkr>.
+Everything was measured with the values of the day and kept, so each number below can be read again by the name of its run. The Game designer read the same results first on the page "First balance report", <https://claude.ai/artifact/WrPDtj61i5b9fA7nPqyPkr>.
 
 ## What was approved
 
@@ -52,6 +52,8 @@ The [Balance pass](../mandatory/balance-pass.md#glossary) itself is `b-pjh8`. Th
 
 Nothing was changed, so there is one measurement and no comparison.
 
+<!-- visual: verdicts good="Met" bad="Missed" -->
+
 | Balance target | Wanted | Measured | Result | Likely cause |
 | --- | --- | --- | --- | --- |
 | Least share of the Missions Won with which a Campaign can end in Victory | At most 70% | 100% with the usual losses, 60% without any | Missed | What a Won [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) costs |
@@ -59,7 +61,7 @@ Nothing was changed, so there is one measurement and no comparison.
 | Pairs of Weapons in which the more expensive one has no higher [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) | None | 5 of 28 | Missed | The combat pistol is rated too high, and the three laser Weapons are rated in the wrong order. |
 | The same for Armor | None | 0 of 21 | Met | – |
 | Combat rating: the largest gap to the [Actual win rate](../../design/mechanics/odds-of-a-mission.md#glossary) | At most 10 points | 27 points (15 to 39) | Missed | It rates pistols and several Frag grenades too high, and it promises even odds for equal Combat ratings. |
-| Odds of a Mission: the largest gap to the Actual win rate | At most 5 points | 2 points (0 to 16) | Met. The command calls it open, because chance could still hide a larger gap in one of the ranges. | – |
+| Odds of a Mission: the largest gap to the Actual win rate | At most 5 points | 2 points (0 to 16) | Met | The command calls it open, because chance could still hide a larger gap in one of the ranges. |
 | Panic after Turn 100 | At most 20% | 42% (24% to 53%) | Missed | [Mission sites](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of operation levels 3 and 4 that nobody could win yet |
 | Response Missions of operation level 3 that are Won in the first 100 Turns | At least 50% | 0 of 38 | Missed | The Deployable Agents had 31% of the Combat rating of the Enemies there. |
 | Agents who wear Armor after Turn 100 | At least 50% | Nobody in 10 of 12 Campaigns | Missed | Ballistic vests unlock at about Turn 100, and the Basic Autopilot AI buys Armor last. |
@@ -75,7 +77,11 @@ Most of the missed [Balance targets](../mandatory/balance-pass.md#glossary) have
 
 ## The Factions are far ahead of the Agency
 
-In the 200 Campaigns of `i273`, the first Mission site of each operation level came up and was Won at these Turns:
+In the 200 Campaigns of `i273`, the first Mission site of an operation level came 60 to 80 Turns before the first one of that level was Won, and nobody ever won one of level 4.
+
+![The Combat rating of the Agency beside what the Missions of each operation level need, by Turn: level 2, from Turn 27 on, with the first one Won at Turn 91, level 3, from Turn 50 on, with the first one Won at Turn 131, and level 4, from Turn 79 on, which lies above even all Agents together. The Deployable Agents have less than half of the Combat rating of all Agents.](../../../images/visuals/balance-pass-2026-12-29/ahead-of-the-agency.svg 'Every operation level comes long before the Agency can answer it. A band shows with which Combat rating a team wins every second Mission of that level, and it begins where the first Mission site comes up. The lines show the middle one of the 200 Campaigns. Each step of the scale is twice the one below it.')
+
+<!-- visual: numbers -->
 
 | Response Mission sites | First one, middle | First one Won, middle | Campaigns in which one was Won | Combat rating with which every second one is Won |
 | --- | --- | --- | --- | --- |
@@ -83,11 +89,57 @@ In the 200 Campaigns of `i273`, the first Mission site of each operation level c
 | Operation level 3 | Turn 50 | Turn 131 | 78 of 200 | 2,560 to 6,180 |
 | Operation level 4 | Turn 79 | Never | 0 of 200 | 10,400 to 13,100 |
 
-The middle one of these Campaigns had Deployable Agents with a Combat rating of 346 together at Turn 50, 1,423 at Turn 100, and 3,422 at Turn 150. All of its Agents together had 1,725, 3,456, and 7,311.
+<!-- visual: numbers -->
+
+| Turn | Combat rating of all Agents | Combat rating of the Deployable Agents |
+| ---- | --------------------------- | -------------------------------------- |
+| 5    | 341                         | 57                                     |
+| 10   | 481                         | 61                                     |
+| 15   | 632                         | 186                                    |
+| 20   | 947                         | 302                                    |
+| 25   | 1,018                       | 317                                    |
+| 30   | 1,045                       | 228                                    |
+| 35   | 1,148                       | 254                                    |
+| 40   | 1,350                       | 270                                    |
+| 45   | 1,571                       | 304                                    |
+| 50   | 1,725                       | 346                                    |
+| 55   | 1,898                       | 409                                    |
+| 60   | 2,076                       | 457                                    |
+| 65   | 2,212                       | 498                                    |
+| 70   | 2,328                       | 577                                    |
+| 75   | 2,445                       | 665                                    |
+| 80   | 2,597                       | 784                                    |
+| 85   | 2,761                       | 944                                    |
+| 90   | 2,902                       | 1,165                                  |
+| 95   | 3,135                       | 1,292                                  |
+| 100  | 3,456                       | 1,423                                  |
+| 105  | 3,864                       | 1,551                                  |
+| 110  | 4,195                       | 1,660                                  |
+| 115  | 4,508                       | 1,747                                  |
+| 120  | 4,828                       | 2,141                                  |
+| 125  | 5,158                       | 2,311                                  |
+| 130  | 5,539                       | 2,611                                  |
+| 135  | 6,018                       | 2,654                                  |
+| 140  | 6,310                       | 2,905                                  |
+| 145  | 6,763                       | 3,068                                  |
+| 150  | 7,311                       | 3,422                                  |
 
 ## Where Panic comes from
 
-On average the 12 Campaigns with Tactical combats stood at 40.2% after Turn 100: 2.6 points from operation level 1, 11.1 from level 2, 15.8 from level 3, and 16.7 from level 4, less 6.0 for Won Initiative Missions. Lost Missions brought only 0.9 of them, and the rest came from sites that Expired.
+On average the 12 Campaigns with Tactical combats stood at 40.2% after Turn 100. Lost Missions brought only 0.9 points of it, and the rest came from sites that Expired.
+
+![Where the Panic after Turn 100 comes from, bar after bar. The four operation levels raise it, Won Initiative Missions lower it a little, and it ends at 40.2%. Wanted: at most 20%.](../../../images/visuals/balance-pass-2026-12-29/panic-by-cause.svg 'Operation levels 3 and 4 alone bring more than 32 points of Panic. Each bar begins where the one above it ends.')
+
+<!-- visual: numbers -->
+
+| What moved Panic        | Points |
+| ----------------------- | ------ |
+| Operation level 1       | +2.6   |
+| Operation level 2       | +11.1  |
+| Operation level 3       | +15.8  |
+| Operation level 4       | +16.7  |
+| Won Initiative Missions | −6.0   |
+| After Turn 100          | 40.2   |
 
 Better play alone would save little. If everybody who was not on [Recovery](../../design/mechanics/agents-spec.md#assignments) could have gone at once, they would have had 1.5 times the Combat rating of the Enemies at all 28 Expired sites of level 1, at 29 of the 63 of level 2, at 2 of the 38 of level 3, and at none of the 20 of level 4. That is 8 points at most. With the [Transport cap](../../design/mechanics/domain-model.md#agency-and-agents) as it was, it is 4.
 
@@ -102,6 +154,8 @@ The Basic Autopilot AI sends only about a quarter of its Agents on each Mission.
 
 The [Campaign estimator](../../design/ui/campaign-estimator.md#glossary) with the values of today and other assumptions about the Player tells the [Panic](../../design/mechanics/domain-model.md#campaign-standing) after Turn 100 and the end:
 
+<!-- visual: verdicts good="*Victory*" bad="*Defeat*" -->
+
 | Agents on each Mission         | Teams as strong as today | A third stronger         | Twice as strong          |
 | ------------------------------ | ------------------------ | ------------------------ | ------------------------ |
 | 25%, as the Basic Autopilot AI | 42%, Defeat at Turn 155  | 35%, Victory at Turn 365 | 27%, Victory at Turn 334 |
@@ -112,20 +166,41 @@ It is a little too kind, because the 200 Campaigns ended at Turn 146.
 
 ## What a Won Mission costs
 
-Campaigns won of 40, when dice decide the Missions:
+In the Limit cases dice decided the Missions, so only the losses and the share of the Missions Won differed.
+
+![The number of Campaigns won of 40, by the share of the Missions Won. When nobody is hurt, it rises from none at 50% over 19 of 40 at 70% to all at 100%. With the usual losses, it stays near none up to 90% and reaches 19 of 40 at 100%.](../../../images/visuals/balance-pass-2026-12-29/won-mission-costs.svg 'With the usual losses, even a Player who wins every Mission wins only half of the Campaigns. Each dot stands for 40 Campaigns.')
+
+<!-- visual: numbers -->
 
 | Missions Won | 50% | 60% | 70% | 80% | 90% | 100% |
 | --- | --- | --- | --- | --- | --- | --- |
 | Nobody is hurt | 0, `hw5k` | 6, `x06a` | 19, `976v` | 33, `yyh1` | 36, `047n` | 40, `6pip` |
 | Usual losses: in a Won Mission 6% dead, 5.4% [Incapacitated](../../design/mechanics/combat.md#condition-and-strength-in-a-fight), 31% hurt | 0, `2brc` | 0, `2u2a` | 0, `1na6` | 0, `ybfr` | 1, `y39n` | 19, `zsmg` |
 
-The dice hurt a strong team as much as a weak one, and a Tactical combat does not. Of a team that wins with at least twice the Combat rating of the Enemies 2.7% die, and of a weaker one that wins 8.5%. So the truth lies between the two rows.
+The dice hurt a strong team as much as a weak one, and a Tactical combat does not. Of a team that wins with at least twice the Combat rating of the Enemies 2.7% die, and of a weaker one that wins 8.5%. So the truth lies between the two lines.
 
 With no Mission Won, money falls below zero at Turn 64 (`9mre`), and with the usual losses at Turn 83 (`1bmo`). With every Mission Won by a single Agent, all 40 Campaigns end in Victory (`sfy4`, and `lb40` with the usual losses).
 
 # How well the winner was foretold
 
 A fifth of the Odds sample was set aside for this test, so the [Odds model](../../design/mechanics/odds-of-a-mission.md#glossary) has never seen these Tactical combats.
+
+![How often the Agents should win and how often they did, foretold by the Odds of a Mission and by the Combat rating. The Odds of a Mission stay on the line where as many win as should, off by 2.1 points at most. The Combat rating stays below it, off by 27.1 points at most.](../../../images/visuals/balance-pass-2026-12-29/foretold-winner.svg 'The odds keep their promise, and the Combat rating promises too much. Each dot stands for the teams that should win about equally often. The thin lines show how far chance may shift a dot.')
+
+<!-- visual: numbers -->
+
+| Foretold by       | Should win | Did win | Chance may shift it by | Tactical combats |
+| ----------------- | ---------- | ------- | ---------------------- | ---------------- |
+| Odds of a Mission | 7%         | 6%      | ±4 points              | 156              |
+| Odds of a Mission | 30%        | 29%     | ±10 points             | 80               |
+| Odds of a Mission | 50%        | 53%     | ±11 points             | 80               |
+| Odds of a Mission | 71%        | 69%     | ±10 points             | 72               |
+| Odds of a Mission | 93%        | 93%     | ±4 points              | 179              |
+| Combat rating     | 11%        | 0%      | ±7 points              | 37               |
+| Combat rating     | 30%        | 9%      | ±7 points              | 70               |
+| Combat rating     | 51%        | 23%     | ±9 points              | 81               |
+| Combat rating     | 70%        | 53%     | ±8 points              | 137              |
+| Combat rating     | 92%        | 80%     | ±5 points              | 242              |
 
 | In the 567 Tactical combats of the test             | Odds of a Mission | Combat rating | 200 Quick combats |
 | --------------------------------------------------- | ----------------- | ------------- | ----------------- |
@@ -159,6 +234,8 @@ One fault is known: in a Won Mission at Foil business extortion 1.4 to 1.8% of t
 
 The causes are measured, and every suggested number is a guess. Suggestions 2 to 4 take their effect on Panic from the estimator above.
 
+<!-- visual: cards old="Today" new="Suggested" -->
+
 | Nr | Change | Today | Suggested | Why | How sure | To be measured again |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | The Factions grow more slowly: `lasts_turns` of the [Faction activity levels](../../design/mechanics/factions.md#glossary) from Faint to War | 20 to 30 Turns | 35 to 50 | The first site of level 3 would come at about Turn 68, of level 4 at Turn 115, and of level 5 at Turn 290 in place of 189. Panic after Turn 100 would be about 15 to 20%. | Sure of the cause | Campaigns |
@@ -177,25 +254,29 @@ The causes are measured, and every suggested number is a guess. Suggestions 2 to
 
 The Combat rating of a [Standard Agent](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) with each Item, today and as it would have to be by the Tactical combats:
 
-| Item                      | Price | Today | By the Tactical combats |
-| ------------------------- | ----- | ----- | ----------------------- |
-| Basic pistol              | 6     | 85    | 65 (57 to 74)           |
-| Combat pistol             | 10    | 105   | 75 (69 to 82)           |
-| Rifle                     | 30    | 100   | 100                     |
-| Augmented rifle           | 80    | 110   | 146 (134 to 159)        |
-| Machine gun               | 140   | 110   | 142 (127 to 158)        |
-| Laser pistol              | 300   | 145   | 253 (230 to 278)        |
-| Laser rifle               | 800   | 135   | 202 (182 to 223)        |
-| Augmented laser rifle     | 1,000 | 125   | 272 (243 to 305)        |
-| Padded jacket             | 50    | 105   | 114                     |
-| Ballistic vest            | 200   | 118   | 160                     |
-| Reinforced ballistic vest | 270   | 122   | 177                     |
-| Tactical armor            | 500   | 134   | 228                     |
-| Battle suit               | 1,200 | 141   | 265                     |
-| Reinforced battle suit    | 2,100 | 148   | 303                     |
-| Augmented battle suit     | 4,000 | 161   | 383                     |
-| First Frag grenade        | 10    | 130   | 148                     |
-| Each further one          | 10    | 130   | 114                     |
+![The Combat rating of a Standard Agent with each Item, today and by the Tactical combats. By the Tactical combats, the basic pistol, the combat pistol, and each further Frag grenade are worth less than today, the rifle as much, and everything else more.](../../../images/visuals/balance-pass-2026-12-29/worth-of-each-item.svg 'The Combat rating puts the first two pistols too high and all good equipment too low.')
+
+<!-- visual: numbers -->
+
+| Item                      | Kind      | Price | Today | By the Tactical combats |
+| ------------------------- | --------- | ----- | ----- | ----------------------- |
+| Basic pistol              | Weapon    | 6     | 85    | 65 (57 to 74)           |
+| Combat pistol             | Weapon    | 10    | 105   | 75 (69 to 82)           |
+| Rifle                     | Weapon    | 30    | 100   | 100                     |
+| Augmented rifle           | Weapon    | 80    | 110   | 146 (134 to 159)        |
+| Machine gun               | Weapon    | 140   | 110   | 142 (127 to 158)        |
+| Laser pistol              | Weapon    | 300   | 145   | 253 (230 to 278)        |
+| Laser rifle               | Weapon    | 800   | 135   | 202 (182 to 223)        |
+| Augmented laser rifle     | Weapon    | 1,000 | 125   | 272 (243 to 305)        |
+| Padded jacket             | Armor     | 50    | 105   | 114                     |
+| Ballistic vest            | Armor     | 200   | 118   | 160                     |
+| Reinforced ballistic vest | Armor     | 270   | 122   | 177                     |
+| Tactical armor            | Armor     | 500   | 134   | 228                     |
+| Battle suit               | Armor     | 1,200 | 141   | 265                     |
+| Reinforced battle suit    | Armor     | 2,100 | 148   | 303                     |
+| Augmented battle suit     | Armor     | 4,000 | 161   | 383                     |
+| First Frag grenade        | Explosive | 10    | 130   | 148                     |
+| Each further one          | Explosive | 10    | 130   | 114                     |
 
 - **The rifle beats the combat pistol.** In 89 Tactical combats with both in one team, the [Damage dealt](../../design/mechanics/combat.md#combat-rounds-and-results) in each [Combat round](../../design/mechanics/combat.md#combat-rounds-and-results) in which its owner could act was 2.97 with a rifle and 2.07 with a combat pistol. Near the Enemies the rifle is 12% ahead, and far from them 74%. It is not the aiming, because only 3% of its shots are [Aimed shots](../../design/mechanics/tactical-combat.md#shots), but the Burst, to which 90% of them belong. So only the Combat rating of the combat pistol is wrong.
 - **The laser rifle is too weak.** In 27 Tactical combats with both in one team, it was 10.7 beside 12.9 for the laser pistol.
@@ -251,9 +332,22 @@ The Campaign estimator had said that every Campaign is won, at Turn 256. It had 
 
 The agent had expected none of the following:
 
-- **28% of the shots of the Agents** go at an [Enemy](../../design/mechanics/domain-model.md#combatants) who has knelt, Ducked, or gone since anybody saw them. Of these 3% hit, where 15% are promised. At an Enemy in sight 25.1% hit, where 25.5% are promised.
+- **28% of the shots of the Agents** go at an [Enemy](../../design/mechanics/domain-model.md#combatants) who has knelt, Ducked, or gone since anybody saw them. Of these 3% hit, where 15% are promised.
 - **Aim decides nearly everything.** Agents who always hit win every Tactical combat of `tyie`, and against Enemies who always hit they win 9%.
 - **The Basic Autopilot AI goes bankrupt** in 25 of 200 Campaigns, because after a Lost [Initiative Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) it neither dismisses anybody nor fills its places on Contracting.
+
+![How many of the shots of the Agents should hit and how many did, by what the Enemy has done since anybody saw them. At an Enemy in sight, and at one who is still as they were, both are about equal. At an Enemy who has knelt or Ducked, and at one who has gone, far fewer hit than should.](../../../images/visuals/balance-pass-2026-12-29/promised-hits.svg 'Whoever is in sight is hit as promised, and whoever has moved is not. The Agents fired these 17,235 shots in 89 Tactical combats.')
+
+<!-- visual: numbers -->
+
+| The Enemy           | Share of the shots | Should hit | Did hit |
+| ------------------- | ------------------ | ---------- | ------- |
+| In sight            | 62%                | 25.5%      | 25.1%   |
+| Still as they were  | 10%                | 10.3%      | 10%     |
+| Has knelt or Ducked | 18%                | 17.7%      | 4.3%    |
+| Has gone            | 10%                | 9.6%       | 1.4%    |
+
+These Campaigns and Combats are worth watching:
 
 | Name         | Why it is worth watching                                                                   |
 | ------------ | ------------------------------------------------------------------------------------------ |
@@ -267,14 +361,39 @@ The agent had expected none of the following:
 
 The computer fought and played for 4 h 10 min, on 12 threads with one core left free.
 
-| What | Time | How hard the processor worked |
-| --- | --- | --- |
-| Limit cases | 32 min | – |
-| Drawing the teams of the Odds sample by Quick combats | 6 min 31 s | – |
-| Tactical combats of the Odds sample | 2 h 59 min | 99% of 12 threads at work, 16 ended in a minute |
-| 200 Campaigns settled quickly | 1 min 34 s | 11.7 threads at work |
-| 12 Campaigns with Tactical combats | 6 min 12 s | 9.7 threads at work, idle for 1 min 11 s at the end |
-| Kept Tactical combats fought once more to see each shot | 23 min | – |
+![What the agent worked on, step by step, and what the computer fought and played, by the time of day. The 1,801 and the 1,059 Tactical combats of the Odds sample ran for three hours beside steps 9, 10, and 8.](../../../images/visuals/balance-pass-2026-12-29/time-by-step.svg 'Three hours of Tactical combats ran while the agent went on building. The hours are Pacific time on 2026-12-29. The wider a bar, the longer it took, and the numbers in the upper row are the steps of the plan.')
+
+<!-- visual: numbers -->
+
+| Step | When           | What the agent worked on                                                        |
+| ---- | -------------- | ------------------------------------------------------------------------------- |
+| 1–2  | 12:05 to 12:12 | The way of working into the specifications                                      |
+| 3    | 12:12 to 12:33 | Less equipment                                                                  |
+| 4    | 12:33 to 13:05 | The Campaign estimator                                                          |
+| 5–6  | 13:05 to 13:45 | Review of the values, the Limit cases, and the command that has the teams fight |
+| 7, 9 | 13:45 to 15:01 | The first Tactical combats, and the odds in the game                            |
+| 10   | 15:02 to 16:38 | Settling a Mission quickly                                                      |
+| 8    | 16:38 to 16:57 | The last form of the Odds model, and its test                                   |
+| 10   | 16:57 to 17:09 | Publishing steps 9 and 10                                                       |
+| 11   | 17:10 to 17:52 | The command of a Balance pass                                                   |
+| 12   | 17:52 to 18:30 | Measuring the game, and finding the causes                                      |
+| 13   | 18:30 to 18:59 | The combat pistol and the rifle                                                 |
+| 14   | 18:59 to 19:31 | Every decision into the specifications                                          |
+| 15   | 19:31 to 20:25 | The report                                                                      |
+
+<!-- visual: numbers -->
+
+| What the computer did | When | Time | How hard the processor worked |
+| --- | --- | --- | --- |
+| Limit cases | 13:06 to 13:38 | 32 min | – |
+| Drawing the teams of the Odds sample by Quick combats | 13:45 to 13:51 | 6 min 31 s | – |
+| 1,801 Tactical combats of the Odds sample | 13:51 to 15:42 | 1 h 51 min | 99% of 12 threads at work, 16 ended in a minute |
+| 1,059 Tactical combats of the Odds sample | 15:45 to 16:53 | 1 h 8 min | The same |
+| 200 Campaigns settled quickly | 17:53 to 17:55 | 1 min 34 s | 11.7 threads at work |
+| 12 Campaigns with Tactical combats | 17:55 to 18:01 | 6 min 12 s | 9.7 threads at work, idle for 1 min 11 s at the end |
+| Kept Tactical combats fought once more to see each shot | 18:31 to 18:54 | 23 min | – |
+
+What the time brought, and what should change next time:
 
 | Question | Answer |
 | --- | --- |

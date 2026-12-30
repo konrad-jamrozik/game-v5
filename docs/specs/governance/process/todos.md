@@ -18,17 +18,18 @@ Each topic section below is one [Set-aside task](../conventions/spec-conventions
 - T3 thread: HTML spec visual upgrade
 - T3 thread ID: `0475fe3b-cb99-427c-acce-cfaab224c9a0`
 
-Bring the diagrams, tables, and other visuals that the Game designer liked on the agent's claude.ai pages into the specifications that were written from those pages, probably as HTML pages in place of Markdown. In Markdown the Game designer finds them much harder to read. The content comes from the specification of today, because the pages may be out of date, and only the visuals come from the page. A specification that never had such a page stays in Markdown.
+Bring the drawings, charts, and tables that the Game designer liked on the agent's claude.ai pages into the specifications that were written from those pages, as [Visual Conventions](../conventions/visual-conventions.md) says. The content comes from the specification of today, because the pages may be out of date, and only the visuals come from the page. A specification that never had such a page stays as it is.
 
-The T3 thread has compared the pages of the last two months with the specifications. The plan is on the page "Visual specs plan", <https://claude.ai/artifact/SA3PQEbdfaECZkMh4UAEkL>. It names 24 specifications to upgrade, in five steps, and says for each from which page its visuals come and what in them has to be renewed. It also says what the new specification of the visual language holds. It ends with four questions, A to D, and nothing is upgraded before the Game designer has answered them.
+The plan is on the page "Visual specs plan", <https://claude.ai/artifact/SA3PQEbdfaECZkMh4UAEkL>. It names 24 specifications, in five steps, and says for each from which page its visuals come and what in them has to be renewed. On 2026-12-30 the Game designer approved its four decisions, the groundwork, and step 1. Both are done: Visual Conventions, the pages at <https://konrad-jamrozik.github.io/game-v5/>, and [Balance Pass](../../implementation/mandatory/balance-pass.md) with its first study.
 
-What the Game designer already decided:
+Now the Game designer looks at these pages, and says what they want changed and whether it goes on. Nothing more is upgraded before that. These steps are left:
 
-- The visuals of all such specifications are consistent, so a specification describes their visual design, and the governance says that diagrams and tables need high visual quality.
-- The workflow diagram of the page "From balance report to Variants", <https://claude.ai/artifact/VxaEeY4VUojGuGJBocxRLn>, goes into the same specification as the diagrams of the page "Quick combat replacement", <https://claude.ai/artifact/GAx7g8n9N38Eh3YRnzczfH>, i.e. the one about Balance passes.
-- They named two more pages whose visuals they like: "Attribute ladder", <https://claude.ai/artifact/Q5ne29StntJwZa6h4yPk52>, and "Detection redesign", <https://claude.ai/artifact/5wZPPEEAtanf4N2NXEq5D2>.
+1. Attributes, Tactical Detection, Tactical Strain, Agents, and Visual Design. The Game designer likes the pages "Attribute ladder", <https://claude.ai/artifact/Q5ne29StntJwZa6h4yPk52>, and "Detection redesign", <https://claude.ai/artifact/5wZPPEEAtanf4N2NXEq5D2>, most of all. This step is the first to need try-outs, results of formulas that a command takes from the code of the Implementation, and colours for the levels of an Attribute and for the two sides of a fight, which belong in Visual Design.
+2. Tactical Combat, Tactical AI, and Missions.
+3. Basic Autopilot AI, Domain Model, Effect Lists, Turn Advancement, Configuration, Engine Contract, and Odds of a Mission.
+4. Values Screen, Campaign Estimator, Combat Simulator, Tactical Recordings, Agents View, Tutorials, and Performance Log.
 
-Finished when the Game designer has approved the plan and every specification that it names is upgraded.
+Finished when every specification that the plan names is upgraded.
 
 # Bring the combat terms closer to military usage
 
@@ -211,7 +212,7 @@ Specify how a Balance pass reports, and let the Game designer try out its sugges
 
 It waits for the Game designer's answers to the questions G to L at the end of the page. "Yes to all" is a full answer:
 
-- G: whether the workflow diagram is right.
+- G: whether the workflow diagram is right. [Balance Pass](../../implementation/mandatory/balance-pass.md#the-entire-process) already has it, as far as it holds today.
 - H: whether the report may be specified as it is now, for them to review the details afterwards.
 - I: whether the report is kept as data from which a command builds the page.
 - J: whether the charts stand on the tabs of the Values screen where they belong, and not all on one new tab.
@@ -220,7 +221,7 @@ It waits for the Game designer's answers to the questions G to L at the end of t
 
 The steps after that, none of which needs a Balancing run:
 
-1. Specify the report as the first one is, with an example page, and put the workflow diagram into Balance Pass.
+1. Specify the report as the first one is. Its example can be the [study of the first Balance pass](../../implementation/autopilot-studies/balance-pass-2026-12-29.md), which has all of its charts.
 2. Keep the report as data, with a command that builds the page. Build the first report again and compare it with the example.
 3. Turn nine of the eleven suggestions of the first report into Variants. The other two, the repair of the Basic Autopilot AI and no more shots at nobody, change code, so they cannot be Variants.
 4. Open a report on the Values screen, with its Variants and its charts, the measured ones beside the estimated ones.
@@ -281,6 +282,18 @@ Finished when nothing is cut off at that size, and a Player can still lead a Tac
 Make the growth of Agents more interesting. As the page "Attribute ladder", <https://claude.ai/artifact/Q5ne29StntJwZa6h4yPk52>, proposed, each Mission gives an Agent the same Attribute points in each of the twelve Attributes, so all Agents who survived as many Missions are alike. The Game designer accepted this for now. What an Agent does on a Mission could decide what they get better at, e.g. more Shooting accuracy for one who shoots, and Training could do the same.
 
 Finished when two Agents who survived as many Missions can differ in their Attributes because of what they did.
+
+# Add augmentations that raise Attributes
+
+- Added: 2026-12-30 02:08 PST
+- T3 thread: Attribute scale redesign
+- T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
+
+Design augmentations, e.g. an implant or a power armor that raises Strength. The Game designer has decided one thing about them, on 2026-12-27 and for the page "Attribute ladder", <https://claude.ai/artifact/Q5ne29StntJwZa6h4yPk52>: an augmentation adds a fixed number of Attribute points. Each level of an Attribute costs more points than the one before, so an augmentation mostly repairs a weak Attribute, and lifts a strong one only by a part of a level.
+
+Everything else about them is open, e.g. which there are, what an Agent or the Agency pays for one, and whether an Agent can lose it.
+
+Finished when Attributes says what an augmentation does, and the game has the first ones.
 
 # Add Motion to panels and dialogs
 

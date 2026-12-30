@@ -28,15 +28,15 @@ The Timeline holds the [Turn-start state](engine-contract.md#player-actions-and-
 
 When the player commits a [Player action](engine-contract.md#player-actions-and-turns) other than [Advance turn](engine-contract.md#player-actions-and-turns), every Undone action is removed for good, because a new decision makes another future. The Player action and the World state it produced become the last Timeline entry, and the Timeline pointer moves to it.
 
-The following two diagrams show one example [Turn](engine-contract.md#player-actions-and-turns) with four Timeline entries. The first starts after the fourth Player action and shows undo.
+The following two drawings show one example [Turn](engine-contract.md#player-actions-and-turns) with four Timeline entries. The first starts after the fourth Player action and shows undo.
 
-![Undo within one Turn: four single undo steps, or one undo of all actions, each moving the Timeline pointer back](../../../images/diagrams/timeline-undo-actions.svg)
+![One Turn: the Turn-start state, which has no Timeline entry, then the four Player actions Hire an Agent, Assign Agents, Purchase an upgrade, and Assign Agents, the last of which gives the Current world state. The Turn-end Autosave, written on Advance turn, comes after them. Four arrows lead back one Timeline entry after another, and a fifth leads back to the Turn-start state all at once.](../../../images/visuals/timeline/undo-within-a-turn.svg 'Undo moves the Timeline pointer back, one Timeline entry at a time or all at once. It never leaves the Turn.')
 
-The second diagram starts where the first one ends, at the Turn-start state, and shows redo.
+The second drawing starts where the first one ends, at the Turn-start state, and shows redo.
 
-![Redo within one Turn: four single redo steps, or one redo of all actions, each moving the Timeline pointer forward](../../../images/diagrams/timeline-redo-actions.svg)
+![The same Turn after undo: the Turn-start state, which has no Timeline entry, is the Current world state, and the four Player actions after it, i.e. Hire an Agent, Assign Agents, Purchase an upgrade, and Assign Agents, are Undone actions. Four arrows lead forward one Undone action after another, and a fifth leads to the last one all at once. The Turn-end Autosave is written on Advance turn.](../../../images/visuals/timeline/redo-within-a-turn.svg 'Redo moves the Timeline pointer forward over the Undone actions, one at a time or all at once. A new Player action would remove them for good.')
 
-The diagrams read as follows:
+The drawings read as follows:
 
 - **The horizontal line:** the line is one Turn. It begins at the Turn-start state and ends where the player advances the Turn.
 - **Circles:** each circle is one Timeline entry. An arrow ending at a circle means the Timeline pointer moves to that Timeline entry, so its World state becomes the Current world state.
@@ -81,24 +81,24 @@ Some things about a step across Turns differ from what one might expect:
 - **Many actions at once:** A step can undo or redo at once many Player actions that an Autopilot AI made and the player did not choose, e.g. where an Autopilot engagement lasted longer than its Autosaves reach. The player is told before taking such a step.
 - **Never by accident:** Undo within a Turn stops at the Turn-start state and does not go on into the Turn before. An interface may offer one control for both forms, but it then says which form the next use takes, because a step across Turns can undo far more.
 
-The following two diagrams show one example Campaign. The player played Turn 4, engaged [Autopilot](engine-contract.md#autopilot) at the start of Turn 5 with an [Autopilot Autosave limit](saves.md#limits) of 1, took over again at the start of Turn 9, ended Turn 9 after one action, and has committed three actions in Turn 10. The diagrams leave out the Turns before Turn 4.
+The following two drawings show one example Campaign. The player played Turn 4, engaged [Autopilot](engine-contract.md#autopilot) at the start of Turn 5 with an [Autopilot Autosave limit](saves.md#limits) of 1, took over again at the start of Turn 9, ended Turn 9 after one action, and has committed three actions in Turn 10. The drawings leave out the Turns before Turn 4.
 
-The first diagram shows five steps back.
+The first drawing shows five steps back.
 
-![Autosave navigation going back: five steps from Turn 10](../../../images/diagrams/autosave-navigation-undo.svg)
+![The Campaign from Turn 4 to Turn 10 with its Autosaves in their order: the Turn-end Autosave of Turn 4, the Engagement Autosave with which the Autopilot engagement begins, the Autopilot Autosave of Turn 8, the Disengagement Autosave with which Turn 9 begins, and the Turn-end Autosave of Turn 9. Autopilot also played Turns 5 to 7, and their Autosaves are gone. Five arrows lead back from the Current world state in Turn 10, each to the Autosave before it.](../../../images/visuals/timeline/back-across-turns.svg 'Autosave navigation goes back from one Autosave to the one before it. Step 4 crosses several Turns at once, because Autopilot played them.')
 
-The second diagram starts where the first one ends and shows five steps forward.
+The second drawing starts where the first one ends and shows five steps forward.
 
-![Autosave navigation going forward: five steps back to Turn 10](../../../images/diagrams/autosave-navigation-redo.svg)
+![The same Campaign after five steps back: the Current world state is that of the Turn-end Autosave of Turn 4. Five arrows lead forward: to the Engagement Autosave, with which the Autopilot engagement begins, over Turns 5 to 7, as their Autosaves are gone, to the Autopilot Autosave of Turn 8, then to the Disengagement Autosave, to the Turn-end Autosave of Turn 9, and to the Furthest progress Autosave of Turn 10.](../../../images/visuals/timeline/forward-across-turns.svg 'Going forward lands on the same Autosaves in reverse. Step 5 loads the Furthest progress Autosave, so looking back costs no progress.')
 
-The diagrams read as follows:
+The drawings read as follows:
 
 - **Horizontal lines:** each line is one Turn, drawn as in [Timeline structure](#timeline-structure). Each circle is one Timeline entry.
 - **Rectangles:** each rectangle is the engine applying a committed Advance turn.
 - **Filled diamonds:** each is a Turn-end Autosave or an [Autopilot Autosave](saves.md#autosave-kinds), written just before the rectangle that follows it.
 - **Squares:** the [Engagement Autosave](saves.md#autosave-kinds) is written where the Autopilot engagement begins, and the [Disengagement Autosave](saves.md#autosave-kinds) where it ends.
 - **The Autopilot engagement:** the Autopilot AI ended Turns 5 to 8, and each got an [Autopilot Autosave](saves.md#autosave-kinds); with an Autopilot Autosave limit of 1, only that of Turn 8 is kept. One step therefore crosses the Turns from the Engagement Autosave to the Autopilot Autosave of Turn 8.
-- **The Furthest progress Autosave:** the first step back writes it in Turn 10, and the fifth step forward loads it.
+- **The triangle:** this is the Furthest progress Autosave. The first step back writes it in Turn 10, and the fifth step forward loads it.
 - **After a step:** the loaded Autosave holds its own Turn's Timeline, so the player can then undo that Turn's Timeline entries one by one.
 
 # Returning to a World state

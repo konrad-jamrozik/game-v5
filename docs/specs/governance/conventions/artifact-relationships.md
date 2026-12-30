@@ -23,7 +23,7 @@ How one [specification](spec-conventions.md#specifications)'s text comes to rely
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
 | Term owner | The specification whose Glossary defines a term; every term has exactly one |  |
-| Rule text | Every part of a specification that states rules: everything except its title and metadata table, its Overview, its examples, and its passages labeled as informative rationale |  |
+| Rule text | Every part of a specification that states rules: everything except its title and metadata table, its Overview, its examples, the words of its [Visuals](spec-conventions.md#specifications), and its passages labeled as informative rationale |  |
 | Term link | A link from a mention of a term to the Glossary group that defines the term in its Term owner | Owner link |
 | Reference | The Relationship from a specification to the Term owner of a term its Rule text mentions; the specification references the Term owner | Uses relationship; refines relationship; Relationships section |
 | Relationship | A directional connection from one [artifact](spec-conventions.md#artifacts) to another; between specifications, the only one is a Reference |  |
@@ -57,6 +57,7 @@ Rule text excludes everything that states no rule, so that what a specification 
 - **Overview:** the section that orients a reader.
 - **Examples:** a clause introduced with "e.g.", up to the end of its sentence, table cell, paragraph, or list item; a block that opens with "e.g."; the block after a paragraph that opens with "e.g." and ends with a colon; a table column headed "Example"; and a section whose heading starts with "Example" or "Worked example". These are the forms that [Marking examples](spec-conventions.md#marking-examples) requires.
 - **Informative rationale:** a block that opens with the label Informative rationale.
+- **The words of a Visual:** its caption, its alternative text, and the labels inside a drawing, because none of them can hold a link.
 
 # Mentions
 

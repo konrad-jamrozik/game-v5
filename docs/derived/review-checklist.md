@@ -21,6 +21,7 @@ Applies to every specification.
   - [One subject per specification](../specs/governance/conventions/spec-conventions.md#one-subject-per-specification)
   - [Subject before document](../specs/governance/conventions/spec-conventions.md#subject-before-document) — **linted**
     - [Orientation before detail](../specs/governance/conventions/spec-conventions.md#orientation-before-detail) — **linted**
+  - [Showing what can be seen](../specs/governance/conventions/spec-conventions.md#showing-what-can-be-seen)
   - [Handling sections that do not apply](../specs/governance/conventions/spec-conventions.md#handling-sections-that-do-not-apply)
 - [Requirement wording](../specs/governance/conventions/spec-conventions.md#requirement-wording)
   - [Marking examples](../specs/governance/conventions/spec-conventions.md#marking-examples)

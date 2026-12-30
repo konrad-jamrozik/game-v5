@@ -12,7 +12,7 @@ These informative views are derived from the registered Markdown specifications.
 
 | Specification kind | Family            | Specifications |
 | ------------------ | ----------------- | -------------- |
-| Governance         | Conventions       | 8              |
+| Governance         | Conventions       | 9              |
 | Governance         | Process           | 2              |
 | Design             | Foundation        | 18             |
 | Design             | Mechanics         | 21             |
@@ -36,6 +36,7 @@ These informative views are derived from the registered Markdown specifications.
 | OVW | [Overview Conventions](../specs/governance/conventions/overview-conventions.md) | How the Overview of a specification and the overviews of Specification kinds and Families orient a reader. |
 | REL | [Artifact Relationships](../specs/governance/conventions/artifact-relationships.md) | Term links, the References between specifications that they make, and the Reference graph's layering. |
 | TERM | [Terminology Conventions](../specs/governance/conventions/terminology-conventions.md) | Canonical terms, Non-terms, and how Prohibited synonyms are recorded. |
+| VCONV | [Visual Conventions](../specs/governance/conventions/visual-conventions.md) | Which Visual answers which question, the look that all Visuals share, what their words say, and what they are made from. |
 
 ## Process
 

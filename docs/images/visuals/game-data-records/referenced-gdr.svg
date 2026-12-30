@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="330" viewBox="0 0 1060 330" role="img" aria-label="On the left the Game build with investigation_archetype_1, an InvestigationArchetype, lead_1, a Lead, and investigation_archetype_2, an InvestigationArchetype too. On the right the Campaign state with investigation-1, which is abandoned, progress 2, and investigation-2, which is active, progress 0. From each Investigation one line leads to its Archetype, a different one for each, and one to the Lead it investigates, which is lead_1 for both." data-smallest-text="16">
+<!-- Drawn by visuals/game-data-records/referenced-gdr.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-title{font:600 23px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-box{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-go{fill:none;stroke:#E8E4D8;stroke-width:2}
+.v-goHead{fill:#E8E4D8}
+.v-lane{fill:#151512}
+.v-middle{text-anchor:middle}
+.v-ink-soft{fill:#B8B3A6}
+</style>
+<rect width="1060" height="330" fill="#0D0D0B"/>
+<rect class="v-lane" x="20" y="14" width="290" height="302"/>
+<rect class="v-lane" x="760" y="14" width="280" height="302"/>
+<path class="v-go" d="M776 92H306"/>
+<path class="v-goHead" d="M296 92L307 87V97Z"/>
+<path class="v-go" d="M776 124H535V170H306"/>
+<path class="v-goHead" d="M296 170L307 165V175Z"/>
+<path class="v-go" d="M776 242H535V196H306"/>
+<path class="v-goHead" d="M296 196L307 191V201Z"/>
+<path class="v-go" d="M776 274H306"/>
+<path class="v-goHead" d="M296 274L307 269V279Z"/>
+<rect class="v-box" x="36.8" y="66.8" width="256.5" height="64.5"/>
+<rect class="v-box" x="36.8" y="150.8" width="256.5" height="64.5"/>
+<rect class="v-box" x="36.8" y="234.8" width="256.5" height="64.5"/>
+<rect class="v-box" x="776.8" y="74.8" width="246.5" height="64.5"/>
+<rect class="v-box" x="776.8" y="226.8" width="246.5" height="64.5"/>
+<text class="v-title v-ink-soft" x="36" y="46" textLength="88.6" lengthAdjust="spacingAndGlyphs">Game build</text>
+<text class="v-title v-ink-soft" x="776" y="46" textLength="125.5" lengthAdjust="spacingAndGlyphs">Campaign state</text>
+<text class="v-name" x="50" y="94" textLength="183.1" lengthAdjust="spacingAndGlyphs">investigation_archetype_1</text>
+<text class="v-smallBody" x="50" y="117" textLength="179.3" lengthAdjust="spacingAndGlyphs">an InvestigationArchetype</text>
+<text class="v-name" x="50" y="178" textLength="42.8" lengthAdjust="spacingAndGlyphs">lead_1</text>
+<text class="v-smallBody" x="50" y="201" textLength="45.2" lengthAdjust="spacingAndGlyphs">a Lead</text>
+<text class="v-name" x="50" y="262" textLength="186" lengthAdjust="spacingAndGlyphs">investigation_archetype_2</text>
+<text class="v-smallBody" x="50" y="285" textLength="179.3" lengthAdjust="spacingAndGlyphs">an InvestigationArchetype</text>
+<text class="v-name" x="790" y="102" textLength="102.9" lengthAdjust="spacingAndGlyphs">investigation-1</text>
+<text class="v-smallBody" x="790" y="125" textLength="155.6" lengthAdjust="spacingAndGlyphs">abandoned, progress 2</text>
+<text class="v-name" x="790" y="254" textLength="105.8" lengthAdjust="spacingAndGlyphs">investigation-2</text>
+<text class="v-smallBody" x="790" y="277" textLength="122" lengthAdjust="spacingAndGlyphs">active, progress 0</text>
+<text class="v-smallNote v-middle" x="655" y="84" textLength="91" lengthAdjust="spacingAndGlyphs">its Archetype</text>
+<text class="v-smallNote v-middle" x="655" y="116" textLength="159.8" lengthAdjust="spacingAndGlyphs">the Lead it investigates</text>
+<text class="v-smallNote v-middle" x="655" y="234" textLength="159.8" lengthAdjust="spacingAndGlyphs">the Lead it investigates</text>
+<text class="v-smallNote v-middle" x="655" y="266" textLength="91" lengthAdjust="spacingAndGlyphs">its Archetype</text>
+</svg>

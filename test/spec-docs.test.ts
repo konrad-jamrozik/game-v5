@@ -93,8 +93,13 @@ function sampleCorpus(): SpecificationCorpus {
   }
 }
 
-function arrows(svg: string, style: string): number {
-  return svg.split('\n').filter((line) => line.includes(`class="edge edge-${style}"`) && !line.includes(' H ')).length
+function arrows(svg: string): number {
+  return svg.split(' data-ends="').length - 1
+}
+
+/** What a drawing says, one entry for each line of text. */
+function textsOf(svg: string): readonly string[] {
+  return [...svg.matchAll(/<text [^>]*>([^<]*)<\/text>/g)].map((match) => match[1] ?? '')
 }
 
 function outputObject(outputs: ReadonlyMap<string, string>): Readonly<Record<string, string>> {
@@ -157,8 +162,8 @@ describe('derived specification renderer', () => {
     expect(referencesDiagram).toContain('AAA — Alpha &quot;Quoted&quot; &amp; More')
     expect(referencesDiagram).toContain('>referenced by<')
     // AAA and ZZZ reference each other, so they share a layer; the duplicate AAA → ZZZ reference is drawn once.
-    expect(arrows(referencesDiagram, 'references')).toBe(2)
-    expect(referencesDiagram).not.toContain('LAYER 2')
+    expect(arrows(referencesDiagram)).toBe(2)
+    expect(textsOf(referencesDiagram)).not.toContain('Layer 2')
     expect([...diagrams.values()].join('\n')).not.toContain('CONV')
     expect([...outputs.values()].join('\n')).not.toContain('```mermaid')
     expect(references).not.toContain('## ')
@@ -360,9 +365,9 @@ describe('family overview diagrams', () => {
     expect([...files.keys()]).toEqual([acrossPath])
     const across = files.get(acrossPath) ?? ''
     // The Mechanics family both references and is referenced by AAA, so it is drawn on both sides.
-    expect(across.match(/>Mechanics family</g)).toHaveLength(2)
+    expect(textsOf(across).filter((text) => text === 'Mechanics family')).toHaveLength(2)
     // One arrow to the Mechanics family and one from it, although AAA → ZZZ is listed twice.
-    expect(arrows(across, 'references')).toBe(2)
+    expect(arrows(across)).toBe(2)
     expect(across).toContain('AAA — Alpha &quot;Quoted&quot; &amp; More')
     expect(across).not.toContain('CONV')
     expect(across).not.toContain('Conventions family')
@@ -385,8 +390,8 @@ describe('family overview diagrams', () => {
     expect(within).toContain('aria-label="Foundation family: references within the family"')
     expect(within).toContain('AAA — ')
     expect(within).toContain('BBB — Beta')
-    expect(within).toContain('LAYER 2')
-    expect(arrows(within, 'references')).toBe(1)
+    expect(textsOf(within)).toContain('Layer 2')
+    expect(arrows(within)).toBe(1)
     expect(within).not.toContain('Mechanics family')
     const across = files.get(acrossPath) ?? ''
     expect(across).toContain('>Mechanics family<')

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="388" viewBox="0 0 1060 388" role="img" aria-label="The game starts, and the Session is at the Main menu, with no Current campaign. A line &quot;create or load&quot; leads to the Current campaign, i.e. the Session plays it, a loop &quot;create or load another&quot; replaces it, and a line &quot;close&quot; leads back to the Main menu. From both, a line leads to the end, where the game exits: the Session ends, and nothing it holds is persisted." data-smallest-text="18">
+<!-- Drawn by visuals/campaign-lifecycle/session.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-note{font:400 18px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-title{font:600 23px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-back{fill:none;stroke:#4AA3DF;stroke-width:2}
+.v-backHead{fill:#4AA3DF}
+.v-box{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-final{fill:#22211C}
+.v-go{fill:none;stroke:#E8E4D8;stroke-width:2}
+.v-goHead{fill:#E8E4D8}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1060" height="388" fill="#0D0D0B"/>
+<path class="v-go" d="M190 140H250"/>
+<path class="v-goHead" d="M260 140L249 145V135Z"/>
+<path class="v-go" d="M502 124H748"/>
+<path class="v-goHead" d="M758 124L747 129V119Z"/>
+<path class="v-back" d="M760 156H514"/>
+<path class="v-backHead" d="M504 156L515 151V161Z"/>
+<path class="v-go" d="M820 96V46H940V84"/>
+<path class="v-goHead" d="M940 94L935 83H945Z"/>
+<path class="v-go" d="M382 184V309H534"/>
+<path class="v-goHead" d="M544 309L533 314V304Z"/>
+<path class="v-go" d="M880 184V309H728"/>
+<path class="v-goHead" d="M718 309L729 304V314Z"/>
+<rect class="v-final" x="20" y="115" width="170" height="50"/>
+<rect class="v-box" x="262.8" y="96.8" width="238.5" height="86.5"/>
+<rect class="v-box" x="760.8" y="96.8" width="238.5" height="86.5"/>
+<rect class="v-final" x="546" y="284" width="170" height="50"/>
+<text class="v-title v-middle" x="105" y="148" textLength="130.9" lengthAdjust="spacingAndGlyphs">The game starts</text>
+<text class="v-title v-middle" x="382" y="134" textLength="86" lengthAdjust="spacingAndGlyphs">Main menu</text>
+<text class="v-note v-middle" x="382" y="162" textLength="160.3" lengthAdjust="spacingAndGlyphs">no Current campaign</text>
+<text class="v-title v-middle" x="880" y="134" textLength="143.8" lengthAdjust="spacingAndGlyphs">Current campaign</text>
+<text class="v-note v-middle" x="880" y="162" textLength="147.3" lengthAdjust="spacingAndGlyphs">the Session plays it</text>
+<text class="v-title v-middle" x="631" y="317" textLength="122.6" lengthAdjust="spacingAndGlyphs">The game exits</text>
+<text class="v-note v-middle" x="631" y="113" textLength="105.8" lengthAdjust="spacingAndGlyphs">create or load</text>
+<text class="v-note v-middle" x="631" y="178" textLength="40.9" lengthAdjust="spacingAndGlyphs">close</text>
+<text class="v-note v-middle" x="880" y="34" textLength="169.5" lengthAdjust="spacingAndGlyphs">create or load another</text>
+<text class="v-note v-middle" x="631" y="366" textLength="390.4" lengthAdjust="spacingAndGlyphs">The Session ends, and nothing it holds is persisted.</text>
+</svg>

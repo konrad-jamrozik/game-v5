@@ -26,7 +26,7 @@ import type {
 } from '../spec-linter/types.ts'
 import { computeFamilyArchitecture, FAMILY_ARCHITECTURE_PATH, renderFamilyArchitecture } from './family-architecture.ts'
 import { renderStackDiagram, STACK_DIAGRAM_PATH } from './stack-diagram.ts'
-import { computeLayers, estimateBoxWidth, renderSvgDiagram, type DiagramEdge, type DiagramNode } from './svg-diagram.ts'
+import { boxWidth, computeLayers, renderSvgDiagram, type DiagramEdge, type DiagramNode } from './svg-diagram.ts'
 
 export const DERIVED_BASE_OUTPUT_PATHS = [
   'docs/derived/README.md',
@@ -291,7 +291,7 @@ function relationshipSections(corpus: SpecificationCorpus, kind: RelationshipKin
   return [{ heading: undefined, slug: 'all', relationships: kindRelationships }]
 }
 
-/** The directory that holds every diagram of the documentation, generated or hand-made; Screenshots of the UI live beside it in `docs/images/screens`. */
+/** The directory of the drawings made from the links between the specifications. Nothing else lies in it. */
 export const IMAGES_DIRECTORY = 'docs/images/diagrams'
 
 function relationshipSvgFileName(kind: RelationshipKind, section: RelationshipSection): string {
@@ -382,19 +382,10 @@ function renderRelationshipSvg(
   section: RelationshipSection,
 ): string {
   const { participants, layers } = sectionLayers(corpus, kind, section)
-  const edges = section.relationships.map((relationship) => ({
-    from: relationship.dependencyId,
-    to: relationship.dependentId,
-    kinds: new Set<RelationshipKind>([relationship.kind]),
-  }))
   return renderSvgDiagram({
     label: relationshipSvgLabel(kind, section),
-    nodes: participants.map((specification) => ({
-      id: specification.id,
-      lines: [specificationLabel(specification)],
-      layer: layers.get(specification.id) ?? 1,
-    })),
-    edges,
+    nodes: participants.map((specification) => specificationNode(specification, layers)),
+    edges: section.relationships.map(({ dependencyId, dependentId }) => ({ from: dependencyId, to: dependentId })),
     showLayerLabels: true,
   })
 }
@@ -495,6 +486,11 @@ function specificationLabel(specification: SpecificationRecord): string {
   return `${specification.id} — ${specification.title}`
 }
 
+function specificationNode(specification: SpecificationRecord, layers: ReadonlyMap<string, number>): DiagramNode {
+  const { id, title } = specification
+  return { id, lines: [specificationLabel(specification)], name: title, layer: layers.get(id) ?? 1 }
+}
+
 /** The internal edges that carry `kind`, each drawn as that kind alone. */
 function withinEdgesOfKind(data: FamilyDiagramData, kind: WithinKind): readonly FamilyEdge[] {
   return data.internalEdges
@@ -518,11 +514,7 @@ function renderWithinFamilySvg(family: SpecificationFamily, data: FamilyDiagramD
   const members = data.members.filter((specification) => shown.has(specification.id) || !related.has(specification.id))
   return renderSvgDiagram({
     label: familySvgLabel(family, 'within'),
-    nodes: members.map((specification) => ({
-      id: specification.id,
-      lines: [specificationLabel(specification)],
-      layer: layers.get(specification.id) ?? 1,
-    })),
+    nodes: members.map((specification) => specificationNode(specification, layers)),
     edges,
     showLayerLabels: true,
   })
@@ -560,7 +552,7 @@ function renderAcrossFamiliesSvg(family: SpecificationFamily, data: FamilyDiagra
   let rowWidth = 0
   let groupLayer = 2
   for (const group of sortedGroups) {
-    const width = estimateBoxWidth(group.members.map(specificationLabel))
+    const width = boxWidth(group.members.map(specificationLabel))
     if (rowWidth > 0 && rowWidth + width > ACROSS_FAMILIES_ROW_WIDTH) {
       groupLayer += 1
       rowWidth = 0
@@ -588,10 +580,15 @@ function renderAcrossFamiliesSvg(family: SpecificationFamily, data: FamilyDiagra
   }
   for (const [index, group] of sortedGroups.entries()) {
     const id = `group_${String(index).padStart(3, '0')}`
-    nodes.push({ id, lines: group.members.map(specificationLabel), layer: groupLayers[index] ?? 2 })
+    nodes.push({
+      id,
+      lines: group.members.map(specificationLabel),
+      name: group.members.map(({ title }) => title).join(', '),
+      layer: groupLayers[index] ?? 2,
+    })
     for (const edge of group.edges) {
-      if (memberIds.has(edge.from)) edges.push({ from: id, to: addFamilyNode(edge.to, 'out'), kinds: edge.kinds })
-      else edges.push({ from: addFamilyNode(edge.from, 'in'), to: id, kinds: edge.kinds })
+      if (memberIds.has(edge.from)) edges.push({ from: id, to: addFamilyNode(edge.to, 'out') })
+      else edges.push({ from: addFamilyNode(edge.from, 'in'), to: id })
     }
   }
   return renderSvgDiagram({ label: familySvgLabel(family, 'across'), nodes, edges, showLayerLabels: false })
@@ -634,21 +631,6 @@ export function renderFamilyDiagramFiles(
     outputs.set(FAMILY_ARCHITECTURE_PATH, renderFamilyArchitecture(corpus, computeFamilyArchitecture(corpus, families)))
   }
   return outputs
-}
-
-/**
- * Returns true for a path that `renderFamilyDiagramFiles` or `renderDerivedDiagramFiles` may produce. Other files in
- * the images directory are hand-made and are not checked as generated output.
- */
-export function isGeneratedDiagramFilePath(path: string): boolean {
-  const fileName = path.startsWith(`${IMAGES_DIRECTORY}/`) ? path.slice(IMAGES_DIRECTORY.length + 1) : undefined
-  if (fileName === undefined || fileName.includes('/')) return false
-  return (
-    `${IMAGES_DIRECTORY}/${fileName}` === STACK_DIAGRAM_PATH ||
-    `${IMAGES_DIRECTORY}/${fileName}` === FAMILY_ARCHITECTURE_PATH ||
-    /^[a-z0-9-]+-family-(within|across)\.svg$/.test(fileName) ||
-    RELATIONSHIP_ORDER.some((kind) => fileName.startsWith(`${kind}-`) && /^[a-z0-9-]+\.svg$/.test(fileName))
-  )
 }
 
 export function renderFamilyDiagram(corpus: SpecificationCorpus, family: SpecificationFamily): string {

@@ -64,7 +64,7 @@ Development proceeds in rounds, each starting from something the Game designer w
 3. **Change the Implementation:** its code and tests carry out the change, and its commit names the commit of the [Spec repo](../../implementation/mandatory/implementation-placement.md#glossary) that it now follows.
 4. **Play and review:** the Game designer plays the Implementation, which forms the next Designer feedback.
 
-![The Development loop: the Game designer says what should change; the apply skill changes the specifications when a term, a system, or a dependency changes, and then the code and tests of the Implementation; the Game designer plays the Implementation, which forms the next Designer feedback](../../../images/diagrams/development-loop.svg)
+![Four steps, one below the other. 1. Say what should change (the Game designer), e.g. a new feature, or Designer feedback. 2. Change the specifications (an LLM), only when a term, a system, a dependency, an invariant, or a property of the game data changes; a second line shows that every other change skips step 2. 3. Change the Implementation (an LLM), i.e. its code and its tests. 4. Play and review (the Game designer): Is it what they want? If so, the end is reached: The game is as they want it. If not, a line of Designer feedback leads from step 4 back to step 1. Beside step 2 stands what the specifications hold: what a term means, why a system exists, and what it depends on. Beside step 3 stands what the code holds: how exactly a rule works.](../../../images/visuals/development-loop/rounds.svg 'The Game designer decides and plays, and an LLM carries out. Most rounds skip step 2, because the exact rules stand only in the code.')
 
 ## Designer feedback
 

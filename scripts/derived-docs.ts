@@ -8,10 +8,11 @@ import {
   loadCompendium,
   loadGameData,
   renderCompendiumPreview,
+  type GameData,
 } from './compendium/compendium.ts'
 import { collectDocumentationFiles, readWordBudgets } from './lint-specs.ts'
 import {
-  isGeneratedDiagramFilePath,
+  IMAGES_DIRECTORY,
   renderDerivedDiagramFiles,
   renderDerivedDocumentation,
   renderFamilyDiagramFiles,
@@ -20,6 +21,7 @@ import {
 } from './spec-docs/generator.ts'
 import { loadFormatterConfig, type FormatterConfig } from './spec-docs/format-markdown.ts'
 import { renderReviewChecklist } from './spec-docs/review-checklist.ts'
+import { drawingNames, loadDrawing, renderVisuals, VISUALS_DIRECTORY, type VisualSources } from './spec-docs/visuals.ts'
 import { analyzeSpecifications, formatDiagnostic, lintSectionReferences } from './spec-linter/linter.ts'
 import { columnOf, headingSlugs, isLink, lineOf, parseDocument, visit } from './spec-linter/markdown.ts'
 import { decodeUrlPart, isExternalUrl, resolvePath, splitUrl } from './spec-linter/paths.ts'
@@ -120,11 +122,8 @@ export interface DerivedOutputs {
   readonly sources: ReadonlyMap<string, string>
 }
 
-/** The Compendium preview of the game data in `contentFiles`, or the findings that prevent rendering it. */
-export function compendiumPreviewView(
-  contentFiles: readonly SourceFile[],
-): FurtherView | { readonly findings: readonly string[] } {
-  const gameData = loadGameData(contentFiles)
+/** The Compendium preview of `gameData`, or the findings that prevent rendering it. */
+function compendiumPreviewView(gameData: GameData): FurtherView | { readonly findings: readonly string[] } {
   const compendium = loadCompendium(gameData)
   if (compendium.findings.length > 0) return { findings: compendium.findings }
   return {
@@ -136,22 +135,29 @@ export function compendiumPreviewView(
 
 /**
  * Renders every derived output, or returns the findings that prevent rendering a consistent set. The Compendium
- * preview is rendered only when `contentFiles`, the YAML files under `content/`, is given.
+ * preview is rendered only when `contentFiles`, the YAML files under `content/`, is given, and the drawings that the
+ * documents show only when `visualSources` is.
  */
 export async function renderDerivedOutputs(
   files: readonly SourceFile[],
   formatterConfig: FormatterConfig = {},
   contentFiles?: readonly SourceFile[],
   wordBudgets?: WordBudgets,
+  visualSources?: VisualSources,
 ): Promise<DerivedOutputs | { readonly findings: readonly string[] }> {
   const analysis = analyzeSpecifications(wordBudgets ? { files, wordBudgets } : { files })
   if (analysis.diagnostics.length > 0) return { findings: analysis.diagnostics.map(formatDiagnostic) }
   const furtherViews: FurtherView[] = []
-  if (contentFiles) {
-    const preview = compendiumPreviewView(contentFiles)
+  const gameData = contentFiles ? loadGameData(contentFiles) : undefined
+  if (gameData) {
+    const preview = compendiumPreviewView(gameData)
     if ('findings' in preview) return preview
     furtherViews.push(preview)
   }
+  const visuals = visualSources
+    ? await renderVisuals(files, analysis.corpus, visualSources, gameData?.gdrs)
+    : { outputs: new Map<string, string>(), findings: [] }
+  if (visuals.findings.length > 0) return { findings: visuals.findings }
   const sources = new Map(files.map((file) => [file.path.replace(/\\/g, '/'), file.content]))
   const overviews = await renderFamilyOverviews(analysis.corpus, sources, formatterConfig)
   const checklist = await renderReviewChecklist(analysis.corpus, sources, formatterConfig)
@@ -164,6 +170,7 @@ export async function renderDerivedOutputs(
     ...expectedMarkdown,
     ...renderDerivedDiagramFiles(analysis.corpus),
     ...renderFamilyDiagramFiles(analysis.corpus, sources),
+    ...visuals.outputs,
   ])
   const linkFindings = derivedLinkFindings(files, expectedMarkdown)
   if (linkFindings.length > 0) return { findings: linkFindings }
@@ -213,6 +220,7 @@ export async function runDerivedDocumentation(
   formatterConfig: FormatterConfig = {},
   contentFiles?: readonly SourceFile[],
   wordBudgets?: WordBudgets,
+  visualSources?: VisualSources,
 ): Promise<0 | 1 | 2> {
   const mode = arguments_[0]
   if (arguments_.length !== 1 || (mode !== 'generate' && mode !== 'check')) {
@@ -220,7 +228,7 @@ export async function runDerivedDocumentation(
     return 2
   }
   try {
-    const rendered = await renderDerivedOutputs(files, formatterConfig, contentFiles, wordBudgets)
+    const rendered = await renderDerivedOutputs(files, formatterConfig, contentFiles, wordBudgets, visualSources)
     if ('findings' in rendered) {
       for (const finding of rendered.findings) io.writeError(finding)
       return 1
@@ -244,11 +252,7 @@ export async function runDerivedDocumentation(
   }
 }
 
-async function collectOutputFiles(
-  root: string,
-  directory: string,
-  include: (path: string) => boolean = () => true,
-): Promise<ReadonlyMap<string, string>> {
+async function collectOutputFiles(root: string, directory: string): Promise<ReadonlyMap<string, string>> {
   let entries
   try {
     entries = await readdir(directory, { withFileTypes: true })
@@ -260,10 +264,9 @@ async function collectOutputFiles(
   for (const entry of entries) {
     const path = resolve(directory, entry.name)
     if (entry.isDirectory()) {
-      for (const [childPath, content] of await collectOutputFiles(root, path, include)) output.set(childPath, content)
+      for (const [childPath, content] of await collectOutputFiles(root, path)) output.set(childPath, content)
     } else if (entry.isFile()) {
-      const relativePath = relative(root, path).replace(/\\/g, '/')
-      if (include(relativePath)) output.set(relativePath, await readFile(path, 'utf8'))
+      output.set(relative(root, path).replace(/\\/g, '/'), await readFile(path, 'utf8'))
     }
   }
   return output
@@ -273,14 +276,15 @@ async function main(): Promise<void> {
   const root = process.cwd()
   const docsDirectory = resolve(root, 'docs')
   const outputDirectory = resolve(root, 'docs', 'derived')
-  const [files, contentFiles, derivedOutputs, diagramOutputs, formatterConfig] = await Promise.all([
+  const [files, contentFiles, derivedOutputs, diagramOutputs, visualOutputs, formatterConfig] = await Promise.all([
     collectDocumentationFiles(root, docsDirectory),
     collectContentFiles(root),
     collectOutputFiles(root, outputDirectory),
-    collectOutputFiles(root, resolve(docsDirectory, 'images', 'diagrams'), isGeneratedDiagramFilePath),
+    collectOutputFiles(root, resolve(root, IMAGES_DIRECTORY)),
+    collectOutputFiles(root, resolve(root, VISUALS_DIRECTORY)),
     loadFormatterConfig(root),
   ])
-  const actualOutputs = new Map([...derivedOutputs, ...diagramOutputs])
+  const actualOutputs = new Map([...derivedOutputs, ...diagramOutputs, ...visualOutputs])
   process.exitCode = await runDerivedDocumentation(
     files,
     process.argv.slice(2),
@@ -301,6 +305,7 @@ async function main(): Promise<void> {
     formatterConfig,
     contentFiles,
     await readWordBudgets(root),
+    { names: await drawingNames(root), load: (name) => loadDrawing(root, name) },
   )
 }
 

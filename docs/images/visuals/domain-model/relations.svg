@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="496" viewBox="0 0 1080 496" role="img" aria-label="Boxes for the concepts, and lines that say how one relates to another. A Faction carries out a Faction operation occurrence, which creates one Response Mission site; such a Mission site is created by an occurrence or created by game data at a fixed turn number. An Investigation investigates one Lead, which is a GDR, no Campaign instance, and can create one Initiative Mission site. Both kinds are a Mission site and hold Enemies, each present at one Mission site. The Agency, one in every Campaign, employs Agents, each with one Assignment and a Participation history. Agents work as a team on an Investigation, or fight as a team in a Mission. A Mission takes place at one Mission site and leaves a Tactical combat report in the Turn report." data-smallest-text="16">
+<!-- Drawn by visuals/domain-model/relations.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-title{font:600 23px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-box{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-go{fill:none;stroke:#E8E4D8;stroke-width:2}
+.v-goHead{fill:#E8E4D8}
+.v-lane{fill:#151512}
+.v-middle{text-anchor:middle}
+.v-ink-soft{fill:#B8B3A6}
+</style>
+<rect width="1080" height="496" fill="#0D0D0B"/>
+<rect class="v-lane" x="740" y="14" width="324" height="306"/>
+<path class="v-go" d="M246 109H364"/>
+<path class="v-goHead" d="M374 109L363 114V104Z"/>
+<path class="v-go" d="M622 109H744"/>
+<path class="v-goHead" d="M754 109L743 114V104Z"/>
+<path class="v-go" d="M376 194H258"/>
+<path class="v-goHead" d="M248 194L259 189V199Z"/>
+<path class="v-go" d="M622 194H744"/>
+<path class="v-goHead" d="M754 194L743 199V189Z"/>
+<path class="v-go" d="M246 436H364"/>
+<path class="v-goHead" d="M374 436L363 441V431Z"/>
+<path class="v-go" d="M622 436H744"/>
+<path class="v-goHead" d="M754 436L743 441V431Z"/>
+<path class="v-go" d="M499 393V230"/>
+<path class="v-goHead" d="M499 220L504 231H494Z"/>
+<path class="v-go" d="M902 393V332"/>
+<path class="v-goHead" d="M902 322L907 333H897Z"/>
+<rect class="v-box" x="756.8" y="66.8" width="290.5" height="84.5"/>
+<rect class="v-box" x="756.8" y="170.8" width="290.5" height="46.5"/>
+<rect class="v-box" x="756.8" y="238.8" width="290.5" height="64.5"/>
+<rect class="v-box" x="20.8" y="85.8" width="224.5" height="46.5"/>
+<rect class="v-box" x="376.8" y="85.8" width="244.5" height="46.5"/>
+<rect class="v-box" x="20.8" y="161.8" width="224.5" height="64.5"/>
+<rect class="v-box" x="376.8" y="170.8" width="244.5" height="46.5"/>
+<rect class="v-box" x="20.8" y="403.8" width="224.5" height="64.5"/>
+<rect class="v-box" x="376.8" y="393.8" width="244.5" height="84.5"/>
+<rect class="v-box" x="756.8" y="393.8" width="290.5" height="84.5"/>
+<text class="v-title v-ink-soft" x="756" y="46" textLength="94.2" lengthAdjust="spacingAndGlyphs">Mission site</text>
+<text class="v-name" x="770" y="94" textLength="153.2" lengthAdjust="spacingAndGlyphs">Response Mission site</text>
+<text class="v-smallBody" x="770" y="117" textLength="192.4" lengthAdjust="spacingAndGlyphs">or created by game data at a</text>
+<text class="v-smallBody" x="770" y="137" textLength="121.6" lengthAdjust="spacingAndGlyphs">fixed turn number</text>
+<text class="v-name" x="770" y="201" textLength="147.8" lengthAdjust="spacingAndGlyphs">Initiative Mission site</text>
+<text class="v-name" x="770" y="266" textLength="59.2" lengthAdjust="spacingAndGlyphs">Enemies</text>
+<text class="v-smallBody" x="770" y="289" textLength="218.5" lengthAdjust="spacingAndGlyphs">each present at one Mission site</text>
+<text class="v-name" x="34" y="116" textLength="52" lengthAdjust="spacingAndGlyphs">Faction</text>
+<text class="v-name" x="390" y="116" textLength="207" lengthAdjust="spacingAndGlyphs">Faction operation occurrence</text>
+<text class="v-name" x="34" y="189" textLength="33.7" lengthAdjust="spacingAndGlyphs">Lead</text>
+<text class="v-smallBody" x="34" y="212" textLength="198.3" lengthAdjust="spacingAndGlyphs">a GDR, no Campaign instance</text>
+<text class="v-name" x="390" y="201" textLength="91.3" lengthAdjust="spacingAndGlyphs">Investigation</text>
+<text class="v-name" x="34" y="431" textLength="50.8" lengthAdjust="spacingAndGlyphs">Agency</text>
+<text class="v-smallBody" x="34" y="454" textLength="153.1" lengthAdjust="spacingAndGlyphs">one in every Campaign</text>
+<text class="v-name" x="390" y="421" textLength="47.9" lengthAdjust="spacingAndGlyphs">Agents</text>
+<text class="v-smallBody" x="390" y="444" textLength="207.3" lengthAdjust="spacingAndGlyphs">each with one Assignment and</text>
+<text class="v-smallBody" x="390" y="464" textLength="150.5" lengthAdjust="spacingAndGlyphs">a Participation history</text>
+<text class="v-name" x="770" y="421" textLength="51.9" lengthAdjust="spacingAndGlyphs">Mission</text>
+<text class="v-smallBody" x="770" y="444" textLength="214.2" lengthAdjust="spacingAndGlyphs">leaves a Tactical combat report</text>
+<text class="v-smallBody" x="770" y="464" textLength="119.1" lengthAdjust="spacingAndGlyphs">in the Turn report</text>
+<text class="v-smallNote v-middle" x="307" y="100" textLength="73.6" lengthAdjust="spacingAndGlyphs">carries out</text>
+<text class="v-smallNote v-middle" x="684" y="100" textLength="80.7" lengthAdjust="spacingAndGlyphs">creates one</text>
+<text class="v-smallNote v-middle" x="315" y="185" textLength="112.6" lengthAdjust="spacingAndGlyphs">investigates one</text>
+<text class="v-smallNote v-middle" x="684" y="185" textLength="101.1" lengthAdjust="spacingAndGlyphs">can create one</text>
+<text class="v-smallNote v-middle" x="307" y="427" textLength="57.2" lengthAdjust="spacingAndGlyphs">employs</text>
+<text class="v-smallNote v-middle" x="687" y="427" textLength="116.3" lengthAdjust="spacingAndGlyphs">fight as a team in</text>
+<text class="v-smallNote" x="511" y="306" textLength="122.2" lengthAdjust="spacingAndGlyphs">work as a team on</text>
+<text class="v-smallNote" x="914" y="362" textLength="123.4" lengthAdjust="spacingAndGlyphs">takes place at one</text>
+</svg>

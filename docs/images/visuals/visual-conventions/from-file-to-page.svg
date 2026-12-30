@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="328" viewBox="0 0 1040 328" role="img" aria-label="Three sources stand on the left. Words and tables: a Markdown file per document. Drawings: a file of code for each. Values of the game: the game data itself. The drawings and the values lead to the step Draw, in which one command writes all images. The images and the Markdown files lead to the step Build, in which one command builds all pages. From there a line leads to the Specification page, which is what the Game designer reads, on any device. Another line leads from the words and tables straight to LLMs and checks, which read the Markdown file." data-smallest-text="16">
+<!-- Drawn by visuals/visual-conventions/from-file-to-page.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-agent{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-designer{fill:#151512;stroke:#FF7A1A;stroke-width:4}
+.v-go{fill:none;stroke:#E8E4D8;stroke-width:2}
+.v-goHead{fill:#E8E4D8}
+</style>
+<rect width="1040" height="328" fill="#0D0D0B"/>
+<path class="v-go" d="M256 36H824"/>
+<path class="v-goHead" d="M834 36L823 41V31Z"/>
+<path class="v-go" d="M256 62H684V165"/>
+<path class="v-goHead" d="M684 175L679 164H689Z"/>
+<path class="v-go" d="M256 172H293V208H318"/>
+<path class="v-goHead" d="M328 208L317 213V203Z"/>
+<path class="v-go" d="M256 272H293V236H318"/>
+<path class="v-goHead" d="M328 236L317 241V231Z"/>
+<path class="v-go" d="M530 222H592"/>
+<path class="v-goHead" d="M602 222L591 227V217Z"/>
+<path class="v-go" d="M764 222H824"/>
+<path class="v-goHead" d="M834 222L823 227V217Z"/>
+<rect class="v-agent" x="0.8" y="12.8" width="254.5" height="70.5"/>
+<rect class="v-agent" x="0.8" y="136.8" width="254.5" height="70.5"/>
+<rect class="v-agent" x="0.8" y="236.8" width="254.5" height="70.5"/>
+<rect class="v-agent" x="330.8" y="177.8" width="198.5" height="88.5"/>
+<rect class="v-agent" x="604.8" y="177.8" width="158.5" height="88.5"/>
+<rect class="v-designer" x="838" y="174" width="200" height="96"/>
+<rect class="v-agent" x="836.8" y="12.8" width="202.5" height="70.5"/>
+<text class="v-name" x="14" y="39" textLength="120.8" lengthAdjust="spacingAndGlyphs">Words and tables</text>
+<text class="v-smallBody" x="14" y="62" textLength="204.7" lengthAdjust="spacingAndGlyphs">a Markdown file per document</text>
+<text class="v-name" x="14" y="163" textLength="64.9" lengthAdjust="spacingAndGlyphs">Drawings</text>
+<text class="v-smallBody" x="14" y="186" textLength="146.5" lengthAdjust="spacingAndGlyphs">a file of code for each</text>
+<text class="v-name" x="14" y="263" textLength="133.8" lengthAdjust="spacingAndGlyphs">Values of the game</text>
+<text class="v-smallBody" x="14" y="286" textLength="135.4" lengthAdjust="spacingAndGlyphs">the game data itself</text>
+<text class="v-name" x="344" y="204" textLength="35.7" lengthAdjust="spacingAndGlyphs">Draw</text>
+<text class="v-smallBody" x="344" y="227" textLength="142.6" lengthAdjust="spacingAndGlyphs">one command writes</text>
+<text class="v-smallBody" x="344" y="247" textLength="68" lengthAdjust="spacingAndGlyphs">all images</text>
+<text class="v-name" x="618" y="204" textLength="34.5" lengthAdjust="spacingAndGlyphs">Build</text>
+<text class="v-smallBody" x="618" y="227" textLength="96.6" lengthAdjust="spacingAndGlyphs">one command</text>
+<text class="v-smallBody" x="618" y="247" textLength="103.7" lengthAdjust="spacingAndGlyphs">builds all pages</text>
+<text class="v-name" x="850" y="199" textLength="130" lengthAdjust="spacingAndGlyphs">Specification page</text>
+<text class="v-smallBody" x="850" y="222" textLength="164.6" lengthAdjust="spacingAndGlyphs">what the Game designer</text>
+<text class="v-smallBody" x="850" y="242" textLength="138" lengthAdjust="spacingAndGlyphs">reads, on any device</text>
+<text class="v-name" x="850" y="39" textLength="118.5" lengthAdjust="spacingAndGlyphs">LLMs and checks</text>
+<text class="v-smallBody" x="850" y="62" textLength="154.5" lengthAdjust="spacingAndGlyphs">read the Markdown file</text>
+</svg>

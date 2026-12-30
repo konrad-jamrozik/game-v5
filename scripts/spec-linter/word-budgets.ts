@@ -8,9 +8,19 @@ const CUT_HEADROOM = 1.1
 /** How far a document awaiting its cut may grow: enough for a correction, not for a new section. */
 const AWAITING_HEADROOM = 1.02
 
-/** Counts the words of a Markdown document as authored: every run of characters that holds a letter or a digit. */
+/** Counts the words of a text: every run of characters that holds a letter or a digit. */
 export function countWords(text: string): number {
   return text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length
+}
+
+/** An image on a line of its own, with its alternative text and its caption. */
+const LONE_IMAGE = /^!\[.*\]\(.*\)[ \t]*$/gm
+/** A table of numbers that a drawing is made from, with its mark. */
+const NUMBERS_TABLE = /^<!-- visual: numbers -->\s*\n(?:\|.*(?:\n|$))+/gm
+
+/** Counts the words of a Markdown document that its budget limits: as authored, without those of its Visuals. */
+export function countBudgetWords(content: string): number {
+  return countWords(content.replaceAll('\r\n', '\n').replace(LONE_IMAGE, '').replace(NUMBERS_TABLE, ''))
 }
 
 /** The budget of a document of the given size: its words plus the headroom of its state, rounded up to a ten. */

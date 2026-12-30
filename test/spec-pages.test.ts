@@ -1,0 +1,205 @@
+import { existsSync } from 'node:fs'
+import { mkdir, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { posix, resolve } from 'node:path'
+
+import { describe, expect, test } from 'vitest'
+
+import { removePages, siteOf, STYLE_SHEET } from '../scripts/spec-pages/build.ts'
+import { buildSite, FONT_FILES, pagePath, siteStyleSheet, type Site } from '../scripts/spec-pages/site.ts'
+import type { SourceFile, SpecificationCorpus } from '../scripts/spec-linter/types.ts'
+import { Canvas } from '../visuals/kit/canvas.ts'
+import { svgDocument } from '../visuals/kit/svg.ts'
+
+const INDEX = 'docs/specs/README.md'
+const PARCELS = 'docs/specs/design/mechanics/parcels.md'
+const PAGE = 'specs/design/mechanics/parcels.html'
+
+const CORPUS: SpecificationCorpus = {
+  specifications: [{ id: 'PARCEL', family: 'Mechanics', title: 'Parcels', owns: 'How Parcels travel.', path: PARCELS }],
+  relationships: [],
+  glossary: [
+    {
+      term: 'Parcel',
+      definitionMarkdown: 'A box that a **customer** sends.',
+      prohibitedSynonymsMarkdown: '',
+      ownerId: 'PARCEL',
+      ownerPath: PARCELS,
+    },
+  ],
+}
+
+function weightDrawing(): string {
+  const canvas = new Canvas(400, 100)
+  canvas.text(20, 50, 'Heavy', 'body')
+  return svgDocument(canvas.finish(), 'Heavy.', 'Drawn by a test.')
+}
+
+/** The site of an index and of one specification that holds `body` after its metadata. */
+function siteWith(body: string): Site {
+  const files: readonly SourceFile[] = [
+    { path: INDEX, content: '# All specifications\n\nSee [Parcels](design/mechanics/parcels.md).\n' },
+    {
+      path: PARCELS,
+      content: [
+        '# Parcels',
+        '| Metadata | Value |\n| --- | --- |\n| Spec ID | PARCEL |\n| Family | Mechanics |\n| Owns | How Parcels travel. |',
+        body,
+        '',
+      ].join('\n\n'),
+    },
+  ]
+  return buildSite(files, CORPUS, new Map([['docs/images/visuals/parcels/weight.svg', weightDrawing()]]))
+}
+
+/** The page of that specification. */
+function pageWith(body: string): string {
+  return siteWith(body).pages.get(PAGE) ?? ''
+}
+
+describe('the page of a specification', () => {
+  test('lies where its document lies, without docs and with the extension of a page', () => {
+    expect(pagePath(INDEX)).toBe('index.html')
+    expect(pagePath(PARCELS)).toBe(PAGE)
+    expect(pagePath('docs/derived/README.md')).toBe('derived/index.html')
+    expect(pagePath('docs/game-design-brief.md')).toBe('game-design-brief.html')
+    expect([...siteWith('Text.').pages.keys()]).toEqual(['index.html', PAGE])
+  })
+
+  test('opens with its title and with what it is responsible for, and shows no metadata table', () => {
+    const page = pageWith('# Weight\n\nText.')
+    expect(page).toContain('<h1>Parcels</h1><p class="owns">How Parcels travel.</p>')
+    expect(page).toContain('<p class="place">Design / Mechanics</p>')
+    expect(page).toContain('<h2 id="weight">Weight')
+    expect(page).not.toContain('Metadata')
+  })
+
+  test('is named in the navigation of every page, with its own sections where it is open', () => {
+    const site = siteWith('# Weight\n\nText.')
+    expect(site.pages.get('index.html')).toContain('<a href="specs/design/mechanics/parcels.html">Parcels</a>')
+    expect(site.pages.get(PAGE)).toContain('<li class="depth-1"><a href="#weight">Weight</a></li>')
+  })
+
+  test('leads to the pages of other documents, and to GitHub for everything that has none', () => {
+    const page = pageWith(
+      'See [all](../../README.md#all-specifications), [here](#weight), and [the code](../../../../scripts/a.ts).\n\n# Weight\n\nText.',
+    )
+    expect(page).toContain('<a href="../../../index.html#all-specifications">all</a>')
+    expect(page).toContain('<a href="#weight">here</a>')
+    expect(page).toContain('<a href="https://github.com/konrad-jamrozik/game-v5/blob/main/scripts/a.ts">the code</a>')
+  })
+
+  test('explains a term of a Glossary where a text links it', () => {
+    const page = pageWith('Two [Parcels](#glossary).\n\n# Glossary\n\nText.')
+    expect(page).toContain('<a href="#glossary" class="term" data-tip="A box that a customer sends.">Parcels</a>')
+  })
+
+  test('holds each drawing itself, under a headline, with its numbers folded away', () => {
+    const image =
+      '![Heavy.](../../../images/visuals/parcels/weight.svg "Heavy Parcels cost more. The line tells the price.")'
+    const numbers = '<!-- visual: numbers -->\n\n| Weight | Price |\n| --- | --- |\n| 1 | 20 |'
+    const page = pageWith(`Text.\n\n${image}\n\n${numbers}\n\nMore.`)
+    expect(page).toContain(
+      '<figure class="drawing" id="drawing-weight"><figcaption><b>Heavy Parcels cost more</b><span>The line tells the price.</span></figcaption>',
+    )
+    expect(page).toContain('aria-label="Heavy."')
+    expect(page).toContain('<details><summary>Show the numbers</summary>')
+    expect(page.match(/<table/g)).toHaveLength(1)
+    // The page has the style sheet of every drawing already.
+    expect(page).not.toContain('<style>')
+  })
+
+  test('shows any other image as a picture, whose file comes along', () => {
+    const site = siteWith('Text.\n\n![The Depot.](../../../images/screens/depot.png "The Depot")')
+    expect(site.pages.get(PAGE)).toContain('<figure class="picture"><a href="../../../images/screens/depot.png">')
+    expect([...site.assets]).toEqual(['docs/images/screens/depot.png'])
+  })
+
+  test('colours the cells of a marked table by their texts', () => {
+    const matrix = pageWith(
+      '<!-- visual: matrix strong="Again" quiet="Only the*" -->\n\n| Part | Work |\n| --- | --- |\n| Lid | Again |\n| Hinge | Partly |\n| Box | Only the floor |',
+    )
+    expect(matrix).toContain('<div class="scroll table matrix">')
+    const classes = [...matrix.matchAll(/<td class="([^"]*)" data-label="Work">([^<]*)</g)]
+    expect(classes.map((match) => [match[2], match[1]?.split(' ').at(-1)])).toEqual([
+      ['Again', 'strong'],
+      ['Partly', 'partly'],
+      ['Only the floor', 'quiet'],
+    ])
+    const verdicts = pageWith(
+      '<!-- visual: verdicts good="Met" bad="Missed" -->\n\n| Target | Result |\n| --- | --- |\n| Fast | Met |\n| Cheap | Missed |\n| Safe | Unknown |',
+    )
+    expect(verdicts).toMatch(/<td class="[^"]*good" data-label="Result">Met</)
+    expect(verdicts).toMatch(/<td class="[^"]*bad" data-label="Result">Missed</)
+    expect(verdicts).not.toMatch(/<td class="[^"]*(?:good|care|bad)" data-label="Result">Unknown</)
+  })
+
+  test('shows each row of a table of suggestions as a card, with the old and the new side by side', () => {
+    const page = pageWith(
+      '<!-- visual: cards old="Today" new="New" -->\n\n| Nr. | Change | Today | New | Why |\n| --- | --- | --- | --- | --- |\n| 1 | Lighter lids | 2 kg | 1 kg | Lids are heavy. |',
+    )
+    expect(page).toContain('<ol class="cards"><li><span class="count">1</span><h4>Lighter lids</h4><dl class="change">')
+    expect(page).toContain('<div><dt>Today</dt><dd>2 kg</dd></div><div class="new"><dt>New</dt><dd>1 kg</dd></div>')
+    expect(page).toContain('<div><dt>Why</dt><dd>Lids are heavy.</dd></div>')
+  })
+
+  test('cannot hold HTML that a document brings along', () => {
+    expect(() => pageWith('Text.\n\n<div>Box</div>')).toThrow('holds HTML that no page can show')
+  })
+})
+
+describe('the pages of this repository', () => {
+  test('have no link that leads nowhere, also where upper and lower case count', async () => {
+    const root = process.cwd()
+    const { pages, assets } = await siteOf(root)
+    expect(pages.size).toBeGreaterThan(100)
+    const onDisk = new Set(
+      (await readdir(resolve(root, 'docs'), { recursive: true })).map((path) => `docs/${path.replace(/\\/g, '/')}`),
+    )
+    expect([...assets].filter((path) => !onDisk.has(path))).toEqual([])
+
+    const others = new Set([STYLE_SHEET, 'look/page.js', ...[...assets].map((path) => path.slice('docs/'.length))])
+    const anchors = new Map(
+      [...pages].map(([path, html]) => [path, new Set([...html.matchAll(/ id="([^"]*)"/g)].map((match) => match[1]))]),
+    )
+    const broken = [...pages].flatMap(([path, html]) =>
+      [...html.matchAll(/ (?:href|src)="([^"]*)"/g)].flatMap((match) => {
+        const url = decodeURIComponent((match[1] ?? '').replaceAll('&#x26;', '&').replaceAll('&amp;', '&'))
+        if (/^(?:https?|data|mailto):/.test(url)) return []
+        const [target = '', anchor] = url.split('#')
+        const page = target === '' ? path : posix.join(posix.dirname(path), target)
+        const leads = anchor === undefined ? pages.has(page) || others.has(page) : anchors.get(page)?.has(anchor)
+        return leads === true ? [] : [`${path}: ${url}`]
+      }),
+    )
+    expect(broken).toEqual([])
+  }, 60_000)
+
+  test('bring their fonts along, and name each of them', () => {
+    const sheet = siteStyleSheet('body{margin:0}')
+    expect(sheet).toContain('body{margin:0}')
+    for (const font of FONT_FILES) {
+      expect(sheet).toContain(`url(fonts/${font.file})`)
+      expect(existsSync(resolve('node_modules/@fontsource', font.package, 'files', font.file))).toBe(true)
+    }
+  })
+
+  test('replace those of an earlier run, and nothing else', async () => {
+    const directory = await mkdtemp(resolve(tmpdir(), 'spec-pages-'))
+    try {
+      const earlier = resolve(directory, 'earlier')
+      await mkdir(resolve(earlier, 'look'), { recursive: true })
+      await writeFile(resolve(earlier, STYLE_SHEET), '')
+      await removePages(earlier)
+      expect(existsSync(earlier)).toBe(false)
+      const other = resolve(directory, 'other')
+      await mkdir(other)
+      await writeFile(resolve(other, 'letter.txt'), 'Dear customer')
+      await expect(removePages(other)).rejects.toThrow('holds other files')
+      expect(existsSync(resolve(other, 'letter.txt'))).toBe(true)
+      await removePages(resolve(directory, 'missing'))
+    } finally {
+      await rm(directory, { recursive: true })
+    }
+  })
+})

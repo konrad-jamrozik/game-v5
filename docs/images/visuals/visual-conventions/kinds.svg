@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="724" viewBox="0 0 1040 724" role="img" aria-label="Ten small sketches, each beside the name of a kind and the question that it answers. Flow: Who does what, in which order, and which ways lead back? Matrix: What holds in which case? Time strip: What comes when, and how long does it take? Chart: How much is it, and how does it change? Ladder: Which levels does a scale have, and what is each called? Comparison: How do two things beside each other differ? Dependencies: What depends on what? Try-out: What happens when I move something myself? Scene: Who stands where, seen from above or from the side? Picture of a screen: How does the game itself look?" data-smallest-text="14">
+<!-- Drawn by visuals/visual-conventions/kinds.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-note{font:400 18px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-title{font:600 23px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-agent{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-back{fill:none;stroke:#4AA3DF;stroke-width:2}
+.v-backHead{fill:#4AA3DF}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-box{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-designer{fill:#151512;stroke:#FF7A1A;stroke-width:4}
+.v-first{fill:none;stroke:#4AA3DF;stroke-width:2.5;stroke-linejoin:round}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-firstFill{fill:#4AA3DF}
+.v-go{fill:none;stroke:#E8E4D8;stroke-width:2}
+.v-goHead{fill:#E8E4D8}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-group{fill:#151512}
+.v-hit{fill:transparent}
+.v-ideal{fill:none;stroke:#E8E4D8;stroke-width:1.5;stroke-dasharray:5 5}
+.v-join{fill:none;stroke:#3A382F;stroke-width:4}
+.v-link{fill:none;stroke:#B8B3A6;stroke-width:1.3}
+.v-outline{fill:none;stroke:#3A382F;stroke-width:1.5}
+.v-partlyFill{fill:#332B12}
+.v-raised{fill:#22211C}
+.v-second{fill:none;stroke:#F07015;stroke-width:2.5;stroke-linejoin:round}
+.v-secondBand{fill:#F07015;opacity:.2}
+.v-secondDot{fill:#F07015;stroke:#0D0D0B;stroke-width:2}
+.v-secondFill{fill:#F07015}
+.v-strongBox{fill:#151512;stroke:#E8E4D8;stroke-width:2.5}
+.v-strongFill{fill:#6B5716}
+</style>
+<rect width="1040" height="724" fill="#0D0D0B"/>
+<rect class="v-group" x="0" y="0" width="512" height="132"/>
+<rect class="v-group" x="528" y="0" width="512" height="132"/>
+<rect class="v-strongFill" x="548" y="19" width="40" height="21"/>
+<rect class="v-partlyFill" x="591" y="19" width="40" height="21"/>
+<rect class="v-raised" x="634" y="19" width="40" height="21"/>
+<rect class="v-raised" x="677" y="19" width="40" height="21"/>
+<rect class="v-strongFill" x="548" y="43" width="40" height="21"/>
+<rect class="v-strongFill" x="591" y="43" width="40" height="21"/>
+<rect class="v-partlyFill" x="634" y="43" width="40" height="21"/>
+<rect class="v-raised" x="677" y="43" width="40" height="21"/>
+<rect class="v-raised" x="548" y="67" width="40" height="21"/>
+<rect class="v-strongFill" x="591" y="67" width="40" height="21"/>
+<rect class="v-strongFill" x="634" y="67" width="40" height="21"/>
+<rect class="v-partlyFill" x="677" y="67" width="40" height="21"/>
+<rect class="v-raised" x="548" y="91" width="40" height="21"/>
+<rect class="v-raised" x="591" y="91" width="40" height="21"/>
+<rect class="v-strongFill" x="634" y="91" width="40" height="21"/>
+<rect class="v-strongFill" x="677" y="91" width="40" height="21"/>
+<rect class="v-group" x="0" y="148" width="512" height="132"/>
+<rect class="v-group" x="528" y="148" width="512" height="132"/>
+<rect class="v-group" x="0" y="296" width="512" height="132"/>
+<rect class="v-group" x="528" y="296" width="512" height="132"/>
+<rect class="v-group" x="0" y="444" width="512" height="132"/>
+<path class="v-link" d="M105 482C105 492 41 490 41 500"/>
+<path class="v-link" d="M105 482C105 492 105 490 105 500"/>
+<path class="v-link" d="M105 482C105 492 169 490 169 500"/>
+<path class="v-link" d="M41 520C41 530 73 528 73 538"/>
+<path class="v-link" d="M105 520C105 530 73 528 73 538"/>
+<path class="v-link" d="M105 520C105 530 137 528 137 538"/>
+<path class="v-link" d="M169 520C169 530 137 528 137 538"/>
+<rect class="v-group" x="528" y="444" width="512" height="132"/>
+<rect class="v-group" x="0" y="592" width="512" height="132"/>
+<path class="v-grid" d="M20 608v102"/>
+<path class="v-grid" d="M37 608v102"/>
+<path class="v-grid" d="M54 608v102"/>
+<path class="v-grid" d="M71 608v102"/>
+<path class="v-grid" d="M88 608v102"/>
+<path class="v-grid" d="M105 608v102"/>
+<path class="v-grid" d="M122 608v102"/>
+<path class="v-grid" d="M139 608v102"/>
+<path class="v-grid" d="M156 608v102"/>
+<path class="v-grid" d="M173 608v102"/>
+<path class="v-grid" d="M190 608v102"/>
+<path class="v-grid" d="M20 608h170"/>
+<path class="v-grid" d="M20 625h170"/>
+<path class="v-grid" d="M20 642h170"/>
+<path class="v-grid" d="M20 659h170"/>
+<path class="v-grid" d="M20 676h170"/>
+<path class="v-grid" d="M20 693h170"/>
+<path class="v-grid" d="M20 710h170"/>
+<rect class="v-group" x="528" y="592" width="512" height="132"/>
+<rect class="v-outline" x="548.8" y="608.8" width="168.5" height="98.5"/>
+<path class="v-go" d="M64 46H71"/>
+<path class="v-goHead" d="M81 46L70 51V41Z"/>
+<path class="v-go" d="M127 46H134"/>
+<path class="v-goHead" d="M144 46L133 51V41Z"/>
+<path class="v-back" d="M168 62V100H42V74"/>
+<path class="v-backHead" d="M42 64L47 75H37Z"/>
+<path class="v-go" d="M20 252H178"/>
+<path class="v-goHead" d="M188 252L177 257V247Z"/>
+<path class="v-grid" d="M548 170H718"/>
+<path class="v-grid" d="M548 198H718"/>
+<path class="v-grid" d="M548 226H718"/>
+<path class="v-base" d="M548 254H718"/>
+<path class="v-join" d="M564 332H656"/>
+<path class="v-join" d="M592 362H636"/>
+<path class="v-join" d="M618 392H704"/>
+<path class="v-ideal" d="M632 488V540"/>
+<path class="v-base" d="M548 548H718"/>
+<rect class="v-designer" x="22" y="32" width="40" height="28"/>
+<rect class="v-agent" x="83.8" y="30.8" width="42.5" height="30.5"/>
+<rect class="v-agent" x="146.8" y="30.8" width="42.5" height="30.5"/>
+<rect class="v-box" x="84.8" y="462.8" width="40.5" height="18.5"/>
+<rect class="v-box" x="20.8" y="500.8" width="40.5" height="18.5"/>
+<rect class="v-box" x="84.8" y="500.8" width="40.5" height="18.5"/>
+<rect class="v-box" x="148.8" y="500.8" width="40.5" height="18.5"/>
+<rect class="v-box" x="52.8" y="538.8" width="40.5" height="18.5"/>
+<rect class="v-box" x="116.8" y="538.8" width="40.5" height="18.5"/>
+<path class="v-firstFill" d="M20 172h58v14h-58Z"/>
+<path class="v-firstFill" d="M64 196h74v14h-74Z"/>
+<path class="v-firstFill" d="M124 220h48v14h-48Z"/>
+<path class="v-first" d="M548 248C608 244 638 178 718 174"/>
+<path class="v-second" d="M548 236C608 230 648 224 718 210"/>
+<path class="v-raised" d="M48 316h136v18h-136Z"/>
+<path class="v-secondFill" d="M48 340h98v18h-98Z"/>
+<path class="v-raised" d="M48 364h66v18h-66Z"/>
+<path class="v-raised" d="M48 388h40v18h-40Z"/>
+<circle class="v-firstDot" cx="564" cy="332" r="8"/>
+<circle class="v-secondDot" cx="656" cy="332" r="8"/>
+<circle class="v-firstDot" cx="592" cy="362" r="8"/>
+<circle class="v-secondDot" cx="636" cy="362" r="8"/>
+<circle class="v-firstDot" cx="618" cy="392" r="8"/>
+<circle class="v-secondDot" cx="704" cy="392" r="8"/>
+<path class="v-first" d="M548 522C608 520 628 468 718 466"/>
+<circle class="v-firstDot" cx="632" cy="487" r="6"/>
+<circle class="v-secondDot" cx="632" cy="548" r="9"/>
+<path class="v-secondBand" d="M45.5 684.5L166 612L184 654Z"/>
+<path class="v-strongBox" d="M105 676v34"/>
+<circle class="v-firstDot" cx="45.5" cy="684.5" r="7.5"/>
+<path class="v-secondFill" d="M164.5 625l9 15h-18Z"/>
+<path class="v-raised" d="M550 610h166v14h-166Z"/>
+<path class="v-raised" d="M556 632h44v68h-44Z"/>
+<path class="v-raised" d="M610 634h98v5h-98Z"/>
+<path class="v-raised" d="M610 648h98v5h-98Z"/>
+<path class="v-raised" d="M610 662h60v5h-60Z"/>
+<path class="v-secondFill" d="M670 684h38v16h-38Z"/>
+<text class="v-title" x="218" y="50" textLength="37.1" lengthAdjust="spacingAndGlyphs">Flow</text>
+<text class="v-note" x="218" y="78" textLength="270.3" lengthAdjust="spacingAndGlyphs">Who does what, in which order, and</text>
+<text class="v-note" x="218" y="101" textLength="172.1" lengthAdjust="spacingAndGlyphs">which ways lead back?</text>
+<text class="v-title" x="746" y="60" textLength="49.8" lengthAdjust="spacingAndGlyphs">Matrix</text>
+<text class="v-note" x="746" y="88" textLength="200.5" lengthAdjust="spacingAndGlyphs">What holds in which case?</text>
+<text class="v-title" x="218" y="198" textLength="81.7" lengthAdjust="spacingAndGlyphs">Time strip</text>
+<text class="v-note" x="218" y="226" textLength="249" lengthAdjust="spacingAndGlyphs">What comes when, and how long</text>
+<text class="v-note" x="218" y="249" textLength="97.4" lengthAdjust="spacingAndGlyphs">does it take?</text>
+<text class="v-title" x="746" y="198" textLength="43.6" lengthAdjust="spacingAndGlyphs">Chart</text>
+<text class="v-note" x="746" y="226" textLength="239.1" lengthAdjust="spacingAndGlyphs">How much is it, and how does it</text>
+<text class="v-note" x="746" y="249" textLength="64.5" lengthAdjust="spacingAndGlyphs">change?</text>
+<text class="v-tick" x="26" y="330" textLength="8.4" lengthAdjust="spacingAndGlyphs">4</text>
+<text class="v-tick" x="26" y="354" textLength="8.4" lengthAdjust="spacingAndGlyphs">3</text>
+<text class="v-tick" x="26" y="378" textLength="8.4" lengthAdjust="spacingAndGlyphs">2</text>
+<text class="v-tick" x="26" y="402" textLength="8.4" lengthAdjust="spacingAndGlyphs">1</text>
+<text class="v-title" x="218" y="346" textLength="55.8" lengthAdjust="spacingAndGlyphs">Ladder</text>
+<text class="v-note" x="218" y="374" textLength="269.9" lengthAdjust="spacingAndGlyphs">Which levels does a scale have, and</text>
+<text class="v-note" x="218" y="397" textLength="152.6" lengthAdjust="spacingAndGlyphs">what is each called?</text>
+<text class="v-title" x="746" y="346" textLength="95.7" lengthAdjust="spacingAndGlyphs">Comparison</text>
+<text class="v-note" x="746" y="374" textLength="236.7" lengthAdjust="spacingAndGlyphs">How do two things beside each</text>
+<text class="v-note" x="746" y="397" textLength="96" lengthAdjust="spacingAndGlyphs">other differ?</text>
+<text class="v-title" x="218" y="504" textLength="112.5" lengthAdjust="spacingAndGlyphs">Dependencies</text>
+<text class="v-note" x="218" y="532" textLength="182.7" lengthAdjust="spacingAndGlyphs">What depends on what?</text>
+<text class="v-title" x="746" y="494" textLength="59.9" lengthAdjust="spacingAndGlyphs">Try-out</text>
+<text class="v-note" x="746" y="522" textLength="208.7" lengthAdjust="spacingAndGlyphs">What happens when I move</text>
+<text class="v-note" x="746" y="545" textLength="144.8" lengthAdjust="spacingAndGlyphs">something myself?</text>
+<text class="v-title" x="218" y="642" textLength="48.6" lengthAdjust="spacingAndGlyphs">Scene</text>
+<text class="v-note" x="218" y="670" textLength="227.2" lengthAdjust="spacingAndGlyphs">Who stands where, seen from</text>
+<text class="v-note" x="218" y="693" textLength="179.5" lengthAdjust="spacingAndGlyphs">above or from the side?</text>
+<text class="v-title" x="746" y="652" textLength="152.6" lengthAdjust="spacingAndGlyphs">Picture of a screen</text>
+<text class="v-note" x="746" y="680" textLength="237" lengthAdjust="spacingAndGlyphs">How does the game itself look?</text>
+</svg>

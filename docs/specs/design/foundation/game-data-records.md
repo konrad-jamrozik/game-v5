@@ -96,14 +96,7 @@ New [Agent](../mechanics/domain-model.md#agency-and-agents) Attribute points is 
 
 The example shows only the initial value of the [Attribute points](../mechanics/attributes.md#glossary); Agent hiring also sets the Agent's other initial values. When the hiring action completes, the new [World state](engine-contract.md#player-actions-and-turns) contains an Agent Campaign instance with a fresh [Instance ID](campaign-instances.md#glossary) and 100 Attribute points in each Attribute in [State](core-concepts.md#campaign-instances), the value of the new-Agent-Attribute-points GDR.
 
-```mermaid
-flowchart LR
-    Type["Type: AttributePoints"] -.->|describes| GDR["GDR: New Agent Attribute points · value 100"]
-    Creation["Agent hiring<br/>each Attribute starts at the new-Agent-Attribute-points value"] -->|specifies| Agent["Agent Campaign instance<br/>fresh Instance ID"]
-    GDR -->|100 initial Attribute points in each Attribute| Agent
-    Agent -->|State contains| Points["Authoritative value:<br/>100 Attribute points in each Attribute"]
-    Agent -->|included in| State["New World state"]
-```
+![From left to right the Game build, the engine, and the Campaign state. In the Game build stands New Agent Attribute points, a GDR of Type AttributePoints with value 100, for good. The Engine carries out Agent hiring, which creates an Agent with a fresh Instance ID and takes the 100. In the Campaign state stands the hired Agent with 100 Attribute points in each Attribute. Training, later, adds 10 in each Attribute, and the same Agent has 110 Attribute points.](../../../images/visuals/game-data-records/instance-initialization.svg 'The GDR gives a new Agent their first value and is not asked again. What changes later is the Campaign state, and never the GDR.')
 
 If training later raises the Attribute points of the Agent in each Attribute to 110, the engine reads 110 from the Agent Campaign instance’s State. The new-Agent-Attribute-points GDR still contains the initial value of 100.
 
@@ -139,15 +132,7 @@ investigation_difficulty_multiplier: 2
 
 Campaign creation copies the selected preset's values into the initial Campaign configuration, replacing each overridden value with the player's override. The initial Campaign configuration therefore holds starting money 80 and investigation difficulty multiplier 2, and the newly created [Agency](../mechanics/domain-model.md#agency-and-agents) has money 80 in State. The Hard GDR still has starting money 60: the override changed nothing in the GDR. Campaign state holds the resulting values and no reference to Hard.
 
-```mermaid
-flowchart LR
-    Standard["GDR: Standard · default preset<br/>starting money 100<br/>multiplier 1"]
-    Hard["GDR: Hard<br/>starting money 60<br/>multiplier 2"]
-    Hard -->|selected preset| Creation["Campaign creation"]
-    Override["Player override:<br/>starting money 80"] -->|replaces one value| Creation
-    Creation -->|copies the resulting values| Config["Campaign configuration<br/>starting money 80 · fixed after creation<br/>multiplier 2 · adjustable during play"]
-    Config -->|starting money 80| Agency["Agency Campaign instance<br/>State: money 80"]
-```
+![From left to right the Game build, the engine, and the Campaign state. The Game build holds two presets: Standard, the default preset, with starting money 100, multiplier 1; and Hard, the preset that the player picks, with starting money 60, multiplier 2. The Engine carries out Campaign creation: it gets 60, 2 and takes the values of Hard, but starting money 80, which the player has set. The Campaign state then holds the Campaign configuration with 80, 2: starting money 80, fixed, and multiplier 2, can still change. The Agency has money 80.](../../../images/visuals/game-data-records/configuration-preset.svg 'Campaign creation copies the values of one preset, with what the player has set in place of some. From then on only the copy counts.')
 
 The preset supplies both classes of Campaign configuration value. If the player later changes the investigation difficulty multiplier to 1 during play, the engine reads 1 from Campaign configuration, and the Hard GDR still has multiplier 2. Starting money is fixed after creation: it stays 80 in Campaign configuration even after an expense reduces Agency money to 70, because Agency money is a separate [Authoritative value](core-concepts.md#value-classification) in the Agency Campaign instance's State.
 
@@ -178,17 +163,7 @@ value: 2 # money per Attribute point per Turn
 
 During "Advance turn" computation, the engine reads the rate of 2 from the Standard contracting GDR, which conforms to Type ContractingRate, and the 100 Attribute points that the Agent has in each Attribute, an Authoritative value in Campaign state. The engine applies the contracting income formula to these inputs, producing contracting income of 200, a Derived value. Applying the contracting payment, the engine adds 200 to the campaign's current money; the updated money becomes part of the new World state, which is the result of Turn advancement completion.
 
-```mermaid
-flowchart LR
-    Type["Type: ContractingRate"] -.->|describes| GDR["GDR: Standard contracting · rate 2"]
-    GDR -->|rate 2| Engine["Engine applies contracting income formula"]
-    State["Campaign state"] -->|Authoritative value: Agent Attribute points 100| Engine
-    Formula["Formula: rate × Agent Attribute points"] -->|specifies calculation| Engine
-    Engine -->|calculates| Total["Derived value: contracting income 200"]
-    Total -->|amount to add| Update["Engine updates campaign money"]
-    State -->|current money| Update
-    Update -->|included when Turn advancement completes| Committed["New World state"]
-```
+![From left to right the Game build, the engine, and the Campaign state. In the Game build stands Standard contracting, a GDR of Type ContractingRate with value 2. In the Campaign state stands an Agent with 100 Attribute points in each Attribute. The Engine reads both and computes the Contracting income: 2 × 100 = 200, a Derived value, kept nowhere. It passes the 200 on to the Agency, and its money grows by 200.](../../../images/visuals/game-data-records/calculation-parameter.svg 'The engine reads the rate from the GDR each time it computes. The result is computed anew each time, and only what it does to the money stays.')
 
 # GDR purpose: archetype
 
@@ -220,13 +195,7 @@ is_officer: false
 
 Each newly created [Enemy](../mechanics/domain-model.md#combatants) Campaign instance whose Archetype is Thug has 10 [Health](../mechanics/attributes.md#glossary) left in State and its own fresh Instance ID; here the two Instance IDs are enemy-1 and enemy-2. Each belongs to a [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). Both Enemy Campaign instances refer to the same GDR; damaging enemy-1 changes the Health that enemy-1 has left without changing enemy-2 or Thug.
 
-```mermaid
-flowchart LR
-    Creation["Enemy creation"] -->|specifies| Enemy1
-    Creation -->|specifies| Enemy2
-    Thug["GDR: Thug · Health 10"] -->|Archetype and initial Health left| Enemy1["Enemy Campaign instance enemy-1<br/>Archetype: Thug<br/>Instance ID: enemy-1<br/>Constants: empty<br/>State: Health left 10"]
-    Thug -->|Archetype and initial Health left| Enemy2["Enemy Campaign instance enemy-2<br/>Archetype: Thug<br/>Instance ID: enemy-2<br/>Constants: empty<br/>State: Health left 10"]
-```
+![From left to right the Game build, the engine, and the Campaign state. In the Game build stands Thug, a GDR of Type EnemyArchetype with Health 10. The Engine carries out Enemy creation, twice, each time with a fresh Instance ID. In the Campaign state stand enemy-1 and enemy-2, each with Archetype Thug and Health left 10.](../../../images/visuals/game-data-records/archetype.svg 'One Archetype serves any number of Enemies. Each of them has their own Health left, so harming one changes neither the other nor the GDR.')
 
 # GDR purpose: referenced GDR
 
@@ -256,28 +225,7 @@ Suppose Lead lead_1 is referenced by Investigation investigation-1, created with
 
 For this example, investigation-1 reaches progress 2 and is abandoned. A new Investigation investigation-2 at lead_1 starts at progress 0 with its own Instance ID. Use archetype investigation_archetype_2 for investigation-2 to show that the Investigation's Lead reference and Archetype are independent relationships. These are symbolic GDRs without selected production properties or mechanics. The example assumes both combinations are permitted; it does not define action preconditions or invariants governing them.
 
-```mermaid
-flowchart LR
-    lead_1["Lead GDR: lead_1"]
-    investigation_archetype_1["InvestigationArchetype investigation_archetype_1"]
-    investigation_archetype_2["InvestigationArchetype investigation_archetype_2"]
-    subgraph investigation_1["Investigation investigation-1"]
-        investigation_1_archetype["Archetype: investigation_archetype_1"]
-        investigation_1_identity["Instance ID: investigation-1"]
-        investigation_1_constants["Constants: Lead lead_1"]
-        investigation_1_state["State: abandoned, progress 2"]
-    end
-    subgraph investigation_2["Investigation investigation-2"]
-        investigation_2_archetype["Archetype: investigation_archetype_2"]
-        investigation_2_identity["Instance ID: investigation-2"]
-        investigation_2_constants["Constants: Lead lead_1"]
-        investigation_2_state["State: active, progress 0"]
-    end
-    investigation_1_archetype -->|resolves to| investigation_archetype_1
-    investigation_2_archetype -->|resolves to| investigation_archetype_2
-    investigation_1_constants -->|immutable reference| lead_1
-    investigation_2_constants -->|immutable reference| lead_1
-```
+![On the left the Game build with investigation_archetype_1, an InvestigationArchetype, lead_1, a Lead, and investigation_archetype_2, an InvestigationArchetype too. On the right the Campaign state with investigation-1, which is abandoned, progress 2, and investigation-2, which is active, progress 0. From each Investigation one line leads to its Archetype, a different one for each, and one to the Lead it investigates, which is lead_1 for both.](../../../images/visuals/game-data-records/referenced-gdr.svg 'Two Investigations refer to one Lead and have two Archetypes. The two references of an Investigation have nothing to do with each other.')
 
 Both Investigations can share lead_1 without sharing progress. Retargeting investigation-1 to another Lead or replacing investigation_archetype_1 after creation would violate its fixed facts. Using lead_1 as its archetype would fail the expected InvestigationArchetype reference, regardless of whether some properties match.
 
@@ -315,20 +263,7 @@ How to determine the Derived value of the completion count for the Lead GDR lead
 
 The Lead reference and lifecycle property values read in steps 2 and 3 are Authoritative values.
 
-```mermaid
-flowchart LR
-    Lead["Lead GDR: lead_1<br/>Shared immutable data"]
-    subgraph CampaignState["Campaign state: Authoritative property values"]
-        Investigation1["Investigation Campaign instance investigation-1<br/>Constants property: Lead reference property = lead_1<br/>State property: lifecycle property = Abandoned"]
-        Investigation2["Investigation Campaign instance investigation-2<br/>Constants property: Lead reference property = lead_1<br/>State property: lifecycle property = Completed"]
-    end
-    Lead -->|GDR identity to match| SelectLead["Engine filters by Lead reference<br/>Both Investigations match lead_1"]
-    Investigation1 -->|Lead reference and lifecycle values| SelectLead
-    Investigation2 -->|Lead reference and lifecycle values| SelectLead
-    SelectLead --> SelectCompleted["Engine filters by Completed lifecycle<br/>Only investigation-2 matches"]
-    SelectCompleted --> Count["Engine counts matching Investigation Campaign instances"]
-    Count --> Result["Derived value:<br/>Completion count for lead_1 = 1"]
-```
+![From left to right the Game build, the engine, and the Campaign state. In the Game build stands lead_1, a Lead, which holds no count of its completions. In the Campaign state stand investigation-1, of the Lead lead_1 and Abandoned, and investigation-2, of the Lead lead_1 and Completed. The Engine takes the Lead by its identity and finds the Completions of lead_1: both Investigations are of it, one of them is Completed, so the count is 1.](../../../images/visuals/game-data-records/key-for-campaign-facts.svg 'The count is found by matching the identity of the GDR against what the Campaign state holds. Neither of the two keeps it.')
 
 # GDR purpose: display content
 
@@ -364,13 +299,4 @@ Display content follows these requirements:
 - **No inference:** Relationships and gameplay facts are [never inferred](campaign-instances.md#references) from Display content. E.g., the Thug article identifies its subject through its reference to the Thug GDR, not through its identifier or its text.
 - **Media:** A reference to an image or other media is a value in the GDR; the referenced media is part of the Game build.
 
-```mermaid
-flowchart LR
-    Thug["GDR: Thug<br/>Health 10<br/>display name and description"]
-    Article["GDR: Thug article<br/>body text"]
-    Article -->|subject reference| Thug
-    Thug -->|Health 10| Rules["Game rules: Enemy creation and the fight of a Mission"]
-    Thug -->|display name and description| PlayerAPI["Player API:<br/>Player-visible information"]
-    Article -->|article when Player-visible| PlayerAPI
-    PlayerAPI --> UserInterface["A user interface renders it for the player"]
-```
+![From left to right the Game build, the engine, and the User interface. In the Game build stand Thug, with Health 10 and a display name and description, and the Thug article with its body text, which names Thug as its subject. In the Engine, the Game rules read nothing but Health 10. The Player API takes the texts of Thug and the text of the article and hands on what is Player-visible. What the player sees is the display name, the description, and the article.](../../../images/visuals/game-data-records/display-content.svg 'The Game rules never read a text that is only there to be seen. One GDR can still serve both, as Thug does here.')

@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="708" viewBox="0 0 1060 708" role="img" aria-label="The Combat rating of a Standard Agent with each Item, today and by the Tactical combats. By the Tactical combats, the basic pistol, the combat pistol, and each further Frag grenade are worth less than today, the rifle as much, and everything else more." data-smallest-text="14">
+<!-- Drawn by visuals/balance-pass-2026-12-29/worth-of-each-item.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-hit{fill:transparent}
+.v-join{fill:none;stroke:#3A382F;stroke-width:4}
+.v-secondDot{fill:#F07015;stroke:#0D0D0B;stroke-width:2}
+.v-end{text-anchor:end}
+.v-halo{paint-order:stroke;stroke:#0D0D0B;stroke-width:7px;stroke-linejoin:round}
+.v-middle{text-anchor:middle}
+.v-ink-ink{fill:#E8E4D8}
+.v-ink-soft{fill:#B8B3A6}
+</style>
+<rect width="1060" height="708" fill="#0D0D0B"/>
+<path class="v-grid" d="M330 52V664"/>
+<path class="v-grid" d="M425.7 52V664"/>
+<path class="v-grid" d="M521.4 52V664"/>
+<path class="v-grid" d="M617.1 52V664"/>
+<path class="v-grid" d="M712.9 52V664"/>
+<path class="v-grid" d="M808.6 52V664"/>
+<path class="v-grid" d="M904.3 52V664"/>
+<path class="v-grid" d="M1000 52V664"/>
+<path class="v-join" d="M358.7 101H397"/>
+<path class="v-join" d="M377.9 131H435.3"/>
+<path class="v-join" d="M425.7 161H425.7"/>
+<path class="v-join" d="M444.9 191H513.8"/>
+<path class="v-join" d="M444.9 221H506.1"/>
+<path class="v-join" d="M511.9 251H718.6"/>
+<path class="v-join" d="M492.7 281H621"/>
+<path class="v-join" d="M473.6 311H755"/>
+<path class="v-join" d="M435.3 375H452.5"/>
+<path class="v-join" d="M460.2 405H540.6"/>
+<path class="v-join" d="M467.8 435H573.1"/>
+<path class="v-join" d="M490.8 465H670.7"/>
+<path class="v-join" d="M504.2 495H741.6"/>
+<path class="v-join" d="M517.6 525H814.3"/>
+<path class="v-join" d="M542.5 555H967.5"/>
+<path class="v-join" d="M483.1 619H517.6"/>
+<path class="v-join" d="M452.5 649H483.1"/>
+<path class="v-secondDot" d="M330 19a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-firstDot" d="M423.5 19a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<g class="v-tip"><title>Basic pistol for 6 money
+Today: 85
+By the Tactical combats: 65 (57 to 74)</title><circle class="v-secondDot" cx="397" cy="101" r="7"/><circle class="v-hit" cx="397" cy="101" r="13"/></g>
+<g class="v-tip"><title>Basic pistol for 6 money
+Today: 85
+By the Tactical combats: 65 (57 to 74)</title><circle class="v-firstDot" cx="358.7" cy="101" r="7"/><circle class="v-hit" cx="358.7" cy="101" r="13"/></g>
+<g class="v-tip"><title>Combat pistol for 10 money
+Today: 105
+By the Tactical combats: 75 (69 to 82)</title><circle class="v-secondDot" cx="435.3" cy="131" r="7"/><circle class="v-hit" cx="435.3" cy="131" r="13"/></g>
+<g class="v-tip"><title>Combat pistol for 10 money
+Today: 105
+By the Tactical combats: 75 (69 to 82)</title><circle class="v-firstDot" cx="377.9" cy="131" r="7"/><circle class="v-hit" cx="377.9" cy="131" r="13"/></g>
+<g class="v-tip"><title>Rifle for 30 money
+Today: 100
+By the Tactical combats: 100</title><circle class="v-firstDot" cx="425.7" cy="161" r="7"/><circle class="v-hit" cx="425.7" cy="161" r="13"/></g>
+<g class="v-tip"><title>Augmented rifle for 80 money
+Today: 110
+By the Tactical combats: 146 (134 to 159)</title><circle class="v-secondDot" cx="444.9" cy="191" r="7"/><circle class="v-hit" cx="444.9" cy="191" r="13"/></g>
+<g class="v-tip"><title>Augmented rifle for 80 money
+Today: 110
+By the Tactical combats: 146 (134 to 159)</title><circle class="v-firstDot" cx="513.8" cy="191" r="7"/><circle class="v-hit" cx="513.8" cy="191" r="13"/></g>
+<g class="v-tip"><title>Machine gun for 140 money
+Today: 110
+By the Tactical combats: 142 (127 to 158)</title><circle class="v-secondDot" cx="444.9" cy="221" r="7"/><circle class="v-hit" cx="444.9" cy="221" r="13"/></g>
+<g class="v-tip"><title>Machine gun for 140 money
+Today: 110
+By the Tactical combats: 142 (127 to 158)</title><circle class="v-firstDot" cx="506.1" cy="221" r="7"/><circle class="v-hit" cx="506.1" cy="221" r="13"/></g>
+<g class="v-tip"><title>Laser pistol for 300 money
+Today: 145
+By the Tactical combats: 253 (230 to 278)</title><circle class="v-secondDot" cx="511.9" cy="251" r="7"/><circle class="v-hit" cx="511.9" cy="251" r="13"/></g>
+<g class="v-tip"><title>Laser pistol for 300 money
+Today: 145
+By the Tactical combats: 253 (230 to 278)</title><circle class="v-firstDot" cx="718.6" cy="251" r="7"/><circle class="v-hit" cx="718.6" cy="251" r="13"/></g>
+<g class="v-tip"><title>Laser rifle for 800 money
+Today: 135
+By the Tactical combats: 202 (182 to 223)</title><circle class="v-secondDot" cx="492.7" cy="281" r="7"/><circle class="v-hit" cx="492.7" cy="281" r="13"/></g>
+<g class="v-tip"><title>Laser rifle for 800 money
+Today: 135
+By the Tactical combats: 202 (182 to 223)</title><circle class="v-firstDot" cx="621" cy="281" r="7"/><circle class="v-hit" cx="621" cy="281" r="13"/></g>
+<g class="v-tip"><title>Augmented laser rifle for 1,000 money
+Today: 125
+By the Tactical combats: 272 (243 to 305)</title><circle class="v-secondDot" cx="473.6" cy="311" r="7"/><circle class="v-hit" cx="473.6" cy="311" r="13"/></g>
+<g class="v-tip"><title>Augmented laser rifle for 1,000 money
+Today: 125
+By the Tactical combats: 272 (243 to 305)</title><circle class="v-firstDot" cx="755" cy="311" r="7"/><circle class="v-hit" cx="755" cy="311" r="13"/></g>
+<g class="v-tip"><title>Padded jacket for 50 money
+Today: 105
+By the Tactical combats: 114</title><circle class="v-secondDot" cx="435.3" cy="375" r="7"/><circle class="v-hit" cx="435.3" cy="375" r="13"/></g>
+<g class="v-tip"><title>Padded jacket for 50 money
+Today: 105
+By the Tactical combats: 114</title><circle class="v-firstDot" cx="452.5" cy="375" r="7"/><circle class="v-hit" cx="452.5" cy="375" r="13"/></g>
+<g class="v-tip"><title>Ballistic vest for 200 money
+Today: 118
+By the Tactical combats: 160</title><circle class="v-secondDot" cx="460.2" cy="405" r="7"/><circle class="v-hit" cx="460.2" cy="405" r="13"/></g>
+<g class="v-tip"><title>Ballistic vest for 200 money
+Today: 118
+By the Tactical combats: 160</title><circle class="v-firstDot" cx="540.6" cy="405" r="7"/><circle class="v-hit" cx="540.6" cy="405" r="13"/></g>
+<g class="v-tip"><title>Reinforced ballistic vest for 270 money
+Today: 122
+By the Tactical combats: 177</title><circle class="v-secondDot" cx="467.8" cy="435" r="7"/><circle class="v-hit" cx="467.8" cy="435" r="13"/></g>
+<g class="v-tip"><title>Reinforced ballistic vest for 270 money
+Today: 122
+By the Tactical combats: 177</title><circle class="v-firstDot" cx="573.1" cy="435" r="7"/><circle class="v-hit" cx="573.1" cy="435" r="13"/></g>
+<g class="v-tip"><title>Tactical armor for 500 money
+Today: 134
+By the Tactical combats: 228</title><circle class="v-secondDot" cx="490.8" cy="465" r="7"/><circle class="v-hit" cx="490.8" cy="465" r="13"/></g>
+<g class="v-tip"><title>Tactical armor for 500 money
+Today: 134
+By the Tactical combats: 228</title><circle class="v-firstDot" cx="670.7" cy="465" r="7"/><circle class="v-hit" cx="670.7" cy="465" r="13"/></g>
+<g class="v-tip"><title>Battle suit for 1,200 money
+Today: 141
+By the Tactical combats: 265</title><circle class="v-secondDot" cx="504.2" cy="495" r="7"/><circle class="v-hit" cx="504.2" cy="495" r="13"/></g>
+<g class="v-tip"><title>Battle suit for 1,200 money
+Today: 141
+By the Tactical combats: 265</title><circle class="v-firstDot" cx="741.6" cy="495" r="7"/><circle class="v-hit" cx="741.6" cy="495" r="13"/></g>
+<g class="v-tip"><title>Reinforced battle suit for 2,100 money
+Today: 148
+By the Tactical combats: 303</title><circle class="v-secondDot" cx="517.6" cy="525" r="7"/><circle class="v-hit" cx="517.6" cy="525" r="13"/></g>
+<g class="v-tip"><title>Reinforced battle suit for 2,100 money
+Today: 148
+By the Tactical combats: 303</title><circle class="v-firstDot" cx="814.3" cy="525" r="7"/><circle class="v-hit" cx="814.3" cy="525" r="13"/></g>
+<g class="v-tip"><title>Augmented battle suit for 4,000 money
+Today: 161
+By the Tactical combats: 383</title><circle class="v-secondDot" cx="542.5" cy="555" r="7"/><circle class="v-hit" cx="542.5" cy="555" r="13"/></g>
+<g class="v-tip"><title>Augmented battle suit for 4,000 money
+Today: 161
+By the Tactical combats: 383</title><circle class="v-firstDot" cx="967.5" cy="555" r="7"/><circle class="v-hit" cx="967.5" cy="555" r="13"/></g>
+<g class="v-tip"><title>First Frag grenade for 10 money
+Today: 130
+By the Tactical combats: 148</title><circle class="v-secondDot" cx="483.1" cy="619" r="7"/><circle class="v-hit" cx="483.1" cy="619" r="13"/></g>
+<g class="v-tip"><title>First Frag grenade for 10 money
+Today: 130
+By the Tactical combats: 148</title><circle class="v-firstDot" cx="517.6" cy="619" r="7"/><circle class="v-hit" cx="517.6" cy="619" r="13"/></g>
+<g class="v-tip"><title>Each further one for 10 money
+Today: 130
+By the Tactical combats: 114</title><circle class="v-secondDot" cx="483.1" cy="649" r="7"/><circle class="v-hit" cx="483.1" cy="649" r="13"/></g>
+<g class="v-tip"><title>Each further one for 10 money
+Today: 130
+By the Tactical combats: 114</title><circle class="v-firstDot" cx="452.5" cy="649" r="7"/><circle class="v-hit" cx="452.5" cy="649" r="13"/></g>
+<text class="v-smallNote v-end" x="290" y="24" textLength="35.7" lengthAdjust="spacingAndGlyphs">Price</text>
+<text class="v-smallNote" x="352" y="24" textLength="41.5" lengthAdjust="spacingAndGlyphs">Today</text>
+<text class="v-smallNote" x="445.5" y="24" textLength="163.9" lengthAdjust="spacingAndGlyphs">By the Tactical combats</text>
+<text class="v-tick v-middle" x="330" y="686" textLength="16.8" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-tick v-middle" x="425.7" y="686" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-tick v-middle" x="521.4" y="686" textLength="25.2" lengthAdjust="spacingAndGlyphs">150</text>
+<text class="v-tick v-middle" x="617.1" y="686" textLength="25.2" lengthAdjust="spacingAndGlyphs">200</text>
+<text class="v-tick v-middle" x="712.9" y="686" textLength="25.2" lengthAdjust="spacingAndGlyphs">250</text>
+<text class="v-tick v-middle" x="808.6" y="686" textLength="25.2" lengthAdjust="spacingAndGlyphs">300</text>
+<text class="v-tick v-middle" x="904.3" y="686" textLength="25.2" lengthAdjust="spacingAndGlyphs">350</text>
+<text class="v-tick v-middle" x="1000" y="686" textLength="25.2" lengthAdjust="spacingAndGlyphs">400</text>
+<text class="v-name v-end v-ink-soft" x="224" y="76" textLength="55.9" lengthAdjust="spacingAndGlyphs">Weapon</text>
+<text class="v-smallBody v-end" x="224" y="107" textLength="79.1" lengthAdjust="spacingAndGlyphs">Basic pistol</text>
+<text class="v-tick v-end" x="290" y="106" textLength="8.4" lengthAdjust="spacingAndGlyphs">6</text>
+<text class="v-tick v-halo v-ink-ink" x="411" y="106" textLength="16.8" lengthAdjust="spacingAndGlyphs">85</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="344.7" y="106" textLength="16.8" lengthAdjust="spacingAndGlyphs">65</text>
+<text class="v-smallBody v-end" x="224" y="137" textLength="95" lengthAdjust="spacingAndGlyphs">Combat pistol</text>
+<text class="v-tick v-end" x="290" y="136" textLength="16.8" lengthAdjust="spacingAndGlyphs">10</text>
+<text class="v-tick v-halo v-ink-ink" x="449.3" y="136" textLength="25.2" lengthAdjust="spacingAndGlyphs">105</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="363.9" y="136" textLength="16.8" lengthAdjust="spacingAndGlyphs">75</text>
+<text class="v-smallBody v-end" x="224" y="167" textLength="31.3" lengthAdjust="spacingAndGlyphs">Rifle</text>
+<text class="v-tick v-end" x="290" y="166" textLength="16.8" lengthAdjust="spacingAndGlyphs">30</text>
+<text class="v-tick v-halo v-ink-ink" x="439.7" y="166" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-smallBody v-end" x="224" y="197" textLength="109.7" lengthAdjust="spacingAndGlyphs">Augmented rifle</text>
+<text class="v-tick v-end" x="290" y="196" textLength="16.8" lengthAdjust="spacingAndGlyphs">80</text>
+<text class="v-tick v-halo v-ink-ink" x="527.8" y="196" textLength="25.2" lengthAdjust="spacingAndGlyphs">146</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="430.9" y="196" textLength="25.2" lengthAdjust="spacingAndGlyphs">110</text>
+<text class="v-smallBody v-end" x="224" y="227" textLength="85.5" lengthAdjust="spacingAndGlyphs">Machine gun</text>
+<text class="v-tick v-end" x="290" y="226" textLength="25.2" lengthAdjust="spacingAndGlyphs">140</text>
+<text class="v-tick v-halo v-ink-ink" x="520.1" y="226" textLength="25.2" lengthAdjust="spacingAndGlyphs">142</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="430.9" y="226" textLength="25.2" lengthAdjust="spacingAndGlyphs">110</text>
+<text class="v-smallBody v-end" x="224" y="257" textLength="80.1" lengthAdjust="spacingAndGlyphs">Laser pistol</text>
+<text class="v-tick v-end" x="290" y="256" textLength="25.2" lengthAdjust="spacingAndGlyphs">300</text>
+<text class="v-tick v-halo v-ink-ink" x="732.6" y="256" textLength="25.2" lengthAdjust="spacingAndGlyphs">253</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="497.9" y="256" textLength="25.2" lengthAdjust="spacingAndGlyphs">145</text>
+<text class="v-smallBody v-end" x="224" y="287" textLength="69.3" lengthAdjust="spacingAndGlyphs">Laser rifle</text>
+<text class="v-tick v-end" x="290" y="286" textLength="25.2" lengthAdjust="spacingAndGlyphs">800</text>
+<text class="v-tick v-halo v-ink-ink" x="635" y="286" textLength="25.2" lengthAdjust="spacingAndGlyphs">202</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="478.7" y="286" textLength="25.2" lengthAdjust="spacingAndGlyphs">135</text>
+<text class="v-smallBody v-end" x="224" y="317" textLength="146.2" lengthAdjust="spacingAndGlyphs">Augmented laser rifle</text>
+<text class="v-tick v-end" x="290" y="316" textLength="42" lengthAdjust="spacingAndGlyphs">1,000</text>
+<text class="v-tick v-halo v-ink-ink" x="769" y="316" textLength="25.2" lengthAdjust="spacingAndGlyphs">272</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="459.6" y="316" textLength="25.2" lengthAdjust="spacingAndGlyphs">125</text>
+<text class="v-name v-end v-ink-soft" x="224" y="350" textLength="42.9" lengthAdjust="spacingAndGlyphs">Armor</text>
+<text class="v-smallBody v-end" x="224" y="381" textLength="96.9" lengthAdjust="spacingAndGlyphs">Padded jacket</text>
+<text class="v-tick v-end" x="290" y="380" textLength="16.8" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-tick v-halo v-ink-ink" x="466.5" y="380" textLength="25.2" lengthAdjust="spacingAndGlyphs">114</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="421.3" y="380" textLength="25.2" lengthAdjust="spacingAndGlyphs">105</text>
+<text class="v-smallBody v-end" x="224" y="411" textLength="87.1" lengthAdjust="spacingAndGlyphs">Ballistic vest</text>
+<text class="v-tick v-end" x="290" y="410" textLength="25.2" lengthAdjust="spacingAndGlyphs">200</text>
+<text class="v-tick v-halo v-ink-ink" x="554.6" y="410" textLength="25.2" lengthAdjust="spacingAndGlyphs">160</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="446.2" y="410" textLength="25.2" lengthAdjust="spacingAndGlyphs">118</text>
+<text class="v-smallBody v-end" x="224" y="441" textLength="164.7" lengthAdjust="spacingAndGlyphs">Reinforced ballistic vest</text>
+<text class="v-tick v-end" x="290" y="440" textLength="25.2" lengthAdjust="spacingAndGlyphs">270</text>
+<text class="v-tick v-halo v-ink-ink" x="587.1" y="440" textLength="25.2" lengthAdjust="spacingAndGlyphs">177</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="453.8" y="440" textLength="25.2" lengthAdjust="spacingAndGlyphs">122</text>
+<text class="v-smallBody v-end" x="224" y="471" textLength="99.1" lengthAdjust="spacingAndGlyphs">Tactical armor</text>
+<text class="v-tick v-end" x="290" y="470" textLength="25.2" lengthAdjust="spacingAndGlyphs">500</text>
+<text class="v-tick v-halo v-ink-ink" x="684.7" y="470" textLength="25.2" lengthAdjust="spacingAndGlyphs">228</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="476.8" y="470" textLength="25.2" lengthAdjust="spacingAndGlyphs">134</text>
+<text class="v-smallBody v-end" x="224" y="501" textLength="70.4" lengthAdjust="spacingAndGlyphs">Battle suit</text>
+<text class="v-tick v-end" x="290" y="500" textLength="42" lengthAdjust="spacingAndGlyphs">1,200</text>
+<text class="v-tick v-halo v-ink-ink" x="755.6" y="500" textLength="25.2" lengthAdjust="spacingAndGlyphs">265</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="490.2" y="500" textLength="25.2" lengthAdjust="spacingAndGlyphs">141</text>
+<text class="v-smallBody v-end" x="224" y="531" textLength="147.9" lengthAdjust="spacingAndGlyphs">Reinforced battle suit</text>
+<text class="v-tick v-end" x="290" y="530" textLength="42" lengthAdjust="spacingAndGlyphs">2,100</text>
+<text class="v-tick v-halo v-ink-ink" x="828.3" y="530" textLength="25.2" lengthAdjust="spacingAndGlyphs">303</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="503.6" y="530" textLength="25.2" lengthAdjust="spacingAndGlyphs">148</text>
+<text class="v-smallBody v-end" x="224" y="561" textLength="151.4" lengthAdjust="spacingAndGlyphs">Augmented battle suit</text>
+<text class="v-tick v-end" x="290" y="560" textLength="42" lengthAdjust="spacingAndGlyphs">4,000</text>
+<text class="v-tick v-halo v-ink-ink" x="981.5" y="560" textLength="25.2" lengthAdjust="spacingAndGlyphs">383</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="528.5" y="560" textLength="25.2" lengthAdjust="spacingAndGlyphs">161</text>
+<text class="v-name v-end v-ink-soft" x="224" y="594" textLength="66.5" lengthAdjust="spacingAndGlyphs">Explosive</text>
+<text class="v-smallBody v-end" x="224" y="625" textLength="125.6" lengthAdjust="spacingAndGlyphs">First Frag grenade</text>
+<text class="v-tick v-end" x="290" y="624" textLength="16.8" lengthAdjust="spacingAndGlyphs">10</text>
+<text class="v-tick v-halo v-ink-ink" x="531.6" y="624" textLength="25.2" lengthAdjust="spacingAndGlyphs">148</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="469.1" y="624" textLength="25.2" lengthAdjust="spacingAndGlyphs">130</text>
+<text class="v-smallBody v-end" x="224" y="655" textLength="114.2" lengthAdjust="spacingAndGlyphs">Each further one</text>
+<text class="v-tick v-end" x="290" y="654" textLength="16.8" lengthAdjust="spacingAndGlyphs">10</text>
+<text class="v-tick v-halo v-ink-ink" x="497.1" y="654" textLength="25.2" lengthAdjust="spacingAndGlyphs">130</text>
+<text class="v-tick v-end v-halo v-ink-ink" x="438.5" y="654" textLength="25.2" lengthAdjust="spacingAndGlyphs">114</text>
+</svg>

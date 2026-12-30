@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="420" viewBox="0 0 1080 420" role="img" aria-label="Turns 7 to 9 on the same line of time after the next Advance turn. The History, reduced, now holds the History entry of Turn 7 and the History entry of Turn 8, which was open before. Turn 9 has its own Open History entry, no Player action yet in it. The Turn report, in full, tells what this Advance turn did, namely the one that ended Turn 8; the one before it is gone. The Current world state, in full, is the Turn-start state of Turn 9." data-smallest-text="16">
+<!-- Drawn by visuals/world-history/after-advance-turn.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-smallStrong{font:600 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-apart{fill:#151512;stroke:#9C978A;stroke-width:1.5;stroke-dasharray:6 5}
+.v-box{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-go{fill:none;stroke:#E8E4D8;stroke-width:2}
+.v-goHead{fill:#E8E4D8}
+.v-goMark{fill:#0D0D0B;stroke:#E8E4D8;stroke-width:2}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-info{fill:none;stroke:#9C978A;stroke-width:2;stroke-dasharray:6 5}
+.v-nowMark{fill:none;stroke:#FF7A1A;stroke-width:3}
+.v-partlyFill{fill:#332B12}
+.v-partlyOpen{fill:#332B12;stroke:#EBD88F;stroke-width:1.5;stroke-dasharray:6 5}
+.v-strongFill{fill:#6B5716}
+.v-middle{text-anchor:middle}
+.v-ink-partlyText{fill:#EBD88F}
+.v-ink-soft{fill:#B8B3A6}
+</style>
+<rect width="1080" height="420" fill="#0D0D0B"/>
+<path class="v-go" d="M236 78H406"/>
+<path class="v-go" d="M490.7 78H682"/>
+<path class="v-go" d="M766.7 78H788"/>
+<path class="v-info" d="M788 78H1060"/>
+<path class="v-grid" d="M20 128H1060"/>
+<path class="v-grid" d="M20 214H1060"/>
+<path class="v-grid" d="M20 292H1060"/>
+<path class="v-go" d="M490 250H670"/>
+<path class="v-goHead" d="M680 250L669 255V245Z"/>
+<path class="v-go" d="M662 328H754"/>
+<path class="v-goHead" d="M764 328L753 333V323Z"/>
+<rect class="v-box" x="406.8" y="49.8" width="83.2" height="56.5"/>
+<rect class="v-box" x="682.8" y="49.8" width="83.2" height="56.5"/>
+<rect class="v-partlyFill" x="224" y="138" width="266" height="60"/>
+<rect class="v-partlyFill" x="500" y="138" width="266" height="60"/>
+<rect class="v-partlyOpen" x="776.8" y="138.8" width="22.5" height="58.5"/>
+<rect class="v-strongFill" x="682" y="224" width="84" height="52"/>
+<rect class="v-strongFill" x="766" y="302" width="44" height="52"/>
+<rect class="v-apart" x="406.8" y="224.8" width="82.5" height="50.5"/>
+<rect class="v-apart" x="578.8" y="302.8" width="82.5" height="50.5"/>
+<path class="v-goMark" d="M225 78l11 -11l11 11l-11 11Z"/>
+<path class="v-goMark" d="M279 78a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-goMark" d="M329 78a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-goHead" d="M375 78l11 -11l11 11l-11 11Z"/>
+<path class="v-goMark" d="M501 78l11 -11l11 11l-11 11Z"/>
+<path class="v-goMark" d="M555 78a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-goMark" d="M605 78a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-goHead" d="M651 78l11 -11l11 11l-11 11Z"/>
+<path class="v-goMark" d="M777 78l11 -11l11 11l-11 11Z"/>
+<path class="v-nowMark" d="M771 78a17 17 0 1 0 34 0a17 17 0 1 0 -34 0Z"/>
+<path class="v-goMark" d="M20 397l11 -11l11 11l-11 11Z"/>
+<path class="v-goMark" d="M191.4 397a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-goHead" d="M464.1 397l11 -11l11 11l-11 11Z"/>
+<path class="v-goMark" d="M636.1 397a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-nowMark" d="M626.1 397a17 17 0 1 0 34 0a17 17 0 1 0 -34 0Z"/>
+<text class="v-smallStrong v-middle" x="448.3" y="73" textLength="60.7" lengthAdjust="spacingAndGlyphs">Advance</text>
+<text class="v-smallStrong v-middle" x="448.3" y="93" textLength="28.9" lengthAdjust="spacingAndGlyphs">turn</text>
+<text class="v-smallStrong v-middle" x="724.3" y="73" textLength="60.7" lengthAdjust="spacingAndGlyphs">Advance</text>
+<text class="v-smallStrong v-middle" x="724.3" y="93" textLength="28.9" lengthAdjust="spacingAndGlyphs">turn</text>
+<text class="v-name" x="225" y="34" textLength="44" lengthAdjust="spacingAndGlyphs">Turn 7</text>
+<text class="v-name" x="501" y="34" textLength="44.8" lengthAdjust="spacingAndGlyphs">Turn 8</text>
+<text class="v-name" x="777" y="34" textLength="44.6" lengthAdjust="spacingAndGlyphs">Turn 9</text>
+<text class="v-name" x="20" y="168" textLength="79.5" lengthAdjust="spacingAndGlyphs">The History</text>
+<text class="v-smallNote" x="20" y="189" textLength="56.4" lengthAdjust="spacingAndGlyphs">reduced</text>
+<text class="v-name" x="20" y="250" textLength="109.7" lengthAdjust="spacingAndGlyphs">The Turn report</text>
+<text class="v-smallNote" x="20" y="271" textLength="37" lengthAdjust="spacingAndGlyphs">in full</text>
+<text class="v-name" x="20" y="328" textLength="165.1" lengthAdjust="spacingAndGlyphs">The Current world state</text>
+<text class="v-smallNote" x="20" y="349" textLength="37" lengthAdjust="spacingAndGlyphs">in full</text>
+<text class="v-smallStrong v-middle v-ink-partlyText" x="357" y="174" textLength="153.9" lengthAdjust="spacingAndGlyphs">History entry of Turn 7</text>
+<text class="v-smallStrong v-middle v-ink-partlyText" x="633" y="174" textLength="154.6" lengthAdjust="spacingAndGlyphs">History entry of Turn 8</text>
+<text class="v-smallNote" x="812" y="164" textLength="130.7" lengthAdjust="spacingAndGlyphs">Open History entry,</text>
+<text class="v-smallNote" x="812" y="184" textLength="133.4" lengthAdjust="spacingAndGlyphs">no Player action yet</text>
+<text class="v-smallNote" x="778" y="256" textLength="180.5" lengthAdjust="spacingAndGlyphs">what this Advance turn did</text>
+<text class="v-smallNote" x="822" y="324" textLength="135.1" lengthAdjust="spacingAndGlyphs">the Turn-start state</text>
+<text class="v-smallNote" x="822" y="344" textLength="60.4" lengthAdjust="spacingAndGlyphs">of Turn 9</text>
+<text class="v-smallStrong v-middle v-ink-soft" x="448" y="256" textLength="46.5" lengthAdjust="spacingAndGlyphs">before</text>
+<text class="v-smallStrong v-middle v-ink-soft" x="620" y="334" textLength="46.5" lengthAdjust="spacingAndGlyphs">before</text>
+<text class="v-smallNote" x="50" y="402" textLength="109.4" lengthAdjust="spacingAndGlyphs">Turn-start state</text>
+<text class="v-smallNote" x="217.4" y="402" textLength="218.7" lengthAdjust="spacingAndGlyphs">World state after a Player action</text>
+<text class="v-smallNote" x="494.1" y="402" textLength="102" lengthAdjust="spacingAndGlyphs">Turn-end state</text>
+<text class="v-smallNote" x="670.1" y="402" textLength="131.8" lengthAdjust="spacingAndGlyphs">Current world state</text>
+</svg>

@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 
 import { collectDocumentationFiles, readWordBudgets } from './lint-specs.ts'
 import type { SourceFile, WordBudgets } from './spec-linter/types.ts'
-import { budgetFor, countWords, formatWordBudgets, WORD_BUDGETS_PATH } from './spec-linter/word-budgets.ts'
+import { budgetFor, countBudgetWords, formatWordBudgets, WORD_BUDGETS_PATH } from './spec-linter/word-budgets.ts'
 
 const SPECIFICATION_ROOT = 'docs/specs/'
 
@@ -29,7 +29,7 @@ export function updateWordBudgets(
     const document = documents.find((candidate) => candidate.path === path)
     if (!document) throw new Error(`"${path}" is not a document under ${SPECIFICATION_ROOT}.`)
     if (command === 'cut') awaitingCut.delete(path)
-    budgets[path] = budgetFor(countWords(document.content), awaitingCut.has(path))
+    budgets[path] = budgetFor(countBudgetWords(document.content), awaitingCut.has(path))
   }
   return { ...current, awaitingCut: [...awaitingCut], budgets }
 }
@@ -44,7 +44,7 @@ async function main(): Promise<void> {
   const target = resolve(root, WORD_BUDGETS_PATH)
   if (command === 'init') {
     const budgets = Object.fromEntries(
-      documents.map((document) => [document.path, budgetFor(countWords(document.content), true)]),
+      documents.map((document) => [document.path, budgetFor(countBudgetWords(document.content), true)]),
     )
     await writeFile(target, formatWordBudgets({ awaitingCut: documents.map((document) => document.path), budgets }))
     return
@@ -53,7 +53,7 @@ async function main(): Promise<void> {
     const current = await readWordBudgets(root)
     const awaitingCut = new Set(current.awaitingCut)
     for (const document of documents) {
-      const words = String(countWords(document.content)).padStart(6)
+      const words = String(countBudgetWords(document.content)).padStart(6)
       const budget = String(current.budgets[document.path] ?? '-').padStart(6)
       console.log(`${words} ${budget}  ${awaitingCut.has(document.path) ? 'awaiting' : 'cut     '}  ${document.path}`)
     }

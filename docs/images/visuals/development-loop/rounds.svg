@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="686" viewBox="0 0 1060 686" role="img" aria-label="Four steps, one below the other. 1. Say what should change (the Game designer), e.g. a new feature, or Designer feedback. 2. Change the specifications (an LLM), only when a term, a system, a dependency, an invariant, or a property of the game data changes; a second line shows that every other change skips step 2. 3. Change the Implementation (an LLM), i.e. its code and its tests. 4. Play and review (the Game designer): Is it what they want? If so, the end is reached: The game is as they want it. If not, a line of Designer feedback leads from step 4 back to step 1. Beside step 2 stands what the specifications hold: what a term means, why a system exists, and what it depends on. Beside step 3 stands what the code holds: how exactly a rule works." data-smallest-text="18">
+<!-- Drawn by visuals/development-loop/rounds.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-body{font:400 18px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-note{font:400 18px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-title{font:600 23px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-agent{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-back{fill:none;stroke:#4AA3DF;stroke-width:2}
+.v-backHead{fill:#4AA3DF}
+.v-designer{fill:#151512;stroke:#FF7A1A;stroke-width:4}
+.v-final{fill:#22211C}
+.v-go{fill:none;stroke:#E8E4D8;stroke-width:2}
+.v-goHead{fill:#E8E4D8}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1060" height="686" fill="#0D0D0B"/>
+<path class="v-go" d="M485 108V154"/>
+<path class="v-goHead" d="M485 164L480 153H490Z"/>
+<path class="v-go" d="M485 276V322"/>
+<path class="v-goHead" d="M485 332L480 321H490Z"/>
+<path class="v-go" d="M485 422V468"/>
+<path class="v-goHead" d="M485 478L480 467H490Z"/>
+<path class="v-go" d="M485 568V604"/>
+<path class="v-goHead" d="M485 614L480 603H490Z"/>
+<path class="v-go" d="M250 64H206V378H238"/>
+<path class="v-goHead" d="M248 378L237 383V373Z"/>
+<path class="v-back" d="M720 524H1036V64H732"/>
+<path class="v-backHead" d="M722 64L733 59V69Z"/>
+<rect class="v-designer" x="252" y="22" width="466" height="84"/>
+<rect class="v-agent" x="250.8" y="166.8" width="468.5" height="108.5"/>
+<rect class="v-agent" x="250.8" y="334.8" width="468.5" height="86.5"/>
+<rect class="v-designer" x="252" y="482" width="466" height="84"/>
+<rect class="v-final" x="335" y="616" width="300" height="50"/>
+<text class="v-title" x="268" y="53" textLength="209.3" lengthAdjust="spacingAndGlyphs">1. Say what should change</text>
+<text class="v-note v-end" x="702" y="53" textLength="143.7" lengthAdjust="spacingAndGlyphs">the Game designer</text>
+<text class="v-body" x="268" y="80" textLength="308.5" lengthAdjust="spacingAndGlyphs">e.g. a new feature, or Designer feedback</text>
+<text class="v-title" x="268" y="199" textLength="227.4" lengthAdjust="spacingAndGlyphs">2. Change the specifications</text>
+<text class="v-note v-end" x="702" y="199" textLength="55" lengthAdjust="spacingAndGlyphs">an LLM</text>
+<text class="v-body" x="268" y="226" textLength="347.8" lengthAdjust="spacingAndGlyphs">only when a term, a system, a dependency, an</text>
+<text class="v-body" x="268" y="248" textLength="375.3" lengthAdjust="spacingAndGlyphs">invariant, or a property of the game data changes</text>
+<text class="v-title" x="268" y="367" textLength="239.7" lengthAdjust="spacingAndGlyphs">3. Change the Implementation</text>
+<text class="v-note v-end" x="702" y="367" textLength="55" lengthAdjust="spacingAndGlyphs">an LLM</text>
+<text class="v-body" x="268" y="394" textLength="158.9" lengthAdjust="spacingAndGlyphs">its code and its tests</text>
+<text class="v-title" x="268" y="513" textLength="146.4" lengthAdjust="spacingAndGlyphs">4. Play and review</text>
+<text class="v-note v-end" x="702" y="513" textLength="143.7" lengthAdjust="spacingAndGlyphs">the Game designer</text>
+<text class="v-body" x="268" y="540" textLength="155.8" lengthAdjust="spacingAndGlyphs">Is it what they want?</text>
+<text class="v-title v-middle" x="485" y="649" textLength="220" lengthAdjust="spacingAndGlyphs">The game is as they want it</text>
+<text class="v-note v-end" x="192" y="208" textLength="146.9" lengthAdjust="spacingAndGlyphs">every other change</text>
+<text class="v-note v-end" x="192" y="230" textLength="91.1" lengthAdjust="spacingAndGlyphs">skips step 2</text>
+<text class="v-name v-end" x="1020" y="512" textLength="130.5" lengthAdjust="spacingAndGlyphs">Designer feedback</text>
+<text class="v-name" x="744" y="192" textLength="199" lengthAdjust="spacingAndGlyphs">What the specifications hold</text>
+<text class="v-note" x="744" y="216" textLength="197.2" lengthAdjust="spacingAndGlyphs">what a term means, why a</text>
+<text class="v-note" x="744" y="238" textLength="197.7" lengthAdjust="spacingAndGlyphs">system exists, and what it</text>
+<text class="v-note" x="744" y="260" textLength="88.9" lengthAdjust="spacingAndGlyphs">depends on</text>
+<text class="v-name" x="744" y="362" textLength="141.6" lengthAdjust="spacingAndGlyphs">What the code holds</text>
+<text class="v-note" x="744" y="386" textLength="185.9" lengthAdjust="spacingAndGlyphs">how exactly a rule works</text>
+</svg>

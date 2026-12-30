@@ -1,4 +1,6 @@
-import type { RelationshipKind } from '../spec-linter/types.ts'
+import { Canvas, LINK_HEAD, measure, n, type BoxOptions, type Drawing, type Rect } from '../../visuals/kit/canvas.ts'
+import type { TextStyle } from '../../visuals/kit/look.ts'
+import { svgDocument } from '../../visuals/kit/svg.ts'
 
 /** A box of the diagram. `layer` 1 is the top row; larger layers are drawn below it. */
 export interface DiagramNode {
@@ -6,88 +8,68 @@ export interface DiagramNode {
   readonly lines: readonly string[]
   readonly layer: number
   readonly external?: boolean
+  /** What the tooltips of the other boxes call it, when that is shorter than its lines. */
+  readonly name?: string
+  /** Draws the box, for one that shows more than its lines. */
+  readonly own?: {
+    readonly w: number
+    readonly h: number
+    readonly draw: (canvas: Canvas, rect: Rect, options: BoxOptions) => void
+  }
 }
 
-/** An arrow from a Dependency (`from`) to its Dependent (`to`). */
 export interface DiagramEdge {
   readonly from: string
   readonly to: string
-  readonly kinds: ReadonlySet<RelationshipKind>
 }
+
+/** What an arrow says. */
+export interface ArrowMeaning {
+  /** What the box at its start is to the box at its end, e.g. "referenced by". */
+  readonly legend: string
+  /** What the tooltip of a box says before the names of the boxes that its arrows lead to, and that they come from. */
+  readonly to: string
+  readonly from: string
+}
+
+/** An arrow leads from a Dependency to its Dependent. */
+const REFERENCES: ArrowMeaning = { legend: 'referenced by', to: 'Referenced by', from: 'References' }
 
 export interface DiagramInput {
   readonly label: string
   readonly nodes: readonly DiagramNode[]
   readonly edges: readonly DiagramEdge[]
   readonly showLayerLabels: boolean
+  /** What the arrows say; without it, they lead from a Dependency to its Dependent. */
+  readonly meaning?: ArrowMeaning
+  /** Sentences below the boxes. */
+  readonly notes?: readonly string[]
 }
 
-type EdgeStyle = RelationshipKind
-
-const STYLE_ORDER: readonly EdgeStyle[] = ['references']
-const STYLE_LABELS: Readonly<Record<EdgeStyle, string>> = {
-  references: 'referenced by',
-}
-
-const FONT_SIZE = 13
-const CHARACTER_WIDTH = 7.4
-const LINE_HEIGHT = 19
+const LABEL_STYLE: TextStyle = 'smallStrong'
+const NOTE_STYLE: TextStyle = 'smallNote'
+const LINE_HEIGHT = 21
 const BOX_PADDING_X = 16
-const BOX_PADDING_Y = 13
-const PORT_SPACING = 26
-const NODE_GAP = 36
+const BOX_PADDING_Y = 12
+const PORT_SPACING = 20
+const NODE_GAP = 32
 const DUMMY_WIDTH = 4
 const ROUTE_GAP = 8
 const MAX_ROW_WIDTH = 1100
 const ROW_GAP = 72
 const SAME_ROW_ARC = 26
-const MARGIN = 24
+const MARGIN = 20
 const LAYER_LABEL_WIDTH = 76
-const LEGEND_HEIGHT = 44
-const ARROW_LENGTH = 3
+const LEGEND_HEIGHT = 40
+const ARROW_GAP = 2
 
-const STYLE_SHEET = `
-    :root { --bg: #ffffff; --surface: #ffffff; --fg: #1b2330; --muted: #5b6676; --line: #d5dae2; --references: #4f6fc0; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #12161d; --surface: #1a2029; --fg: #e6eaf0; --muted: #9aa5b5; --line: #323b49; --references: #8fa8ec; }
-    }
-    text { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
-    .bg { fill: var(--bg); }
-    .box { fill: var(--surface); stroke: var(--fg); stroke-width: 1.4; }
-    .external { stroke: var(--muted); stroke-dasharray: 6 5; }
-    .label { fill: var(--fg); font-size: ${String(FONT_SIZE)}px; font-weight: 600; text-anchor: middle; }
-    .layer { fill: var(--muted); font-size: 11.5px; letter-spacing: 0.04em; }
-    .rule { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 6; }
-    .legend { fill: var(--muted); font-size: 12.5px; }
-    .edge { fill: none; }
-    .edge-references { stroke: var(--references); stroke-width: 1.6; }
-    .head-references { fill: var(--references); }
-  `
-
-/** The width of a box holding these lines, estimated from their length because the generator cannot measure text. */
-export function estimateBoxWidth(lines: readonly string[]): number {
-  return Math.max(0, ...lines.map((line) => line.length)) * CHARACTER_WIDTH + BOX_PADDING_X * 2
+/** The width of a box that holds these lines. */
+export function boxWidth(lines: readonly string[]): number {
+  return Math.ceil(Math.max(0, ...lines.map((line) => measure(line, LABEL_STYLE)))) + BOX_PADDING_X * 2
 }
 
 function compareText(left: string, right: string): number {
   return left < right ? -1 : left > right ? 1 : 0
-}
-
-function escapeXml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/[\r\n]+/g, ' ')
-}
-
-function number(value: number): string {
-  return String(Math.round(value * 10) / 10)
-}
-
-function edgeStyle(_kinds: ReadonlySet<RelationshipKind>): EdgeStyle {
-  return 'references'
 }
 
 /**
@@ -168,25 +150,71 @@ interface Item {
 }
 
 interface Chain {
-  readonly style: EdgeStyle
   readonly keys: readonly string[]
   readonly step: 1 | -1
 }
 
 interface SameRowEdge {
-  readonly style: EdgeStyle
   readonly from: string
   readonly to: string
   readonly row: number
   readonly depth: number
 }
 
+const EXTERNAL_TEXT = 'another family'
+
 function mean(values: readonly number[]): number {
   return values.reduce((sum, value) => sum + value, 0) / values.length
 }
 
+/**
+ * The SVG document of a drawing that a generator makes. A mistake in the layout is one of the generator, because it
+ * makes every box as large as its texts.
+ */
+export function generatedSvg(drawing: Drawing, label: string): string {
+  const [problem] = drawing.problems
+  if (problem !== undefined) throw new Error(`The diagram "${label}" has a mistake in its layout: ${problem}`)
+  return svgDocument(drawing, label, 'Generated by npm run docs:generate; do not edit.')
+}
+
 /** Renders the diagram as a standalone SVG document. The same input always produces the same text. */
 export function renderSvgDiagram(input: DiagramInput): string {
+  return generatedSvg(drawDiagram(input), input.label)
+}
+
+/** The names of the boxes that the arrows of each box lead to, and that they come from, for its tooltip. */
+function tooltips(input: DiagramInput, meaning: ArrowMeaning): ReadonlyMap<string, string> {
+  const names = new Map(input.nodes.map((node) => [node.id, node.name ?? node.lines.join(', ')]))
+  const list = (label: string, ids: readonly string[]): readonly string[] =>
+    ids.length === 0
+      ? []
+      : [`${label}: ${[...new Set(ids.map((id) => names.get(id) ?? id))].toSorted(compareText).join(', ')}`]
+  return new Map(
+    input.nodes.map(({ id }) => [
+      id,
+      [
+        ...list(
+          meaning.from,
+          input.edges.filter((edge) => edge.to === id).map((edge) => edge.from),
+        ),
+        ...list(
+          meaning.to,
+          input.edges.filter((edge) => edge.from === id).map((edge) => edge.to),
+        ),
+      ].join('\n'),
+    ]),
+  )
+}
+
+/** The part of a path that leads from one point to another and is upright at both. */
+function curve(fromX: number, fromY: number, toX: number, toY: number): string {
+  const middle = (fromY + toY) / 2
+  return `C${n(fromX)} ${n(middle)} ${n(toX)} ${n(middle)} ${n(toX)} ${n(toY)}`
+}
+
+export function drawDiagram(input: DiagramInput): Drawing {
+  const meaning = input.meaning ?? REFERENCES
+  const nodeWidth = (node: DiagramNode): number => node.own?.w ?? boxWidth(node.lines)
   const nodes = input.nodes.toSorted((left, right) => compareText(left.id, right.id))
   const layerNumbers = [...new Set(nodes.map((node) => node.layer))].toSorted((left, right) => left - right)
   const connected = new Set(input.edges.flatMap((edge) => [edge.from, edge.to]))
@@ -195,7 +223,7 @@ export function renderSvgDiagram(input: DiagramInput): string {
   const rowOfNode = new Map<string, number>()
   for (const layer of layerNumbers) {
     const members = nodes.filter((node) => node.layer === layer)
-    const total = members.reduce((sum, node) => sum + estimateBoxWidth(node.lines) + NODE_GAP, 0)
+    const total = members.reduce((sum, node) => sum + nodeWidth(node) + NODE_GAP, 0)
     const rowsNeeded = Math.max(1, Math.ceil(total / MAX_ROW_WIDTH))
     const perRow = Math.ceil(members.length / rowsNeeded)
     for (const [position, node] of members.entries()) {
@@ -216,8 +244,8 @@ export function renderSvgDiagram(input: DiagramInput): string {
       key: node.id,
       node,
       row,
-      width: estimateBoxWidth(node.lines),
-      height: node.lines.length * LINE_HEIGHT + BOX_PADDING_Y * 2,
+      width: nodeWidth(node),
+      height: node.own?.h ?? node.lines.length * LINE_HEIGHT + BOX_PADDING_Y * 2,
       x: 0,
     })
     rows[row]?.push(node.id)
@@ -234,11 +262,10 @@ export function renderSvgDiagram(input: DiagramInput): string {
     const from = items.get(edge.from)
     const to = items.get(edge.to)
     if (!from || !to || from === to) continue
-    const style = edgeStyle(edge.kinds)
     if (from.row === to.row) {
       const depth = sameRowCounts.get(from.row) ?? 0
       sameRowCounts.set(from.row, depth + 1)
-      sameRowEdges.push({ style, from: from.key, to: to.key, row: from.row, depth })
+      sameRowEdges.push({ from: from.key, to: to.key, row: from.row, depth })
       continue
     }
     const step = to.row > from.row ? 1 : -1
@@ -250,7 +277,7 @@ export function renderSvgDiagram(input: DiagramInput): string {
       keys.push(key)
     }
     keys.push(to.key)
-    chains.push({ style, keys, step })
+    chains.push({ keys, step })
   }
 
   const above = new Map<string, string[]>()
@@ -426,11 +453,19 @@ export function renderSvgDiagram(input: DiagramInput): string {
     }
   }
 
-  const curve = (fromX: number, fromY: number, toX: number, toY: number): string => {
-    const middle = (fromY + toY) / 2
-    return `C ${number(fromX)} ${number(middle)} ${number(toX)} ${number(middle)} ${number(toX)} ${number(toY)}`
-  }
-  const edgePaths: string[] = []
+  const arrowText = measure(meaning.legend, NOTE_STYLE)
+  const hasArrows = chains.length > 0 || sameRowEdges.length > 0
+  const hasExternal = nodes.some((node) => node.external === true)
+  const externalX = MARGIN + (hasArrows ? 42 + arrowText + 30 : 0)
+  const legendRight = externalX + (hasExternal ? 40 + measure(EXTERNAL_TEXT, NOTE_STYLE) : 0)
+  const notes = input.notes ?? []
+  const notesRight = MARGIN + Math.max(0, ...notes.map((note) => measure(note, NOTE_STYLE)))
+  const notesHeight = notes.length === 0 ? 0 : 16 + notes.length * LINE_HEIGHT
+  const canvas = new Canvas(
+    Math.ceil(Math.max(contentRight, legendRight, notesRight) + MARGIN),
+    Math.ceil(cursorY + notesHeight + MARGIN),
+  )
+
   for (const [chainIndex, chain] of chains.entries()) {
     const from = items.get(chain.keys[0] ?? '')
     const to = items.get(chain.keys.at(-1) ?? '')
@@ -438,7 +473,7 @@ export function renderSvgDiagram(input: DiagramInput): string {
     const down = chain.step === 1
     let x = portX.get(`${from.key}:${down ? 'bottom' : 'top'}:${String(chainIndex)}`) ?? from.x
     let y = down ? bottom(from) : top(from)
-    const parts = [`M ${number(x)} ${number(y)}`]
+    const parts = [`M${n(x)} ${n(y)}`]
     for (const key of chain.keys.slice(1, -1)) {
       const dummy = items.get(key)
       if (!dummy) continue
@@ -447,14 +482,14 @@ export function renderSvgDiagram(input: DiagramInput): string {
       parts.push(curve(x, y, dummy.x, down ? bandTop : bandBottom))
       x = dummy.x
       y = down ? bandBottom : bandTop
-      parts.push(`L ${number(x)} ${number(y)}`)
+      parts.push(`V${n(y)}`)
     }
-    const endX = portX.get(`${to.key}:${down ? 'top' : 'bottom'}:${String(chainIndex)}`) ?? to.x
-    const endY = down ? top(to) - ARROW_LENGTH : bottom(to) + ARROW_LENGTH
-    parts.push(curve(x, y, endX, endY))
-    edgePaths.push(
-      `  <path class="edge edge-${chain.style}" marker-end="url(#head-${chain.style})" d="${parts.join(' ')}"/>`,
-    )
+    const tip = {
+      x: portX.get(`${to.key}:${down ? 'top' : 'bottom'}:${String(chainIndex)}`) ?? to.x,
+      y: down ? top(to) - ARROW_GAP : bottom(to) + ARROW_GAP,
+    }
+    parts.push(curve(x, y, tip.x, tip.y + (down ? 1 - LINK_HEAD : LINK_HEAD - 1)))
+    canvas.link({ from: from.key, to: to.key, d: parts.join(''), tip, down })
   }
   for (const edge of sameRowEdges) {
     const from = items.get(edge.from)
@@ -464,89 +499,60 @@ export function renderSvgDiagram(input: DiagramInput): string {
     const startX = from.x + (direction * from.width) / 4
     const endX = to.x - (direction * to.width) / 4
     const startY = bottom(from)
-    const endY = bottom(to) + ARROW_LENGTH
+    const tip = { x: endX, y: bottom(to) + ARROW_GAP }
+    const endY = tip.y + LINK_HEAD - 1
     const dip = Math.max(startY, endY) + SAME_ROW_ARC + edge.depth * 8
-    edgePaths.push(
-      `  <path class="edge edge-${edge.style}" marker-end="url(#head-${edge.style})" d="M ${number(startX)} ${number(startY)} C ${number(startX)} ${number(dip)} ${number(endX)} ${number(dip)} ${number(endX)} ${number(endY)}"/>`,
-    )
+    const d = `M${n(startX)} ${n(startY)}C${n(startX)} ${n(dip)} ${n(endX)} ${n(dip)} ${n(endX)} ${n(endY)}`
+    canvas.link({ from: from.key, to: to.key, d, tip, down: false })
   }
 
-  const usedStyles = STYLE_ORDER.filter(
-    (style) => chains.some((chain) => chain.style === style) || sameRowEdges.some((edge) => edge.style === style),
-  )
-  const legend: string[] = []
-  let legendX = MARGIN
-  const legendY = MARGIN + 8
-  for (const style of usedStyles) {
-    legend.push(
-      `  <path class="edge edge-${style}" marker-end="url(#head-${style})" d="M ${number(legendX)} ${number(legendY)} H ${number(legendX + 30)}"/>`,
-      `  <text class="legend" x="${number(legendX + 42)}" y="${number(legendY + 4)}">${escapeXml(STYLE_LABELS[style])}</text>`,
+  const legendLine = MARGIN + 13
+  if (hasArrows) {
+    canvas.path(`M${n(MARGIN)} ${n(legendLine - 5)}h${n(34 - LINK_HEAD)}`, 'link')
+    canvas.path(
+      `M${n(MARGIN + 34)} ${n(legendLine - 5)}l${n(-LINK_HEAD)} ${n(-LINK_HEAD / 2)}v${n(LINK_HEAD)}Z`,
+      'linkHead',
     )
-    legendX += 42 + STYLE_LABELS[style].length * 6.8 + 28
+    canvas.text(MARGIN + 42, legendLine, meaning.legend, NOTE_STYLE, { silent: true })
   }
-  if (nodes.some((node) => node.external === true)) {
-    legend.push(
-      `  <rect class="box external" x="${number(legendX)}" y="${number(legendY - 7)}" width="22" height="14" rx="3"/>`,
-      `  <text class="legend" x="${number(legendX + 32)}" y="${number(legendY + 4)}">another family</text>`,
-    )
-    legendX += 32 + 'another family'.length * 6.8 + 28
+  if (hasExternal) {
+    canvas.box({ x: externalX, y: legendLine - 14, w: 30, h: 18 }, 'apart')
+    canvas.text(externalX + 40, legendLine, EXTERNAL_TEXT, NOTE_STYLE, { silent: true })
   }
 
-  const width = Math.ceil(Math.max(contentRight + MARGIN, legendX))
-  const height = Math.ceil(cursorY + MARGIN)
-
-  const layerMarks: string[] = []
   if (input.showLayerLabels) {
     for (const [row, { layer, first }] of rowLayers.entries()) {
       const middle = (rowTop[row] ?? 0) + (rowHeight[row] ?? 0) / 2
-      if (first) {
-        layerMarks.push(
-          `  <text class="layer" x="${number(MARGIN)}" y="${number(middle + 4)}">LAYER ${String(layer)}</text>`,
-        )
-      }
+      if (first) canvas.text(MARGIN, middle + 5, `Layer ${String(layer)}`, NOTE_STYLE)
       if (row + 1 < rowCount && rowLayers[row + 1]?.first === true) {
         const ruleY = (rowTop[row] ?? 0) + (rowHeight[row] ?? 0) + ROW_GAP / 2
-        layerMarks.push(
-          `  <path class="rule" d="M ${number(MARGIN)} ${number(ruleY)} H ${number(MARGIN + LAYER_LABEL_WIDTH - 16)}"/>`,
-        )
+        canvas.path(`M${n(MARGIN)} ${n(ruleY)}h${n(LAYER_LABEL_WIDTH - 20)}`, 'grid')
       }
     }
   }
 
-  const boxes: string[] = []
+  const tips = tooltips(input, meaning)
   for (const row of rows) {
     for (const key of row) {
       const item = items.get(key)
       if (!item?.node) continue
-      const left = item.x - item.width / 2
-      boxes.push(
-        `  <rect class="box${item.node.external === true ? ' external' : ''}" x="${number(left)}" y="${number(top(item))}" width="${number(item.width)}" height="${number(item.height)}" rx="6"/>`,
-      )
-      for (const [lineIndex, line] of item.node.lines.entries()) {
-        const baseline = top(item) + BOX_PADDING_Y + lineIndex * LINE_HEIGHT + FONT_SIZE
-        boxes.push(`  <text class="label" x="${number(item.x)}" y="${number(baseline)}">${escapeXml(line)}</text>`)
+      const { node } = item
+      const rect: Rect = { x: item.x - item.width / 2, y: top(item), w: item.width, h: item.height }
+      const tip = tips.get(node.id) ?? ''
+      const options = tip === '' ? {} : { tip, id: node.id }
+      if (node.own) {
+        node.own.draw(canvas, rect, options)
+        continue
+      }
+      canvas.box(rect, node.external === true ? 'apart' : 'box', options)
+      for (const [lineIndex, line] of node.lines.entries()) {
+        const baseline = rect.y + BOX_PADDING_Y + lineIndex * LINE_HEIGHT + 16
+        canvas.text(item.x, baseline, line, LABEL_STYLE, { anchor: 'middle' })
       }
     }
   }
-
-  const markers = STYLE_ORDER.map(
-    (style) =>
-      `    <marker id="head-${style}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="head-${style}" d="M0 1 L10 5 L0 9z"/></marker>`,
-  )
-
-  return [
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${String(width)}" height="${String(height)}" viewBox="0 0 ${String(width)} ${String(height)}" role="img" aria-label="${escapeXml(input.label)}">`,
-    `  <!-- Generated by npm run docs:generate; do not edit. -->`,
-    `  <style>${STYLE_SHEET}</style>`,
-    `  <defs>`,
-    ...markers,
-    `  </defs>`,
-    `  <rect class="bg" x="0" y="0" width="${String(width)}" height="${String(height)}"/>`,
-    ...legend,
-    ...layerMarks,
-    ...edgePaths,
-    ...boxes,
-    `</svg>`,
-    '',
-  ].join('\n')
+  for (const [index, note] of notes.entries()) {
+    canvas.text(MARGIN, cursorY + 16 + (index + 1) * LINE_HEIGHT - 5, note, NOTE_STYLE)
+  }
+  return canvas.finish()
 }

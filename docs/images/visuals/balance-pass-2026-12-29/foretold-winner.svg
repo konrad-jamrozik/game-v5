@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="504" viewBox="0 0 1060 504" role="img" aria-label="How often the Agents should win and how often they did, foretold by the Odds of a Mission and by the Combat rating. The Odds of a Mission stay on the line where as many win as should, off by 2.1 points at most. The Combat rating stays below it, off by 27.1 points at most." data-smallest-text="14">
+<!-- Drawn by visuals/balance-pass-2026-12-29/foretold-winner.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-axis{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#9C978A}
+.v-note{font:400 18px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-title{font:600 23px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-first{fill:none;stroke:#4AA3DF;stroke-width:2.5;stroke-linejoin:round}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-firstThin{fill:none;stroke:#4AA3DF;stroke-width:1.5;opacity:.7}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-hit{fill:transparent}
+.v-ideal{fill:none;stroke:#E8E4D8;stroke-width:1.5;stroke-dasharray:5 5}
+.v-second{fill:none;stroke:#F07015;stroke-width:2.5;stroke-linejoin:round}
+.v-secondDot{fill:#F07015;stroke:#0D0D0B;stroke-width:2}
+.v-secondThin{fill:none;stroke:#F07015;stroke-width:1.5;opacity:.7}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1060" height="504" fill="#0D0D0B"/>
+<path class="v-base" d="M60 444H700"/>
+<path class="v-grid" d="M60 364H700"/>
+<path class="v-grid" d="M60 284H700"/>
+<path class="v-grid" d="M60 204H700"/>
+<path class="v-grid" d="M60 124H700"/>
+<path class="v-grid" d="M60 44H700"/>
+<path class="v-ideal" d="M60 444L700 44"/>
+<path class="v-second" d="M130.4 444L252 408L386.4 352L508 232L648.8 124"/>
+<path class="v-secondThin" d="M130.4 444V416"/>
+<path class="v-secondThin" d="M252 436V380"/>
+<path class="v-secondThin" d="M386.4 388V316"/>
+<path class="v-secondThin" d="M508 264V200"/>
+<path class="v-secondThin" d="M648.8 144V104"/>
+<path class="v-first" d="M104.8 420L252 328L380 232L514.4 168L655.2 72"/>
+<path class="v-firstThin" d="M104.8 436V404"/>
+<path class="v-firstThin" d="M252 368V288"/>
+<path class="v-firstThin" d="M380 276V188"/>
+<path class="v-firstThin" d="M514.4 208V128"/>
+<path class="v-firstThin" d="M655.2 88V56"/>
+<path class="v-ideal" d="M752 292H778"/>
+<g class="v-tip"><title>Combat rating: 11 of 100 should win, and 0 did
+37 Tactical combats</title><circle class="v-secondDot" cx="130.4" cy="444" r="7"/><circle class="v-hit" cx="130.4" cy="444" r="13"/></g>
+<g class="v-tip"><title>Combat rating: 30 of 100 should win, and 9 did
+70 Tactical combats</title><circle class="v-secondDot" cx="252" cy="408" r="7"/><circle class="v-hit" cx="252" cy="408" r="13"/></g>
+<g class="v-tip"><title>Combat rating: 51 of 100 should win, and 23 did
+81 Tactical combats</title><circle class="v-secondDot" cx="386.4" cy="352" r="7"/><circle class="v-hit" cx="386.4" cy="352" r="13"/></g>
+<g class="v-tip"><title>Combat rating: 70 of 100 should win, and 53 did
+137 Tactical combats</title><circle class="v-secondDot" cx="508" cy="232" r="7"/><circle class="v-hit" cx="508" cy="232" r="13"/></g>
+<g class="v-tip"><title>Combat rating: 92 of 100 should win, and 80 did
+242 Tactical combats</title><circle class="v-secondDot" cx="648.8" cy="124" r="7"/><circle class="v-hit" cx="648.8" cy="124" r="13"/></g>
+<g class="v-tip"><title>Odds of a Mission: 7 of 100 should win, and 6 did
+156 Tactical combats</title><circle class="v-firstDot" cx="104.8" cy="420" r="7"/><circle class="v-hit" cx="104.8" cy="420" r="13"/></g>
+<g class="v-tip"><title>Odds of a Mission: 30 of 100 should win, and 29 did
+80 Tactical combats</title><circle class="v-firstDot" cx="252" cy="328" r="7"/><circle class="v-hit" cx="252" cy="328" r="13"/></g>
+<g class="v-tip"><title>Odds of a Mission: 50 of 100 should win, and 53 did
+80 Tactical combats</title><circle class="v-firstDot" cx="380" cy="232" r="7"/><circle class="v-hit" cx="380" cy="232" r="13"/></g>
+<g class="v-tip"><title>Odds of a Mission: 71 of 100 should win, and 69 did
+72 Tactical combats</title><circle class="v-firstDot" cx="514.4" cy="168" r="7"/><circle class="v-hit" cx="514.4" cy="168" r="13"/></g>
+<g class="v-tip"><title>Odds of a Mission: 93 of 100 should win, and 93 did
+179 Tactical combats</title><circle class="v-firstDot" cx="655.2" cy="72" r="7"/><circle class="v-hit" cx="655.2" cy="72" r="13"/></g>
+<circle class="v-firstDot" cx="768" cy="123" r="8"/>
+<circle class="v-secondDot" cx="768" cy="207" r="8"/>
+<text class="v-tick v-end" x="50" y="449" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-end" x="50" y="369" textLength="16.8" lengthAdjust="spacingAndGlyphs">20</text>
+<text class="v-tick v-end" x="50" y="289" textLength="16.8" lengthAdjust="spacingAndGlyphs">40</text>
+<text class="v-tick v-end" x="50" y="209" textLength="16.8" lengthAdjust="spacingAndGlyphs">60</text>
+<text class="v-tick v-end" x="50" y="129" textLength="16.8" lengthAdjust="spacingAndGlyphs">80</text>
+<text class="v-tick v-end" x="50" y="49" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-tick v-middle" x="60" y="466" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-middle" x="188" y="466" textLength="16.8" lengthAdjust="spacingAndGlyphs">20</text>
+<text class="v-tick v-middle" x="316" y="466" textLength="16.8" lengthAdjust="spacingAndGlyphs">40</text>
+<text class="v-tick v-middle" x="444" y="466" textLength="16.8" lengthAdjust="spacingAndGlyphs">60</text>
+<text class="v-tick v-middle" x="572" y="466" textLength="16.8" lengthAdjust="spacingAndGlyphs">80</text>
+<text class="v-tick v-middle" x="700" y="466" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-axis" x="60" y="28" textLength="143.3" lengthAdjust="spacingAndGlyphs">Did win, of 100 teams</text>
+<text class="v-axis v-end" x="700" y="490" textLength="167.9" lengthAdjust="spacingAndGlyphs">Should win, of 100 teams</text>
+<text class="v-title" x="790" y="130" textLength="138.9" lengthAdjust="spacingAndGlyphs">Odds of a Mission</text>
+<text class="v-note" x="790" y="156" textLength="183.2" lengthAdjust="spacingAndGlyphs">Off by 2.1 points at most</text>
+<text class="v-title" x="790" y="214" textLength="113.8" lengthAdjust="spacingAndGlyphs">Combat rating</text>
+<text class="v-note" x="790" y="240" textLength="191.6" lengthAdjust="spacingAndGlyphs">Off by 27.1 points at most</text>
+<text class="v-note" x="790" y="298" textLength="170.4" lengthAdjust="spacingAndGlyphs">As many win as should</text>
+</svg>

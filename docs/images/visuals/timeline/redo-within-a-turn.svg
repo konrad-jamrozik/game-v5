@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="356" viewBox="0 0 1060 356" role="img" aria-label="The same Turn after undo: the Turn-start state, which has no Timeline entry, is the Current world state, and the four Player actions after it, i.e. Hire an Agent, Assign Agents, Purchase an upgrade, and Assign Agents, are Undone actions. Four arrows lead forward one Undone action after another, and a fifth leads to the last one all at once. The Turn-end Autosave is written on Advance turn." data-smallest-text="16">
+<!-- Drawn by visuals/timeline/redo-within-a-turn.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-smallStrong{font:600 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-box{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-go{fill:none;stroke:#E8E4D8;stroke-width:2}
+.v-goHead{fill:#E8E4D8}
+.v-goMark{fill:#0D0D0B;stroke:#E8E4D8;stroke-width:2}
+.v-goneMark{fill:#0D0D0B;stroke:#9C978A;stroke-width:2;stroke-dasharray:3 3}
+.v-info{fill:none;stroke:#9C978A;stroke-width:2;stroke-dasharray:6 5}
+.v-leader{fill:none;stroke:#B8B3A6;stroke-width:1.2}
+.v-nowMark{fill:none;stroke:#FF7A1A;stroke-width:3}
+.v-halo{paint-order:stroke;stroke:#0D0D0B;stroke-width:7px;stroke-linejoin:round}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1060" height="356" fill="#0D0D0B"/>
+<path class="v-info" d="M90 140H778"/>
+<path class="v-info" d="M778 140H954"/>
+<path class="v-leader" d="M922 58V140"/>
+<rect class="v-box" x="954.8" y="111.8" width="83.2" height="56.5"/>
+<path class="v-goMark" d="M79 140l11 -11l11 11l-11 11Z"/>
+<path class="v-nowMark" d="M73 140a17 17 0 1 0 34 0a17 17 0 1 0 -34 0Z"/>
+<path class="v-goneMark" d="M255 140a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-goneMark" d="M427 140a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-goneMark" d="M599 140a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-goneMark" d="M771 140a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-goHead" d="M911 140l11 -11l11 11l-11 11Z"/>
+<path class="v-go" d="M96 160C96 235 256 235 256 172"/>
+<path class="v-goHead" d="M251 173h10L256 162Z"/>
+<path class="v-goMark" d="M163 217.8a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z"/>
+<path class="v-go" d="M268 160C268 235 428 235 428 172"/>
+<path class="v-goHead" d="M423 173h10L428 162Z"/>
+<path class="v-goMark" d="M335 217.8a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z"/>
+<path class="v-go" d="M440 160C440 235 600 235 600 172"/>
+<path class="v-goHead" d="M595 173h10L600 162Z"/>
+<path class="v-goMark" d="M507 217.8a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z"/>
+<path class="v-go" d="M612 160C612 235 772 235 772 172"/>
+<path class="v-goHead" d="M767 173h10L772 162Z"/>
+<path class="v-goMark" d="M679 217.8a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z"/>
+<path class="v-go" d="M86 160C86 323 782 323 782 172"/>
+<path class="v-goHead" d="M777 173h10L782 162Z"/>
+<path class="v-goneMark" d="M24 333a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-goMark" d="M187 333a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z"/>
+<text class="v-smallStrong v-middle" x="90" y="70" textLength="134.8" lengthAdjust="spacingAndGlyphs">Current world state</text>
+<text class="v-smallStrong v-middle" x="90" y="91" textLength="111.7" lengthAdjust="spacingAndGlyphs">Turn-start state</text>
+<text class="v-smallNote v-middle" x="90" y="111" textLength="118" lengthAdjust="spacingAndGlyphs">no Timeline entry</text>
+<text class="v-smallNote v-middle" x="262" y="111" textLength="91.9" lengthAdjust="spacingAndGlyphs">Hire an Agent</text>
+<text class="v-smallNote v-middle" x="434" y="111" textLength="97" lengthAdjust="spacingAndGlyphs">Assign Agents</text>
+<text class="v-smallNote v-middle" x="606" y="111" textLength="143.5" lengthAdjust="spacingAndGlyphs">Purchase an upgrade</text>
+<text class="v-smallNote v-middle" x="778" y="111" textLength="97" lengthAdjust="spacingAndGlyphs">Assign Agents</text>
+<text class="v-smallStrong v-middle" x="922" y="28" textLength="133.4" lengthAdjust="spacingAndGlyphs">Turn-end Autosave</text>
+<text class="v-smallNote v-middle" x="922" y="49" textLength="163.2" lengthAdjust="spacingAndGlyphs">written on Advance turn</text>
+<text class="v-smallStrong v-middle" x="996.3" y="135" textLength="60.7" lengthAdjust="spacingAndGlyphs">Advance</text>
+<text class="v-smallStrong v-middle" x="996.3" y="155" textLength="28.9" lengthAdjust="spacingAndGlyphs">turn</text>
+<text class="v-smallStrong v-middle" x="176" y="223.3" textLength="5.6" lengthAdjust="spacingAndGlyphs">1</text>
+<text class="v-smallStrong v-middle" x="348" y="223.3" textLength="8.7" lengthAdjust="spacingAndGlyphs">2</text>
+<text class="v-smallStrong v-middle" x="520" y="223.3" textLength="8.4" lengthAdjust="spacingAndGlyphs">3</text>
+<text class="v-smallStrong v-middle" x="692" y="223.3" textLength="9.2" lengthAdjust="spacingAndGlyphs">4</text>
+<text class="v-smallStrong v-middle v-halo" x="434" y="289.8" textLength="70.4" lengthAdjust="spacingAndGlyphs">all at once</text>
+<text class="v-smallNote" x="50" y="338" textLength="99" lengthAdjust="spacingAndGlyphs">Undone action</text>
+<text class="v-smallStrong v-middle" x="200" y="338.5" textLength="5.6" lengthAdjust="spacingAndGlyphs">1</text>
+<text class="v-smallNote" x="222" y="338" textLength="238.9" lengthAdjust="spacingAndGlyphs">to 4: one step of redo after another</text>
+</svg>

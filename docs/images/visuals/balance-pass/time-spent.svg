@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="284" viewBox="0 0 1160 284" role="img" aria-label="The whole Balance pass took 8 h: Tactical combats 5 h 25 min, Campaigns 1 h, the agent 40 min, and waiting 55 min. In the Tactical combats, Variant 1 took 2 h 10 min and was dropped, i.e. 2 h 10 min, dropped, with a small sample of 50 min and a full sample of 1 h 20 min. Variant 2 took a small sample of 50 min dropped. Variant 3 took 2 h 25 min, kept, with a small sample of 50 min and a full sample of 1 h 35 min, and its Campaigns 1 h kept." data-smallest-text="16">
+<!-- Drawn by visuals/balance-pass/time-spent.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-raised{fill:#22211C}
+.v-strongFill{fill:#6B5716}
+.v-ink-strongText{fill:#FFF6D6}
+</style>
+<rect width="1160" height="284" fill="#0D0D0B"/>
+<rect class="v-raised" x="16" y="8" width="1125" height="58"/>
+<rect class="v-raised" x="16" y="72" width="760.8" height="58"/>
+<rect class="v-raised" x="779.8" y="72" width="138" height="58"/>
+<rect class="v-raised" x="920.8" y="72" width="91" height="58"/>
+<rect class="v-raised" x="1014.8" y="72" width="126.3" height="58"/>
+<rect class="v-strongFill" x="16" y="136" width="302.5" height="76"/>
+<rect class="v-strongFill" x="321.5" y="136" width="114.5" height="76"/>
+<rect class="v-raised" x="439" y="136" width="337.8" height="76"/>
+<rect class="v-raised" x="779.8" y="136" width="138" height="76"/>
+<rect class="v-strongFill" x="16" y="218" width="114.5" height="58"/>
+<rect class="v-strongFill" x="133.5" y="218" width="185" height="58"/>
+<rect class="v-strongFill" x="321.5" y="218" width="114.5" height="58"/>
+<rect class="v-raised" x="439" y="218" width="114.5" height="58"/>
+<rect class="v-raised" x="556.5" y="218" width="220.3" height="58"/>
+<text class="v-name" x="26" y="33" textLength="167.3" lengthAdjust="spacingAndGlyphs">The whole Balance pass</text>
+<text class="v-smallBody" x="26" y="54" textLength="19.9" lengthAdjust="spacingAndGlyphs">8 h</text>
+<text class="v-name" x="26" y="97" textLength="120.8" lengthAdjust="spacingAndGlyphs">Tactical combats</text>
+<text class="v-smallBody" x="26" y="118" textLength="68.1" lengthAdjust="spacingAndGlyphs">5 h 25 min</text>
+<text class="v-name" x="789.8" y="97" textLength="77.1" lengthAdjust="spacingAndGlyphs">Campaigns</text>
+<text class="v-smallBody" x="789.8" y="118" textLength="17.2" lengthAdjust="spacingAndGlyphs">1 h</text>
+<text class="v-name" x="930.8" y="97" textLength="69.5" lengthAdjust="spacingAndGlyphs">The agent</text>
+<text class="v-smallBody" x="930.8" y="118" textLength="46.3" lengthAdjust="spacingAndGlyphs">40 min</text>
+<text class="v-name" x="1024.8" y="97" textLength="52.8" lengthAdjust="spacingAndGlyphs">Waiting</text>
+<text class="v-smallBody" x="1024.8" y="118" textLength="44.9" lengthAdjust="spacingAndGlyphs">55 min</text>
+<text class="v-name v-ink-strongText" x="26" y="161" textLength="60.3" lengthAdjust="spacingAndGlyphs">Variant 1</text>
+<text class="v-smallBody v-ink-strongText" x="26" y="182" textLength="131" lengthAdjust="spacingAndGlyphs">2 h 10 min, dropped</text>
+<text class="v-name v-ink-strongText" x="331.5" y="161" textLength="63.3" lengthAdjust="spacingAndGlyphs">Variant 2</text>
+<text class="v-smallBody v-ink-strongText" x="331.5" y="182" textLength="45.7" lengthAdjust="spacingAndGlyphs">50 min</text>
+<text class="v-smallBody v-ink-strongText" x="331.5" y="201" textLength="57.3" lengthAdjust="spacingAndGlyphs">dropped</text>
+<text class="v-name" x="449" y="161" textLength="63.3" lengthAdjust="spacingAndGlyphs">Variant 3</text>
+<text class="v-smallBody" x="449" y="182" textLength="106.5" lengthAdjust="spacingAndGlyphs">2 h 25 min, kept</text>
+<text class="v-name" x="789.8" y="161" textLength="63.3" lengthAdjust="spacingAndGlyphs">Variant 3</text>
+<text class="v-smallBody" x="789.8" y="182" textLength="17.2" lengthAdjust="spacingAndGlyphs">1 h</text>
+<text class="v-smallBody" x="789.8" y="201" textLength="30.7" lengthAdjust="spacingAndGlyphs">kept</text>
+<text class="v-name v-ink-strongText" x="26" y="243" textLength="92.5" lengthAdjust="spacingAndGlyphs">Small sample</text>
+<text class="v-smallBody v-ink-strongText" x="26" y="264" textLength="45.7" lengthAdjust="spacingAndGlyphs">50 min</text>
+<text class="v-name v-ink-strongText" x="143.5" y="243" textLength="79.1" lengthAdjust="spacingAndGlyphs">Full sample</text>
+<text class="v-smallBody v-ink-strongText" x="143.5" y="264" textLength="66.4" lengthAdjust="spacingAndGlyphs">1 h 20 min</text>
+<text class="v-name v-ink-strongText" x="331.5" y="243" textLength="92.5" lengthAdjust="spacingAndGlyphs">Small sample</text>
+<text class="v-smallBody v-ink-strongText" x="331.5" y="264" textLength="45.7" lengthAdjust="spacingAndGlyphs">50 min</text>
+<text class="v-name" x="449" y="243" textLength="92.5" lengthAdjust="spacingAndGlyphs">Small sample</text>
+<text class="v-smallBody" x="449" y="264" textLength="45.7" lengthAdjust="spacingAndGlyphs">50 min</text>
+<text class="v-name" x="566.5" y="243" textLength="79.1" lengthAdjust="spacingAndGlyphs">Full sample</text>
+<text class="v-smallBody" x="566.5" y="264" textLength="65.2" lengthAdjust="spacingAndGlyphs">1 h 35 min</text>
+</svg>

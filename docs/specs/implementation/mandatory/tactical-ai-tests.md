@@ -52,9 +52,9 @@ No Tactical AI can flank where the fire is over before anybody could have gone r
 
 ## The tests in pictures
 
-![Every Tactical AI test seen from above, by Test tier](../../../images/tactical-ai-tests.svg)
-
 Each test is drawn from above, with the Agents in blue and the Enemies in orange. The lines show the move paths of the Combatants, each from an open circle, and their shots. A page to be opened in a browser, [Tactical AI tests in pictures](../../../tactical-ai-tests.html), also explains each test, states when it passes, lists the limits of Nonsense, and draws the [Normal maps](../../design/ui/screens/test-suite-screen.md#glossary).
+
+![Every Tactical AI test seen from above, by Test tier](../../../images/tactical-ai-tests.svg)
 
 - **An example:** each drawing shows one fight, and the same test plays out differently on another seed. A drawing does not tell whether the Tactical AI passes the test.
 - **Generated:** `npm run ai:test:draw` in the [Implementation repo](implementation-placement.md#glossary) writes the picture and the page from the tests themselves, and neither must be edited by hand.

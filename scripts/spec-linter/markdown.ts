@@ -1,4 +1,4 @@
-import type { Heading, Link, Root, RootContent, Table, TableCell } from 'mdast'
+import type { Code, Heading, Image, Link, Root, RootContent, Table, TableCell } from 'mdast'
 import type { Node, Parent } from 'unist'
 import GithubSlugger from 'github-slugger'
 import { remark } from 'remark'
@@ -12,8 +12,12 @@ export interface ParsedDocument extends SourceFile {
   readonly headings: readonly Heading[]
 }
 
+/** The tree of each text that was parsed. Nobody changes a tree, so every reader of a text can share it. */
+const TREES = new Map<string, Root>()
+
 export function parseDocument(file: SourceFile): ParsedDocument {
-  const tree = remark().use(remarkGfm).parse(file.content)
+  const tree = TREES.get(file.content) ?? remark().use(remarkGfm).parse(file.content)
+  TREES.set(file.content, tree)
   return {
     ...file,
     tree,
@@ -42,6 +46,22 @@ export function isLink(node: Node): node is Link {
 
 export function isParent(node: Node): node is Parent {
   return 'children' in node && Array.isArray(node.children)
+}
+
+export function isImage(node: Node): node is Image {
+  return node.type === 'image'
+}
+
+/** Whether a node is a fenced or indented block of code. */
+export function isCodeBlock(node: Node): node is Code {
+  return node.type === 'code'
+}
+
+/** The image of a paragraph that holds nothing else. */
+export function loneImage(node: Node): Image | undefined {
+  if (node.type !== 'paragraph' || !isParent(node)) return undefined
+  const [child, ...others] = node.children
+  return child !== undefined && others.length === 0 && isImage(child) ? child : undefined
 }
 
 export function textOf(node: Node): string {

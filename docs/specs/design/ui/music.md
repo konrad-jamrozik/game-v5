@@ -35,7 +35,7 @@ The Soundtrack is authored as audio files, so that a composer adds a Track by ad
 
 The [Game build](../foundation/core-concepts.md#game-build-and-content) supplies every Track unchanged. A file the Game designer does not want played is removed from the directory, e.g. a Track rejected after review.
 
-The Track title is the file name without its extension, so that the title the Player sees is the name of the file that holds the Track. E.g., the file `GEO-4.opus` is the Track titled "GEO-4". No two Tracks have the same Track title.
+The Track title is the file name without its extension, so that the title the Player sees is the name of the file that holds the Track. E.g., the file `Dark Omen.mp3` is the Track titled "Dark Omen". No two Tracks have the same Track title.
 
 # Music settings
 

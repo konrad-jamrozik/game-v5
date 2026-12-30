@@ -28,7 +28,13 @@ import type {
   SpecificationKind,
   WordBudgets,
 } from '../scripts/spec-linter/types.ts'
-import { budgetFor, countWords, formatWordBudgets, parseWordBudgets } from '../scripts/spec-linter/word-budgets.ts'
+import {
+  budgetFor,
+  countBudgetWords,
+  countWords,
+  formatWordBudgets,
+  parseWordBudgets,
+} from '../scripts/spec-linter/word-budgets.ts'
 import { updateWordBudgets } from '../scripts/word-budgets.ts'
 
 function lines(values: readonly string[]): string {
@@ -986,6 +992,8 @@ describe('specification linter', () => {
       ['a formula in a code span', 'It costs `price = weight × rate`.'],
       ['a call of an operation', 'The player calls `undoAction()`.'],
       ['a path of an operation', 'The player reads `session.saves.list`.'],
+      ['a call of an operation in the text of an image', '![The player calls undoAction() twice.](undo.svg "Undo")'],
+      ['a call of an operation in the caption of an image', '![Undo.](undo.svg "The player calls undoAction().")'],
     ])('rejects %s in a Design specification', (_name, text) => {
       expect(diagnosticCodes(mutate(validCorpus(), alpha, 'Contract.', `Contract.\n\n${text}`))).toEqual(['SPEC615'])
     })
@@ -996,6 +1004,7 @@ describe('specification linter', () => {
       ['a diagram', '```mermaid\nflowchart TD\n  A["x = 1"]\n```'],
       ['a game data file', '```yaml\nid: parcel # weight = 1\n```'],
       ['a comparison', 'It holds while `weight >= 1`.'],
+      ['an image whose text names no operation', '![A Parcel (heavy) waits.](parcel.svg "A Parcel waits")'],
     ])('accepts %s', (_name, text) => {
       expect(diagnosticCodes(mutate(validCorpus(), alpha, 'Contract.', `Contract.\n\n${text}`))).toEqual([])
     })
@@ -1032,6 +1041,17 @@ describe('specification linter', () => {
       const diagnostics = lintSpecifications({ files: longer, wordBudgets: { awaitingCut: [], budgets } })
       expect(diagnostics.map((diagnostic) => [diagnostic.code, diagnostic.path])).toEqual([['SPEC801', alpha]])
       expect(diagnostics[0]?.message).toContain(`its budget is ${budgets[alpha]}`)
+    })
+
+    test('counts neither the words of a drawing nor those of its table of numbers', () => {
+      const drawing =
+        '![Ten words that only somebody who sees nothing ever reads.](a.svg "Its caption. Two sentences.")'
+      const numbers = '<!-- visual: numbers -->\n\n| Day | Price |\n| --- | --- |\n| 1 | 20 |\n| 2 | 30 |'
+      expect(countBudgetWords(`Four words of text.\n\n${drawing}\n\n${numbers}\n\nTwo more.`)).toBe(6)
+      expect(countBudgetWords(`Four words of text.\r\n\r\n${drawing}\r\n\r\nTwo more.`)).toBe(6)
+      // The cells of any other table count, and so does an image in a line of text.
+      expect(countBudgetWords('| Day | Price |\n| --- | --- |\n| 1 | 20 |')).toBe(4)
+      expect(countBudgetWords('See ![the lid](lid.svg) here.')).toBe(4)
     })
 
     test('requires a budget for every document and a document for every entry', () => {
@@ -1251,12 +1271,13 @@ describe('specification linter', () => {
       ['a list', '- First rule.'],
       ['a table', '| Column |\n| --- |\n| Value |'],
       ['a code block', '```text\ncode\n```'],
+      ['an image', '![A Parcel waits.](parcel.svg "A Parcel waits")\n\nIt waits.'],
       ['a subsection', '## Alpha detail\n\nDetail.'],
     ])('rejects a topic section that opens with %s instead of a lead', (_name, text) => {
       const diagnostics = lintSpecifications({ files: mutate(validCorpus(), alpha, 'Contract.', text) })
       expect(diagnostics.map((diagnostic) => diagnostic.code)).toEqual(['SPEC216'])
       expect(diagnostics[0]?.message).toBe(
-        'Section "Alpha behavior" must open with a lead paragraph before any list, table, or subsection.',
+        'Section "Alpha behavior" must open with a lead paragraph before any list, table, image, or subsection.',
       )
     })
 

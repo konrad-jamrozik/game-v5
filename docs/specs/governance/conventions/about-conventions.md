@@ -36,13 +36,17 @@ The specifications are written mostly by LLMs and read by LLMs that implement th
 
 [Overview Conventions](overview-conventions.md) answers _how does an overview orient a reader?_
 
+## Visual Conventions
+
+[Visual Conventions](visual-conventions.md) answers _how does a specification show something instead of telling it?_
+
 ## Artifact Relationships
 
 [Artifact Relationships](artifact-relationships.md) answers _how does one specification come to rely on another?_
 
 # How they relate
 
-Specification Conventions is the baseline, and the others each add detail on one part of it. Terminology Conventions, Glossary Conventions, and Overview Conventions apply to every specification, while Design Specification Conventions and Implementation Specification Conventions each apply to one Specification kind. Glossary Conventions records in each Glossary the Prohibited synonyms that Terminology Conventions defines. The index is tied to the rest of the specifications by navigation links only.
+Specification Conventions is the baseline, and the others each add detail on one part of it. Terminology Conventions, Glossary Conventions, Overview Conventions, and Visual Conventions apply to every specification, while Design Specification Conventions and Implementation Specification Conventions each apply to one Specification kind. Glossary Conventions records in each Glossary the Prohibited synonyms that Terminology Conventions defines. The index is tied to the rest of the specifications by navigation links only.
 
 <!-- generated:family-diagram:start -->
 
@@ -62,5 +66,6 @@ _Generated from the links between the specifications by `npm run docs:generate`;
 
 - **Baseline versus the specifications that build on it:** what holds for every specification changes rarely, while the rules for one Specification kind or one section change with the work on it; e.g., a new rule for formulas touches only Design Specification Conventions.
 - **Terminology Conventions versus Glossary Conventions:** Terminology Conventions decides which words a specification may use anywhere in it; Glossary Conventions decides how one section, the Glossary, is laid out.
+- **Visual Conventions versus the conventions for words:** how a specification looks changes with the taste of the Game designer and with the tools that draw it, while how it is worded does not.
 - **Conventions versus Artifact Relationships:** how the specifications reference each other changes with tooling, e.g. how a mention is recognized, while specification layout rarely does, so they are owned separately.
 - **Index versus everything else:** the index only navigates; ownership stays with each registered document.

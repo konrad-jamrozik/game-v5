@@ -1,24 +1,11 @@
 import { describe, expect, test } from 'vitest'
 
 import { checkDerivedOutputs } from '../scripts/derived-docs.ts'
-import {
-  isGeneratedDiagramFilePath,
-  renderFamilyDiagram,
-  renderFamilyDiagramFiles,
-} from '../scripts/spec-docs/generator.ts'
+import { renderFamilyDiagram, renderFamilyDiagramFiles } from '../scripts/spec-docs/generator.ts'
 import { computeFamilyArchitecture, renderFamilyArchitecture } from '../scripts/spec-docs/family-architecture.ts'
 import { computeStackLayout, renderStackDiagram } from '../scripts/spec-docs/stack-diagram.ts'
 import { computeLayers, renderSvgDiagram, type DiagramInput } from '../scripts/spec-docs/svg-diagram.ts'
-import type {
-  RelationshipKind,
-  RelationshipRecord,
-  SpecificationCorpus,
-  SpecificationRecord,
-} from '../scripts/spec-linter/types.ts'
-
-function kinds(...values: RelationshipKind[]): ReadonlySet<RelationshipKind> {
-  return new Set(values)
-}
+import type { RelationshipRecord, SpecificationCorpus, SpecificationRecord } from '../scripts/spec-linter/types.ts'
 
 function specification(id: string, family: SpecificationRecord['family']): SpecificationRecord {
   const directory = family.toLowerCase()
@@ -29,8 +16,22 @@ function relationship(dependencyId: string, dependentId: string): RelationshipRe
   return { dependencyId, dependencyPath: '', dependentId, dependentPath: '', kind: 'references' }
 }
 
-function arrowLines(svg: string): string[] {
-  return svg.split('\n').filter((line) => line.includes('class="edge ') && !line.includes(' H '))
+/** The IDs of the boxes at the two ends of every arrow. */
+function arrowEnds(svg: string): string[] {
+  return [...svg.matchAll(/ data-ends="([^"]*)"/g)].map((match) => match[1] ?? '')
+}
+
+/** What the drawing says, one entry for each line of text. */
+function textsOf(svg: string): string[] {
+  return [...svg.matchAll(/<text [^>]*>([^<]*)<\/text>/g)].map((match) => match[1] ?? '')
+}
+
+function boxesOf(svg: string): { x: number; y: number; width: number }[] {
+  return [...svg.matchAll(/<rect class="v-box" x="([\d.-]+)" y="([\d.-]+)" width="([\d.]+)"/g)].map((match) => ({
+    x: Number(match[1]),
+    y: Number(match[2]),
+    width: Number(match[3]),
+  }))
 }
 
 function mechanicsCorpus(): SpecificationCorpus {
@@ -105,10 +106,10 @@ describe('SVG diagram renderer', () => {
       { id: 'D', lines: ['D — Delta'], layer: 3 },
     ],
     edges: [
-      { from: 'A', to: 'B', kinds: kinds('references') },
-      { from: 'A', to: 'C', kinds: kinds('references') },
-      { from: 'B', to: 'C', kinds: kinds('references') },
-      { from: 'C', to: 'D', kinds: kinds('references') },
+      { from: 'A', to: 'B' },
+      { from: 'A', to: 'C' },
+      { from: 'B', to: 'C' },
+      { from: 'C', to: 'D' },
     ],
     showLayerLabels: true,
   }
@@ -118,35 +119,34 @@ describe('SVG diagram renderer', () => {
     expect(svg).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="\d+" height="\d+" viewBox="0 0 \d+ \d+"/)
     expect(svg).toContain('aria-label="Sample &quot;diagram&quot; &amp; more"')
     expect(svg).toContain('A — Alpha &lt;One&gt;')
-    for (const layer of ['LAYER 1', 'LAYER 2', 'LAYER 3']) expect(svg).toContain(layer)
+    expect(textsOf(svg)).toEqual(expect.arrayContaining(['Layer 1', 'Layer 2', 'Layer 3']))
     expect(svg.endsWith('</svg>\n')).toBe(true)
   })
 
-  test('draws one references arrow per edge and a legend of only the references style', () => {
+  test('draws one arrow per edge and a legend that says what an arrow means', () => {
     const svg = renderSvgDiagram(input)
-    const arrows = arrowLines(svg)
-    expect(arrows).toHaveLength(4)
-    expect(
-      arrows.every((line) => line.includes('class="edge edge-references" marker-end="url(#head-references)"')),
-    ).toBe(true)
-    expect(svg.match(/>referenced by</g)).toHaveLength(1)
-    expect(svg).not.toContain('>another family<')
+    expect(arrowEnds(svg).toSorted()).toEqual(['A B', 'A C', 'B C', 'C D'])
+    expect(textsOf(svg).filter((text) => text === 'referenced by')).toHaveLength(1)
+    expect(textsOf(svg)).not.toContain('another family')
   })
 
-  test('draws no legend entry for the references style when there is no arrow', () => {
+  test('tells in the tooltip of a box what its arrows lead to and where they come from', () => {
+    const svg = renderSvgDiagram(input)
+    expect(svg).toContain(
+      '<g class="v-tip" data-id="B"><title>References: A — Alpha &lt;One&gt;\nReferenced by: C — Gamma</title>',
+    )
+  })
+
+  test('draws no legend entry for the arrows when there is none', () => {
     const svg = renderSvgDiagram({ ...input, edges: [] })
-    expect(arrowLines(svg)).toHaveLength(0)
-    expect(svg).not.toContain('>referenced by<')
+    expect(arrowEnds(svg)).toEqual([])
+    expect(textsOf(svg)).not.toContain('referenced by')
   })
 
   test('keeps boxes of one layer apart and omits layer labels on request', () => {
     const svg = renderSvgDiagram({ ...input, showLayerLabels: false })
-    expect(svg).not.toContain('LAYER')
-    const boxes = [...svg.matchAll(/<rect class="box" x="([\d.-]+)" y="([\d.-]+)" width="([\d.]+)"/g)].map((match) => ({
-      x: Number(match[1]),
-      y: Number(match[2]),
-      width: Number(match[3]),
-    }))
+    expect(textsOf(svg).filter((text) => text.startsWith('Layer '))).toEqual([])
+    const boxes = boxesOf(svg)
     expect(boxes).toHaveLength(4)
     for (const [index, first] of boxes.entries()) {
       for (const second of boxes.slice(index + 1)) {
@@ -168,18 +168,12 @@ describe('SVG diagram renderer', () => {
           layer: 2,
         })),
       ],
-      edges: Array.from({ length: 12 }, (_, index) => ({
-        from: 'ROOT',
-        to: `N${String(index).padStart(2, '0')}`,
-        kinds: kinds('references'),
-      })),
+      edges: Array.from({ length: 12 }, (_, index) => ({ from: 'ROOT', to: `N${String(index).padStart(2, '0')}` })),
       showLayerLabels: true,
     }
     const svg = renderSvgDiagram(wide)
-    const rowTops = new Set([...svg.matchAll(/<rect class="box" x="[\d.-]+" y="([\d.-]+)"/g)].map((match) => match[1]))
-    expect(rowTops.size).toBeGreaterThan(2)
-    expect(svg.match(/LAYER 2/g)).toHaveLength(1)
-    expect(svg).not.toContain('LAYER 3')
+    expect(new Set(boxesOf(svg).map((box) => box.y)).size).toBeGreaterThan(2)
+    expect(textsOf(svg).filter((text) => text.startsWith('Layer '))).toEqual(['Layer 1', 'Layer 2'])
   })
 
   test('produces identical output repeatedly and regardless of input order', () => {
@@ -216,38 +210,17 @@ describe('family SVG diagrams', () => {
       'docs/images/diagrams/mechanics-family-within.svg',
       'docs/images/diagrams/mechanics-family-across.svg',
     ])
-    for (const path of files.keys()) expect(isGeneratedDiagramFilePath(path)).toBe(true)
     const within = files.get('docs/images/diagrams/mechanics-family-within.svg') ?? ''
-    expect(within).toContain('LAYER 3')
-    expect(within).toContain('TOP — Title TOP')
-    expect(within).not.toContain(' family<')
+    expect(textsOf(within)).toContain('Layer 3')
+    expect(textsOf(within)).toContain('TOP — Title TOP')
+    expect(textsOf(within).filter((text) => text.endsWith(' family'))).toEqual([])
     // BASE → MID, MID → TOP, and BASE → TOP; the duplicate BASE → MID reference is drawn once.
-    expect(arrowLines(within)).toHaveLength(3)
-    expect(arrowLines(within).every((line) => line.includes('class="edge edge-references"'))).toBe(true)
+    expect(arrowEnds(within)).toHaveLength(3)
     const across = files.get('docs/images/diagrams/mechanics-family-across.svg') ?? ''
-    expect(across).toContain('>Foundation family<')
-    expect(across).toContain('>Guidance family<')
-    expect(across).toContain('>another family<')
-    expect(across).not.toContain('LAYER')
+    expect(textsOf(across)).toEqual(expect.arrayContaining(['Foundation family', 'Guidance family', 'another family']))
+    expect(textsOf(across).filter((text) => text.startsWith('Layer '))).toEqual([])
     // BASE and MID relate to other families identically, so they share one box.
-    expect(across.match(/<rect class="box"/g)).toHaveLength(2)
-  })
-
-  test('recognizes the file names of generated diagrams', () => {
-    for (const fileName of [
-      'specification-stack.svg',
-      'family-architecture.svg',
-      'references-all.svg',
-      'references-game.svg',
-      'references-governance.svg',
-      'mechanics-family-within.svg',
-      'mechanics-family-across.svg',
-    ]) {
-      expect(isGeneratedDiagramFilePath(`docs/images/diagrams/${fileName}`)).toBe(true)
-    }
-    expect(isGeneratedDiagramFilePath('docs/images/diagrams/hand-made.svg')).toBe(false)
-    expect(isGeneratedDiagramFilePath('docs/images/diagrams/nested/references-all.svg')).toBe(false)
-    expect(isGeneratedDiagramFilePath('docs/images/references-all.svg')).toBe(false)
+    expect(boxesOf(across)).toHaveLength(2)
   })
 
   test('renders files only for a family whose overview exists', () => {
@@ -329,7 +302,7 @@ describe('specification stack diagram', () => {
 
   test('renders every layer and the layer captions', () => {
     const svg = renderStackDiagram(stackCorpus())
-    expect(svg).toContain('LAYER 4')
+    expect(textsOf(svg)).toContain('Layer 4')
     expect(svg).toContain(
       'Mechanics, from its top layer to its bottom layer: Title TURN; Title TWO; Title ONE; Title DOM',
     )
@@ -374,12 +347,11 @@ describe('family architecture diagram', () => {
   test('draws the game engine, the Families above it, and one arrow per Family it builds on', () => {
     const corpus = architectureCorpus()
     const svg = renderFamilyArchitecture(corpus, computeFamilyArchitecture(corpus, families))
-    expect(svg).toContain('>Game engine<')
-    expect(svg).toContain('>Guidance<')
+    expect(textsOf(svg)).toEqual(expect.arrayContaining(['Game engine', 'Guidance', 'builds on']))
     expect(svg).toContain('Guidance builds on Foundation and UI')
     expect(svg).toContain('Content has no specifications yet, so no relationships either.')
     expect(svg).toContain('Every specification also follows the Governance specifications, which are not drawn.')
-    expect(svg.match(/class="arrow"/g)).toHaveLength(3)
+    expect(arrowEnds(svg)).toEqual(['guidance engine', 'guidance ui', 'ui engine'])
   })
 
   test('widens the canvas so that a row of many Families fits', () => {
@@ -391,12 +363,10 @@ describe('family architecture diagram', () => {
     }
     const svg = renderFamilyArchitecture(corpus, computeFamilyArchitecture(corpus, [...wide]))
     const width = Number(/<svg [^>]*width="(\d+)"/.exec(svg)?.[1])
-    const boxes = [...svg.matchAll(/<rect class="box" x="([\d.]+)" y="[\d.]+" width="(\d+)"/g)].map((match) => ({
-      left: Number(match[1]),
-      right: Number(match[1]) + Number(match[2]),
-    }))
-    expect(boxes).toHaveLength(5)
-    expect(Math.max(...boxes.map((box) => box.right))).toBeLessThan(width)
-    expect(Math.min(...boxes.map((box) => box.left))).toBeGreaterThan(0)
+    // The five Families above the game engine, and the game engine itself.
+    const boxes = boxesOf(svg)
+    expect(boxes).toHaveLength(6)
+    expect(Math.max(...boxes.map((box) => box.x + box.width))).toBeLessThan(width)
+    expect(Math.min(...boxes.map((box) => box.x))).toBeGreaterThan(0)
   })
 })

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="452" viewBox="0 0 1040 452" role="img" aria-label="Five codes. A frame says who decides in a flow: a thick orange one means the Game designer, a dashed orange one means both together, i.e. the Game designer and an LLM, and a thin grey one means an LLM alone. A line says where it leads in a flow: a white one to the next step, while a blue one is a way back and a dashed grey one is only information. The ground of a cell says how strongly it holds in a matrix: gold is fully, dark gold is in part, and grey is not at all. A sign says how good it is in a table of results: a green circle is good, a yellow diamond means take care, and a red square is bad. The colour of a line says which series it is in a chart: blue is the first series, orange is the second series, and grey is the third series." data-smallest-text="18">
+<!-- Drawn by visuals/visual-conventions/colour-codes.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-body{font:400 18px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-note{font:400 18px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-title{font:600 23px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-agent{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-back{fill:none;stroke:#4AA3DF;stroke-width:2}
+.v-backHead{fill:#4AA3DF}
+.v-badFill{fill:#FF7F78}
+.v-both{fill:#151512;stroke:#FF7A1A;stroke-width:3;stroke-dasharray:10 6}
+.v-careFill{fill:#E3C14B}
+.v-designer{fill:#151512;stroke:#FF7A1A;stroke-width:4}
+.v-first{fill:none;stroke:#4AA3DF;stroke-width:2.5;stroke-linejoin:round}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-go{fill:none;stroke:#E8E4D8;stroke-width:2}
+.v-goHead{fill:#E8E4D8}
+.v-goodFill{fill:#B7C77A}
+.v-group{fill:#151512}
+.v-hit{fill:transparent}
+.v-info{fill:none;stroke:#9C978A;stroke-width:2;stroke-dasharray:6 5}
+.v-infoHead{fill:#9C978A}
+.v-partlyFill{fill:#332B12}
+.v-raised{fill:#22211C}
+.v-second{fill:none;stroke:#F07015;stroke-width:2.5;stroke-linejoin:round}
+.v-secondDot{fill:#F07015;stroke:#0D0D0B;stroke-width:2}
+.v-strongFill{fill:#6B5716}
+.v-third{fill:none;stroke:#B8B3A6;stroke-width:2.5;stroke-linejoin:round}
+.v-thirdDot{fill:#B8B3A6;stroke:#0D0D0B;stroke-width:2}
+.v-middle{text-anchor:middle}
+.v-ink-bad{fill:#FF7F78}
+.v-ink-gold{fill:#E3C14B}
+.v-ink-good{fill:#B7C77A}
+.v-ink-partlyText{fill:#EBD88F}
+.v-ink-soft{fill:#B8B3A6}
+.v-ink-strongText{fill:#FFF6D6}
+</style>
+<rect width="1040" height="452" fill="#0D0D0B"/>
+<rect class="v-group" x="0" y="0" width="1040" height="196"/>
+<rect class="v-group" x="0" y="212" width="336" height="240"/>
+<rect class="v-strongFill" x="24" y="304" width="200" height="38"/>
+<rect class="v-partlyFill" x="24" y="350" width="200" height="38"/>
+<rect class="v-raised" x="24" y="396" width="200" height="38"/>
+<rect class="v-group" x="352" y="212" width="336" height="240"/>
+<rect class="v-group" x="704" y="212" width="336" height="240"/>
+<path class="v-go" d="M316 146H368"/>
+<path class="v-goHead" d="M378 146L367 151V141Z"/>
+<path class="v-back" d="M552 146H604"/>
+<path class="v-backHead" d="M614 146L603 151V141Z"/>
+<path class="v-info" d="M788 146H840"/>
+<path class="v-infoHead" d="M850 146L839 151V141Z"/>
+<path class="v-first" d="M728 323H792"/>
+<path class="v-second" d="M728 369H792"/>
+<path class="v-third" d="M728 415H792"/>
+<rect class="v-designer" x="318" y="26" width="208" height="58"/>
+<rect class="v-both" x="553.5" y="25.5" width="209" height="59"/>
+<rect class="v-agent" x="788.8" y="24.8" width="210.5" height="60.5"/>
+<path class="v-goodFill" d="M378 323a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-careFill" d="M385 360l9 9l-9 9l-9 -9Z"/>
+<path class="v-badFill" d="M378 408h14v14h-14Z"/>
+<circle class="v-firstDot" cx="760" cy="323" r="6"/>
+<circle class="v-secondDot" cx="760" cy="369" r="6"/>
+<circle class="v-thirdDot" cx="760" cy="415" r="6"/>
+<text class="v-title" x="24" y="48" textLength="209.4" lengthAdjust="spacingAndGlyphs">A frame says who decides</text>
+<text class="v-note" x="24" y="74" textLength="63.1" lengthAdjust="spacingAndGlyphs">in a flow</text>
+<text class="v-body v-middle" x="422" y="62" textLength="143.7" lengthAdjust="spacingAndGlyphs">the Game designer</text>
+<text class="v-body v-middle" x="658" y="62" textLength="105.9" lengthAdjust="spacingAndGlyphs">both together</text>
+<text class="v-body v-middle" x="894" y="62" textLength="100.3" lengthAdjust="spacingAndGlyphs">an LLM alone</text>
+<text class="v-title" x="24" y="144" textLength="202.9" lengthAdjust="spacingAndGlyphs">A line says where it leads</text>
+<text class="v-note" x="24" y="170" textLength="63.1" lengthAdjust="spacingAndGlyphs">in a flow</text>
+<text class="v-body" x="392" y="152" textLength="100.7" lengthAdjust="spacingAndGlyphs">the next step</text>
+<text class="v-body" x="628" y="152" textLength="83" lengthAdjust="spacingAndGlyphs">a way back</text>
+<text class="v-body" x="864" y="152" textLength="125.4" lengthAdjust="spacingAndGlyphs">only information</text>
+<text class="v-title" x="24" y="250" textLength="167.6" lengthAdjust="spacingAndGlyphs">How strongly it holds</text>
+<text class="v-note" x="24" y="276" textLength="79.8" lengthAdjust="spacingAndGlyphs">in a matrix</text>
+<text class="v-body v-ink-strongText" x="38" y="329" textLength="32.1" lengthAdjust="spacingAndGlyphs">fully</text>
+<text class="v-body v-ink-partlyText" x="38" y="375" textLength="49.4" lengthAdjust="spacingAndGlyphs">in part</text>
+<text class="v-body v-ink-soft" x="38" y="421" textLength="65.5" lengthAdjust="spacingAndGlyphs">not at all</text>
+<text class="v-title" x="376" y="250" textLength="112" lengthAdjust="spacingAndGlyphs">How good it is</text>
+<text class="v-note" x="376" y="276" textLength="145" lengthAdjust="spacingAndGlyphs">in a table of results</text>
+<text class="v-body v-ink-good" x="408" y="329" textLength="38.5" lengthAdjust="spacingAndGlyphs">good</text>
+<text class="v-body v-ink-gold" x="408" y="375" textLength="71.6" lengthAdjust="spacingAndGlyphs">take care</text>
+<text class="v-body v-ink-bad" x="408" y="421" textLength="28.4" lengthAdjust="spacingAndGlyphs">bad</text>
+<text class="v-title" x="728" y="250" textLength="137.4" lengthAdjust="spacingAndGlyphs">Which series it is</text>
+<text class="v-note" x="728" y="276" textLength="71" lengthAdjust="spacingAndGlyphs">in a chart</text>
+<text class="v-body" x="808" y="329" textLength="111.8" lengthAdjust="spacingAndGlyphs">the first series</text>
+<text class="v-body" x="808" y="375" textLength="135.6" lengthAdjust="spacingAndGlyphs">the second series</text>
+<text class="v-body" x="808" y="421" textLength="116.1" lengthAdjust="spacingAndGlyphs">the third series</text>
+</svg>

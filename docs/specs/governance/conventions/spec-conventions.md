@@ -12,7 +12,7 @@
 
 Specifications hold what the code cannot say about the game: what its words mean, why its systems exist, and what must stay true however the code is arranged. Where a specification states something, code and tests follow it; the exact rules, and everything else no specification states, are decided by the code. The [game design brief](../../../game-design-brief.md) explains intent and strategic tensions; the specifications turn those ideas into named concepts and outlined systems.
 
-Every specification is written the same way, so a reader who knows one can find their way in any other: the same layout, one statement of every rule, exact wording, and visible marks for what is not settled. What a specification may contain differs by Specification kind, and further conventions add detail on terminology, Glossaries, Overviews, and each Specification kind.
+Every specification is written the same way, so a reader who knows one can find their way in any other: the same layout, one statement of every rule, exact wording, and visible marks for what is not settled. What a specification may contain differs by Specification kind, and further conventions add detail on one part of a specification or on one Specification kind.
 
 # Glossary
 
@@ -28,6 +28,7 @@ What a specification is and how it is identified and classified.
 | Family | A subdivision of a Specification kind that is a specification's single ownership category, declared in metadata and mapped to its directory. |  |
 | Design specification | A specification of the Design Specification kind, which describes the game itself. |  |
 | Requirement | A normative statement with a stable identifier that defines implementable behavior or a constraint. |  |
+| Visual | What a specification shows instead of telling it: a drawing, a chart, a coloured table, a try-out, or a picture of a screen of the game. |  |
 | Set-aside task | One piece of work the Game designer has set aside for later, recorded in [TODOs](../process/todos.md) until it is done. Unlike a TODO, it need not be missing content of any one specification. | Work item; backlog item |
 
 ## Artifacts
@@ -154,7 +155,15 @@ Write about the subject, not about the document. Do not announce what a section 
 
 ### Orientation before detail
 
-Every topic section, and every subsection that states rules, opens with a lead: one to three sentences saying what the subject of the section is for or which problem its rules solve, before any list, table, subsection, or rule. E.g., a section on refunds opens "A refund returns money the store should not keep, e.g. for goods that never arrived," and then lists the rules; it does not open with "Refunds follow these rules:".
+Every topic section, and every subsection that states rules, opens with a lead: one to three sentences saying what the subject of the section is for or which problem its rules solve, before any list, table, Visual, subsection, or rule. E.g., a section on refunds opens "A refund returns money the store should not keep, e.g. for goods that never arrived," and then lists the rules; it does not open with "Refunds follow these rules:".
+
+## Showing what can be seen
+
+A drawing shows at a glance what a paragraph leaves the reader to work out. Whatever has a shape, an order, a place, or a size is therefore [shown by a Visual](visual-conventions.md#kinds-of-visuals), and the words say only what the Visual cannot.
+
+What the Game designer has been shown as a Visual, e.g. on a page with a plan, goes into the specification as a Visual of the same quality or better, with the content of today. It is never turned into a plain table, a Mermaid chart, or a paragraph.
+
+Text that has never had a Visual may stay without one until it is next rewritten.
 
 ## Handling sections that do not apply
 
@@ -194,7 +203,7 @@ Part of a specification's quality can be checked by a machine and the rest only 
 
 A rule against repeating needs judgement to apply, so a count backs it: a specification cannot grow unnoticed.
 
-Every document under `docs/specs` has a word budget, recorded in `docs/specs/word-budgets.json`, and the linter rejects a document that exceeds its budget. A budget is the size of the document when the budget was last set, plus one tenth, so a correction fits and a new section does not. Words are added to a specification only to state what [its Specification kind admits](#what-belongs-in-a-specification). When they do not fit, raise the budget in the same change with `npm run specs:budget -- raise <path>`, so that the growth is one visible line of that change. A new document receives its budget with `npm run specs:budget -- cut <path>`.
+Every document under `docs/specs` has a word budget, recorded in `docs/specs/word-budgets.json`, and the linter rejects a document that exceeds its budget. A budget is the size of the document when the budget was last set, plus one tenth, so a correction fits and a new section does not. The [words of a Visual](visual-conventions.md#words-of-a-visual) count toward no budget, because they only repeat what it shows. Words are added to a specification only to state what [its Specification kind admits](#what-belongs-in-a-specification). When they do not fit, raise the budget in the same change with `npm run specs:budget -- raise <path>`, so that the growth is one visible line of that change. A new document receives its budget with `npm run specs:budget -- cut <path>`.
 
 A document that the budgets file lists as awaiting its cut was written before the rules against repetition. The linter does not apply those rules to it, and its budget allows almost no growth. Once it is rewritten to follow them, `npm run specs:budget -- cut <path>` removes it from the list.
 

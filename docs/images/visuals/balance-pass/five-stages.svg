@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1010" viewBox="0 0 1000 1010" role="img" aria-label="Five stages from top to bottom, each with who does it and how long it takes. 1. Set the values, the Game designer: rough values that they believe in. Every later stage corrects them. 2. Estimate, both together, in minutes: do the Agents grow as fast as the Enemies? What do the Limit cases allow? 3. Fight, the agent, in hours: what is not worth its price? Do the Combat rating and the Odds of a Mission foretell the winner? 4. Play Campaigns, the agent, in minutes to hours: the Basic Autopilot AI plays many Campaigns. Why do they miss a Balance target? 5. Play it, the Game designer: is it fun? No number can tell that. Each stage hands something to the next one: the values, the teams that a Player could have, a right Combat rating and right odds, and that the Balance targets hold. When it is fun, the game is balanced. Four loops lead back to the values. Loop 1, from stage 2: Agents or money grow too slowly or too fast. Loop 2, from stage 3: a Weapon or an Enemy is too strong or too weak. Loop 3, from stage 4: the Campaigns miss a Balance target. Loop 4, from stage 5: it meets the Balance targets but feels wrong. A correction leads from stage 4 to stage 2: what a Player really had." data-smallest-text="16">
+<!-- Drawn by visuals/balance-pass/five-stages.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-body{font:400 18px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-note{font:400 18px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-title{font:600 23px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-agent{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-back{fill:none;stroke:#4AA3DF;stroke-width:2}
+.v-backHead{fill:#4AA3DF}
+.v-both{fill:#151512;stroke:#FF7A1A;stroke-width:3;stroke-dasharray:10 6}
+.v-designer{fill:#151512;stroke:#FF7A1A;stroke-width:4}
+.v-final{fill:#22211C}
+.v-go{fill:none;stroke:#E8E4D8;stroke-width:2}
+.v-goHead{fill:#E8E4D8}
+.v-info{fill:none;stroke:#9C978A;stroke-width:2;stroke-dasharray:6 5}
+.v-infoHead{fill:#9C978A}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1000" height="1010" fill="#0D0D0B"/>
+<path class="v-go" d="M500 130V186"/>
+<path class="v-goHead" d="M500 196L495 185H505Z"/>
+<path class="v-go" d="M500 308V364"/>
+<path class="v-goHead" d="M500 374L495 363H505Z"/>
+<path class="v-go" d="M500 486V542"/>
+<path class="v-goHead" d="M500 552L495 541H505Z"/>
+<path class="v-go" d="M500 664V720"/>
+<path class="v-goHead" d="M500 730L495 719H505Z"/>
+<path class="v-go" d="M500 842V884"/>
+<path class="v-goHead" d="M500 894L495 883H505Z"/>
+<path class="v-back" d="M730 232H782V106H742"/>
+<path class="v-backHead" d="M732 106L743 101V111Z"/>
+<path class="v-back" d="M270 431H222V106H258"/>
+<path class="v-backHead" d="M268 106L257 111V101Z"/>
+<path class="v-back" d="M730 638H964V48H742"/>
+<path class="v-backHead" d="M732 48L743 43V53Z"/>
+<path class="v-back" d="M270 787H34V48H258"/>
+<path class="v-backHead" d="M268 48L257 53V43Z"/>
+<path class="v-info" d="M730 584H782V282H742"/>
+<path class="v-infoHead" d="M732 282L743 277V287Z"/>
+<path class="v-back" d="M538.5 984H566.5"/>
+<path class="v-backHead" d="M576.5 984L565.5 989V979Z"/>
+<path class="v-info" d="M693.8 984H721.8"/>
+<path class="v-infoHead" d="M731.8 984L720.8 989V979Z"/>
+<rect class="v-designer" x="272" y="22" width="456" height="106"/>
+<rect class="v-both" x="271.5" y="199.5" width="457" height="107"/>
+<rect class="v-agent" x="270.8" y="376.8" width="458.5" height="108.5"/>
+<rect class="v-agent" x="270.8" y="554.8" width="458.5" height="108.5"/>
+<rect class="v-designer" x="272" y="734" width="456" height="106"/>
+<rect class="v-final" x="370" y="896" width="260" height="50"/>
+<rect class="v-designer" x="36" y="977" width="26" height="15"/>
+<rect class="v-both" x="236.5" y="976.5" width="27" height="16"/>
+<rect class="v-agent" x="401.1" y="975.8" width="28.5" height="17.5"/>
+<text class="v-title" x="288" y="53" textLength="128.8" lengthAdjust="spacingAndGlyphs">1. Set the values</text>
+<text class="v-note v-end" x="712" y="53" textLength="147.4" lengthAdjust="spacingAndGlyphs">The Game designer</text>
+<text class="v-body" x="288" y="80" textLength="255" lengthAdjust="spacingAndGlyphs">Rough values that they believe in.</text>
+<text class="v-body" x="288" y="102" textLength="246.4" lengthAdjust="spacingAndGlyphs">Every later stage corrects them.</text>
+<text class="v-title" x="288" y="231" textLength="90" lengthAdjust="spacingAndGlyphs">2. Estimate</text>
+<text class="v-note v-end" x="712" y="231" textLength="195.8" lengthAdjust="spacingAndGlyphs">Both together, in minutes</text>
+<text class="v-body" x="288" y="258" textLength="333.1" lengthAdjust="spacingAndGlyphs">Do the Agents grow as fast as the Enemies?</text>
+<text class="v-body" x="288" y="280" textLength="236" lengthAdjust="spacingAndGlyphs">What do the Limit cases allow?</text>
+<text class="v-title" x="288" y="409" textLength="59.3" lengthAdjust="spacingAndGlyphs">3. Fight</text>
+<text class="v-note v-end" x="712" y="409" textLength="146.2" lengthAdjust="spacingAndGlyphs">The agent, in hours</text>
+<text class="v-body" x="288" y="436" textLength="375.2" lengthAdjust="spacingAndGlyphs">What is not worth its price? Do the Combat rating</text>
+<text class="v-body" x="288" y="458" textLength="346" lengthAdjust="spacingAndGlyphs">and the Odds of a Mission foretell the winner?</text>
+<text class="v-title" x="288" y="587" textLength="146.7" lengthAdjust="spacingAndGlyphs">4. Play Campaigns</text>
+<text class="v-note v-end" x="712" y="587" textLength="232.1" lengthAdjust="spacingAndGlyphs">The agent, in minutes to hours</text>
+<text class="v-body" x="288" y="614" textLength="350.5" lengthAdjust="spacingAndGlyphs">The Basic Autopilot AI plays many Campaigns.</text>
+<text class="v-body" x="288" y="636" textLength="269.9" lengthAdjust="spacingAndGlyphs">Why do they miss a Balance target?</text>
+<text class="v-title" x="288" y="765" textLength="68.6" lengthAdjust="spacingAndGlyphs">5. Play it</text>
+<text class="v-note v-end" x="712" y="765" textLength="147.4" lengthAdjust="spacingAndGlyphs">The Game designer</text>
+<text class="v-body" x="288" y="792" textLength="64.7" lengthAdjust="spacingAndGlyphs">Is it fun?</text>
+<text class="v-body" x="288" y="814" textLength="183.5" lengthAdjust="spacingAndGlyphs">No number can tell that.</text>
+<text class="v-title v-middle" x="500" y="929" textLength="174.8" lengthAdjust="spacingAndGlyphs">The game is balanced</text>
+<text class="v-note" x="514" y="168" textLength="78" lengthAdjust="spacingAndGlyphs">the values</text>
+<text class="v-note" x="514" y="337" textLength="124.8" lengthAdjust="spacingAndGlyphs">the teams that a</text>
+<text class="v-note" x="514" y="358" textLength="133.4" lengthAdjust="spacingAndGlyphs">Player could have</text>
+<text class="v-note" x="514" y="515" textLength="162" lengthAdjust="spacingAndGlyphs">a right Combat rating</text>
+<text class="v-note" x="514" y="536" textLength="109.4" lengthAdjust="spacingAndGlyphs">and right odds</text>
+<text class="v-note" x="514" y="702" textLength="186.5" lengthAdjust="spacingAndGlyphs">the Balance targets hold</text>
+<text class="v-note" x="514" y="873" textLength="56.5" lengthAdjust="spacingAndGlyphs">it is fun</text>
+<text class="v-name" x="797" y="150" textLength="43.2" lengthAdjust="spacingAndGlyphs">Loop 1</text>
+<text class="v-note" x="797" y="171" textLength="129" lengthAdjust="spacingAndGlyphs">Agents or money</text>
+<text class="v-note" x="797" y="192" textLength="118.6" lengthAdjust="spacingAndGlyphs">grow too slowly</text>
+<text class="v-note" x="797" y="213" textLength="79.3" lengthAdjust="spacingAndGlyphs">or too fast</text>
+<text class="v-name v-end" x="208" y="236" textLength="46.2" lengthAdjust="spacingAndGlyphs">Loop 2</text>
+<text class="v-note v-end" x="208" y="257" textLength="117.5" lengthAdjust="spacingAndGlyphs">a Weapon or an</text>
+<text class="v-note v-end" x="208" y="278" textLength="152.2" lengthAdjust="spacingAndGlyphs">Enemy is too strong</text>
+<text class="v-note v-end" x="208" y="299" textLength="89.2" lengthAdjust="spacingAndGlyphs">or too weak</text>
+<text class="v-name" x="797" y="670" textLength="46.2" lengthAdjust="spacingAndGlyphs">Loop 3</text>
+<text class="v-note" x="797" y="691" textLength="154.2" lengthAdjust="spacingAndGlyphs">the Campaigns miss</text>
+<text class="v-note" x="797" y="712" textLength="125" lengthAdjust="spacingAndGlyphs">a Balance target</text>
+<text class="v-name" x="49" y="690" textLength="46.9" lengthAdjust="spacingAndGlyphs">Loop 4</text>
+<text class="v-note" x="49" y="711" textLength="157.2" lengthAdjust="spacingAndGlyphs">it meets the Balance</text>
+<text class="v-note" x="49" y="732" textLength="126.4" lengthAdjust="spacingAndGlyphs">targets but feels</text>
+<text class="v-note" x="49" y="753" textLength="47.9" lengthAdjust="spacingAndGlyphs">wrong</text>
+<text class="v-name" x="797" y="420" textLength="73.5" lengthAdjust="spacingAndGlyphs">Correction</text>
+<text class="v-note" x="797" y="441" textLength="101.7" lengthAdjust="spacingAndGlyphs">what a Player</text>
+<text class="v-note" x="797" y="462" textLength="73.1" lengthAdjust="spacingAndGlyphs">really had</text>
+<text class="v-smallNote" x="74" y="990" textLength="131" lengthAdjust="spacingAndGlyphs">The Game designer</text>
+<text class="v-smallNote" x="275" y="990" textLength="95.4" lengthAdjust="spacingAndGlyphs">Both together</text>
+<text class="v-smallNote" x="440.4" y="990" textLength="68.1" lengthAdjust="spacingAndGlyphs">The agent</text>
+<text class="v-smallNote" x="588.5" y="990" textLength="75.3" lengthAdjust="spacingAndGlyphs">A way back</text>
+<text class="v-smallNote" x="743.8" y="990" textLength="112.7" lengthAdjust="spacingAndGlyphs">Only information</text>
+</svg>
