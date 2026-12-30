@@ -20,7 +20,7 @@ Each topic section below is one [Set-aside task](../conventions/spec-conventions
 
 Bring the diagrams, tables, and other visuals that the Game designer liked on the agent's claude.ai pages into the specifications that were written from those pages, probably as HTML pages in place of Markdown. In Markdown the Game designer finds them much harder to read. The content comes from the specification of today, because the pages may be out of date, and only the visuals come from the page. A specification that never had such a page stays in Markdown.
 
-The T3 thread surveys the pages of the last two months and then writes a page with the plan: which specification is upgraded from which page, and what the new specification of the visual language says. That page did not exist yet when this task was added. Put its link here once it does.
+The T3 thread has compared the pages of the last two months with the specifications. The plan is on the page "Visual specs plan", <https://claude.ai/artifact/SA3PQEbdfaECZkMh4UAEkL>. It names 24 specifications to upgrade, in five steps, and says for each from which page its visuals come and what in them has to be renewed. It also says what the new specification of the visual language holds. It ends with four questions, A to D, and nothing is upgraded before the Game designer has answered them.
 
 What the Game designer already decided:
 
