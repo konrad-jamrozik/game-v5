@@ -119,6 +119,21 @@ When pointing the user at a document under `docs/` or at a section of it, link i
 
 For a file without a page, e.g. a skill, and for a change that is not pushed yet, use a Markdown link whose target is the file's absolute local path followed by a heading anchor, e.g. `[Campaign and Session](/abs/path/to/repo/docs/specs/foundation/core-concepts.md#campaign-and-session)`. Build the absolute path from the current working directory (the repository root), not from a remembered location. The Claude desktop app opens such links in its local Markdown preview pane at that anchor. Do not use relative paths, repository-root paths with a leading slash, plain `path:line` text, or URLs of files on github.com; these were tried and do not give the user a working anchored preview link.
 
+## Asking the Game designer to decide
+
+Whenever an Artifact needs answers from the Game designer, it ends with a section "Decisions for you to make". They must be able to answer it without searching for what a question means:
+
+- **One question for each decision:** it has a letter, so that they can answer e.g. "G: yes, H: no". The letters go on from the last page on the same subject, so no letter means two things.
+- **What each question says:** what is to be decided, what a yes leads to, and what you recommend and why. When a plain yes to every recommendation is enough, say that "Yes to all" is a full answer.
+- **Everything named is a link:** each drawing, chart, table row, proposal, or term that a question names leads to the exact place that shows it, not to the top of a page. Give that place an `id` if it has none.
+- **Names beside numbers:** never name a thing by its number or letter alone, e.g. write "suggestion 4, Faster recovery" and not "4".
+- **Links look like links:** they have a colour of their own, in the light and in the dark theme, and are underlined.
+- **Links that leave the page:** each has a mark that says what it opens, e.g. "↗ other artifact" or "↗ specification", and opens in a new tab with `target="_blank" rel="noopener"`, so that the page with the questions stays open. A link within the page has no mark.
+
+The rules for links hold for the whole Artifact, and not only for this section. In chat, the same rules hold for each question, except for the colour, the mark, and the new tab, which chat does not let you choose.
+
+Before you ask for the answers, check that each link within the page leads to an `id` that exists, and each other one to a page and a heading that exist.
+
 ## Committing and publishing changes
 
 This section is standing authorization: once repository changes are complete and `npm run check` passes, commit and push them without asking the user for confirmation first. Commit and push directly to `main`; do not use feature or session branches unless the user asks. After pushing, give the user a link to the commit's diff view so they can see exactly what was committed, in the form `https://github.com/konrad-jamrozik/game-v5/commit/<full-sha>`.
