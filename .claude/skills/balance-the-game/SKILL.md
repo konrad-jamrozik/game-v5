@@ -15,8 +15,8 @@ Every command below runs in `game-v5-impl-web`. Start one at a time, since each 
 
 Nothing in this step plays anything new, so it needs no approval.
 
-1. Read the study of the last Balance pass, the newest `balance-pass-*.md` in `docs/specs/implementation/autopilot-studies/`. While there is none, read the task "Balance the Campaign with Tactical combat" in [TODOs](../../../docs/specs/governance/process/todos.md).
-2. Lay the Balance targets beside what was measured last: `npm run balance:targets`. When the Game designer has named a Variant with their values, e.g. `my-prices`, add `--variant my-prices`, here and to every command below.
+1. Read the study of the last Balance pass, the newest `balance-pass-*.md` in `docs/specs/implementation/autopilot-studies/`: what it suggests, what the Game designer has decided about it since, and what it says should go better next time.
+2. Lay the Balance targets beside what was measured last: `npm run balance:targets`. When the Game designer has named a Variant with their values, e.g. `my-prices`, add `--variant my-prices`, here and to every command that judges the values.
 3. See how a Campaign goes on average with these values: `npm run balance:estimate`. The [Campaign Estimator](../../../docs/specs/design/ui/campaign-estimator.md) says how far it can be trusted.
 4. Find the lowest Balance tier that misses a Balance target or of which nothing is known. When the request names a part of the game, e.g. the Weapons, begin at the tier in which that part is measured.
 
@@ -27,18 +27,25 @@ Send the Balancing request in chat, and end the turn with it. It has [five parts
 - **The question:** what the Game designer will know afterwards.
 - **The levels:** each Balance category that has to be at level 1 or 2, by its name in Balancing, and that all others stay at level 0. Ask for level 1 where you may have something to say and for level 2 where you want to try something. Level 3 is only ever offered by the Game designer.
 - **The Variants:** what is varied, between which bounds, and how many Variants there are at most.
-- **The runs:** which tiers are played, with how many Combats or Campaigns.
+- **The runs:** which tiers are played, and how many runs of each kind that takes at most: Tactical combats, Campaigns with Tactical combats, Campaigns whose Missions are settled quickly, and Campaigns whose Missions dice decide. The command counts these four. [Three gates for a Variant](../../../docs/specs/implementation/mandatory/balance-pass.md#three-gates-for-a-variant) says how many each tier takes, and each Variant takes them again.
 - **The time:** how long all of it takes, by what the last run of the same kind took. A run overnight is asked for by itself.
 
 When they approve only a part, or change something, that is what holds.
 
-## 3. Measure
+## 3. Begin
 
-Before each run write down what you expect of it, in numbers, e.g. "about 3 of 12 Campaigns end in Victory". It goes into the report beside what came out.
+From here on [the command of a Balance pass](../../../docs/specs/implementation/mandatory/balance-pass.md#the-command-of-a-balance-pass) plays everything. Start nothing beside it that plays.
 
-Then play what the approval names, e.g. `npm run balance:targets -- --play limits,3,4 --minutes 40`. It plays the Limit cases and the tiers one after another, and then lays all Balance targets beside what came of it:
+1. **Write down what was approved,** and nothing else, as a YAML file in the scratchpad. `requestInText` in `scripts/pass.ts` shows its form.
+2. **Begin:** `npm run balance:pass -- begin <file>`, and then `npm run balance:pass -- trial`, which shows in a minute or two how much it helps to play side by side.
+3. **Create the Artifact that shows how far it is.** `npm run balance:pass` without a step prints all that belongs on it, also while a run goes on. Update it after every step.
+4. **When you have to ask the Game designer something,** say so with `npm run balance:pass -- wait --why "which of the two prices"`. Otherwise their time is counted as yours.
 
-| `--play` | What is played | It takes |
+## 4. Measure
+
+Say before each run what you expect of it, in numbers. The command takes this with `--expect`, does not begin without it, and lays it beside what came out, e.g. `npm run balance:pass -- measure --tiers 3,4 --expect "Panic 30% after Turn 100, and 20 of 200 Campaigns won"`.
+
+| `--tiers` | What is played | It takes |
 | --- | --- | --- |
 | `limits` | The [Limit cases](../../../docs/specs/implementation/mandatory/balance-pass.md#limit-cases) | Part of an hour |
 | `1` | [Match-ups](../../../docs/specs/implementation/mandatory/balance-pass.md#match-ups) in which the Weapons, the Armors, and the Explosives change | Some hours |
@@ -46,33 +53,48 @@ Then play what the approval names, e.g. `npm run balance:targets -- --play limit
 | `3` | 12 Campaigns with Tactical combats, 100 Turns of each | Some minutes |
 | `4` | An Expectations run | Some minutes |
 
-Then read what came of it, in this order:
+A tier that was measured already with the same values is not played again. Then read what came of it, in this order:
 
 1. **Signs of a defect,** with `npm run autopilot:read -- <Launch>`. A run that failed or shows one has to be understood before any number counts.
 2. **The Limit cases.** What cannot be reached even there, no other value of a tier can reach. Where a Campaign without a Cheat did better than the best Limit case, look for the mistake first.
-3. **The lowest tier that misses a Balance target,** and why it does, e.g. from which Faction operation level most of the Panic comes. [Run a study](../run-a-study.md) says how such a question is answered.
+3. **The lowest tier that misses a Balance target.** Step 5 finds out why it does.
 
-## 4. Try out
+## 5. Find the causes
+
+This takes longer than all of the runs, and most of it only reads what is kept, so it needs no further approval. Ask these questions in this order, because the answer to one can make the later ones pointless:
+
+1. **Is what measures it right?** Lay the estimate beside what the Campaigns had, e.g. how many Agents after Turn 100. Where the two lie far apart, first correct what the estimator assumes about the Player. Otherwise you repair a healthy game.
+2. **Does the Agency grow as fast as the Factions?** Take a few Turns, e.g. 50, 100, and 150. For each, lay the Combat rating that a team needs at the new Mission sites beside that of the Agents who are ready to go.
+3. **Where do the money and the time of the Agents go?** Add up both by what they were spent on. Whatever lies idle is a cause of its own, e.g. money that nobody spends.
+4. **Does the Basic Autopilot AI play badly?** E.g., it never buys an Armor although it could. No value repairs that. Name it in the report, and leave it to the `improve-autopilot-ai` skill.
+5. **Do the fights go as the values promise?** Compare Agents with different equipment only within the same team and at about the same level. Between teams, everything else differs as well. `npm run autopilot:read -- <Combat> --log` tells what went on in a kept Combat.
+
+Divide each Balance target that is missed into parts that add up to the whole, e.g. "of 42% Panic, 17 points come from Faction operation level 3". Then it shows which cause is worth repairing first. A cause without a number is a guess, and has to be called one.
+
+Doubt whatever surprises you, because most such findings are mistakes in the counting. Work it out in a second way that shares nothing with the first before you report it.
+
+[Run a study](../run-a-study.md) says how a question is answered that takes new Campaigns.
+
+## 6. Try out
 
 Only what is at level 2 or 3, only within the approved bounds, and one change at a time:
 
 1. **Write the change as a [Variant](../../../docs/specs/design/foundation/variants.md#variant-file)** into the folder `variants` beside the Autopilot runs, with why it is tried. There the Game designer finds it on every simulator. A changed rule is tried in a worktree of the Implementation repo instead.
-2. **Say beforehand** which Balance target it should bring closer, and by how much.
-3. **Send it through [the three gates](../../../docs/specs/implementation/mandatory/balance-pass.md#three-gates-for-a-variant),** so that a bad Variant costs seconds or minutes and not hours.
-4. **Measure what is left:** the tier that it concerns, and every tier above, with the same `--seed` as the game as it is, e.g. `npm run balance:targets -- --play 3,4 --variant lasers-cost-more --seed one`. For tier 1 name no seed. Then whatever still counts of the last Match-up run is taken over, and only what the change concerns is fought.
-5. **Keep it** only when it brings that Balance target closer by more than chance explains, and misses no other one that was met. The next change is then made on top of it.
+2. **Have it judged:** `npm run balance:pass -- try --variant slower-factions --for panic --expect "Panic 25% after Turn 100"`. `--for` names the Balance target that it should bring closer. The command sends it through [the three gates](../../../docs/specs/implementation/mandatory/balance-pass.md#three-gates-for-a-variant), says whether it is kept, and why.
+3. **Build on what is kept:** the next Variant holds the kept change as well, and is laid beside it with `--beside slower-factions`.
 
-After a change to what equipment does, the winners have to be [foretold anew](../foretell-the-winner.md) before the tiers above are played, because the Combat rating and the Odds of a Mission were measured with the old equipment. Until then the commands refuse to have Missions settled quickly with such a Variant.
+A Variant that changes what equipment does, or anything else in a fight, is unknown to the Odds of a Mission. So `npm run balance:pass -- learn --variant stronger-rifles --fights 1000 --expect "…"` comes before the tiers above are tried with it, as [Foretell the winner better](../foretell-the-winner.md) explains.
 
-Stop when one of the reasons under [When the agent stops](../../../docs/specs/implementation/mandatory/balance-pass.md#when-the-agent-stops) holds.
+Stop when one of the reasons under [When the agent stops](../../../docs/specs/implementation/mandatory/balance-pass.md#when-the-agent-stops) holds. A refusal of the command is never a reason to play something without it.
 
-## 5. Confirm
+## 7. Confirm
 
-Play the kept Variant and the game as it is once more on a seed that had no part in finding it, e.g. `--seed two`. Then play a few whole Campaigns of both with Tactical combats, as far as that is approved, e.g. `npm run autopilot:run -- --why "Balance pass: confirmed" --combats tactical --runs 12 --minutes 480 --variant lasers-cost-more`. Suggest nothing that has been judged without Tactical combats.
+`npm run balance:pass -- confirm --variant slower-factions --expect "…"` plays what was kept once more, with seeds that had no part in finding it and with Tactical combats. Whatever has not come through this is only a guess, e.g. every value that you suggest at level 1, and the report has to call it one.
 
-## 6. Report
+## 8. Report
 
-1. **Write the study** `docs/specs/implementation/autopilot-studies/balance-pass-<yyyy-mm-dd>.md`, with the parts of [the report](../../../docs/specs/implementation/mandatory/balance-pass.md#the-report) as its sections, the Balancing request word for word, and the names of everything that was played. Add it to the family's overview and to `docs/specs/word-budgets.json`, and publish it as `AGENTS.md` says.
-2. **Tell the Game designer** the same in chat, in this order: the Balance targets before and after, the suggested values, what was tried and given up, three Autopilot runs to watch, and what you would do next. They look at your Variant beside theirs on the Values screen.
-3. **Let them decide.** What they accept goes into the game through the `apply` skill. What is at level 3 you put into the game the same way without waiting, and name each such change.
-4. From then on everything is at level 0 again. The next round begins with a new request.
+1. **End the Balance pass** with `npm run balance:pass -- end`, and print its report once more. Where the time went and what was foretold stand in it already.
+2. **Write the study** `docs/specs/implementation/autopilot-studies/balance-pass-<yyyy-mm-dd>.md`, with the parts of [the report](../../../docs/specs/implementation/mandatory/balance-pass.md#the-report) as its sections, the Balancing request word for word, and the names of everything that was played. Add it to the family's overview and to `docs/specs/word-budgets.json`, and publish it as `AGENTS.md` says.
+3. **Tell the Game designer** the same in chat, in this order: the Balance targets before and after, the suggested values, what was tried and given up, three Autopilot runs to watch, and what you would do next. Put each suggestion so that they can say yes or no to it: the value of today, the new one, the reason, how sure you are, and what has to be measured again after it. They look at your Variant beside theirs on the Values screen.
+4. **Let them decide.** What they accept goes into the game through the `apply` skill. What is at level 3 you put into the game the same way without waiting, and name each such change.
+5. From then on everything is at level 0 again. The next round begins with a new request.

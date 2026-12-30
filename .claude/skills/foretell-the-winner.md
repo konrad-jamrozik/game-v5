@@ -4,7 +4,7 @@ Two numbers foretell who wins a Combat: the Combat rating, which is simple and r
 
 What right means is owned by [What a higher Combat rating is worth](../../docs/specs/design/mechanics/combat.md#what-a-higher-combat-rating-is-worth), by [How exact the odds are](../../docs/specs/design/mechanics/odds-of-a-mission.md#how-exact-the-odds-are), and by tier 2 of the [Balance targets](../../docs/specs/implementation/mandatory/balance-pass.md#balance-targets). How better numbers are found is owned by [Learning and testing](../../docs/specs/implementation/mandatory/balance-pass.md#learning-and-testing) and by [How the Odds model learns](../../docs/specs/design/mechanics/odds-of-a-mission.md#how-the-odds-model-learns). The formula of the Combat rating is a Balance category of its own. So change it only with an approved [Balancing request](../../docs/specs/implementation/mandatory/balancing.md#balancing-request) that has it at level 2, and have nothing fought without one either.
 
-Every command below runs in `game-v5-impl-web`, and the beginning of its script names all of its options.
+Every command below runs in `game-v5-impl-web`, and the beginning of its script names all of its options. In a Balance pass, start none that has something fought: `npm run balance:pass` does so with its steps `measure --tiers 1,2` and `learn`, as the `balance-the-game` skill says.
 
 ## First for both: see how far they are off
 
@@ -14,7 +14,7 @@ Every command below runs in `game-v5-impl-web`, and the beginning of its script 
 
 ## The Combat rating
 
-1. **Find numbers.** They are found in Match-ups, in which a single thing changes, e.g. `npm run match-ups:fight -- --why "To measure the Combat rating" --change weapons,armors,explosives,numbers`. Then `npm run rating:fit -- m-k3f9` tells which `combat_rating` of each Weapon and Explosive, which growth of each Attribute, and which other values fit the Combats best. Beside each stands how sure it is. It also tells how well they foretell Combats that had no part in finding them.
+1. **Find numbers.** They are found in Match-ups, in which a single thing changes, e.g. `npm run match-ups:fight -- --why "To measure the Combat rating" --change weapons,armors,explosives,numbers`. Then `npm run rating:fit -- m-k3f9` tells which `combat_rating` of each Weapon and Explosive, which growth of each Attribute, and which other values fit the Combats best. Beside each stands how sure it is. It also tells how well they foretell Combats that had no part in finding them. Then lay the Weapons beside those of the Odds model, in `content/odds-of-a-mission/odds_model.yaml`, whose numbers come from far more varied teams. Where the two disagree on which of two Weapons is the better one, one of them is wrong. Which one shows in what Agents with each of the two do in the same team.
 2. **Make them readable.** Players read the formula in the Compendium, so take round numbers, and add a part to the formula only where it clearly helps. Write each candidate as a Variant, from the simplest to the most exact, five at the most.
 3. **Lay the candidates beside each other** by the same Combats: `npm run rating:compare -- m-k3f9 --variant <name>`. Nothing has to be fought for that.
 4. **Suggest the simplest one that meets the Balance targets,** with a table of all candidates and how well each foretells the winner. The Game designer chooses.
