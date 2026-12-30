@@ -31,6 +31,26 @@ Now the Game designer looks at these pages, and says what they want changed and 
 
 Finished when every specification that the plan names is upgraded.
 
+# Decide what becomes of the page with the Tactical AI tests in pictures
+
+- Added: 2026-12-30 03:06 PST
+- T3 thread: HTML spec visual upgrade
+- T3 thread ID: `0475fe3b-cb99-427c-acce-cfaab224c9a0`
+
+The page [Tactical AI tests in pictures](../../../tactical-ai-tests.html) is in use: [Tactical AI Tests](../../implementation/mandatory/tactical-ai-tests.md) leads to it, and `npm run ai:test:draw` in `game-v5-impl-web` writes it. It draws and explains each test, and leads to its fight in the game. But it is older than the Specification pages and does not fit among them:
+
+- The menu of the pages does not list it.
+- Its link back to Tactical AI Tests leads to a Markdown file, which the site does not have, so it is broken there.
+- It has colours and typefaces of its own instead of those of [Visual Conventions](../conventions/visual-conventions.md).
+
+The Game designer decides between three ways:
+
+1. Its drawings and explanations move into Tactical AI Tests, and the page goes. The agent suggests this one, because everything about the tests is then in one place.
+2. The page stays, with the common look, a right link, and a place in the menu.
+3. The page goes without a replacement, and only the picture of all tests stays.
+
+Finished when the chosen way is carried out, in the command that writes the page too.
+
 # Bring the combat terms closer to military usage
 
 - Added: 2026-12-29 23:30 PST
