@@ -24,19 +24,14 @@ Where an Item that costs more wins less often, do not hide that in the Combat ra
 
 ## The Odds of a Mission
 
-1. **Have the Odds model learn:** `npm run odds:fit -- o-k3f9` finds its numbers in the fights to learn from, and tells how sure each of them is. With `--out ../game-v5/content/odds-of-a-mission` it writes them as content.
-2. **Test it:** `npm run odds:compare -- o-k3f9` tells how far the odds are off in the fights that were set aside. A star marks what chance does not explain.
+1. **Have the Odds model learn:** `npm run odds:fit -- o-k3f9` finds its numbers in the fights to learn from, and tells how sure each of them is. From the same fights it finds the numbers of the [Aftermath model](../../docs/specs/design/mechanics/odds-of-a-mission.md#aftermath), i.e. what a Mission that is settled quickly costs both sides. With `--out ../game-v5/content/odds-of-a-mission` it writes both as content.
+2. **Test it:** `npm run odds:compare -- o-k3f9` tells how far the odds are off in the fights that were set aside. A star marks what chance does not explain. Below that it lays what became of the people in these fights beside what the Aftermath model draws for them.
 3. **Where they are off, find out why** as [Whether they were the right Combats](../../docs/specs/implementation/mandatory/balance-pass.md#whether-they-were-the-right-combats) says. More fights help only where too few were there to learn from, or the wrong ones. Otherwise the Odds model misses something that matters, e.g. what a Weapon is worth inside a house. Add that to the model only where it helps in fights that it has not learned from.
 4. **Measure tiers 3 and 4 again,** because the Basic Autopilot AI chooses its teams and its Weapons by the odds.
 
 ## Quick combat
 
-The Quick win rate estimates the same for values that are only tried out, so it is worth something only while Quick combats end about like Tactical combats.
-
-1. **Read what was tried before** in the task "Bring Quick combat closer to Tactical combat" in [TODOs](../../docs/specs/governance/process/todos.md), with its list of what to try next.
-2. **Find numbers:** `npm run quick:fit -- m-k3f9` measures the values of the Quick combat from what both sides did in the Tactical combats of a Match-up run that was fought with `--course`.
-3. **Lay both kinds of Combat beside each other** with a run that had no part in finding the numbers: `npm run quick:compare -- m-p2w8`, and with other values `--variant <name>`.
-4. **Keep a Quick combat quick.** The Quick win rate is counted anew with every change of a team, so 200 Quick combats have to take a fraction of a second.
+The Quick win rate only gives a first idea of values that are tried out, e.g. of a Weapon with more damage, since the odds know nothing of such a change before the Odds model has learned anew. The Game designer has decided to leave the numbers of the Quick combat as they are, so do not measure them again. Where the Quick win rate and the odds differ in the game as it is, trust the odds. How far the two kinds of Combat lie apart shows with `npm run quick:compare -- m-p2w8`, by the Combats of a Match-up run.
 
 ## Report
 

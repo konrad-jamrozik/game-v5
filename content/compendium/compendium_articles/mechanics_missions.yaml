@@ -5,9 +5,9 @@ title: Missions
 section: Leads and Missions
 terms: [Mission, Missions, deploy, deployed, auto-resolve, auto-resolved, Transport cap, Team limit]
 body: >-
-  A Mission is your team's one attempt at a Mission site. You deploy Agents from base, and its Tactical combat is fought
-  when you advance the turn. The Mission is won if no Enemy is left able to fight. Win or lose, the survivors come home
-  tired and better at everything they do.
+  A Mission is your team's one attempt at a Mission site. You deploy Agents from base, and when you advance the turn, you
+  play the Mission, auto-resolve it, or settle it quickly. It is won if no Enemy is left able to fight. Win or lose, the
+  survivors come home tired and better at everything they do.
 formulas:
   - label: 'Who can deploy'
     text: 'Agents on Standby or Training, however tired, unless too worn down to fight'
@@ -19,8 +19,10 @@ formulas:
     text: 'You lead your Agents, who fight on their own until you order something else; the result stands'
   - label: 'Auto-resolve'
     text: 'Your Agents fight on their own, by the same rules, and you see the result at once'
+  - label: 'Settle quickly'
+    text: 'Nobody fights: the game draws at once, by the odds of your team, whether the Mission is won and what it cost'
   - label: 'Redo'
-    text: 'Until you advance the next turn, you can fight an auto-resolved Mission again and lead your Agents; the last result counts, and what you did in the new turn is lost'
+    text: 'Until you advance the next turn, you can fight a Mission that you have not played and lead your Agents in it; the last result counts, and what you did in the new turn is lost'
   - label: 'Won'
     text: 'No Enemy is able to fight; the rewards of the Mission site apply'
   - label: 'Lost'
@@ -34,7 +36,16 @@ formulas:
   - label: 'What survivors learn'
     text: '+{attribute_parameters.mission_points} Attribute points to each Attribute'
   - label: 'Exhaustion of survivors'
-    text: '= {agent_parameters.exhaustion_per_mission} + {agent_parameters.exhaustion_per_pct_killed} × 100 × Agents killed ÷ Agents deployed, rounded up, on top of what the Tactical combat cost'
-  - label: 'After the Tactical combat'
+    text: '= {agent_parameters.exhaustion_per_mission} + {agent_parameters.exhaustion_per_pct_killed} × 100 × Agents killed ÷ Agents deployed, rounded up, on top of what the fight itself cost'
+  - label: 'Afterwards'
     text: 'Survivors who have lost Health go to Recovery, the others to Standby; all are in transit for a turn'
-see_also: [mechanics_mission_sites, mechanics_combat, mechanics_retreat, mechanics_growth, transport_cap_article]
+see_also:
+  [
+    mechanics_mission_sites,
+    mechanics_odds,
+    mechanics_combat,
+    mechanics_settling_quickly,
+    mechanics_retreat,
+    mechanics_growth,
+    transport_cap_article,
+  ]

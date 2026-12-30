@@ -35,7 +35,7 @@ The order of the steps decides who can still act, what still counts, and what is
 | Ending check | The [Campaign](../foundation/core-concepts.md#campaign-and-session) is won, is lost, or goes on. | After Panic and money have their final values. |
 | Turn close | The Turn ends, and its number rises by one. A Campaign starts in Turn 1. | Last, whether or not the Campaign has ended. |
 
-The player may take their time to [play a Mission](missions.md#playing-a-mission), but nobody sees the world halfway through an Advance turn. So the Missions are fought before the first step, and Mission resolution applies what came of them. The steps before it touch neither a Deployed Agent nor the Enemies whom they meet, so this makes no difference to a fight.
+The player may take their time to [play a Mission](missions.md#playing-a-mission), but nobody sees the world halfway through an Advance turn. So the Missions are decided before the first step, and Mission resolution applies what came of them. The steps before it touch neither a Deployed Agent nor the Enemies whom they meet, so this makes no difference to a fight.
 
 ## Transit across the steps
 
@@ -44,7 +44,7 @@ An Agent [In transit](domain-model.md#agency-and-agents) is between two [Assignm
 - **Departure and arrival:** An Agent sent on their way arrives in the first Advance turn that begins with them In transit, never in the one that sent them. E.g., an Agent assigned to Contracting during Turn 5 arrives in the Advance turn that ends Turn 5 and earns their first income in the one that ends Turn 6.
 - **A destination that ends:** When an Investigation ends while a member is still In transit to it, that member turns back with the rest of the [Current team](domain-model.md#leads-investigations-mission-sites-and-missions), which starts a new transit.
 - **Upkeep counts every [Serving](agents-spec.md#agent-statuses) Agent:** Upkeep is a cost of the Agency, not something an Agent does, so it is paid for an Agent In transit too.
-- **Deployment takes no transit:** Every Mission is fought at the end of the Turn of its deployment, and none waits for a later one.
+- **Deployment takes no transit:** Every Mission is decided at the end of the Turn of its deployment, and none waits for a later one.
 
 ## Same-turn interactions
 

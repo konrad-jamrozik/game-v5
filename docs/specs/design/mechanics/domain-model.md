@@ -120,6 +120,7 @@ Some concepts come into being and change during a Campaign, some are game data t
 | WeaponHandling GDRs | GDRs serving the Calculation parameter purpose | Not Campaign instances | [WeaponHandling](tactical-combat.md#weaponhandling) in Tactical Combat |
 | Explosive GDRs | GDRs serving the Calculation parameter purpose | Not Campaign instances | [Explosive](tactical-combat.md#explosive) in Tactical Combat |
 | QuickCombatGround GDRs | GDRs serving the Calculation parameter purpose | Not Campaign instances | [QuickCombatGround](quick-combat.md#quickcombatground) in Quick Combat |
+| OddsModel GDR and AftermathModel GDR | GDRs serving the Calculation parameter purpose | Not Campaign instances | [OddsModel](odds-of-a-mission.md#oddsmodel) and [AftermathModel](odds-of-a-mission.md#aftermathmodel) in Odds of a Mission |
 | Upgrade GDRs | GDRs | Not Campaign instances | [Upgrades](economy-and-upgrades.md#upgrades) in Economy and Upgrades |
 | CompendiumArticle GDRs | GDRs serving the Display content purpose | Not Campaign instances | [CompendiumArticle](compendium.md#compendiumarticle) in Compendium |
 | Archetypes of the seven Campaign instance Types | GDRs serving the [Archetype](../foundation/core-concepts.md#campaign-instances) purpose | Not Campaign instances; sharing an Archetype does not limit how many Campaign instances exist | The specification that details each Campaign instance Type |

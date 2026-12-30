@@ -5,41 +5,41 @@ type: OddsModel
 learned_from: o-d4o0
 base_level: 5
 base_health: 50
-level: 1.22 # how many times as strong one more level in every Attribute makes an Agent
-health: 1.54 # and twice as many points of Health and of armor together
-exhaustion: 0.967 # and each 10 points of exhaustion beyond the free ones
+level: 2.8 # how many times as strong twice the level in every Attribute makes an Agent
+health: 1.59 # and twice as many points of Health and of armor together
+exhaustion: 0.976 # and each 10 points of exhaustion beyond the free ones
 exhaustion_free_points: 30
-weapons:
-  knife: 0.807
-  basic_pistol: 0.873
-  combat_pistol: 0.898
+weapons: # how many times as strong each makes an Agent as the Weapon of the Standard Agent does
+  knife: 0.422
+  basic_pistol: 0.813
+  combat_pistol: 0.873
   rifle: 1
-  augmented_rifle: 1.18
-  machine_gun: 1.38
-  laser_pistol: 1.68
-  laser_rifle: 1.61
-  augmented_laser_rifle: 1.64
-explosives:
-  frag_grenade: { first: 1.14, further: 1.01 }
+  augmented_rifle: 1.2
+  machine_gun: 1.18
+  laser_pistol: 1.56
+  laser_rifle: 1.4
+  augmented_laser_rifle: 1.61
+explosives: # how much strength the first one adds to that of whoever carries it, and how much each further one
+  frag_grenade: { first: 0.204, further: 0.0795 }
 mission_sites: # which Odds strength wins every second Mission there, and how steeply the odds rise with it
-  apprehend_member: { even: 1.02, slope: 3.14 }
-  raid_safehouse: { even: 3.2, slope: 6.4 }
-  raid_outpost: { even: 15, slope: 8.46 }
-  raid_logistics_hub: { even: 53.1, slope: 10.1 }
-  raid_regional_stronghold: { even: 116, slope: 10.6 }
-  raid_hq: { even: 234, slope: 11.9 }
-  foil_recruitment_push: { even: 1.26, slope: 4.66 }
-  foil_supply_theft: { even: 2.26, slope: 5.65 }
-  foil_business_extortion: { even: 3.04, slope: 6.4 }
-  foil_sabotage: { even: 5.03, slope: 5.65 }
-  foil_vip_assassination: { even: 8.89, slope: 5.65 }
-  defend_against_office_raid: { even: 13.7, slope: 7.49 }
-  foil_financial_heist: { even: 23.5, slope: 10.3 }
-  intercept_arms_deal: { even: 45.4, slope: 9.87 }
-  foil_infrastructure_attack: { even: 46.1, slope: 10.1 }
-  foil_prison_break: { even: 81.8, slope: 11.9 }
-  foil_nuclear_plant_bombing: { even: 91.1, slope: 11.3 }
-  counter_civilian_terror: { even: 83.1, slope: 13.1 }
-  foil_bioweapon_release: { even: 158, slope: 12.8 }
-  foil_warhead_launch: { even: 180, slope: 11.5 }
-  defend_against_hq_assault: { even: 230, slope: 13.5 }
+  apprehend_member: { even: 0.682, slope: 3.56 }
+  raid_safehouse: { even: 2.42, slope: 5.46 }
+  raid_outpost: { even: 14.5, slope: 7.14 }
+  raid_logistics_hub: { even: 49.8, slope: 8.82 }
+  raid_regional_stronghold: { even: 108, slope: 9.45 }
+  raid_hq: { even: 214, slope: 11.2 }
+  foil_recruitment_push: { even: 1.17, slope: 4.34 }
+  foil_supply_theft: { even: 1.96, slope: 4.95 }
+  foil_business_extortion: { even: 2.69, slope: 5.46 }
+  foil_sabotage: { even: 5.33, slope: 4.95 }
+  foil_vip_assassination: { even: 8.85, slope: 4.95 }
+  defend_against_office_raid: { even: 15.2, slope: 6.29 }
+  foil_financial_heist: { even: 24.7, slope: 9.04 }
+  intercept_arms_deal: { even: 33.1, slope: 8.6 }
+  foil_infrastructure_attack: { even: 48.5, slope: 8.82 }
+  foil_prison_break: { even: 86.4, slope: 11.3 }
+  foil_nuclear_plant_bombing: { even: 86, slope: 10.4 }
+  counter_civilian_terror: { even: 93.7, slope: 13.2 }
+  foil_bioweapon_release: { even: 161, slope: 12.6 }
+  foil_warhead_launch: { even: 173, slope: 10.6 }
+  defend_against_hq_assault: { even: 213, slope: 13.9 }

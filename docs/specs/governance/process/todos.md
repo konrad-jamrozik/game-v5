@@ -116,7 +116,7 @@ It goes in this order:
 
 1. The Game designer sets the first values on the Values screen.
 2. The formula of the Combat rating is chosen from a short list, as `.claude/skills/foretell-the-winner.md` says.
-3. The Balance tiers follow one after another. The Weapons come first, because after a change to what they do, the Combat rating and the Quick combat have to be measured again.
+3. The Balance tiers follow one after another. The Weapons come first, because after a change to what they do, the Combat rating has to be measured again, and the Odds model has to learn anew.
 
 How the Basic Autopilot AI fared on 2026-12-28 with Tactical combats, on average over the first 100 Turns of 12 Campaigns:
 
@@ -140,89 +140,15 @@ How often and by which Turn the Basic Autopilot AI should win is decided since t
 
 Finished when every Balance target holds, or the Game designer is content without that, with the values in the game data.
 
-# Bring Quick combat closer to Tactical combat
-
-- Added: 2026-12-28 06:30 PST
-- T3 thread: Attribute scale redesign
-- T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
-
-Make a Quick combat end more like the Tactical combat that it stands for. On 2026-12-28 the Game designer stopped the tuning where it stood, since the two kinds may differ, even by a significant amount. The full balancing comes later and with the Game designer's help, so do not start it alone. The numbers hold only for the game in which they were measured. So whoever changes the Weapons for "Balance the Campaign with Tactical combat" has to measure them anew in any case.
-
-## Where the tuning landed
-
-The numbers were measured from 1,604 Tactical combats. Then 648 other Tactical combats judged them, which had no part in it and were each fought 60 times over as a Quick combat. Of 100 of these fights, and of 100 Agents in them:
-
-|                      | Tactical combat | Quick combat |
-| -------------------- | --------------- | ------------ |
-| Won                  | 55              | 59           |
-| Retreated            | 36              | 32           |
-| Wiped                | 8               | 9            |
-| Agents dead          | 29              | 26           |
-| Agents Incapacitated | 25              | 21           |
-
-So on the whole the two kinds agree, and a Quick combat foretells who wins a little better than the Combat ratings do: its log loss is 0.473, and theirs 0.501. The largest Mission, 79 Agents against 99 Enemies, takes 3.8 ms on average as a Quick combat, and about 100 seconds as a Tactical combat.
-
-## How far the two kinds differ
-
-A Quick combat is less decisive: a weak team wins too often in it, and a strong team loses too often. By the Combat rating of the team as a share of the Combat rating of the Enemies, about this many of 100 fights are Won:
-
-| Share        | Tactical combat | Quick combat |
-| ------------ | --------------- | ------------ |
-| Below 80%    | 22              | 27           |
-| 80% to 100%  | 36              | 46           |
-| 100% to 120% | 49              | 62           |
-| 120% to 150% | 75              | 76           |
-| From 150%    | 92              | 85           |
-
-This matters most in whole Campaigns, where the teams are strong and the Mission sites small. Over the first 100 Turns of 12 Campaigns, the Basic Autopilot AI won 21.6 Missions and lost 1.8 with Tactical combats, and won 18.9 and lost 4.7 with Quick combats. Of 100 Missions there, this many were Won:
-
-| Share        | Tactical combat | Quick combat |
-| ------------ | --------------- | ------------ |
-| 120% to 150% | 72              | 53           |
-| 150% to 200% | 92              | 71           |
-| 200% to 300% | 99              | 89           |
-| From 300%    | 100             | 98           |
-
-At most Mission sites the difference is no larger than chance explains. It is larger at five of them. In the raid on the headquarters of a Faction, 57 of 100 Quick combats are Won instead of 83. In the defence of an office it is 62 instead of 45, at the arms deal 54 instead of 38, at the nuclear plant 56 instead of 42, and at the attack on civilians 62 instead of 46. How the fights end that are not Won differs more, e.g. at the prison 29 of 100 Quick combats are Wiped, and 8 of 100 Tactical combats.
-
-## What is known of the causes
-
-- What a side does in a Combat round is about the same in both kinds: how many of it shoot, from how far, how often they hit, and how much a hit takes. So the difference lies in how these come together in one fight.
-- A strong team that does not win a Quick combat mostly fails at its very start. In the Campaigns above, teams of at least 150% failed to win 40 of 249 Quick combats, and 8 of 233 Tactical combats. In a third of these 40, not one Enemy was out of the fight when the team retreated.
-- Composure and Reflexes are worth more in a Tactical combat than in a Quick combat, and Toughness is worth less. Large fights go worse for the Agents than the Quick combats foretell.
-- The laser pistol and the submachine gun are worth more in a Tactical combat, and the sniper rifle and the knife less.
-- In a Tactical combat the Hit chance stays between 25% and 29% until about the ninth Combat round of shooting. In a Quick combat it falls from 28% to 15% by then. The reason is not found: it may be the distance, the cover, the wounds, or who is left.
-- In most Tactical combats something helps the Enemies, who wait for the Agents, that no count shows. The numbers make up for it by giving the Agents less room on the Combat map, by far the most at the motel.
-
-## What to try next
-
-In this order:
-
-- Fight a new sample at the shares at which Campaigns fight, from 120% to 300%, most of it at the nine Mission sites with at most 18 Enemies. Measure the numbers from it together with Match-ups in which both sides are about as strong.
-- Look at the first Combat rounds of a small, strong team: how many of it are in the fight by then, how many Enemies shoot at the same Agent, and how much the room on the small Combat maps helps the Enemies.
-- Make a Quick combat more decisive, e.g. by less `luck`, by more `boldness`, or by letting Composure and Reflexes count for more.
-- Break a large fight up into several smaller ones, since on a large Combat map nobody fights everybody.
-- Let Ducking depend more on who is shot at, and let the first Explosives go off over two Combat rounds instead of one.
-- Find out why the Hit chance falls so early in a Quick combat.
-- Look at the motel and the forest outpost by themselves. The Enemies' `room` there is 12, the most that was allowed when the numbers were measured. A second run with today's `npm run quick:fit`, which allows 30, went up to 30 at the motel and gave nearly the same numbers elsewhere.
-- Look at the laser pistol, the sniper rifle, and the knife one by one.
-- Let the ground count for more than distance, cover, and room. A Quick combat does not know yet that a sword does better in a corridor than on an open field, or that somebody shoots from a tower.
-- Fight more at the twelve Mission sites with 29 Enemies or more, of which the sample holds only 9 to 31 fights each.
-- Let `npm run quick:fit -- <Match-up runs> --search 1` look for the values that no count gives.
-
-How it is done is written in `.claude/skills/foretell-the-winner.md`, and the tools are described in the README of the Implementation, under "Match-ups". `npm run match-ups:fight -- --course` fights the sample, `npm run quick:fit` measures the numbers from it, and `npm run quick:compare` lays both kinds of fight beside each other, on request with other values. `npm run autopilot:read` does the same for whole Campaigns, with two Launches of the same seed, one with each kind of Combat. The numbers above come from 648 fights of teams that were drawn almost freely. The command that drew them is gone since the [Match-ups](../../implementation/mandatory/balance-pass.md#match-ups) took its place, so measure anew before comparing with them. Judge new numbers by fights that had no part in measuring them.
-
-Finished when a Quick combat meets its Balance target: in no Match-up is it Won more than 5 of 100 times more often, or less often, than the Tactical combat. That holds on the whole, but not yet for a team of a given strength or at each Mission site.
-
 # Make the Combats of the game simpler than those of the simulators
 
 - Added: 2026-12-29 08:50 PST
 - T3 thread: Simulator tooling cleanup
 - T3 thread ID: `1d1f503f-7601-4bb6-b847-31a000e8c126`
 
-Take out of the Tactical combat and the Quick combat of a Campaign the buttons and the information that a Player does not need there. In a Campaign both have to fit the Reference window, while the simulators, which only the Game designer uses, keep everything and have a much larger window. The two screens are apart from the simulators already, so nothing of these changes with them.
+Take out of the Tactical combat of a Campaign the buttons and the information that a Player does not need there. In a Campaign it has to fit the Reference window, while the simulators, which only the Game designer uses, keep everything and have a much larger window. Its screen is apart from the simulators already, so nothing of these changes with it.
 
-The Game designer wants to look at both in the game first, at the size of the Reference window, which Ctrl+X shows for every screen. So wait for what they say, and then take out what they name.
+The Game designer wants to look at it in the game first, at the size of the Reference window, which Ctrl+X shows for every screen. So wait for what they say, and then take out what they name.
 
 Finished when nothing is cut off at that size, and a Player can still lead a Tactical combat and follow it.
 

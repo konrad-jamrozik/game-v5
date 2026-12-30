@@ -62,13 +62,13 @@ Only what is at level 2 or 3, only within the approved bounds, and one change at
 4. **Measure what is left:** the tier that it concerns, and every tier above, with the same `--seed` as the game as it is, e.g. `npm run balance:targets -- --play 3,4 --variant lasers-cost-more --seed one`. For tier 1 name no seed. Then whatever still counts of the last Match-up run is taken over, and only what the change concerns is fought.
 5. **Keep it** only when it brings that Balance target closer by more than chance explains, and misses no other one that was met. The next change is then made on top of it.
 
-After a change to what equipment does, the winners have to be [foretold anew](../foretell-the-winner.md) before the tiers above are played, because the Combat rating and the Odds of a Mission were measured with the old equipment.
+After a change to what equipment does, the winners have to be [foretold anew](../foretell-the-winner.md) before the tiers above are played, because the Combat rating and the Odds of a Mission were measured with the old equipment. Until then the commands refuse to have Missions settled quickly with such a Variant.
 
 Stop when one of the reasons under [When the agent stops](../../../docs/specs/implementation/mandatory/balance-pass.md#when-the-agent-stops) holds.
 
 ## 5. Confirm
 
-Play the kept Variant and the game as it is once more on a seed that had no part in finding it, e.g. `--seed two`. Then play a few whole Campaigns of both with Tactical combats, as far as that is approved, e.g. `npm run autopilot:run -- --why "Balance pass: confirmed" --combats tactical --runs 12 --minutes 480 --variant lasers-cost-more`. Suggest nothing that only Quick combats have judged.
+Play the kept Variant and the game as it is once more on a seed that had no part in finding it, e.g. `--seed two`. Then play a few whole Campaigns of both with Tactical combats, as far as that is approved, e.g. `npm run autopilot:run -- --why "Balance pass: confirmed" --combats tactical --runs 12 --minutes 480 --variant lasers-cost-more`. Suggest nothing that has been judged without Tactical combats.
 
 ## 6. Report
 

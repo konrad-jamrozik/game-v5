@@ -14,7 +14,7 @@ The Quick combat replay lets the Player watch a [Quick combat](../../mechanics/q
 
 It shows only what happened in the Quick combat and fights nothing again. Where a figure stands decides nothing: in a Quick combat nobody stands anywhere, so the Battlefield is a picture of the fight, not part of its rules.
 
-The Quick combat replay is a part of the [Quick Combat Simulator](quick-combat-simulator.md), and it also shows the Quick combat of a [Mission](../../mechanics/missions.md#quick-combat-of-a-mission). In a Tactical combat where somebody stands decides much, so that one is watched on the Map view of the [Combat Simulator](combat-simulator.md) instead.
+The Quick combat replay is a part of the [Quick Combat Simulator](quick-combat-simulator.md), and the [Autopilot Simulator](autopilot-simulator.md) shows its Quick combats in it, too. Both are tools of the Game designer. In a Tactical combat where somebody stands decides much, so that one is watched on the Map view of the [Combat Simulator](combat-simulator.md) instead.
 
 # Glossary
 

@@ -5,10 +5,10 @@ listed_under: combat
 title: Tactical combat
 terms: [Tactical combat, Tactical combats]
 body: >-
-  A Tactical combat decides a Mission. It is fought on the Combat map of the Mission site, where both sides act at the
-  same time: they go from cover to cover, shoot, throw Explosives, and strike hand to hand. Each side knows only of the
-  opponents whom it has seen or heard. Your Agents know their trade and decide for themselves what they do, unless you
-  play the Mission and order them otherwise.
+  A Tactical combat decides a Mission, unless you settle it quickly. It is fought on the Combat map of the Mission site,
+  where both sides act at the same time: they go from cover to cover, shoot, throw Explosives, and strike hand to hand.
+  Each side knows only of the opponents whom it has seen or heard. Your Agents know their trade and decide for themselves
+  what they do, unless you play the Mission and order them otherwise.
 formulas:
   - label: 'Who fights'
     text: 'Your deployed team against every Enemy at the Mission site, each side from its own part of the Combat map'
@@ -18,6 +18,8 @@ formulas:
     text: 'Stops the shots that hit it, so whoever kneels behind it is hard to hit, until an opponent comes round it'
   - label: 'Fire that comes close'
     text: 'Keeps heads down: whoever is shot at too much stops shooting for a while, whether they are hit or not'
+  - label: 'Explosives'
+    text: 'Each side saves them for when they count: within {tactical_ai_parameters.explosive_token_time} Ticks it uses at most one for each {tactical_ai_parameters.combatants_per_explosive_token} of the Combatants it began with, rounded up, or {tactical_ai_parameters.least_explosive_tokens} if that is more; ten Ticks are a Time Unit'
   - label: 'Loss and fear'
     text: 'May cost a Combatant their nerve, so that they freeze, run, or shoot wildly for a while'
   - label: 'Hearing'
@@ -35,5 +37,5 @@ see_also:
     mechanics_damage,
     mechanics_retreat,
     mechanics_combat_report,
-    mechanics_quick_combat,
+    mechanics_settling_quickly,
   ]

@@ -42,7 +42,7 @@ Explain the flaws before changing anything:
 2. Follow the Panic or the money to its sources in the summary, e.g. which Faction operation levels expire unanswered.
 3. Read a few typical Autopilot runs and the worst one Turn by Turn, with `npm run autopilot:read -- <run> --turns`, around the moment things go wrong, e.g. when the Strike team stops keeping up with its goal.
 4. When the summary lacks a value a root cause needs, add it to the summary in the Implementation worktree, commit it on the study branch before any change of the AI, and play the baseline from that commit.
-5. Take the five Lost Missions with the best odds, over every Campaign of the baseline, from the table "Lost against the odds" of the summary. Read each with `npm run autopilot:read -- <Combat> --log`, and suspect a root cause for each, e.g. Agents so exhausted that they soon collapsed, or a few Agents of high Attribute levels against many Enemies.
+5. Take the five Lost Missions with the best odds from the table "Lost against the odds" in the summary of the 12 Campaigns with Tactical combats. A Mission that was settled quickly tells nothing here, because only chance decides it. Read each of the five with `npm run autopilot:read -- <Combat> --log`, and suspect a root cause for each, e.g. Agents so exhausted that they soon collapsed, or a few Agents of high Attribute levels against many Enemies.
 
 State each root cause as a mechanism with its evidence, e.g. "Response Mission sites of level 4 outrate the Strike team by 3× from Turn 60, and each one that expires adds 10 Panic".
 
@@ -51,7 +51,7 @@ State each root cause as a mechanism with its evidence, e.g. "Response Mission s
 For each root cause, from the most consequential, or for each way of trying the named idea:
 
 1. **Make the change in the Implementation worktree** and commit it on the study branch, its message saying what it changes and never what it measured. Prefer a change of the AI's decisions over another value of a Tuning parameter. Such a value alone is tried as a [Variant](../../../docs/specs/design/foundation/variants.md#variant-file) and needs no commit.
-2. **Measure it against the baseline** on the same seed, naming beforehand the measure it should move, e.g. the median Turn of Defeat: first 200 Campaigns with Quick combats, and once it helps there, 12 with Tactical combats.
+2. **Measure it against the baseline** on the same seed, naming beforehand the measure it should move, e.g. the median Turn of Defeat: first 200 Campaigns whose Missions are settled quickly, and once it helps there, 12 with Tactical combats.
 3. **Keep it only when it helps** on that measure by more than chance explains and makes nothing else clearly worse. Otherwise reject it: `git revert` its commit, so the branch keeps it for reading, and record why. A kept change becomes the baseline of the next one.
 4. **Stop** once the question is answered: for the general question, once Campaigns are won reliably, once the remaining defeats come from the game rather than from the AI, or once further changes stop helping.
 
@@ -74,7 +74,7 @@ Always write the study as a new document of the Autopilot Studies family in the 
 1. **Review of current performance:** the answers of step 2, with ranges.
 2. **Flaws and root causes:** each mechanism with its evidence and the names of the Autopilot runs that show it; then always a "Top losses by Combat rating ratio" table of the five Lost Missions of step 3.5, each with the name of its Combat, e.g. `k3f9-7/12`, its ratio, Turn, Mission site, Agents against Enemies, Combat outcome, Tactical setup seed, and suspected root cause; and, for a named question, a short "Noticed, out of scope" list.
 3. **Improvements:** every change tried, in the order tried, with its measure before and after on the same seeds; then the rejected ones, each with why; then the proposed ones, each with what it would change in how the AI decides. A study may propose nothing, e.g. when more Agents per Mission win more but cost more than they save.
-4. **Experimental results:** the proposed AI against the baseline on the questions of step 2, and against the [Autopilot AI Expectations](../../../docs/specs/design/autopilot-ais/autopilot-ai-expectations.md). An Expectations run is fought as Quick combats, and the whole Campaigns with Tactical combats that have to confirm it take a night. So play these only once, at the end, and only when the approved request holds them.
+4. **Experimental results:** the proposed AI against the baseline on the questions of step 2, and against the [Autopilot AI Expectations](../../../docs/specs/design/autopilot-ais/autopilot-ai-expectations.md). In an Expectations run every Mission is settled quickly, and the whole Campaigns with Tactical combats that have to confirm it take a night. So play these only once, at the end, and only when the approved request holds them.
 5. **Game balance remarks:** each with its evidence and recommended values, for the opened Balance categories only.
 
 Leave both worktrees in place, e.g. outside T3 Code with `ExitWorktree` and `action: "keep"` for the Spec repo one. In chat, summarize the five sections and give the study document's absolute path, both worktrees' absolute paths, and the study branch name, with the next step: `apply` the proposals of that branch.

@@ -28,7 +28,7 @@ See also: [Upgrades](#upgrades) · [Money and funding](#money-and-funding)
 
 Source: `content/compendium/compendium_articles/guide_missions.yaml`
 
-A [Mission site](#mission-sites) is a place where Enemies wait, and it expires after a few [turns](#turns). [Deploy](#missions) a team to it, and advance the turn. You then [lead](#leads) your [Agents](#agents) through the [Tactical combat](#tactical-combat), or auto-resolve the Mission. A won Mission brings its rewards; a lost or ignored one can raise [Panic](#panic). Before you deploy, look at the [odds](#odds-of-a-mission) of the team you choose, and at how [tired](#exhaustion) it is. Agents who survive a Mission get better at everything, win or lose.
+A [Mission site](#mission-sites) is a place where Enemies wait, and it expires after a few [turns](#turns). [Deploy](#missions) a team to it, and advance the turn. You then [lead](#leads) your [Agents](#agents) through the [Tactical combat](#tactical-combat), auto-resolve the Mission, or settle it quickly. A won Mission brings its rewards; a lost or ignored one can raise [Panic](#panic). Before you deploy, look at the [odds](#odds-of-a-mission) of the team you choose, and at how [tired](#exhaustion) it is. Agents who survive a Mission get better at everything, win or lose.
 
 See also: [Mission sites](#mission-sites) · [Missions](#missions) · [Odds of a Mission](#odds-of-a-mission) · [Tactical combat](#tactical-combat) · [Retreat](#retreat)
 
@@ -550,7 +550,7 @@ See also: [Missions](#missions) · [Faction operations](#faction-operations) · 
 
 Source: `content/compendium/compendium_articles/mechanics_missions.yaml`
 
-A Mission is your team's one attempt at a [Mission site](#mission-sites). You deploy [Agents](#agents) from base, and its [Tactical combat](#tactical-combat) is fought when you advance the [turn](#turns). The Mission is won if no Enemy is left [able to fight](#able-to-fight). Win or lose, the survivors come home [tired](#exhaustion) and better at everything they do.
+A Mission is your team's one attempt at a [Mission site](#mission-sites). You deploy [Agents](#agents) from base, and when you advance the [turn](#turns), you play the Mission, auto-resolve it, or settle it quickly. It is won if no Enemy is left [able to fight](#able-to-fight). Win or lose, the survivors come home [tired](#exhaustion) and better at everything they do.
 
 | Formulas |  |
 | --- | --- |
@@ -559,17 +559,18 @@ A Mission is your team's one attempt at a [Mission site](#mission-sites). You de
 | Team limit | Each Mission site takes only as many Agents as its Combat map has room for |
 | Play it yourself | You [lead](#leads) your Agents, who fight on their own until you order something else; the result stands |
 | Auto-resolve | Your Agents fight on their own, by the same rules, and you see the result at once |
-| Redo | Until you advance the next turn, you can fight an auto-resolved Mission again and lead your Agents; the last result counts, and what you did in the new turn is lost |
+| [Settle quickly](#settling-a-mission-quickly) | Nobody fights: the game draws at once, by the [odds](#odds-of-a-mission) of your team, whether the Mission is won and what it cost |
+| Redo | Until you advance the next turn, you can fight a Mission that you have not played and lead your Agents in it; the last result counts, and what you did in the new turn is lost |
 | Won | No Enemy is able to fight; the rewards of the Mission site apply |
 | Lost | The team [retreats](#retreat), or no Agent is able to fight; no reward, and a [Faction operation](#faction-operations) that was not stopped applies a part of its penalty |
 | Loss severity | = S ÷ A, where S is the sum of [Attribute level](#attributes) × [Health](#health) left ÷ Health over the Enemies still able to fight, and A the sum of the Attribute levels of all the Enemies of the Mission site |
 | [Panic](#panic) after a lost Mission | = the Panic of the penalty × Loss severity, rounded up to tenths of a percentage point |
 | [Funding](#money-and-funding) after a lost Mission | = the funding of the penalty × Loss severity, the loss rounded up |
 | What survivors learn | +200 [Attribute points](#growth) to each Attribute |
-| Exhaustion of survivors | = 15 + 1 × 100 × Agents killed ÷ Agents deployed, rounded up, on top of what the Tactical combat cost |
-| After the Tactical combat | Survivors who have lost Health go to [Recovery](#recovery), the others to Standby; all are [in transit](#transit) for a turn |
+| Exhaustion of survivors | = 15 + 1 × 100 × Agents killed ÷ Agents deployed, rounded up, on top of what the fight itself cost |
+| Afterwards | Survivors who have lost Health go to [Recovery](#recovery), the others to Standby; all are [in transit](#transit) for a turn |
 
-See also: [Mission sites](#mission-sites) · [Tactical combat](#tactical-combat) · [Retreat](#retreat) · [Growth](#growth) · [Transport cap](#transport-cap)
+See also: [Mission sites](#mission-sites) · [Odds of a Mission](#odds-of-a-mission) · [Tactical combat](#tactical-combat) · [Settling a Mission quickly](#settling-a-mission-quickly) · [Retreat](#retreat) · [Growth](#growth) · [Transport cap](#transport-cap)
 
 ### Money and funding
 
@@ -603,14 +604,14 @@ The odds say how likely your team is to win at a [Mission site](#mission-sites).
 | What to do with it | Decide by the "Good, about 85%", and use the 5 points as a warning of how bad it could be: if you would still go at 80%, then go |
 | Odds to win | = 1 ÷ (1 + (N ÷ S)^d), where the article of the Mission site states N, the Odds strength that wins there every second time, and d; the higher d is, the less luck decides there |
 | S, the Odds strength of your team | = the sum of the Odds strengths of its [Agents](#agents) [able to fight](#able-to-fight) |
-| Odds strength of an Agent | = L × H × T × W × E |
-| L, for their [Attributes](#attributes) | = 1.22^(Average level − 5) |
-| H, for their Health and armor | = 1.54^log₂((Health left + armor left) ÷ 50), so twice as much counts 1.54 times |
-| T, for their exhaustion | = 0.967^((exhaustion − 30) ÷ 10), at most 1 |
+| Odds strength of an Agent | = L × H × T × W + E |
+| L, for their [Attributes](#attributes) | = 2.8^log₂(Average level ÷ 5), so twice the level counts 2.8 times |
+| H, for their Health and armor | = 1.59^log₂((Health left + armor left) ÷ 50), so twice as much counts 1.59 times |
+| T, for their exhaustion | = 0.976^((exhaustion − 30) ÷ 10), at most 1 |
 | W, for their weapon | = the number that its article states, e.g. 1 for a Rifle; whoever has no rounds for it counts as if they had only a Knife |
-| E, for their Explosives | = the numbers that the article of each kind states, one for the first of the kind and one for each further, all multiplied with each other; 1 for whoever carries none |
+| E, for their Explosives | = the numbers that the article of each kind states, one for the first of the kind and one for each further, all added up; so a grenade helps a weak Agent as much as a strong one |
 
-See also: [Combat rating](#combat-rating) · [Missions](#missions) · [Tactical combat](#tactical-combat) · [Combat outcome](#combat-outcome)
+See also: [Combat rating](#combat-rating) · [Missions](#missions) · [Tactical combat](#tactical-combat) · [Settling a Mission quickly](#settling-a-mission-quickly) · [Combat outcome](#combat-outcome)
 
 ### Panic
 
@@ -648,48 +649,6 @@ How far somebody sees and shoots, how soon they notice an opponent, and how much
 | How far off they hear somebody | = Noise + 0.5 × (Perception − Stealth of whoever is heard), in Tiles; a shot is heard 40 Tiles off by anybody |
 
 See also: [Stealth](#stealth) · [Tactical combat](#tactical-combat)
-
-### Quick combat
-
-Source: `content/compendium/compendium_articles/mechanics_quick_combat.yaml`
-
-A Quick combat works out in milliseconds what a [Tactical combat](#tactical-combat) takes minutes for. The same [Combatants](#combatant) fight, but nobody stands anywhere: numbers measured from many Tactical combats stand for the Combat map. So it is an estimate, and a clearly stronger team loses it more often than it would lose the Tactical combat.
-
-| Formulas |  |
-| --- | --- |
-| When a [Mission](#missions) is a Quick combat | Only when Autopilot ends the [turn](#turns) and you have checked Quick combats for it; every other Mission is a Tactical combat |
-| Combat round | One side has its Phase and then the other, and in it each Combatant does one thing at most; it counts as 500 Ticks, ten of which are a Time Unit |
-| Which side is first | Your team, in the whole fight, with the chance that the article of the [Mission site](#mission-sites) states, and the Enemies otherwise |
-| Who does nothing in a Phase | Whoever is Ducking, has lost their nerve, or is [unable to fight](#able-to-fight) |
-| Whom they attack | The same opponent until that one is unable to fight, and then another by chance, each with the weight K^0.3 ÷ e^(0.1 × ([Stealth](#stealth) − 5)), with the K of that opponent |
-| Chance to find a place to shoot from | = O ÷ (1 + O), in each Combat round |
-| O, their [odds](#odds-of-a-mission) | = K × R × J × U × N ÷ M |
-| K, for who they are | = w ÷ L^0.4 × e^(b × ([Average level](#attributes) − 5) + 0.1 × ([Perception](#perception) − 5)), where w is the odds that the article of their weapon states, L the Level factor of their [Reflexes](#reflexes), b is 0.12 for an [Agent](#agents) and 0.5 for an Enemy, and e is 2.718 |
-| R, for the room of their side | = the number that the article of the Mission site states |
-| J, for how many have joined the fight | = 1 − a^1.5 × (1 − 3 ÷ the Combatants their side started with), at most 1 |
-| a, for how far the sides are from meeting | = 1 − (Combat round − 1) ÷ 4, at least 0 |
-| U, for the luck of their side | = e^(0.3 × r), where r is a number from −1 to 1, drawn once for the whole fight |
-| N, for many opponents | = (opponents able to fight ÷ S)^x, where x is 0.75 for Agents and 0.7 for Enemies |
-| M, for a crowd of their own | = (Combatants of their side able to fight ÷ S)^x, where x is 1 for Agents and 0.6 for Enemies |
-| S, the size of side the numbers were measured for | = the number that the article of the Mission site states |
-| Distance | = D × (1 + 0.25 × (a − 0.5)) × (1 + 0.7 × r), rounded to whole Tiles, at least 1, where D is the distance that the article of the Mission site states, and r a number from −1 to 1, drawn for each attack |
-| Hit chance of a shot | = (2 × f + g) ÷ 3 × c, where f is the share of the [Firing cone](#shooting-accuracy) that somebody standing in the open fills at that distance, and g the share of the inner half of its width that they fill |
-| c, for cover | = 0.3 for a target who is Ducking or has cover, and 1 for any other; the article of the Mission site states how often each side has cover |
-| Firing cone | = the Spread in a Quick combat that the article of their weapon states × L × (1 + 0.5 × P), with L and P as the article about Shooting accuracy states them |
-| Shots in a Phase | = the number that the article of their weapon states, rounded up or down by chance so that it holds on average, at least 1 and at most the [rounds](#equipment-and-storage) they have left |
-| [Composure damage](#composure) of a shot | = 1.12 × what a shot at that distance does on average, as the article about Composure states it |
-| Chance to use an Explosive instead | = 0.8 × J for whoever carries one, while their side has used fewer than E in the last 3000 Ticks |
-| E, the Explosives of a side at a time | = the Combatants it started with ÷ 8, rounded up, at least 2 |
-| How many an Explosive reaches | = the target + n × its radius² others of their side on average, where n is 0.0614 for Agents and 0.0188 for Enemies |
-| What it does to each of them | = its [damage](#damage) × s and its Stun × s, each rounded to a whole number, and 40 × (1 + s) ÷ 2 Composure damage, where s is drawn from 0.0935 to 0.841 |
-| Whoever is just out of its reach | Three times as many on average, each with Composure damage from 0 to 40 ÷ 2 |
-| Whoever has nothing to shoot with | Comes up to an opponent with a chance of 0.05 in a Combat round, and then makes 3 blows, each with the [Strike chance](#melee-skill) |
-| Damage, Stun, and [Morale damage](#willpower) | As in a Tactical combat, but everybody of a side takes 0.337 × the Morale damage of a fall or of the first sight of an Enemy, whoever sees it |
-| [Exhaustion](#exhaustion) | +0.708 in each Combat round for everybody able to fight |
-| [Retreat](#retreat) | By the same rule as in a Tactical combat, checked after each Combat round; the Enemies then have as many more Phases on average as the article of the Mission site states |
-| End | As a Tactical combat ends; Retreated, once 60000 Ticks have passed |
-
-See also: [Tactical combat](#tactical-combat) · [Combat outcome](#combat-outcome) · [Combat rating](#combat-rating) · [Damage](#damage) · [Shooting accuracy](#shooting-accuracy) · [Composure](#composure) · [Willpower](#willpower)
 
 ### Recovering Agent
 
@@ -768,6 +727,38 @@ Your team does not fight to the last [Agent](#agents). It weighs at every moment
 
 See also: [Tactical combat](#tactical-combat) · [Combat outcome](#combat-outcome) · [Missions](#missions)
 
+### Settling a Mission quickly
+
+Source: `content/compendium/compendium_articles/mechanics_settling_quickly.yaml`
+
+You need not have every [Mission](#missions) fought. For a Mission that you settle quickly the game draws whether it is won, by the [odds](#odds-of-a-mission) of your team, and then what the fight would have cost both sides. It has learned that from thousands of [Tactical combats](#tactical-combat), so in the long run you win as many Missions and lose as many [Agents](#agents) as if all of them had been fought. But nobody fights, so nobody [leads](#leads) your Agents either, and there is nothing to watch.
+
+| Formulas |  |
+| --- | --- |
+| Which Missions | Those for which you choose it at the end of a [turn](#turns), and all of them when Autopilot ends the turn and you have checked Settle quickly for it |
+| Won | When a number drawn from 0 to 1 is below the odds of your team |
+| Chance that a lost Mission is [Wiped](#combat-outcome) | = 0.169 + (1 − 0.169) ÷ n², where n is the number of your Agents; otherwise your team has [retreated](#retreat) |
+| Chance of a [Combatant](#combatant) to be dead, to be out of the fight, or to be hurt | = O ÷ (1 + O), where out of the fight means dead or [Incapacitated](#incapacitated-agent), and hurt means at least hurt; one number drawn for each Combatant decides about all three |
+| O, the odds of it | = c ÷ (1 − c) × s^log₂(S ÷ N) × a^(1 ÷ √n) × t^log₂(B ÷ M) × (r ÷ (1 − r))^h |
+| c, s, a, t, and h | The numbers stated below for each side and each way in which the Mission can end; c differs between dead, out of the fight, and hurt, and in some of the cases so does a |
+| S ÷ N | The Odds strength of your team ÷ the one that wins there every second time, which the article of the [Mission site](#mission-sites) states |
+| B ÷ M | Their own [Health](#health) left + [armor](#damage) ÷ the geometric mean of the same over their side |
+| r, for how harsh the fight was | A number from 0 to 1, drawn once for each side |
+| Your Agents in a won Mission | c = 0.491 dead, 0.676 out of the fight, 0.741 hurt; s = 0.25; a = 0.00877, but 0.466 for hurt; t = 0.598; h = 0.343 |
+| Your Agents who have retreated | c = 0.604 dead, 0.85 out of the fight, 0.906 hurt; s = 0.613; a = 0.0579, but 0.518 for hurt; t = 0.577; h = 0.2 |
+| Your Agents when all of them are out of the fight | c = 0.69 dead; s = 0.702; a = 0.285; t = 0.328; h = 0.186 |
+| The Enemies in a won Mission | All are out of the fight; c = 0.805 dead; s = 1.06; a = 0.97; t = 0.513; h = 0.22 |
+| The Enemies when your team has retreated | c = 0.575 dead, 0.694 out of the fight, 0.799 hurt; s = 4.3; a = 0.0878, but 0.156 for hurt; t = 0.844; h = 0.431 |
+| The Enemies when your team is Wiped | c = 0.5 dead, 0.628 out of the fight, 0.787 hurt; s = 3.21; a = 0.308, but 0.295 for hurt; t = 0.831; h = 0.391 |
+| Who is left | On a side that is not beaten at least one Combatant stays [able to fight](#able-to-fight), i.e. whoever had the most luck |
+| Health left of whoever is hurt | = I + (Health before − I) × u^(1 ÷ 0.522 − 1), where I is the most Health with which they would be Incapacitated, and u a number from 0 to 1, drawn for each |
+| Health left of whoever is Incapacitated | = I × u, at least 1 |
+| [Exhaustion](#exhaustion) from the fight | = E × 0.68^log₂(S ÷ N) × (q ÷ (1 − q))^0.184, where the article of the Mission site states E, and q is a number from 0 to 1, drawn once for everybody; × 0.731 when the Mission is lost, and × 0.486 for whoever is Incapacitated |
+| [Rounds](#equipment-and-storage) that an Agent uses | = −R × ln(u) × 9.87^(1 ÷ √n), at most what they carry, where the article of their weapon states R; × 0.755 when the Mission is lost |
+| Chance of each Explosive to be used | = 1 − e^(−2.47 × √n ÷ X) for your Agents, who carry X of them together, and 0.436 for the Enemies; e is 2.718 |
+
+See also: [Odds of a Mission](#odds-of-a-mission) · [Missions](#missions) · [Tactical combat](#tactical-combat) · [Combat outcome](#combat-outcome) · [Able to fight](#able-to-fight)
+
 ### Shooting accuracy
 
 Source: `content/compendium/compendium_articles/attribute_shooting_accuracy.yaml`
@@ -844,7 +835,7 @@ See also: [Equipment and Storage](#equipment-and-storage) · [Throwing accuracy]
 
 Source: `content/compendium/compendium_articles/mechanics_combat.yaml`
 
-A Tactical combat decides a [Mission](#missions). It is fought on the Combat map of the [Mission site](#mission-sites), where both sides act at the same time: they go from cover to cover, shoot, throw [Explosives](#equipment-and-storage), and strike hand to hand. Each side knows only of the opponents whom it has seen or heard. Your [Agents](#agents) know their trade and decide for themselves what they do, unless you play the Mission and order them otherwise.
+A Tactical combat decides a [Mission](#missions), unless you settle it quickly. It is fought on the Combat map of the [Mission site](#mission-sites), where both sides act at the same time: they go from cover to cover, shoot, throw [Explosives](#equipment-and-storage), and strike hand to hand. Each side knows only of the opponents whom it has seen or heard. Your [Agents](#agents) know their trade and decide for themselves what they do, unless you play the Mission and order them otherwise.
 
 | Formulas |  |
 | --- | --- |
@@ -852,22 +843,23 @@ A Tactical combat decides a [Mission](#missions). It is fought on the Combat map
 | A shot | Strays a little, and hits the first thing in its way, e.g. a wall, its target, or somebody behind them |
 | Cover | Stops the shots that hit it, so whoever kneels behind it is hard to hit, until an opponent comes round it |
 | Fire that comes close | Keeps heads down: whoever is shot at too much stops shooting for a while, whether they are hit or not |
-| Loss and fear | May cost a [Combatant](#combatant) their nerve, so that they freeze, run, or shoot wildly for a while |
+| Explosives | Each side saves them for when they count: within 3000 Ticks it uses at most one for each 8 of the [Combatants](#combatant) it began with, rounded up, or 2 if that is more; ten Ticks are a Time Unit |
+| Loss and fear | May cost a Combatant their nerve, so that they freeze, run, or shoot wildly for a while |
 | Hearing | A shot is heard 40 Tiles off, and it tells who fired it |
 | Tiles and Time Units | A Tile of the Combat map is a metre wide, and ten Time Units are a second |
 | End of the Tactical combat | As soon as no Enemy or no Agent is [able to fight](#able-to-fight), or once your team has [retreated](#retreat) |
 
-See also: [Combatant](#combatant) · [Attributes](#attributes) · [Combat outcome](#combat-outcome) · [Combat rating](#combat-rating) · [Damage](#damage) · [Retreat](#retreat) · [Tactical combat report](#tactical-combat-report) · [Quick combat](#quick-combat)
+See also: [Combatant](#combatant) · [Attributes](#attributes) · [Combat outcome](#combat-outcome) · [Combat rating](#combat-rating) · [Damage](#damage) · [Retreat](#retreat) · [Tactical combat report](#tactical-combat-report) · [Settling a Mission quickly](#settling-a-mission-quickly)
 
 ### Tactical combat report
 
 Source: `content/compendium/compendium_articles/mechanics_combat_report.yaml`
 
-Every [Tactical combat](#tactical-combat) leaves a Tactical combat report, which tells how it ended and what became of each [Combatant](#combatant). The [Turn](#turns) report holds it, and from there you can watch the whole Tactical combat again.
+Every [Mission](#missions) leaves a Tactical combat report, which tells how it ended and what became of each [Combatant](#combatant). The [Turn](#turns) report holds it, and from there you can watch the whole [Tactical combat](#tactical-combat) again, unless you settled the Mission quickly.
 
 | Formulas |  |
 | --- | --- |
-| Outcome | The [Combat outcome](#combat-outcome), and how long the Tactical combat took |
+| Outcome | The [Combat outcome](#combat-outcome), and how long the Tactical combat took or that the Mission was [settled quickly](#settling-a-mission-quickly) |
 | Combatants | Each with their [Health](#health), their [armor](#damage), and their [exhaustion](#exhaustion) at the start and at the end, the damage they dealt and took, and who killed them |
 | [Combat ratings](#combat-rating) | Of each side at the start and at the end |
 | Kept | In full in the Turn report of its turn; a short summary in the History for the rest of the Campaign |
@@ -940,7 +932,7 @@ See also: [Assignments](#assignments)
 
 Source: `content/compendium/compendium_articles/mechanics_turns.yaml`
 
-The game is played in turns. During a turn you give orders, and each takes effect at once. When you advance the turn, you first play or [auto-resolve](#missions) your Missions. Then the game works through everything that happens in a fixed order, so that, e.g., this turn's [income](#money-and-funding) arrives before [upkeep](#hiring-and-upkeep) is paid.
+The game is played in turns. During a turn you give orders, and each takes effect at once. When you advance the turn, you first play your [Missions](#missions), auto-resolve them, or settle them quickly. Then the game works through everything that happens in a fixed order, so that, e.g., this turn's [income](#money-and-funding) arrives before [upkeep](#hiring-and-upkeep) is paid.
 
 | Formulas |  |
 | --- | --- |

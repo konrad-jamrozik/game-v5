@@ -50,6 +50,8 @@ A result says something about a Variant only beside that of the game, because ch
 
 A Variant that changes nothing goes exactly as the game does. So whatever goes otherwise comes from the changed values, and from nothing else that playing a Variant brings with it.
 
+A Variant that changes what happens in a fight, e.g. the damage of a Weapon, has to be fought to show what it is worth. The [Odds of a Mission](../mechanics/odds-of-a-mission.md#glossary) were learned without it and [know nothing of it](../mechanics/odds-of-a-mission.md#when-it-has-to-learn-anew). So a Campaign with such a Variant is played with [Tactical combats](../mechanics/tactical-combat.md#combat-map), and none of its Missions is [settled quickly](../mechanics/missions.md#settling-a-mission-quickly).
+
 # Variant file
 
 A Variant is written as YAML, as every [GDR](core-concepts.md#game-build-and-content) is, so that it can be written by hand, read without any tool, and handed on.

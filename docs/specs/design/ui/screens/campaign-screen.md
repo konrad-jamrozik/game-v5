@@ -68,7 +68,7 @@ The status bar offers no way to save, so that its values have room. The [Main me
 
 The control that stops Autopilot cannot be hidden while Autopilot plays, because that is when it is needed. When Autopilot has finished, the screen gives no account of what it did, because the Player sees that in the [Campaign](../../foundation/core-concepts.md#campaign-and-session) itself.
 
-The Missions of a Turn take longer than anything else that Autopilot does. So the controls tell meanwhile how many of them are fought already, and nobody takes the wait for a standstill. Whoever does not want to wait has them fought as [Quick combats](../../mechanics/missions.md#quick-combat-of-a-mission), which they choose here.
+The Missions of a Turn take longer than anything else that Autopilot does. So the controls tell meanwhile how many of them are fought already, and nobody takes the wait for a standstill. Whoever does not want to wait has them [settled quickly](../../mechanics/missions.md#settling-a-mission-quickly), which they choose here.
 
 # Undo and redo
 
@@ -76,11 +76,12 @@ The Player undoes and redoes with one pair of buttons, within the current [Turn]
 
 # Missions dialog
 
-Nothing decides more of a [Turn](../../foundation/engine-contract.md#player-actions-and-turns) than its [Missions](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). So the Player who ends a Turn with a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) [Deployed](../../mechanics/agents-spec.md#assignments) is first asked [how it is fought](../../mechanics/missions.md#mission-resolution): whether they play it or auto-resolve it. Each Mission has a tab of its own, because each is fought on other ground and for other stakes. The Player who wants to play none of them answers for all at once, and is through in a moment.
+Nothing decides more of a [Turn](../../foundation/engine-contract.md#player-actions-and-turns) than its [Missions](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). So the Player who ends a Turn with a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) [Deployed](../../mechanics/agents-spec.md#assignments) is first asked [how it is decided](../../mechanics/missions.md#mission-resolution): whether they play it, auto-resolve it, or settle it quickly. Each Mission has a tab of its own, because each is fought on other ground and for other stakes. The Player who wants to play none of them answers for all at once, and is through in a moment.
 
-- **Before a fight,** the dialog shows the [Combat map](../../mechanics/tactical-combat.md#combat-map) from above, the place where the Agents start, and who stands on each side.
+- **Before a fight,** the dialog shows the [Combat map](../../mechanics/tactical-combat.md#combat-map) from above, the place where the Agents start, who stands on each side, and the [odds](../../mechanics/odds-of-a-mission.md#how-the-odds-are-told) of the team. By these the Player sees which Mission they had better play themselves.
 - **While a Mission is auto-resolved,** the Player sees the fight from above, and by name who is out of it. So they see what becomes of their Agents, and not only a bar that fills.
-- **After a fight,** the Player can watch it on the [Mission screen](mission-screen.md#glossary), and can redo it there if it was auto-resolved. So they can judge what came of it before its [Consequences](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) reach the Campaign. The Turn goes on once every Mission is fought.
+- **When a Mission is settled quickly,** it is over at once, and the Player reads who is out of the fight.
+- **After a fight,** the Player can watch it on the [Mission screen](mission-screen.md#glossary). They can also redo there every Mission that they did not play. So they can judge what came of it before its [Consequences](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) reach the Campaign. The Turn goes on once every Mission is decided.
 
 The question often reminds the Player of something they meant to do first. So a way leads back to the Turn as long as no Mission is decided.
 

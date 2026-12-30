@@ -52,7 +52,7 @@ A tool of the Game designer need not fit the Reference window. In a window small
 
 ## Fights in the game
 
-The Player sees the fight of a [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) on a screen that shares its parts with the simulators: a [Tactical combat](../mechanics/tactical-combat.md#combat-map) on the [Mission screen](screens/mission-screen.md#what-differs-from-the-combat-simulator), and a [Quick combat](../mechanics/quick-combat.md#glossary) in the [Quick combat replay](screens/quick-combat-replay.md#whole-screen). In the game both must fit the Reference window, which has far less room than a simulator is designed for. So in the game they may be simpler than on the simulators, with fewer buttons and less information, and where not everything has room they have to be. What stays is what the Player needs in order to lead the fight or to follow it.
+The Player sees the [Tactical combat](../mechanics/tactical-combat.md#combat-map) of a [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) on the [Mission screen](screens/mission-screen.md#what-differs-from-the-combat-simulator), which shares its parts with the simulators. In the game it must fit the Reference window, which has far less room than a simulator is designed for. So it may be simpler than on the simulators, with fewer buttons and less information, and where not everything has room it has to be. What stays is what the Player needs in order to lead the fight or to follow it.
 
 ## Window check
 

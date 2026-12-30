@@ -1,0 +1,97 @@
+# `npm run odds:fit` of the Implementation writes this whole file: it finds the numbers in the Tactical combats of an Odds
+# sample.
+id: aftermath_model
+type: AftermathModel
+learned_from: o-d4o0
+wiped: 0.169 # which part of the Lost fights of a very large team ends with all of it out of the fight
+# How likely somebody is to be at least hurt, to be out of the fight, and to be dead, in a very large team that wins every
+# second Mission; then how many times as great the odds of that are for a team of twice the strength, for a single Agent,
+# for a single Agent only to be hurt, and for somebody with twice the Health and armor of the others; and how much more
+# harmful some fights are than others. A side that is beaten is out of the fight as a whole.
+agents_won:
+  {
+    hurt: 0.741,
+    out: 0.676,
+    dead: 0.491,
+    strength: 0.25,
+    alone: 0.00877,
+    alone_hurt: 0.466,
+    toughness: 0.598,
+    harshness: 0.343,
+  }
+agents_retreated:
+  {
+    hurt: 0.906,
+    out: 0.85,
+    dead: 0.604,
+    strength: 0.613,
+    alone: 0.0579,
+    alone_hurt: 0.518,
+    toughness: 0.577,
+    harshness: 0.2,
+  }
+agents_wiped: { dead: 0.69, strength: 0.702, alone: 0.285, toughness: 0.328, harshness: 0.186 }
+enemies_won: { dead: 0.805, strength: 1.06, alone: 0.97, toughness: 0.513, harshness: 0.22 }
+enemies_retreated:
+  {
+    hurt: 0.799,
+    out: 0.694,
+    dead: 0.575,
+    strength: 4.3,
+    alone: 0.0878,
+    alone_hurt: 0.156,
+    toughness: 0.844,
+    harshness: 0.431,
+  }
+enemies_wiped:
+  {
+    hurt: 0.787,
+    out: 0.628,
+    dead: 0.5,
+    strength: 3.21,
+    alone: 0.308,
+    alone_hurt: 0.295,
+    toughness: 0.831,
+    harshness: 0.391,
+  }
+health_left: 0.522 # which part of the Health that they could lose whoever is only hurt has left
+exhaustion: # how many points a Won fight brings, and how many times as many it is for a team of twice the strength
+  strength: 0.68
+  lost: 0.731 # how many times as many a Lost fight brings
+  out: 0.486 # and to whoever is Incapacitated
+  spread: 0.184
+  mission_sites:
+    apprehend_member: 7.84
+    raid_safehouse: 12.3
+    raid_outpost: 9.42
+    raid_logistics_hub: 10.1
+    raid_regional_stronghold: 12.4
+    raid_hq: 15.1
+    foil_recruitment_push: 5.58
+    foil_supply_theft: 13.8
+    foil_business_extortion: 14
+    foil_sabotage: 9
+    foil_vip_assassination: 11
+    defend_against_office_raid: 11.4
+    foil_financial_heist: 13.1
+    intercept_arms_deal: 11
+    foil_infrastructure_attack: 12.3
+    foil_prison_break: 15.3
+    foil_nuclear_plant_bombing: 13.3
+    counter_civilian_terror: 21.9
+    foil_bioweapon_release: 16
+    foil_warhead_launch: 13.1
+    defend_against_hq_assault: 17.3
+rounds: # how many an Agent of a very large team shoots in a Won fight, and how many times as many a single Agent does
+  alone: 9.87
+  lost: 0.755
+  weapons:
+    basic_pistol: 12.2
+    combat_pistol: 10.4
+    rifle: 8.4
+    augmented_rifle: 9.18
+    machine_gun: 19.8
+    laser_pistol: 11.3
+    laser_rifle: 8.96
+    augmented_laser_rifle: 9.2
+explosives: { agents: 2.47, enemies: 0.436 } # for how many a single Agent has a use, and which part the Enemies use

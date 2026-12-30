@@ -10,11 +10,11 @@
 
 # Overview
 
-A [Tactical combat](tactical-combat.md) follows every Step, every look, and every shot, so a large one takes minutes to work out. Whoever needs many fights cannot wait for that, e.g. the Game designer who wants to see how an Autopilot AI plays whole Campaigns. A Quick combat works the same fight out in milliseconds.
+A [Tactical combat](tactical-combat.md) follows every Step, every look, and every shot, so a large one takes minutes to work out. Whoever needs many fights cannot wait for that, e.g. the Game designer who tries out another value and wants to see at once what comes of it. A Quick combat works the same fight out in milliseconds.
 
 The same Combatants fight in it, with the same Attributes, Weapons, Armor, and Explosives, but nobody stands anywhere. What a Combat map means for a fight is put into a few numbers, e.g. how far apart the two sides are on it and how often each of them has cover.
 
-So a Quick combat is an estimate. Its numbers are measured from Tactical combats, so that both kinds are won about as often and cost about as many Agents. A single one may still end unlike the Tactical combat that it stands for, but the average of many tells something.
+So a Quick combat is an estimate, and it serves the tools of the Game designer alone. No Mission of a [Campaign](../foundation/core-concepts.md#campaign-and-session) is fought as one. Its numbers were measured from Tactical combats, so that both kinds end alike on average. A single one may still end unlike the Tactical combat that it stands for.
 
 Quick Combat builds on Tactical Combat, [Tactical Strain](tactical-strain.md), and [Tactical AI](tactical-ai.md). They say what a shot, a Blast, a wound, or a fright does to a Combatant, and Quick Combat says how often it comes to that.
 
@@ -70,7 +70,9 @@ They hold for sides as large as the one that waits there, so a Quick combat of m
 
 # Measured from Tactical combats
 
-Nobody could tell by looking at a Combat map how much room it gives to a side. So the numbers are not chosen but measured, those for each Combat map and nearly all of the others. They hold for the game in which they were measured. Whoever changes the Tactical AI, a Weapon, an Explosive, or a Combat map much has to measure them anew.
+Nobody could tell by looking at a Combat map how much room it gives to a side. So the numbers were not chosen but measured, those for each Combat map and nearly all of the others.
+
+They hold for the game in which they were measured, and they are not measured anew when the game changes. Only the Odds of a Mission have to stay right, because they decide what happens in a [Campaign](../foundation/core-concepts.md#campaign-and-session). So the more the game changes, the less a Quick combat tells. It has always been less decisive than a Tactical combat: a weak team wins too often in it, and a strong team loses too often.
 
 **Informative rationale:** In the Implementation, `npm run match-ups:fight -- --course` fights Tactical combats of teams that a player might send, at every kind of Mission site, and writes down what happened in each Combat round. `npm run quick:fit` finds the numbers from that and writes them as content. `npm run quick:compare` fights each of those Combats again, many times as a Quick combat, and tells where the two kinds differ.
 
@@ -125,7 +127,3 @@ The numbers for one Combat map are one GDR of Type QuickCombatGround, in `quick_
 | `room` | For `agents` and for `enemies`: the odds with which somebody of that side finds a place to shoot from in a Combat round, with `people` on each side. At 1 they find one every other time. |
 | `first` | How often the Agents are the first side, from 0 to 1. |
 | `retreat_rounds` | For how many Combat rounds Agents who retreat are under fire on average. |
-
-# TODOs
-
-- TODO (later): Quick combats that a clearly stronger team wins as often as it wins [Tactical combats](#measured-from-tactical-combats).

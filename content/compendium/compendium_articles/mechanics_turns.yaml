@@ -6,8 +6,8 @@ section: Campaign
 terms: [turn, turns]
 body: >-
   The game is played in turns. During a turn you give orders, and each takes effect at once. When you advance the turn,
-  you first play or auto-resolve your Missions. Then the game works through everything that happens in a fixed order, so
-  that, e.g., this turn's income arrives before upkeep is paid.
+  you first play your Missions, auto-resolve them, or settle them quickly. Then the game works through everything that
+  happens in a fixed order, so that, e.g., this turn's income arrives before upkeep is paid.
 formulas:
   - label: '1. Income'
     text: 'Funding and Contracting income are added to your money'

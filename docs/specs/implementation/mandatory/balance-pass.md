@@ -198,7 +198,7 @@ flowchart TD
 | Step | What is done | With |
 | --- | --- | --- |
 | Fight and keep | The teams of an Odds sample are drawn with the help of Quick combats, which takes minutes and finds teams whose fight is open. Then each fights one [Tactical combat](../../design/mechanics/tactical-combat.md#combat-map), which takes hours. All of it stays [in the folder](../../design/ui/tactical-recordings.md#folder), also what became of every [Combatant](../../design/mechanics/domain-model.md#combatants). | `npm run odds:fight` |
-| Adjust | A command finds the numbers of the Odds model in the fights to learn from. Another finds those of the Combat rating, in the Tactical combats of a [Match-up run](../../design/ui/screens/values-screen.md#glossary). | `npm run odds:fit`, or `npm run rating:fit` |
+| Adjust | A command finds the numbers of the Odds model and of the [Aftermath model](../../design/mechanics/odds-of-a-mission.md#glossary) in the fights to learn from. Another finds those of the Combat rating, in the Tactical combats of a [Match-up run](../../design/ui/screens/values-screen.md#glossary). | `npm run odds:fit`, or `npm run rating:fit` |
 | Test | How often the teams should have won by each number is laid beside how often they won, in fights that had no part in finding the numbers. This is told for each kind of Mission site and for each Weapon as well, because a number that is right on average may still be wrong for one of these. | `npm run odds:compare` |
 
 Every step needs an approved Balancing request but the test, which has nothing new fought.
@@ -233,9 +233,10 @@ A Balance pass brings the game closer to its Balance targets. It goes round, and
 
 The work begins at the lowest Balance tier that misses a Balance target. After each change that tier is measured again, and so is every tier above it.
 
-Two rules keep the results worth something:
+Three rules keep the results worth something:
 
-- **No value by Quick combats alone:** a Quick combat is fast enough to search with, but it only estimates how a Tactical combat ends. So nothing may go into the game that only Quick combats have judged.
+- **No value without Tactical combats:** Quick combats, and Missions that are [settled quickly](../../design/mechanics/missions.md#settling-a-mission-quickly), are fast enough to search with, but both only estimate how a Tactical combat ends. So nothing may go into the game that only these have judged.
+- **What changes a fight is fought:** the Odds of a Mission know nothing of a [Variant](../../design/foundation/variants.md#glossary) that changes what happens in a fight, e.g. the damage of a Weapon. If its Missions were settled quickly, whole Campaigns would tell that it changes nothing. So they must be played with Tactical combats, unless the Odds model has learned with that Variant first.
 - **One side is held still:** the Basic Autopilot AI plays the Campaigns by which the values are judged. If both changed together, no result would tell which of the two it came from. So the Basic Autopilot AI must stay as it is while values are tried, and the values while the Basic Autopilot AI is improved. When it is the Basic Autopilot AI that plays badly, the agent tells the Game designer, and that work is done first.
 
 ## The first values

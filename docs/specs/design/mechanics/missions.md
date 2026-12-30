@@ -5,14 +5,14 @@
 | Spec ID | MISSION |
 | Family | Mechanics |
 | Audience | Engine designer, Content designer, AI designer, Implementer |
-| Owns | Where a Mission site comes from, when it can exist, the lifecycles of the Mission site and the Mission, who can be deployed, how a Mission is fought and when the player can fight it again, what it leaves behind, the Consequences of winning, losing, and ignoring, and what the Mission GDRs mean. |
+| Owns | Where a Mission site comes from, when it can exist, the lifecycles of the Mission site and the Mission, who can be deployed, how a Mission is decided with or without a fight and when the player can fight it again, what it leaves behind, the Consequences of winning, losing, and ignoring, and what the Mission GDRs mean. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
 
 Missions are where the [Agency](domain-model.md#agency-and-agents) confronts a [Faction](domain-model.md#factions) directly. Some it seeks out: an Initiative [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) comes from a completed [Investigation](domain-model.md#leads-investigations-mission-sites-and-missions). Others are forced on it: a [Response Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) comes from a [Faction operation occurrence](domain-model.md#factions), or at a turn number the story sets, and ignoring one has a price.
 
-A Mission site is an opportunity that does not wait. It stays Active for a number of Advance turns, and the player may deploy one team of Agents to it, only once, which immediately creates its one [Mission](domain-model.md#leads-investigations-mission-sites-and-missions). When the player ends the Turn, the Mission is fought as a [Tactical combat](tactical-combat.md) on the ground of the Mission site, which decides whether it is Won or Lost. The player leads their Agents in it, or has the game work it out. What is at stake depends on where the Mission site came from: only a Response Mission site can do harm, by raising [Panic](domain-model.md#campaign-standing) and cutting funding.
+A Mission site is an opportunity that does not wait. It stays Active for a number of Advance turns, and the player may deploy one team of Agents to it, only once, which immediately creates its one [Mission](domain-model.md#leads-investigations-mission-sites-and-missions). When the player ends the Turn, a [Tactical combat](tactical-combat.md) on the ground of the Mission site decides whether the Mission is Won or Lost. The player leads their Agents in it, has it fought without them, or settles the Mission quickly by its [odds](odds-of-a-mission.md). What is at stake depends on where the Mission site came from: only a Response Mission site can do harm, by raising [Panic](domain-model.md#campaign-standing) and cutting funding.
 
 Missions builds on [Factions](factions.md): Factions says when a Faction operation occurs, and Missions says how the Agency can answer it.
 
@@ -24,8 +24,9 @@ Missions builds on [Factions](factions.md): Factions says when a Faction operati
 | Unfinished Mission site | A Mission site whose lifecycle state is not a Final Mission site state, i.e. Active or [Deployed](agents-spec.md#assignments). |  |
 | Team limit | The most Agents that can be deployed to one Mission site, because the place has room for no more. | Team size cap; map limit |
 | Auto-resolve | To have the Tactical AI lead both sides in the [Tactical combat](tactical-combat.md#combat-map) of a [Mission](domain-model.md#leads-investigations-mission-sites-and-missions), which is then fought at once and without a picture, in place of playing the Mission. | Auto-battle; skip a Mission |
-| Redo of a Mission | The Tactical combat of a Mission that was auto-resolved, begun again from its start with the player leading the Agents, so that what comes of it takes the place of the earlier outcome. It has nothing to do with the redo of a [Player action](../foundation/engine-contract.md#player-actions-and-turns). | Retry of a Mission; rematch |
-| Tactical combat report | The [record of what the Tactical combat of one Mission came to](#tactical-combat-report), or the [Quick combat](#quick-combat-of-a-mission) fought in its place, kept as part of the [Turn report](../foundation/campaign-state.md#glossary) of the [Advance turn](../foundation/engine-contract.md#player-actions-and-turns) that resolved the [Mission](domain-model.md#leads-investigations-mission-sites-and-missions). | Combat report, naming that of a Mission; battle result |
+| Settle quickly | To [decide a Mission without a fight](#settling-a-mission-quickly): one draw against its [Odds of a Mission](odds-of-a-mission.md#glossary) tells whether it is Won, and further draws tell its [Aftermath](odds-of-a-mission.md#glossary). A user interface may offer it under this name. | Quick combat, naming that of a Mission; to simulate or to skip a Mission |
+| Redo of a Mission | The Tactical combat of a Mission that the player did not play, begun from its start with the player leading the Agents, so that what comes of it takes the place of the earlier outcome. It has nothing to do with the redo of a [Player action](../foundation/engine-contract.md#player-actions-and-turns). | Retry of a Mission; rematch |
+| Tactical combat report | The [record of what the Tactical combat of one Mission came to](#tactical-combat-report), or of what was drawn where the Mission was settled quickly, kept as part of the [Turn report](../foundation/campaign-state.md#glossary) of the [Advance turn](../foundation/engine-contract.md#player-actions-and-turns) that resolved the [Mission](domain-model.md#leads-investigations-mission-sites-and-missions). | Combat report, naming that of a Mission; battle result |
 | Loss severity | Of a Lost Mission: how much of its Enemies' strength still stands when its fight ends, i.e. the [Attribute levels](attributes.md#glossary) of its Enemies still [able to fight](combat.md#condition-and-strength-in-a-fight), each lowered by the share of their [Health](attributes.md#glossary) that they have lost, as a share of the Attribute levels of all its Enemies. Their [exhaustion](agents-spec.md#condition-of-a-combatant) does not count. It is above 0 and at most 1. |  |
 | Capable for deployment | Of an [Agent](domain-model.md#agency-and-agents): neither too badly wounded nor too exhausted to fight, so that they would not be [Incapacitated](combat.md#condition-and-strength-in-a-fight) as soon as their fight begins. |  |
 | Scheduled Mission site | A [Response Mission site](domain-model.md#leads-investigations-mission-sites-and-missions) that a ScheduledMissionSite creates at a fixed turn number, rather than a [Faction operation occurrence](domain-model.md#factions), so that the story can bring a [Faction](domain-model.md#factions)'s operation at a set moment of every [Campaign](../foundation/core-concepts.md#campaign-and-session). |  |
@@ -125,7 +126,7 @@ A Mission site is Active from its creation and leaves that state once: when a te
 
 # Mission lifecycle
 
-A Mission is one attempt at a Mission site: the team the player sent and what became of it. It is Deployed until it is fought in the next Advance turn, and then Won or Lost for good.
+A Mission is one attempt at a Mission site: the team the player sent and what became of it. It is Deployed until it is decided in the next Advance turn, and then Won or Lost for good.
 
 | From     | To   | When                                                              |
 | -------- | ---- | ----------------------------------------------------------------- |
@@ -148,9 +149,9 @@ A tired Agent can still be deployed, even one who is not [Fit to start work](age
 
 # Mission resolution
 
-The end of a Turn settles every deployment. Each Mission is fought as a [Tactical combat](tactical-combat.md#combat-map) on the Combat map of its Mission site, in the [Simultaneous](tactical-combat.md#play) [Combat mode](tactical-combat.md#play), with the Agents and the Enemies as they are at that moment. For each Mission the player decides whether they [play it](#playing-a-mission) or [auto-resolve it](#auto-resolving-a-mission).
+The end of a Turn resolves every deployment. Each Mission is a [Tactical combat](tactical-combat.md#combat-map) on the Combat map of its Mission site, in the [Simultaneous](tactical-combat.md#play) [Combat mode](tactical-combat.md#play), between the Agents and the Enemies as they are at that moment. For each the player decides whether they [play it](#playing-a-mission), [auto-resolve it](#auto-resolving-a-mission), or [settle it quickly](#settling-a-mission-quickly) without having it fought.
 
-The Missions are resolved in the order in which the player deployed them, and none of them changes how another is fought. All of them are fought before anything else of the Advance turn happens, so that nobody fights while they already know how the Turn went on. As long as none of them is fought, the player can still go back to the Turn.
+The Missions are resolved in the order in which the player deployed them, and none of them changes how another goes. All of them are decided before anything else of the Advance turn happens, so that nobody fights while they already know how the Turn went on. As long as none of them is decided, the player can still go back to the Turn.
 
 ## Playing a Mission
 
@@ -164,26 +165,30 @@ A fight that is under way is no part of the [Campaign](../foundation/core-concep
 
 ## Auto-resolving a Mission
 
-Not every fight is worth the player's time. An auto-resolved Mission is still fought shot by shot, by the same rules, and never settled by a shorter reckoning. So a team is worth the same whether or not the player leads it.
+Not every fight is worth the player's time. An auto-resolved Mission is still fought shot by shot, by the same rules, and the player can watch it afterwards. So a team is worth the same whether or not the player leads it.
 
-An [Autopilot AI](../foundation/engine-contract.md#principals-and-access) plays no Mission. The Missions of a Turn that it ends are all auto-resolved, as they would be for the player, unless somebody asked for [Quick combats](#quick-combat-of-a-mission). So what an Autopilot AI shows about the balance holds for the player's own Campaigns too.
+An [Autopilot AI](../foundation/engine-contract.md#principals-and-access) plays no Mission. The Missions of a Turn that it ends are all auto-resolved, as they would be for the player, unless somebody asked to have them [settled quickly](#settling-a-mission-quickly). So what an Autopilot AI shows about the balance holds for the player's own Campaigns too.
 
 ## Redoing a Mission
 
-A player who auto-resolves a Mission leaves its decisions to the Tactical AI, and may then see a loss that they could have prevented. The Redo of a Mission gives them these decisions back. The Tactical combat begins again from the same seed, so that only the orders of the player make it go otherwise.
+A player who does not play a Mission leaves its decisions to the game, and may then see a loss that they could have prevented. The Redo of a Mission gives them these decisions back. The Tactical combat of an auto-resolved Mission begins again from the same seed, so that only the orders of the player make it go otherwise. One that was settled quickly is fought for the first time.
 
 - **When:** before the Turn goes on, and at any time in the next Turn.
 - **How often:** as often as the player likes. The last outcome counts, also when it is the worse one.
-- **Which Missions:** those that were auto-resolved at first. One that the player played from the beginning stands.
+- **Which Missions:** those that were auto-resolved or settled quickly at first. One that the player played from the beginning stands.
 - **What it changes:** the Turn ends anew, with the new outcome of this Mission and the earlier outcome of every other. What the player has done in the next Turn is lost, because they decided it in a world that is gone.
 
 To end the Turn anew, the engine goes back to the [Autosave](../foundation/saves.md#autosave-kinds) that holds its end. So a Mission cannot be redone where that Autosave is not kept, e.g. while the [Autosave limit](../foundation/saves.md#limits) is 0.
 
-## Quick combat of a Mission
+## Settling a Mission quickly
 
-The Missions take most of the time of a Campaign that an [Autopilot AI](../foundation/engine-contract.md#principals-and-access) plays. So whoever engages [Autopilot](../foundation/engine-contract.md#autopilot) may have the Missions of the Turns that it ends fought as [Quick combats](quick-combat.md#glossary) instead, e.g. to see within seconds how a whole Campaign goes. The game never does so unasked, because a Quick combat is an estimate, and what comes of it tells less about the balance of the game.
+A large Tactical combat takes minutes, even when nobody watches it. So the player can also settle a Mission quickly, which takes no time. Nobody fights then. A single draw against the odds of the team decides whether the Mission is Won, and the game draws the [Aftermath](odds-of-a-mission.md#aftermath), i.e. what the fight would have left behind. All that follows from a fight follows from it in the same way.
 
-What a Mission comes to follows from a Quick combat as it does from a Tactical combat. Its Tactical combat report says that it was a Quick combat, so that nobody takes the one for the other. Whoever redoes such a Mission plays it as a Tactical combat.
+Both the odds and the Aftermath were learned from Tactical combats. So in the long run a team wins as often and loses as many Agents as if all its Missions were auto-resolved, and settling them quickly saves time and nothing else. A single Mission may still end otherwise than its Tactical combat would have. And nobody can watch it afterwards, because there was no fight.
+
+The Missions take most of the time of a Campaign that an [Autopilot AI](../foundation/engine-contract.md#principals-and-access) plays. So whoever engages [Autopilot](../foundation/engine-contract.md#autopilot) may have the Missions of all Turns that it ends settled quickly, e.g. to see within seconds how a whole Campaign goes. The game never does so unasked, because the odds are only an estimate, and what comes of them tells less about the balance of the game.
+
+The Tactical combat report of such a Mission says that it was settled quickly, so that nobody looks for a fight that never was.
 
 ## Resolving one Mission
 
@@ -195,7 +200,7 @@ A Mission wears out its survivors beyond what the fight itself took out of them,
 
 # Tactical combat report
 
-A Tactical combat report tells the player what the fight of a Mission came to: its Combat outcome and how long it took, how each [Combatant](domain-model.md#combatants) began and ended it, who killed the dead, how much harm each did and took, and the Combat rating of each side at its start and at its end. It says nothing of single shots. Whoever wants to see those has the Tactical combat fought again from the [Tactical setup seed](tactical-combat.md#play) that the report holds, and sees exactly what happened, the orders of the player included. A Quick combat fought in its place is seen again in the same way.
+A Tactical combat report tells the player what the fight of a Mission came to: its Combat outcome and how long it took, how each [Combatant](domain-model.md#combatants) began and ended it, who killed the dead, how much harm each did and took, and the Combat rating of each side at its start and at its end. It says nothing of single shots. Whoever wants to see those has the Tactical combat fought again from the [Tactical setup seed](tactical-combat.md#play) that the report holds, and sees exactly what happened, the orders of the player included. The report of a Mission that was settled quickly tells the same things, but there is no fight to see.
 
 The Turn report keeps it in full until the next Advance turn. For the rest of the Campaign the [History](../foundation/campaign-state.md#glossary) keeps only how each Combatant began and ended the fight, and the Combat ratings.
 
@@ -218,7 +223,7 @@ A team that fails but wears its Enemies down spares the Campaign part of the har
 
 A player decides where to send a team from what stands at a Mission site and what its outcome would change, so nothing about a Mission site or a Mission is hidden, the strength of its Enemies and its Combat map included. Only three things are: the `can_exist_when` of a Mission site, where on the Combat map the Enemies start, and what the story has scheduled, until its Mission site is there.
 
-The [Tactical setup seed](tactical-combat.md#play) of a Mission that is still to be fought tells more than the player may know, i.e. where the Enemies start and how the fight goes when nobody orders anything. A user interface needs it to have the Mission fought. So the [Session controller](../foundation/engine-contract.md#principals-and-access) receives it and shows the player nothing of this, and an Autopilot AI does not receive it.
+The [Tactical setup seed](tactical-combat.md#play) of a Mission that is still to be fought tells more than the player may know, i.e. where the Enemies start, how the fight goes when nobody orders anything, and what is drawn when the Mission is settled quickly. A user interface needs it to have the Mission fought. So the [Session controller](../foundation/engine-contract.md#principals-and-access) receives it and shows the player nothing of this, and an Autopilot AI does not receive it.
 
 # TODOs
 

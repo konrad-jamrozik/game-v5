@@ -70,7 +70,7 @@ Mechanics specifications say what each system of the game is for, how it behaves
 
 ## Odds of a Mission
 
-[Odds of a Mission](odds-of-a-mission.md) answers _will this team win here?_ It estimates the answer from thousands of Tactical combats that were fought in advance.
+[Odds of a Mission](odds-of-a-mission.md) answers _will this team win here, and what does it cost?_ It estimates both from thousands of Tactical combats that were fought in advance.
 
 ## Map Generation
 

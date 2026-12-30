@@ -26,7 +26,7 @@ Meanwhile, every Faction not yet Eliminated creates [Response Mission sites](../
 
 The GDRs supply every kind of [GDR](../foundation/core-concepts.md#game-build-and-content) the Game concepts of Domain Model require, and a GDR left out of them is kept as [Cut content](../foundation/game-data-records.md#glossary). They also supply what the user interface reads from game data: the [Background artwork](../ui/visual-design.md#glossary) of its views, the [Special events](../ui/screens/turn-summary.md#glossary), and the music files left out of the [Soundtrack](../ui/music.md#glossary).
 
-A parameter GDR bundles the values that the rules of one specification read, e.g. a hire cost and an upkeep, instead of supplying each value as a GDR of its own. Its [Type](../foundation/core-concepts.md#data-modeling) name ends in "Parameters". The [QuickCombatModel](../mechanics/quick-combat.md#quickcombatmodel) bundles values as well but is no parameter GDR, because its values are measured instead of chosen.
+A parameter GDR bundles the values that the rules of one specification read, e.g. a hire cost and an upkeep, instead of supplying each value as a GDR of its own. Its [Type](../foundation/core-concepts.md#data-modeling) name ends in "Parameters". The [OddsModel](../mechanics/odds-of-a-mission.md#oddsmodel), the [AftermathModel](../mechanics/odds-of-a-mission.md#aftermathmodel), and the [QuickCombatModel](../mechanics/quick-combat.md#quickcombatmodel) bundle values as well but are no parameter GDRs, because their values are measured instead of chosen.
 
 # Victory path
 
@@ -123,6 +123,7 @@ The GDRs are authored in YAML files under the `content/` directory at the reposi
 | `content/tactical-detection/` | [Tactical Detection](../mechanics/tactical-detection.md) | `tactical_detection_parameters.yaml` |
 | `content/tactical-strain/` | [Tactical Strain](../mechanics/tactical-strain.md) | `tactical_strain_parameters.yaml` |
 | `content/tactical-ai/` | [Tactical AI](../mechanics/tactical-ai.md) | `tactical_ai_parameters.yaml` |
+| `content/odds-of-a-mission/` | [Odds of a Mission](../mechanics/odds-of-a-mission.md) | `odds_model.yaml`, `aftermath_model.yaml` |
 | `content/quick-combat/` | [Quick Combat](../mechanics/quick-combat.md) | `quick_combat_model.yaml`, `quick_combat_grounds.yaml` |
 | `content/equipment/` | [Equipment](../mechanics/equipment.md) | `equipment_parameters.yaml` |
 | `content/agent-recovery/` | [Agent Recovery](../mechanics/agent-recovery.md) | `recovery_parameters.yaml` |
@@ -154,6 +155,7 @@ Every property of a parameter GDR is either [explained by a Compendium article](
 | `tactical_combat_parameters` | `scoped_sight_angle` | As for `door_opening_time`. |
 | `tactical_combat_parameters` | `blow_time` | As for `door_opening_time`. |
 | `tactical_combat_parameters` | `door_burn_time` | As for `door_opening_time`. |
+| `tactical_combat_parameters` | `phase_time` | No [Mission](../mechanics/missions.md#mission-resolution) is fought in [Phases](../mechanics/combat.md#combat-rounds-and-results), so the Player never meets one. |
 | `tactical_combat_parameters` | `burn_rounds` | As for `door_opening_time`. |
 | `tactical_combat_parameters` | `burn_damage` | Nobody in a Campaign has an [Explosive](../mechanics/tactical-combat.md#blasts) that leaves flames, so the Player never meets any. |
 | `tactical_combat_parameters` | `burn_interval` | As for `burn_damage`. |

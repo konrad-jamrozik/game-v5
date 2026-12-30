@@ -36,7 +36,7 @@ A report tells how a fight ended and not how it came to that, so the Player can 
 
 The Player sees exactly the fight that decided the Mission, on the [Mission screen](mission-screen.md#glossary), and with everything that both sides did. Afterwards the Campaign screen is as they left it. The Missions of the [Prologue](../../mechanics/turn-advancement.md#prologue) were arranged and never fought, so there is nothing of them to watch.
 
-A Mission that was fought as a [Quick combat](../../mechanics/missions.md#quick-combat-of-a-mission) is marked so wherever its outcome is told, because the same team might have fared otherwise in a Tactical combat. It is watched in the [Quick combat replay](quick-combat-replay.md).
+A Mission that was [settled quickly](../../mechanics/missions.md#settling-a-mission-quickly) is marked so wherever its outcome is told, because nobody fought it. So the Player is not offered to watch it, only to redo it.
 
 # New levels
 

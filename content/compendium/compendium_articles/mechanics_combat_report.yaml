@@ -5,11 +5,11 @@ listed_under: combat
 title: Tactical combat report
 terms: [Tactical combat report, Tactical combat reports]
 body: >-
-  Every Tactical combat leaves a Tactical combat report, which tells how it ended and what became of each Combatant. The
-  Turn report holds it, and from there you can watch the whole Tactical combat again.
+  Every Mission leaves a Tactical combat report, which tells how it ended and what became of each Combatant. The Turn
+  report holds it, and from there you can watch the whole Tactical combat again, unless you settled the Mission quickly.
 formulas:
   - label: 'Outcome'
-    text: 'The Combat outcome, and how long the Tactical combat took'
+    text: 'The Combat outcome, and how long the Tactical combat took or that the Mission was settled quickly'
   - label: 'Combatants'
     text: 'Each with their Health, their armor, and their exhaustion at the start and at the end, the damage they dealt and took, and who killed them'
   - label: 'Combat ratings'

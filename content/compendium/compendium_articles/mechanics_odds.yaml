@@ -21,9 +21,9 @@ formulas:
   - label: 'S, the Odds strength of your team'
     text: '= the sum of the Odds strengths of its Agents able to fight'
   - label: 'Odds strength of an Agent'
-    text: '= L × H × T × W × E'
+    text: '= L × H × T × W + E'
   - label: 'L, for their Attributes'
-    text: '= {odds_model.level}^(Average level − {odds_model.base_level})'
+    text: '= {odds_model.level}^log₂(Average level ÷ {odds_model.base_level}), so twice the level counts {odds_model.level} times'
   - label: 'H, for their Health and armor'
     text: '= {odds_model.health}^log₂((Health left + armor left) ÷ {odds_model.base_health}), so twice as much counts {odds_model.health} times'
   - label: 'T, for their exhaustion'
@@ -31,5 +31,6 @@ formulas:
   - label: 'W, for their weapon'
     text: '= the number that its article states, e.g. {odds_model.weapons.rifle} for a {rifle.name}; whoever has no rounds for it counts as if they had only a {knife.name}'
   - label: 'E, for their Explosives'
-    text: '= the numbers that the article of each kind states, one for the first of the kind and one for each further, all multiplied with each other; 1 for whoever carries none'
-see_also: [mechanics_combat_rating, mechanics_missions, mechanics_combat, mechanics_combat_outcome]
+    text: '= the numbers that the article of each kind states, one for the first of the kind and one for each further, all added up; so a grenade helps a weak Agent as much as a strong one'
+see_also:
+  [mechanics_combat_rating, mechanics_missions, mechanics_combat, mechanics_settling_quickly, mechanics_combat_outcome]

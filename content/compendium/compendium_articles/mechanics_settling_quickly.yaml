@@ -1,0 +1,55 @@
+id: mechanics_settling_quickly
+type: CompendiumArticle
+category: mechanics
+listed_under: combat
+title: Settling a Mission quickly
+terms: [Settle quickly, settled quickly, settling a Mission quickly]
+body: >-
+  You need not have every Mission fought. For a Mission that you settle quickly the game draws whether it is won, by the
+  odds of your team, and then what the fight would have cost both sides. It has learned that from thousands of Tactical
+  combats, so in the long run you win as many Missions and lose as many Agents as if all of them had been fought. But
+  nobody fights, so nobody leads your Agents either, and there is nothing to watch.
+formulas:
+  - label: 'Which Missions'
+    text: 'Those for which you choose it at the end of a turn, and all of them when Autopilot ends the turn and you have checked Settle quickly for it'
+  - label: 'Won'
+    text: 'When a number drawn from 0 to 1 is below the odds of your team'
+  - label: 'Chance that a lost Mission is Wiped'
+    text: '= {aftermath_model.wiped} + (1 − {aftermath_model.wiped}) ÷ n², where n is the number of your Agents; otherwise your team has retreated'
+  - label: 'Chance of a Combatant to be dead, to be out of the fight, or to be hurt'
+    text: '= O ÷ (1 + O), where out of the fight means dead or Incapacitated, and hurt means at least hurt; one number drawn for each Combatant decides about all three'
+  - label: 'O, the odds of it'
+    text: '= c ÷ (1 − c) × s^log₂(S ÷ N) × a^(1 ÷ √n) × t^log₂(B ÷ M) × (r ÷ (1 − r))^h'
+  - label: 'c, s, a, t, and h'
+    text: 'The numbers stated below for each side and each way in which the Mission can end; c differs between dead, out of the fight, and hurt, and in some of the cases so does a'
+  - label: 'S ÷ N'
+    text: 'The Odds strength of your team ÷ the one that wins there every second time, which the article of the Mission site states'
+  - label: 'B ÷ M'
+    text: 'Their own Health left + armor ÷ the geometric mean of the same over their side'
+  - label: 'r, for how harsh the fight was'
+    text: 'A number from 0 to 1, drawn once for each side'
+  - label: 'Your Agents in a won Mission'
+    text: 'c = {aftermath_model.agents_won.dead} dead, {aftermath_model.agents_won.out} out of the fight, {aftermath_model.agents_won.hurt} hurt; s = {aftermath_model.agents_won.strength}; a = {aftermath_model.agents_won.alone}, but {aftermath_model.agents_won.alone_hurt} for hurt; t = {aftermath_model.agents_won.toughness}; h = {aftermath_model.agents_won.harshness}'
+  - label: 'Your Agents who have retreated'
+    text: 'c = {aftermath_model.agents_retreated.dead} dead, {aftermath_model.agents_retreated.out} out of the fight, {aftermath_model.agents_retreated.hurt} hurt; s = {aftermath_model.agents_retreated.strength}; a = {aftermath_model.agents_retreated.alone}, but {aftermath_model.agents_retreated.alone_hurt} for hurt; t = {aftermath_model.agents_retreated.toughness}; h = {aftermath_model.agents_retreated.harshness}'
+  - label: 'Your Agents when all of them are out of the fight'
+    text: 'c = {aftermath_model.agents_wiped.dead} dead; s = {aftermath_model.agents_wiped.strength}; a = {aftermath_model.agents_wiped.alone}; t = {aftermath_model.agents_wiped.toughness}; h = {aftermath_model.agents_wiped.harshness}'
+  - label: 'The Enemies in a won Mission'
+    text: 'All are out of the fight; c = {aftermath_model.enemies_won.dead} dead; s = {aftermath_model.enemies_won.strength}; a = {aftermath_model.enemies_won.alone}; t = {aftermath_model.enemies_won.toughness}; h = {aftermath_model.enemies_won.harshness}'
+  - label: 'The Enemies when your team has retreated'
+    text: 'c = {aftermath_model.enemies_retreated.dead} dead, {aftermath_model.enemies_retreated.out} out of the fight, {aftermath_model.enemies_retreated.hurt} hurt; s = {aftermath_model.enemies_retreated.strength}; a = {aftermath_model.enemies_retreated.alone}, but {aftermath_model.enemies_retreated.alone_hurt} for hurt; t = {aftermath_model.enemies_retreated.toughness}; h = {aftermath_model.enemies_retreated.harshness}'
+  - label: 'The Enemies when your team is Wiped'
+    text: 'c = {aftermath_model.enemies_wiped.dead} dead, {aftermath_model.enemies_wiped.out} out of the fight, {aftermath_model.enemies_wiped.hurt} hurt; s = {aftermath_model.enemies_wiped.strength}; a = {aftermath_model.enemies_wiped.alone}, but {aftermath_model.enemies_wiped.alone_hurt} for hurt; t = {aftermath_model.enemies_wiped.toughness}; h = {aftermath_model.enemies_wiped.harshness}'
+  - label: 'Who is left'
+    text: 'On a side that is not beaten at least one Combatant stays able to fight, i.e. whoever had the most luck'
+  - label: 'Health left of whoever is hurt'
+    text: '= I + (Health before − I) × u^(1 ÷ {aftermath_model.health_left} − 1), where I is the most Health with which they would be Incapacitated, and u a number from 0 to 1, drawn for each'
+  - label: 'Health left of whoever is Incapacitated'
+    text: '= I × u, at least 1'
+  - label: 'Exhaustion from the fight'
+    text: '= E × {aftermath_model.exhaustion.strength}^log₂(S ÷ N) × (q ÷ (1 − q))^{aftermath_model.exhaustion.spread}, where the article of the Mission site states E, and q is a number from 0 to 1, drawn once for everybody; × {aftermath_model.exhaustion.lost} when the Mission is lost, and × {aftermath_model.exhaustion.out} for whoever is Incapacitated'
+  - label: 'Rounds that an Agent uses'
+    text: '= −R × ln(u) × {aftermath_model.rounds.alone}^(1 ÷ √n), at most what they carry, where the article of their weapon states R; × {aftermath_model.rounds.lost} when the Mission is lost'
+  - label: 'Chance of each Explosive to be used'
+    text: '= 1 − e^(−{aftermath_model.explosives.agents} × √n ÷ X) for your Agents, who carry X of them together, and {aftermath_model.explosives.enemies} for the Enemies; e is 2.718'
+see_also: [mechanics_odds, mechanics_missions, mechanics_combat, mechanics_combat_outcome, mechanics_able_to_fight]

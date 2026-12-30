@@ -26,7 +26,7 @@ For every [Developer tool](../../design/foundation/engine-contract.md#api-surfac
 
 For every part of the Game rules that both play and a tool outside the [Campaign](../../design/foundation/core-concepts.md#campaign-and-session) run, the Implementation repo must keep an automated test that runs it once through play and once through the tool, with equal inputs and equal values of every random outcome, and fails unless both produce equal outputs. E.g., the test has the Tactical combat of a Mission fought in an Advance turn, has it fought again from the Tactical setup seed that its Tactical combat report holds, and compares how everybody came out of it.
 
-The same holds for the [Quick combat of a Mission](../../design/mechanics/missions.md#quick-combat-of-a-mission). For `developer.tools.fightQuickCombats(setup, count)`, which records less of each fight, a further test compares what many Quick combats came to with the same ones fought one by one.
+The same holds for a [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) that is [settled quickly](../../design/mechanics/missions.md#settling-a-mission-quickly). For `developer.tools.fightQuickCombats(setup, count)`, which records less of each fight, a further test compares what many Quick combats came to with the same ones fought one by one.
 
 # Rules read by other rules
 
