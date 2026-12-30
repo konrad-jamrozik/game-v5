@@ -212,7 +212,7 @@ Specify how a Balance pass reports, and let the Game designer try out its sugges
 
 It waits for the Game designer's answers to the questions G to L at the end of the page. "Yes to all" is a full answer:
 
-- G: whether the workflow diagram is right. [Balance Pass](../../implementation/mandatory/balance-pass.md#the-entire-process) already has it, as far as it holds today.
+- G: whether the workflow diagram is right. [Balance Pass](../../implementation/mandatory/balance-pass.md#the-entire-process) already has it, and marks as planned what is not built yet. Each of the steps 3 to 5 below that builds such a part removes its mark.
 - H: whether the report may be specified as it is now, for them to review the details afterwards.
 - I: whether the report is kept as data from which a command builds the page.
 - J: whether the charts stand on the tabs of the Values screen where they belong, and not all on one new tab.

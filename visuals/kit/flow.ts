@@ -11,11 +11,15 @@ export interface Step extends Rect {
   readonly who?: string
   /** What happens in the step; a single string is split into lines. */
   readonly text?: string | readonly string[]
+  /** What belongs to the step but is not built yet, in two lines at most. It stands at the bottom of the box. */
+  readonly planned?: string
   /** True for a drawing with many steps. */
   readonly small?: boolean
 }
 
 const PADDING = 18
+/** The height of the grey ground for what is planned, and the space around it. */
+const PLANNED = { height: 52, margin: 8, padding: 10 }
 
 /** Draws a step of a flow and returns its rectangle. */
 export function step(canvas: Canvas, options: Step): Rect {
@@ -32,6 +36,13 @@ export function step(canvas: Canvas, options: Step): Rect {
     const style = small ? 'smallBody' : 'body'
     const lines = typeof options.text === 'string' ? wrap(options.text, style, w - 2 * padding) : options.text
     canvas.text(x + padding, titleLine + (small ? 23 : 27), lines, style, { leading: small ? 20 : 22 })
+  }
+  if (options.planned !== undefined) {
+    const { height, margin, padding: inset } = PLANNED
+    const ground = { x: x + margin, y: y + h - margin - height, w: w - 2 * margin, h: height }
+    canvas.box(ground, 'raised', { padding: 6 })
+    const lines = wrap(`Planned: ${options.planned}`, 'smallNote', ground.w - 2 * inset)
+    canvas.text(ground.x + inset, ground.y + 21, lines, 'smallNote', { leading: 20 })
   }
   return rect
 }

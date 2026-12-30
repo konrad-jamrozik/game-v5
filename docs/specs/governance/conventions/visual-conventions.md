@@ -62,6 +62,8 @@ Whoever has only the words must learn from them what the picture shows, because 
 - **Alternative text:** it says in sentences all that the drawing says: each label word for word, what stands where, and where each line leads.
 - **Numbers:** a chart is drawn from a table that stands directly below it, so that the two cannot differ. A Specification page keeps this table closed until the reader opens it.
 
+What a Visual shows although it does not exist yet stands on grey ground after the word "Planned", and loses both in the change that builds it.
+
 # Coloured tables
 
 A table that is to be seen as a whole stays a Markdown table, and only a Specification page colours it. An HTML comment directly above the table says how:
