@@ -13,7 +13,7 @@ These informative views are derived from the registered Markdown specifications.
 | Specification kind | Family            | Specifications |
 | ------------------ | ----------------- | -------------- |
 | Governance         | Conventions       | 8              |
-| Governance         | Process           | 3              |
+| Governance         | Process           | 2              |
 | Design             | Foundation        | 18             |
 | Design             | Mechanics         | 21             |
 | Design             | Content           | 1              |
@@ -43,7 +43,6 @@ These informative views are derived from the registered Markdown specifications.
 | --- | --- | --- |
 | LOOP | [Development Loop](../specs/governance/process/development-loop.md) | How the game is developed in a loop between the specifications and the Implementation, and the LLM skills that run it. |
 | TODOS | [TODOs](../specs/governance/process/todos.md) | The work the Game designer has set aside for later. |
-| WORKPLAN | [Work Plan](../specs/governance/process/work-plan.md) | The work planned when development paused on 2026-12-01, and where each piece of it stands. |
 
 ## Foundation
 

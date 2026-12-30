@@ -88,7 +88,6 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 19 | PLACE Implementation Placement | CORE, MUSIC, SOUNDS, TCOMBAT, VIS |
 | 19 | TRVIEW Turn Report View | AGENT, ATTR, CORE, CSTATE, DOM, ENG, EQUIP, GUI, MISSION, MSCR, TCOMBAT, TSUM |
 | 19 | TSIM Tactics Simulator | ATTR, CSIM, DOM, ENG, MAPED, TAI, TCOMBAT, TDETECT, VIS |
-| 19 | WORKPLAN Work Plan | COMBAT, CORE, CRPLAY, CSIM, CSTATE, DETERM, DOM, ENG, GUI, MUSIC, SOUNDS, TCOMBAT, TSUM, VIS |
 | 20 | CTEST Campaign Tests | COMBAT, CORE, DOM, ENG, PLACE, TCOMBAT |
 | 20 | GLOBE Globe Integration | CORE, ENG, GUI, PLACE |
 | 20 | LICENSE Implementation License | PLACE |
@@ -120,7 +119,6 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 2     | LOOP Development Loop                          | CONV       |
 | 2     | REL Artifact Relationships                     | CONV       |
 | 2     | TERM Terminology Conventions                   | CONV       |
-| 2     | WORKPLAN Work Plan                             | CONV       |
 | 3     | DCONV Design Specification Conventions         | CONV, TERM |
 | 3     | GLOSS Glossary Conventions                     | CONV, TERM |
 | 3     | ICONV Implementation Specification Conventions | CONV, REL  |
