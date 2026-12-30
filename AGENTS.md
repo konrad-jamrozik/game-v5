@@ -41,6 +41,8 @@ The Game designer names what they saw in the game, and so does an agent in chat.
 | `k3f9`, `k3f9-7`, `k3f9-7/12` | A Launch, its seventh Autopilot run, and the twelfth Combat of that run | `npm run autopilot:read -- <name>` |
 | `p2w8`, `p2w8/T7` | A What-if, once the Game designer has persisted it to disk, and its seventh Tactical combat | `npm run autopilot:read -- <name>` |
 | `m-k3f9` | A Match-up run | `npm run rating:compare -- <name>` |
+| `o-k3f9` | An Odds sample | `npm run odds:compare -- <name>` |
+| `b-k3f9` | A Balance pass | `npm run balance:pass -- <name>` |
 | `t-k3f9` | A Test run of the Tactical AI | `npm run ai:test -- <name>` |
 | `bolder-teams` | A Variant, i.e. the file `variants/bolder-teams.yaml` in the folder of all that is played | `--variant <name>` of any command that plays, or of `rating:compare` |
 
@@ -76,7 +78,7 @@ To change the Tactical AI, or a rule or a value on which the course of a Tactica
 
 Never change the balance of the game, and never even try out another value, unless the Game designer has approved it beforehand in chat. Every category of values and rules, e.g. the prices or what a Weapon does, is fixed until they give it another Permission level, and a fixed one is not to be criticized either. Before any run that measures or tunes balance or an Autopilot AI, also with unchanged values, send them a Balancing request and wait for the answer. [Balancing](docs/specs/implementation/mandatory/balancing.md) lists the categories, the four levels, and what a request holds, and [Balance Pass](docs/specs/implementation/mandatory/balance-pass.md) says how the approved work goes.
 
-The game is balanced when its [Balance targets](docs/specs/implementation/mandatory/balance-pass.md#balance-targets) hold. `npm run balance:targets` in `game-v5-impl-web` lays them beside what was measured last. It plays nothing without `--play`, so it needs no approval without it.
+The game is balanced when its [Balance targets](docs/specs/implementation/mandatory/balance-pass.md#balance-targets) hold. `npm run balance:targets` in `game-v5-impl-web` lays them beside what was measured last. It plays nothing without `--play`, so it needs no approval without it. Once a Balancing request for a Balance pass is approved, play everything by [`npm run balance:pass`](docs/specs/implementation/mandatory/balance-pass.md#the-command-of-a-balance-pass), which holds that approval and refuses whatever goes further.
 
 ## Setting work aside
 

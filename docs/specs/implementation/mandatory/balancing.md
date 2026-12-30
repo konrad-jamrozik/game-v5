@@ -47,7 +47,9 @@ The Game designer names these when they say what an agent may do, so each holds 
 | The Tactical AI | How the [Combatants](../../design/mechanics/domain-model.md#combatants) of a Tactical combat decide, with the values that they weigh |
 | The Basic Autopilot AI | How it plays a [Campaign](../../design/foundation/core-concepts.md#campaign-and-session), with its [Tuning parameters](../../design/autopilot-ais/basic-autopilot-ai.md#glossary) |
 
-What seems to belong to none of them is treated as a category of its own at level 0, and the agent asks the Game designer where it belongs.
+What seems to belong to none of them is treated as a category of its own at level 0, and the agent asks the Game designer where it belongs. E.g., the number of Agents with which a Campaign starts belongs to none of them.
+
+Some numbers are not chosen by anybody, but found in Tactical combats, e.g. those of the Odds model. They belong to no Balance category. A Variant may hold them only as they were found in Tactical combats that were fought with the other values of the same Variant.
 
 # Permission levels
 

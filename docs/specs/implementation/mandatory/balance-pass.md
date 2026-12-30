@@ -106,7 +106,7 @@ The game is balanced when every Balance target holds. Only the Game designer set
 | Balance tier | What is measured | Balance target | Why |
 | --- | --- | --- | --- |
 | Before them: the Limit cases | The least share of the Missions Won with which a Campaign can still end in Victory, with the losses that are usual. It can where at least 1 of 10 Campaigns does. | At most 70% | Every Player loses some Missions, and must still be able to win |
-| 1. Weapons and Armor | Pairs of [Items](../../design/mechanics/equipment.md#glossary) of one kind, e.g. of two Weapons, of which the one that costs more wins less often in the same Match-ups, by more than chance explains | None | Whoever pays more has to get more |
+| 1. Weapons and Armor | Pairs of [Items](../../design/mechanics/equipment.md#glossary) of one kind that a Player can buy, e.g. of two Weapons, of which the one that costs more wins less often in the same Match-ups, by more than chance explains | None | Whoever pays more has to get more |
 | 1. Weapons and Armor | Such pairs of which the one that costs more does not have the higher Combat rating | None | A Player compares equipment by its Combat rating |
 | 2. Single Missions | The Combat rating: how many more of 100 teams, or how many fewer, it foretells to win than win as Tactical combats. The teams are sorted by what it foretells of them, and the group in which it is off the most counts. | At most 10 | A Player has to be able to read it, so it may be rough, but it must not mislead |
 | 2. Single Missions | The [Odds of a Mission](../../design/mechanics/odds-of-a-mission.md#glossary): the same | At most 5, [as they promise](../../design/mechanics/odds-of-a-mission.md#how-exact-the-odds-are) | They decide whether a team is sent |
@@ -251,6 +251,16 @@ Most Variants turn out to be bad, and hours of fights are a high price for findi
 2. **A small sample, in minutes:** a Variant that is clearly worse than the game as it is stops here.
 3. **The full sample, in hours:** only what is left is measured in full.
 
+Of each Balance tier the two samples hold so much:
+
+| Balance tier | The small sample | The full sample |
+| --- | --- | --- |
+| Before them: the Limit cases | 10 Campaigns for each share of the Missions Won from 60% to 90% | 40 Campaigns for each Limit case |
+| 1. Weapons and Armor | 1 Combat of each team | 4 Combats of each team |
+| 2. Single Missions | 100 Combats | 300 Combats |
+| 3. The first 100 Turns | 40 Campaigns whose Missions are settled quickly | 12 Campaigns with Tactical combats |
+| 4. Whole Campaigns | 40 Campaigns whose Missions are settled quickly | 200 of the same kind |
+
 A small sample may mislead, because chance moves it far. So the second gate must drop only what is clearly worse, and it must use the same teams and the same seeds as for the game as it is, which takes out part of the chance. The gate is checked as well: now and then a Variant that it has dropped is measured in full anyway. Where one of these turns out to be good, the gate is too strict.
 
 ## When the agent stops
@@ -299,6 +309,8 @@ Where the time went reads like the output of a profiler. The commands must recor
 | How much did it help to work side by side? | The Combats in a minute with all threads beside those with a single one, measured in a short trial. How long each Combat took would mislead, because each takes longer when many run at once. |
 | What should change next time? | At most three suggestions, each with the time that it would have saved |
 
+While a Balance pass goes on, the agent keeps an Artifact up to date that shows the same as far as it is known. So the Game designer can see at any time how far it is, and can stop it early.
+
 The report must be a [study](balancing.md#results), because the next Balance pass begins by reading it.
 
 # How far the agent is trusted
@@ -325,3 +337,29 @@ A Balance pass can only be left alone when nothing depends on the agent being ca
 
 - **The exam stays as it is:** the agent must change neither a Balance target nor the Combats to test with because of a result. Otherwise it could pass by changing the exam.
 - **It may be impossible:** where a Balance target cannot be met with what is approved, the agent must say so and name what it would need, and must not force it.
+
+## The command of a Balance pass
+
+`npm run balance:pass` in the [Implementation repo](implementation-placement.md#glossary) holds a Balance pass together. It is told once what the Game designer has approved. From then on it plays every run itself, refuses whatever goes further, and keeps all of it under one name, e.g. `b-k3f9`. In a Balance pass the agent must play everything by this command, because whatever is played beside it is neither checked nor written down.
+
+| Step | What it does |
+| --- | --- |
+| `begin` | Reads the approved Balancing request from a file |
+| `trial` | Finds out how much it helps to play side by side |
+| `measure` | Plays the named Balance tiers with the game as it is, and lays every Balance target beside what came out |
+| `try` | Sends a Variant through [the three gates](#three-gates-for-a-variant), for the Balance target that it is to bring closer |
+| `learn` | Has the Odds model learn with a Variant that changes what happens in a fight |
+| `confirm` | Plays a Variant that was kept once more, with other seeds |
+| `wait` | Says that the Game designer is waited for from now on |
+| `end` | Ends the Balance pass, and the approval with it |
+
+Without a step it prints how far the Balance pass is and where the time went. Before each run the agent must say what it expects of the result, and the command does not begin without that.
+
+It refuses the following before anything is played, and says why:
+
+- **A Variant that was not approved:** it changes a value of a [Balance category](balancing.md#balance-categories) that is not at level 2 or 3, or one that belongs to none of them, or it has a [Cheat](../../design/foundation/variants.md#glossary).
+- **More than was approved:** more Variants, more runs of a kind, or more time.
+- **Another exam:** a Balance target or a Combat to test with is no longer the one with which the Balance pass began.
+- **One more try when nothing helps any more:** the last three Variants were not kept.
+
+The command changes nothing in the game. What is decided at the end goes into it like every other change.
