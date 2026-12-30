@@ -40,12 +40,13 @@ Whatever the rules of a Campaign decide is asked of those rules, e.g. what an Ag
 
 # What it assumes of the Player
 
-The values do not tell how a Player plays. So that is assumed, and the Game designer can change each assumption:
+The values do not tell how a Player plays. So that is assumed, and the Game designer can change each assumption. At first the Player is assumed to do what the Basic Autopilot AI does in its own Campaigns, so that the estimate can be laid beside them:
 
-- **How many of their Missions they win:** nothing else matters as much. So every estimate comes three times: for the Player as assumed, for one who wins more, and for one who wins fewer. Where these lie far apart, the Combats decide the Campaign, and no price will.
-- **On which Missions they go:** only on those for which their Combat rating is clearly high enough. Every other Response Mission site Expires. So a weak Agency loses by Panic, as it does in a Campaign, and not by sending Agents where they cannot win.
-- **How often they go on an Initiative Mission:** this matters second most, because these Missions bring the most money. The Player wins one kind of them after the other for each [Faction](../mechanics/domain-model.md#factions), as a Victory demands. While they are too weak for the next kind, they go on the strongest one before it again.
-- **How they share out their Agents and their money:** in the same way in every Turn, e.g. a third of the Agents in Training. A clever Player does better, because they buy what they lack the most.
+- **How many of their Missions they win:** every estimate comes three times, for the Player as assumed, for one who wins more, and for one who wins fewer. Where these lie far apart, the Combats decide the Campaign, and no price will.
+- **How many Agents they send:** a part of all of them, because the others work, train, or recover. Little matters as much. The more go, the stronger the Enemies whom they can defeat, and the fewer Response Mission sites Expire.
+- **On which Missions they go:** only on those for which their Combat rating is high enough. Every other Response Mission site Expires. So a weak Agency loses by Panic, as it does in a Campaign, and not by sending Agents where they cannot win.
+- **How often they go on an Initiative Mission:** this matters much as well, because these Missions bring the most money. The Player wins one kind of them after the other for each [Faction](../mechanics/domain-model.md#factions), as a Victory demands. While they are too weak for the next kind, they go on the strongest one before it again.
+- **How they share out their Agents and their money:** in the same way in every Turn, e.g. a tenth of the Agents in Training. A clever Player does better, because they buy what they lack the most.
 
 # How far it can be trusted
 
