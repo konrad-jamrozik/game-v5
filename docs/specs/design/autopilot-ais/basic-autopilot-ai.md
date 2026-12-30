@@ -62,7 +62,7 @@ In each [Turn](../foundation/engine-contract.md#player-actions-and-turns) the Ba
 
 The best gear goes to the Agents deployed to fight first and then to the strongest Agents, and returns to the strongest once the team is back. The best Weapon is the one that raises the Odds strength of an Agent most, and nobody gets an Armor that is too heavy for them beside what else they carry. An Agent carries a Weapon only when the Agency has the rounds that go with it.
 
-The Explosives are given out in the same order. Each Agent takes in turn one that stuns and one that harms, so that they can both stop opponents whom they cannot hit and hurt several at once.
+The Explosives are given out in the same order. Where the Agency has some that stun and some that harm, each Agent takes one of either kind in turn, so that they can both stop opponents whom they cannot hit and hurt several at once.
 
 ## Deploying and mustering
 

@@ -61,7 +61,7 @@ The seeds of these Combats stay the same. So when a result changes, it does so b
 
 The formula of a [Combat rating](../../mechanics/combat.md#combat-rating) has to foretell who wins, and a Player has to be able to read it. Both are easier to judge when it can be changed. So the Game designer changes not only its numbers here but also its form, among those that [CombatRatingParameters](../../mechanics/combat.md#combatratingparameters) offers. The screen writes the formula out as it then is, and shows which Combat rating it gives an Agent of each level with each Weapon.
 
-Whatever is changed here is the formula of the game for everything that is tried with the [Variant](../../foundation/variants.md#glossary). So a team considers retreating by it, and the [Basic Autopilot AI](../../autopilot-ais/basic-autopilot-ai.md#glossary) chooses its teams by it.
+Whatever is changed here is the formula of the game for everything that is tried with the [Variant](../../foundation/variants.md#glossary). So a team considers retreating by it. The Odds of a Mission stay as they are, and so do the teams that the [Basic Autopilot AI](../../autopilot-ais/basic-autopilot-ai.md#glossary) chooses by them.
 
 # How well the winner is foretold
 

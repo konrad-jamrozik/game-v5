@@ -18,7 +18,7 @@ Every command below runs in `game-v5-impl-web`, and the beginning of its script 
 2. **Make them readable.** Players read the formula in the Compendium, so take round numbers, and add a part to the formula only where it clearly helps. Write each candidate as a Variant, from the simplest to the most exact, five at the most.
 3. **Lay the candidates beside each other** by the same Combats: `npm run rating:compare -- m-k3f9 --variant <name>`. Nothing has to be fought for that.
 4. **Suggest the simplest one that meets the Balance targets,** with a table of all candidates and how well each foretells the winner. The Game designer chooses.
-5. **Check the chosen one with new Combats,** because a side considers retreating by the Combat rating: `npm run match-ups:fight -- --why "To check the formula" --variant <name> --seed 2`. Then measure tiers 3 and 4 as well, because the Basic Autopilot AI chooses its teams and its Weapons by it.
+5. **Check the chosen one with new Combats,** because a side considers retreating by the Combat rating: `npm run match-ups:fight -- --why "To check the formula" --variant <name> --seed 2`. Then measure tiers 3 and 4 as well, because a team that retreats sooner or later than before loses other Agents.
 
 Where an Item that costs more wins less often, do not hide that in the Combat rating. The Combat rating says what the Item is worth, so what is wrong is its price or what it does. Those are other Balance categories.
 
@@ -26,7 +26,7 @@ Where an Item that costs more wins less often, do not hide that in the Combat ra
 
 1. **Have the Odds model learn:** `npm run odds:fit -- o-k3f9` finds its numbers in the fights to learn from, and tells how sure each of them is. From the same fights it finds the numbers of the [Aftermath model](../../docs/specs/design/mechanics/odds-of-a-mission.md#aftermath), i.e. what a Mission that is settled quickly costs both sides. With `--out ../game-v5/content/odds-of-a-mission` it writes both as content.
 2. **Test it:** `npm run odds:compare -- o-k3f9` tells how far the odds are off in the fights that were set aside. A star marks what chance does not explain. Below that it lays what became of the people in these fights beside what the Aftermath model draws for them.
-3. **Where they are off, find out why** as [Whether they were the right Combats](../../docs/specs/implementation/mandatory/balance-pass.md#whether-they-were-the-right-combats) says. More fights help only where too few were there to learn from, or the wrong ones. Otherwise the Odds model misses something that matters, e.g. what a Weapon is worth inside a house. Add that to the model only where it helps in fights that it has not learned from.
+3. **Where they are off, find out why** as [Whether they were the right Combats](../../docs/specs/implementation/mandatory/balance-pass.md#whether-they-were-the-right-combats) says. More fights help only where too few were there to learn from, or the wrong ones. Otherwise the Odds model misses something that matters, e.g. what a Weapon is worth inside a house. Add that to the model only where it helps in fights that it has not learned from. [What it leaves out](../../docs/specs/design/mechanics/odds-of-a-mission.md#what-it-leaves-out) names what was tried already.
 4. **Measure tiers 3 and 4 again,** because the Basic Autopilot AI chooses its teams and its Weapons by the odds.
 
 ## Quick combat

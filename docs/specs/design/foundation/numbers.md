@@ -56,6 +56,8 @@ A percentage is a Percent value, a number of percent, e.g. 40 and not 0.4. It ca
 
 A chance that is shown to the player must be exactly the chance that decides the random outcome, on every machine. A Probability therefore stays an exact ratio from the quantities it is formed from to the outcome it decides, and is rounded only where the rounded value is also the one that decides, e.g. a chance shown as 95.5% that is exactly 955 in 1000. A Probability of 0 never happens, and a Probability of 1 always does.
 
+An estimate is something else, e.g. how likely a whole team is to win a fight that nobody has fought yet. It is not known exactly, so it must be told as an estimate, and rounded so that it looks no more exact than it is.
+
 # Uniform whole-number outcomes
 
 Where the game draws a whole number from a range, e.g. an amount of damage, every whole number of the range is equally likely, both ends included, unless the specification of that draw says otherwise. E.g., a range from 5 to 15 has 11 possible values, each as likely as the others.

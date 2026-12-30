@@ -12,7 +12,7 @@
 
 Two sides meet in a fight: [Agents](agents-spec.md) and [Enemies](domain-model.md#glossary). How strong a side is can be weighed beforehand by its Combat rating, one number from how good its [Combatants](domain-model.md#glossary) are at all that a fight asks of them, how much harm they bear, and what they carry and wear. So the player sees what a team is up against before they send it.
 
-Such a fight is a Combat, and there are two kinds of it. In a [Tactical combat](tactical-combat.md) place and sight decide, and it is the one that the player sees and plays. A [Quick combat](quick-combat.md) works the same fight out by numbers alone, for whoever needs many fights in a short time. Both use the same Weapons, Armor, and Enemies, a hit does the same in both, and both end for the same reasons, so that what a team is worth in one says what it is worth in the other.
+Such a fight is a Combat, and there are two kinds of it. In a [Tactical combat](tactical-combat.md) place and sight decide, and it is the one that the player sees and plays. A [Quick combat](quick-combat.md) works the same fight out by numbers alone, for whoever needs many fights in a short time. Both use the same Weapons, Armor, and Enemies, a hit does the same in both, and both end for the same reasons, so that a Quick combat can stand for a Tactical one where a rough answer is enough.
 
 Combat builds on [Agents](agents-spec.md): Agents says what wears a Combatant down, and Combat says how much less they count for in a fight then.
 
@@ -169,24 +169,24 @@ Every Combatant has a Combat rating of their own, and a side has the sum. So an 
 - **What they carry:** the Combat rating of their Weapon and that of each [Explosive](tactical-combat.md#explosive) they still have.
 - **Exhaustion:** high exhaustion lowers it, because somebody close to collapsing does not fight on for long.
 
-A Combat rating is a rough estimate that the player can read, and no promise. It takes everything for what it is worth on average over all kinds of Mission, while some Weapons are at their best on wide ground and others inside a house. It reads the Weapon and never the Ammo. And it knows nothing of the place: Enemies who wait in rooms that they know are harder to beat than the same Enemies on a street, and yet their Combat rating is the same.
+A Combat rating is a rough estimate and no promise. It is put together by nothing but plain arithmetic, powers, and roots, so that the player can read how it comes about. It takes everything for what it is worth on average over all kinds of Mission, while some Weapons are at their best on wide ground and others inside a house. It reads the Weapon and never the Ammo. And it knows nothing of the place: Enemies who wait in rooms that they know are harder to beat than the same Enemies on a street, and yet their Combat rating is the same.
 
-**Informative rationale:** The values are measured. In the Implementation, `npm run match-ups:fight` fights the Tactical combats of teams that a player might send, at every kind of Mission site. `npm run rating:compare` tells how well the Combat ratings foretell who wins them, and `npm run rating:fit` finds the values that foretell it best. Of the forms tried, the plain sum foretold it best, and one that counted a larger side for more than its sum foretold it worse. Health and armor count by the square root of their sum, because where everybody can shoot at everybody, twice as many Combatants make up for opponents who each bear four times the harm. The measured exponent lay near one half too.
+**Informative rationale:** The values are measured. In the Implementation, `npm run match-ups:fight` fights the Tactical combats of teams that a player might send, at every kind of Mission site. `npm run rating:compare` tells how well the Combat ratings foretell who wins them, and `npm run rating:fit` finds the values that foretell it best. Of the forms tried, the plain sum foretold it best, and one that counted a larger side for more than its sum foretold it worse. Health and armor count by the square root of their sum, because where everybody can shoot at everybody, twice as many Combatants make up for opponents who each bear four times the harm, which is known as Lanchester's square law. The measured exponent lay near one half too. In narrow rooms only a few can shoot at once, so numbers are worth less there, and a Combat rating cannot know that.
 
 ## What a higher Combat rating is worth
 
-A Combat rating is like the points that a unit costs in a tabletop wargame, e.g. in Warhammer 40,000. It is one simple number, and it is right on average, over all the Missions that a player might really start, and not in every Combat. The higher the Combat rating of a side is as a share of that of the other side, the more often it wins on average:
+A Combat rating is like the points that a unit costs in a tabletop wargame, e.g. in Warhammer 40,000. It is one simple number, which has to be right on average, over all the Missions that a player might really start, and not in every Combat. The higher the Combat rating of a side is as a share of that of the other side, the more often it should win on average:
 
-| Share of the other side's Combat rating | Combats that the side wins |
-| --------------------------------------- | -------------------------- |
-| 50%                                     | 6%                         |
-| 80%                                     | 29%                        |
-| 100%                                    | 50%                        |
-| 120%                                    | 67%                        |
-| 150%                                    | 84%                        |
-| 200%                                    | 94%                        |
+| Share of the other side's Combat rating | Combats that the side should win |
+| --------------------------------------- | -------------------------------- |
+| 50%                                     | 6%                               |
+| 80%                                     | 29%                              |
+| 100%                                    | 50%                              |
+| 120%                                    | 67%                              |
+| 150%                                    | 84%                              |
+| 200%                                    | 94%                              |
 
-Between these lies S⁴ ÷ (1 + S⁴), where S is that share.
+At a single kind of Mission site it may be far otherwise. E.g., a team that is only as strong as Enemies who wait in rooms that they know will mostly lose. So equal Combat ratings do not mean even odds.
 
 Twice the Combat rating so means clearly stronger in general. [Whether this team will win here](odds-of-a-mission.md) is another question. If the Combat rating answered it too, the same team would count for something else at each Mission site, and nobody could tell why.
 

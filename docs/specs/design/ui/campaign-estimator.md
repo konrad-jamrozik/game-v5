@@ -44,9 +44,9 @@ The values do not tell how a Player plays. So that is assumed, and the Game desi
 
 - **How many of their Missions they win:** every estimate comes three times, for the Player as assumed, for one who wins more, and for one who wins fewer. Where these lie far apart, the Combats decide the Campaign, and no price will.
 - **How many Agents they send:** a part of all of them, because the others work, train, or recover. Little matters as much. The more go, the stronger the Enemies whom they can defeat, and the fewer Response Mission sites Expire.
-- **On which Missions they go:** only on those for which their Combat rating is high enough. Every other Response Mission site Expires. So a weak Agency loses by Panic, as it does in a Campaign, and not by sending Agents where they cannot win.
+- **On which Missions they go:** only on those for which their Combat rating is high enough. Every other Response Mission site Expires. So a weak Agency loses by Panic, as it does in a Campaign, and not by sending Agents where they cannot win. How high is enough is assumed lower than for a real team, because in a Campaign the best Agents go and not the average ones.
 - **How often they go on an Initiative Mission:** this matters much as well, because these Missions bring the most money. The Player wins one kind of them after the other for each [Faction](../mechanics/domain-model.md#factions), as a Victory demands. While they are too weak for the next kind, they go on the strongest one before it again.
-- **How they share out their Agents and their money:** in the same way in every Turn, e.g. a tenth of the Agents in Training. A clever Player does better, because they buy what they lack the most.
+- **How they share out their Agents and their money:** in the same way in every Turn, e.g. a tenth of the Agents in Training, and as many of one Upgrade as of another. A clever Player does better, because they buy what they lack the most.
 
 # How far it can be trusted
 
@@ -56,7 +56,7 @@ The Campaign estimator is right about directions, and only rough about numbers:
 - **The first 100 Turns are better than later ones:** there it comes close to what the Basic Autopilot AI has in its Campaigns. Every mistake grows from Turn to Turn, because what is won today pays for tomorrow.
 - **It knows nothing of the Combats:** how many Missions are Won is assumed, so a better Weapon wins no more of them. It shows only in the Combat rating, and so in where the Player dares to go.
 
-When real Campaigns lie far from the estimate, the assumptions are corrected first, e.g. how many Agents a Lost Mission costs.
+When real Campaigns lie far from the estimate, the assumptions are corrected first, e.g. how many Agents a Lost Mission costs. The Campaign estimator itself stays as simple as it is. Whatever it cannot tell, a Campaign that is played tells better.
 
 # Where it is seen
 

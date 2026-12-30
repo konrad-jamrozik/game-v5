@@ -35,7 +35,7 @@ The order of the steps decides who can still act, what still counts, and what is
 | Ending check | The [Campaign](../foundation/core-concepts.md#campaign-and-session) is won, is lost, or goes on. | After Panic and money have their final values. |
 | Turn close | The Turn ends, and its number rises by one. A Campaign starts in Turn 1. | Last, whether or not the Campaign has ended. |
 
-The player may take their time to [play a Mission](missions.md#playing-a-mission), but nobody sees the world halfway through an Advance turn. So the Missions are decided before the first step, and Mission resolution applies what came of them. The steps before it touch neither a Deployed Agent nor the Enemies whom they meet, so this makes no difference to a fight.
+The player [plays each Mission, auto-resolves it, or settles it quickly](missions.md#mission-resolution). They may take their time for that, but nobody sees the world halfway through an Advance turn. So the Missions are decided before the first step, and Mission resolution applies what came of them. The steps before it touch neither a Deployed Agent nor the Enemies whom they meet, so this makes no difference to a fight.
 
 ## Transit across the steps
 

@@ -71,7 +71,7 @@ This takes longer than all of the runs, and most of it only reads what is kept, 
 
 Divide each Balance target that is missed into parts that add up to the whole, e.g. "of 42% Panic, 17 points come from Faction operation level 3". Then it shows which cause is worth repairing first. A cause without a number is a guess, and has to be called one.
 
-Doubt whatever surprises you, because most such findings are mistakes in the counting. Work it out in a second way that shares nothing with the first before you report it.
+Doubt whatever surprises you, because most such findings are mistakes in the counting. Work it out in a second way that shares nothing with the first before you report it. And have a new agent look at the raw results, without a word of what you believe. Where it comes to the same, you are probably right, and it also finds what you have overlooked.
 
 [Run a study](../run-a-study.md) says how a question is answered that takes new Campaigns.
 
@@ -97,4 +97,5 @@ Stop when one of the reasons under [When the agent stops](../../../docs/specs/im
 2. **Write the study** `docs/specs/implementation/autopilot-studies/balance-pass-<yyyy-mm-dd>.md`, with the parts of [the report](../../../docs/specs/implementation/mandatory/balance-pass.md#the-report) as its sections, the Balancing request word for word, and the names of everything that was played. Add it to the family's overview and to `docs/specs/word-budgets.json`, and publish it as `AGENTS.md` says.
 3. **Tell the Game designer** the same in chat, in this order: the Balance targets before and after, the suggested values, what was tried and given up, three Autopilot runs to watch, and what you would do next. Put each suggestion so that they can say yes or no to it: the value of today, the new one, the reason, how sure you are, and what has to be measured again after it. They look at your Variant beside theirs on the Values screen.
 4. **Let them decide.** What they accept goes into the game through the `apply` skill. What is at level 3 you put into the game the same way without waiting, and name each such change.
-5. From then on everything is at level 0 again. The next round begins with a new request.
+5. **Correct this skill** where it led you astray or left something out, so that the next Balance pass has it easier.
+6. From then on everything is at level 0 again. The next round begins with a new request.

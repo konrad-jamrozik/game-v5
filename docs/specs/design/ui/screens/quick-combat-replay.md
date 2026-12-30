@@ -127,7 +127,7 @@ The kinds of Blast look different, by the `blast` of the [Explosive](../../mecha
 
 # Whole screen
 
-The Battlefield needs all the room there is, so the Quick combat replay covers the whole screen, and closing it shows again what it was opened from. In the game it has less room than on a simulator, so in the game it [may be simpler](../visual-design.md#fights-in-the-game). The [Tactical setup seed](../../mechanics/tactical-combat.md#play) of the Quick combat can be copied, so that the same fight can be fought again at another time, in either kind of [Combat](../../mechanics/combat.md#combat-rounds-and-results).
+The Battlefield needs all the room there is, so the Quick combat replay covers the whole screen, and closing it shows again what it was opened from. The [Tactical setup seed](../../mechanics/tactical-combat.md#play) of the Quick combat can be copied, so that the same fight can be fought again at another time, in either kind of [Combat](../../mechanics/combat.md#combat-rounds-and-results).
 
 # Playback
 
@@ -154,7 +154,7 @@ Beside the attack stand the [Combat ratings](../../mechanics/combat.md#condition
 
 ## Attack list colours
 
-Whether a hit or a miss is good for the Player depends on who made the attack, so no colour means "hit" or "damage" by itself. The colours of the Attack list tell instead whose attack it is, and whom its outcome favours.
+Whether a hit or a miss is good for the Agents' side depends on who made the attack, so no colour means "hit" or "damage" by itself. The colours of the Attack list tell instead whose attack it is, and whom its outcome favours.
 
 # Screenshot
 

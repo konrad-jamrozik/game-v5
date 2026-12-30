@@ -43,13 +43,14 @@ The Game designer names these when they say what an agent may do, so each holds 
 | [Combat maps](../../design/mechanics/tactical-combat.md#combat-map) and [Team limits](../../design/mechanics/missions.md#glossary) | The ground of each Combat, and how many Agents may go |
 | How a Combat works | The rules and values of a [Tactical combat](../../design/mechanics/tactical-combat.md#combat-map), e.g. of aiming, Composure, and sight |
 | The formula of the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) | Its form and its numbers |
-| The logic of [Quick combat](../../design/mechanics/quick-combat.md#glossary) | How a Quick combat is worked out, with its numbers, e.g. what brings its results closer to those of a Tactical combat |
+| The Odds of a Mission | How the [Odds model](../../design/mechanics/odds-of-a-mission.md#glossary) and the [Aftermath model](../../design/mechanics/odds-of-a-mission.md#glossary) work out how a [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) goes, and from which Tactical combats they learn |
+| The logic of [Quick combat](../../design/mechanics/quick-combat.md#glossary) | How a Quick combat is worked out, with its numbers. No [Campaign](../../design/foundation/core-concepts.md#campaign-and-session) has one, so it is only opened for the sake of the simulators. |
 | The Tactical AI | How the [Combatants](../../design/mechanics/domain-model.md#combatants) of a Tactical combat decide, with the values that they weigh |
 | The Basic Autopilot AI | How it plays a [Campaign](../../design/foundation/core-concepts.md#campaign-and-session), with its [Tuning parameters](../../design/autopilot-ais/basic-autopilot-ai.md#glossary) |
 
 What seems to belong to none of them is treated as a category of its own at level 0, and the agent asks the Game designer where it belongs. E.g., the number of Agents with which a Campaign starts belongs to none of them.
 
-Some numbers are not chosen by anybody, but found in Tactical combats, e.g. those of the Odds model. They belong to no Balance category. A Variant may hold them only as they were found in Tactical combats that were fought with the other values of the same Variant.
+Nobody chooses the numbers of the Odds model and of the Aftermath model, because they are found in Tactical combats. So no Permission level opens them for a change by hand. A Variant may hold them whatever the level of their Balance category is, but only as they were found in Tactical combats that were fought with the other values of the same Variant. What the Game designer opens with that Balance category is how the two models work.
 
 # Permission levels
 

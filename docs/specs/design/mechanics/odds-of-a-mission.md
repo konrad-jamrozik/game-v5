@@ -50,7 +50,7 @@ These numbers are the same for every Agent, whoever else is in the team. So the 
 
 ## How strong it has to be
 
-For each kind of Mission site the model knows how much Odds strength a team needs to win there every second time. This one number stands for all that is special about the place: the [Combat map](tactical-combat.md#combat-map), how many Enemies wait there, how good they are, and how they fight.
+For each kind of Mission site the model knows how much Odds strength a team needs to win there every second time. This one number stands for all that is special about the place: the [Combat map](tactical-combat.md#combat-map), how many Enemies wait there, how good they are, and how they fight. One number is enough for that, because the same Enemies wait at every Mission site of a kind.
 
 A second number says how fast the odds rise when a team is stronger than that. Where many fight on both sides, luck evens out, so a team that is a little stronger wins much more often. Where only a few fight, a single lucky shot may decide.
 
@@ -58,13 +58,16 @@ A second number says how fast the odds rise when a team is stronger than that. W
 
 The Odds model is short, so that a few thousand Tactical combats are enough to learn from. It leaves out on purpose:
 
-- **The Combat rating:** it is kept simple, so that the player can read it, and may be wrong at a single Mission site. The model reads the same Agents by itself and weighs everything anew. So an error of the Combat rating does not become an error of the odds, wherever enough fights tell better.
-- **What suits which place:** a Weapon counts the same at every Mission site, although some are at their best on wide ground and others inside a house.
+- **The Combat rating:** it is kept simple, so that the player can read it, and may be wrong at a single Mission site. The model reads the same Agents by itself and weighs everything anew. So an error of the Combat rating does not become an error of the odds, wherever enough fights tell better. And whoever changes a Combat rating does not change the odds with it.
+- **What suits which place:** a Weapon counts the same at every Mission site, although some are at their best on wide ground and others inside a house. So does each further Agent, although in narrow rooms only a few can shoot at once.
 - **Single Attributes:** all twelve count alike, because an Agent of a [Campaign](../foundation/core-concepts.md#campaign-and-session) gets better in all of them together.
+- **How the team is made up:** neither the number of its Agents, beside how strong they are, nor how much of that strength its best two hold made the odds any better. The same goes for whether the Armor suits the Weapons of the Enemies.
+
+Something new belongs in the model only when it foretells the winner better in fights from which the model has not learned. The model does not notice by itself that two things matter only together, e.g. a Weapon for long distances and open ground. So each such pair has to be tried on its own.
 
 # How the Odds model learns
 
-Nobody chooses the numbers of the Odds model. They are found in the Tactical combats of an Odds sample: the model gets the numbers with which it would most likely have come to what really became of all these fights. Statistics calls this logistic regression.
+Nobody chooses the numbers of the Odds model. They are found in the Tactical combats of an Odds sample: the model gets the numbers with which it would most likely have come to what really became of all these fights. Statistics calls this logistic regression. A neural network could find more by itself, but it would need far more fights, and nobody could tell why it is wrong where it is.
 
 It begins with a guess of each number, e.g. for a Weapon with what its Combat rating says, and the fights move it the farther the more they tell. So a number that hardly any fight tells of stays careful. E.g., nobody goes into a fight with the [Fallback Weapon](combat.md#combat-rounds-and-results) on purpose, but whoever has no rounds left needs a number for it.
 
@@ -74,7 +77,7 @@ A hundred Tactical combats of one team tell much about this team and nothing abo
 
 - **From several moments of a Campaign:** for each of them it is estimated how good the Agents are by then and what the player can buy. Some teams are better than any player can have today, because the values of the game may change.
 - **Put together in several ways:** e.g. Agents who are all alike, two very good ones among many weak ones, or a crowd with cheap Weapons. Some are drawn at random, so that the model also meets what nobody has thought of.
-- **At every kind of Mission site:** all of them take turns.
+- **At every kind of Mission site:** all of them take turns. Most of the teams there come from the moment at which a player first meets such a Mission site, because much later ones would win nearly every time.
 - **Large enough that the fight is in doubt:** a team that always wins teaches nothing. So each gets as many Agents as it needs for odds that were drawn before, from hardly any to nearly certain.
 
 ## Fights to learn from and fights to test by
@@ -97,7 +100,7 @@ So two things are uncertain, and the player should not take one for the other. O
 
 # How the odds are told
 
-A bare number looks exact, and people easily take 80% for certain. So the odds are told by a label first and the number beside it, e.g. "Good, about 85%". The number is rounded to 5 points, because the odds are not known more exactly. Nothing is told as certain either: the best odds are "over 95%" and the worst "under 5%". Whoever wants to know more is told that the number is an estimate, and how far off it usually is.
+A bare number looks exact, and people easily take 80% for certain. So the odds are told by a label first and the number beside it, e.g. "Good, about 85%". The number is rounded to 5 points, because the odds are not known more exactly. Whatever reckons with the odds takes them unrounded, e.g. an Autopilot AI, or the draw that decides a Mission that nobody fights. Nothing is told as certain either: the best odds are "over 95%" and the worst "under 5%". Whoever wants to know more is told that the number is an estimate, and how far off it usually is. The game may promise that only after a test has shown it. When a later test shows something worse, the promise has to go until the odds are right again.
 
 | Odds as they are told | Label              |
 | --------------------- | ------------------ |
@@ -147,6 +150,8 @@ All chance comes from the seed, so the same teams with the same seed always leav
 ## How the Aftermath model learns
 
 The numbers of the Aftermath model are found as those of the Odds model are, in the same Tactical combats. They are tested by the fights that were set aside, too. The Aftermath is right when as many are dead, Incapacitated, and hurt in it as in the Tactical combats, for all teams together, and also for the small and the large ones and for the weak and the strong ones by themselves.
+
+Small errors add up over the many Missions of a Campaign. So whole Campaigns are compared, too: those in which nobody fights a Mission have to go like those in which every Mission is fought, e.g. with about as much Panic.
 
 Whenever the Odds model [has to learn anew](#when-it-has-to-learn-anew), so does the Aftermath model.
 

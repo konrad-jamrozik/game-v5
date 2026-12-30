@@ -66,13 +66,13 @@ The ground decides much of a Tactical combat. A side that waits in its rooms is 
 - how often the Agents shoot first,
 - how long a retreat takes.
 
-They hold for sides as large as the one that waits there, so a Quick combat of much larger or smaller sides is a worse estimate. On a Combat map that has no such numbers no Quick combat can be fought.
+They hold for sides as large as the one that waits there, so a Quick combat of much larger or smaller sides is a worse estimate. On a Combat map that has no such numbers no Quick combat can be fought. The game refuses content in which the Combat map of a Mission lacks them, or in which a Weapon with which somebody can shoot lacks its own. So whoever adds one of these has to give it numbers, e.g. those of the most similar one.
 
 # Measured from Tactical combats
 
 Nobody could tell by looking at a Combat map how much room it gives to a side. So the numbers were not chosen but measured, those for each Combat map and nearly all of the others.
 
-They hold for the game in which they were measured, and they are not measured anew when the game changes. Only the Odds of a Mission have to stay right, because they decide what happens in a [Campaign](../foundation/core-concepts.md#campaign-and-session). So the more the game changes, the less a Quick combat tells. It has always been less decisive than a Tactical combat: a weak team wins too often in it, and a strong team loses too often.
+They hold for the game in which they were measured, and they are not measured anew when the game changes. Only the Odds of a Mission have to stay right, because they decide what happens in a [Campaign](../foundation/core-concepts.md#campaign-and-session). So the more the game changes, the less a Quick combat tells. It still has to work and is tested like everything else, because the tools of the Game designer use it. It has always been less decisive than a Tactical combat: a weak team wins too often in it, and a strong team loses too often.
 
 **Informative rationale:** In the Implementation, `npm run match-ups:fight -- --course` fights Tactical combats of teams that a player might send, at every kind of Mission site, and writes down what happened in each Combat round. `npm run quick:fit` finds the numbers from that and writes them as content. `npm run quick:compare` fights each of those Combats again, many times as a Quick combat, and tells where the two kinds differ.
 
@@ -83,7 +83,7 @@ How likely a team is to win a Mission is told by the Odds of a Mission. They wer
 - **Always 200 Quick combats:** they take a fraction of a second. So the Quick win rate follows every change to a team, and nobody has to ask for it.
 - **The same luck before and after a change:** the 200 Quick combats always have the same seeds. So when the Quick win rate changes, that comes from what was changed, and hardly from chance.
 
-It is less exact than the Odds of a Mission, for two reasons. A Quick combat is not a Tactical combat, and at some Mission sites the two end very differently. And only 200 of them are counted, so chance moves the share as well. More of them would not help much, because the first reason would stay.
+It is less exact than the Odds of a Mission, for two reasons. A Quick combat is not a Tactical combat, and at some Mission sites the two end very differently. E.g., somebody with a knife comes up to their opponents equally often on every Combat map. And only 200 of them are counted, so chance moves the share as well. More of them would not help much, because the first reason would stay.
 
 # QuickCombatModel
 

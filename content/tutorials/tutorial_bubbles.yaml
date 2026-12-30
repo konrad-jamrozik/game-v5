@@ -19,8 +19,8 @@ type: TutorialBubble
 anchor: campaign_screen.advance_turn
 title: Advance turn
 text: >-
-  When your orders are set, advance the Turn. If you have deployed a team, you first play its Mission or auto-resolve it.
-  Then Agents work, the world moves on, and a summary of what happened follows.
+  When your orders are set, advance the Turn. If you have deployed a team, you first play its Mission,
+  auto-resolve it, or settle it quickly. Then Agents work, the world moves on, and a summary of what happened follows.
 article: mechanics_turns
 ---
 id: campaign_screen_operations_bubble

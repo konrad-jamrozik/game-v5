@@ -14,7 +14,7 @@ Who wins a fight depends on where it is fought. A Tactical combat gives the clas
 
 A Combat map is a grid of square Tiles, and everything that shapes the ground is a Piece, which stands on the Edge between two Tiles, as a Wall does, or on a Tile, as Sandbags do. Everything a Combatant does is a Tactical action that takes time, and the two sides act at the same time or by turns, as the Combat mode says. A shot is a straight line that strays while the weapon is unsettled and hits the first thing in its way, and the Blast of an Explosive harms whom no shot reaches. Neither side sees everything: each knows of its opponents only what its Combatants have come to notice.
 
-Every [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) is fought as a Tactical combat, with the [Tactical AI](tactical-ai.md) in command of both sides. Tactical Combat builds on [Attributes](attributes.md), which says how good each Combatant is.
+Every [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) that is fought is a Tactical combat. The [Tactical AI](tactical-ai.md) commands everybody whom the player does not. Tactical Combat builds on [Attributes](attributes.md), which says how good each Combatant is.
 
 # Glossary
 
