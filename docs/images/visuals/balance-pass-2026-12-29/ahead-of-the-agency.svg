@@ -143,8 +143,8 @@ Deployable Agents: 3,422</title><rect class="v-hit" x="886.2" y="44" width="13.8
 <text class="v-tick v-middle" x="623.3" y="546" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
 <text class="v-tick v-middle" x="761.7" y="546" textLength="25.2" lengthAdjust="spacingAndGlyphs">125</text>
 <text class="v-tick v-middle" x="900" y="546" textLength="25.2" lengthAdjust="spacingAndGlyphs">150</text>
-<text class="v-axis" x="70" y="28" textLength="97.2" lengthAdjust="spacingAndGlyphs">Combat rating</text>
-<text class="v-axis v-end" x="900" y="570" textLength="31.6" lengthAdjust="spacingAndGlyphs">Turn</text>
+<text class="v-axis v-end" x="900" y="570" textLength="146.3" lengthAdjust="spacingAndGlyphs">Turn of the Campaign</text>
+<text class="v-axis" x="70" y="28" textLength="310.3" lengthAdjust="spacingAndGlyphs">Combat rating, each step twice the one below</text>
 <text class="v-smallStrong v-end" x="890" y="300.8" textLength="165.9" lengthAdjust="spacingAndGlyphs">Level 2, from Turn 27 on</text>
 <text class="v-smallStrong" x="358.7" y="142.6" textLength="166.5" lengthAdjust="spacingAndGlyphs">Level 3, from Turn 50 on</text>
 <text class="v-smallStrong v-end" x="495.1" y="74.8" textLength="166.1" lengthAdjust="spacingAndGlyphs">Level 4, from Turn 79 on</text>

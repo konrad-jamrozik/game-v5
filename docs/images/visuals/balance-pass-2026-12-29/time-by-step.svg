@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="262" viewBox="0 0 1060 262" role="img" aria-label="What the agent worked on, step by step, and what the computer fought and played, by the time of day. The 1,801 and the 1,059 Tactical combats of the Odds sample ran for three hours beside steps 9, 10, and 8." data-smallest-text="14">
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="288" viewBox="0 0 1060 288" role="img" aria-label="What the agent worked on, step by step, and what the computer fought and played, by the time of day. The 1,801 and the 1,059 Tactical combats of the Odds sample ran for three hours beside steps 9, 10, and 8." data-smallest-text="14">
 <!-- Drawn by visuals/balance-pass-2026-12-29/time-by-step.ts. Change that file and run npm run docs:generate; do not edit this one. -->
 <style>
+.v-axis{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#9C978A}
 .v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
 .v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
 .v-smallStrong{font:600 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
@@ -13,7 +14,7 @@
 .v-middle{text-anchor:middle}
 .v-ink-onBlue{fill:#07131C}
 </style>
-<rect width="1060" height="262" fill="#0D0D0B"/>
+<rect width="1060" height="288" fill="#0D0D0B"/>
 <path class="v-grid" d="M16 34V228"/>
 <path class="v-grid" d="M130.2 34V228"/>
 <path class="v-grid" d="M244.4 34V228"/>
@@ -74,6 +75,7 @@
 <text class="v-tick v-middle" x="815.6" y="248" textLength="42" lengthAdjust="spacingAndGlyphs">19:00</text>
 <text class="v-tick v-middle" x="929.8" y="248" textLength="42" lengthAdjust="spacingAndGlyphs">20:00</text>
 <text class="v-tick v-end" x="1044" y="248" textLength="42" lengthAdjust="spacingAndGlyphs">21:00</text>
+<text class="v-axis v-end" x="1044" y="274" textLength="268.3" lengthAdjust="spacingAndGlyphs">Time of day on 2026-12-29, Pacific time</text>
 <text class="v-name" x="16" y="22" textLength="182.9" lengthAdjust="spacingAndGlyphs">What the agent worked on</text>
 <text class="v-name v-halo" x="16" y="152" textLength="263" lengthAdjust="spacingAndGlyphs">What the computer fought and played</text>
 <text class="v-name" x="46.8" y="57" textLength="8.4" lengthAdjust="spacingAndGlyphs">3</text>

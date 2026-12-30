@@ -1043,11 +1043,13 @@ describe('specification linter', () => {
       expect(diagnostics[0]?.message).toContain(`its budget is ${budgets[alpha]}`)
     })
 
-    test('counts neither the words of a drawing nor those of its table of numbers', () => {
+    test('counts neither the words of a drawing nor those of its legend and its table of numbers', () => {
       const drawing =
         '![Ten words that only somebody who sees nothing ever reads.](a.svg "Its caption. Two sentences.")'
       const numbers = '<!-- visual: numbers -->\n\n| Day | Price |\n| --- | --- |\n| 1 | 20 |\n| 2 | 30 |'
-      expect(countBudgetWords(`Four words of text.\n\n${drawing}\n\n${numbers}\n\nTwo more.`)).toBe(6)
+      const legend =
+        '<!-- visual: legend -->\n\n| What is drawn | What it shows |\n| --- | --- |\n| Blue line | The price |'
+      expect(countBudgetWords(`Four words of text.\n\n${drawing}\n\n${legend}\n\n${numbers}\n\nTwo more.`)).toBe(6)
       expect(countBudgetWords(`Four words of text.\r\n\r\n${drawing}\r\n\r\nTwo more.`)).toBe(6)
       // The cells of any other table count, and so does an image in a line of text.
       expect(countBudgetWords('| Day | Price |\n| --- | --- |\n| 1 | 20 |')).toBe(4)

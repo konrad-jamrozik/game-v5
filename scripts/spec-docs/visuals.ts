@@ -23,7 +23,7 @@ import {
 } from '../spec-linter/markdown.ts'
 import { decodeUrlPart, isExternalUrl, resolvePath, splitUrl } from '../spec-linter/paths.ts'
 import type { SourceFile, SpecificationCorpus } from '../spec-linter/types.ts'
-import { isHtml, markProblems, numbersAfter, numbersOfTable, parseVisualMark } from './visual-marks.ts'
+import { isHtml, markProblems, numbersOfTable, parseVisualMark, tablesOfDrawing } from './visual-marks.ts'
 
 /** The directory of the generated drawings, one folder for each specification that shows any. */
 export const VISUALS_DIRECTORY = 'docs/images/visuals'
@@ -125,13 +125,19 @@ export function visualsOf(document: ParsedDocument): {
     if ((image.title ?? '') === '') {
       findings.push(`${at}: the drawing "${name}" needs a caption, written as the title of the image.`)
     }
+    const { legend, numbers } = tablesOfDrawing(children, index)
+    if (numbers.length > 0 && legend === undefined) {
+      findings.push(
+        `${at}: the chart "${name}" needs a Detailed legend, i.e. a table marked "legend" directly below it.`,
+      )
+    }
     references.push({
       name,
       documentPath: document.path,
       line: lineOf(node),
       alt: image.alt ?? '',
       caption: image.title ?? '',
-      input: { numbers: numbersAfter(children, index).map(numbersOfTable) },
+      input: { numbers: numbers.map(numbersOfTable) },
       sectionText: sectionTextAround(document, index),
     })
   }

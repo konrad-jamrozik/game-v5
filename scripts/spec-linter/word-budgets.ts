@@ -15,12 +15,12 @@ export function countWords(text: string): number {
 
 /** An image on a line of its own, with its alternative text and its caption. */
 const LONE_IMAGE = /^!\[.*\]\(.*\)[ \t]*$/gm
-/** A table of numbers that a drawing is made from, with its mark. */
-const NUMBERS_TABLE = /^<!-- visual: numbers -->\s*\n(?:\|.*(?:\n|$))+/gm
+/** The Detailed legend of a drawing, or a table of numbers that it is made from, with its mark. */
+const DRAWING_TABLE = /^<!-- visual: (?:legend|numbers) -->\s*\n(?:\|.*(?:\n|$))+/gm
 
 /** Counts the words of a Markdown document that its budget limits: as authored, without those of its Visuals. */
 export function countBudgetWords(content: string): number {
-  return countWords(content.replaceAll('\r\n', '\n').replace(LONE_IMAGE, '').replace(NUMBERS_TABLE, ''))
+  return countWords(content.replaceAll('\r\n', '\n').replace(LONE_IMAGE, '').replace(DRAWING_TABLE, ''))
 }
 
 /** The budget of a document of the given size: its words plus the headroom of its state, rounded up to a ten. */

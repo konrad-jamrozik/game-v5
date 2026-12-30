@@ -58,8 +58,8 @@
 <text class="v-tick v-middle" x="552.3" y="386" textLength="25.2" lengthAdjust="spacingAndGlyphs">80%</text>
 <text class="v-tick v-middle" x="706.2" y="386" textLength="25.2" lengthAdjust="spacingAndGlyphs">90%</text>
 <text class="v-tick v-middle" x="860" y="386" textLength="33.6" lengthAdjust="spacingAndGlyphs">100%</text>
+<text class="v-axis v-end" x="860" y="410" textLength="179.4" lengthAdjust="spacingAndGlyphs">Share of the Missions Won</text>
 <text class="v-axis" x="60" y="28" textLength="149.8" lengthAdjust="spacingAndGlyphs">Campaigns won, of 40</text>
-<text class="v-axis v-end" x="860" y="410" textLength="93.2" lengthAdjust="spacingAndGlyphs">Missions Won</text>
 <text class="v-smallStrong v-end v-halo" x="846" y="202" textLength="53" lengthAdjust="spacingAndGlyphs">19 of 40</text>
 <text class="v-smallStrong" x="878" y="217" textLength="85.8" lengthAdjust="spacingAndGlyphs">Usual losses</text>
 <text class="v-smallStrong v-end v-halo" x="384.5" y="202" textLength="53" lengthAdjust="spacingAndGlyphs">19 of 40</text>

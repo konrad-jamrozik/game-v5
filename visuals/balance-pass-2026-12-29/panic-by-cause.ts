@@ -9,9 +9,14 @@ const WANTED = 20
 
 export default function panicByCause(input: VisualInput): Drawing {
   const { rows } = numbersOf(input)
-  const canvas = new Canvas(1060, 346)
+  const canvas = new Canvas(1060, 372)
   const x = linear(0, 50, AREA.x, AREA.x + AREA.w)
-  rowsPlot(canvas, AREA, { scale: x, ticks: steps(0, 50, 10), format: (value) => `${String(value)}%` })
+  rowsPlot(canvas, AREA, {
+    scale: x,
+    ticks: steps(0, 50, 10),
+    title: 'Panic, added up from cause to cause',
+    format: (value) => `${String(value)}%`,
+  })
   let sum = 0
   for (const [index, [name = '', points = '']] of rows.entries()) {
     const last = index === rows.length - 1

@@ -317,6 +317,8 @@ It answers these questions, so that the next Balance pass becomes faster:
 
 While a Balance pass goes on, the agent keeps an Artifact up to date that shows the same as far as it is known. So the Game designer can see at any time how far it is, and can stop it early.
 
+Each chart of the report has a [Detailed legend](../../governance/conventions/visual-conventions.md#detailed-legend), which says for all Campaigns in it who decided the Missions: Tactical combats that were fought, one draw against the odds, or dice. Two charts that look alike can be worth very different things. E.g., a Campaign whose Tactical combats were fought tells more than one whose Missions one draw against the odds decided, and both tell more than the Campaign estimator.
+
 The report must be a [study](balancing.md#results), because the next Balance pass begins by reading it.
 
 # How far the agent is trusted

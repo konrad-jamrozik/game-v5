@@ -73,8 +73,8 @@
 <text class="v-tick v-middle" x="444" y="466" textLength="16.8" lengthAdjust="spacingAndGlyphs">60</text>
 <text class="v-tick v-middle" x="572" y="466" textLength="16.8" lengthAdjust="spacingAndGlyphs">80</text>
 <text class="v-tick v-middle" x="700" y="466" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
-<text class="v-axis" x="60" y="28" textLength="143.3" lengthAdjust="spacingAndGlyphs">Did win, of 100 teams</text>
 <text class="v-axis v-end" x="700" y="490" textLength="167.9" lengthAdjust="spacingAndGlyphs">Should win, of 100 teams</text>
+<text class="v-axis" x="60" y="28" textLength="143.3" lengthAdjust="spacingAndGlyphs">Did win, of 100 teams</text>
 <text class="v-title" x="790" y="130" textLength="138.9" lengthAdjust="spacingAndGlyphs">Odds of a Mission</text>
 <text class="v-note" x="790" y="156" textLength="183.2" lengthAdjust="spacingAndGlyphs">Off by 2.1 points at most</text>
 <text class="v-title" x="790" y="214" textLength="113.8" lengthAdjust="spacingAndGlyphs">Combat rating</text>

@@ -24,7 +24,7 @@ function rangeOf(when: string): { readonly from: number; readonly to: number } {
 }
 
 export default function timeByStep(input: VisualInput): Drawing {
-  const canvas = new Canvas(1060, 262)
+  const canvas = new Canvas(1060, 288)
   const x = linear(FIRST_HOUR * 60, LAST_HOUR * 60, LEFT, LEFT + WIDTH)
   for (const hour of steps(FIRST_HOUR, LAST_HOUR, 1)) {
     const at = x(hour * 60)
@@ -36,6 +36,7 @@ export default function timeByStep(input: VisualInput): Drawing {
     const anchor = hour === FIRST_HOUR ? 'start' : hour === LAST_HOUR ? 'end' : 'middle'
     canvas.text(at, BOTTOM + 20, `${String(hour)}:00`, 'tick', { anchor, silent: true })
   }
+  canvas.text(LEFT + WIDTH, BOTTOM + 46, 'Time of day on 2026-12-29, Pacific time', 'axis', { anchor: 'end' })
   canvas.text(LEFT, WORK.y - 12, 'What the agent worked on', 'name')
   canvas.text(LEFT, RUNS.y - 12, 'What the computer fought and played', 'name', { halo: true })
   for (const [step = '', when = '', what = ''] of numbersOf(input, 0).rows) {

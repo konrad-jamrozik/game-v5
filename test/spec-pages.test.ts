@@ -94,17 +94,19 @@ describe('the page of a specification', () => {
     expect(page).toContain('<a href="#glossary" class="term" data-tip="A box that a customer sends.">Parcels</a>')
   })
 
-  test('holds each drawing itself, under a headline, with its numbers folded away', () => {
+  test('holds each drawing itself, under a headline, with its legend open and its numbers folded away', () => {
     const image =
       '![Heavy.](../../../images/visuals/parcels/weight.svg "Heavy Parcels cost more. The line tells the price.")'
     const numbers = '<!-- visual: numbers -->\n\n| Weight | Price |\n| --- | --- |\n| 1 | 20 |'
-    const page = pageWith(`Text.\n\n${image}\n\n${numbers}\n\nMore.`)
+    const legend = '<!-- visual: legend -->\n\n| What is drawn | What it shows |\n| --- | --- |\n| Line | Price |'
+    const page = pageWith(`Text.\n\n${image}\n\n${legend}\n\n${numbers}\n\nMore.`)
     expect(page).toContain(
       '<figure class="drawing" id="drawing-weight"><figcaption><b>Heavy Parcels cost more</b><span>The line tells the price.</span></figcaption>',
     )
     expect(page).toContain('aria-label="Heavy."')
-    expect(page).toContain('<details><summary>Show the numbers</summary>')
-    expect(page.match(/<table/g)).toHaveLength(1)
+    expect(page).toContain('<div class="legend"><b>Detailed legend</b>')
+    expect(page.indexOf('Detailed legend')).toBeLessThan(page.indexOf('<details><summary>Show the numbers</summary>'))
+    expect(page.match(/<table/g)).toHaveLength(2)
     // The page has the style sheet of every drawing already.
     expect(page).not.toContain('<style>')
   })

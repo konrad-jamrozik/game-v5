@@ -20,6 +20,7 @@ Visual Conventions builds on Specification Conventions: Specification Convention
 
 | Term | Definition |
 | --- | --- |
+| Detailed legend | The table below a chart that says of each line, colour, and axis [what it shows and where its values come from](#detailed-legend). |
 | Specification page | The HTML page that is built from one document of the repository and shows it with its [Visuals](spec-conventions.md#specifications), for a person to read. |
 
 # Kinds of Visuals
@@ -62,6 +63,20 @@ Whoever has only the words must learn from them what the picture shows, because 
 - **Alternative text:** it says in sentences all that the drawing says: each label word for word, what stands where, and where each line leads.
 - **Numbers:** a chart is drawn from a table that stands directly below it, so that the two cannot differ. A Specification page keeps this table closed until the reader opens it.
 
+## Detailed legend
+
+A reader who comes back to a chart after a month no longer knows how it was made, and may trust a guess as if it had been measured. So every chart has a Detailed legend directly below it, before its numbers, and it stays open. It has one row for each line, area, kind of dot, and axis, with three columns:
+
+- **What is drawn:** the colour and the form, with the name that the chart gives it.
+- **What it shows:** the quantity in plain words, and how many values became one, e.g. the median of 200 runs.
+- **Where it comes from:** whether it was measured, computed by a formula, estimated, assumed, or decided, and from how much of which run. Where a run leaves something out or takes a shortcut, the row says so, e.g. that dice decided what is otherwise played.
+
+A last row says how far to trust the chart where a reader could be misled, e.g. because only a few runs last until its right end.
+
+Every axis also has its name in the chart itself, with its unit, and the Detailed legend repeats that name word for word. The same holds for a chart on an [Artifact](spec-conventions.md#artifacts). A chart with invented numbers needs no Detailed legend, and its caption says that they are invented.
+
+## What does not exist yet
+
 What a Visual shows although it does not exist yet stands on grey ground after the word "Planned", and loses both in the change that builds it.
 
 # Coloured tables
@@ -73,6 +88,7 @@ A table that is to be seen as a whole stays a Markdown table, and only a Specifi
 | `visual: matrix strong="Yes*" quiet="No"` | Each cell gets the colour of how strongly it holds. A text that is neither strong nor quiet holds in part. |
 | `visual: verdicts good="Met" care="Close" bad="Missed"` | Each cell with one of these results gets its colour and its sign. |
 | `visual: cards old="Today" new="Suggested"` | Each row becomes a card. Its first two cells are the heading, and the old stands beside the new. |
+| `visual: legend` | The table is the Detailed legend of the chart above it. |
 | `visual: numbers` | The table holds the numbers of the chart above it. |
 
 A `*` at the beginning or at the end of a text stands for anything, and a `|` separates several texts. E.g., what a customer may still do with an Order:
@@ -98,7 +114,7 @@ No part of a Visual is drawn or typed twice, so that keeping it up to date takes
 
 # Deterministic validation
 
-`npm run docs:check` rejects an image that is not what its file draws, a drawing that no document shows or that two show, a text that leaves its box or touches something else, a label that the words beside the drawing leave out, a comment that does not fit its table, and a chart written in Mermaid.
+`npm run docs:check` rejects an image that is not what its file draws, a drawing that no document shows or that two show, a text that leaves its box or touches something else, a label that the words beside the drawing leave out, a comment that does not fit its table, a chart without a Detailed legend or with an axis whose name the words leave out, and a chart written in Mermaid.
 
 # TODOs
 

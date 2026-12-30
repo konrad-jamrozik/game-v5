@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="248" viewBox="0 0 1060 248" role="img" aria-label="How many of the shots of the Agents should hit and how many did, by what the Enemy has done since anybody saw them. At an Enemy in sight, and at one who is still as they were, both are about equal. At an Enemy who has knelt or Ducked, and at one who has gone, far fewer hit than should." data-smallest-text="14">
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="270" viewBox="0 0 1060 270" role="img" aria-label="How many of the shots of the Agents should hit and how many did, by what the Enemy has done since anybody saw them. At an Enemy in sight, and at one who is still as they were, both are about equal. At an Enemy who has knelt or Ducked, and at one who has gone, far fewer hit than should." data-smallest-text="14">
 <!-- Drawn by visuals/balance-pass-2026-12-29/promised-hits.ts. Change that file and run npm run docs:generate; do not edit this one. -->
 <style>
+.v-axis{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#9C978A}
 .v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
 .v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
 .v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
@@ -15,7 +16,7 @@
 .v-middle{text-anchor:middle}
 .v-ink-ink{fill:#E8E4D8}
 </style>
-<rect width="1060" height="248" fill="#0D0D0B"/>
+<rect width="1060" height="270" fill="#0D0D0B"/>
 <path class="v-base" d="M320 48V208"/>
 <path class="v-grid" d="M421.7 48V208"/>
 <path class="v-grid" d="M523.3 48V208"/>
@@ -63,6 +64,7 @@ Did hit: 1.4%</title><circle class="v-firstDot" cx="348.5" cy="188" r="7"/><circ
 <text class="v-tick v-middle" x="726.7" y="230" textLength="25.2" lengthAdjust="spacingAndGlyphs">20%</text>
 <text class="v-tick v-middle" x="828.3" y="230" textLength="25.2" lengthAdjust="spacingAndGlyphs">25%</text>
 <text class="v-tick v-middle" x="930" y="230" textLength="25.2" lengthAdjust="spacingAndGlyphs">30%</text>
+<text class="v-axis v-end" x="930" y="254" textLength="262.6" lengthAdjust="spacingAndGlyphs">Shots that hit, of 100 at such an Enemy</text>
 <text class="v-smallBody v-end" x="200" y="74" textLength="50" lengthAdjust="spacingAndGlyphs">In sight</text>
 <text class="v-tick v-end" x="252" y="73" textLength="25.2" lengthAdjust="spacingAndGlyphs">62%</text>
 <text class="v-tick v-halo v-ink-ink" x="852.5" y="73" textLength="42" lengthAdjust="spacingAndGlyphs">25.5%</text>

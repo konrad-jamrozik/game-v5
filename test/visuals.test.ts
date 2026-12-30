@@ -3,8 +3,8 @@ import { describe, expect, test } from 'vitest'
 import {
   markNames,
   markProblems,
-  numbersAfter,
   numbersOfTable,
+  tablesOfDrawing,
   parseVisualMark,
   type VisualMark,
 } from '../scripts/spec-docs/visual-marks.ts'
@@ -145,6 +145,9 @@ function numbersTable(value: number): string {
   return `<!-- visual: numbers -->\n\n| Day |\n| --- |\n| ${String(value)} |`
 }
 
+/** The Detailed legend of a chart, with its mark. */
+const legend = '<!-- visual: legend -->\n\n| What is drawn | What it shows |\n| --- | --- |\n| Line | Price |'
+
 /** The files of drawings, as a run on the repository finds them. */
 function sourcesOf(drawings: Readonly<Record<string, Draw>>): VisualSources {
   return {
@@ -196,12 +199,14 @@ describe('the mark of a table', () => {
     ])
   })
 
-  test('leads to every table of numbers directly below a drawing', () => {
+  test('leads to the legend and every table of numbers directly below a drawing', () => {
     const { children } = parseDocument({
       path: '',
-      content: ['![A](a.svg "B")', numbersTable(1), numbersTable(2), 'A text.', numbersTable(3)].join('\n\n'),
+      content: ['![A](a.svg "B")', legend, numbersTable(1), numbersTable(2), 'A text.', numbersTable(3)].join('\n\n'),
     })
-    expect(numbersAfter(children, 0).map((table) => numbersOfTable(table))).toEqual([
+    const tables = tablesOfDrawing(children, 0)
+    expect(tables.legend && numbersOfTable(tables.legend).rows).toEqual([['Line', 'Price']])
+    expect(tables.numbers.map((table) => numbersOfTable(table))).toEqual([
       { columns: ['Day'], rows: [['1']] },
       { columns: ['Day'], rows: [['2']] },
     ])
@@ -331,6 +336,16 @@ describe('the drawings of the documents', () => {
     ])
   })
 
+  test('need a Detailed legend when they are drawn from numbers', async () => {
+    const [before, after] = [`${legend}\n\n${numbersTable(1)}`, `${numbersTable(1)}\n\n${legend}`]
+    expect(await findingsOf(`# Weight\n\n${image}\n\n${before}\n`)).toEqual([])
+    for (const tables of [numbersTable(1), after]) {
+      expect(await findingsOf(`# Weight\n\n${image}\n\n${tables}\n`)).toEqual([
+        `${path}:3: the chart "parcels/weight" needs a Detailed legend, i.e. a table marked "legend" directly below it.`,
+      ])
+    }
+  })
+
   test('take the place of every Mermaid chart, and a mark stands before its table', async () => {
     const chart = '```mermaid\nflowchart TD\n  A --> B\n```'
     expect(await findingsOf(`# Weight\n\n${image}\n\n${chart}\n`)).toEqual([
@@ -340,7 +355,7 @@ describe('the drawings of the documents', () => {
       `${path}:5: the mark of a table must stand directly before the table.`,
     ])
     expect(await findingsOf(`# Weight\n\n${image}\n\n<!-- visual: rainbow -->\n\nText.\n`)).toEqual([
-      `${path}:5: "rainbow" is no way to show a table; there are numbers, matrix, cards, verdicts.`,
+      `${path}:5: "rainbow" is no way to show a table; there are legend, numbers, matrix, cards, verdicts.`,
     ])
   })
 })

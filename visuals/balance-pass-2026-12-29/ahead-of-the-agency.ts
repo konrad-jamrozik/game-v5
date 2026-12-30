@@ -35,11 +35,15 @@ export default function aheadOfTheAgency(input: VisualInput): Drawing {
   const chart = plot(
     canvas,
     AREA,
-    { scale: linear(0, LAST_TURN, AREA.x, AREA.x + AREA.w), ticks: steps(0, LAST_TURN, 25), title: 'Turn' },
+    {
+      scale: linear(0, LAST_TURN, AREA.x, AREA.x + AREA.w),
+      ticks: steps(0, LAST_TURN, 25),
+      title: 'Turn of the Campaign',
+    },
     {
       scale: ratio(50, 15000, AREA.y + AREA.h, AREA.y),
       ticks: [50, 100, 200, 400, 800, 1600, 3200, 6400, 12800],
-      title: 'Combat rating',
+      title: 'Combat rating, each step twice the one below',
     },
   )
   for (const level of levels) need(chart, level)

@@ -18,7 +18,7 @@ export default function wonMissionCosts(input: VisualInput): Drawing {
       scale: linear(48, 100, AREA.x, AREA.x + AREA.w),
       ticks: shares,
       format: (value) => `${String(value)}%`,
-      title: 'Missions Won',
+      title: 'Share of the Missions Won',
     },
     {
       scale: linear(0, CAMPAIGNS, AREA.y + AREA.h, AREA.y),

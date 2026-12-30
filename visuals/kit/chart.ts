@@ -28,8 +28,8 @@ export function digits(value: number): string {
 export interface Axis {
   readonly scale: Scale
   readonly ticks: readonly number[]
-  /** What the axis measures. */
-  readonly title?: string
+  /** What the axis measures. Every axis says it, because a reader cannot tell it from the numbers alone. */
+  readonly title: string
   readonly format?: (value: number) => string
 }
 
@@ -45,8 +45,7 @@ export type Series = 'first' | 'second' | 'third'
 
 /** Draws the axes of a chart whose marks lie in `area`: a grid line for each value at the left, and values below. */
 export function plot(canvas: Canvas, area: Rect, x: Axis, y: Axis): Plot {
-  const { x: left, y: top, w, h } = area
-  const bottom = top + h
+  const { x: left, y: top, w } = area
   for (const [index, tick] of y.ticks.entries()) {
     const at = y.scale(tick)
     const line = [
@@ -56,22 +55,24 @@ export function plot(canvas: Canvas, area: Rect, x: Axis, y: Axis): Plot {
     canvas.line(line, index === 0 ? 'base' : 'grid', { free: true })
     canvas.text(left - 10, at + 5, (y.format ?? digits)(tick), 'tick', { anchor: 'end', silent: true })
   }
-  valuesBelow(canvas, bottom, x)
-  if (y.title !== undefined) canvas.text(left, top - 16, y.title, 'axis', { silent: true })
-  if (x.title !== undefined) canvas.text(left + w, bottom + 46, x.title, 'axis', { anchor: 'end', silent: true })
+  axisBelow(canvas, area, x)
+  canvas.text(left, top - 16, y.title, 'axis')
   return { canvas, area, x: x.scale, y: y.scale }
 }
 
-function valuesBelow(canvas: Canvas, bottom: number, axis: Axis): void {
+/** Writes the values of an axis below `area`, and under them what it measures, which takes 52 pixels in all. */
+function axisBelow(canvas: Canvas, area: Rect, axis: Axis): void {
+  const bottom = area.y + area.h
   for (const tick of axis.ticks) {
     canvas.text(axis.scale(tick), bottom + 22, (axis.format ?? digits)(tick), 'tick', {
       anchor: 'middle',
       silent: true,
     })
   }
+  canvas.text(area.x + area.w, bottom + 46, axis.title, 'axis', { anchor: 'end' })
 }
 
-/** Draws the axis of a chart whose rows lie in `area`: a grid line for each value, and the values below. */
+/** Draws the axis of a chart whose rows lie in `area`: a grid line for each value, with the values and the name below. */
 export function rowsPlot(canvas: Canvas, area: Rect, axis: Axis): void {
   for (const tick of axis.ticks) {
     const x = axis.scale(tick)
@@ -81,7 +82,7 @@ export function rowsPlot(canvas: Canvas, area: Rect, axis: Axis): void {
     ]
     canvas.line(line, tick === 0 ? 'base' : 'grid', { free: true })
   }
-  valuesBelow(canvas, area.y + area.h, axis)
+  axisBelow(canvas, area, axis)
 }
 
 /** Draws a line through the values of a series. */

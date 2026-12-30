@@ -16,14 +16,18 @@ function percent(value: number): string {
 export default function promisedHits(input: VisualInput): Drawing {
   const { rows } = numbersOf(input)
   const height = rows.length * ROW
-  const canvas = new Canvas(1060, TOP + height + 40)
+  const canvas = new Canvas(1060, TOP + height + 62)
   const x = linear(0, 30, LEFT, LEFT + WIDTH)
   canvas.text(SHARES, 24, 'Share of the shots', 'smallNote', { anchor: 'end' })
   legend(canvas, LEFT, 24, [
     { mark: 'dot', style: 'secondDot', text: 'Should hit' },
     { mark: 'dot', style: 'firstDot', text: 'Did hit' },
   ])
-  rowsPlot(canvas, { x: LEFT, y: TOP, w: WIDTH, h: height }, { scale: x, ticks: steps(0, 30, 5), format: percent })
+  rowsPlot(
+    canvas,
+    { x: LEFT, y: TOP, w: WIDTH, h: height },
+    { scale: x, ticks: steps(0, 30, 5), title: 'Shots that hit, of 100 at such an Enemy', format: percent },
+  )
   for (const [index, [name = '', share = '', should, did]] of rows.entries()) {
     const row = {
       name,

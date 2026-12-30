@@ -5,6 +5,8 @@ import { isTable, tableText } from '../spec-linter/markdown.ts'
 
 /** The ways in which a page can show a table, each named by a comment such as `<!-- visual: matrix strong="Again" -->`. */
 const MARK_OPTIONS = {
+  /** What each line, colour, and axis of the drawing above shows, and where it comes from. */
+  legend: [],
   /** The numbers of the drawing above, which the drawing is made from. */
   numbers: [],
   /** Cells of three strengths, by their text; what neither option names is in between. */
@@ -94,13 +96,25 @@ export function markBefore(nodes: readonly Node[], index: number): VisualMark | 
   return parseVisualMark(before.value)
 }
 
-/** The tables of numbers that follow the node at `index`, i.e. the drawing, each with its mark before it. */
-export function numbersAfter(nodes: readonly Node[], index: number): readonly Table[] {
-  const tables: Table[] = []
+/** The tables that belong to a drawing and stand directly below it. */
+export interface TablesOfDrawing {
+  /** The Detailed legend, which comes first. */
+  readonly legend: Table | undefined
+  /** The numbers that the drawing is made from. */
+  readonly numbers: readonly Table[]
+}
+
+/** The tables that belong to the drawing at `index`, each of which has its mark before it. */
+export function tablesOfDrawing(nodes: readonly Node[], index: number): TablesOfDrawing {
+  const numbers: Table[] = []
+  let legend: Table | undefined
   for (let at = index + 2; ; at += 2) {
     const table = nodes[at]
-    if (table === undefined || !isTable(table) || markBefore(nodes, at)?.name !== 'numbers') return tables
-    tables.push(table)
+    if (table === undefined || !isTable(table)) return { legend, numbers }
+    const name = markBefore(nodes, at)?.name
+    if (name === 'legend' && at === index + 2) legend = table
+    else if (name === 'numbers') numbers.push(table)
+    else return { legend, numbers }
   }
 }
 

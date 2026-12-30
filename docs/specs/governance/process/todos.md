@@ -241,7 +241,7 @@ It waits for the Game designer's answers to the questions G to L at the end of t
 
 The steps after that, none of which needs a Balancing run:
 
-1. Specify the report as the first one is. Its example can be the [study of the first Balance pass](../../implementation/autopilot-studies/balance-pass-2026-12-29.md), which has all of its charts.
+1. Specify the report as the first one is. Its example can be the [study of the first Balance pass](../../implementation/autopilot-studies/balance-pass-2026-12-29.md), which has all of its charts, each with its Detailed legend.
 2. Keep the report as data, with a command that builds the page. Build the first report again and compare it with the example.
 3. Turn nine of the eleven suggestions of the first report into Variants. The other two, the repair of the Basic Autopilot AI and no more shots at nobody, change code, so they cannot be Variants.
 4. Open a report on the Values screen, with its Variants and its charts, the measured ones beside the estimated ones.

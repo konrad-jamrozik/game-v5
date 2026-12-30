@@ -72,7 +72,7 @@ Several T3 Code threads may work in these clones at once. Whenever any request, 
 
 What the Game designer has seen as a picture stays a picture. Whenever something goes from an Artifact, or from any other page that they have seen, into a specification, its drawings, its charts, and its coloured tables go along, with the content of today, as [Showing what can be seen](docs/specs/governance/conventions/spec-conventions.md#showing-what-can-be-seen) says. Never turn one of them into a plain table, a Mermaid chart, or prose.
 
-[Visual Conventions](docs/specs/governance/conventions/visual-conventions.md) says what a Visual looks like and what its words have to say, and [`visuals/README.md`](visuals/README.md) says how to make a drawing. Take pictures of the finished ones with `npm run docs:look -- <document>`, and look at them before you call the work complete, because no check tells whether a drawing is right or easy to read.
+[Visual Conventions](docs/specs/governance/conventions/visual-conventions.md) says what a Visual looks like and what its words have to say, and [`visuals/README.md`](visuals/README.md) says how to make a drawing. Every chart names its axes and has a [Detailed legend](docs/specs/governance/conventions/visual-conventions.md#detailed-legend) that says where each line comes from, also on an Artifact and in chat. Take pictures of the finished ones with `npm run docs:look -- <document>`, and look at them before you call the work complete, because no check tells whether a drawing is right or easy to read.
 
 ## Implementing the game
 

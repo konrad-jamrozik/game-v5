@@ -49,7 +49,8 @@ A file whose name begins with `_` holds what several drawings of its folder shar
 ## What to keep in mind
 
 - **Every text is a statement.** The document must say it too, word for word, in the alternative text, the caption, or the section around the drawing. Mark as `silent` only what repeats a number of the table, a name or a value of the game data, a scale, or a legend.
-- **Numbers of a chart come from its table.** Write the table directly below the image, with `<!-- visual: numbers -->` above it, and read it with `numbersOf`. A drawing can have several of them.
+- **Numbers of a chart come from its table.** Write the table below the image and its Detailed legend, with `<!-- visual: numbers -->` above it, and read it with `numbersOf`. A drawing can have several of them.
+- **Every chart has a Detailed legend.** Write it as a table between the image and its numbers, with `<!-- visual: legend -->` above it, as [Visual Conventions](../docs/specs/governance/conventions/visual-conventions.md#detailed-legend) says. Each axis needs a title, which the legend repeats word for word.
 - **Values of the game come from the game data.** Read them with `recordOf`, and let the drawing fail with a clear message when the record that it shows is gone.
 - **A tooltip only repeats.** Give a mark a `tip` where the exact value helps, and never hide something in it that stands nowhere else.
 - **GitHub shows the image with other fonts.** The letters are then squeezed to the same width, so nothing moves.

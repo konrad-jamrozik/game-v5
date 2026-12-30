@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="708" viewBox="0 0 1060 708" role="img" aria-label="The Combat rating of a Standard Agent with each Item, today and by the Tactical combats. By the Tactical combats, the basic pistol, the combat pistol, and each further Frag grenade are worth less than today, the rifle as much, and everything else more." data-smallest-text="14">
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="726" viewBox="0 0 1060 726" role="img" aria-label="The Combat rating of a Standard Agent with each Item, today and by the Tactical combats. By the Tactical combats, the basic pistol, the combat pistol, and each further Frag grenade are worth less than today, the rifle as much, and everything else more." data-smallest-text="14">
 <!-- Drawn by visuals/balance-pass-2026-12-29/worth-of-each-item.ts. Change that file and run npm run docs:generate; do not edit this one. -->
 <style>
+.v-axis{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#9C978A}
 .v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
 .v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
 .v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
@@ -16,7 +17,7 @@
 .v-ink-ink{fill:#E8E4D8}
 .v-ink-soft{fill:#B8B3A6}
 </style>
-<rect width="1060" height="708" fill="#0D0D0B"/>
+<rect width="1060" height="726" fill="#0D0D0B"/>
 <path class="v-grid" d="M330 52V664"/>
 <path class="v-grid" d="M425.7 52V664"/>
 <path class="v-grid" d="M521.4 52V664"/>
@@ -154,6 +155,7 @@ By the Tactical combats: 114</title><circle class="v-firstDot" cx="452.5" cy="64
 <text class="v-tick v-middle" x="808.6" y="686" textLength="25.2" lengthAdjust="spacingAndGlyphs">300</text>
 <text class="v-tick v-middle" x="904.3" y="686" textLength="25.2" lengthAdjust="spacingAndGlyphs">350</text>
 <text class="v-tick v-middle" x="1000" y="686" textLength="25.2" lengthAdjust="spacingAndGlyphs">400</text>
+<text class="v-axis v-end" x="1000" y="710" textLength="328.1" lengthAdjust="spacingAndGlyphs">Combat rating of a Standard Agent with the Item</text>
 <text class="v-name v-end v-ink-soft" x="224" y="76" textLength="55.9" lengthAdjust="spacingAndGlyphs">Weapon</text>
 <text class="v-smallBody v-end" x="224" y="107" textLength="79.1" lengthAdjust="spacingAndGlyphs">Basic pistol</text>
 <text class="v-tick v-end" x="290" y="106" textLength="8.4" lengthAdjust="spacingAndGlyphs">6</text>

@@ -23,8 +23,8 @@ import {
   isHtml,
   markBefore,
   markNames,
-  numbersAfter,
   parseVisualMark,
+  tablesOfDrawing,
   type VisualMark,
 } from '../spec-docs/visual-marks.ts'
 
@@ -36,6 +36,7 @@ interface Drawing extends Node {
   type: 'drawing'
   image: Image
   svg: string
+  legend: Table | undefined
   numbers: readonly Table[]
 }
 
@@ -132,9 +133,9 @@ function pageNodes(nodes: readonly RootContent[], document: ParsedDocument, cont
         result.push({ type: 'picture', image })
         continue
       }
-      const numbers = numbersAfter(nodes, index)
-      skipped = 2 * numbers.length
-      result.push({ type: 'drawing', image, svg, numbers })
+      const { legend, numbers } = tablesOfDrawing(nodes, index)
+      skipped = 2 * (numbers.length + (legend === undefined ? 0 : 1))
+      result.push({ type: 'drawing', image, svg, legend, numbers })
       continue
     }
     const mark = markBefore(nodes, index)
@@ -237,6 +238,14 @@ class PageRenderer {
         ]),
       ]),
     ]
+    if (node.legend !== undefined) {
+      children.push(
+        element('div', { className: ['legend'] }, [
+          element('b', {}, ['Detailed legend']),
+          this.table(state, node.legend),
+        ]),
+      )
+    }
     if (node.numbers.length > 0) {
       const tables = node.numbers.map((numbers) => this.table(state, numbers))
       children.push(element('details', {}, [element('summary', {}, ['Show the numbers']), ...tables]))
@@ -302,7 +311,7 @@ class PageRenderer {
     const { table, mark } = node
     if (mark.name === 'cards') return this.#cards(state, table, mark)
     const plain = this.table(state, table)
-    if (mark.name === 'numbers') return plain
+    if (mark.name === 'numbers' || mark.name === 'legend') return plain
     if (mark.name === 'verdicts') {
       return this.#colored(plain, mark.name, (text) =>
         ['good', 'care', 'bad'].find((option) => markNames(mark, option, text)),
