@@ -20,7 +20,7 @@ export default function promisedHits(input: VisualInput): Drawing {
   const x = linear(0, 30, LEFT, LEFT + WIDTH)
   canvas.text(SHARES, 24, 'Share of the shots', 'smallNote', { anchor: 'end' })
   legend(canvas, LEFT, 24, [
-    { mark: 'dot', style: 'secondDot', text: 'Should hit' },
+    { mark: 'dot', style: 'secondDot', text: 'Hit chance' },
     { mark: 'dot', style: 'firstDot', text: 'Did hit' },
   ])
   rowsPlot(
@@ -34,7 +34,7 @@ export default function promisedHits(input: VisualInput): Drawing {
       detail: share,
       before: numberIn(should),
       after: numberIn(did),
-      tip: `${name}: ${share} of the shots\nShould hit: ${should ?? ''}\nDid hit: ${did ?? ''}`,
+      tip: `${name}: ${share} of the shots\nHit chance: ${should ?? ''}\nDid hit: ${did ?? ''}`,
     }
     pairRow(canvas, { y: TOP + index * ROW + ROW / 2, names: NAMES, details: SHARES }, x, row, percent)
   }

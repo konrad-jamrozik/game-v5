@@ -317,7 +317,7 @@ The causes are measured, and every suggested number is a guess. Suggestions 2 to
 | 6 | The Basic Autopilot AI, before everything else in time | Buys Armor last, leaves money idle, can go bankrupt | A study of these three faults | Six [Balance targets](../mandatory/balance-pass.md#glossary) are measured by it. | Sure | Campaigns |
 | 7 | The Combat rating takes its numbers from the Tactical combats | See the table of the Items | The numbers of the Odds model | Its largest gap falls from 27 to 6 points, and 2 instead of 5 pairs of Weapons stay in the wrong order. | Sure of the direction, each number within a tenth | About 500 Tactical combats, because a side also considers retreating by it |
 | 8 | The laser rifle | 800 money, no [Burst](../../design/mechanics/tactical-combat.md#shots) | A Burst like that of the rifle, 450 money | The laser pistol for 300 is better. | Sure that it is too weak | Its Tactical combats, the Odds model, Campaigns |
-| 9 | The Tactical AI stops shooting at somebody who has gone | 28% of the shots of the Agents | Whoever has shot at a place for a whole [Phase](../../design/mechanics/combat.md#combat-rounds-and-results) without a hit thinks less of it | 16% of the promised hits never come. | Sure | Everything that is fought, so together with 8 |
+| 9 | The Tactical AI stops shooting at somebody who has gone | 28% of the shots of the Agents | Whoever has shot at a place for a whole [Phase](../../design/mechanics/combat.md#combat-rounds-and-results) without a hit thinks less of it | 16% of the hits that the [Hit chances](../../design/mechanics/combat.md#combat-rounds-and-results) add up to never come. | Sure | Everything that is fought, so together with 8 |
 | 10 | [Team limit](../../design/mechanics/missions.md#glossary) of the regional stronghold | 40 | 60 | Its Enemies have 3.2 times the Combat rating of those at the logistics hub, which has the same Team limit. | Sure that the step is steep | About 140 Tactical combats, Campaigns |
 | 11 | Reward for a [Response Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of operation level 3 | 600 money | 1,000 | For each 1,000 of the Enemies' Combat rating it pays 131 to 317, level 4 pays 308 to 391. | Sure of the numbers | Campaigns |
 
@@ -420,11 +420,11 @@ The Campaign estimator had said that every Campaign is won, at Turn 256. It had 
 
 The agent had expected none of the following:
 
-- **28% of the shots of the Agents** go at an [Enemy](../../design/mechanics/domain-model.md#combatants) who has knelt, Ducked, or gone since anybody saw them. Of these 3% hit, where 15% are promised.
+- **28% of the shots of the Agents** go at an [Enemy](../../design/mechanics/domain-model.md#combatants) who has knelt, Ducked, or gone since anybody saw them. Of these 3% hit, where the Hit chance says 15%. The Hit chance is computed rightly, but for an Enemy as they were before.
 - **Aim decides nearly everything.** Agents who always hit win every Tactical combat of `tyie`, and against Enemies who always hit they win 9%.
 - **The Basic Autopilot AI goes bankrupt** in 25 of 200 Campaigns, because after a Lost [Initiative Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) it neither dismisses anybody nor fills its places on Contracting.
 
-![How many of the shots of the Agents should hit and how many did, by what the Enemy has done since anybody saw them. At an Enemy in sight, and at one who is still as they were, both are about equal. At an Enemy who has knelt or Ducked, and at one who has gone, far fewer hit than should.](../../../images/visuals/balance-pass-2026-12-29/promised-hits.svg 'Whoever is in sight is hit as promised, and whoever has moved is not. The Agents fired these 17,235 shots in 89 Tactical combats.')
+![The Hit chance of the shots of the Agents and how many did hit, by what the Enemy has done since anybody saw them. At an Enemy in sight, and at one who is still as they were, both are about equal. At an Enemy who has knelt or Ducked, and at one who has gone, far fewer hit than the Hit chance says.](../../../images/visuals/balance-pass-2026-12-29/promised-hits.svg 'The Hit chance is right, unless the Enemy has moved unseen. The Agents fired these 17,235 shots in 89 Tactical combats.')
 
 <!-- visual: basis -->
 
@@ -436,14 +436,16 @@ The agent had expected none of the following:
 
 | What is drawn | What it shows | Where it comes from |
 | --- | --- | --- |
-| Orange dots, should hit | The average [Hit chance](../../design/mechanics/combat.md#combat-rounds-and-results) that the game promised for these shots | 17,235 shots of Agents in 89 Tactical combats of the Odds sample, in which one team had both rifles and combat pistols. They were fought once more with the same seeds and the same ends, to see each shot. |
-| Blue dots, did hit | The share of the same shots that hit | Counted in the same 89 Tactical combats |
+| Orange dots, Hit chance | The average Hit chance of these shots. The game works it out just before each shot: of all lines that the shot may take within its [Firing cone](../../design/mechanics/tactical-combat.md#shots), the share that meets a part of the Enemy that can be seen, [Voxel](../../design/mechanics/tactical-combat.md#combat-map) by Voxel. | Computed by the game for each of 17,235 shots. It is computed for the Enemy as the side of the Agents last saw or heard them, because the side knows nothing newer. |
+| Blue dots, Did hit | The share of the same shots that hit this Enemy. Nothing is rolled against the Hit chance. Chance draws one line within the same Firing cone, and the shot hits the first thing that truly stands in its way. | Counted in 89 Tactical combats of the Odds sample, in which one team had both rifles and combat pistols. They were fought once more with the same seeds and the same ends, to see each shot. |
+| Gap between two dots | What the Agents did not know. In the two lower rows the Enemy has knelt, Ducked, or gone unseen, so the Hit chance is right for a body that is no longer there. | In the two upper rows the Agents knew how the Enemy stood. There the gap is no larger than chance makes it, so the computation itself is right. |
+| What the Tactical AI makes of it | It weighs a shot by this Hit chance. At an Enemy whom nobody sees it counts only 35% of it, because they may have moved. The chart shows the Hit chance before that cut. | The 35% is a value of the Tactical AI. In the three lower rows together, a little more than a third of the expected hits came, so on average the 35% is about right. |
 | Axis below | Shots that hit, of 100 at such an Enemy | Hits and misses of all distances together |
-| Axis at the left | What the Enemy has done since anybody saw them, with the share of all shots that went at such an Enemy | Seen in the same 89 Tactical combats |
+| Axis at the left | What the Enemy has done since the side of the Agents last saw or heard them, with the share of all shots that went at such an Enemy | Compared at each shot: how the Enemy truly was, and how that side took them to be |
 
 <!-- visual: numbers -->
 
-| The Enemy           | Share of the shots | Should hit | Did hit |
+| The Enemy           | Share of the shots | Hit chance | Did hit |
 | ------------------- | ------------------ | ---------- | ------- |
 | In sight            | 62%                | 25.5%      | 25.1%   |
 | Still as they were  | 10%                | 10.3%      | 10%     |
