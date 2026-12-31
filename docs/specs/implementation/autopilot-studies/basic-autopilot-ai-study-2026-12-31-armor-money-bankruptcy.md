@@ -38,7 +38,7 @@ Every [Launch](../../design/ui/screens/autopilot-simulator.md#glossary) played t
 | `vfoj`, `z2rh` | Repaired AI with the first and the second form of keeping less money | `eeb5e66`, `fd133c0` | `one-1` to `one-200` | 200 such Campaigns for each form |
 | `rqib`, `59oz` | Unrepaired AI, Repaired AI | `8ae188a`, `2d49566` | `one-1` to `one-12` | 12 Campaigns of at most 150 Turns each, with [Tactical combats](../mandatory/result-basis.md#tactical) |
 
-The Repaired AI is in the game. The other forms were never published: they stand on the local branches `3fe4-improve-autopilot-ai-20261231-1300-armor3` and `-money3` of `game-v5-impl-web` and on those before them, and [Improvements](#improvements) tells what each did.
+The Repaired AI is in the game. The other forms were never published. Each stands on a local branch of `game-v5-impl-web` whose name begins with `3fe4-improve-autopilot-ai-20261231`: the forms for Armor on `-armor`, `-armor2`, and `-armor3`, and those for the idle money on `-money2` and `-money3`. [Improvements](#improvements) tells what each did.
 
 A Campaign goes the same way with the same seed until the [Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access) decides something else. So each form was laid beside the game without it, Campaign by Campaign. In the tables, "chance" says how likely a difference at least as large would be if the form changed nothing. Below 5% it is hardly chance. It comes from a sign test for what either happens or does not, e.g. a Victory, and from a Wilcoxon signed-rank test for numbers.
 

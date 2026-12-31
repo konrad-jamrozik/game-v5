@@ -82,7 +82,7 @@ The Game designer approved this [Balancing request](../mandatory/balancing.md#gl
 | Report | "Then I measure the game and write the new Balance report. I try no other Variants, and any further ideas are only written down." | No Variant |
 | Campaigns | "At most 3,000 with Modeled odds, 60 with [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map), and 700 with [Assumed odds](../../design/foundation/variants.md#glossary)." | 2,052, 36, and 600. Of the first, 52 were short and are not kept: they told when [Items](../../design/mechanics/equipment.md#glossary) are unlocked, and what 100 money brings. |
 | Single fights | "At most 300 Tactical combats, and only if the kept ones no longer count." | None |
-| Time | "At most 5 hours, with one core left free." | 4 h 0 min, of which the computer played 2 h 21 min |
+| Time | "At most 5 hours, with one core left free." | 4 h, of which the computer played 2 h 21 min |
 | Not included | "The [Match-ups](../../design/ui/screens/values-screen.md#glossary) of Weapons, Armors, and [Explosives](../../design/mechanics/tactical-combat.md#blasts), which take 4 to 5 hours more. The report will say 'not measured' there." | None was played. |
 
 This is level 3 for the Basic Autopilot AI, only for the three repairs, and level 1 for every other [Balance category](../mandatory/balancing.md#glossary).
