@@ -104,7 +104,7 @@ describe('the page of a specification', () => {
       '<figure class="drawing" id="drawing-weight"><figcaption><b>Heavy Parcels cost more</b><span>The line tells the price.</span></figcaption>',
     )
     expect(page).toContain('aria-label="Heavy."')
-    expect(page).toContain('<div class="legend"><b>Detailed legend</b>')
+    expect(page).toContain('<div class="told legend"><b>Detailed legend</b>')
     expect(page.indexOf('Detailed legend')).toBeLessThan(page.indexOf('<details><summary>Show the numbers</summary>'))
     expect(page.match(/<table/g)).toHaveLength(2)
     // The page has the style sheet of every drawing already.

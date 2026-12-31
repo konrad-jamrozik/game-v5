@@ -23,6 +23,7 @@ import {
 } from '../spec-linter/markdown.ts'
 import { decodeUrlPart, isExternalUrl, resolvePath, splitUrl } from '../spec-linter/paths.ts'
 import type { SourceFile, SpecificationCorpus } from '../spec-linter/types.ts'
+import { needsResultBasis, resultBasisProblems } from './result-basis.ts'
 import { isHtml, markProblems, numbersOfTable, parseVisualMark, tablesOfDrawing } from './visual-marks.ts'
 
 /** The directory of the generated drawings, one folder for each specification that shows any. */
@@ -125,11 +126,16 @@ export function visualsOf(document: ParsedDocument): {
     if ((image.title ?? '') === '') {
       findings.push(`${at}: the drawing "${name}" needs a caption, written as the title of the image.`)
     }
-    const { legend, numbers } = tablesOfDrawing(children, index)
+    const { basis, legend, numbers } = tablesOfDrawing(children, index)
     if (numbers.length > 0 && legend === undefined) {
       findings.push(
         `${at}: the chart "${name}" needs a Detailed legend, i.e. a table marked "legend" directly below it.`,
       )
+    }
+    if (basis !== undefined) {
+      findings.push(...resultBasisProblems(basis).map((problem) => `${at}: ${problem}`))
+    } else if (numbers.length > 0 && needsResultBasis(document.path)) {
+      findings.push(`${at}: the chart "${name}" needs a Result basis, i.e. a table marked "basis" directly below it.`)
     }
     references.push({
       name,

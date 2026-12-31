@@ -56,7 +56,7 @@ A loop that leads back from a late stage costs hours. Four rules keep these loop
 - **Rough first, exact last:** the first rounds look for large mistakes, with few Combats. The many Combats that exact numbers need are fought only once the equipment and the Enemies no longer change.
 - **One kind of change in each round:** otherwise nobody knows what has helped.
 - **Values first, formulas second:** a wrong value is common. A formula is changed only where it foretells badly although the values are settled.
-- **The cheapest question first:** where a Campaign cannot be won often enough even when dice decide its Missions, the values are wrong, and no fight is needed to see that. Where it can, the fights and the Basic Autopilot AI are looked at.
+- **The cheapest question first:** where a Campaign cannot be won often enough even when [Mission dice](../../design/foundation/variants.md#glossary) decide its Missions, the values are wrong, and no fight is needed to see that. Where it can, the fights and the Basic Autopilot AI are looked at.
 
 ## What is changed in which loop
 
@@ -157,10 +157,10 @@ Before anybody tunes a value, the Game designer should know what the game allows
 | Limit case | How it is played | What it tells |
 | --- | --- | --- |
 | The clock of the [Factions](../../design/mechanics/domain-model.md#factions) alone | It is only worked out | The first [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns) in which each kind of [Mission site](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) can appear, which the Player cannot change |
-| The Player wins no [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) | Dice, with 0% of the Missions Won | How soon [Panic](../../design/mechanics/domain-model.md#campaign-standing) ends the Campaign |
-| The Player wins every Mission, and knows it | Dice, with all Missions Won, and a single [Agent](../../design/mechanics/domain-model.md#agency-and-agents) on each | The most money, and the earliest Victory |
-| The Player wins every Mission, but does not know it | Dice, with all Missions Won, and teams of the usual size | What the teams cost when nothing goes wrong |
-| The Player wins 90%, 80%, 70%, 60%, or 50% of the Missions | Dice, with that share of the Missions Won | With how few Missions Won a Victory is still possible |
+| The Player wins no [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) | Mission dice, with 0% of the Missions Won | How soon [Panic](../../design/mechanics/domain-model.md#campaign-standing) ends the Campaign |
+| The Player wins every Mission, and knows it | Mission dice, with all Missions Won, and a single [Agent](../../design/mechanics/domain-model.md#agency-and-agents) on each | The most money, and the earliest Victory |
+| The Player wins every Mission, but does not know it | Mission dice, with all Missions Won, and teams of the usual size | What the teams cost when nothing goes wrong |
+| The Player wins 90%, 80%, 70%, 60%, or 50% of the Missions | Mission dice, with that share of the Missions Won | With how few Missions Won a Victory is still possible |
 | The Agents always hit, or the Enemies always hit | The Tactical combats of some Campaigns of the game as it is, each fought again with that [Cheat](../../design/foundation/variants.md#glossary) | How much of a Mission is decided by aim, and how much by numbers |
 
 They split the balance into two tasks that can be solved one after the other. The first is a Campaign that can still be won with a certain share of the Missions, and the second is Combats of which a good Player wins that share. As long as both are looked at together, a lost Campaign does not tell which of the two is wrong.
@@ -317,7 +317,7 @@ It answers these questions, so that the next Balance pass becomes faster:
 
 While a Balance pass goes on, the agent keeps an Artifact up to date that shows the same as far as it is known. So the Game designer can see at any time how far it is, and can stop it early.
 
-Each chart of the report has a [Detailed legend](../../governance/conventions/visual-conventions.md#detailed-legend), which says for all Campaigns in it who decided the Missions: Tactical combats that were fought, one draw against the odds, or dice. Two charts that look alike can be worth very different things. E.g., a Campaign whose Tactical combats were fought tells more than one whose Missions one draw against the odds decided, and both tell more than the Campaign estimator.
+Each chart of the report has a [Detailed legend](../../governance/conventions/visual-conventions.md#detailed-legend), and before it its [Result basis](result-basis.md#what-every-result-says), which says who played, how the Missions were decided, and with which values. Two charts that look alike can be worth very different things.
 
 The report must be a [study](balancing.md#results), because the next Balance pass begins by reading it.
 

@@ -19,7 +19,7 @@ These informative views are derived from the registered Markdown specifications.
 | Design             | Content           | 1              |
 | Design             | UI                | 32             |
 | Design             | Autopilot AIs     | 2              |
-| Implementation     | Mandatory         | 9              |
+| Implementation     | Mandatory         | 10             |
 | Implementation     | Guidance          | 6              |
 | Implementation     | Recipes           | 2              |
 | Implementation     | Autopilot Studies | 3              |
@@ -153,6 +153,7 @@ These informative views are derived from the registered Markdown specifications.
 | CTEST | [Campaign Tests](../specs/implementation/mandatory/campaign-tests.md) | How much play an automated test or a verification run of an Implementation may simulate with an Autopilot AI, and what it may check. |
 | LICENSE | [Implementation License](../specs/implementation/mandatory/implementation-license.md) | The license under which each Implementation is published, and the files that state it. |
 | PLACE | [Implementation Placement](../specs/implementation/mandatory/implementation-placement.md) | Where each implementation and everything it needs reside, relative to the Spec repo, and which parts of it have a folder of their own. |
+| RBASIS | [Result Basis](../specs/implementation/mandatory/result-basis.md) | Which ways there are to play a Campaign and to decide a Mission when something is measured or estimated, which of them go together, what each is used for, and how every result says which ones it rests on. |
 | REUSE | [Rule Reuse](../specs/implementation/mandatory/rule-reuse.md) | That each Developer tool runs the code that play runs, that a rule which another rule reads runs as one implementation, and the tests that show it. |
 | TAITEST | [Tactical AI Tests](../specs/implementation/mandatory/tactical-ai-tests.md) | How the Tactical AI of an Implementation is judged: by which fights, in which order, when, and how a fight is added once the Tactical AI does something wrong that none of them shows. |
 | TESTVAL | [Test Values](../specs/implementation/mandatory/test-values.md) | Where an automated test of an Implementation takes the values it checks against. |

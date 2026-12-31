@@ -8,7 +8,7 @@ import {
   parseVisualMark,
   type VisualMark,
 } from '../scripts/spec-docs/visual-marks.ts'
-import { renderVisuals, type VisualSources } from '../scripts/spec-docs/visuals.ts'
+import { renderVisuals, visualsOf, type VisualSources } from '../scripts/spec-docs/visuals.ts'
 import { isTable, parseDocument } from '../scripts/spec-linter/markdown.ts'
 import type { SpecificationCorpus } from '../scripts/spec-linter/types.ts'
 import { Canvas, measure, wrap, type Drawing } from '../visuals/kit/canvas.ts'
@@ -147,6 +147,11 @@ function numbersTable(value: number): string {
 
 /** The Detailed legend of a chart, with its mark. */
 const legend = '<!-- visual: legend -->\n\n| What is drawn | What it shows |\n| --- | --- |\n| Line | Price |'
+
+/** The Result basis of a chart, with its mark, in which `missions` says what decided the Missions. */
+function basisWith(missions: string): string {
+  return `<!-- visual: basis -->\n\n| Part | Campaigns | Autopilot AI | Missions | Tactical AI | Combat rating | Values |\n| --- | --- | --- | --- | --- | --- | --- |\n| Line | Autopilot runs, 200 | Basic | ${missions} | – | – | Baseline |\n\n`
+}
 
 /** The files of drawings, as a run on the repository finds them. */
 function sourcesOf(drawings: Readonly<Record<string, Draw>>): VisualSources {
@@ -346,6 +351,24 @@ describe('the drawings of the documents', () => {
     }
   })
 
+  test('say in a study on what they rest, in answers that begin with a known name', () => {
+    const study = 'docs/specs/implementation/autopilot-studies/parcels.md'
+    const findingsWith = (tables: string) =>
+      visualsOf(parseDocument({ path: study, content: `${image}\n\n${tables}${legend}\n\n${numbersTable(1)}` }))
+        .findings
+    const at = `${study}:1:`
+    expect(findingsWith(basisWith('Mission dice, no losses'))).toEqual([])
+    expect(findingsWith('')).toEqual([
+      `${at} the chart "parcels/weight" needs a Result basis, i.e. a table marked "basis" directly below it.`,
+    ])
+    expect(findingsWith(basisWith('Dice'))).toEqual([
+      `${at} the Result basis of "Line" has "Dice" under "Missions", which begins with none of: Tactical combats; Settled quickly; Mission dice; Assumed share; Quick combats; –.`,
+    ])
+    expect(findingsWith(basisWith('–').replace('Tactical AI', 'AI'))).toEqual([
+      `${at} a Result basis has the columns Campaigns, Autopilot AI, Missions, Tactical AI, Combat rating, Values after its first one.`,
+    ])
+  })
+
   test('take the place of every Mermaid chart, and a mark stands before its table', async () => {
     const chart = '```mermaid\nflowchart TD\n  A --> B\n```'
     expect(await findingsOf(`# Weight\n\n${image}\n\n${chart}\n`)).toEqual([
@@ -355,7 +378,7 @@ describe('the drawings of the documents', () => {
       `${path}:5: the mark of a table must stand directly before the table.`,
     ])
     expect(await findingsOf(`# Weight\n\n${image}\n\n<!-- visual: rainbow -->\n\nText.\n`)).toEqual([
-      `${path}:5: "rainbow" is no way to show a table; there are legend, numbers, matrix, cards, verdicts.`,
+      `${path}:5: "rainbow" is no way to show a table; there are basis, legend, numbers, matrix, cards, verdicts.`,
     ])
   })
 })

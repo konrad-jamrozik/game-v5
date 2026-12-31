@@ -24,6 +24,8 @@ Most Variants change values, to find a better one. A few hold a Cheat instead, t
 | --- | --- | --- |
 | Variant | The game with some of its values changed, or with a Cheat, so that it can be played in this way while the game itself stays as it is. It has a name, the reason why it is tried, the changed values, and its Cheats. | Lab variant; Balance variant |
 | Cheat | What a Variant settles beforehand where a rule of the game leaves it open, e.g. that every shot of the Agents hits. Unlike a [Player cheat action](engine-contract.md#player-actions-and-turns), which changes one [Campaign](core-concepts.md#campaign-and-session) at one moment, it holds for all that is played with the Variant. |  |
+| Mission dice | The Cheat by which [nobody fights](#cheats) and each [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) is Won with one and the same chance, whoever goes and wherever. | Fixed odds; draw against the odds, naming Mission dice |
+| Baseline | The game as it is, i.e. without any Variant, as one [Game build](core-concepts.md#game-build-and-content) plays it. A Variant is compared with it. |  |
 
 # What a Variant changes
 
@@ -36,7 +38,7 @@ It can change every value of a [GDR](core-concepts.md#game-build-and-content), a
 Some questions no value can answer, e.g. how much money there is at the most, or how much of a fight is decided by aim. The answer needs somebody who never loses, or who never misses, and a Cheat makes such a one. There are two:
 
 - **Always hitting:** every shot of one side goes where it is aimed, e.g. every shot of the Agents. It misses only somebody who is no longer there to be hit, e.g. since they have gone behind a wall.
-- **Dice in place of Combats:** nobody fights, and dice decide each [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), e.g. so that 70% of them are Won. A [Combat](../mechanics/combat.md#combat-rounds-and-results) also decides who dies, who is hurt, and what is used up, so the Cheat settles that too: either nothing happens to the Agents, or they fare as Agents usually do in a fight that ends in this way.
+- **Mission dice:** nobody fights, and one draw decides each [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), e.g. so that 70% of them are Won. A [Combat](../mechanics/combat.md#combat-rounds-and-results) also decides who dies, who is hurt, and what is used up, so the Cheat settles that too: either nothing happens to the Agents, or they fare as Agents usually do in a fight that ends in this way, each of them with the same chances. The share holds for the Missions on which a team goes. A [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) to which nobody goes Expires as in the game. This is not how a Mission is settled quickly: there the odds follow from the team and the Mission site, and here they are the same for all.
 
 # The same Variant for everybody
 

@@ -410,14 +410,22 @@ figure {
 .drawing .table {
   margin: 14px 0 0;
 }
-.drawing .legend {
+.drawing .told {
   margin-top: 20px;
 }
-.drawing .legend .table {
+.drawing .told .table {
   margin-top: 4px;
 }
 .drawing .legend thead th:first-child {
   width: 21%;
+}
+.drawing .basis table {
+  background: var(--raised);
+  font-size: 15px;
+}
+.drawing .basis :is(th, td) {
+  padding-inline: 10px;
+  white-space: normal;
 }
 .picture img {
   display: block;

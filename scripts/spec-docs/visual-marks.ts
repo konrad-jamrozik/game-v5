@@ -5,6 +5,8 @@ import { isTable, tableText } from '../spec-linter/markdown.ts'
 
 /** The ways in which a page can show a table, each named by a comment such as `<!-- visual: matrix strong="Again" -->`. */
 const MARK_OPTIONS = {
+  /** How each part of the drawing above came about, e.g. who played and with which values. */
+  basis: [],
   /** What each line, colour, and axis of the drawing above shows, and where it comes from. */
   legend: [],
   /** The numbers of the drawing above, which the drawing is made from. */
@@ -98,7 +100,9 @@ export function markBefore(nodes: readonly Node[], index: number): VisualMark | 
 
 /** The tables that belong to a drawing and stand directly below it. */
 export interface TablesOfDrawing {
-  /** The Detailed legend, which comes first. */
+  /** The Result basis, which comes first. */
+  readonly basis: Table | undefined
+  /** The Detailed legend, which comes after it. */
   readonly legend: Table | undefined
   /** The numbers that the drawing is made from. */
   readonly numbers: readonly Table[]
@@ -107,14 +111,16 @@ export interface TablesOfDrawing {
 /** The tables that belong to the drawing at `index`, each of which has its mark before it. */
 export function tablesOfDrawing(nodes: readonly Node[], index: number): TablesOfDrawing {
   const numbers: Table[] = []
+  let basis: Table | undefined
   let legend: Table | undefined
   for (let at = index + 2; ; at += 2) {
     const table = nodes[at]
-    if (table === undefined || !isTable(table)) return { legend, numbers }
+    if (table === undefined || !isTable(table)) return { basis, legend, numbers }
     const name = markBefore(nodes, at)?.name
-    if (name === 'legend' && at === index + 2) legend = table
+    if (name === 'basis' && at === index + 2) basis = table
+    else if (name === 'legend' && legend === undefined && numbers.length === 0) legend = table
     else if (name === 'numbers') numbers.push(table)
-    else return { legend, numbers }
+    else return { basis, legend, numbers }
   }
 }
 
