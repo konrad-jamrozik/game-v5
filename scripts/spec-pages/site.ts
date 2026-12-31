@@ -190,7 +190,7 @@ function pageHtml(options: {
 <nav id="navigation" aria-label="Specifications">
 <div class="site">
 <p><a href="${home}">${SITE_NAME}</a><a href="${GAME_URL}">Play the game</a></p>
-<input type="search" placeholder="Find a specification or heading" aria-label="Find a specification or heading">
+<input type="search" placeholder="Search all headings" aria-label="Search all headings">
 <p class="nothing" role="status" hidden>Nothing has these words.</p>
 </div>
 ${navigation}

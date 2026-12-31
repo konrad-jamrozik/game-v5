@@ -22,7 +22,7 @@ This document is the place to look the names up. It says first which Campaign mo
 | --- | --- |
 | Result basis | How a result about the game came about, in the [five answers](#five-answers) that every chart and every report gives. |
 | Campaign mode | [Who or what takes a Campaign](#campaign-modes) from [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns) to Turn when a result about the game is made: an [Autopilot run](../../design/ui/screens/autopilot-simulator.md#glossary), the [Campaign estimator](../../design/ui/campaign-estimator.md#glossary), or a Player. |
-| Usual losses | What a [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) costs its Agents on average, [counted in Tactical combats](#the-usual-losses): how many of a hundred are dead, [Incapacitated](../../design/mechanics/combat.md#condition-and-strength-in-a-fight), or hurt after a Won one, and how many after a Lost one. |
+| Usual losses | What a [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) costs its Agents on average, [counted in Tactical combats](#the-usual-losses): how many of a hundred are dead, [Incapacitated](../../design/mechanics/combat.md#condition-and-strength-in-a-fight), or hurt after a Won one, and how many after a Lost one, how exhausted they are, and what they have used up. |
 | Averages | The [Combat mode](../../design/mechanics/tactical-combat.md#play) of the [Campaign estimator](../../design/ui/campaign-estimator.md#glossary), in which there is no single Mission: the usual part of all Missions [counts as Won](#averages). |
 
 # Five answers
@@ -85,25 +85,40 @@ The odds are an assumption here, and that is their purpose. Whoever starts the r
 It answers "what becomes of the Campaign if somebody wins 70% of their Missions?". It never answers "how many of their Missions does somebody win?". Only the results of the Missions are assumed. The Campaign around them is a real one: an Autopilot AI plays it by the real rules, and every Mission and every Agent in it is known.
 
 - **Won or Lost:** one draw for each Mission against the assumed odds. They are the same for a strong team and for a weak one, and at every Mission site. With odds of 70%, about 70 of 100 Missions are Won.
-- **The Agents:** what becomes of them is assumed as well, and the same for everybody. There are two assumptions, and a result says which one it has:
-  - **No losses:** the hypothetical Player never loses anybody. All Agents come home as they went, which is the best case. They are not left out: they are still hired, sent, trained, and paid, and they grow with each Mission.
-  - **The Usual losses:** the hypothetical Player loses as many as is usual. One draw decides for each Agent whether they are dead, Incapacitated, hurt, or unhurt, with the same chances for all.
+- **The Agents:** [what becomes of them](#what-becomes-of-the-agents) is assumed as well, and the same for everybody.
 - **What it cannot tell:** whether any Player can win that many Missions with these values. That is asked of the fights.
 - **Where it is used:** only in Autopilot runs, for the [Limit cases](balance-pass.md#glossary).
 
+### What becomes of the Agents
+
+Whoever wins 70% of their Missions may do so without a scratch or with many dead, and the Campaign goes very differently. So the whole [Aftermath](../../design/mechanics/odds-of-a-mission.md#glossary) is assumed too. There are two assumptions, and a result says which one it has:
+
+- **No losses:** the hypothetical Player pays nothing for any Mission, Won or Lost. All Agents come home as they went, which is the best case. They are not left out: they are still hired, sent, trained, and paid, and they grow with each Mission.
+- **The Usual losses:** the hypothetical Player pays for each Mission what is usual. One draw decides for each Agent whether they are dead, Incapacitated, hurt, or unhurt, with the same chances for all. The rest is the same average for everybody.
+
+E.g., in the Limit cases of 2026-12-29 this was assumed for each Mission:
+
+| What is assumed | No losses | Usual losses, Won | Usual losses, Retreated | Usual losses, Wiped |
+| --- | --- | --- | --- | --- |
+| Chance to be dead | 0% | 6% | 41% | 72.2% |
+| Chance to be Incapacitated | 0% | 5.4% | 30.1% | 27.8% |
+| Chance to be hurt | 0% | 31.2% | 19.9% | 0% |
+| Chance to be unhurt | 100% | 57.4% | 9% | 0% |
+| Health that an Incapacitated Agent loses | – | 92% | 94.2% | 93.5% |
+| Health that a hurt Agent loses | – | 38.3% | 50.3% | – |
+| Exhaustion that everybody gains who lives | 0 points | 9.4 points | 8.6 points | 11.4 points |
+| Rounds used | 0% | 22.8% | 23.4% | 37.7% |
+| Explosives used | 0% | 29% | 30.7% | 15.2% |
+
+Of the Lost Missions 22.2% ended Wiped, and the others Retreated. Everything after the Mission goes by the real rules again, e.g. how long an Agent needs to recover.
+
+Two things are coarser than with Modeled odds. No Agent fares better for their level or their Armor. And everybody has a draw of their own, so there are no harsh and no mild fights, in which many or few fall together.
+
 ### The Usual losses
 
-These chances were not made up. They were counted in fights, and what is assumed is only that they hold for the hypothetical Player too, also for one who wins far more or far fewer Missions than was usual in these fights.
+These numbers were not made up. They were counted in fights, and what is assumed is only that they hold for the hypothetical Player too, also for one who wins far more or far fewer Missions than was usual in these fights.
 
-They are counted in Campaigns that were played in Tactical – Simultaneous anyway, to confirm a result: what became of all Agents in them. So the Limit cases need no fights of their own. Only when there are no such Campaigns yet does `npm run balance:limits` have some fought first. It counts the Won Missions apart from the Lost ones, and among the Lost ones those that ended Retreated apart from those that ended Wiped. E.g., in the 248 Tactical combats of `tyie` it counted these:
-
-| How the Mission ends | Dead  | Incapacitated | Hurt  | Unhurt |
-| -------------------- | ----- | ------------- | ----- | ------ |
-| Won                  | 6%    | 5.4%          | 31.2% | 57.4%  |
-| Lost, Retreated      | 41%   | 30.1%         | 19.9% | 9%     |
-| Lost, Wiped          | 72.2% | 27.8%         | 0%    | 0%     |
-
-So after a Won Mission each Agent of the team is dead with a chance of 6%, whatever their level and their Armor. Exhaustion, and the rounds and Explosives used, are such averages too. This is where Assumed odds are coarser than Modeled odds, in which every Agent has chances of their own.
+They are counted in Campaigns that were played in Tactical – Simultaneous anyway, to confirm a result: what became of all Agents in them. So the Limit cases need no fights of their own. Only when there are no such Campaigns yet does `npm run balance:limits` have some fought first. It counts the Won Missions, those that ended Retreated, and those that ended Wiped apart from each other. E.g., the numbers above come from the 248 Tactical combats of `tyie`.
 
 ## Averages
 
@@ -171,4 +186,5 @@ Nobody should have to ask how a result came about, or look it up in another plac
 
 - TODO (decide): Whether four tools stop using Quick combats, as the agent recommends. They still do, although [no result may rest on them](#quick-combats): an Odds sample and a Match-up run choose with them how many Agents each team has, the [Test team](../../design/ui/screens/values-screen.md#glossary) of the Values screen fights them as soon as a value changes, and a [What-if](../../design/ui/screens/autopilot-simulator.md#glossary) can fight them beside [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map). The odds would choose the size of the teams, and a What-if would fight only Tactical combats. The Test team would show what a changed Weapon does only after minutes, because the odds know nothing of the change.
 - TODO (decide): Whether the [Autopilot simulator](../../design/ui/screens/autopilot-simulator.md#glossary) and the reports of the game say "Modeled odds" where they say "Settled quickly" today, as the agent recommends. The button of the Player would stay "[Settle quickly](../../design/mechanics/missions.md#glossary)", because it says what it does. The same screens and reports still say "Dice" for [Assumed odds](#assumed-odds), e.g. "Dice in place of Combats" where a Variant is made, and would say "Assumed odds" too.
+- TODO (decide): Whether the Usual losses are called "Usual aftermath", and "no losses" becomes "no aftermath", as the agent recommends. Both hold for the whole [Aftermath](../../design/mechanics/odds-of-a-mission.md#glossary), e.g. also for exhaustion, and "losses" says only a part of it.
 - TODO (later): The charts on the [Autopilot simulator](../../design/ui/screens/autopilot-simulator.md#glossary), on the Values screen, and in the report of a [Balance pass](balance-pass.md#glossary) do not show their Result basis yet.
