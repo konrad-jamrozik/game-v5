@@ -81,7 +81,7 @@ An agent must not make a Balancing run before the Game designer has approved a B
 | The question | What the Game designer will know afterwards | Why does the more expensive Weapon often win less? |
 | The levels | The Permission level asked for each Balance category; whatever is not named stays at level 0 | Prices at level 2, what equipment does at level 1 |
 | The Variants | What is varied, within which bounds, and how many of them there are at most | Up to 10, each with other prices of the rifles, from half to twice those of today |
-| The runs | Which Combats or [Campaigns](../../design/foundation/core-concepts.md#campaign-and-session) are played, and how many | 1,000 Quick combats for each, then 200 Tactical combats for the best two |
+| The runs | Which Combats or [Campaigns](../../design/foundation/core-concepts.md#campaign-and-session) are played, and how many | 200 Campaigns with [Modeled odds](../../design/mechanics/odds-of-a-mission.md#glossary) for each, then 12 with Tactical combats for the best two |
 | The time | How long it takes at most | 3 hours |
 
 - **What counts as approval:** the Game designer approves the request in chat. Approval of a plan, of a new tool, or of an earlier request is not approval of a run.

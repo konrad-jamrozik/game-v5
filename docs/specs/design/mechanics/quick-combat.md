@@ -25,6 +25,10 @@ Quick Combat builds on Tactical Combat, [Tactical Strain](tactical-strain.md), a
 | Quick combat | A [Combat](combat.md#combat-rounds-and-results) in which nobody stands anywhere: it is worked out from the [Combatants](domain-model.md#combatants) of both sides and a few numbers that stand for a [Combat map](tactical-combat.md#combat-map), one [Combat round](combat.md#combat-rounds-and-results) after another. | Abstract Combat; simple Combat; Detached Combat |
 | Quick win rate | How often a team of Agents wins as a Quick combat at a [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions): the share of [200 Quick combats](#quick-win-rate) against the Enemies there that it wins. | Quick odds; simulated odds |
 
+# Why it is kept
+
+Quick Combat is kept as it is and not developed any further. Its simulator and its replay go on working, but no value of the game may be judged by a Quick combat, because the [Odds of a Mission](odds-of-a-mission.md#glossary) foretell the winner better.
+
 # Course of a Quick combat
 
 A Quick combat stands for a [Tactical combat](tactical-combat.md#combat-map), so it starts from the same [Tactical setup seed](tactical-combat.md#play) and comes to the same kind of [result](tactical-combat.md#result-of-a-tactical-combat). Whatever has a Tactical combat fought can have a Quick combat fought in its place. The same start with the same seed always gives the same Quick combat.

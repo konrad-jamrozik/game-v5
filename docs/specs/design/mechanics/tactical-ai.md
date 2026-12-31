@@ -96,7 +96,7 @@ Nobody can weigh every [Step](tactical-combat.md#position-and-sight) of a hundre
 | The Fire team | Its Team leader | The [Job](#jobs) of each of its Combatants, e.g. who pins which opponent and who goes round them. |
 | The Combatant | Themselves | [How they do their Job](#how-a-combatant-does-their-job): from which Tile they shoot and when, how they hold themselves, and whether they look before they go on. |
 
-The layers are the same in both [Combat modes](tactical-combat.md#play), and each decides as the fight then stands. What differs is how a Combatant finds out what a Step will bring. In a [Phase](#phases) the opponents stand still, so they can weigh each Step as it will turn out. While both sides act at once everybody is on the move, so they first play what they may do next ahead, in a [Forecast](#forecast).
+The layers are the same in both [Combat modes](tactical-combat.md#play) of a Tactical combat, and each decides as the fight then stands. What differs is how a Combatant finds out what a Step will bring. In a [Phase](#phases) the opponents stand still, so they can weigh each Step as it will turn out. While both sides act at once everybody is on the move, so they first play what they may do next ahead, in a [Forecast](#forecast).
 
 # Stance and Task
 

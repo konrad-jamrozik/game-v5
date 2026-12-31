@@ -165,7 +165,7 @@ Before anybody tunes a value, the Game designer should know what the game allows
 
 They split the balance into two tasks that can be solved one after the other. The first is a Campaign that can still be won with a certain share of the Missions, and the second is Combats of which a good Player wins that share. As long as both are looked at together, a lost Campaign does not tell which of the two is wrong.
 
-- **With and without losses:** each case that [dice decide](../../design/foundation/variants.md#cheats) must be played twice: once with nothing happening to the Agents, as the best case, and once with the losses that are usual in a Won and in a Lost Mission, counted in Tactical combats.
+- **With and without losses:** each case that [dice decide](../../design/foundation/variants.md#cheats) must be played twice: once with no losses, as the best case, and once with the [Usual losses](result-basis.md#the-usual-losses).
 - **A true limit, or close to one:** only what is worked out is a true limit. A Campaign that an [Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access) plays with a Cheat comes close to one, because somebody else could use the same Cheat better. So the results must say which is which.
 - **A check of everything else:** no Campaign without a Cheat may do better than the best Limit case. Where one does, the game or the measurement has a mistake, which must be found before anything else is measured.
 
@@ -197,7 +197,7 @@ Numbers that were found from some Combats foretell just these Combats well, chan
 
 | Step | What is done | With |
 | --- | --- | --- |
-| Fight and keep | The teams of an Odds sample are drawn with the help of Quick combats, which takes minutes and finds teams whose fight is open. Then each fights one [Tactical combat](../../design/mechanics/tactical-combat.md#combat-map), which takes hours. All of it stays [in the folder](../../design/ui/tactical-recordings.md#folder), also what became of every [Combatant](../../design/mechanics/domain-model.md#combatants). | `npm run odds:fight` |
+| Fight and keep | The teams of an Odds sample are drawn, which takes minutes and finds teams whose fight is open. Then each fights one [Tactical combat](../../design/mechanics/tactical-combat.md#combat-map), which takes hours. All of it stays [in the folder](../../design/ui/tactical-recordings.md#folder), also what became of every [Combatant](../../design/mechanics/domain-model.md#combatants). | `npm run odds:fight` |
 | Adjust | A command finds the numbers of the Odds model and of the [Aftermath model](../../design/mechanics/odds-of-a-mission.md#glossary) in the fights to learn from. Another finds those of the Combat rating, in the Tactical combats of a [Match-up run](../../design/ui/screens/values-screen.md#glossary). | `npm run odds:fit`, or `npm run rating:fit` |
 | Test | How often the teams should have won by each number is laid beside how often they won, in fights that had no part in finding the numbers. This is told for each kind of Mission site and for each Weapon as well, because a number that is right on average may still be wrong for one of these. | `npm run odds:compare` |
 
@@ -233,10 +233,11 @@ A Balance pass brings the game closer to its Balance targets. It goes round, and
 
 The work begins at the lowest Balance tier that misses a Balance target. After each change that tier is measured again, and so is every tier above it.
 
-Three rules keep the results worth something:
+Four rules keep the results worth something:
 
-- **No value without Tactical combats:** Quick combats, and Missions that are [settled quickly](../../design/mechanics/missions.md#settling-a-mission-quickly), are fast enough to search with, but both only estimate how a Tactical combat ends. So nothing may go into the game that only these have judged.
-- **What changes a fight is fought:** the Odds of a Mission know nothing of a [Variant](../../design/foundation/variants.md#glossary) that changes what happens in a fight, e.g. the damage of a Weapon. If its Missions were settled quickly, whole Campaigns would tell that it changes nothing. So they must be played with Tactical combats, unless the Odds model has learned with that Variant first.
+- **No value without Tactical combats:** Campaigns with [Modeled odds](result-basis.md#modeled-odds) are fast enough to search with, but they only estimate how a Tactical combat ends. So nothing may go into the game that only these have judged.
+- **No Quick combats:** a Balance pass uses no [Quick combat](result-basis.md#quick-combats) for anything, also not to search.
+- **What changes a fight is fought:** the Odds of a Mission know nothing of a [Variant](../../design/foundation/variants.md#glossary) that changes what happens in a fight, e.g. the damage of a Weapon. With [Modeled odds](../../design/mechanics/odds-of-a-mission.md#glossary), whole Campaigns would tell that it changes nothing. So they must be played with Tactical combats, unless the Odds model has learned with that Variant first.
 - **One side is held still:** the Basic Autopilot AI plays the Campaigns by which the values are judged. If both changed together, no result would tell which of the two it came from. So the Basic Autopilot AI must stay as it is while values are tried, and the values while the Basic Autopilot AI is improved. When it is the Basic Autopilot AI that plays badly, the agent tells the Game designer, and that work is done first.
 
 ## The first values
@@ -258,8 +259,8 @@ Of each Balance tier the two samples hold so much:
 | Before them: the Limit cases | 10 Campaigns for each share of the Missions Won from 60% to 90% | 40 Campaigns for each Limit case |
 | 1. Weapons and Armor | 1 Combat of each team | 4 Combats of each team |
 | 2. Single Missions | 100 Combats | 300 Combats |
-| 3. The first 100 Turns | 40 Campaigns whose Missions are settled quickly | 12 Campaigns with Tactical combats |
-| 4. Whole Campaigns | 40 Campaigns whose Missions are settled quickly | 200 of the same kind |
+| 3. The first 100 Turns | 40 Campaigns with Modeled odds | 12 Campaigns with Tactical combats |
+| 4. Whole Campaigns | 40 Campaigns with Modeled odds | 200 of the same kind |
 
 A small sample may mislead, because chance moves it far. So the second gate must drop only what is clearly worse, and it must use the same teams and the same seeds as for the game as it is, which takes out part of the chance. The gate is checked as well: now and then a Variant that it has dropped is measured in full anyway. Where one of these turns out to be good, the gate is too strict.
 

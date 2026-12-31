@@ -31,7 +31,7 @@ Where an Item that costs more wins less often, do not hide that in the Combat ra
 
 ## Quick combat
 
-The Quick win rate only gives a first idea of values that are tried out, e.g. of a Weapon with more damage, since the odds know nothing of such a change before the Odds model has learned anew. The Game designer has decided to leave the numbers of the Quick combat as they are, so do not measure them again. Where the Quick win rate and the odds differ in the game as it is, trust the odds. How far the two kinds of Combat lie apart shows with `npm run quick:compare -- m-p2w8`, by the Combats of a Match-up run.
+The Game designer has decided that [nothing rests on a Quick combat](../../docs/specs/implementation/mandatory/result-basis.md#quick-combats). So neither judge a value by the Quick win rate nor measure the numbers of the Quick combat again. The odds know nothing of a changed Weapon before the Odds model has learned anew, so such a value is tried out in Tactical combats.
 
 ## Report
 

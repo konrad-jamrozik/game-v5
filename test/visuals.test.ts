@@ -149,8 +149,8 @@ function numbersTable(value: number): string {
 const legend = '<!-- visual: legend -->\n\n| What is drawn | What it shows |\n| --- | --- |\n| Line | Price |'
 
 /** The Result basis of a chart, with its mark, in which `missions` says what decided the Missions. */
-function basisWith(resolution: string): string {
-  return `<!-- visual: basis -->\n\n| Part | Campaigns | Autopilot AI | Combat resolution | Tactical AI | Combat rating | Values |\n| --- | --- | --- | --- | --- | --- | --- |\n| Line | Autopilot runs, 200 | Basic | ${resolution} | – | – | Baseline |\n\n`
+function basisWith(mode: string): string {
+  return `<!-- visual: basis -->\n\n| Part | Campaigns | Autopilot AI | Combat mode | Combat rating | Values |\n| --- | --- | --- | --- | --- | --- |\n| Line | Autopilot runs, 200 | Basic | ${mode} | – | Baseline |\n\n`
 }
 
 /** The files of drawings, as a run on the repository finds them. */
@@ -359,16 +359,19 @@ describe('the drawings of the documents', () => {
     const at = `${study}:1:`
     expect(findingsWith(basisWith('[Mission dice](../mandatory/result-basis.md#mission-dice), no losses'))).toEqual([])
     expect(findingsWith(basisWith('Mission dice, no losses'))).toEqual([
-      `${at} the Combat resolution of "Line" must be a link to "result-basis.md#mission-dice".`,
+      `${at} the Combat mode of "Line" must be a link to "result-basis.md#mission-dice".`,
     ])
     expect(findingsWith('')).toEqual([
       `${at} the chart "parcels/weight" needs a Result basis, i.e. a table marked "basis" directly below it.`,
     ])
+    expect(
+      findingsWith(basisWith('[Tactical – Turn-based](../mandatory/result-basis.md#tactical), 3 Combats')),
+    ).toEqual([])
     expect(findingsWith(basisWith('Dice'))).toEqual([
-      `${at} the Result basis of "Line" has "Dice" under "Combat resolution", which begins with none of: Tactical combats; Settled quickly; Mission dice; Assumed share; Quick combats; –.`,
+      `${at} the Result basis of "Line" has "Dice" under "Combat mode", which begins with none of: Tactical – Simultaneous; Tactical – Turn-based; Modeled odds; Mission dice; Assumed share; –.`,
     ])
-    expect(findingsWith(basisWith('–').replace('Tactical AI', 'AI'))).toEqual([
-      `${at} a Result basis has the columns Campaigns, Autopilot AI, Combat resolution, Tactical AI, Combat rating, Values after its first one.`,
+    expect(findingsWith(basisWith('–').replace('Combat rating', 'Rating'))).toEqual([
+      `${at} a Result basis has the columns Campaigns, Autopilot AI, Combat mode, Combat rating, Values after its first one.`,
     ])
   })
 

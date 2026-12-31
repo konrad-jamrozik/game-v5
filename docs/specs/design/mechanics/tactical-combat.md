@@ -56,9 +56,9 @@ How a Tactical combat goes from its start, as its time passes.
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
 | Placement | The opening part of a Tactical combat, before its time starts, in which the Combatants of each side are put on Tiles of the Starting area of their side. | Deployment, naming Placement |
-| Combat mode | How the two sides of a Tactical combat share its time: Simultaneous or Turn-based. | Game mode, naming a Combat mode |
-| Simultaneous | The Combat mode in which both sides act at the same time. | Real-time |
-| Turn-based | The Combat mode in which only one side acts at a time, in the [Phases](combat.md#combat-rounds-and-results) of one [Combat round](combat.md#combat-rounds-and-results) after another. |  |
+| Combat mode | How it is decided what a fight comes to, and so how much of the fight is played out. A Tactical combat plays all of it, in one of two Combat modes that differ in how the two sides share its time: Simultaneous or Turn-based. In every other Combat mode nobody fights, and e.g. a draw decides. | Game mode, naming a Combat mode |
+| Simultaneous | The Combat mode of a Tactical combat in which both sides act at the same time. Where others than those of a Tactical combat are named beside it, it is called Tactical – Simultaneous. | Real-time |
+| Turn-based | The Combat mode of a Tactical combat in which only one side acts at a time, in the [Phases](combat.md#combat-rounds-and-results) of one [Combat round](combat.md#combat-rounds-and-results) after another. In the same way it is called Tactical – Turn-based. |  |
 | Time left | What a Combatant has not yet spent of the time that the last Phase of their side gave them. | Action points; remaining Time Units |
 | Time Unit | Ten Ticks: the unit in which a time of a Tactical combat is shown where whole Time Units tell enough; its abbreviation is TU. | Action point; AP |
 | Tick | The unit in which the time of a Tactical combat is counted, and its smallest span. | Frame; turn, naming a Tick |
@@ -289,7 +289,7 @@ Whoever plays may then rearrange the Combatants of both sides within their Start
 
 The time of a Tactical combat is counted in Ticks from the start of the fight. Every duration is a whole number of them, and a Time Unit, which is ten, only makes a time easier to read.
 
-Whoever starts a Tactical combat chooses its Combat mode. The ground, the shots, the Blasts, and what wears on a Combatant are the same in both, and only who acts when differs. A Simultaneous one is a rush, in which nobody stops to think. A Turn-based one gives whoever plays a side, and the [Tactical AI](tactical-ai.md) as well, the time to think of all its Combatants together, against opponents who stay where they are meanwhile.
+Whoever starts a Tactical combat chooses one of its two Combat modes. The ground, the shots, the Blasts, and what wears on a Combatant are the same in both, and only who acts when differs. A Simultaneous one is a rush, in which nobody stops to think. A Turn-based one gives whoever plays a side, and the [Tactical AI](tactical-ai.md) as well, the time to think of all its Combatants together, against opponents who stay where they are meanwhile.
 
 Every [Mission](missions.md#mission-resolution) is fought in the Simultaneous Combat mode. The Turn-based one can be tried on the simulators, until the Game designer has decided whether the game keeps it.
 

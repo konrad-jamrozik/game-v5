@@ -8,14 +8,13 @@ const STUDIES = 'docs/specs/implementation/autopilot-studies/'
 const NONE = '–'
 
 /** The column whose every name is a link to the section that defines it. */
-const RESOLUTION = 'Combat resolution'
+const MODE = 'Combat mode'
 
 /** The columns after the first one, which names the part of the chart, and how an answer in each of them begins. */
 const ANSWERS: readonly (readonly [column: string, starts: readonly string[]])[] = [
   ['Campaigns', ['Autopilot runs', 'Campaign estimator', 'Player', NONE]],
   ['Autopilot AI', ['Basic', NONE]],
-  [RESOLUTION, ['Tactical combats', 'Settled quickly', 'Mission dice', 'Assumed share', 'Quick combats', NONE]],
-  ['Tactical AI', ['Simultaneous', 'Turn-based', NONE]],
+  [MODE, ['Tactical – Simultaneous', 'Tactical – Turn-based', 'Modeled odds', 'Mission dice', 'Assumed share', NONE]],
   ['Combat rating', ['Baseline', 'Variant', NONE]],
   ['Values', ['Baseline', 'Variant']],
 ]
@@ -47,19 +46,21 @@ export function resultBasisProblems(table: Table): readonly string[] {
   ]
 }
 
-/** The rows whose Combat resolution does not lead to the section that defines it, e.g. "#settled-quickly". */
+/** The rows whose Combat mode does not lead to the section that defines it, e.g. "#modeled-odds". */
 function unlinked(table: Table): readonly string[] {
-  const at = ANSWERS.findIndex(([column]) => column === RESOLUTION) + 1
+  const at = ANSWERS.findIndex(([column]) => column === MODE) + 1
   const names = ANSWERS[at - 1]?.[1].filter((name) => name !== NONE) ?? []
   return tableText(table).flatMap(([part = '', ...cells], index) => {
     const [name = ''] = (cells[at - 1] ?? '').split(',')
     const cell = table.children[index]?.children[at]
     if (index === 0 || !names.includes(name) || cell === undefined) return []
-    const anchor = `result-basis.md#${name.toLowerCase().replaceAll(' ', '-')}`
+    // Both Tactical ones share a section.
+    const [group = ''] = name.split(' – ')
+    const anchor = `result-basis.md#${group.toLowerCase().replaceAll(' ', '-')}`
     let found = false
     visit(cell, (node) => {
       if (isLink(node) && node.url.endsWith(anchor)) found = true
     })
-    return found ? [] : [`the Combat resolution of "${part}" must be a link to "${anchor}".`]
+    return found ? [] : [`the Combat mode of "${part}" must be a link to "${anchor}".`]
   })
 }
