@@ -54,6 +54,7 @@ Whatever the rules of a Campaign decide is asked of those rules, e.g. what an Ag
 
 - **A range:** its middle counts, e.g. for the progress that a [Lead](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) needs.
 - **A chance:** it counts as a part. E.g., where a Turn of Training succeeds in 60 of 100 cases, each Agent in Training gains 0.6 of what a success brings.
+- **The [Spoils of war](../mechanics/equipment.md#glossary):** a Won Mission brings [what its Enemies carried](../mechanics/equipment.md#spoils-of-war). Each of their Weapons counts with half of the most rounds that it can bring. Of their [Explosives](../mechanics/tactical-combat.md#blasts) counts the part that Enemies leave unused on average, which is a value of the [Aftermath model](../mechanics/odds-of-a-mission.md#glossary).
 - **When the Factions act:** each kind of [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) appears in each Turn as the part of one that is due on average, e.g. 0.3 of a Response Mission site.
 
 ## What the Player does, and how they fare
@@ -73,24 +74,26 @@ These averages were counted on 2026-12-29 in `mrpm`, i.e. 12 Campaigns of 100 Tu
 | Agents who investigate | 2 | Counted: about 2 | They find the [Initiative Mission sites](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). |
 | Money for new Agents, of all that is left after the upkeep | 20% | Counted: about 20% | It sets how fast the Agency grows. |
 | Money for equipment, of all that is left after the upkeep | 5% | Counted: about 6% | It makes a team stronger. The rest of the money buys [Upgrades](../mechanics/domain-model.md#agency-and-agents), as many of one as of another. A clever Player does better, because they buy what they lack the most. |
+| What becomes of the [Spoils of war](../mechanics/equipment.md#glossary) | The team takes the Explosives and every Weapon that is better than its own, until it has the best equipment that can be bought by then. The rest is sold. | An assumption of the agent, because the kept Campaigns do not say what became of them. It sells more than the Basic Autopilot AI, which keeps a few of each [Item](../mechanics/equipment.md#glossary) and whose Agents shoot the rounds: about 780 money in 100 Turns, and counted were about 280. | It makes a team stronger and brings money. Both matter little at first, because the Enemies who can be defeated by then carry cheap Weapons. |
 
-With these averages the estimate comes close to the Campaigns in which they were counted: after Turn 100, Panic is at 42% in both, and 19 Missions are Won in both. Nothing was adjusted by what came after Turn 100.
+With these averages the estimate comes close to the Campaigns in which they were counted: after Turn 100, Panic is at 42% in both, and 19.5 Missions are Won instead of 19.3. Nothing was adjusted by what came after Turn 100.
 
 ## How a Turn is worked out
 
 The estimate begins with what a new Campaign has, and then goes through the same six steps in each Turn:
 
 1. **Spend the money:** the upkeep of a Turn is kept back. The rest is divided among new Agents, equipment, and Upgrades.
-2. **See who can go:** the team is a part of all Agents, and at most as many as the [Transport cap](../mechanics/domain-model.md#agency-and-agents) and the Mission site allow. What they carry follows from the money that was spent on equipment, and their Combat rating from that and from their Average level.
+2. **See who can go:** the team is a part of all Agents, and at most as many as the [Transport cap](../mechanics/domain-model.md#agency-and-agents) and the Mission site allow. What they carry follows from what their equipment has cost, and their Combat rating from that and from their Average level.
 3. **Find the Mission sites:** those of the Factions appear in parts, and an Initiative Mission site is found once the investigators have made enough progress.
 4. **Go on the Missions:** where the Combat rating is high enough, the team goes, and the average share counts as Won. Every other Response Mission site Expires.
-5. **Count what it brings:** money, Funding, and Panic change by the Won, the Lost, and the Expired part of each. Contracting and Funding bring their money too.
+5. **Count what it brings:** money, Funding, and Panic change by the Won, the Lost, and the Expired part of each. Contracting and Funding bring their money too. Of the Spoils of war, the team takes what makes it stronger, and the rest is sold.
 6. **Count the Agents:** those who are Killed are taken off. What the others learn by Missions and Training is spread evenly over all Agents.
 
 What is left at the end is what the next Turn begins with. E.g., the Agency has 40 Agents, and 0.3 of a Response Mission site appears, for which they are strong enough:
 
 - **Who goes:** a team is 25% of 40, i.e. 10 Agents. To 0.3 of a Mission site go 0.3 × 10 = 3 Agents.
 - **Won and Lost:** 0.3 × 90% = 0.27 of a Mission is Won, and 0.03 is Lost.
+- **Spoils of war:** to buy the Weapons and the rounds of these Enemies would cost 80 money. The Won part brings 0.27 × 80 = 21.6 of that. None of the Weapons is better than those of the team, so all are sold for half of what they cost, i.e. for 10.8 money.
 - **Killed:** 2.7 Agents went on the Won part, of whom 6% are Killed, and 0.3 on the Lost part, of whom 40% are Killed. That is 0.16 + 0.12 = 0.28 Agents in this Turn, or about one in every four Turns like it.
 
 # How far it can be trusted
@@ -100,6 +103,7 @@ The Campaign estimator is right about directions, and only rough about numbers:
 - **A comparison is better than a number:** two estimates that assume the same differ only by the values. So how much sooner something happens after a change is more certain than the Turn in which it happens.
 - **The first 100 Turns are better than later ones:** there it comes close to what the Basic Autopilot AI has in its Campaigns. Every mistake grows from Turn to Turn, because what is won today pays for tomorrow.
 - **It knows nothing of the Combats:** how many Missions are Won is set beforehand, so a better Weapon wins no more of them. It shows only in the Combat rating, and so in where the Player dares to go.
+- **It knows equipment only by what it costs:** a Weapon out of the Spoils of war makes the team as much stronger as any other equipment for the same money, even when nobody can buy such a Weapon yet.
 
 When real Campaigns lie far from the estimate, what the Player does is counted anew first, e.g. how many Agents a Lost Mission costs. The Campaign estimator itself stays as simple as it is. Whatever it cannot tell, a Campaign that is played tells better.
 
@@ -108,7 +112,3 @@ When real Campaigns lie far from the estimate, what the Player does is counted a
 The Game designer sees the estimate where they review and change the values of the game. What is assumed, and the values that matter the most, stand there beside lines that move as soon as something is changed. While a [Variant](../foundation/variants.md#glossary) is tried, the lines of the game as it is stay beside them, because the difference is what counts.
 
 A command prints the same as a table, so that whoever balances the game from a terminal can ask the same questions.
-
-# TODOs
-
-- TODO (decide): Whether the Campaign estimator also counts the [Spoils of war](../mechanics/equipment.md#glossary), as the agent recommends. They would then make the teams stronger and bring money, as they do in a Campaign.
