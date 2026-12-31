@@ -183,6 +183,14 @@ export function styleSheet(names: Iterable<string>): string {
     .join('\n')
 }
 
+/** Every class that gives a text its colour, with that colour, in an order in which a colour of its own wins. */
+export function textColors(): readonly (readonly [name: string, color: string])[] {
+  return [
+    ...Object.entries(TEXT_LOOKS).map(([name, { color }]) => [name, COLORS[color]] as const),
+    ...Object.entries(COLORS).map(([name, color]) => [`ink-${name}`, color] as const),
+  ]
+}
+
 /** Every class name that a drawing can use, for a page that holds many drawings. */
 export function allStyleNames(): readonly string[] {
   return [

@@ -380,6 +380,7 @@ Missed</title><rect class="v-box" x="462.8" y="705.8" width="8.5" height="8.5"/>
 <path class="v-secondDot" d="M131.1 15a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
 <path class="v-firstDot" d="M306.1 15a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
 <path class="v-secondThin" d="M459.1 15h30"/>
+<path class="v-goMark" d="M711.9 15a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
 <g class="v-tip"><title>Fewest Missions Won with which a Victory is possible
 60% without any losses</title><circle class="v-goMark" cx="690" cy="72" r="7"/><circle class="v-hit" cx="690" cy="72" r="13"/></g>
 <g class="v-tip"><title>Fewest Missions Won with which a Victory is possible
@@ -414,6 +415,7 @@ Missed</title><circle class="v-secondDot" cx="462" cy="594" r="7"/><circle class
 <text class="v-smallNote" x="153.1" y="20" textLength="123" lengthAdjust="spacingAndGlyphs">Measured, missed</text>
 <text class="v-smallNote" x="328.1" y="20" textLength="101" lengthAdjust="spacingAndGlyphs">Measured, met</text>
 <text class="v-smallNote" x="497.1" y="20" textLength="184.8" lengthAdjust="spacingAndGlyphs">How far chance may shift it</text>
+<text class="v-smallNote" x="733.9" y="20" textLength="128.3" lengthAdjust="spacingAndGlyphs">Without any losses</text>
 <text class="v-smallBody v-end" x="432" y="77" textLength="361.5" lengthAdjust="spacingAndGlyphs">Fewest Missions Won with which a Victory is possible</text>
 <text class="v-smallStrong" x="872" y="77" textLength="36.6" lengthAdjust="spacingAndGlyphs">100%</text>
 <text class="v-tick v-middle" x="462" y="97" textLength="16.8" lengthAdjust="spacingAndGlyphs">0%</text>

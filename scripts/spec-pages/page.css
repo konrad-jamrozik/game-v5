@@ -173,12 +173,14 @@ a.term {
 a.term:hover {
   color: var(--accentText);
 }
-/* The letters of a drawing have gaps between them, through which the pointer would reach what is below. */
+/* Chrome paints a visited link in a drawing black when it only inherits "fill". The letters of a drawing have gaps
+   between them, through which the pointer would reach what is below. */
 svg a.term {
+  fill: currentColor;
   pointer-events: bounding-box;
 }
-svg a.term:is(:hover, :focus-visible) {
-  fill: var(--accentText);
+svg a.term:focus-visible {
+  color: var(--accentText);
 }
 /* A soft edge shows on the side on which something is hidden, and goes when the reader has scrolled there. */
 .scroll {

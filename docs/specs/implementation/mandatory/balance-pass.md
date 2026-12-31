@@ -177,6 +177,8 @@ The rules belong to the Game designer alone. Whoever chooses what is fought can 
 
 The game is balanced when every Balance target holds and the Game designer likes to play it. Only the Game designer sets a Balance target or changes it. The Balance targets are sorted into Balance tiers, because each tier builds on the ones before it: a Weapon changes every Combat, and the Combats change every Campaign. What the [Limit cases](#limit-cases) allow comes before all of them, since no tier can reach what is not possible at all.
 
+> **How they stand:** each Balance report shows it in [the chart of the targets](balance-report.md#charts), e.g. [that of 2026-12-29](../autopilot-studies/balance-pass-2026-12-29.md#balance-targets)
+
 | Balance tier | What is measured | Balance target | Why |
 | --- | --- | --- | --- |
 | Before them: the Limit cases | The least share of the Missions Won with which a Campaign can still end in Victory, with a [Modeled aftermath](../../design/mechanics/odds-of-a-mission.md#glossary). It can where at least 1 of 10 Campaigns does. | At most 70% | Every Player loses some Missions, and must still be able to win |

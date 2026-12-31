@@ -21,6 +21,7 @@ export default function targets(input: VisualInput): Drawing {
     { mark: 'dot', style: 'secondDot', text: 'Measured, missed' },
     { mark: 'dot', style: 'firstDot', text: 'Measured, met' },
     { mark: 'line', style: 'secondThin', text: 'How far chance may shift it' },
+    { mark: 'dot', style: 'goMark', text: 'Without any losses' },
   ])
   for (const [index, row] of rows.entries()) {
     const [name = '', scale = '', wanted = '', measured = '', chance = '', result = '', other = ''] = row

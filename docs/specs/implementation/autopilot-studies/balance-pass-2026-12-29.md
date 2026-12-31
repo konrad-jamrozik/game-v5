@@ -86,7 +86,7 @@ Nothing was changed, so there is one measurement and no comparison.
 | --- | --- | --- |
 | Wide grey bar, Wanted | Where the value should lie | Decided by the Game designer, or proposed to them, as [Balance targets](../mandatory/balance-pass.md#balance-targets) says |
 | Orange or blue dot, Measured | What came out: orange where the [Balance target](../mandatory/balance-pass.md#glossary) is missed, blue where it is met. For [Panic](../../design/mechanics/domain-model.md#campaign-standing) and for the Armor worn, it is the middle one of 12 Campaigns. | Counted in what the [Result basis](../mandatory/result-basis.md#glossary) names |
-| White ring | The fewest Missions Won when nothing ever happens to the Agents | Counted in the same Limit cases, played without losses |
+| White ring, Without any losses | The fewest Missions Won when nothing ever happens to the Agents | Counted in the same Limit cases, played without losses |
 | Thin line above a scale, How far chance may shift it | The true value lies within it in 95 of 100 cases | [Computed](../mandatory/balance-pass.md#how-many-runs--how-far-chance-moves-a-share) from how many Combats or Campaigns were played. It is missing where the command works out none. |
 | Squares | One for each pair in which one costs more than the other. A filled one breaks the rule, and a dim one was not measured. The last row has a single square for the one Victory that is wanted, and it is empty because there was none. | Read from the values themselves, without any Combat |
 | Axis of each row | From the lowest to the highest number under it. The scales differ from row to row, so only the place of a dot beside its own grey bar can be compared. | – |

@@ -1,6 +1,6 @@
 import { posix } from 'node:path'
 
-import { allStyleNames, COLORS, FONT_FAMILIES, styleSheet } from '../../visuals/kit/look.ts'
+import { allStyleNames, COLORS, FONT_FAMILIES, styleSheet, textColors } from '../../visuals/kit/look.ts'
 import { escapeXml } from '../../visuals/kit/canvas.ts'
 import { FORMULAS_PATH } from '../compendium/compendium.ts'
 import {
@@ -240,6 +240,8 @@ export function siteStyleSheet(rules: string): string {
     `:root{${variables.join(';')}}`,
     rules.trim(),
     styleSheet(allStyleNames()),
+    // The links inside a text take its colour from here, see "svg a.term".
+    ...textColors().map(([name, color]) => `.v-${name}{color:${color}}`),
     '',
   ].join('\n')
 }

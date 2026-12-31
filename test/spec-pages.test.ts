@@ -297,6 +297,8 @@ describe('the pages of this repository', () => {
   test('bring their fonts along, and name each of them', () => {
     const sheet = siteStyleSheet('body{margin:0}')
     expect(sheet).toContain('body{margin:0}')
+    // A colour of its own comes after the colour of a text style, so that it wins.
+    expect(sheet).toMatch(/\.v-name\{color:#\w+\}[\s\S]*\.v-ink-soft\{color:#\w+\}/)
     for (const font of FONT_FILES) {
       expect(sheet).toContain(`url(fonts/${font.file})`)
       expect(existsSync(resolve('node_modules/@fontsource', font.package, 'files', font.file))).toBe(true)
