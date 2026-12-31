@@ -16,9 +16,9 @@ Start only with an approved [Balancing request](../../docs/specs/implementation/
 6. **Judge with enough Campaigns.** Among so many numbers chance alone marks a few. So play the pair again on another seed, e.g. `--seed two`, before you call a difference real, and look at the range of the middle half as well as at the middle.
 7. **Repeat** with the next change. A change that is kept becomes what the next one is compared with.
 
-## Settle quickly to search, fight to confirm
+## Modeled odds to search, fights to confirm
 
-Where every Mission is [settled quickly](../../docs/specs/design/mechanics/missions.md#settling-a-mission-quickly), a whole Campaign takes seconds, so each idea is tried on 200 Campaigns. The commands do this unless they are told otherwise. But what comes of it is only an estimate. So what helped is then played with `--combats tactical`, 12 Campaigns each, and nothing goes into the game that has been judged without Tactical combats.
+With [Modeled odds](../../docs/specs/implementation/mandatory/result-basis.md#modeled-odds) a whole Campaign takes seconds, so each idea is tried on 200 Campaigns. The commands do this unless they are told otherwise. But what comes of it is only an estimate. So what helped is then played with `--combats tactical`, 12 Campaigns each, and nothing goes into the game that has been judged without Tactical combats.
 
 A Variant that changes what happens in a fight, e.g. the damage of a Weapon, cannot be tried this way, because the odds know nothing of it. The command refuses it, and it needs `--combats tactical` from the beginning.
 

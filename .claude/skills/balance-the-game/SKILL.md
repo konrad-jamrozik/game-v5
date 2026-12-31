@@ -29,7 +29,7 @@ Send the Balancing request in chat, and end the turn with it. It has [five parts
 - **The question:** what the Game designer will know afterwards.
 - **The levels:** each Balance category that has to be at level 1 or 2, by its name in Balancing, and that all others stay at level 0. Ask for level 1 where you may have something to say and for level 2 where you want to try something. Level 3 is only ever offered by the Game designer.
 - **The Variants:** what is varied, between which bounds, and how many Variants there are at most.
-- **The runs:** which tiers are played, and how many runs of each kind that takes at most: Tactical combats, Campaigns with Tactical combats, Campaigns whose Missions are settled quickly, and Campaigns with Assumed odds. The command counts these four. [Three gates for a Variant](../../../docs/specs/implementation/mandatory/balance-pass.md#three-gates-for-a-variant) says how many each tier takes, and each Variant takes them again.
+- **The runs:** which tiers are played, and how many runs of each kind that takes at most: Tactical combats, Campaigns with Tactical combats, Campaigns with Modeled odds, and Campaigns with Assumed odds. The command counts these four. [Three gates for a Variant](../../../docs/specs/implementation/mandatory/balance-pass.md#three-gates-for-a-variant) says how many each tier takes, and each Variant takes them again.
 - **The time:** how long all of it takes, by what the last run of the same kind took. A run overnight is asked for by itself.
 
 When they approve only a part, or change something, that is what holds.

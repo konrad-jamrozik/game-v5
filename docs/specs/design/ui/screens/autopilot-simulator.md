@@ -40,7 +40,7 @@ The Game designer compares many Autopilot runs with each other and looks into on
 
 The Game designer says how many Campaigns a Launch plays, e.g. 10 to look into each of them, or 500 to learn how often the game is won. Of a large Launch only some go on at once, and the others begin as soon as one of these has ended.
 
-They also choose how the Missions are decided. With [Tactical combats](../../mechanics/tactical-combat.md#combat-map) a Campaign goes as the game plays it, and takes long. Where all of them are [settled quickly](../../mechanics/missions.md#settling-a-mission-quickly), it takes seconds, and what comes of it is an estimate. That choice is not there for a [Variant](../../foundation/variants.md#glossary) that changes what happens in a fight, because such a one [has to be fought](../../foundation/variants.md#beside-the-game).
+They also choose how the Missions are decided. With [Tactical combats](../../mechanics/tactical-combat.md#combat-map) a Campaign goes as the game plays it, and takes long. With [Modeled odds](../../mechanics/odds-of-a-mission.md#glossary) it takes seconds, and what comes of it is an estimate. That choice is not there for a [Variant](../../foundation/variants.md#glossary) that changes what happens in a fight, because such a one [has to be fought](../../foundation/variants.md#beside-the-game).
 
 The [Campaign seed](../../foundation/determinism-and-randomness.md#glossary) of each Autopilot run is made from the one seed of the Launch. So the same Launch can be made again, e.g. with Tactical combats, or with [the Variant that is tried](main-menu.md#the-variant-that-is-tried) in place of the game as it is.
 
@@ -101,19 +101,17 @@ An Autopilot run that was stopped is played again up to that Turn and then goes 
 
 # Watching a Combat
 
-The Combats of an Autopilot run are listed in the order in which they were fought. Each can be watched exactly as it went, as on the [Mission screen](mission-screen.md#glossary). The Game designer can also watch how the same teams fare on another seed, or in a [Quick combat](../../mechanics/quick-combat.md#glossary), which the [Quick combat replay](quick-combat-replay.md#glossary) shows. Where the Missions were settled quickly, or where [dice decided them](../../foundation/variants.md#cheats), nobody fought. Then there is nothing to watch of the Campaign itself, but the two teams can still be set against each other.
+The Combats of an Autopilot run are listed in the order in which they were fought. Each can be watched exactly as it went, as on the [Mission screen](mission-screen.md#glossary). The Game designer can also watch how the same teams fare on another seed. Where Modeled odds or [Assumed odds](../../foundation/variants.md#cheats) decided the Missions, nobody fought. Then there is nothing to watch of the Campaign itself, but the two teams can still be set against each other.
 
 Another Game build may fight the same Combat otherwise, because a rule has changed. The Combat is still shown as it went, and the Autopilot simulator says whether the present Game build would fight it otherwise, and from when on. The Game designer can watch that fight as well. The fights of a [What-if](#what-if) always follow the rules of the present Game build.
 
 # What-if
 
-One more fight on another seed shows what else could have happened, but not how likely it was. So a What-if fights the same Combat up to 50 times at once, each time on another seed. The Game designer chooses how many of these fights are Tactical combats and how many are Quick combats. So a What-if also shows how well a Quick combat stands for a Tactical combat of these two teams.
+One more fight on another seed shows what else could have happened, but not how likely it was. So a What-if fights the same Combat up to 50 times at once, each time on another seed and always as a [Tactical combat](../../mechanics/tactical-combat.md#combat-map).
 
 ## Comparison
 
 The question behind a What-if is whether the teams decided the fight or chance did. So the Autopilot simulator first says in words how far its fights differ: whether they ended in different ways, or always alike and only with a few Agents more or less hurt. Then it shows how the results are distributed, e.g. how many Agents died, with a mark for each fight and one for the Combat of the Autopilot run.
-
-The two kinds of Combat stand on the same scale, so that the Game designer compares the fights of one kind with each other, and the one kind with the other. Any two groups of fights differ a little by chance, so the Autopilot simulator also says whether the two kinds differ by more than that.
 
 ## Persist to disk
 

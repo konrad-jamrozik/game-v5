@@ -23,7 +23,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 
 # What waits for the Game designer
 
-18 Set-aside tasks and 8 TODOs go on only after the Game designer has decided or tried something.
+18 Set-aside tasks and 6 TODOs go on only after the Game designer has decided or tried something.
 
 ## Tasks
 
@@ -55,8 +55,6 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 - [Developer Access](../../design/foundation/developer-access.md#todos): Define the terms of the [Inspection contract](../../design/foundation/developer-access.md#inspection-contract) without duplicating shared definitions, and add them to the Glossary.
 - [Developer Access](../../design/foundation/developer-access.md#todos): State which further [Player cheat actions](../../design/foundation/developer-access.md#player-cheat-actions) are needed beyond adding money and adding Agents.
 - [Leads and Progression](../../design/mechanics/leads-and-progression.md#todos): Decide whether the [Turn report](../../design/foundation/campaign-state.md#glossary) holds the Faction that a Lead's completion made Eliminated, and the Campaign that a Lead's completion won, as it holds both for a Won Mission; today the player learns of them only from the Faction and from the [Campaign ending](../../design/mechanics/domain-model.md#campaign-standing).
-- [Result Basis](../../implementation/mandatory/result-basis.md#todos): Whether four tools stop using Quick combats, as the agent recommends. They still do, although [no result may rest on them](../../implementation/mandatory/result-basis.md#quick-combats): an Odds sample and a Match-up run choose with them how many Agents each team has, the [Test team](../../design/ui/screens/values-screen.md#glossary) of the Values screen fights them as soon as a value changes, and a [What-if](../../design/ui/screens/autopilot-simulator.md#glossary) can fight them beside [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map). The odds would choose the size of the teams, and a What-if would fight only Tactical combats. The Test team would show what a changed Weapon does only after minutes, because the odds know nothing of the change.
-- [Result Basis](../../implementation/mandatory/result-basis.md#todos): Whether the [Autopilot simulator](../../design/ui/screens/autopilot-simulator.md#glossary) and the reports of the game say "Modeled odds" where they say "Settled quickly" today, as the agent recommends. The button of the Player would stay "[Settle quickly](../../design/mechanics/missions.md#glossary)", because it says what it does. The same screens and reports still say "Dice" for [Assumed odds](../../implementation/mandatory/result-basis.md#assumed-odds), e.g. "Dice in place of Combats" where a Variant is made, and would say "Assumed odds" too.
 - [Result Basis](../../implementation/mandatory/result-basis.md#todos): Whether the Usual losses are called "Usual aftermath", and "no losses" becomes "no aftermath", as the agent recommends. Both hold for the whole [Aftermath](../../design/mechanics/odds-of-a-mission.md#glossary), e.g. also for exhaustion, and "losses" says only a part of it.
 
 # What waits for something else
@@ -71,7 +69,7 @@ These Set-aside tasks need nothing from the Game designer at the moment.
 
 # What the specifications leave for later
 
-69 TODOs are planned for later and ask for no decision. Each stands in the specification that it belongs to.
+68 TODOs are planned for later and ask for no decision. Each stands in the specification that it belongs to.
 
 ## Conventions
 
@@ -187,8 +185,6 @@ These Set-aside tasks need nothing from the Game designer at the moment.
   - Suggestions as Variants, in [Suggestions](../../implementation/mandatory/balance-report.md#suggestions).
   - A Balance report that opens on the Values screen, in [Charts](../../implementation/mandatory/balance-report.md#charts) and in [Forms of the report](../../implementation/mandatory/balance-report.md#forms-of-the-report).
   - The part for each Variant, in [Variants that were tried](../../implementation/mandatory/balance-report.md#variants-that-were-tried).
-- [Result Basis](../../implementation/mandatory/result-basis.md#todos)
-  - The charts on the [Autopilot simulator](../../design/ui/screens/autopilot-simulator.md#glossary), on the Values screen, and in the report of a [Balance pass](../../implementation/mandatory/balance-pass.md#glossary) do not show their Result basis yet.
 
 <!-- generated:todo-list:end -->
 

@@ -79,7 +79,7 @@ A hundred Tactical combats of one team tell much about this team and nothing abo
 - **From several moments of a Campaign:** for each of them it is estimated how good the Agents are by then and what the player can buy. Some teams are better than any player can have today, because the values of the game may change.
 - **Put together in several ways:** e.g. Agents who are all alike, two very good ones among many weak ones, or a crowd with cheap Weapons. Some are drawn at random, so that the model also meets what nobody has thought of.
 - **At every kind of Mission site:** all of them take turns. Most of the teams there come from the moment at which a player first meets such a Mission site, because much later ones would win nearly every time.
-- **Large enough that the fight is in doubt:** a team that always wins teaches nothing. So each gets as many Agents as it needs for odds that were drawn before, from hardly any to nearly certain.
+- **Large enough that the fight is in doubt:** a team that always wins teaches nothing. So each gets as many Agents as it needs for odds that were drawn before, from hardly any to nearly certain. How many these are is told by the Odds model as it is until then. That it may be wrong does no harm, because only the fights themselves are learned from.
 
 ## Fights to learn from and fights to test by
 

@@ -1,4 +1,4 @@
-# Measured from Tactical combats by `npm run quick:fit` of the Implementation, which writes this whole file.
+# Measured from Tactical combats on 2026-12-28, and never measured anew: nothing rests on a Quick combat.
 id: motel_ground
 type: QuickCombatGround
 combat_map: motel

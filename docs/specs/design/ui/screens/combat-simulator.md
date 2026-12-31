@@ -41,7 +41,7 @@ The Escape key never closes the screen, since it empties the Selection and may b
 
 A team should be tried in both kinds of [Combat](../../mechanics/combat.md#combat-rounds-and-results) without being set up twice. So the Combat simulator has both, and the Game designer switches from one to the other at any time before a fight. Both take the same teams, the same [Combat map](../../mechanics/tactical-combat.md#combat-map), and the same seed.
 
-What each kind shows is a different matter. In a [Quick combat](../../mechanics/quick-combat.md#glossary) nobody stands anywhere, so its part has no Map view and tells of many fights at once instead, as [Quick Combat Simulator](quick-combat-simulator.md) says. All that follows here is about [Tactical combat](../../mechanics/tactical-combat.md#combat-map).
+What each kind shows is a different matter. In a [Quick combat](../../mechanics/quick-combat.md#glossary) nobody stands anywhere, so [its part](quick-combat-simulator.md) has no Map view. All that follows here is about [Tactical combat](../../mechanics/tactical-combat.md#combat-map).
 
 # Layout
 
@@ -112,7 +112,7 @@ Who fights is set before where they stand. Each Combatant of either side is of o
 
 The Attribute level of a kind of Combatant is tried for all of that kind at once, so that the Game designer tunes a Combatant archetype and not one Combatant. What is changed there belongs to [the Variant that is tried](main-menu.md#the-variant-that-is-tried).
 
-How the two sides measure up should be seen while they are set up, and before anybody fights. So three things follow every change of the teams at once, as if the two sides met on a Mission: the [Combat ratings](../../mechanics/combat.md#condition-and-strength-in-a-fight) of both sides, the [Odds of a Mission](../../mechanics/odds-of-a-mission.md#glossary), and the [Quick win rate](../../mechanics/quick-combat.md#glossary). There are odds only against the Enemies of a [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), on its Combat map, while the Quick win rate is known for any two sides on the ground of a Mission.
+How the two sides measure up should be seen while they are set up, and before anybody fights. So two things follow every change of the teams at once, as if the two sides met on a Mission: the [Combat ratings](../../mechanics/combat.md#condition-and-strength-in-a-fight) of both sides, and the [Odds of a Mission](../../mechanics/odds-of-a-mission.md#glossary). There are odds only against the Enemies of a [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), on its Combat map.
 
 One seed gives one fight: it decides where the Combatants start and how the fight goes. The seed moves on after each Tactical combat, so that the next one starts from other Tiles and goes otherwise. The Game designer may also have a Tactical combat in [Plain view](../../mechanics/tactical-detection.md#glossary), and chooses its [Combat mode](../../mechanics/tactical-combat.md#play), so that the same sides are tried on the same ground both ways.
 

@@ -66,7 +66,7 @@ Mechanics specifications say what each system of the game is for, how it behaves
 
 ## Quick Combat
 
-[Quick Combat](quick-combat.md) answers _how is the same fight worked out by numbers alone, within milliseconds?_ Its numbers are measured from Tactical combats.
+[Quick Combat](quick-combat.md) answers _how is the same fight worked out by numbers alone?_ Nothing rests on it: it is kept for its simulator and its replay.
 
 ## Odds of a Mission
 

@@ -188,8 +188,7 @@ A chart with several series needs more hues than the roles above can spare, and 
 | [Combat outcomes](../mechanics/combat.md#combat-rounds-and-results) | Won | `#23A889` |
 | Combat outcomes | Retreated | `#C49318` |
 | Combat outcomes | Wiped | `#D93A3A` |
-| Kinds of [Combat](../mechanics/combat.md#combat-rounds-and-results) | [Tactical combat](../mechanics/tactical-combat.md#combat-map) | `#4AA3DF` |
-| Kinds of Combat | [Quick combat](../mechanics/quick-combat.md#glossary) | `#F07015` |
+| [Tactical combats](../mechanics/tactical-combat.md#combat-map) that are compared | Each | `#4AA3DF` |
 
 ## Typography
 

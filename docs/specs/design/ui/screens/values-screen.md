@@ -5,7 +5,7 @@
 | Spec ID | VALUES |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | What the Values screen is for, why it shows the values of the game beside what follows from them, how it has a team fight at every kind of Mission site, how another formula of the Combat rating is tried on it, what a Match-up is, and how the screen tells how well the winner is foretold. |
+| Owns | What the Values screen is for, why it shows the values of the game beside what follows from them, how it shows what a team is worth at every kind of Mission site, how another formula of the Combat rating is tried on it, what a Match-up is, and how the screen tells how well the winner is foretold. |
 | Conventions | [Specification Conventions](../../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -49,13 +49,13 @@ What follows is worked out by the rules of the game, and never by rules of the s
 
 # The Test team
 
-Whether an [Enemy](../../mechanics/domain-model.md#combatants) is too strong, or a Weapon too weak, shows only in a Combat, and a change that helps at one Mission site may spoil another. So the Test team fights at every kind of Mission site, and the screen shows how often it wins and how many of its Agents die. The Game designer sets who is in it and what they carry.
+Whether an [Enemy](../../mechanics/domain-model.md#combatants) is too strong, or a Weapon too weak, shows only in a Combat, and a change that helps at one Mission site may spoil another. So the Test team is set against the Enemies of every kind of Mission site. The Game designer sets who is in it and what they carry.
 
-- **[Quick combats](../../mechanics/quick-combat.md#glossary), at once:** as soon as a value changes on which a Combat depends, the Test team fights many [Quick combats](../../mechanics/quick-combat.md#glossary) at each Mission site that the change concerns. All of them together take a second or two, so the Game designer goes on changing values and sees each time what comes of it.
-- **[Tactical combats](../../mechanics/tactical-combat.md#combat-map), on request:** the Missions of a Campaign are [Tactical combats](../../mechanics/tactical-combat.md#combat-map), and a Quick combat only estimates how one ends. So the Game designer can have the Test team fight Tactical combats as well. These take minutes. So they are fought in the background, those that are over soonest first, and what is known so far already shows.
-- **The team that is needed:** the screen also looks for the smallest number of such Agents who win as often as the Game designer asks. It tells how many Agents a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) calls for, how their Combat rating compares with that of the Enemies, and what it costs to bring them there.
+- **The [Odds of a Mission](../../mechanics/odds-of-a-mission.md#glossary), at once:** they follow every change to the team. But they [know nothing](../../mechanics/odds-of-a-mission.md#when-it-has-to-learn-anew) of a value that is only tried, e.g. another damage of a Weapon. So where such a value changes the fight, the screen shows no odds.
+- **[Tactical combats](../../mechanics/tactical-combat.md#combat-map), on request:** they tell what every value is worth, and also how many Agents die. They take minutes. So they are fought in the background, those that are over soonest first, and what is known so far already shows.
+- **The team that is needed:** the screen also finds the smallest number of such Agents whose odds are as good as the Game designer asks. It tells how many Agents a [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) calls for, how their Combat rating compares with that of the Enemies, and what it costs to bring them there.
 
-The seeds of these Combats stay the same. So when a result changes, it does so because of the changed value, and not by chance.
+The seeds of the Tactical combats stay the same. So when a result changes, it does so because of the changed value, and not by chance.
 
 # The formula of the Combat rating
 
@@ -65,12 +65,12 @@ Whatever is changed here is the formula of the game for everything that is tried
 
 # How well the winner is foretold
 
-Two numbers foretell who wins at any values that are tried here: the [Combat rating](../../mechanics/combat.md#what-a-higher-combat-rating-is-worth) and the [Quick win rate](../../mechanics/quick-combat.md#quick-win-rate). Only [Tactical combats](../../mechanics/tactical-combat.md#combat-map) can tell how right they are. So a command has the Match-ups fought and keeps them [where the game finds them](../tactical-recordings.md#folder), and the screen lays beside each other how often the teams should have won by each number and how often they did win. It does so for teams with a lower and with a higher Combat rating than the Enemies, for each Weapon, and for each kind of Mission site, because a number that is right on average may still be wrong for one of these. From the same Combats it works out which Combat rating a Weapon would need, and it names each pair of Weapons of which the one that costs more wins less often.
+The [Combat rating](../../mechanics/combat.md#what-a-higher-combat-rating-is-worth) foretells who wins at any values that are tried here. Only [Tactical combats](../../mechanics/tactical-combat.md#combat-map) can tell how right it is. So a command has the Match-ups fought and keeps them [where the game finds them](../tactical-recordings.md#folder), and the screen lays beside each other how often the teams should have won by it and how often they did win. It does so for teams with a lower and with a higher Combat rating than the Enemies, for each Weapon, and for each kind of Mission site, because a Combat rating that is right on average may still be wrong for one of these. From the same Combats it works out which Combat rating a Weapon would need, and it names each pair of Weapons of which the one that costs more wins less often.
 
 The [Odds of a Mission](../../mechanics/odds-of-a-mission.md#glossary) are no part of this. They hold only for the values with which they were learned, and [other fights test them](../../mechanics/odds-of-a-mission.md#fights-to-learn-from-and-fights-to-test-by).
 
 The Combat ratings are those of the formula as it is on the screen. So the Game designer changes a number and sees at once whether the winner is foretold better. No new Combat is needed for that, because the formula only foretells how they end.
 
-After any other change, the Combats that would now go otherwise no longer count, and the screen says how many these are. E.g., once the damage of a Weapon is changed, they are all Combats in which somebody has it. A changed number of the Quick combat concerns only the [Quick win rate](../../mechanics/quick-combat.md#glossary). A later [Game build](../../foundation/core-concepts.md#game-build-and-content) may fight otherwise in a way that no value tells. So a few of the Tactical combats are fought again there first, and when one of them ends otherwise, none of them counts any more.
+After any other change, the Combats that would now go otherwise no longer count, and the screen says how many these are. E.g., once the damage of a Weapon is changed, they are all Combats in which somebody has it. A later [Game build](../../foundation/core-concepts.md#game-build-and-content) may fight otherwise in a way that no value tells. So a few of the Tactical combats are fought again there first, and when one of them ends otherwise, none of them counts any more.
 
 The Combat rating becomes right for the teams by which it is measured, so these must be teams that a Player might really send. Only the Game designer can judge that. So the screen also shows which Match-ups there are, and what the teams in them have.

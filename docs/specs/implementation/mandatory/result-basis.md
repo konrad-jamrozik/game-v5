@@ -159,19 +159,20 @@ The table says the same with the other answers of each Result basis. The formula
 
 ## Outside a Balance pass
 
-Three kinds of result belong to no step:
+Four kinds of result belong to no step:
 
 | What is made | Campaign mode | Autopilot AI | Combat mode | Baseline or Variant | What it is for |
 | --- | --- | --- | --- | --- | --- |
 | What-if | – | – | Tactical – Simultaneous: one Combat of an Autopilot run, fought again on many seeds | Both | Whether a Combat went as it usually would |
 | [Test run](../../design/ui/screens/test-suite-screen.md#glossary) | – | – | Tactical – Simultaneous or Tactical – Turn-based: the [Tactical AI tests](../../design/ui/screens/test-suite-screen.md#glossary) | Both | Whether the Tactical AI has become better |
+| [Test team](../../design/ui/screens/values-screen.md#glossary) of the [Values screen](../../design/ui/screens/values-screen.md#glossary) | – | – | Tactical – Simultaneous, on request, beside the Odds of a Mission | Both | What the equipment and the level of Agents are worth at each kind of Mission site |
 | [Values screen](../../design/ui/screens/values-screen.md#glossary), without a run | – | – | – | Both | What follows from a formula alone, e.g. the Combat rating of a Weapon |
 
 # What every result says
 
 Nobody should have to ask how a result came about, or look it up in another place, so the result says it itself:
 
-- **Every chart** that shows something of the game has its Result basis directly below it, and before its Detailed legend. It is a table with the five answers and a row for each part of the chart that came about in another way, e.g. one for the lines and one for the bands. This holds in a study, on an Artifact, on a screen of the Implementation, and in chat.
+- **Every chart** that shows something of the game has its Result basis directly below it, and before its Detailed legend. It is a table with the five answers and a row for each part of the chart that came about in another way, e.g. one for the lines and one for the bands. Charts that stand together and rest on the same share one below them. This holds in a study, on an Artifact, on a screen of the Implementation, and in chat.
 - **Every table of results** either has its own, or says in the sentence before it which one it has.
 - **The names are those of this document.** Each answer begins with one of them, and whatever has to be known beside it follows, e.g. "Assumed odds, no losses" or "Tactical – Simultaneous, 262 Combats". An answer that does not apply is "–" and is never left out.
 - **The Combat mode is a link** to its section [here](#combat-modes). Whatever else is said of the result, e.g. in a caption or in a Detailed legend, only names it, e.g. "Combat mode: Modeled odds", and does not explain it again.
@@ -184,7 +185,4 @@ Nobody should have to ask how a result came about, or look it up in another plac
 
 # TODOs
 
-- TODO (decide): Whether four tools stop using Quick combats, as the agent recommends. They still do, although [no result may rest on them](#quick-combats): an Odds sample and a Match-up run choose with them how many Agents each team has, the [Test team](../../design/ui/screens/values-screen.md#glossary) of the Values screen fights them as soon as a value changes, and a [What-if](../../design/ui/screens/autopilot-simulator.md#glossary) can fight them beside [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map). The odds would choose the size of the teams, and a What-if would fight only Tactical combats. The Test team would show what a changed Weapon does only after minutes, because the odds know nothing of the change.
-- TODO (decide): Whether the [Autopilot simulator](../../design/ui/screens/autopilot-simulator.md#glossary) and the reports of the game say "Modeled odds" where they say "Settled quickly" today, as the agent recommends. The button of the Player would stay "[Settle quickly](../../design/mechanics/missions.md#glossary)", because it says what it does. The same screens and reports still say "Dice" for [Assumed odds](#assumed-odds), e.g. "Dice in place of Combats" where a Variant is made, and would say "Assumed odds" too.
 - TODO (decide): Whether the Usual losses are called "Usual aftermath", and "no losses" becomes "no aftermath", as the agent recommends. Both hold for the whole [Aftermath](../../design/mechanics/odds-of-a-mission.md#glossary), e.g. also for exhaustion, and "losses" says only a part of it.
-- TODO (later): The charts on the [Autopilot simulator](../../design/ui/screens/autopilot-simulator.md#glossary), on the Values screen, and in the report of a [Balance pass](balance-pass.md#glossary) do not show their Result basis yet.

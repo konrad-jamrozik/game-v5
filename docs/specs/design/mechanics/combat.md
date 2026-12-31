@@ -12,7 +12,7 @@
 
 Two sides meet in a fight: [Agents](agents-spec.md) and [Enemies](domain-model.md#glossary). How strong a side is can be weighed beforehand by its Combat rating, one number from how good its [Combatants](domain-model.md#glossary) are at all that a fight asks of them, how much harm they bear, and what they carry and wear. So the player sees what a team is up against before they send it.
 
-Such a fight is a Combat, and there are two kinds of it. In a [Tactical combat](tactical-combat.md) place and sight decide, and it is the one that the player sees and plays. A [Quick combat](quick-combat.md) works the same fight out by numbers alone, for whoever needs many fights in a short time. Both use the same Weapons, Armor, and Enemies, a hit does the same in both, and both end for the same reasons, so that a Quick combat can stand for a Tactical one where a rough answer is enough.
+Such a fight is a Combat, and there are two kinds of it. In a [Tactical combat](tactical-combat.md) place and sight decide, and it is the one that the player sees and plays. A [Quick combat](quick-combat.md) works the same fight out by numbers alone, and is only fought on a simulator of its own. Both use the same Weapons, Armor, and Enemies, a hit does the same in both, and both end for the same reasons.
 
 Combat builds on [Agents](agents-spec.md): Agents says what wears a Combatant down, and Combat says how much less they count for in a fight then.
 

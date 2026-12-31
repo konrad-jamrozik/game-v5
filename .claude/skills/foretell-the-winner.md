@@ -29,10 +29,6 @@ Where an Item that costs more wins less often, do not hide that in the Combat ra
 3. **Where they are off, find out why** as [Whether they were the right Combats](../../docs/specs/implementation/mandatory/balance-pass.md#whether-they-were-the-right-combats) says. More fights help only where too few were there to learn from, or the wrong ones. Otherwise the Odds model misses something that matters, e.g. what a Weapon is worth inside a house. Add that to the model only where it helps in fights that it has not learned from. [What it leaves out](../../docs/specs/design/mechanics/odds-of-a-mission.md#what-it-leaves-out) names what was tried already.
 4. **Measure tiers 3 and 4 again,** because the Basic Autopilot AI chooses its teams and its Weapons by the odds.
 
-## Quick combat
-
-The Game designer has decided that [nothing rests on a Quick combat](../../docs/specs/implementation/mandatory/result-basis.md#quick-combats). So neither judge a value by the Quick win rate nor measure the numbers of the Quick combat again. The odds know nothing of a changed Weapon before the Odds model has learned anew, so such a value is tried out in Tactical combats.
-
 ## Report
 
 Report as [Balance Report](../../docs/specs/implementation/mandatory/balance-report.md) says. Name the Match-up runs and the Odds samples, which of them found the numbers, and which one judged them. A value that the Game designer accepts goes into the game through the `apply` skill.

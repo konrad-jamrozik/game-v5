@@ -5,16 +5,16 @@
 | Spec ID | QCOMBAT |
 | Family | Mechanics |
 | Audience | Engine designer, Content designer, AI designer, Implementer |
-| Owns | What a Quick combat is for, how it goes without a Combat map, what the Quick win rate is, where the numbers of a Quick combat come from, and what the QuickCombatModel and QuickCombatGround GDRs mean. |
+| Owns | What a Quick combat is for, how it goes without a Combat map, where the numbers of a Quick combat come from, and what the QuickCombatModel and QuickCombatGround GDRs mean. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
 
-A [Tactical combat](tactical-combat.md) follows every Step, every look, and every shot, so a large one takes minutes to work out. Whoever needs many fights cannot wait for that, e.g. the Game designer who tries out another value and wants to see at once what comes of it. A Quick combat works the same fight out in milliseconds.
+A [Tactical combat](tactical-combat.md) follows every Step, every look, and every shot, and shows it on its Combat map. A Quick combat works the same fight out by a few numbers alone, and shows it as a flat picture, from which it is easily seen who attacks whom.
 
 The same Combatants fight in it, with the same Attributes, Weapons, Armor, and Explosives, but nobody stands anywhere. What a Combat map means for a fight is put into a few numbers, e.g. how far apart the two sides are on it and how often each of them has cover.
 
-So a Quick combat is an estimate, and it serves the tools of the Game designer alone. No Mission of a [Campaign](../foundation/core-concepts.md#campaign-and-session) is fought as one. Its numbers were measured from Tactical combats, so that both kinds end alike on average. A single one may still end unlike the Tactical combat that it stands for.
+So a Quick combat is only an estimate, and nothing rests on one. No [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) of a [Campaign](../foundation/core-concepts.md#campaign-and-session) is fought as one, and no tool uses one to compute anything. It is only fought on a simulator of its own, and watched there.
 
 Quick Combat builds on Tactical Combat, [Tactical Strain](tactical-strain.md), and [Tactical AI](tactical-ai.md). They say what a shot, a Blast, a wound, or a fright does to a Combatant, and Quick Combat says how often it comes to that.
 
@@ -23,11 +23,10 @@ Quick Combat builds on Tactical Combat, [Tactical Strain](tactical-strain.md), a
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
 | Quick combat | A [Combat](combat.md#combat-rounds-and-results) in which nobody stands anywhere: it is worked out from the [Combatants](domain-model.md#combatants) of both sides and a few numbers that stand for a [Combat map](tactical-combat.md#combat-map), one [Combat round](combat.md#combat-rounds-and-results) after another. | Abstract Combat; simple Combat; Detached Combat |
-| Quick win rate | How often a team of Agents wins as a Quick combat at a [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions): the share of [200 Quick combats](#quick-win-rate) against the Enemies there that it wins. | Quick odds; simulated odds |
 
 # Why it is kept
 
-Quick Combat is kept as it is and not developed any further. Its simulator and its replay go on working, but no value of the game may be judged by a Quick combat, because the [Odds of a Mission](odds-of-a-mission.md#glossary) foretell the winner better.
+Quick Combat is kept for its simulator and its replay, which show a fight in two dimensions, and automated tests keep both working. It is not developed any further. Nothing is computed by Quick combats, because the [Odds of a Mission](odds-of-a-mission.md#glossary) foretell the winner better, and what the odds do not know only a [Tactical combat](tactical-combat.md#combat-map) tells.
 
 # Course of a Quick combat
 
@@ -76,22 +75,11 @@ They hold for sides as large as the one that waits there, so a Quick combat of m
 
 Nobody could tell by looking at a Combat map how much room it gives to a side. So the numbers were not chosen but measured, those for each Combat map and nearly all of the others.
 
-They hold for the game in which they were measured, and they are not measured anew when the game changes. Only the Odds of a Mission have to stay right, because they decide what happens in a [Campaign](../foundation/core-concepts.md#campaign-and-session). So the more the game changes, the less a Quick combat tells. It still has to work and is tested like everything else, because the tools of the Game designer use it. It has always been less decisive than a Tactical combat: a weak team wins too often in it, and a strong team loses too often.
-
-**Informative rationale:** In the Implementation, `npm run match-ups:fight -- --course` fights Tactical combats of teams that a player might send, at every kind of Mission site, and writes down what happened in each Combat round. `npm run quick:fit` finds the numbers from that and writes them as content. `npm run quick:compare` fights each of those Combats again, many times as a Quick combat, and tells where the two kinds differ.
-
-# Quick win rate
-
-How likely a team is to win a Mission is told by the Odds of a Mission. They were learned from Tactical combats, but they are known only for what an [Agent](domain-model.md#agency-and-agents) can have in a [Campaign](../foundation/core-concepts.md#campaign-and-session), and only for the values with which these Tactical combats were fought. The Quick win rate estimates the same for any two sides and with any values: they fight many times as a Quick combat, each time with other luck, and the wins are counted. So it serves the Game designer, who tries out what is not in the game yet.
-
-- **Always 200 Quick combats:** they take a fraction of a second. So the Quick win rate follows every change to a team, and nobody has to ask for it.
-- **The same luck before and after a change:** the 200 Quick combats always have the same seeds. So when the Quick win rate changes, that comes from what was changed, and hardly from chance.
-
-It is less exact than the Odds of a Mission, for two reasons. A Quick combat is not a Tactical combat, and at some Mission sites the two end very differently. E.g., somebody with a knife comes up to their opponents equally often on every Combat map. And only 200 of them are counted, so chance moves the share as well. More of them would not help much, because the first reason would stay.
+They hold for the game in which they were measured, and they are not measured anew when the game changes. So the more the game changes, the less a Quick combat resembles a Tactical one. That does no harm, because nothing rests on it. It has always been less decisive than a Tactical combat: a weak team wins too often in it, and a strong team loses too often.
 
 # QuickCombatModel
 
-What holds on every Combat map is one [GDR](../foundation/core-concepts.md#game-build-and-content) of [Type](../foundation/core-concepts.md#data-modeling) QuickCombatModel, in `quick_combat_model.yaml`, which serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. The program that measures its values writes the whole file. A property with a value for `agents` and one for `enemies` holds for each side by itself, because the Agents come and the Enemies wait for them.
+What holds on every Combat map is one [GDR](../foundation/core-concepts.md#game-build-and-content) of [Type](../foundation/core-concepts.md#data-modeling) QuickCombatModel, in `quick_combat_model.yaml`, which serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. A property with a value for `agents` and one for `enemies` holds for each side by itself, because the Agents come and the Enemies wait for them.
 
 | Property | Meaning |
 | --- | --- |
@@ -120,7 +108,7 @@ What holds on every Combat map is one [GDR](../foundation/core-concepts.md#game-
 
 # QuickCombatGround
 
-The numbers for one Combat map are one GDR of Type QuickCombatGround, in `quick_combat_grounds.yaml`, which serves the same purpose and is written by the same program.
+The numbers for one Combat map are one GDR of Type QuickCombatGround, in `quick_combat_grounds.yaml`, which serves the same purpose.
 
 | Property | Meaning |
 | --- | --- |
