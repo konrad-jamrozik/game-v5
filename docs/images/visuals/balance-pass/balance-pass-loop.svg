@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1712" viewBox="0 0 1000 1712" role="img" aria-label="Eight steps from top to bottom. 1. Propose, by the Game designer: they look at the last Balance report, try values, and approve what the agent may change and play. What goes to the agent, alone from here on, is the approved Balancing request: Variants, Combat setups, Permission levels, and time. 2. Set the values, in minutes, of the next Variant, within the approved levels. The game itself stays as it is. It hands on the updated values. 3. Estimate, in seconds: do the Agents grow as fast as the Enemies? It is worked out, and nothing is played. It hands on what a Player has by each Turn. 4. Check the limits, in minutes: could a Player who wins e.g. 70% of the Missions win the Campaign at all? It hands on the updated Combat setups to fight. 5. Fight, in hours: what is not worth its price? Do the Combat rating and the Odds of a Mission foretell the winner? It hands on the updated Combat rating formula, Odds and Aftermath models. 6. Play Campaigns, in minutes to hours: the Basic Autopilot AI plays many Campaigns. Why do they miss a Balance target? It hands on the Campaign results: every Balance target holds, or the time is over. The Balance report follows, with the results of each Variant, and suggested updates of values, Combat setups, formulas, and AIs. 7. Play and decide, by the Game designer: is it fun? No number can tell that. Which Variant, Combat setups, and changes of the AIs are right? Yes, the loop ends. Final decision: the chosen Variant and updates. 8. Finish, by the agent, in minutes: everything that was approved goes into the game, and the audit log is written. With the updated game, and the audit log: Balance pass done. Five loops lead back. Loop 1, from step 3 to step 2: Agents or money grow too slowly or too fast. Loop 2, from step 4 to step 2: too few or too many Campaigns can be won. Loop 3, from step 5 to step 2: a Weapon or an Enemy is too strong or too weak. Loop 4, from step 6 to step 2: the Campaigns miss a Balance target. Loop 5, from step 7 to step 1. Not yet: updated Variants, Combat setups, or AIs. A correction leads from step 6 to steps 3 and 4: what a Player really had, and the Usual losses." data-smallest-text="16">
+<!-- Drawn by visuals/balance-pass/balance-pass-loop.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-body{font:400 18px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-note{font:400 18px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-title{font:600 23px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-agent{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-back{fill:none;stroke:#4AA3DF;stroke-width:2}
+.v-backHead{fill:#4AA3DF}
+.v-designer{fill:#151512;stroke:#FF7A1A;stroke-width:4}
+.v-final{fill:#22211C}
+.v-go{fill:none;stroke:#E8E4D8;stroke-width:2}
+.v-goHead{fill:#E8E4D8}
+.v-info{fill:none;stroke:#9C978A;stroke-width:2;stroke-dasharray:6 5}
+.v-infoHead{fill:#9C978A}
+.v-lane{fill:#151512}
+.v-strongBox{fill:#151512;stroke:#E8E4D8;stroke-width:2.5}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+.v-ink-soft{fill:#B8B3A6}
+</style>
+<rect width="1000" height="1712" fill="#0D0D0B"/>
+<rect class="v-lane" x="0" y="0" width="1000" height="140"/>
+<rect class="v-lane" x="0" y="206" width="1000" height="914"/>
+<rect class="v-lane" x="0" y="1186" width="1000" height="170"/>
+<rect class="v-lane" x="0" y="1430" width="1000" height="140"/>
+<path class="v-go" d="M500 122V212"/>
+<path class="v-goHead" d="M500 222L495 211H505Z"/>
+<path class="v-go" d="M500 328V376"/>
+<path class="v-goHead" d="M500 386L495 375H505Z"/>
+<path class="v-go" d="M500 492V540"/>
+<path class="v-goHead" d="M500 550L495 539H505Z"/>
+<path class="v-go" d="M500 656V704"/>
+<path class="v-goHead" d="M500 714L495 703H505Z"/>
+<path class="v-go" d="M500 820V868"/>
+<path class="v-goHead" d="M500 878L495 867H505Z"/>
+<path class="v-go" d="M500 984V1034"/>
+<path class="v-goHead" d="M500 1044L495 1033H505Z"/>
+<path class="v-go" d="M500 1102V1192"/>
+<path class="v-goHead" d="M500 1202L495 1191H505Z"/>
+<path class="v-go" d="M500 1308V1436"/>
+<path class="v-goHead" d="M500 1446L495 1435H505Z"/>
+<path class="v-go" d="M500 1552V1604"/>
+<path class="v-goHead" d="M500 1614L495 1603H505Z"/>
+<path class="v-back" d="M730 422H782V304H742"/>
+<path class="v-backHead" d="M732 304L743 299V309Z"/>
+<path class="v-back" d="M270 604H222V290H258"/>
+<path class="v-backHead" d="M268 290L257 295V285Z"/>
+<path class="v-back" d="M270 768H44V260H258"/>
+<path class="v-backHead" d="M268 260L257 265V255Z"/>
+<path class="v-back" d="M730 958H972V252H742"/>
+<path class="v-backHead" d="M732 252L743 247V257Z"/>
+<path class="v-info" d="M730 910H782V468H742"/>
+<path class="v-infoHead" d="M732 468L743 463V473Z"/>
+<path class="v-info" d="M730 910H782V632H742"/>
+<path class="v-infoHead" d="M732 632L743 627V637Z"/>
+<path class="v-back" d="M270 1256H20V88H258"/>
+<path class="v-backHead" d="M268 88L257 93V83Z"/>
+<path class="v-back" d="M355.1 1690H383.1"/>
+<path class="v-backHead" d="M393.1 1690L382.1 1695V1685Z"/>
+<path class="v-info" d="M510.4 1690H538.4"/>
+<path class="v-infoHead" d="M548.4 1690L537.4 1695V1685Z"/>
+<rect class="v-designer" x="272" y="20" width="456" height="100"/>
+<rect class="v-agent" x="270.8" y="224.8" width="458.5" height="102.5"/>
+<rect class="v-agent" x="270.8" y="388.8" width="458.5" height="102.5"/>
+<rect class="v-agent" x="270.8" y="552.8" width="458.5" height="102.5"/>
+<rect class="v-agent" x="270.8" y="716.8" width="458.5" height="102.5"/>
+<rect class="v-agent" x="270.8" y="880.8" width="458.5" height="102.5"/>
+<rect class="v-strongBox" x="270.8" y="1046.8" width="458.5" height="54.5"/>
+<rect class="v-designer" x="272" y="1206" width="456" height="100"/>
+<rect class="v-agent" x="270.8" y="1448.8" width="458.5" height="102.5"/>
+<rect class="v-final" x="370" y="1616" width="260" height="46"/>
+<rect class="v-designer" x="18" y="1683" width="26" height="15"/>
+<rect class="v-agent" x="217.7" y="1681.8" width="28.5" height="17.5"/>
+<text class="v-title v-ink-soft" x="40" y="32" textLength="153.8" lengthAdjust="spacingAndGlyphs">The Game designer</text>
+<text class="v-title v-ink-soft" x="40" y="238" textLength="132.7" lengthAdjust="spacingAndGlyphs">The agent, alone</text>
+<text class="v-title v-ink-soft" x="40" y="1218" textLength="153.8" lengthAdjust="spacingAndGlyphs">The Game designer</text>
+<text class="v-title v-ink-soft" x="40" y="1462" textLength="79.9" lengthAdjust="spacingAndGlyphs">The agent</text>
+<text class="v-title" x="288" y="51" textLength="81.2" lengthAdjust="spacingAndGlyphs">1. Propose</text>
+<text class="v-body" x="288" y="78" textLength="356.3" lengthAdjust="spacingAndGlyphs">They look at the last Balance report, try values,</text>
+<text class="v-body" x="288" y="100" textLength="379.2" lengthAdjust="spacingAndGlyphs">and approve what the agent may change and play.</text>
+<text class="v-title" x="288" y="257" textLength="132.2" lengthAdjust="spacingAndGlyphs">2. Set the values</text>
+<text class="v-note v-end" x="712" y="257" textLength="80.4" lengthAdjust="spacingAndGlyphs">In minutes</text>
+<text class="v-body" x="288" y="284" textLength="355.9" lengthAdjust="spacingAndGlyphs">Of the next Variant, within the approved levels.</text>
+<text class="v-body" x="288" y="306" textLength="219.7" lengthAdjust="spacingAndGlyphs">The game itself stays as it is.</text>
+<text class="v-title" x="288" y="421" textLength="90" lengthAdjust="spacingAndGlyphs">3. Estimate</text>
+<text class="v-note v-end" x="712" y="421" textLength="82.3" lengthAdjust="spacingAndGlyphs">In seconds</text>
+<text class="v-body" x="288" y="448" textLength="333.1" lengthAdjust="spacingAndGlyphs">Do the Agents grow as fast as the Enemies?</text>
+<text class="v-body" x="288" y="470" textLength="291.4" lengthAdjust="spacingAndGlyphs">It is worked out, and nothing is played.</text>
+<text class="v-title" x="288" y="585" textLength="148.8" lengthAdjust="spacingAndGlyphs">4. Check the limits</text>
+<text class="v-note v-end" x="712" y="585" textLength="80.4" lengthAdjust="spacingAndGlyphs">In minutes</text>
+<text class="v-body" x="288" y="612" textLength="370" lengthAdjust="spacingAndGlyphs">Could a Player who wins e.g. 70% of the Missions</text>
+<text class="v-body" x="288" y="634" textLength="184.3" lengthAdjust="spacingAndGlyphs">win the Campaign at all?</text>
+<text class="v-title" x="288" y="749" textLength="59.4" lengthAdjust="spacingAndGlyphs">5. Fight</text>
+<text class="v-note v-end" x="712" y="749" textLength="61.4" lengthAdjust="spacingAndGlyphs">In hours</text>
+<text class="v-body" x="288" y="776" textLength="375.2" lengthAdjust="spacingAndGlyphs">What is not worth its price? Do the Combat rating</text>
+<text class="v-body" x="288" y="798" textLength="346" lengthAdjust="spacingAndGlyphs">and the Odds of a Mission foretell the winner?</text>
+<text class="v-title" x="288" y="913" textLength="146.1" lengthAdjust="spacingAndGlyphs">6. Play Campaigns</text>
+<text class="v-note v-end" x="712" y="913" textLength="147.3" lengthAdjust="spacingAndGlyphs">In minutes to hours</text>
+<text class="v-body" x="288" y="940" textLength="350.5" lengthAdjust="spacingAndGlyphs">The Basic Autopilot AI plays many Campaigns.</text>
+<text class="v-body" x="288" y="962" textLength="269.9" lengthAdjust="spacingAndGlyphs">Why do they miss a Balance target?</text>
+<text class="v-title v-middle" x="500" y="1082" textLength="118.3" lengthAdjust="spacingAndGlyphs">Balance report</text>
+<text class="v-title" x="288" y="1237" textLength="144.3" lengthAdjust="spacingAndGlyphs">7. Play and decide</text>
+<text class="v-body" x="288" y="1264" textLength="367.5" lengthAdjust="spacingAndGlyphs">Is it fun? No number can tell that. Which Variant,</text>
+<text class="v-body" x="288" y="1286" textLength="373.7" lengthAdjust="spacingAndGlyphs">Combat setups, and changes of the AIs are right?</text>
+<text class="v-title" x="288" y="1481" textLength="67.2" lengthAdjust="spacingAndGlyphs">8. Finish</text>
+<text class="v-note v-end" x="712" y="1481" textLength="80.4" lengthAdjust="spacingAndGlyphs">In minutes</text>
+<text class="v-body" x="288" y="1508" textLength="381.9" lengthAdjust="spacingAndGlyphs">Everything that was approved goes into the game,</text>
+<text class="v-body" x="288" y="1530" textLength="207.6" lengthAdjust="spacingAndGlyphs">and the audit log is written.</text>
+<text class="v-title v-middle" x="500" y="1647" textLength="150" lengthAdjust="spacingAndGlyphs">Balance pass done</text>
+<text class="v-note" x="514" y="168" textLength="294.7" lengthAdjust="spacingAndGlyphs">Approved Balancing request: Variants,</text>
+<text class="v-note" x="514" y="189" textLength="333.4" lengthAdjust="spacingAndGlyphs">Combat setups, Permission levels, and time</text>
+<text class="v-note" x="514" y="362" textLength="118.2" lengthAdjust="spacingAndGlyphs">Updated values</text>
+<text class="v-note" x="514" y="517" textLength="135.2" lengthAdjust="spacingAndGlyphs">What a Player has</text>
+<text class="v-note" x="514" y="538" textLength="97.8" lengthAdjust="spacingAndGlyphs">by each Turn</text>
+<text class="v-note" x="514" y="681" textLength="185.2" lengthAdjust="spacingAndGlyphs">Updated Combat setups</text>
+<text class="v-note" x="514" y="702" textLength="56" lengthAdjust="spacingAndGlyphs">to fight</text>
+<text class="v-note" x="514" y="845" textLength="246.5" lengthAdjust="spacingAndGlyphs">Updated Combat rating formula,</text>
+<text class="v-note" x="514" y="866" textLength="213.1" lengthAdjust="spacingAndGlyphs">Odds and Aftermath models</text>
+<text class="v-note" x="514" y="1010" textLength="250" lengthAdjust="spacingAndGlyphs">Campaign results: every Balance</text>
+<text class="v-note" x="514" y="1031" textLength="238.5" lengthAdjust="spacingAndGlyphs">target holds, or the time is over</text>
+<text class="v-note" x="514" y="1148" textLength="363.5" lengthAdjust="spacingAndGlyphs">Results of each Variant, and suggested updates</text>
+<text class="v-note" x="514" y="1169" textLength="333.3" lengthAdjust="spacingAndGlyphs">of values, Combat setups, formulas, and AIs</text>
+<text class="v-name" x="514" y="1376" textLength="126.7" lengthAdjust="spacingAndGlyphs">Yes, the loop ends</text>
+<text class="v-note" x="514" y="1399" textLength="357.5" lengthAdjust="spacingAndGlyphs">Final decision: the chosen Variant and updates</text>
+<text class="v-note" x="514" y="1588" textLength="246.9" lengthAdjust="spacingAndGlyphs">Updated game, and the audit log</text>
+<text class="v-name" x="797" y="336" textLength="43.2" lengthAdjust="spacingAndGlyphs">Loop 1</text>
+<text class="v-note" x="797" y="357" textLength="129" lengthAdjust="spacingAndGlyphs">Agents or money</text>
+<text class="v-note" x="797" y="378" textLength="118.6" lengthAdjust="spacingAndGlyphs">grow too slowly</text>
+<text class="v-note" x="797" y="399" textLength="79.3" lengthAdjust="spacingAndGlyphs">or too fast</text>
+<text class="v-name v-end" x="208" y="420" textLength="46.2" lengthAdjust="spacingAndGlyphs">Loop 2</text>
+<text class="v-note v-end" x="208" y="441" textLength="106.9" lengthAdjust="spacingAndGlyphs">too few or too</text>
+<text class="v-note v-end" x="208" y="462" textLength="130.4" lengthAdjust="spacingAndGlyphs">many Campaigns</text>
+<text class="v-note v-end" x="208" y="483" textLength="86.1" lengthAdjust="spacingAndGlyphs">can be won</text>
+<text class="v-name" x="58" y="650" textLength="46.2" lengthAdjust="spacingAndGlyphs">Loop 3</text>
+<text class="v-note" x="58" y="671" textLength="117.5" lengthAdjust="spacingAndGlyphs">a Weapon or an</text>
+<text class="v-note" x="58" y="692" textLength="152.2" lengthAdjust="spacingAndGlyphs">Enemy is too strong</text>
+<text class="v-note" x="58" y="713" textLength="89.2" lengthAdjust="spacingAndGlyphs">or too weak</text>
+<text class="v-name" x="797" y="984" textLength="46.9" lengthAdjust="spacingAndGlyphs">Loop 4</text>
+<text class="v-note" x="797" y="1005" textLength="154.2" lengthAdjust="spacingAndGlyphs">the Campaigns miss</text>
+<text class="v-note" x="797" y="1026" textLength="125" lengthAdjust="spacingAndGlyphs">a Balance target</text>
+<text class="v-name" x="797" y="710" textLength="73.5" lengthAdjust="spacingAndGlyphs">Correction</text>
+<text class="v-note" x="797" y="731" textLength="101.7" lengthAdjust="spacingAndGlyphs">what a Player</text>
+<text class="v-note" x="797" y="752" textLength="109.7" lengthAdjust="spacingAndGlyphs">really had, and</text>
+<text class="v-note" x="797" y="773" textLength="124" lengthAdjust="spacingAndGlyphs">the Usual losses</text>
+<text class="v-name" x="40" y="1280" textLength="46.3" lengthAdjust="spacingAndGlyphs">Loop 5</text>
+<text class="v-note" x="40" y="1301" textLength="128.9" lengthAdjust="spacingAndGlyphs">Not yet: updated</text>
+<text class="v-note" x="40" y="1322" textLength="132.6" lengthAdjust="spacingAndGlyphs">Variants, Combat</text>
+<text class="v-note" x="40" y="1343" textLength="104" lengthAdjust="spacingAndGlyphs">setups, or AIs</text>
+<text class="v-smallNote" x="56" y="1696" textLength="131" lengthAdjust="spacingAndGlyphs">The Game designer</text>
+<text class="v-smallNote" x="257" y="1696" textLength="68.1" lengthAdjust="spacingAndGlyphs">The agent</text>
+<text class="v-smallNote" x="405.1" y="1696" textLength="75.3" lengthAdjust="spacingAndGlyphs">A way back</text>
+<text class="v-smallNote" x="560.4" y="1696" textLength="112.7" lengthAdjust="spacingAndGlyphs">Only information</text>
+</svg>

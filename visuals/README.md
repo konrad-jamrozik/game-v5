@@ -5,7 +5,7 @@ Every drawing that a specification shows is made here. [Visual Conventions](../d
 ## Making a drawing
 
 1. **Sketch it first.** Write down the one question that it answers, and choose the kind. When the Game designer has seen it already, e.g. in an Artifact, begin from that picture and take the content from the specification of today.
-2. **Write the file** `visuals/<document>/<drawing>.ts`, in which `<document>` is the name of the Markdown file without `.md`. Its default export returns the drawing. The names say what the drawing shows, e.g. `balance-pass/five-stages.ts`.
+2. **Write the file** `visuals/<document>/<drawing>.ts`, in which `<document>` is the name of the Markdown file without `.md`. Its default export returns the drawing. The names say what the drawing shows, e.g. `balance-pass/balance-pass-loop.ts`.
 3. **Show it in the document,** in a paragraph of its own, as an image with an alternative text and a caption:
 
    ```markdown
@@ -44,7 +44,7 @@ A drawing about 1,040 pixels wide fills a Specification page on a monitor. A nar
 | `kit/input.ts` | What a drawing is made from: `numbersOf` for the table of numbers below it, and `recordOf`, `nameOf`, and `textsIn` for the game data. |
 | `kit/widths.ts` | How wide each letter is, because the drawings are made without a browser. |
 
-A file whose name begins with `_` holds what several drawings of its folder share.
+A file whose name begins with `_` holds what several drawings share, mostly those of its folder.
 
 ## What to keep in mind
 

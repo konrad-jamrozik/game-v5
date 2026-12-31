@@ -5,14 +5,14 @@
 | Spec ID | BPASS |
 | Family | Mandatory |
 | Audience | Game designer, AI designer, Implementer |
-| Owns | When the game is balanced, through which stages the Game designer and an agent bring it there, by which Combats and Campaigns that is measured, how the agent itself is checked, and what a Balance pass reports. |
+| Owns | When the game is balanced, through which steps the Game designer and an agent bring it there, by which Combats and Campaigns that is measured, who chooses the Combat setups, how the agent itself is checked, and what a Balance pass keeps in its audit log. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Implementation Specification Conventions](../../governance/conventions/implementation-spec-conventions.md) |
 
 # Overview
 
-Balancing goes from cheap to expensive. Changing a value takes a second, and working out what follows from it a few more. Fighting with it takes hours, and only a person can tell whether the game is fun. So the values pass through five stages, from the cheapest to the most expensive one, and the next stage begins only when the one before it looks right. Otherwise hours of fights would be spent on values that an estimate shows to be wrong at once.
+Balancing goes from cheap to expensive. Changing a value takes a second, and working out what follows from it a few more. Fighting with it takes hours, and only a person can tell whether the game is fun. So the values pass through steps, from the cheapest to the most expensive one, and the next step begins only when the one before it looks right. Otherwise hours of fights would be spent on values that an estimate shows to be wrong at once.
 
-The Game designer says when the game is balanced: they set a Balance target for each thing that counts, from the price of a single Weapon up to how many Campaigns are won. An agent brings the game there in Balance passes. Each of them goes in rounds that always take the same steps, until the Balance targets hold or the agent has to stop.
+The Game designer says when the game is balanced: they set a Balance target for each thing that counts, from the price of a single Weapon up to how many Campaigns are won. In a Balance pass the Game designer proposes, an agent tries it out alone and brings a Balance report, and the Game designer decides. This goes round until a Variant convinces them. The Balance pass is done only when that Variant is in the game, and its audit log keeps everything that was tried.
 
 [Balancing](balancing.md) says what an agent may do to the balance of the game at all, and Balance Pass says how it goes about it together with the Game designer.
 
@@ -22,49 +22,66 @@ The Game designer says when the game is balanced: they set a Balance target for 
 | --- | --- |
 | Balance target | What the game has to reach in one [measure of how it plays](#balance-targets), as the Game designer has set it, e.g. how many Campaigns are won. |
 | Balance tier | One of the four groups into which the Balance targets are sorted. Each builds on those before it, from a single Weapon up to a whole [Campaign](../../design/foundation/core-concepts.md#campaign-and-session). |
-| Balance pass | One piece of work on the balance of the game, from the Balancing request to the report, in which an agent [goes round](#rounds-of-a-balance-pass) measuring, trying out, and confirming until the Balance targets hold or it has to stop. |
+| Balance pass | The work on the balance of the game from the first proposal of the Game designer until a [Variant](../../design/foundation/variants.md#glossary) goes into the game. It may take several Balance reports. |
+| Balance pass loop | The [eight steps](#balance-pass-loop) of a Balance pass, with the five loops that lead back from a later step to an earlier one. One way through them that ends in a loop is a lap of that loop, e.g. a loop 4 lap. |
+| Balance report | What the agent brings the Game designer when it is done with the approved Variants: the results, their causes, and its suggestions, in the [same parts](balance-report.md#parts) every time. It ends the part of the agent, and not the Balance pass. |
+| Balance pass audit log | The specification that keeps everything of one Balance pass, also [what was rejected and why](#balance-pass-audit-log). |
 | Limit case | The game played as far as it can go in one direction, so that it shows [what is possible at all](#limit-cases), e.g. a Campaign in which every Mission is Won. |
 
-# The entire process
+# Balance pass loop
 
-The agent measures, tries out, and suggests, and the Game designer looks, decides, and approves. Three loops keep this going: one takes seconds, one takes hours, and one takes a whole Balance pass.
+The Game designer is needed twice: they propose at the beginning, and they play and decide at the end. In between the agent works alone. Whatever looks wrong leads back to the values, because they are changed in one place only, and from there the later steps are gone through again.
 
-![The Game designer has one lane and the agent another. The game goes from one to the other and back. The agent brings a report, always the same parts: findings, charts, and suggestions. The Game designer does five things. Open the report: what was found, and what is suggested. Planned: opened on the Values screen. Decide what goes into the game; when every target holds, and it is fun, the game is balanced. Look and change any value on the Values screen, in seconds: change a value, see the estimate. Planned: Variants from the agent. Save a Variant with what is worth trying. Planned: a tick for what is to be tried. Approve the Balancing request with levels and time. The agent does the rest. When a Variant that was tried convinces them, it goes into the game by the apply skill, only on their word; then the game has changed, so it is measured again. Ask with a Balancing request what is to be tried. After a yes, Measure the game as it is. Try out: each Variant goes through three gates, in hours, and then the next Variant. Confirm with other seeds. Once for each Balance pass, this ends in a new report.](../../../images/visuals/balance-pass/entire-process.svg 'The entire process, from one report to the next. The upper lane is what the Game designer does, the lower one what the agent does. Blue lines are the loops. What stands on grey ground after the word Planned is not built yet. Whoever only wants to measure approves a Balancing request without any Variant.')
+![Eight steps from top to bottom. 1. Propose, by the Game designer: they look at the last Balance report, try values, and approve what the agent may change and play. What goes to the agent, alone from here on, is the approved Balancing request: Variants, Combat setups, Permission levels, and time. 2. Set the values, in minutes, of the next Variant, within the approved levels. The game itself stays as it is. It hands on the updated values. 3. Estimate, in seconds: do the Agents grow as fast as the Enemies? It is worked out, and nothing is played. It hands on what a Player has by each Turn. 4. Check the limits, in minutes: could a Player who wins e.g. 70% of the Missions win the Campaign at all? It hands on the updated Combat setups to fight. 5. Fight, in hours: what is not worth its price? Do the Combat rating and the Odds of a Mission foretell the winner? It hands on the updated Combat rating formula, Odds and Aftermath models. 6. Play Campaigns, in minutes to hours: the Basic Autopilot AI plays many Campaigns. Why do they miss a Balance target? It hands on the Campaign results: every Balance target holds, or the time is over. The Balance report follows, with the results of each Variant, and suggested updates of values, Combat setups, formulas, and AIs. 7. Play and decide, by the Game designer: is it fun? No number can tell that. Which Variant, Combat setups, and changes of the AIs are right? Yes, the loop ends. Final decision: the chosen Variant and updates. 8. Finish, by the agent, in minutes: everything that was approved goes into the game, and the audit log is written. With the updated game, and the audit log: Balance pass done. Five loops lead back. Loop 1, from step 3 to step 2: Agents or money grow too slowly or too fast. Loop 2, from step 4 to step 2: too few or too many Campaigns can be won. Loop 3, from step 5 to step 2: a Weapon or an Enemy is too strong or too weak. Loop 4, from step 6 to step 2: the Campaigns miss a Balance target. Loop 5, from step 7 to step 1. Not yet: updated Variants, Combat setups, or AIs. A correction leads from step 6 to steps 3 and 4: what a Player really had, and the Usual losses.](../../../images/visuals/balance-pass/balance-pass-loop.svg 'From the last Balance report to an updated game. An orange frame means that the Game designer does it. Blue lines are the five loops, and a white arrow says what one step hands to the next.')
 
-The agent works in [rounds](#rounds-of-a-balance-pass), in which the values pass through [five stages](#five-stages).
-
-# Five stages
-
-The values of the game pass through five stages. Whatever looks wrong at one of them leads back to the values, because they are changed in one place only, and from there the later stages are gone through again.
-
-![Five stages from top to bottom, each with who does it and how long it takes. 1. Set the values, the Game designer: rough values that they believe in. Every later stage corrects them. 2. Estimate, both together, in minutes: do the Agents grow as fast as the Enemies? What do the Limit cases allow? 3. Fight, the agent, in hours: what is not worth its price? Do the Combat rating and the Odds of a Mission foretell the winner? 4. Play Campaigns, the agent, in minutes to hours: the Basic Autopilot AI plays many Campaigns. Why do they miss a Balance target? 5. Play it, the Game designer: is it fun? No number can tell that. Each stage hands something to the next one: the values, the teams that a Player could have, a right Combat rating and right odds, and that the Balance targets hold. When it is fun, the game is balanced. Four loops lead back to the values. Loop 1, from stage 2: Agents or money grow too slowly or too fast. Loop 2, from stage 3: a Weapon or an Enemy is too strong or too weak. Loop 3, from stage 4: the Campaigns miss a Balance target. Loop 4, from stage 5: it meets the Balance targets but feels wrong. A correction leads from stage 4 to stage 2: what a Player really had.](../../../images/visuals/balance-pass/five-stages.svg 'From rough values to a balanced game. The thicker the orange frame, the more the Game designer decides. Blue lines are the four loops.')
-
-| Stage | What the Game designer does | What the agent does | It goes on when |
+| Step | Who | What they do | It goes on when |
 | --- | --- | --- | --- |
-| 1. Set the values | Sets rough values that they believe in, e.g. more Attribute points for each Mission | Shows what depends on each value | The Game designer is content with them as a start. They need not be right, because every later stage corrects them. |
-| 2. Estimate | Says how the game should grow, e.g. which level an average Agent has by Turn 50 | Works out with the [Campaign estimator](../../design/ui/campaign-estimator.md) what a Player has by each [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns), lays the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) of such a team beside that of the Enemies, and plays the [Limit cases](#limit-cases) | The growth has the shape that the Game designer wants, and the Limit cases allow what the Balance targets ask for |
-| 3. Fight | Approves the teams, and decides about each Weapon that is out of line | Fights [Match-ups](#match-ups) and an [Odds sample](../../design/mechanics/odds-of-a-mission.md#glossary), names what is not worth its price, and finds numbers with which the Combat rating and the [Odds of a Mission](../../design/mechanics/odds-of-a-mission.md#glossary) foretell the winner better | The Balance targets of tiers 1 and 2 hold |
-| 4. Play Campaigns | Watches three Campaigns that the agent names | Has the Basic Autopilot AI play many Campaigns, and finds out why they miss a Balance target | The Balance targets of tiers 3 and 4 hold |
-| 5. Play it | Plays a Campaign themselves | Writes down what was found | The game is fun, which no number can tell |
+| 1. Propose | The Game designer | Look at the last Balance report, try values on the [Values screen](../../design/ui/screens/values-screen.md#glossary), and keep what is worth trying as Variants. Say how the game should grow, e.g. which level an average Agent has by Turn 50. Answer the [Balancing request](balancing.md#balancing-request) in which the agent sums all of this up. | The Balancing request is approved |
+| 2. Set the values | The agent | Takes the next Variant, one change at a time. It is one of the Game designer or, where the approval allows it, one of the agent. Before the first one, the game is measured as it is, as far as that is not known yet. | The command of a Balance pass finds nothing in the Variant that was not approved |
+| 3. Estimate | The agent | Works out with the [Campaign estimator](../../design/ui/campaign-estimator.md) what a Player has by each [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns), and lays the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) of such a team beside that of the Enemies. This takes seconds and plays nothing. | The growth has the shape that the Game designer wants |
+| 4. Check the limits | The agent | Has the Basic Autopilot AI play the [Limit cases](#limit-cases) in which [Mission dice](../../design/foundation/variants.md#glossary) decide, with the [Usual losses](result-basis.md#the-usual-losses) that are known already. Draws the [Combat setups](#combat-setups) anew where a Player would now have other teams. | The Limit cases allow what the Balance targets ask for |
+| 5. Fight | The agent | Fights [Match-ups](#match-ups) and an [Odds sample](../../design/mechanics/odds-of-a-mission.md#glossary), names what is not worth its price, and finds numbers with which the Combat rating and the [Odds of a Mission](../../design/mechanics/odds-of-a-mission.md#glossary) foretell the winner better. Where something about fights has changed, also has the [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map) fought in which [one side always hits](#limit-cases). | The Balance targets of tiers 1 and 2 hold |
+| 6. Play Campaigns | The agent | Has the Basic Autopilot AI play many Campaigns, and finds out why they miss a Balance target. What helped is confirmed on seeds that had no part in finding it, and with Tactical combats. In these the [Usual losses](result-basis.md#the-usual-losses) are counted anew for step 4. | The Balance targets of tiers 3 and 4 hold, or [the agent has to stop](#when-the-agent-stops) for another reason |
+| 7. Play and decide | The Game designer | Read the [Balance report](balance-report.md#parts), play a Campaign themselves, watch three that the agent names, and answer each suggestion with yes or no | They say yes to a Variant. With "not yet", loop 5 leads back to step 1. |
+| 8. Finish | The agent | Puts everything that was approved into the game by the `apply` skill, and completes the [audit log](#balance-pass-audit-log) | Both are published, and the Balance pass is done |
 
-A Balance pass goes through as many of the stages 2 to 4 as the Game designer has approved. `npm run balance:estimate` in the [Implementation repo](implementation-placement.md#glossary) prints the estimate of stage 2. It plays nothing, so it needs no approval.
+[Which Campaign mode and which Combat mode](result-basis.md#usage-of-modes-in-a-balance-pass) each step uses is shown in Result Basis. `npm run balance:estimate` in the [Implementation repo](implementation-placement.md#glossary) prints the estimate of step 3 at once. It plays nothing, so it needs no approval.
+
+- **What a lap costs:** loops 1 to 4 cost only time of the computer, so the agent goes round them as often as it has to and never waits for the Game designer. Loop 5 costs the time of the Game designer. Each of its laps has its own approval and its own Balance report.
+- **What the Game designer may decide in step 7:** more than which Variant is right. They may also change which [Combat setups](../../design/mechanics/tactical-combat.md#play) are fought, and they may want the Basic Autopilot AI or the Tactical AI changed.
+- **An AI changes between two laps of loop 5, not within one:** when the Game designer wants an AI changed, that is done first, by its own procedure. Then the next lap begins, and the game is measured again.
+- **Where there is no Balance report yet,** nobody proposes a Variant. The agent only measures the game as it is, and its Balance report is the one with which the next lap begins.
+
+E.g., a Balance pass that takes three Balance reports could go like this:
+
+1. **Cheaper Armor and slower Factions:** cheaper Armor changes too little. Slower Factions help, but the Campaigns are still lost to Panic. The Game designer says "not yet" and goes on from the slower Factions.
+2. **Even slower Factions and a better rifle:** the rifle is too good for its price. The agent slows the Factions once more, and every Balance target holds. The Game designer plays it, and the start feels too slow, so they say "not yet" again.
+3. **Factions that are slower only later on:** at first there is too much money, so the agent lowers it. Every Balance target holds, the Game designer plays it, and it is fun. They say yes, and this Variant goes into the game.
+
+## How a Balance pass ends
+
+A Balance pass is always in one of three states:
+
+- **Done:** a Variant that the Game designer has approved is in the game, with every other update that they approved, e.g. of a formula or of an AI, and the audit log says so. A Balance report alone never ends a Balance pass, however good its results are.
+- **Given up:** the Game designer, and nobody else, may close a Balance pass that has changed nothing in the game. Its audit log then says when and why. It does not count as done, but it no longer waits for anybody either.
+- **Still open:** everything else, also when nobody has worked on it for weeks.
 
 ## How the loops stay short
 
-A loop that leads back from a late stage costs hours. Four rules keep these loops few:
+A loop that leads back from a late step costs hours. Four rules keep the laps few:
 
-- **Rough first, exact last:** the first rounds look for large mistakes, with few Combats. The many Combats that exact numbers need are fought only once the equipment and the Enemies no longer change.
-- **One kind of change in each round:** otherwise nobody knows what has helped.
+- **Rough first, exact last:** the first laps look for large mistakes, with few Combats. The many Combats that exact numbers need are fought only once the equipment and the Enemies no longer change.
+- **One kind of change in each lap:** otherwise nobody knows what has helped.
 - **Values first, formulas second:** a wrong value is common. A formula is changed only where it foretells badly although the values are settled.
 - **The cheapest question first:** where a Campaign cannot be won often enough even when [Mission dice](../../design/foundation/variants.md#glossary) decide its Missions, the values are wrong, and no fight is needed to see that. Where it can, the fights and the Basic Autopilot AI are looked at.
 
 ## What is changed in which loop
 
-Each loop shows other mistakes, so the values that repair them differ too. Loop 1 is about what an [Agency](../../design/mechanics/domain-model.md#agency-and-agents) has by each Turn and whom it meets then, loop 2 about what decides a single [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), and loop 3 about what decides a whole Campaign. This says which [Balance categories](balancing.md#balance-categories) the Game designer would open to an agent that goes round one of the loops alone:
+Each loop shows other mistakes, so the values that repair them differ too. Loops 1 and 2 are about what an [Agency](../../design/mechanics/domain-model.md#agency-and-agents) has by each Turn and whom it meets then, loop 3 about what decides a single [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), and loop 4 about what decides a whole Campaign. This says which [Balance categories](balancing.md#balance-categories) the Game designer would open to an agent that goes round one of the loops alone:
 
 <!-- visual: matrix strong="Yes" quiet="No" -->
 
-| Balance category | Loop 1, after the estimate | Loop 2, after the fights | Loop 3, after the Campaigns |
+| Balance category | Loops 1 and 2, after the estimate and the limits | Loop 3, after the fights | Loop 4, after the Campaigns |
 | --- | --- | --- | --- |
 | Prices | Yes | Yes | Yes |
 | Money | Yes | No | Yes |
@@ -87,21 +104,21 @@ How a Combat works and the Tactical AI are best left alone, because every change
 
 ## What has to be gone through again
 
-Not every change leads through all stages again. A Combat or a Campaign tells only of the game in which it was played, so what was changed decides which of them still count:
+Not every change leads through all steps again. A Combat or a Campaign tells only of the game in which it was played, so what was changed decides which of them still count:
 
 <!-- visual: matrix strong="Again|Again, all of it" quiet="Stays*" -->
 
-| What is changed | 2. Estimate | 3. Fight | 4. Play Campaigns |
-| --- | --- | --- | --- |
-| Prices, money, [Attribute points](../../design/mechanics/attributes.md#glossary), [Panic](../../design/mechanics/domain-model.md#campaign-standing), recovery and research, or the clock of the Factions | Again | Stays, as long as a Player still has such teams | Again |
-| What equipment does | Stays | Again, wherever somebody has it | Again |
-| How a Combat works, or the Tactical AI | Stays | Again, all of it | Again |
-| The Enemies or the [Combat map](../../design/mechanics/tactical-combat.md#combat-map) of one kind of [Mission site](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) | Again, for the Enemies | Again, only there | Again |
-| What one kind of [Enemy](../../design/mechanics/domain-model.md#combatants) is like | Again | Again, wherever they appear | Again |
-| The formula of the Combat rating | Only the comparison with the Enemies | The same Combats serve again, and a few new ones check the result | Again |
-| The Basic Autopilot AI | Stays | Stays | Again |
+| What is changed | 3. Estimate | 4. Check the limits | 5. Fight | 6. Play Campaigns |
+| --- | --- | --- | --- | --- |
+| Prices, money, [Attribute points](../../design/mechanics/attributes.md#glossary), [Panic](../../design/mechanics/domain-model.md#campaign-standing), recovery and research, or the clock of the Factions | Again | Again | Stays, as long as a Player still has such teams | Again |
+| What equipment does | Stays | Stays, until the [Usual losses](result-basis.md#the-usual-losses) are counted anew | Again, wherever somebody has it | Again |
+| How a Combat works, or the Tactical AI | Stays | Stays, until the [Usual losses](result-basis.md#the-usual-losses) are counted anew | Again, all of it | Again |
+| The Enemies or the [Combat map](../../design/mechanics/tactical-combat.md#combat-map) of one kind of [Mission site](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) | Again, for the Enemies | Again | Again, only there | Again |
+| What one kind of [Enemy](../../design/mechanics/domain-model.md#combatants) is like | Again | Again | Again, wherever they appear | Again |
+| The formula of the Combat rating | Only the comparison with the Enemies | Stays | The same Combats serve again, and a few new ones check the result | Again |
+| The Basic Autopilot AI | Stays | Again | Stays | Again |
 
-So how long a Balance pass takes depends on what it may change. One that changes only prices and the formula of the Combat rating is cheap, because most Tactical combats serve again. One that changes what equipment does is expensive. That should therefore be settled early, while prices and rewards can move until the end.
+So how long a lap takes depends on what may be changed. One that changes only prices and the formula of the Combat rating is cheap, because most Tactical combats serve again. One that changes what equipment does is expensive. That should therefore be settled early, while prices and rewards can move until the end.
 
 The teams that fight follow from how fast Agents grow. So when that has changed much, the teams for each moment of a Campaign are worked out anew before anything is fought.
 
@@ -109,16 +126,46 @@ Whatever shows [Tactical combats](../../design/mechanics/tactical-combat.md#comb
 
 ## Whether the game is wrong, or what measures it
 
-What measures the game can be wrong too. So when a stage looks bad, the agent must first find out whether its tools are right. Otherwise it would repair a healthy game.
+What measures the game can be wrong too. So when a step looks bad, the agent must first find out whether its tools are right. Otherwise it would repair a healthy game.
 
 | What may be wrong | What shows it | What has to be done again |
 | --- | --- | --- |
-| What a Player is estimated to have | It lies far from what a Player had in real Campaigns, e.g. in the number of Agents | Stage 2, and stage 3 only where the teams change much |
-| The choice of the teams that fight | The winner is foretold badly in Campaigns, and well once some of these Combats have been learned from | [Learning and testing](#learning-and-testing), then stage 4 |
-| The Combat rating or the Odds of a Mission | They stay wrong, also after learning from such Combats | Learning and testing, then stage 4 |
-| The Basic Autopilot AI | The Limit cases allow a Victory and the winner is foretold well, but it still loses, e.g. because it buys badly | Stage 4 |
-| The Tactical AI | Somebody acts foolishly in a fight that was watched. A [Tactical AI test](../../design/ui/screens/test-suite-screen.md#glossary) comes first, then the change. | All of stage 3, then stage 4 |
+| What a Player is estimated to have | It lies far from what a Player had in real Campaigns, e.g. in the number of Agents | Step 3, and step 5 only where the teams change much |
+| The [Usual losses](result-basis.md#the-usual-losses) | They lie far from what the Agents lose in the Campaigns that are fought | Step 4 |
+| The choice of the teams that fight | The winner is foretold badly in Campaigns, and well once some of these Combats have been learned from | [Learning and testing](#learning-and-testing), then step 6 |
+| The Combat rating or the Odds of a Mission | They stay wrong, also after learning from such Combats | Learning and testing, then step 6 |
+| The Basic Autopilot AI | The Limit cases allow a Victory and the winner is foretold well, but it still loses, e.g. because it buys badly | Steps 4 and 6 |
+| The Tactical AI | Somebody acts foolishly in a fight that was watched. A [Tactical AI test](../../design/ui/screens/test-suite-screen.md#glossary) comes first, then the change. | All of step 5, then step 6 |
 | A Balance target | A Limit case shows that it cannot be met, or it is met and the game is no fun. That it is missed is no reason. | Nothing, but only the Game designer changes one |
+
+# Combat setups
+
+What is learned from Combats depends on which Combats are fought. So it has to be clear who chooses the [Combat setups](../../design/mechanics/tactical-combat.md#play), and by which rules. Today only the team of Agents is chosen, because each kind of [Mission site](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) always has the same Enemies and the same [Combat map](../../design/mechanics/tactical-combat.md#combat-map):
+
+| Part of a Combat setup | Today | What may change later |
+| --- | --- | --- |
+| Kind of Mission site | Every kind takes its turn | New kinds |
+| Enemies | Always the same for a kind of Mission site | Several groups for one kind |
+| Combat map | Always the same for a kind of Mission site | Several maps for one kind |
+| Team of Agents | Chosen: how many go, their levels, their equipment, and their [exhaustion](../../design/mechanics/agents-spec.md#condition-of-a-combatant) | As today |
+
+## By which rules they are chosen
+
+The rules stand where the Combats are described for which they are made:
+
+- **For an [Odds sample](../../design/mechanics/odds-of-a-mission.md#glossary),** [Which teams fight](../../design/mechanics/odds-of-a-mission.md#which-teams-fight) says how its many different teams are drawn.
+- **For [Match-ups](../../design/ui/screens/values-screen.md#glossary),** [Which Match-ups count](#which-match-ups-count) says how their teams are built, and what is changed in them.
+- **For both,** [Whether they were the right Combats](#whether-they-were-the-right-combats) says how a wrong choice is noticed and repaired.
+
+## Who changes them
+
+The rules belong to the Game designer alone. Whoever chooses what is fought can make any number look good, so the agent, whose work the Combats judge, must not change the rules by itself:
+
+| When | Who | What they may do |
+| --- | --- | --- |
+| 4. Check the limits | The agent | Draw the teams anew by the rules, because other values give a Player other teams. It changes no rule. |
+| Balance report | The agent | Suggest a change of the rules, with the reason, e.g. "teams with two kinds of Weapon are foretold badly, so there should be more of them" |
+| 7. Play and decide | The Game designer | Accept a suggestion, or say what else is to be fought. It holds from the next lap on, and the audit log keeps it. |
 
 # Balance targets
 
@@ -152,7 +199,7 @@ The game is balanced when every Balance target holds and the Game designer likes
 
 # Limit cases
 
-Before anybody tunes a value, the Game designer should know what the game allows at all. E.g., where a Campaign cannot be won even by somebody who wins every Mission, no other price of a rifle will help. So every Balance pass begins with the Limit cases:
+Before anybody tunes a value, the Game designer should know what the game allows at all. E.g., where a Campaign cannot be won even by somebody who wins every Mission, no other price of a rifle will help. So no fight comes before the Limit cases that dice decide:
 
 | Limit case | How it is played | What it tells |
 | --- | --- | --- |
@@ -165,7 +212,8 @@ Before anybody tunes a value, the Game designer should know what the game allows
 
 They split the balance into two tasks that can be solved one after the other. The first is a Campaign that can still be won with a certain share of the Missions, and the second is Combats of which a good Player wins that share. As long as both are looked at together, a lost Campaign does not tell which of the two is wrong.
 
-- **With and without losses:** each case that [dice decide](../../design/foundation/variants.md#cheats) must be played twice: once with no losses, as the best case, and once with the [Usual losses](result-basis.md#the-usual-losses).
+- **When they are played:** those that dice decide are step 4 of the [Balance pass loop](#balance-pass-loop). They take minutes, because nobody fights. The one in which a side always hits tells about fights and not about the Campaign, so it belongs to step 5. It is played only when something about fights has changed.
+- **With and without losses:** each case that [dice decide](../../design/foundation/variants.md#cheats) must be played twice: once with no losses, as the best case, and once with the [Usual losses](result-basis.md#the-usual-losses). These are not fought for here. They are known from the last Campaigns that were played with Tactical combats, except in the very first lap.
 - **A true limit, or close to one:** only what is worked out is a true limit. A Campaign that an [Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access) plays with a Cheat comes close to one, because somebody else could use the same Cheat better. So the results must say which is which.
 - **A check of everything else:** no Campaign without a Cheat may do better than the best Limit case. Where one does, the game or the measurement has a mistake, which must be found before anything else is measured.
 
@@ -218,31 +266,21 @@ What is learned is only as good as the Combats from which it is learned. Three q
 
 After the last of these remedies the numbers are either right for Campaigns or still wrong. If they are right, the wrong Combats had been chosen, and that is repaired with it. Where the [Campaign estimator](../../design/ui/campaign-estimator.md#glossary) had led to the wrong teams, it is corrected as well. If they are still wrong, what foretells the winner misses something that matters, e.g. how open a Combat map is. Then more Combats do not help, and it has to be built otherwise.
 
-# Rounds of a Balance pass
+# How the agent tries out Variants
 
-A Balance pass brings the game closer to its Balance targets. It goes round, and each round takes the same steps:
+In steps 2 to 6 of the [Balance pass loop](#balance-pass-loop) the agent works alone. It begins at the lowest Balance tier that misses a Balance target. After each change that tier is measured again, and so is every tier above it.
 
-| Step | What is done |
-| --- | --- |
-| Ask | The agent reads the study of the last Balance pass, lays the Balance targets beside what was measured last, and sends a [Balancing request](balancing.md#balancing-request). Nothing is played before the answer. |
-| Measure | The Limit cases and the Balance tiers are played with the values as they are, as far as that is not known yet. |
-| Try out | The approved [Variants](../../design/foundation/variants.md#glossary) are played, one change at a time, [through three gates](#three-gates-for-a-variant). |
-| Confirm | What helped is played again on seeds that had no part in finding it, and with Tactical combats. |
-| Report | The Game designer learns what was found, what is suggested, and the names of everything that was played. |
-| Decide | The Game designer says what goes into the game. Only what is at [Permission level](balancing.md#glossary) 3 may the agent decide by itself. |
+Five rules keep the results worth something:
 
-The work begins at the lowest Balance tier that misses a Balance target. After each change that tier is measured again, and so is every tier above it.
-
-Four rules keep the results worth something:
-
+- **Nothing is tried twice:** before the agent suggests a Variant, it must look through every [audit log](#balance-pass-audit-log) for one like it. One that was rejected may be tried again only where something on which its rejection rested has changed since, and the agent says what.
 - **No value without Tactical combats:** Campaigns with [Modeled odds](result-basis.md#modeled-odds) are fast enough to search with, but they only estimate how a Tactical combat ends. So nothing may go into the game that only these have judged.
 - **No Quick combats:** a Balance pass uses no [Quick combat](result-basis.md#quick-combats) for anything, also not to search.
 - **What changes a fight is fought:** the Odds of a Mission know nothing of a [Variant](../../design/foundation/variants.md#glossary) that changes what happens in a fight, e.g. the damage of a Weapon. With [Modeled odds](../../design/mechanics/odds-of-a-mission.md#glossary), whole Campaigns would tell that it changes nothing. So they must be played with Tactical combats, unless the Odds model has learned with that Variant first.
-- **One side is held still:** the Basic Autopilot AI plays the Campaigns by which the values are judged. If both changed together, no result would tell which of the two it came from. So the Basic Autopilot AI must stay as it is while values are tried, and the values while the Basic Autopilot AI is improved. When it is the Basic Autopilot AI that plays badly, the agent tells the Game designer, and that work is done first.
+- **One side is held still:** the Basic Autopilot AI plays the Campaigns by which the values are judged. If both changed together, no result would tell which of the two it came from. So the Basic Autopilot AI must stay as it is while values are tried, and the values while the Basic Autopilot AI is improved. The same holds for the Tactical AI. When it is an AI that plays badly, the agent says so in the Balance report, and that work is done before the next lap.
 
 ## The first values
 
-Nothing can be measured without values. E.g., without prices nobody can tell what a Player can buy by Turn 50. So the Game designer begins. On the [Values screen](../../design/ui/screens/values-screen.md#glossary) they look through the values, change what they do not agree with, keep it as a [Variant](../../design/foundation/variants.md#glossary), and tell the agent its name. They may also leave this to the agent. The agent then looks through every value, writes down what makes no sense to it, and changes nothing. After a round the Game designer sees the Variant of the agent beside their own, and takes from it what convinces them.
+Nothing can be measured without values. E.g., without prices nobody can tell what a Player can buy by Turn 50. So the Game designer begins. On the [Values screen](../../design/ui/screens/values-screen.md#glossary) they look through the values, change what they do not agree with, keep it as a [Variant](../../design/foundation/variants.md#glossary), and tell the agent its name, so that it is tried out from the next lap on. They may also leave this to the agent. The agent then looks through every value, writes down what makes no sense to it, and changes nothing. With the Balance report the Game designer sees the Variant of the agent beside their own, and takes from it what convinces them.
 
 ## Three gates for a Variant
 
@@ -288,10 +326,6 @@ Chance alone moves every share that is measured. In 95 of 100 cases it moves one
 
 E.g., when 6 of 12 Campaigns are won, the real share may lie anywhere from 22% to 78%. So 12 Campaigns show that something is broken, and it takes about 200 to show that a change has helped.
 
-## The report
-
-A Balance pass must end with a [Balance report](balance-report.md#parts), which tells the Game designer what came out and what to decide next. The next Balance pass begins by reading it.
-
 # How far the agent is trusted
 
 That the Balance targets hold does not prove that the agent balances well. E.g., the Basic Autopilot AI also wins most Campaigns when every Enemy is weak, and then the game is boring. So the Game designer checks the agent in three more ways:
@@ -299,29 +333,29 @@ That the Balance targets hold does not prove that the agent balances well. E.g.,
 | Check | What the Game designer does | What the agent does | What it shows |
 | --- | --- | --- | --- |
 | Planted mistakes, before the agent goes round alone for the first time | Secretly spoils one value, e.g. halves the damage of a Weapon | A new agent looks for what is wrong. It must not be able to see the change, e.g. in the Git history. | Whether the agent finds the real cause, since the Game designer knows it |
-| Predictions, in every round | Compares them with the results | Writes down before each run what it expects, e.g. "this price raises the Missions Won from 40% to 55%" | Whether the agent understands the game well enough to change values alone |
-| A hidden expectation, in every Balance pass | Keeps one or two to themselves, e.g. that Recruits are still useful late, and looks at them after the Balance pass | Learns only that they exist, and must not ask what they are | Whether the game has become better, and not only its numbers |
+| Predictions, before every run | Compares them with the results | Writes down before each run what it expects, e.g. "this price raises the Missions Won from 40% to 55%" | Whether the agent understands the game well enough to change values alone |
+| A hidden expectation, in every Balance pass | Keeps one or two to themselves, e.g. that Recruits are still useful late, and looks at them with each Balance report | Learns only that they exist, and must not ask what they are | Whether the game has become better, and not only its numbers |
 
-The results decide how much the agent may do alone. At first it only suggests. When the checks go well, the Game designer lets it go round loop 1 alone, then loop 2, and then loop 3, each with the Permission levels that they give for it. Loop 4 always stays with the Game designer.
+The results decide how much the agent may do alone. At first it only suggests. When the checks go well, the Game designer opens the [Balance categories](balancing.md#balance-categories) of loops 1 and 2 to it, then those of loop 3, and then those of loop 4. Loop 5 always stays with the Game designer.
 
 ## Commands and judgement
 
-In the end one message should be enough, e.g. "You may change what equipment costs and nothing else, and every Balance target has to hold". The agent then goes round the first three loops alone and comes back with a proposal.
+In the end one message should be enough, e.g. "You may change what equipment costs and nothing else, and every Balance target has to hold". The agent then goes round the first four loops alone and comes back with a Balance report.
 
-A Balance pass can only be left alone like that when nothing depends on the agent being careful. So whatever is done the same way every time must be done by a command, and only what needs judgement by the agent:
+The agent can only be left alone like that when nothing depends on the agent being careful. So whatever is done the same way every time must be done by a command, and only what needs judgement by the agent:
 
-| Part of the work                                                                             | Who does it       |
-| -------------------------------------------------------------------------------------------- | ----------------- |
-| Playing, finding numbers, comparing with the Balance targets, and writing everything down    | A command         |
-| Finding out why a Balance target is missed, choosing what to try next, and noticing nonsense | The agent         |
-| Setting the Balance targets and the Permission levels, and judging whether the game is fun   | The Game designer |
+| Part of the work | Who does it |
+| --- | --- |
+| Playing, finding numbers, comparing with the Balance targets, and writing everything down | A command |
+| Finding out why a Balance target is missed, choosing what to try next, and noticing nonsense | The agent |
+| Setting the Balance targets and the [Permission levels](balancing.md#glossary), and judging whether the game is fun | The Game designer |
 
 - **The exam stays as it is:** the agent must change neither a Balance target nor the Combats to test with because of a result. Otherwise it could pass by changing the exam.
 - **It may be impossible:** where a Balance target cannot be met with what is approved, the agent must say so and name what it would need, and must not force it.
 
 ## The command of a Balance pass
 
-`npm run balance:pass` in the [Implementation repo](implementation-placement.md#glossary) holds a Balance pass together. It is told once what the Game designer has approved. From then on it plays every run itself, refuses whatever goes further, and keeps all of it under one name, e.g. `b-k3f9`. In a Balance pass the agent must play everything by this command, because whatever is played beside it is neither checked nor written down.
+`npm run balance:pass` in the [Implementation repo](implementation-placement.md#glossary) plays the part of a Balance pass that the agent does alone, i.e. steps 2 to 6. It is told once what the Game designer has approved. From then on it plays every run itself, refuses whatever goes further, and keeps all of it under one name, e.g. `b-k3f9`. In a Balance pass the agent must play everything by this command, because whatever is played beside it is neither checked nor written down.
 
 | Step | What it does |
 | --- | --- |
@@ -332,15 +366,35 @@ A Balance pass can only be left alone like that when nothing depends on the agen
 | `learn` | Has the Odds model learn with a Variant that changes what happens in a fight |
 | `confirm` | Plays a Variant that was kept once more, with other seeds |
 | `wait` | Says that the Game designer is waited for from now on |
-| `end` | Ends the Balance pass, and the approval with it |
+| `end` | Ends the part of the agent, and the approval with it. The Balance report is written then, and the Balance pass itself goes on with step 7. A further lap of loop 5 begins with `begin` and gets a name of its own. |
 
-Without a step it prints how far the Balance pass is and where the time went. Before each run the agent must say what it expects of the result, and the command does not begin without that.
+Without a step it prints how far the agent is and where the time went. Before each run the agent must say what it expects of the result, and the command does not begin without that.
 
 It refuses the following before anything is played, and says why:
 
 - **A Variant that was not approved:** it changes a value of a [Balance category](balancing.md#balance-categories) that is not at level 2 or 3, or one that belongs to none of them, or it has a [Cheat](../../design/foundation/variants.md#glossary).
 - **More than was approved:** more Variants, more runs of a kind, or more time.
-- **Another exam:** a Balance target or a Combat to test with is no longer the one with which the Balance pass began.
+- **Another exam:** a Balance target or a Combat to test with is no longer the one with which it began.
 - **One more try when nothing helps any more:** the last three Variants were not kept.
 
 The command changes nothing in the game. What is decided at the end goes into it like every other change.
+
+# Balance pass audit log
+
+A Variant that was rejected is worth as much as one that was accepted, but only when somebody finds it again. So each Balance pass must have an audit log: a specification of the [Autopilot Studies family](../autopilot-studies/about-autopilot-studies.md), named by the day of its first Balance report, e.g. `balance-pass-2026-12-29.md`. The agent begins it with that Balance report and adds each further one as soon as it is there. So nothing is lost when a Balance pass takes weeks.
+
+It must have these parts in this order. A part of which there is nothing to say stays, and says so.
+
+| Part | What stands there | What it is good for |
+| --- | --- | --- |
+| What came of it | [How the Balance pass ended](#how-a-balance-pass-ends). When it is done: which Variant went into the game, on which day, and with which commit. When it is given up: on which day, and why. Until then: "still open" | To see at a glance why the game has the values that it has |
+| Every Variant that was tried | One table over all Balance reports: its name, what it changed, how many laps it took, how far it came, what came out, and whether it was approved or rejected | To try nothing twice |
+| Why each one was rejected | The step at which it failed, the number that decided, and the words of the Game designer where they decided | To know when it is worth trying again, e.g. after another value has changed |
+| Each Balance report | A section for each, named by its day: what was approved for it, the [report with its charts](balance-report.md#parts), the names of everything that was played, and what the Game designer decided, also about [Combat setups](../../design/mechanics/tactical-combat.md#play) and AIs | To look up any result again |
+| What is still open | Suggestions that nobody has tried, and questions that the Game designer has not answered. [TODOs](../../governance/process/todos.md) leads to them. | To begin the next Balance pass |
+
+What a Balance report said stays as it was, because it is the record of its day. Only the other parts change with what is decided later.
+
+# TODOs
+
+- TODO (later): The command of a Balance pass still has the Tactical combats fought in which one side always hits, whenever it plays the full sample of the Limit cases. They are to be played with the fights, and only when something about fights has changed, as [Limit cases](#limit-cases) says.

@@ -150,7 +150,7 @@ const legend = '<!-- visual: legend -->\n\n| What is drawn | What it shows |\n| 
 
 /** The Result basis of a chart, with its mark, in which `missions` says what decided the Missions. */
 function basisWith(mode: string): string {
-  return `<!-- visual: basis -->\n\n| Part | Campaigns | Autopilot AI | Combat mode | Combat rating | Values |\n| --- | --- | --- | --- | --- | --- |\n| Line | Autopilot runs, 200 | Basic | ${mode} | – | Baseline |\n\n`
+  return `<!-- visual: basis -->\n\n| Part | Campaign mode | Autopilot AI | Combat mode | Combat rating | Values |\n| --- | --- | --- | --- | --- | --- |\n| Line | Autopilot run, 200 Campaigns | Basic | ${mode} | – | Baseline |\n\n`
 }
 
 /** The files of drawings, as a run on the repository finds them. */
@@ -371,7 +371,7 @@ describe('the drawings of the documents', () => {
       `${at} the Result basis of "Line" has "Dice" under "Combat mode", which begins with none of: Tactical – Simultaneous; Tactical – Turn-based; Modeled odds; Mission dice; Assumed share; –.`,
     ])
     expect(findingsWith(basisWith('–').replace('Combat rating', 'Rating'))).toEqual([
-      `${at} a Result basis has the columns Campaigns, Autopilot AI, Combat mode, Combat rating, Values after its first one.`,
+      `${at} a Result basis has the columns Campaign mode, Autopilot AI, Combat mode, Combat rating, Values after its first one.`,
     ])
   })
 

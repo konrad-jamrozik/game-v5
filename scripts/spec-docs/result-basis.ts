@@ -12,7 +12,7 @@ const MODE = 'Combat mode'
 
 /** The columns after the first one, which names the part of the chart, and how an answer in each of them begins. */
 const ANSWERS: readonly (readonly [column: string, starts: readonly string[]])[] = [
-  ['Campaigns', ['Autopilot runs', 'Campaign estimator', 'Player', NONE]],
+  ['Campaign mode', ['Autopilot run', 'Campaign estimator', 'Player', NONE]],
   ['Autopilot AI', ['Basic', NONE]],
   [MODE, ['Tactical – Simultaneous', 'Tactical – Turn-based', 'Modeled odds', 'Mission dice', 'Assumed share', NONE]],
   ['Combat rating', ['Baseline', 'Variant', NONE]],

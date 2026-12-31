@@ -13,7 +13,7 @@ import { pagePath } from './site.ts'
  * that whoever changed one can look at it. No check tells whether a drawing is right.
  *
  * Usage: `npm run docs:look -- <document> [--only <drawing>] [--width <pixels>]`, e.g.
- * `npm run docs:look -- balance-pass --only five-stages --width 390` for how a phone shows it. The pictures lie in
+ * `npm run docs:look -- balance-pass --only balance-pass-loop --width 390` for how a phone shows it. The pictures lie in
  * `dist/look` afterwards. A browser is started by the Playwright of the Implementation repo beside this one.
  */
 

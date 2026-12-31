@@ -1,13 +1,15 @@
 ---
 name: balance-the-game
-description: Carry out a Balance pass with the Game designer, from the request for approval to the report. Use when the Game designer asks to balance something, e.g. "Balance the Weapons", to tune a price, a reward, the Enemies, or any other value, to tell whether the game is balanced or a Campaign can be won, or to go on from the last Balance pass. It plays and changes nothing before the Game designer has approved a Balancing request.
+description: Carry out a Balance pass with the Game designer, from the request for approval until a Variant is in the game. Use when the Game designer asks to balance something, e.g. "Balance the Weapons", to tune a price, a reward, the Enemies, or any other value, to tell whether the game is balanced or a Campaign can be won, or to go on from the last Balance pass. It plays and changes nothing before the Game designer has approved a Balancing request.
 ---
 
 # Balance the game
 
-Two specifications own the rules of this work. [Balancing](../../../docs/specs/implementation/mandatory/balancing.md) says what needs approval, and [Balance Pass](../../../docs/specs/implementation/mandatory/balance-pass.md) says when the game is balanced, through which five stages the values pass, and how a Balance pass goes. Read both in full first, and let them win when this skill disagrees.
+Two specifications own the rules of this work. [Balancing](../../../docs/specs/implementation/mandatory/balancing.md) says what needs approval, and [Balance Pass](../../../docs/specs/implementation/mandatory/balance-pass.md) says when the game is balanced, and through which steps and loops a Balance pass goes. Read both in full first, and let them win when this skill disagrees.
 
-"Balance the Weapons" is all that the Game designer has to say. The answer to it is a Balancing request, i.e. step 2, and nothing is played before they approve it. One exact change that they name themselves, e.g. "set the price of the rifle to 40", is no Balance pass: use the `apply` skill.
+A Balance pass is done only when a Variant is in the game, so it may need this skill several times. Each time is one lap of loop 5: it begins with a Balancing request, i.e. step 1 of the [Balance pass loop](../../../docs/specs/implementation/mandatory/balance-pass.md#balance-pass-loop), and ends with a Balance report and what the Game designer decides about it, i.e. steps 7 and 8. The numbers of the sections below are those of this skill.
+
+"Balance the Weapons" is all that the Game designer has to say. The answer to it is a Balancing request, i.e. section 2, and nothing is played before they approve it. One exact change that they name themselves, e.g. "set the price of the rifle to 40", is no Balance pass: use the `apply` skill.
 
 Every command below runs in `game-v5-impl-web`. Start one at a time, since each keeps most of the computer busy. The beginning of its script names all of its options.
 
@@ -15,7 +17,7 @@ Every command below runs in `game-v5-impl-web`. Start one at a time, since each 
 
 Nothing in this step plays anything new, so it needs no approval.
 
-1. Read the study of the last Balance pass, the newest `balance-pass-*.md` in `docs/specs/implementation/autopilot-studies/`: what it suggests, what the Game designer has decided about it since, and what it says should go better next time.
+1. Read the audit log of the last Balance pass, the newest `balance-pass-*.md` in `docs/specs/implementation/autopilot-studies/`: whether it is still open, what its last Balance report suggests, what the Game designer has decided about it since, and what should go better next time. When it is still open, this work goes on with it, and otherwise a new Balance pass begins. Look through the older audit logs as well for every Variant that was rejected, and suggest none of them again without a new reason.
 2. Lay the Balance targets beside what was measured last: `npm run balance:targets`. When the Game designer has named a Variant with their values, e.g. `my-prices`, add `--variant my-prices`, here and to every command that judges the values.
 3. See how a Campaign goes on average with these values: `npm run balance:estimate`. The [Campaign Estimator](../../../docs/specs/design/ui/campaign-estimator.md) says how far it can be trusted.
 4. Find the lowest Balance tier that misses a Balance target or of which nothing is known. When the request names a part of the game, e.g. the Weapons, begin at the tier in which that part is measured.
@@ -57,7 +59,7 @@ A tier that was measured already with the same values is not played again. Then 
 
 1. **Signs of a defect,** with `npm run autopilot:read -- <Launch>`. A run that failed or shows one has to be understood before any number counts.
 2. **The Limit cases.** What cannot be reached even there, no other value of a tier can reach. Where a Campaign without a Cheat did better than the best Limit case, look for the mistake first.
-3. **The lowest tier that misses a Balance target.** Step 5 finds out why it does.
+3. **The lowest tier that misses a Balance target.** Section 5 finds out why it does.
 
 ## 5. Find the causes
 
@@ -93,9 +95,10 @@ Stop when one of the reasons under [When the agent stops](../../../docs/specs/im
 
 ## 8. Report
 
-1. **End the Balance pass** with `npm run balance:pass -- end`, and print its report once more. Where the time went and what was foretold stand in it already.
-2. **Write the study** `docs/specs/implementation/autopilot-studies/balance-pass-<yyyy-mm-dd>.md`, with the [parts of a Balance report](../../../docs/specs/implementation/mandatory/balance-report.md#parts) as its sections, the Balancing request word for word, and the names of everything that was played. It shows its results by [Visuals](../../../docs/specs/governance/conventions/visual-conventions.md), as the study before it does, whose drawings are in `visuals/`. Every chart of the Artifact goes along into it. Add it to the family's overview and to `docs/specs/word-budgets.json`, and publish it as `AGENTS.md` says.
+1. **End your part of the Balance pass** with `npm run balance:pass -- end`, and print its report once more. Where the time went and what was foretold stand in it already.
+2. **Write the [audit log](../../../docs/specs/implementation/mandatory/balance-pass.md#balance-pass-audit-log)** `docs/specs/implementation/autopilot-studies/balance-pass-<yyyy-mm-dd>.md`, or go on with it when this Balance pass has one. The Balance report becomes a section of it, with the [parts of a Balance report](../../../docs/specs/implementation/mandatory/balance-report.md#parts), the Balancing request word for word, and the names of everything that was played. It shows its results by [Visuals](../../../docs/specs/governance/conventions/visual-conventions.md), as the audit log before it does, whose drawings are in `visuals/`. Every chart of the Artifact goes along into it. Bring its other parts up to date too, above all the table of every Variant that was tried. Add a new one to the family's overview and to `docs/specs/word-budgets.json`, and publish it as `AGENTS.md` says.
 3. **Tell the Game designer** the same in chat, in this order: the Balance targets before and after, the suggested values, what was tried and given up, three Autopilot runs to watch, and what you would do next. Put each suggestion so that they can say yes or no to it: the value of today, the new one, the reason, how sure you are, and what has to be measured again after it. They look at your Variant beside theirs on the Values screen.
-4. **Let them decide.** What they accept goes into the game through the `apply` skill. What is at level 3 you put into the game the same way without waiting, and name each such change.
-5. **Correct this skill** where it led you astray or left something out, so that the next Balance pass has it easier.
-6. From then on everything is at level 0 again. The next round begins with a new request.
+4. **Let them play and decide.** With "not yet", the Balance pass stays open, and the next lap begins with section 1. With a yes, everything that they accept goes into the game through the `apply` skill. What is at level 3 you put into the game the same way without waiting, and name each such change. Only they may close a Balance pass as given up.
+5. **Bring the audit log to its end:** write into it what they decided, why each Variant was rejected, in their own words where they decided, and which Variant went into the game with which commit. Do the same when they give the Balance pass up.
+6. **Correct this skill** where it led you astray or left something out, so that the next lap has it easier.
+7. From then on everything is at level 0 again. The next lap begins with a new request.

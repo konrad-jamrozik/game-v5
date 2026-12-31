@@ -55,7 +55,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 - [Developer Access](../../design/foundation/developer-access.md#todos): Define the terms of the [Inspection contract](../../design/foundation/developer-access.md#inspection-contract) without duplicating shared definitions, and add them to the Glossary.
 - [Developer Access](../../design/foundation/developer-access.md#todos): State which further [Player cheat actions](../../design/foundation/developer-access.md#player-cheat-actions) are needed beyond adding money and adding Agents.
 - [Leads and Progression](../../design/mechanics/leads-and-progression.md#todos): Decide whether the [Turn report](../../design/foundation/campaign-state.md#glossary) holds the Faction that a Lead's completion made Eliminated, and the Campaign that a Lead's completion won, as it holds both for a Won Mission; today the player learns of them only from the Faction and from the [Campaign ending](../../design/mechanics/domain-model.md#campaign-standing).
-- [Result Basis](../../implementation/mandatory/result-basis.md#todos): Whether four tools stop using Quick combats, as the agent recommends. They still do, although [no result may rest on them](../../implementation/mandatory/result-basis.md#quick-combats): an Odds sample and a Match-up run choose with them how many Agents each team has, the [Test team](../../design/ui/screens/values-screen.md#glossary) of the Values screen fights them as soon as a value changes, and a [What-if](../../design/ui/screens/autopilot-simulator.md#glossary) can fight them beside Tactical combats. The odds would choose the size of the teams, and a What-if would fight only Tactical combats. The Test team would show what a changed Weapon does only after minutes, because the odds know nothing of the change.
+- [Result Basis](../../implementation/mandatory/result-basis.md#todos): Whether four tools stop using Quick combats, as the agent recommends. They still do, although [no result may rest on them](../../implementation/mandatory/result-basis.md#quick-combats): an Odds sample and a Match-up run choose with them how many Agents each team has, the [Test team](../../design/ui/screens/values-screen.md#glossary) of the Values screen fights them as soon as a value changes, and a [What-if](../../design/ui/screens/autopilot-simulator.md#glossary) can fight them beside [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map). The odds would choose the size of the teams, and a What-if would fight only Tactical combats. The Test team would show what a changed Weapon does only after minutes, because the odds know nothing of the change.
 - [Result Basis](../../implementation/mandatory/result-basis.md#todos): Whether the [Autopilot simulator](../../design/ui/screens/autopilot-simulator.md#glossary) and the reports of the game say "Modeled odds" where they say "Settled quickly" today, as the agent recommends. The button of the Player would stay "[Settle quickly](../../design/mechanics/missions.md#glossary)", because it says what it does.
 
 # What waits for something else
@@ -70,7 +70,7 @@ These Set-aside tasks need nothing from the Game designer at the moment.
 
 # What the specifications leave for later
 
-68 TODOs are planned for later and ask for no decision. Each stands in the specification that it belongs to.
+69 TODOs are planned for later and ask for no decision. Each stands in the specification that it belongs to.
 
 ## Conventions
 
@@ -179,6 +179,8 @@ These Set-aside tasks need nothing from the Game designer at the moment.
 
 ## Mandatory
 
+- [Balance Pass](../../implementation/mandatory/balance-pass.md#todos)
+  - The command of a Balance pass still has the Tactical combats fought in which one side always hits, whenever it plays the full sample of the Limit cases. They are to be played with the fights, and only when something about fights has changed, as [Limit cases](../../implementation/mandatory/balance-pass.md#limit-cases) says.
 - [Balance Report](../../implementation/mandatory/balance-report.md#todos)
   - The data of the report and the command that builds the page, in [Forms of the report](../../implementation/mandatory/balance-report.md#forms-of-the-report). Until then, the agent writes both by hand.
   - Suggestions as Variants, in [Suggestions](../../implementation/mandatory/balance-report.md#suggestions).
@@ -417,11 +419,11 @@ Finished when the Game designer is content with how a Turn-based Tactical combat
 - T3 thread ID: `5ffe6be4-9fa6-4f33-b9cd-a9e63a994b92`
 - Waits for: the Game designer, who says whether the Balance Report specification is right
 
-Specify how a Balance pass reports, and let the Game designer try out its suggestions, and Variants of their own, on the Values screen. The proposal is the page "From balance report to Variants", <https://claude.ai/artifact/VxaEeY4VUojGuGJBocxRLn>. On 2026-12-29 the Game designer decided that this comes before any suggestion of the first report is applied.
+Specify how the agent reports in a Balance pass, and let the Game designer try out its suggestions, and Variants of their own, on the Values screen. The proposal is the page "From balance report to Variants", <https://claude.ai/artifact/VxaEeY4VUojGuGJBocxRLn>. On 2026-12-29 the Game designer decided that this comes before any suggestion of the first report is applied.
 
 On 2026-12-30 the Game designer said yes to the questions G to L of that page:
 
-- G: the workflow diagram is right. [Balance Pass](../../implementation/mandatory/balance-pass.md#the-entire-process) has it, and marks as planned what is not built yet. Each of the steps 3 to 5 below that builds such a part removes its mark.
+- G: the workflow diagram is right. Later on the same day they had it joined with the five stages into the [Balance pass loop](../../implementation/mandatory/balance-pass.md#balance-pass-loop). What of it is not built yet stands in the steps 3 to 5 below.
 - H: the report is specified as the first one is, and they review the details in [Balance Report](../../implementation/mandatory/balance-report.md).
 - I: the report is kept as data from which a command builds the page.
 - J: the charts stand on the tabs of the Values screen where they belong.
@@ -446,16 +448,16 @@ Finished when the Game designer can open a report on the Values screen, save a V
 - T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
 - Waits for: the task "Specify the Balance report and open it on the Values screen"
 
-Balance the whole Campaign, together with the Game designer, now that every Mission is a Tactical combat. The `balance-the-game` skill carries it out. It begins with the study of the first [Balance pass](../../implementation/mandatory/balance-pass.md#rounds-of-a-balance-pass), [Balance Pass Study, 2026-12-29](../../implementation/autopilot-studies/balance-pass-2026-12-29.md). That Balance pass only measured and changed nothing. Its study says how far the game is from each Balance target and why, and which changes the agent suggests.
+Balance the whole Campaign, together with the Game designer, now that every Mission is a Tactical combat. The `balance-the-game` skill carries it out. It is a new [Balance pass](../../implementation/mandatory/balance-pass.md#balance-pass-loop), which begins with the Balance report of the first one, in [Balance Pass Audit Log, 2026-12-29](../../implementation/autopilot-studies/balance-pass-2026-12-29.md). The first one only measured, and on 2026-12-30 the Game designer gave it up. Its Balance report says how far the game is from each Balance target and why, and which changes the agent suggests.
 
 The Game designer wants to help with the balance, so do not start it alone. On 2026-12-29 they liked the report but did not want its suggestions applied yet, so "Specify the Balance report and open it on the Values screen" comes first. After that it goes on in this order:
 
-1. They read the study, or the page "First balance report", <https://claude.ai/artifact/WrPDtj61i5b9fA7nPqyPkr>, which tells the same with charts. At its end the page asks them six questions, A to F, which wait until then.
+1. They read that Balance report, or the page "First balance report", <https://claude.ai/artifact/WrPDtj61i5b9fA7nPqyPkr>, which tells the same with charts. At its end the page asks them six questions, A to F, which wait until then.
 2. They say which suggestions may be tried out, and give the Permission levels for them.
-3. They also decide whether the Basic Autopilot AI is repaired before the values are tuned. On 2026-12-28 they wanted it to wait, and the study gives a reason to begin with it.
-4. The next Balance pass tries out what they approved, and what they accept goes into the game through the `apply` skill.
+3. They also decide whether the Basic Autopilot AI is repaired before the values are tuned. On 2026-12-28 they wanted it to wait, and the Balance report gives a reason to begin with it.
+4. The agent tries out what they approved and brings a new Balance report. This goes round until they accept a Variant, which then goes into the game through the `apply` skill.
 
-Two rules of the Balance passes are to be decided with it, which [the first study of balance left open](../../implementation/autopilot-studies/balance-pass-2026-12-29.md#where-to-go-on):
+Two rules of the Balance passes are to be decided with it, which [the first one left open](../../implementation/autopilot-studies/balance-pass-2026-12-29.md#what-is-still-open):
 
 - Whether the Balance target for Response Missions of operation level 3 counts until Turn 150 in place of Turn 100. The agent recommends it if the Factions grow more slowly.
 - Whether the values that belong to no Balance category get one of their own, e.g. what an Upgrade does. The agent recommends it.
@@ -472,7 +474,7 @@ Finished when every Balance target holds, or the Game designer is content withou
 Let the agent do more of a Balance pass alone, step by step, as [How far the agent is trusted](../../implementation/mandatory/balance-pass.md#how-far-the-agent-is-trusted) says. It begins after the next Balance pass, and goes in this order:
 
 1. The Game designer secretly spoils one value, and a new agent looks for what is wrong.
-2. When the agent finds it, a Balance pass goes on overnight without the Game designer, within what they approved.
+2. When the agent finds it, it goes round the loops overnight without the Game designer, within what they approved.
 3. Only then decide whether a program that uses the Claude Agent SDK should carry out the Balance passes in place of a T3 thread. It is worth the work when a Balance pass has to go on for days without an open thread, or when several agents should work on one at once. The command `npm run balance:pass` stays the same either way.
 
 Finished when the Game designer has decided about the last step.

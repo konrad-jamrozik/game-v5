@@ -5,7 +5,7 @@
 | Spec ID | RBASIS |
 | Family | Mandatory |
 | Audience | Game designer, AI designer, Implementer |
-| Owns | Which ways there are to play a Campaign and to decide a Mission when something is measured or estimated, which of them go together, what each is used for, and how every result says which ones it rests on. |
+| Owns | Which Campaign modes and which Combat modes there are when something is measured or estimated, which step of a Balance pass uses which of them and what for, and how every result says which ones it rests on. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Implementation Specification Conventions](../../governance/conventions/implementation-spec-conventions.md) |
 
 # Overview
@@ -14,13 +14,14 @@ A number about the game means little until it is known how it came about. That 7
 
 So every result has a Result basis: five short answers that say who played, in which Combat mode the Missions were decided, and with which values. There are only a few such answers, and each has one name. Whoever knows the names sees at a glance how much a chart is worth, and whether two charts may be compared.
 
-This document is the place to look the names up. It says first which ways there are to play a Campaign, and then what each Combat mode leaves out. The last table says which of them go together, and what for.
+This document is the place to look the names up. It says first which Campaign modes there are, and then what each Combat mode leaves out. At the end it shows which step of a Balance pass uses which of them, and what for.
 
 # Glossary
 
 | Term | Definition |
 | --- | --- |
 | Result basis | How a result about the game came about, in the [five answers](#five-answers) that every chart and every report gives. |
+| Campaign mode | [Who or what takes a Campaign](#campaign-modes) from [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns) to Turn when a result about the game is made: an [Autopilot run](../../design/ui/screens/autopilot-simulator.md#glossary), the [Campaign estimator](../../design/ui/campaign-estimator.md#glossary), or a Player. |
 | Usual losses | What a [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) costs its Agents on average, [counted in Tactical combats](#the-usual-losses): how many of a hundred are dead, [Incapacitated](../../design/mechanics/combat.md#condition-and-strength-in-a-fight), or hurt after a Won one, and how many after a Lost one. |
 | Assumed share | The [Combat mode](../../design/mechanics/tactical-combat.md#play) of the [Campaign estimator](../../design/ui/campaign-estimator.md#glossary), which [counts the same part of all Missions as Won](#assumed-share), because somebody assumed it. |
 
@@ -30,17 +31,17 @@ Two results can be compared when they agree in all of these answers but one, bec
 
 | Question | Possible answers |
 | --- | --- |
-| **Campaigns:** who or what played them? | [Autopilot runs](../../design/ui/screens/autopilot-simulator.md#glossary), the Campaign estimator, a Player, or none, where only single Combats were fought or something was computed |
+| **[Campaign mode](#campaign-modes):** who or what played the [Campaigns](../../design/foundation/core-concepts.md#campaign-and-session)? | An Autopilot run, the Campaign estimator, a Player, or none, where only single Combats were fought or something was computed |
 | **[Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access):** which one, and by what does it choose its Missions? | The Basic Autopilot AI is the only one so far. It has changed more than once, so the answer names what matters of it. |
 | **[Combat mode](#combat-modes):** what decided the Missions or the Combats? | [Tactical – Simultaneous](#tactical), [Tactical – Turn-based](#tactical), [Modeled odds](#modeled-odds), [Mission dice](#mission-dice), an [Assumed share](#assumed-share), or none, where there was no Mission and no Combat |
 | **[Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight):** by which formula? | That of the [Baseline](../../design/foundation/variants.md#glossary) or that of a [Variant](../../design/foundation/variants.md#glossary), or none, where it plays no part |
 | **Values:** which game was it? | The Baseline or a Variant, with the [Game build](../../design/foundation/core-concepts.md#game-build-and-content) that played it |
 
-# How a Campaign is played
+# Campaign modes
 
-Only the first way and the last one play a [Campaign](../../design/foundation/core-concepts.md#campaign-and-session). The second one works out how it would go.
+Only the first Campaign mode and the last one play a [Campaign](../../design/foundation/core-concepts.md#campaign-and-session). The second one works out how it would go.
 
-| Way | What happens | What it cannot tell |
+| Campaign mode | What happens | What it cannot tell |
 | --- | --- | --- |
 | Autopilot run | An Autopilot AI plays a whole [Campaign](../../design/foundation/core-concepts.md#campaign-and-session) by the real rules, [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns) after Turn. Only the Combat mode can differ. | How a person would play |
 | Campaign estimator | Nobody plays. A calculation goes from Turn to Turn, and in each of them happens what happens on average. | What chance does, and anything about a fight |
@@ -89,7 +90,7 @@ The fight is left out, and so is how strong the team is. The Campaign is a real 
 
 ### The Usual losses
 
-The chances of an Agent with Mission dice come from no model. They are plain averages. Before the Limit cases are played, `npm run balance:limits` has some Campaigns fought in Tactical – Simultaneous, and counts what became of all Agents in them. It counts the Won Missions apart from the Lost ones, and among the Lost ones those that ended Retreated apart from those that ended Wiped. E.g., in the 248 Tactical combats of `tyie` it counted these:
+The chances of an Agent with Mission dice come from no model. They are plain averages. They are counted in Campaigns that were played in Tactical – Simultaneous anyway, to confirm a result: what became of all Agents in them. So the Limit cases need no fights of their own. Only when there are no such Campaigns yet does `npm run balance:limits` have some fought first. It counts the Won Missions apart from the Lost ones, and among the Lost ones those that ended Retreated apart from those that ended Wiped. E.g., in the 248 Tactical combats of `tyie` it counted these:
 
 | How the Mission ends | Dead  | Incapacitated | Hurt  | Unhurt |
 | -------------------- | ----- | ------------- | ----- | ------ |
@@ -115,19 +116,31 @@ A [Quick combat](../../design/mechanics/quick-combat.md#glossary) is a simplifie
 - **No result may rest on it:** nothing that is measured, estimated, or balanced uses a Quick combat, not even to choose which teams fight.
 - **What is left of it:** its simulator, its replay, and the automated tests that keep both working.
 
-# Which ways go together
+# Usage of modes in a Balance pass
 
-Whatever measures or estimates the game has one of the following Result bases. The formula of the Combat rating is that of the Baseline, unless a Variant changes it.
+Nearly everything that measures or estimates the game belongs to a step of the [Balance pass loop](balance-pass.md#balance-pass-loop), and each has a [Campaign mode](#campaign-modes) and a [Combat mode](#combat-modes) that suit its step: the early steps leave out much and take seconds, and the late ones leave out nothing and take hours.
 
-| What is made | Campaigns | Autopilot AI | Combat mode | Baseline or Variant | What it is for |
+![Steps 1 to 7 of the Balance pass loop, one below the other at the left, with its five loops. The columns say for each Step What is made, its Campaign mode, and its Combat mode. 1. Propose, the Game designer: the estimate, on the Values screen, by the Campaign estimator with an Assumed share. 2. Set the values, the agent, in minutes: nothing is played. 3. Estimate, the agent, in seconds: the estimate, by the Campaign estimator with an Assumed share. 4. Check the limits, the agent, in minutes: Limit cases, whole Campaigns, each an Autopilot run with Mission dice. 5. Fight, the agent, in hours: Match-ups, the Odds sample, and Limit cases, one side always hits. All three are single Combats in Tactical – Simultaneous. 6. Play Campaigns, in minutes to hours: many Campaigns, to search, each an Autopilot run with Modeled odds. Fewer Campaigns, to confirm, each an Autopilot run in Tactical – Simultaneous. The Usual losses, counted in these. Then comes the Balance report. 7. Play and decide, the Game designer: one Campaign, as a Player, in Tactical – Simultaneous, or Modeled odds where they settle quickly. Loop 1, Loop 2, Loop 3, and Loop 4 lead from steps 3 to 6 back to step 2, and Loop 5 leads from step 7 back to step 1.](../../../images/visuals/result-basis/usage-of-modes.svg 'Which Campaign mode and which Combat mode each step uses. Step 8 plays nothing, so it is left out. A dash means that there is none, e.g. because only single Combats are fought.')
+
+The table says the same with the other answers of each Result basis. The formula of the Combat rating is that of the Baseline, unless a Variant changes it.
+
+| Step | What is made | Campaign mode | Autopilot AI | Combat mode | Baseline or Variant | What it is for |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 and 3 | The estimate | Campaign estimator | – | Assumed share | Both | To see at once what a value changes, before anything is played |
+| 4 | Limit cases, whole Campaigns | Autopilot run | Basic | Mission dice, once with no losses and once with the Usual losses | A Variant, because Mission dice are a [Cheat](../../design/foundation/variants.md#glossary) | What the game allows at all |
+| 5 | [Match-up run](../../design/ui/screens/values-screen.md#glossary) | – | – | Tactical – Simultaneous, several Combats for each team | Both | Whether one Weapon, Armor, or Explosive is better than another |
+| 5 | [Odds sample](../../design/mechanics/odds-of-a-mission.md#glossary) | – | – | Tactical – Simultaneous, one Combat for each team | Both | What the Odds model and the Aftermath model learn from and are tested by |
+| 5 | Limit cases, one side always hits | – | – | Tactical – Simultaneous: Combats of Autopilot runs, fought again while one side always hits | A Variant, because always hitting is a Cheat | How much aim decides |
+| 6 | Many Campaigns | Autopilot run | Basic | Modeled odds | Both, but no Variant that changes a fight, unless the odds were learned with it | To see how many Campaigns go, and to search among Variants |
+| 6 | Fewer Campaigns | Autopilot run | Basic | Tactical – Simultaneous | Both | To confirm how a Campaign goes, and to count the Usual losses. The most certain, and the slowest. |
+| 7 | One Campaign | Player | – | Tactical – Simultaneous, or Modeled odds where the Player settles a Mission quickly | A Variant | Whether the game is fun |
+
+## Outside a Balance pass
+
+Three kinds of result belong to no step:
+
+| What is made | Campaign mode | Autopilot AI | Combat mode | Baseline or Variant | What it is for |
 | --- | --- | --- | --- | --- | --- |
-| Autopilot runs with [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map) | Autopilot runs | Basic | Tactical – Simultaneous | Both | To confirm how a Campaign goes. The most certain, and the slowest. |
-| Autopilot runs with Modeled odds | Autopilot runs | Basic | Modeled odds | Both, but no Variant that changes a fight, unless the odds were learned with it | To see how many Campaigns go, and to search among Variants |
-| Limit cases, whole Campaigns | Autopilot runs | Basic | Mission dice, once with no losses and once with the Usual losses | A Variant, because Mission dice are a [Cheat](../../design/foundation/variants.md#glossary) | What the game allows at all |
-| Limit cases, single Combats | – | – | Tactical – Simultaneous: Combats of Autopilot runs, fought again while one side always hits | A Variant, because always hitting is a Cheat | How much aim decides |
-| Campaign estimator | Campaign estimator | – | Assumed share | Both | To see at once what a value changes, before anything is played |
-| [Odds sample](../../design/mechanics/odds-of-a-mission.md#glossary) | – | – | Tactical – Simultaneous, one Combat for each team | Both | What the Odds model and the Aftermath model learn from and are tested by |
-| [Match-up run](../../design/ui/screens/values-screen.md#glossary) | – | – | Tactical – Simultaneous, several Combats for each team | Both | Whether one Weapon, Armor, or Explosive is better than another |
 | What-if | – | – | Tactical – Simultaneous: one Combat of an Autopilot run, fought again on many seeds | Both | Whether a Combat went as it usually would |
 | [Test run](../../design/ui/screens/test-suite-screen.md#glossary) | – | – | Tactical – Simultaneous or Tactical – Turn-based: the [Tactical AI tests](../../design/ui/screens/test-suite-screen.md#glossary) | Both | Whether the Tactical AI has become better |
 | [Values screen](../../design/ui/screens/values-screen.md#glossary), without a run | – | – | – | Both | What follows from a formula alone, e.g. the Combat rating of a Weapon |
@@ -149,6 +162,6 @@ Nobody should have to ask how a result came about, or look it up in another plac
 
 # TODOs
 
-- TODO (decide): Whether four tools stop using Quick combats, as the agent recommends. They still do, although [no result may rest on them](#quick-combats): an Odds sample and a Match-up run choose with them how many Agents each team has, the [Test team](../../design/ui/screens/values-screen.md#glossary) of the Values screen fights them as soon as a value changes, and a [What-if](../../design/ui/screens/autopilot-simulator.md#glossary) can fight them beside Tactical combats. The odds would choose the size of the teams, and a What-if would fight only Tactical combats. The Test team would show what a changed Weapon does only after minutes, because the odds know nothing of the change.
+- TODO (decide): Whether four tools stop using Quick combats, as the agent recommends. They still do, although [no result may rest on them](#quick-combats): an Odds sample and a Match-up run choose with them how many Agents each team has, the [Test team](../../design/ui/screens/values-screen.md#glossary) of the Values screen fights them as soon as a value changes, and a [What-if](../../design/ui/screens/autopilot-simulator.md#glossary) can fight them beside [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map). The odds would choose the size of the teams, and a What-if would fight only Tactical combats. The Test team would show what a changed Weapon does only after minutes, because the odds know nothing of the change.
 - TODO (decide): Whether the [Autopilot simulator](../../design/ui/screens/autopilot-simulator.md#glossary) and the reports of the game say "Modeled odds" where they say "Settled quickly" today, as the agent recommends. The button of the Player would stay "[Settle quickly](../../design/mechanics/missions.md#glossary)", because it says what it does.
 - TODO (later): The charts on the [Autopilot simulator](../../design/ui/screens/autopilot-simulator.md#glossary), on the Values screen, and in the report of a [Balance pass](balance-pass.md#glossary) do not show their Result basis yet.

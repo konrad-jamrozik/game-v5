@@ -22,7 +22,7 @@ The screen plays no Campaign and only estimates how one goes. How whole Campaign
 | --- | --- |
 | Values screen | The screen of the GUI on which the Game designer reviews and changes the values of the game, beside what follows from them. |
 | Test team | The Agents, all alike, whom the Values screen has fight at every kind of [Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), so that the Game designer sees what their equipment and their level are worth there. |
-| Match-up | A team of [Agents](../../mechanics/domain-model.md#agency-and-agents) set against the [Enemies](../../mechanics/domain-model.md#combatants) of one Mission site, so that the same [Combats](../../mechanics/combat.md#combat-rounds-and-results) are fought again and again with a single thing changed, e.g. the Weapon of everybody in the team. |
+| Match-up | A few [Combat setups](../../mechanics/tactical-combat.md#play) that are alike but for one thing, e.g. the Weapon of everybody in the team. Each is fought again and again, so that it shows what this one thing is worth. |
 | Match-up run | The Combats of many Match-ups that were fought at once by one command and are kept together under one name. |
 
 # Opening the Values screen

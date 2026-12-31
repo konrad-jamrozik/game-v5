@@ -5,26 +5,20 @@
 | Spec ID | BREP |
 | Family | Mandatory |
 | Audience | Game designer, AI designer, Implementer |
-| Owns | What a Balance pass reports to the Game designer: the parts of the report and their order, its charts, how its suggestions are written, and in which forms it is kept. |
+| Owns | What the agent reports to the Game designer in a Balance pass: the parts of the report and their order, its charts, how its suggestions are written, and in which forms it is kept. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Implementation Specification Conventions](../../governance/conventions/implementation-spec-conventions.md) |
 
 # Overview
 
-A Balance pass plays for hours, and the Game designer has a few minutes to learn what came of it. So its report begins with the verdict, goes on to the causes and to what the agent would change, and ends with the questions that only the Game designer can answer. Whoever stops reading early has still read what matters most.
+In a Balance pass the agent plays for hours, and the Game designer has a few minutes to learn what came of it. So its report begins with the verdict, goes on to the causes and to what the agent would change, and ends with the questions that only the Game designer can answer. Whoever stops reading early has still read what matters most.
 
 Every report has the same parts in the same order. So the Game designer finds everything again where it was the last time, and can lay two reports beside each other to see what a change has done.
 
 [Balance Pass](balance-pass.md) says how the results come about, and [Result Basis](result-basis.md) how each of them says what it rests on.
 
-# Glossary
-
-| Term | Definition |
-| --- | --- |
-| Balance report | What the Game designer gets at the end of a [Balance pass](balance-pass.md#glossary): its results, its causes, and its suggestions, in the [same parts](#parts) every time. |
-
 # Parts
 
-A Balance report must have these parts in this order. A part of which there is nothing to say stays, and says so in one sentence, because a missing part looks like a forgotten one.
+A [Balance report](balance-pass.md#glossary) must have these parts in this order. A part of which there is nothing to say stays, and says so in one sentence, because a missing part looks like a forgotten one.
 
 ![Thirteen parts from top to bottom. For each stand the columns Part, What it answers, and Charts. The verdict: What came out, in one sentence and three numbers? The odds and the Combat rating: Was the winner foretold rightly? Its chart is Odds. The Balance targets: Which ones hold, and which are missed? Its chart is Targets. Why they are missed: Which causes, and how much does each count? Its charts are Clock, Panic, and Limit. Planned: what was tried: What did each Variant change? Its charts are The same, for each Variant. What the agent would change: What today, what instead, and why? The question of this pass: What did the Game designer want to know? Its chart is Items. What makes no sense: Which values contradict each other? Surprises: What was unexpected, and what is worth watching? Its chart is Shots. What was run: Where did the time and the processor go? Its chart is Time. What was foretold: How far can the agent be trusted? What to decide next: Which questions wait for an answer? What the agent decided: What did nobody ask the Game designer?](../../../images/visuals/balance-report/parts.svg 'A Balance report from top to bottom. The part in the orange frame is where the Game designer decides.')
 
@@ -35,7 +29,7 @@ A Balance report must have these parts in this order. A part of which there is n
 | The Balance targets | One table: what is measured, what the Game designer wants, what it is, whether it is met, missed, or not measured, and the likely cause. The chart of the targets shows each row on a scale of its own, on the page within the table |
 | Why they are missed | The causes, the largest first. Each has a number that says how much of the miss it explains, and a chart or a table that shows it. What the [Campaign estimator](../../design/ui/campaign-estimator.md#glossary) had said stands beside what came out |
 | What was tried | One table of all Variants, then [a part for each](#variants-that-were-tried), and at last whatever else was tried and given up |
-| What the agent would change | The [suggestions](#suggestions), the most important one first |
+| What the agent would change | The [suggestions](#suggestions), the most important one first. They may concern the values, the [Combat setups](balance-pass.md#combat-setups), the formulas, and the AIs. |
 | The question of this pass | The answer to what the Game designer had asked in the Balancing request, e.g. whether the rifle is worth more than the combat pistol. It has the chart that suits the question. |
 | What makes no sense | A table of oddities in the values, also where no Balance target shows them, each with how sure the agent is |
 | Surprises | What the agent had not expected, and a table of links to a few Combats and to three [Autopilot runs](../../design/ui/screens/autopilot-simulator.md#glossary), each with the reason why it is worth watching |
@@ -54,7 +48,7 @@ Each chart must have the same frame, so that a reader has to learn it only once.
 4. Its [Result basis](result-basis.md#what-every-result-says), always in sight.
 5. Its [Detailed legend](../../governance/conventions/visual-conventions.md#detailed-legend) and its numbers, both closed at first.
 
-The first five charts and the last one belong to every Balance report. The other two depend on what the Balance pass was asked and on what it found. Each must look like its example, which is the real chart of the first Balance report and leads to it in full size, with its [Result basis](result-basis.md#glossary), its Detailed legend, and its numbers.
+The first five charts and the last one belong to every Balance report. The other two depend on what the [Balance pass](balance-pass.md#glossary) was asked and on what it found. Each must look like its example, which is the real chart of the first Balance report and leads to it in full size, with its [Result basis](result-basis.md#glossary), its Detailed legend, and its numbers.
 
 <!-- visual: gallery -->
 
@@ -100,7 +94,7 @@ The Variants of the Game designer and those of the agent must look the same, and
 
 # Where the time went
 
-The next Balance pass becomes faster only when it is known what the last one waited for. The commands must record all of this while they play, so that the agent need not remember or guess anything.
+The next lap becomes faster only when it is known what the last one waited for. The commands must record all of this while they play, so that the agent need not remember or guess anything.
 
 The chart of the time reads like the output of a profiler: the wider a bar, the longer it took. What went into Variants that were dropped has a colour of its own.
 
@@ -139,7 +133,7 @@ The results are data, and the page is built from them. Otherwise each page would
 
 - **The data** is kept under the name of its Balance pass, beside [whatever else was played](../../design/ui/tactical-recordings.md#folder). It holds every number, chart, and suggestion, and the texts that the agent wrote.
 - **The page** is an Artifact that a command builds from the data, and it is what the Game designer reads. While the Balance pass goes on, the agent must keep it up to date as far as the results are known, so that the Game designer can see how far it is and stop it early.
-- **The study** in the [Autopilot Studies family](../autopilot-studies/about-autopilot-studies.md) says the same with the same charts, and the next Balance pass must begin by reading it. The [report of 2026-12-29](../autopilot-studies/balance-pass-2026-12-29.md) is the example for all later ones.
+- **The [audit log](balance-pass.md#balance-pass-audit-log)** of the Balance pass holds the same with the same charts, as a section of its own, and the next lap must begin by reading it. The [report of 2026-12-29](../autopilot-studies/balance-pass-2026-12-29.md) is the example for all later ones.
 - **On the [Values screen](../../design/ui/screens/values-screen.md#glossary)** the Game designer opens the same data. Each chart says there whether it was measured or is estimated for the values on the screen, and since when the game has changed.
 
 # TODOs

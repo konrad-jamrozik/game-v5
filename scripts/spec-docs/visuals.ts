@@ -34,7 +34,7 @@ const KIT_FOLDER = 'kit'
 
 /** A drawing that a document shows. */
 export interface VisualReference {
-  /** The folder and the name of the drawing, e.g. `balance-pass/five-stages`. */
+  /** The folder and the name of the drawing, e.g. `balance-pass/balance-pass-loop`. */
   readonly name: string
   readonly documentPath: string
   readonly line: number
@@ -225,7 +225,7 @@ export async function loadDrawing(root: string, name: string): Promise<Draw> {
   return module.default
 }
 
-/** The names of all drawings that have a file, e.g. `balance-pass/five-stages`. */
+/** The names of all drawings that have a file, e.g. `balance-pass/balance-pass-loop`. */
 export async function drawingNames(root: string): Promise<readonly string[]> {
   const folders = await readdir(resolve(root, DRAWINGS_DIRECTORY), { withFileTypes: true })
   const names: string[] = []

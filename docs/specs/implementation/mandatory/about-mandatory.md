@@ -30,11 +30,11 @@ The Development loop needs a few things from the Implementation that no play of 
 
 ## Balance Pass
 
-[Balance Pass](balance-pass.md) answers _when is the game balanced, and how do the Game designer and an agent bring it there?_ It is balanced when every Balance target holds and it is fun, and its values pass through five stages, from the cheapest to the most expensive one.
+[Balance Pass](balance-pass.md) answers _when is the game balanced, and how do the Game designer and an agent bring it there?_ It is balanced when every Balance target holds and it is fun. The Game designer proposes, an agent tries it out alone, and the Game designer decides, until a Variant goes into the game.
 
 ## Balance Report
 
-[Balance Report](balance-report.md) answers _what does the Game designer get at the end of a Balance pass?_ The verdict first, then the causes, the suggestions, and the questions to decide, in the same parts and with the same charts every time.
+[Balance Report](balance-report.md) answers _what does the agent bring the Game designer when it has tried everything out?_ The verdict first, then the causes, the suggestions, and the questions to decide, in the same parts and with the same charts every time.
 
 ## Result Basis
 
