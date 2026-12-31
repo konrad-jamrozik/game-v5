@@ -94,7 +94,7 @@ describe('the page of a specification', () => {
     expect(page).toContain('<a href="#glossary" class="term" data-tip="A box that a customer sends.">Parcels</a>')
   })
 
-  test('holds each drawing itself, under a headline, with its legend open and its numbers folded away', () => {
+  test('holds each drawing itself, under a headline, with its legend and its numbers folded away', () => {
     const image =
       '![Heavy.](../../../images/visuals/parcels/weight.svg "Heavy Parcels cost more. The line tells the price.")'
     const numbers = '<!-- visual: numbers -->\n\n| Weight | Price |\n| --- | --- |\n| 1 | 20 |'
@@ -104,7 +104,7 @@ describe('the page of a specification', () => {
       '<figure class="drawing" id="drawing-weight"><figcaption><b>Heavy Parcels cost more</b><span>The line tells the price.</span></figcaption>',
     )
     expect(page).toContain('aria-label="Heavy."')
-    expect(page).toContain('<div class="told legend"><b>Detailed legend</b>')
+    expect(page).toContain('<details class="legend"><summary>Detailed legend</summary>')
     expect(page.indexOf('Detailed legend')).toBeLessThan(page.indexOf('<details><summary>Show the numbers</summary>'))
     expect(page.match(/<table/g)).toHaveLength(2)
     // The page has the style sheet of every drawing already.

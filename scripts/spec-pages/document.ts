@@ -239,14 +239,17 @@ class PageRenderer {
         ]),
       ]),
     ]
-    const told = [
-      ['basis', 'Result basis', node.basis],
-      ['legend', 'Detailed legend', node.legend],
-    ] as const
-    for (const [name, title, table] of told) {
-      if (table === undefined) continue
+    if (node.basis !== undefined) {
       children.push(
-        element('div', { className: ['told', name] }, [element('b', {}, [title]), this.table(state, table)]),
+        element('div', { className: ['basis'] }, [element('b', {}, ['Result basis']), this.table(state, node.basis)]),
+      )
+    }
+    if (node.legend !== undefined) {
+      children.push(
+        element('details', { className: ['legend'] }, [
+          element('summary', {}, ['Detailed legend']),
+          this.table(state, node.legend),
+        ]),
       )
     }
     if (node.numbers.length > 0) {

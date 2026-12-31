@@ -410,10 +410,10 @@ figure {
 .drawing .table {
   margin: 14px 0 0;
 }
-.drawing .told {
+.drawing .basis {
   margin-top: 20px;
 }
-.drawing .told .table {
+.drawing .basis .table {
   margin-top: 4px;
 }
 .drawing .legend thead th:first-child {

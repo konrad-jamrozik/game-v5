@@ -65,7 +65,7 @@ Whoever has only the words must learn from them what the picture shows, because 
 
 ## Detailed legend
 
-A reader who comes back to a chart after a month no longer knows how it was made, and may trust a guess as if it had been measured. So every chart has a Detailed legend directly below it, before its numbers, and it stays open. It has one row for each line, area, kind of dot, and axis, with three columns:
+A reader who comes back to a chart after a month no longer knows how it was made, and may trust a guess as if it had been measured. So every chart has a Detailed legend directly below it, before its numbers. Wherever a page shows it, also on an [Artifact](spec-conventions.md#artifacts), it can be opened and closed, and it is closed at first. It has one row for each line, area, kind of dot, and axis, with three columns:
 
 - **What is drawn:** the colour and the form, with the name that the chart gives it.
 - **What it shows:** the quantity in plain words, and how many values became one, e.g. the median of 200 runs.
