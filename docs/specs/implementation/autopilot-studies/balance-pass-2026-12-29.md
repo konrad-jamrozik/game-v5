@@ -52,6 +52,48 @@ The [Balance pass](../mandatory/balance-pass.md#glossary) itself is `b-pjh8`. Th
 
 Nothing was changed, so there is one measurement and no comparison.
 
+![Twelve Balance targets below each other, each on a scale of its own. Fewest Missions Won with which a Victory is possible: wanted at most 70%, and it is 100%, or 60% without any losses. Weapons that cost more and win less: 28 empty squares, because nothing was measured. Weapons that cost more and are not rated higher: 5 of 28 squares are filled. Armor that costs more and is not rated higher: none of 21. Combat rating, largest gap in points: wanted at most 10, and it is 27. Odds of a Mission, largest gap in points: wanted at most 5, and it is 2. Panic after Turn 100: wanted at most 20%, and it is 42%. Response Missions of level 3 that are Won: wanted at least 50%, and it is 0%. Agents who wear Armor after Turn 100: wanted at least 50%, and it is 0%. Campaigns won: wanted at least 80%, and it is 0%. Turn of the Victory: wanted 250 to 350, and nothing was measured. Victories with at most 70% of the Missions Won: one is wanted, and there is none. This one is missing.](../../../images/visuals/balance-pass-2026-12-29/targets.svg 'Most Balance targets are missed by far. Each row has a scale of its own. A dot on the wide bar is where it should be, and a filled square is one pair too many.')
+
+<!-- visual: basis -->
+
+| Part of the chart | Campaigns | Autopilot AI | Missions | Tactical AI | Combat rating | Values |
+| --- | --- | --- | --- | --- | --- | --- |
+| Fewest Missions Won | [Autopilot runs](../../design/ui/screens/autopilot-simulator.md#glossary), 640 | Basic, by 120% of the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) | Mission dice | – | – | Variant, only with [Cheats](../../design/foundation/variants.md#glossary), `792cb69` |
+| Weapons and Armor | – | – | – | – | Baseline | Baseline, `4882443` |
+| Combat rating and Odds of a Mission | – | – | Tactical combats, 567 of `o-d4o0` | Simultaneous | Baseline | Baseline, `4882443` |
+| Panic, Response Missions, and Armor worn | Autopilot runs, 12, `mrpm` | Basic, by odds of 70% | Tactical combats | Simultaneous | – | Baseline, `29c1aba` |
+| Campaigns won and the two rows of the Victory | Autopilot runs, 200, `i273` | Basic, by odds of 70% | Settled quickly | – | – | Baseline, `29c1aba` |
+
+<!-- visual: legend -->
+
+| What is drawn | What it shows | Where it comes from |
+| --- | --- | --- |
+| Wide grey bar, Wanted | Where the value should lie | Decided by the Game designer, or proposed to them, as [Balance targets](../mandatory/balance-pass.md#balance-targets) says |
+| Orange or blue dot, Measured | What came out: orange where the [Balance target](../mandatory/balance-pass.md#glossary) is missed, blue where it is met. For [Panic](../../design/mechanics/domain-model.md#campaign-standing) and for the Armor worn, it is the middle one of 12 Campaigns. | Counted in what the [Result basis](../mandatory/result-basis.md#glossary) names |
+| White ring | The fewest Missions Won when nothing ever happens to the Agents | Counted in the same Limit cases, played without losses |
+| Thin line above a scale, How far chance may shift it | The true value lies within it in 95 of 100 cases | Computed from how many Combats or Campaigns were played. It is missing where the command works out none. |
+| Squares | One for each pair in which one costs more than the other. A filled one breaks the rule, and a dim one was not measured. The last row has a single square for the one Victory that is wanted, and it is empty because there was none. | Read from the values themselves, without any Combat |
+| Axis of each row | From the lowest to the highest number under it. The scales differ from row to row, so only the place of a dot beside its own grey bar can be compared. | – |
+
+<!-- visual: numbers -->
+
+| Balance target | Scale | Wanted | Measured | Chance | Result | Otherwise |
+| --- | --- | --- | --- | --- | --- | --- |
+| Fewest Missions Won with which a Victory is possible | 0 to 100% | At most 70% | 100% | – | Missed | 60% without any losses |
+| Weapons that cost more and win less | 28 pairs | None | – | – | Not measured | – |
+| Weapons that cost more and are not rated higher | 28 pairs | None | 5 of 28 | – | Missed | – |
+| Armor that costs more and is not rated higher | 21 pairs | None | 0 of 21 | – | Met | – |
+| Combat rating, largest gap in points | 0 to 40 | At most 10 | 27 points | 15 to 39 | Missed | – |
+| Odds of a Mission, largest gap in points | 0 to 40 | At most 5 | 2 points | 0 to 16 | Met | – |
+| Panic after Turn 100 | 0 to 100% | At most 20% | 42% | 24% to 53% | Missed | – |
+| Response Missions of level 3 that are Won | 0 to 100% | At least 50% | 0% | 0% to 6% | Missed | – |
+| Agents who wear Armor after Turn 100 | 0 to 100% | At least 50% | 0% | – | Missed | – |
+| Campaigns won | 0 to 100% | At least 80% | 0% | 0% to 1% | Missed | – |
+| Turn of the Victory | 0 to 500 | 250 to 350 | – | – | Not measured | – |
+| Victories with at most 70% of the Missions Won | 1 Victory | At least one | 0 | – | Missed | – |
+
+The same with the likely causes:
+
 <!-- visual: verdicts good="Met" bad="Missed" -->
 
 | Balance target | Wanted | Measured | Result | Likely cause |

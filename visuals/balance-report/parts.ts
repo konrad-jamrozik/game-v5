@@ -9,7 +9,7 @@ const GAP = 6
 const PARTS: readonly (readonly [name: string, question: string, charts: string])[] = [
   ['The verdict', 'What came out, in one sentence and three numbers?', ''],
   ['The odds and the Combat rating', 'Was the winner foretold rightly?', 'Odds'],
-  ['The Balance targets', 'Which ones hold, and which are missed?', ''],
+  ['The Balance targets', 'Which ones hold, and which are missed?', 'Targets'],
   ['Why they are missed', 'Which causes, and how much does each count?', 'Clock, Panic, and Limit'],
   ['Planned: what was tried', 'What did each Variant change?', 'The same, for each Variant'],
   ['What the agent would change', 'What today, what instead, and why?', ''],

@@ -1,0 +1,467 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="772" viewBox="0 0 1060 772" role="img" aria-label="Twelve Balance targets below each other, each on a scale of its own. Fewest Missions Won with which a Victory is possible: wanted at most 70%, and it is 100%, or 60% without any losses. Weapons that cost more and win less: 28 empty squares, because nothing was measured. Weapons that cost more and are not rated higher: 5 of 28 squares are filled. Armor that costs more and is not rated higher: none of 21. Combat rating, largest gap in points: wanted at most 10, and it is 27. Odds of a Mission, largest gap in points: wanted at most 5, and it is 2. Panic after Turn 100: wanted at most 20%, and it is 42%. Response Missions of level 3 that are Won: wanted at least 50%, and it is 0%. Agents who wear Armor after Turn 100: wanted at least 50%, and it is 0%. Campaigns won: wanted at least 80%, and it is 0%. Turn of the Victory: wanted 250 to 350, and nothing was measured. Victories with at most 70% of the Missions Won: one is wanted, and there is none. This one is missing." data-smallest-text="14">
+<!-- Drawn by visuals/balance-pass-2026-12-29/targets.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-smallStrong{font:600 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-box{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-firstThin{fill:none;stroke:#4AA3DF;stroke-width:1.5;opacity:.7}
+.v-goMark{fill:#0D0D0B;stroke:#E8E4D8;stroke-width:2}
+.v-hit{fill:transparent}
+.v-outline{fill:none;stroke:#3A382F;stroke-width:1.5}
+.v-secondDot{fill:#F07015;stroke:#0D0D0B;stroke-width:2}
+.v-secondFill{fill:#F07015}
+.v-secondThin{fill:none;stroke:#F07015;stroke-width:1.5;opacity:.7}
+.v-thirdFill{fill:#B8B3A6}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1060" height="772" fill="#0D0D0B"/>
+<rect class="v-thirdFill" x="462" y="71" width="380" height="2"/>
+<g class="v-tip"><title>Fewest Missions Won with which a Victory is possible
+Wanted: At most 70%
+Measured: 100%
+Missed</title><rect class="v-thirdFill" x="462" y="65" width="266" height="14"/></g>
+<rect class="v-thirdFill" x="462" y="303" width="380" height="2"/>
+<g class="v-tip"><title>Combat rating, largest gap in points
+Wanted: At most 10
+Measured: 27 points
+Missed</title><rect class="v-thirdFill" x="462" y="297" width="95" height="14"/></g>
+<rect class="v-thirdFill" x="462" y="361" width="380" height="2"/>
+<g class="v-tip"><title>Odds of a Mission, largest gap in points
+Wanted: At most 5
+Measured: 2 points
+Met</title><rect class="v-thirdFill" x="462" y="355" width="47.5" height="14"/></g>
+<rect class="v-thirdFill" x="462" y="419" width="380" height="2"/>
+<g class="v-tip"><title>Panic after Turn 100
+Wanted: At most 20%
+Measured: 42%
+Missed</title><rect class="v-thirdFill" x="462" y="413" width="76" height="14"/></g>
+<rect class="v-thirdFill" x="462" y="477" width="380" height="2"/>
+<g class="v-tip"><title>Response Missions of level 3 that are Won
+Wanted: At least 50%
+Measured: 0%
+Missed</title><rect class="v-thirdFill" x="652" y="471" width="190" height="14"/></g>
+<rect class="v-thirdFill" x="462" y="535" width="380" height="2"/>
+<g class="v-tip"><title>Agents who wear Armor after Turn 100
+Wanted: At least 50%
+Measured: 0%
+Missed</title><rect class="v-thirdFill" x="652" y="529" width="190" height="14"/></g>
+<rect class="v-thirdFill" x="462" y="593" width="380" height="2"/>
+<g class="v-tip"><title>Campaigns won
+Wanted: At least 80%
+Measured: 0%
+Missed</title><rect class="v-thirdFill" x="766" y="587" width="76" height="14"/></g>
+<rect class="v-thirdFill" x="462" y="651" width="380" height="2"/>
+<g class="v-tip"><title>Turn of the Victory
+Wanted: 250 to 350
+Measured: –
+Not measured</title><rect class="v-thirdFill" x="652" y="645" width="76" height="14"/></g>
+<path class="v-secondThin" d="M604.5 292H832.5"/>
+<path class="v-firstThin" d="M462 350H614"/>
+<path class="v-secondThin" d="M553.2 408H663.4"/>
+<path class="v-secondThin" d="M462 466H484.8"/>
+<path class="v-secondThin" d="M462 582H465.8"/>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="462.8" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="476.3" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="489.8" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="503.3" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="516.8" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="530.3" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="543.8" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="557.3" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="570.8" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="584.3" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="597.8" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="611.3" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="624.8" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="638.3" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="651.8" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="665.3" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="678.8" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="692.3" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="705.8" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="719.3" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="732.8" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="746.3" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="759.8" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="773.3" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="786.8" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="800.3" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="813.8" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+Wanted: None
+Measured: –
+Not measured</title><rect class="v-outline" x="827.3" y="125.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-secondFill" x="462" y="183" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-secondFill" x="475.5" y="183" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-secondFill" x="489" y="183" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-secondFill" x="502.5" y="183" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-secondFill" x="516" y="183" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="530.3" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="543.8" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="557.3" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="570.8" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="584.3" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="597.8" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="611.3" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="624.8" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="638.3" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="651.8" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="665.3" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="678.8" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="692.3" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="705.8" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="719.3" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="732.8" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="746.3" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="759.8" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="773.3" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="786.8" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="800.3" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="813.8" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+Wanted: None
+Measured: 5 of 28
+Missed</title><rect class="v-box" x="827.3" y="183.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="462.8" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="476.3" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="489.8" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="503.3" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="516.8" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="530.3" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="543.8" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="557.3" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="570.8" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="584.3" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="597.8" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="611.3" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="624.8" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="638.3" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="651.8" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="665.3" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="678.8" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="692.3" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="705.8" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="719.3" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armor that costs more and is not rated higher
+Wanted: None
+Measured: 0 of 21
+Met</title><rect class="v-box" x="732.8" y="241.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Victories with at most 70% of the Missions Won
+Wanted: At least one
+Measured: 0
+Missed</title><rect class="v-box" x="462.8" y="705.8" width="8.5" height="8.5"/></g>
+<path class="v-thirdFill" d="M16 8h24v14h-24Z"/>
+<path class="v-secondDot" d="M131.1 15a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-firstDot" d="M306.1 15a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-secondThin" d="M459.1 15h30"/>
+<g class="v-tip"><title>Fewest Missions Won with which a Victory is possible
+60% without any losses</title><circle class="v-goMark" cx="690" cy="72" r="7"/><circle class="v-hit" cx="690" cy="72" r="13"/></g>
+<g class="v-tip"><title>Fewest Missions Won with which a Victory is possible
+Wanted: At most 70%
+Measured: 100%
+Missed</title><circle class="v-secondDot" cx="842" cy="72" r="7"/><circle class="v-hit" cx="842" cy="72" r="13"/></g>
+<g class="v-tip"><title>Combat rating, largest gap in points
+Wanted: At most 10
+Measured: 27 points
+Missed</title><circle class="v-secondDot" cx="718.5" cy="304" r="7"/><circle class="v-hit" cx="718.5" cy="304" r="13"/></g>
+<g class="v-tip"><title>Odds of a Mission, largest gap in points
+Wanted: At most 5
+Measured: 2 points
+Met</title><circle class="v-firstDot" cx="481" cy="362" r="7"/><circle class="v-hit" cx="481" cy="362" r="13"/></g>
+<g class="v-tip"><title>Panic after Turn 100
+Wanted: At most 20%
+Measured: 42%
+Missed</title><circle class="v-secondDot" cx="621.6" cy="420" r="7"/><circle class="v-hit" cx="621.6" cy="420" r="13"/></g>
+<g class="v-tip"><title>Response Missions of level 3 that are Won
+Wanted: At least 50%
+Measured: 0%
+Missed</title><circle class="v-secondDot" cx="462" cy="478" r="7"/><circle class="v-hit" cx="462" cy="478" r="13"/></g>
+<g class="v-tip"><title>Agents who wear Armor after Turn 100
+Wanted: At least 50%
+Measured: 0%
+Missed</title><circle class="v-secondDot" cx="462" cy="536" r="7"/><circle class="v-hit" cx="462" cy="536" r="13"/></g>
+<g class="v-tip"><title>Campaigns won
+Wanted: At least 80%
+Measured: 0%
+Missed</title><circle class="v-secondDot" cx="462" cy="594" r="7"/><circle class="v-hit" cx="462" cy="594" r="13"/></g>
+<text class="v-smallNote" x="48" y="20" textLength="53.1" lengthAdjust="spacingAndGlyphs">Wanted</text>
+<text class="v-smallNote" x="153.1" y="20" textLength="123" lengthAdjust="spacingAndGlyphs">Measured, missed</text>
+<text class="v-smallNote" x="328.1" y="20" textLength="101" lengthAdjust="spacingAndGlyphs">Measured, met</text>
+<text class="v-smallNote" x="497.1" y="20" textLength="184.8" lengthAdjust="spacingAndGlyphs">How far chance may shift it</text>
+<text class="v-smallBody v-end" x="432" y="77" textLength="361.5" lengthAdjust="spacingAndGlyphs">Fewest Missions Won with which a Victory is possible</text>
+<text class="v-smallStrong" x="872" y="77" textLength="36.6" lengthAdjust="spacingAndGlyphs">100%</text>
+<text class="v-tick v-middle" x="462" y="97" textLength="16.8" lengthAdjust="spacingAndGlyphs">0%</text>
+<text class="v-tick v-middle" x="842" y="97" textLength="33.6" lengthAdjust="spacingAndGlyphs">100%</text>
+<text class="v-tick v-middle" x="728" y="97" textLength="25.2" lengthAdjust="spacingAndGlyphs">70%</text>
+<text class="v-smallBody v-end" x="432" y="135" textLength="252.7" lengthAdjust="spacingAndGlyphs">Weapons that cost more and win less</text>
+<text class="v-smallNote" x="872" y="135" textLength="96.4" lengthAdjust="spacingAndGlyphs">Not measured</text>
+<text class="v-smallBody v-end" x="432" y="193" textLength="333" lengthAdjust="spacingAndGlyphs">Weapons that cost more and are not rated higher</text>
+<text class="v-smallStrong" x="872" y="193" textLength="46.4" lengthAdjust="spacingAndGlyphs">5 of 28</text>
+<text class="v-smallBody v-end" x="432" y="251" textLength="309" lengthAdjust="spacingAndGlyphs">Armor that costs more and is not rated higher</text>
+<text class="v-smallStrong" x="872" y="251" textLength="44.2" lengthAdjust="spacingAndGlyphs">0 of 21</text>
+<text class="v-smallBody v-end" x="432" y="309" textLength="242.4" lengthAdjust="spacingAndGlyphs">Combat rating, largest gap in points</text>
+<text class="v-smallStrong" x="872" y="309" textLength="63.4" lengthAdjust="spacingAndGlyphs">27 points</text>
+<text class="v-tick v-middle" x="462" y="329" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-middle" x="842" y="329" textLength="16.8" lengthAdjust="spacingAndGlyphs">40</text>
+<text class="v-tick v-middle" x="557" y="329" textLength="16.8" lengthAdjust="spacingAndGlyphs">10</text>
+<text class="v-smallBody v-end" x="432" y="367" textLength="263" lengthAdjust="spacingAndGlyphs">Odds of a Mission, largest gap in points</text>
+<text class="v-smallStrong" x="872" y="367" textLength="55.7" lengthAdjust="spacingAndGlyphs">2 points</text>
+<text class="v-tick v-middle" x="462" y="387" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-middle" x="842" y="387" textLength="16.8" lengthAdjust="spacingAndGlyphs">40</text>
+<text class="v-tick v-middle" x="509.5" y="387" textLength="8.4" lengthAdjust="spacingAndGlyphs">5</text>
+<text class="v-smallBody v-end" x="432" y="425" textLength="136.1" lengthAdjust="spacingAndGlyphs">Panic after Turn 100</text>
+<text class="v-smallStrong" x="872" y="425" textLength="31" lengthAdjust="spacingAndGlyphs">42%</text>
+<text class="v-tick v-middle" x="462" y="445" textLength="16.8" lengthAdjust="spacingAndGlyphs">0%</text>
+<text class="v-tick v-middle" x="842" y="445" textLength="33.6" lengthAdjust="spacingAndGlyphs">100%</text>
+<text class="v-tick v-middle" x="538" y="445" textLength="25.2" lengthAdjust="spacingAndGlyphs">20%</text>
+<text class="v-smallBody v-end" x="432" y="483" textLength="283.6" lengthAdjust="spacingAndGlyphs">Response Missions of level 3 that are Won</text>
+<text class="v-smallStrong" x="872" y="483" textLength="22.1" lengthAdjust="spacingAndGlyphs">0%</text>
+<text class="v-tick v-middle" x="462" y="503" textLength="16.8" lengthAdjust="spacingAndGlyphs">0%</text>
+<text class="v-tick v-middle" x="842" y="503" textLength="33.6" lengthAdjust="spacingAndGlyphs">100%</text>
+<text class="v-tick v-middle" x="652" y="503" textLength="25.2" lengthAdjust="spacingAndGlyphs">50%</text>
+<text class="v-smallBody v-end" x="432" y="541" textLength="260.3" lengthAdjust="spacingAndGlyphs">Agents who wear Armor after Turn 100</text>
+<text class="v-smallStrong" x="872" y="541" textLength="22.1" lengthAdjust="spacingAndGlyphs">0%</text>
+<text class="v-tick v-middle" x="462" y="561" textLength="16.8" lengthAdjust="spacingAndGlyphs">0%</text>
+<text class="v-tick v-middle" x="842" y="561" textLength="33.6" lengthAdjust="spacingAndGlyphs">100%</text>
+<text class="v-tick v-middle" x="652" y="561" textLength="25.2" lengthAdjust="spacingAndGlyphs">50%</text>
+<text class="v-smallBody v-end" x="432" y="599" textLength="107.5" lengthAdjust="spacingAndGlyphs">Campaigns won</text>
+<text class="v-smallStrong" x="872" y="599" textLength="22.1" lengthAdjust="spacingAndGlyphs">0%</text>
+<text class="v-tick v-middle" x="462" y="619" textLength="16.8" lengthAdjust="spacingAndGlyphs">0%</text>
+<text class="v-tick v-middle" x="842" y="619" textLength="33.6" lengthAdjust="spacingAndGlyphs">100%</text>
+<text class="v-tick v-middle" x="766" y="619" textLength="25.2" lengthAdjust="spacingAndGlyphs">80%</text>
+<text class="v-smallBody v-end" x="432" y="657" textLength="126.8" lengthAdjust="spacingAndGlyphs">Turn of the Victory</text>
+<text class="v-smallNote" x="872" y="657" textLength="96.4" lengthAdjust="spacingAndGlyphs">Not measured</text>
+<text class="v-tick v-middle" x="462" y="677" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-middle" x="842" y="677" textLength="25.2" lengthAdjust="spacingAndGlyphs">500</text>
+<text class="v-tick v-middle" x="652" y="677" textLength="25.2" lengthAdjust="spacingAndGlyphs">250</text>
+<text class="v-tick v-middle" x="728" y="677" textLength="25.2" lengthAdjust="spacingAndGlyphs">350</text>
+<text class="v-smallBody v-end" x="432" y="715" textLength="321.7" lengthAdjust="spacingAndGlyphs">Victories with at most 70% of the Missions Won</text>
+<text class="v-smallStrong" x="872" y="715" textLength="9" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-smallNote" x="482" y="715" textLength="128.8" lengthAdjust="spacingAndGlyphs">This one is missing</text>
+</svg>
