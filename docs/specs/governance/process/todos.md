@@ -23,7 +23,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 
 # What waits for the Game designer
 
-18 Set-aside tasks and 7 TODOs go on only after the Game designer has decided or tried something.
+17 Set-aside tasks and 7 TODOs go on only after the Game designer has decided or tried something.
 
 ## Tasks
 
@@ -39,7 +39,6 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 | [Give the Tactical AI another design for real-time fights](#give-the-tactical-ai-another-design-for-real-time-fights) | Decides whether Turn-based stays and whether steps 1 and 2 begin | 2026-12-25 |
 | [Tune the Turn-based Tactical combat](#tune-the-turn-based-tactical-combat) | Plays a Turn-based Tactical combat and says how it feels | 2026-12-23 |
 | [Specify the Balance report and open it on the Values screen](#specify-the-balance-report-and-open-it-on-the-values-screen) | Says whether the Balance Report specification is right | 2026-12-29 |
-| [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | Approves the Balancing request of 2026-12-31 | 2026-12-28 |
 | [Make the Combats of the game simpler than those of the simulators](#make-the-combats-of-the-game-simpler-than-those-of-the-simulators) | Looks at a Tactical combat at the size of the Reference window and names what is to go | 2026-12-29 |
 | [Let Agents grow apart from one another](#let-agents-grow-apart-from-one-another) | Says what an Agent is to get better at, and by what | 2026-12-27 |
 | [Add augmentations that raise Attributes](#add-augmentations-that-raise-attributes) | Says which augmentations there are and what they cost | 2026-12-30 |
@@ -67,6 +66,7 @@ These Set-aside tasks need nothing from the Game designer at the moment.
 | [Bring the combat terms closer to military usage](#bring-the-combat-terms-closer-to-military-usage) | [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | 2026-12-29 |
 | [Design a Faction suppression mechanic](#design-a-faction-suppression-mechanic) | [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | 2026-11-27 |
 | [Make large Tactical combats faster without a screen](#make-large-tactical-combats-faster-without-a-screen) | [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | 2026-12-27 |
+| [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | Nothing | 2026-12-28 |
 | [Let the agent balance the game alone](#let-the-agent-balance-the-game-alone) | [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | 2026-12-29 |
 
 # What the specifications leave for later
@@ -483,7 +483,7 @@ Finished when the Game designer can open a report on the Values screen, save a V
 - Added: 2026-12-28 01:10 PST
 - T3 thread: Attribute scale redesign
 - T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
-- Waits for: the Game designer, who approves the Balancing request of 2026-12-31
+- Waits for: nothing
 
 Balance the whole Campaign, together with the Game designer, now that every Mission is a Tactical combat. The `balance-the-game` skill carries it out. It is a new [Balance pass](../../implementation/mandatory/balance-pass.md#balance-pass-loop), which begins with the Balance report of the first one, in [Balance Pass Audit Log, 2026-12-29](../../implementation/autopilot-studies/balance-pass-2026-12-29.md). The first one only measured, and on 2026-12-30 the Game designer gave it up. Its Balance report says how far the game is from each Balance target and why, and which changes the agent suggests.
 
@@ -494,7 +494,7 @@ These changes are agreed:
 - **What a Mission teaches:** the first five Missions of an Agent teach more than the later ones, as [Mission growth](../../design/mechanics/agents-spec.md#mission-growth) says. Done on 2026-12-31.
 - **New Agents differ:** chance decides [what a new Agent is good at](../../design/mechanics/agents-spec.md#attributes-of-a-new-agent). Done on 2026-12-31.
 - **What work brings:** it counts from an average new Agent, and a better Agent adds less to it than before, as [Work contribution](../../design/mechanics/agents-spec.md#work-contribution) says. Done on 2026-12-31.
-- **The Basic Autopilot AI:** the agent repairs its three faults below, which are suggestion 6 of [the report](../../implementation/autopilot-studies/balance-pass-2026-12-29.md#suggested-changes).
+- **The Basic Autopilot AI:** the agent repairs its three faults below, which are suggestion 6 of [the report](../../implementation/autopilot-studies/balance-pass-2026-12-29.md#suggested-changes). Done on 2026-12-31: the change against the last one is in the game, and those against the other two are not.
 - **The Balance target for [Response Missions of level 3](../../implementation/mandatory/balance-pass.md#response-missions-of-level-3-that-are-won):** it counts the first 150 Turns in place of the first 100. Done on 2026-12-31.
 
 The other suggestions of the report wait. The new Balance report says again which of them are still worth it:
@@ -503,7 +503,7 @@ The other suggestions of the report wait. The new Balance report says again whic
 - **Suggestion 3,** more Attribute points for every Mission, is replaced by what the first Missions teach.
 - **Suggestion 5** is dropped: the single Turn of the Response Mission sites of operation levels 1 to 4 is on purpose.
 
-What the Basic Autopilot AI does wrong, and what the agent changes. Each change is tried alone, and kept only when it helps by more than chance:
+What the Basic Autopilot AI did wrong, and what the agent was to change. Each change was tried alone, to be kept only when it helps by more than chance:
 
 - **It hardly ever buys Armor.** Whenever more than 20% of the Agents are on Recovery, it buys the Health recovery Upgrade for 1,000 money before it even considers Armor, and it saves for that Upgrade without buying anything else. In 10 of the 12 Campaigns with Tactical combats it had bought no Armor by Turn 100. It would weigh both by what they bring for their money, and saving for an Upgrade would no longer hold back Armor for those who go on Missions.
 - **It leaves money idle.** It never goes below 2 Turns of the whole upkeep, i.e. 1,040 money at Turn 100, even while the income covers the upkeep. It would keep what a drop of the income could cost. That is less than today at first, and more once a Faction can act at operation level 5: then everybody is called back from Contracting for up to 3 Turns, which cost up to 750 money each.
@@ -511,7 +511,7 @@ What the Basic Autopilot AI does wrong, and what the agent changes. Each change 
 
 The work goes on in this order:
 
-1. The agent repairs the Basic Autopilot AI by the `improve-autopilot-ai` skill. The Balancing request of 2026-12-31 asks for this and for step 2.
+1. The agent repairs the Basic Autopilot AI by the `improve-autopilot-ai` skill. Done on 2026-12-31. The Game designer approved the Balancing request for this and for step 2 on the same day.
 2. The agent measures the game anew and writes the new Balance report.
 3. The Game designer chooses what is tried next, and this goes round until they accept a Variant, which then goes into the game through the `apply` skill.
 4. Whatever changes how fights go comes together: the faster Tactical AI of "Make large Tactical combats faster without a screen", and suggestions 7 to 9. Then the Odds model and the Modeled aftermath learn anew once, and not after each of them.
