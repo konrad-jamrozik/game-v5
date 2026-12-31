@@ -54,7 +54,7 @@ The One-on-one simulator as the game draws it:
 
 ![One-on-one simulator Screenshot](../../../../images/screens/one-on-one-simulator.png)
 
-_Captured on 2026-12-31 12:14 UTC._
+_Captured on 2026-12-31 12:58 UTC._
 
 # TODOs
 
