@@ -1,0 +1,147 @@
+# Balance Report
+
+| Metadata | Value |
+| --- | --- |
+| Spec ID | BREP |
+| Family | Mandatory |
+| Audience | Game designer, AI designer, Implementer |
+| Owns | What a Balance pass reports to the Game designer: the parts of the report and their order, its charts, how its suggestions are written, and in which forms it is kept. |
+| Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Implementation Specification Conventions](../../governance/conventions/implementation-spec-conventions.md) |
+
+# Overview
+
+A Balance pass plays for hours, and the Game designer has a few minutes to learn what came of it. So its report begins with the verdict, goes on to the causes and to what the agent would change, and ends with the questions that only the Game designer can answer. Whoever stops reading early has still read what matters most.
+
+Every report has the same parts in the same order. So the Game designer finds everything again where it was the last time, and can lay two reports beside each other to see what a change has done.
+
+[Balance Pass](balance-pass.md) says how the results come about, and [Result Basis](result-basis.md) how each of them says what it rests on.
+
+# Glossary
+
+| Term | Definition |
+| --- | --- |
+| Balance report | What the Game designer gets at the end of a [Balance pass](balance-pass.md#glossary): its results, its causes, and its suggestions, in the [same parts](#parts) every time. |
+
+# Parts
+
+A Balance report must have these parts in this order. A part of which there is nothing to say stays, and says so in one sentence, because a missing part looks like a forgotten one.
+
+![Thirteen parts from top to bottom. For each stand the columns Part, What it answers, and Charts. The verdict: What came out, in one sentence and three numbers? The odds and the Combat rating: Was the winner foretold rightly? Its chart is Odds. The Balance targets: Which ones hold, and which are missed? Why they are missed: Which causes, and how much does each count? Its charts are Clock, Panic, and Limit. Planned: what was tried: What did each Variant change? Its charts are The same, for each Variant. What the agent would change: What today, what instead, and why? The question of this pass: What did the Game designer want to know? Its chart is Items. What makes no sense: Which values contradict each other? Surprises: What was unexpected, and what is worth watching? Its chart is Shots. What was run: Where did the time and the processor go? Its chart is Time. What was foretold: How far can the agent be trusted? What to decide next: Which questions wait for an answer? What the agent decided: What did nobody ask the Game designer?](../../../images/visuals/balance-report/parts.svg 'A Balance report from top to bottom. The part in the orange frame is where the Game designer decides.')
+
+| Part | What stands there |
+| --- | --- |
+| The verdict | A title that says what came out, not what was done, e.g. "The odds are right. The [Campaign](../../design/foundation/core-concepts.md#campaign-and-session) is not balanced yet." Below it a sentence on what the reader should do, the date, what was changed, the three numbers that matter most, each with its [Balance target](balance-pass.md#glossary), and a list of the parts |
+| The odds and the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) | The chart of both beside a small table of how far each is off. Then where the odds are less sure, what helped them and what did not, and whether Campaigns that are Settled quickly go like those that are fought |
+| The Balance targets | One table: what is measured, what the Game designer wants, what it is, whether it is met, missed, or not measured, and the likely cause |
+| Why they are missed | The causes, the largest first. Each has a number that says how much of the miss it explains, and a chart or a table that shows it. What the [Campaign estimator](../../design/ui/campaign-estimator.md#glossary) had said stands beside what came out |
+| What was tried | One table of all Variants, then [a part for each](#variants-that-were-tried), and at last whatever else was tried and given up |
+| What the agent would change | The [suggestions](#suggestions), the most important one first |
+| The question of this pass | The answer to what the Game designer had asked in the Balancing request, e.g. whether the rifle is worth more than the combat pistol. It has the chart that suits the question. |
+| What makes no sense | A table of oddities in the values, also where no Balance target shows them, each with how sure the agent is |
+| Surprises | What the agent had not expected, and a table of links to a few Combats and to three [Autopilot runs](../../design/ui/screens/autopilot-simulator.md#glossary), each with the reason why it is worth watching |
+| What was run | The chart of the time, the [six questions](#where-the-time-went) about it, the ten slowest Combats, and what was approved beside what was used |
+| What was foretold | Each prediction that was written down before a run, beside what came out, and whether it was close or wrong |
+| What to decide next | One question for each decision, with a letter, what a yes leads to, and what the agent recommends. An example of a whole answer stands above them. |
+| What the agent decided | What was left open and the agent settled alone, so that the Game designer can object. It is a table for the game and one for the way of working. |
+
+# Charts
+
+Each chart must have the same frame, so that a reader has to learn it only once. From top to bottom:
+
+1. A title that states the finding, e.g. "The odds keep their promise. The Combat rating promises too much."
+2. One or two sentences on how to read it.
+3. The chart itself, with the name of each axis. Pointing at a mark shows its exact number.
+4. Its [Result basis](result-basis.md#what-every-result-says), always in sight.
+5. Its [Detailed legend](../../governance/conventions/visual-conventions.md#detailed-legend) and its numbers, both closed at first.
+
+The first four charts and the last one belong to every Balance report. The other two depend on what the Balance pass was asked and on what it found.
+
+| Chart | What it shows | Axis below | Axis at the left | Where else it is to stand |
+| --- | --- | --- | --- | --- |
+| Odds | How often teams should win, by the odds and by the Combat rating, and how often they did, with how far chance may shift each dot | Should win, of 100 teams | Did win, of 100 teams | The tab of the Combat rating |
+| Clock | The Combat rating of the [Agency](../../design/mechanics/domain-model.md#agency-and-agents) beside what the Missions of each operation level need, and when the first of each level was Won | Turn | Combat rating, each step twice the one below | The tab of a whole Campaign |
+| Panic | Which cause adds how much to [Panic](../../design/mechanics/domain-model.md#campaign-standing) after [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns) 100, and what takes some of it away | Panic, added up from cause to cause | The causes | The tab of a whole Campaign |
+| Limit | How many Campaigns can still be won with which share of the Missions Won, with the usual losses and without any | Missions Won | Campaigns won | The tab of a whole Campaign |
+| Items | What each Weapon, Armor, and [Explosive](../../design/mechanics/tactical-combat.md#blasts) adds to a team, today and by the [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map) | Combat rating | The [Items](../../design/mechanics/equipment.md#glossary) | The tab of the Combat rating |
+| Shots | How often shots should hit and how often they did, by what the target did before | Shots that hit, of 100 | The situations | None |
+| Time | What the agent worked on, what the computer played, and how many threads of the processor it asked for and used | Time of day | Threads, in the lowest row | None |
+
+The last column names the tab of the [Values screen](../../design/ui/screens/values-screen.md#layout) on which the chart is to stand once a Balance report can be opened there. The charts go where their values are, and not all on a tab of their own, because the Game designer wants to see what a changed value does to them.
+
+# Suggestions
+
+A suggestion must be so exact that the Game designer can answer it with yes or no, and that somebody else could carry it out. Each is a card with a number and a name:
+
+- **Today and suggested:** the exact values beside each other, not only a direction such as "cheaper".
+- **How sure the agent is:** tried and confirmed, measured but not tried, or a guess.
+- **Why:** the cause it removes, with the number that shows it.
+- **What it should bring:** the expected effect on each Balance target that it moves, also where it makes one worse.
+- **What has to be measured again:** e.g. every Tactical combat, when a Weapon changes.
+
+A suggestion that changes only values must also be a [Variant](../../design/foundation/variants.md#glossary), so that the Game designer can open it and go on from it. One that changes code, e.g. a repair of the Basic Autopilot AI, says that it cannot be one.
+
+The Campaign estimator does not work out everything on which a suggestion may depend, e.g. how long Recovery takes. Such a suggestion may bring along an assumption for the estimator, e.g. how many more Agents are Deployable. Wherever its effect is shown, the assumption must stand beside it and be called one.
+
+# Variants that were tried
+
+Whoever compares Variants wants all of them in one place first. So this part begins with a table that has a row for each: who proposed it, for which Balance target, the target before and after, how far it got through the [three gates](balance-pass.md#three-gates-for-a-variant), and whether it was kept.
+
+Then each Variant has a part of its own:
+
+- its values beside those of today
+- what the Campaign estimator said beside what came out
+- its effect on every other Balance target
+- the charts Clock, Panic, and Limit, with the Variant beside the game
+
+The Variants of the Game designer and those of the agent must look the same, and only the column of who proposed them tells them apart. So a bad idea is dropped because of its numbers, whoever had it.
+
+# Where the time went
+
+The next Balance pass becomes faster only when it is known what the last one waited for. The commands must record all of this while they play, so that the agent need not remember or guess anything.
+
+The chart of the time reads like the output of a profiler: the wider a bar, the longer it took. What went into Variants that were dropped has a colour of its own.
+
+![The whole Balance pass took 8 h: Tactical combats 5 h 25 min, Campaigns 1 h, the agent 40 min, and waiting 55 min. In the Tactical combats, Variant 1 took 2 h 10 min and was dropped, i.e. 2 h 10 min, dropped, with a small sample of 50 min and a full sample of 1 h 20 min. Variant 2 took a small sample of 50 min dropped. Variant 3 took 2 h 25 min, kept, with a small sample of 50 min and a full sample of 1 h 35 min, and its Campaigns 1 h kept.](../../../images/visuals/balance-report/time-spent.svg 'E.g. a Balance pass of 8 hours, with invented numbers. 3 hours went into Variants that were dropped, which are the bright bars.')
+
+A row below the bars shows the processor. Each run has a frame as high as the number of threads that it asked for, filled as far as they had a job, beneath a line at the number that is available. What was not recorded is marked as such, and never left out.
+
+Below the chart, a table must answer six questions:
+
+| Question | What is shown |
+| --- | --- |
+| What was waited for? | The time in Tactical combats, in Campaigns, in finding numbers, in the agent's own work, in waiting for the Game designer, and in runs that failed and had to be repeated, and the ten slowest Combats |
+| What did it bring? | Each Variant with its time, how far it got, which Balance target it moved and by how much, and why it was kept or dropped. The share of the time that went into dropped ones. |
+| Were the estimates wrong? | What the Campaign estimator, the Combat rating, the Odds of a Mission, and the agent foretold, beside what came out. Whichever was far off is named, with the time that was lost by it. |
+| Did the processor work hard enough? | The [numbers of threads](#the-processor) for each kind of run, how many Combats ended in a minute, and how long most threads stood idle while the last large Combat went on |
+| How much did it help to work side by side? | The Combats in a minute with all threads beside those with a single one, measured in a short trial. How long each Combat took would mislead, because each takes longer when many run at once. |
+| What should change next time? | At most three suggestions, each with the time that it would have saved |
+
+## The processor
+
+Whether a run was slow because it asked for too little or because it did not get what it asked for calls for two different repairs. So the report must give five numbers for each kind of run, as averages over its length:
+
+| Number of threads | What it tells |
+| --- | --- |
+| Available | How many a command may ask for: all that the computer has but one core, which stays free for the Game designer |
+| Asked for | How many the command started. Where it is less than what is available, the report says why. |
+| Free | How many the other programs left. Where this is less than what was asked for, they were in the way. |
+| With a job | How many had something to play. Where this is less than what was asked for, the work could not be divided any further. |
+| Really got | How much of the processor the command used. Where this is far less than the threads with a job, they were waiting for something. |
+
+E.g., when a command asks for 10 threads, all 10 have a job, and it gets 3 because other programs left no more, the report shows 10, 3, 10, and 3.
+
+# Forms of the report
+
+The results are data, and the page is built from them. Otherwise each page would be written by hand, and no two would be alike.
+
+- **The data** is kept under the name of its Balance pass, beside [whatever else was played](../../design/ui/tactical-recordings.md#folder). It holds every number, chart, and suggestion, and the texts that the agent wrote.
+- **The page** is an Artifact that a command builds from the data, and it is what the Game designer reads. While the Balance pass goes on, the agent must keep it up to date as far as the results are known, so that the Game designer can see how far it is and stop it early.
+- **The study** in the [Autopilot Studies family](../autopilot-studies/about-autopilot-studies.md) says the same with the same charts, and the next Balance pass must begin by reading it. The [report of 2026-12-29](../autopilot-studies/balance-pass-2026-12-29.md) is the example for all later ones.
+- **On the [Values screen](../../design/ui/screens/values-screen.md#glossary)** the Game designer opens the same data. Each chart says there whether it was measured or is estimated for the values on the screen, and since when the game has changed.
+
+# TODOs
+
+- TODO (later): The data of the report and the command that builds the page, in [Forms of the report](#forms-of-the-report). Until then, the agent writes both by hand.
+- TODO (later): Suggestions as Variants, in [Suggestions](#suggestions).
+- TODO (later): A Balance report that opens on the Values screen, in [Charts](#charts) and in [Forms of the report](#forms-of-the-report).
+- TODO (later): The part for each Variant, in [Variants that were tried](#variants-that-were-tried).

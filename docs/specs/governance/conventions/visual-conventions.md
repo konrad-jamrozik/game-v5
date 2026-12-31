@@ -73,6 +73,8 @@ A reader who comes back to a chart after a month no longer knows how it was made
 
 Whoever does not know what a computed value means cannot read its chart. So its row says in plain words what it is computed from, at which moment, and who acts on it. Where the chart lays it beside what truly happened, a row says why the two differ. A word like "promised" or "expected" alone says none of that.
 
+Its table is as wide as the chart or wider, and never stands in a narrow column beside something else, because a cell with two words in each line is hard to read. The same holds for every other table below a chart.
+
 A last row says how far to trust the chart where a reader could be misled, e.g. because only a few runs last until its right end.
 
 Every axis also has its name in the chart itself, with its unit, and the Detailed legend repeats that name word for word. The same holds for a chart on an [Artifact](spec-conventions.md#artifacts). A chart with invented numbers needs no Detailed legend, and its caption says that they are invented.

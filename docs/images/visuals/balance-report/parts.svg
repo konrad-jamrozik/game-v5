@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="846" viewBox="0 0 1060 846" role="img" aria-label="Thirteen parts from top to bottom. For each stand the columns Part, What it answers, and Charts. The verdict: What came out, in one sentence and three numbers? The odds and the Combat rating: Was the winner foretold rightly? Its chart is Odds. The Balance targets: Which ones hold, and which are missed? Why they are missed: Which causes, and how much does each count? Its charts are Clock, Panic, and Limit. Planned: what was tried: What did each Variant change? Its charts are The same, for each Variant. What the agent would change: What today, what instead, and why? The question of this pass: What did the Game designer want to know? Its chart is Items. What makes no sense: Which values contradict each other? Surprises: What was unexpected, and what is worth watching? Its chart is Shots. What was run: Where did the time and the processor go? Its chart is Time. What was foretold: How far can the agent be trusted? What to decide next: Which questions wait for an answer? What the agent decided: What did nobody ask the Game designer?" data-smallest-text="16">
+<!-- Drawn by visuals/balance-report/parts.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-axis{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#9C978A}
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallStrong{font:600 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-designer{fill:#151512;stroke:#FF7A1A;stroke-width:4}
+.v-quietBox{fill:#151512;stroke:#3A382F;stroke-width:1.5}
+.v-raised{fill:#22211C}
+.v-ink-blue{fill:#4AA3DF}
+</style>
+<rect width="1060" height="846" fill="#0D0D0B"/>
+<rect class="v-quietBox" x="16.8" y="34.8" width="1026.5" height="54.5"/>
+<rect class="v-quietBox" x="16.8" y="96.8" width="1026.5" height="54.5"/>
+<rect class="v-quietBox" x="16.8" y="158.8" width="1026.5" height="54.5"/>
+<rect class="v-quietBox" x="16.8" y="220.8" width="1026.5" height="54.5"/>
+<rect class="v-raised" x="16" y="282" width="1028" height="56"/>
+<rect class="v-quietBox" x="16.8" y="344.8" width="1026.5" height="54.5"/>
+<rect class="v-quietBox" x="16.8" y="406.8" width="1026.5" height="54.5"/>
+<rect class="v-quietBox" x="16.8" y="468.8" width="1026.5" height="54.5"/>
+<rect class="v-quietBox" x="16.8" y="530.8" width="1026.5" height="54.5"/>
+<rect class="v-quietBox" x="16.8" y="592.8" width="1026.5" height="54.5"/>
+<rect class="v-quietBox" x="16.8" y="654.8" width="1026.5" height="54.5"/>
+<rect class="v-designer" x="18" y="718" width="1024" height="52"/>
+<rect class="v-quietBox" x="16.8" y="778.8" width="1026.5" height="54.5"/>
+<text class="v-axis" x="30" y="20" textLength="28.9" lengthAdjust="spacingAndGlyphs">Part</text>
+<text class="v-axis" x="346" y="20" textLength="109.4" lengthAdjust="spacingAndGlyphs">What it answers</text>
+<text class="v-axis" x="776" y="20" textLength="45.2" lengthAdjust="spacingAndGlyphs">Charts</text>
+<text class="v-name" x="30" y="69" textLength="79.3" lengthAdjust="spacingAndGlyphs">The verdict</text>
+<text class="v-smallBody" x="346" y="68" textLength="357.1" lengthAdjust="spacingAndGlyphs">What came out, in one sentence and three numbers?</text>
+<text class="v-name" x="30" y="131" textLength="222.6" lengthAdjust="spacingAndGlyphs">The odds and the Combat rating</text>
+<text class="v-smallBody" x="346" y="130" textLength="216.7" lengthAdjust="spacingAndGlyphs">Was the winner foretold rightly?</text>
+<text class="v-smallStrong v-ink-blue" x="776" y="130" textLength="35.2" lengthAdjust="spacingAndGlyphs">Odds</text>
+<text class="v-name" x="30" y="193" textLength="139.9" lengthAdjust="spacingAndGlyphs">The Balance targets</text>
+<text class="v-smallBody" x="346" y="192" textLength="272.9" lengthAdjust="spacingAndGlyphs">Which ones hold, and which are missed?</text>
+<text class="v-name" x="30" y="255" textLength="145.2" lengthAdjust="spacingAndGlyphs">Why they are missed</text>
+<text class="v-smallBody" x="346" y="254" textLength="322.3" lengthAdjust="spacingAndGlyphs">Which causes, and how much does each count?</text>
+<text class="v-smallStrong v-ink-blue" x="776" y="254" textLength="156.7" lengthAdjust="spacingAndGlyphs">Clock, Panic, and Limit</text>
+<text class="v-name" x="30" y="317" textLength="168" lengthAdjust="spacingAndGlyphs">Planned: what was tried</text>
+<text class="v-smallBody" x="346" y="316" textLength="209.8" lengthAdjust="spacingAndGlyphs">What did each Variant change?</text>
+<text class="v-smallStrong v-ink-blue" x="776" y="316" textLength="185.4" lengthAdjust="spacingAndGlyphs">The same, for each Variant</text>
+<text class="v-name" x="30" y="379" textLength="206.2" lengthAdjust="spacingAndGlyphs">What the agent would change</text>
+<text class="v-smallBody" x="346" y="378" textLength="242.5" lengthAdjust="spacingAndGlyphs">What today, what instead, and why?</text>
+<text class="v-name" x="30" y="441" textLength="175.6" lengthAdjust="spacingAndGlyphs">The question of this pass</text>
+<text class="v-smallBody" x="346" y="440" textLength="292.4" lengthAdjust="spacingAndGlyphs">What did the Game designer want to know?</text>
+<text class="v-smallStrong v-ink-blue" x="776" y="440" textLength="39.4" lengthAdjust="spacingAndGlyphs">Items</text>
+<text class="v-name" x="30" y="503" textLength="152.4" lengthAdjust="spacingAndGlyphs">What makes no sense</text>
+<text class="v-smallBody" x="346" y="502" textLength="248" lengthAdjust="spacingAndGlyphs">Which values contradict each other?</text>
+<text class="v-name" x="30" y="565" textLength="66.5" lengthAdjust="spacingAndGlyphs">Surprises</text>
+<text class="v-smallBody" x="346" y="564" textLength="350.6" lengthAdjust="spacingAndGlyphs">What was unexpected, and what is worth watching?</text>
+<text class="v-smallStrong v-ink-blue" x="776" y="564" textLength="40.3" lengthAdjust="spacingAndGlyphs">Shots</text>
+<text class="v-name" x="30" y="627" textLength="95.2" lengthAdjust="spacingAndGlyphs">What was run</text>
+<text class="v-smallBody" x="346" y="626" textLength="283.2" lengthAdjust="spacingAndGlyphs">Where did the time and the processor go?</text>
+<text class="v-smallStrong v-ink-blue" x="776" y="626" textLength="34.7" lengthAdjust="spacingAndGlyphs">Time</text>
+<text class="v-name" x="30" y="689" textLength="127.2" lengthAdjust="spacingAndGlyphs">What was foretold</text>
+<text class="v-smallBody" x="346" y="688" textLength="229.6" lengthAdjust="spacingAndGlyphs">How far can the agent be trusted?</text>
+<text class="v-name" x="30" y="751" textLength="139.1" lengthAdjust="spacingAndGlyphs">What to decide next</text>
+<text class="v-smallBody" x="346" y="750" textLength="248.9" lengthAdjust="spacingAndGlyphs">Which questions wait for an answer?</text>
+<text class="v-name" x="30" y="813" textLength="165.1" lengthAdjust="spacingAndGlyphs">What the agent decided</text>
+<text class="v-smallBody" x="346" y="812" textLength="278.7" lengthAdjust="spacingAndGlyphs">What did nobody ask the Game designer?</text>
+</svg>

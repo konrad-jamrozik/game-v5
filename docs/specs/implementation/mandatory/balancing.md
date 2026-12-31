@@ -87,6 +87,7 @@ An agent must not make a Balancing run before the Game designer has approved a B
 - **What counts as approval:** the Game designer approves the request in chat. Approval of a plan, of a new tool, or of an earlier request is not approval of a run.
 - **When nobody names a time:** it is two hours, after which the agent reports. One last run with Tactical combats may go on overnight, but only where the approval says so.
 - **Nothing beyond it:** when the work needs another category, a higher level, another Variant, or more time, the agent must stop and ask again.
+- **Variants of the Game designer:** the request lists each Variant that they want tried by its name. Their approval covers exactly the values that it holds, whatever the Permission level of their Balance categories is. It opens these categories for nothing else, so the agent still tries its own Variants only in those at level 2 or 3.
 - **A change that the Game designer names:** when they ask for a certain change themselves, e.g. for a new price of one Weapon, that request approves exactly this change. It approves neither a run nor any other change.
 
 ## What needs no request

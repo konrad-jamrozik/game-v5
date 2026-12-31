@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1160" height="284" viewBox="0 0 1160 284" role="img" aria-label="The whole Balance pass took 8 h: Tactical combats 5 h 25 min, Campaigns 1 h, the agent 40 min, and waiting 55 min. In the Tactical combats, Variant 1 took 2 h 10 min and was dropped, i.e. 2 h 10 min, dropped, with a small sample of 50 min and a full sample of 1 h 20 min. Variant 2 took a small sample of 50 min dropped. Variant 3 took 2 h 25 min, kept, with a small sample of 50 min and a full sample of 1 h 35 min, and its Campaigns 1 h kept." data-smallest-text="16">
-<!-- Drawn by visuals/balance-pass/time-spent.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<!-- Drawn by visuals/balance-report/time-spent.ts. Change that file and run npm run docs:generate; do not edit this one. -->
 <style>
 .v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
 .v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}

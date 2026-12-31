@@ -466,7 +466,7 @@ These Campaigns and Combats are worth watching:
 
 The computer fought and played for 4 h 10 min, on 12 threads with one core left free.
 
-![What the agent worked on, step by step, and what the computer fought and played, by the time of day. The 1,801 and the 1,059 Tactical combats of the Odds sample ran for three hours beside steps 9, 10, and 8.](../../../images/visuals/balance-pass-2026-12-29/time-by-step.svg 'Three hours of Tactical combats ran while the agent went on building. The hours are Pacific time on 2026-12-29. The wider a bar, the longer it took, and the numbers in the upper row are the steps of the plan.')
+![What the agent worked on, step by step, and what the computer fought and played, by the time of day. The 1,801 and the 1,059 Tactical combats of the Odds sample ran for three hours beside steps 9, 10, and 8. Below that stand the threads of the processor. Available: 30 of 32. Frame: asked for, always 12 where it was recorded. Blue: with a job, 11.9 of 12 in the Odds sample.](../../../images/visuals/balance-pass-2026-12-29/time-by-step.svg 'Three hours of Tactical combats ran while the agent went on building. The hours are Pacific time on 2026-12-29. The wider a bar, the longer it took, and the numbers in the upper row are the steps of the plan. The lowest row shows how much of the processor was available, how much of it was asked for, and how much had a job.')
 
 <!-- visual: basis -->
 
@@ -484,7 +484,11 @@ The computer fought and played for 4 h 10 min, on 12 threads with one core left 
 | Grey boxes | What the agent worked on, with the numbers of the steps of the plan | Written down by the agent at the beginning and the end of each step, to the minute |
 | Blue boxes | What the computer fought and played | Measured by the commands themselves |
 | Axis below | Time of day on 2026-12-29, Pacific time. The wider a box, the longer it took. | The clock of the computer |
-| Up and down | The two rows ran at the same time. The height of a box says nothing. | – |
+| Dashed line, Available | The 30 of 32 threads that a command may ask for. One core, i.e. two threads, stays free for the Game designer. | A rule of the commands |
+| Frame, asked for | How many threads the command started. It asks for 12, because Tactical combats wait for the same memory: 30 at once took hardly less time than 12. | Set in the commands. "?" stands where nobody recorded how many had a job. For the Tactical combats watched again, nobody recorded what was asked for either, and the frame is drawn at 12 all the same. |
+| Blue in the frame, with a job | How many threads had a Tactical combat or a Campaign to work on, on average | Measured by the commands. A thread with a job may still wait, for the memory or for other programs, so this is not how much of the processor it got. |
+| Axis at the left, Threads of the processor | Only in the lowest row, from 0 to 32 | The number of threads that the processor has |
+| Up and down | All rows ran at the same time. In the upper two, the height of a box says nothing. | – |
 
 <!-- visual: numbers -->
 
@@ -506,15 +510,17 @@ The computer fought and played for 4 h 10 min, on 12 threads with one core left 
 
 <!-- visual: numbers -->
 
-| What the computer did | When | Time | How hard the processor worked |
-| --- | --- | --- | --- |
-| Limit cases | 13:06 to 13:38 | 32 min | – |
-| Drawing the teams of the Odds sample by Quick combats | 13:45 to 13:51 | 6 min 31 s | – |
-| 1,801 Tactical combats of the Odds sample | 13:51 to 15:42 | 1 h 51 min | 99% of 12 threads at work, 16 ended in a minute |
-| 1,059 Tactical combats of the Odds sample | 15:45 to 16:53 | 1 h 8 min | The same |
-| 200 Campaigns settled quickly | 17:53 to 17:55 | 1 min 34 s | 11.7 threads at work |
-| 12 Campaigns with Tactical combats | 17:55 to 18:01 | 6 min 12 s | 9.7 threads at work, idle for 1 min 11 s at the end |
-| Kept Tactical combats fought once more to see each shot | 18:31 to 18:54 | 23 min | – |
+| What the computer did | When | Time | Threads asked for | Threads with a job |
+| --- | --- | --- | --- | --- |
+| Limit cases | 13:06 to 13:38 | 32 min | 12 | ? |
+| Drawing the teams of the Odds sample by Quick combats | 13:45 to 13:51 | 6 min 31 s | 12 | ? |
+| 1,801 Tactical combats of the Odds sample | 13:51 to 15:42 | 1 h 51 min | 12 | 11.9 |
+| 1,059 Tactical combats of the Odds sample | 15:45 to 16:53 | 1 h 8 min | 12 | 11.9 |
+| 200 Campaigns settled quickly | 17:53 to 17:55 | 1 min 34 s | 12 | 11.7 |
+| 12 Campaigns with Tactical combats | 17:55 to 18:01 | 6 min 12 s | 12 | 9.7 |
+| Kept Tactical combats fought once more to see each shot | 18:31 to 18:54 | 23 min | ? | ? |
+
+How much of the processor the threads really got was not recorded on that day. So it was measured afterwards, on 2026-12-30, with 24 Tactical combats of the Odds sample that were fought once more. The command asked for 12 threads. The other programs left 30.5 of 32 free, and it got 13.8, i.e. all that it had asked for and a little for the work that Node.js does beside it. A Balance pass records this for every run from now on.
 
 What the time brought, and what should change next time:
 
@@ -523,7 +529,7 @@ What the time brought, and what should change next time:
 | What was waited for? | About half an hour in all, for the Campaigns and for the kept Tactical combats. The Odds sample was fought while the next steps were built. The ten slowest Tactical combats took 203 to 235 s, nine of them at Defend against HQ assault and one at Foil bioweapon release, with 49 to 64 Agents. The middle one took 30 s. Of the 37 minutes of `b-pjh8` itself, 27 were the agent's own work, above all the search for the causes. |
 | What did it bring? | The Odds model, the [Aftermath model](../../design/mechanics/odds-of-a-mission.md#glossary), the Limit cases, and this measurement. No [Variant](../../design/foundation/variants.md#glossary) was played, so none was dropped. |
 | Were the estimates wrong? | The Campaign estimator was, as said above. It cost no run, because it was corrected afterwards. |
-| Did the processor work hard enough? | Yes for the Odds sample. A Campaign with Tactical combats cannot be split, so some threads were idle at the end. |
+| Did the processor work hard enough? | Yes for the Odds sample: 11.9 of 12 threads had a job, and 16 Tactical combats ended in a minute. A Campaign with Tactical combats cannot be split, so some threads were idle for 1 min 11 s at the end. The other 18 available threads were not asked for, because they would hardly have helped. |
 | How much did it help to work side by side? | 31.1 Tactical combats ended in a minute with 12 threads and 5.3 with one, so 5.8 times as many. |
 | What should change next time? | A command that lays out the causes saves up to 27 minutes of the agent's own work. Half as many Tactical combats for a first look after a change of a Weapon save 1 h 30 min. A new way of counting that is first checked on one Tactical combat saves 20 min. |
 

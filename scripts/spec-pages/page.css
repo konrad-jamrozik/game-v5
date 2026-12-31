@@ -41,7 +41,7 @@ a:hover {
 
 /* the text */
 main {
-  max-width: 1208px;
+  max-width: 1380px;
   padding: 44px 24px 120px;
 }
 main > header {
@@ -427,6 +427,15 @@ figure {
   padding-inline: 10px;
   white-space: normal;
 }
+.drawing .basis code {
+  background: none;
+  padding: 0;
+}
+@media (min-width: 701px) {
+  .drawing .basis :is(th, code) {
+    white-space: nowrap;
+  }
+}
 .picture img {
   display: block;
   max-width: 100%;
@@ -552,7 +561,7 @@ nav input::placeholder {
   body {
     display: grid;
     grid-template-columns: 296px minmax(0, 1fr);
-    max-width: 1600px;
+    max-width: 1760px;
     margin-inline: auto;
   }
   nav {

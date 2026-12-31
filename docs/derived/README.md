@@ -19,7 +19,7 @@ These informative views are derived from the registered Markdown specifications.
 | Design             | Content           | 1              |
 | Design             | UI                | 32             |
 | Design             | Autopilot AIs     | 2              |
-| Implementation     | Mandatory         | 10             |
+| Implementation     | Mandatory         | 11             |
 | Implementation     | Guidance          | 6              |
 | Implementation     | Recipes           | 2              |
 | Implementation     | Autopilot Studies | 3              |
@@ -150,6 +150,7 @@ These informative views are derived from the registered Markdown specifications.
 | --- | --- | --- |
 | BALANCE | [Balancing](../specs/implementation/mandatory/balancing.md) | What an agent may measure, try out, and change of the balance of the game, how the Game designer approves it, and where the results go. |
 | BPASS | [Balance Pass](../specs/implementation/mandatory/balance-pass.md) | When the game is balanced, through which stages the Game designer and an agent bring it there, by which Combats and Campaigns that is measured, how the agent itself is checked, and what a Balance pass reports. |
+| BREP | [Balance Report](../specs/implementation/mandatory/balance-report.md) | What a Balance pass reports to the Game designer: the parts of the report and their order, its charts, how its suggestions are written, and in which forms it is kept. |
 | CTEST | [Campaign Tests](../specs/implementation/mandatory/campaign-tests.md) | How much play an automated test or a verification run of an Implementation may simulate with an Autopilot AI, and what it may check. |
 | LICENSE | [Implementation License](../specs/implementation/mandatory/implementation-license.md) | The license under which each Implementation is published, and the files that state it. |
 | PLACE | [Implementation Placement](../specs/implementation/mandatory/implementation-placement.md) | Where each implementation and everything it needs reside, relative to the Spec repo, and which parts of it have a folder of their own. |

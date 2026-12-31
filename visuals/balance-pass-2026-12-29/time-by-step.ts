@@ -9,7 +9,11 @@ const LAST_HOUR = 21
 const GAP = 3
 const WORK = { y: 34, h: 84 }
 const RUNS = { y: 164, h: 52 }
-const BOTTOM = 228
+const THREADS = { y: 264, h: 96 }
+const BOTTOM = 372
+/** All threads of the computer, and how many of them a command may ask for. */
+const HAS = 32
+const ALLOWED = 30
 
 /** The minutes since midnight of a time such as "13:45". */
 function minutesOf(time: string | undefined): number {
@@ -24,7 +28,7 @@ function rangeOf(when: string): { readonly from: number; readonly to: number } {
 }
 
 export default function timeByStep(input: VisualInput): Drawing {
-  const canvas = new Canvas(1060, 288)
+  const canvas = new Canvas(1060, 432)
   const x = linear(FIRST_HOUR * 60, LAST_HOUR * 60, LEFT, LEFT + WIDTH)
   for (const hour of steps(FIRST_HOUR, LAST_HOUR, 1)) {
     const at = x(hour * 60)
@@ -63,5 +67,35 @@ export default function timeByStep(input: VisualInput): Drawing {
       canvas.text(x(from) + 8, first, lines, 'smallStrong', { color: 'onBlue' })
     }
   }
+  const up = linear(0, HAS, THREADS.y + THREADS.h, THREADS.y)
+  canvas.text(LEFT, THREADS.y - 12, 'Threads of the processor', 'name', { halo: true })
+  canvas.line(
+    [LEFT, LEFT + WIDTH].map((at) => ({ x: at, y: up(0) })),
+    'base',
+    { free: true },
+  )
+  canvas.line(
+    [LEFT, LEFT + WIDTH].map((at) => ({ x: at, y: up(ALLOWED) })),
+    'ideal',
+  )
+  for (const [what = '', when = '', , asked = '', busy = ''] of numbersOf(input, 1).rows) {
+    const { from, to } = rangeOf(when)
+    const w = x(to) - x(from) - GAP
+    const tip = `${what}\n${when}\nAsked for: ${asked}\nWith a job: ${busy}`
+    const high = Number.isNaN(Number(asked)) ? 12 : Number(asked)
+    canvas.box({ x: x(from), y: up(high), w, h: up(0) - up(high) }, 'box', { padding: 2, tip })
+    if (Number.isNaN(Number(busy))) {
+      if (w > 20) canvas.text(x(from) + w / 2, up(4), '?', 'smallStrong', { anchor: 'middle', silent: true })
+      continue
+    }
+    canvas.box({ x: x(from), y: up(Number(busy)), w, h: up(0) - up(Number(busy)) }, 'firstFill', { padding: 2, tip })
+    if (w > 60) {
+      canvas.text(x(from) + 8, up(4), `${busy} of ${asked}`, 'smallStrong', { color: 'onBlue', silent: true })
+    }
+  }
+  const side = x((LAST_HOUR - 2) * 60) + 12
+  canvas.text(side, up(ALLOWED) + 20, `Available: ${String(ALLOWED)} of ${String(HAS)}`, 'smallNote', { halo: true })
+  canvas.text(side, up(10), 'Frame: asked for', 'smallNote', { halo: true })
+  canvas.text(side, up(3), 'Blue: with a job', 'smallNote', { halo: true })
   return canvas.finish()
 }

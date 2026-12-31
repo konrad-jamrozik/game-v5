@@ -289,37 +289,7 @@ E.g., when 6 of 12 Campaigns are won, the real share may lie anywhere from 22% t
 
 ## The report
 
-A Balance pass ends with a report that tells the Game designer what to decide next. Every report has the same parts, so that two of them can be laid beside each other:
-
-- the Balance targets before and after, and the likely cause where one is missed
-- where the winner was foretold wrongly, by the Combat rating and by the Odds of a Mission, and what has made either of them better
-- each suggested value beside that of today, the most important one first, with the reason, how sure the agent is, and what would have to be measured again
-- what makes no sense in the values, also where no Balance target shows it
-- what was tried and given up
-- what the agent foretold beside what came out
-- what surprised the agent, with the names of a few Combats and of three [Autopilot runs](../../design/ui/screens/autopilot-simulator.md#glossary) that are worth watching
-- where the time went
-
-Where the time went reads like the output of a profiler: the wider a bar, the longer it took, and each row of bars divides the one above it. What went into Variants that were dropped has a colour of its own. The commands must record all of this while they play, so that the agent need not remember or guess anything.
-
-![The whole Balance pass took 8 h: Tactical combats 5 h 25 min, Campaigns 1 h, the agent 40 min, and waiting 55 min. In the Tactical combats, Variant 1 took 2 h 10 min and was dropped, i.e. 2 h 10 min, dropped, with a small sample of 50 min and a full sample of 1 h 20 min. Variant 2 took a small sample of 50 min dropped. Variant 3 took 2 h 25 min, kept, with a small sample of 50 min and a full sample of 1 h 35 min, and its Campaigns 1 h kept.](../../../images/visuals/balance-pass/time-spent.svg 'E.g. a Balance pass of 8 hours, with invented numbers. 3 hours went into Variants that were dropped, which are the bright bars.')
-
-It answers these questions, so that the next Balance pass becomes faster:
-
-| Question | What is shown |
-| --- | --- |
-| What was waited for? | The time in Tactical combats, in Campaigns, in finding numbers, in the agent's own work, in waiting for the Game designer, and in runs that failed and had to be repeated, and the ten slowest Combats |
-| What did it bring? | Each Variant with its time, how far it got, which Balance target it moved and by how much, and why it was kept or dropped. The share of the time that went into dropped ones. |
-| Were the estimates wrong? | What the Campaign estimator, the Combat rating, the Odds of a Mission, and the agent foretold, beside what came out. Whichever was far off is named, with the time that was lost by it. |
-| Did the processor work hard enough? | How many threads were allowed, how many worked on average, how many Combats ended in a minute, and how long most threads stood idle while the last large Combat went on |
-| How much did it help to work side by side? | The Combats in a minute with all threads beside those with a single one, measured in a short trial. How long each Combat took would mislead, because each takes longer when many run at once. |
-| What should change next time? | At most three suggestions, each with the time that it would have saved |
-
-While a Balance pass goes on, the agent keeps an Artifact up to date that shows the same as far as it is known. So the Game designer can see at any time how far it is, and can stop it early.
-
-Each chart of the report has a [Detailed legend](../../governance/conventions/visual-conventions.md#detailed-legend), and before it its [Result basis](result-basis.md#what-every-result-says), which says who played, how the Missions were decided, and with which values. Two charts that look alike can be worth very different things.
-
-The report must be a [study](balancing.md#results), because the next Balance pass begins by reading it.
+A Balance pass must end with a [Balance report](balance-report.md#parts), which tells the Game designer what came out and what to decide next. The next Balance pass begins by reading it.
 
 # How far the agent is trusted
 

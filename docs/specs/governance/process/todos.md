@@ -230,18 +230,18 @@ Finished when the Game designer is content with how a Turn-based Tactical combat
 
 Specify how a Balance pass reports, and let the Game designer try out its suggestions, and Variants of their own, on the Values screen. The proposal is the page "From balance report to Variants", <https://claude.ai/artifact/VxaEeY4VUojGuGJBocxRLn>. On 2026-12-29 the Game designer decided that this comes before any suggestion of the first report is applied.
 
-It waits for the Game designer's answers to the questions G to L at the end of the page. "Yes to all" is a full answer:
+On 2026-12-30 the Game designer said yes to the questions G to L of that page:
 
-- G: whether the workflow diagram is right. [Balance Pass](../../implementation/mandatory/balance-pass.md#the-entire-process) already has it, and marks as planned what is not built yet. Each of the steps 3 to 5 below that builds such a part removes its mark.
-- H: whether the report may be specified as it is now, for them to review the details afterwards.
-- I: whether the report is kept as data from which a command builds the page.
-- J: whether the charts stand on the tabs of the Values screen where they belong, and not all on one new tab.
-- K: whether their yes to a Variant of their own counts whatever the Permission level of its category is.
-- L: whether a suggestion may bring along an assumption for the Campaign estimator, which does not work out Recovery or how long a Mission site lasts.
+- G: the workflow diagram is right. [Balance Pass](../../implementation/mandatory/balance-pass.md#the-entire-process) has it, and marks as planned what is not built yet. Each of the steps 3 to 5 below that builds such a part removes its mark.
+- H: the report is specified as the first one is, and they review the details in [Balance Report](../../implementation/mandatory/balance-report.md).
+- I: the report is kept as data from which a command builds the page.
+- J: the charts stand on the tabs of the Values screen where they belong.
+- K: their yes to a Variant of their own counts whatever the Permission level of its category is, as [Balancing](../../implementation/mandatory/balancing.md#balancing-request) says.
+- L: a suggestion may bring along an assumption for the Campaign estimator, which is always shown as one.
 
-The steps after that, none of which needs a Balancing run:
+Step 1 is done, and its review by the Game designer comes before step 2. None of the steps needs a Balancing run:
 
-1. Specify the report as the first one is. Its example can be the [study of the first Balance pass](../../implementation/autopilot-studies/balance-pass-2026-12-29.md), which has all of its charts, each with its Result basis and its Detailed legend. The charts on the Autopilot simulator and on the Values screen show their [Result basis](../../implementation/mandatory/result-basis.md#what-every-result-says) from then on too.
+1. Done on 2026-12-30: [Balance Report](../../implementation/mandatory/balance-report.md) specifies the report. The charts on the Autopilot simulator and on the Values screen do not show their [Result basis](../../implementation/mandatory/result-basis.md#what-every-result-says) yet, which belongs to step 4.
 2. Keep the report as data, with a command that builds the page. Build the first report again and compare it with the example.
 3. Turn nine of the eleven suggestions of the first report into Variants. The other two, the repair of the Basic Autopilot AI and no more shots at nobody, change code, so they cannot be Variants.
 4. Open a report on the Values screen, with its Variants and its charts, the measured ones beside the estimated ones.
