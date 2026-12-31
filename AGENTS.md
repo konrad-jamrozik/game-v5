@@ -91,7 +91,9 @@ The game is balanced when its [Balance targets](docs/specs/implementation/mandat
 
 ## Setting work aside
 
-When the Game designer sets work aside for later, add it to [TODOs](docs/specs/governance/process/todos.md) as [Set-aside tasks](docs/specs/governance/conventions/spec-conventions.md#set-aside-tasks) says: one top-level section per task, opening with when it was added in Pacific time, then the T3 thread's name and ID. Remove the task in the change that does it.
+When the Game designer sets work aside for later, add it to [TODOs](docs/specs/governance/process/todos.md) as [Set-aside tasks](docs/specs/governance/conventions/spec-conventions.md#set-aside-tasks) says: one top-level section per task, opening with when it was added in Pacific time, then the T3 thread's name and ID, and for whom or for what it waits. Remove the task in the change that does it.
+
+That document is the one place where the Game designer looks for everything that is still to be done or decided, as [One list of everything open](docs/specs/governance/conventions/spec-conventions.md#one-list-of-everything-open) says. A command gathers the TODOs of all specifications into it. Questions that stand anywhere else do not get there by themselves: before you end your work with a question that the Game designer has not answered, e.g. under "Decisions for you to make" on an Artifact or at the end of a reply, add it as a `TODO (decide):` to the specification that it is about, or as a Set-aside task that leads to it. Remove it as soon as it is answered. When the Game designer asks what is next or what they have to decide, answer from that document.
 
 ## Marking examples
 
@@ -132,6 +134,8 @@ Whenever an Artifact needs answers from the Game designer, it ends with a sectio
 - **Links that leave the page:** each has a small icon right after its words that says what it opens: a sheet of paper for a specification, a window for another Artifact, and a play sign for the game. The icon has no word beside it, to save space; the `title` of the link says it instead. The link opens in a new tab with `target="_blank" rel="noopener"`, so that the page with the questions stays open. A link within the page has no mark.
 
 The rules for links hold for the whole Artifact, and not only for this section. In chat, the same rules hold for each question, except for the colour, the mark, and the new tab, which chat does not let you choose.
+
+Every question that is not answered stands in the list of [everything open](#setting-work-aside) too.
 
 Before you ask for the answers, check that each link within the page leads to an `id` that exists, and each other one to a page and a heading that exist.
 

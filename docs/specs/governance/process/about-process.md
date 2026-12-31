@@ -14,7 +14,7 @@ The game is developed in rounds: the Game designer says what should change, the 
 
 ## TODOs
 
-[TODOs](todos.md) answers _what work has the Game designer set aside for later?_ It lists each Set-aside task with the T3 thread it came from.
+[TODOs](todos.md) answers _what is still to be done or decided?_ It begins with what waits for the Game designer, holds each Set-aside task with the T3 thread it came from, and leads to the TODOs of every specification.
 
 # How they relate
 

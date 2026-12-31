@@ -84,7 +84,7 @@ function rewriteLink(link: Link, sourcePath: string, outputPath: string): void {
   link.url = relativeLink(outputPath, destination, parts.fragment)
 }
 
-function rewriteInlineLinks(markdown: string, sourcePath: string, outputPath: string): string {
+export function rewriteInlineLinks(markdown: string, sourcePath: string, outputPath: string): string {
   const processor = remark().use(remarkGfm)
   const tree: Root = processor.parse(markdown)
   visit(tree, (node) => {

@@ -21,6 +21,7 @@ import {
   kindOverviewPath,
   kindOverviewTitle,
 } from '../scripts/spec-linter/overviews.ts'
+import { TODO_LIST_END, TODO_LIST_START } from '../scripts/spec-linter/task-list.ts'
 import type {
   LintInput,
   SourceFile,
@@ -1121,6 +1122,14 @@ describe('specification linter', () => {
           '',
           'Work set aside for later.',
           '',
+          TODO_LIST_START,
+          '',
+          '# What waits for the Game designer',
+          '',
+          '- TODO: Whatever a command wrote here is not checked again.',
+          '',
+          TODO_LIST_END,
+          '',
           '# Review the bench',
           '',
           ...task,
@@ -1130,21 +1139,34 @@ describe('specification linter', () => {
     const added = '- Added: 2026-11-24 22:19 PST'
     const name = '- T3 thread: Bench calibration'
     const id = '- T3 thread ID: `6664326e-82ae-4710-b1a5-24a101803ff6`'
+    const waits = '- Waits for: the Game designer, who looks at the bench'
     const body = ['', 'Run the bench.']
 
-    test('accepts a task that opens with its time and thread, though it has no lead', () => {
-      expect(diagnosticCodes(taskList([added, name, id, ...body]))).toEqual([])
+    test.each([[waits], ['- Waits for: nothing'], ['- Waits for: the task "Review the bench"']])(
+      'accepts a task that opens with its time, its thread, and "%s", though it has no lead',
+      (wait) => {
+        expect(diagnosticCodes(taskList([added, name, id, wait, ...body]))).toEqual([])
+      },
+    )
+
+    test('requires the markers between which the open work is gathered', () => {
+      const files = taskList([added, name, id, waits, ...body])
+      const path = 'docs/specs/governance/process/todos.md'
+      expect(diagnosticCodes(mutate(files, path, TODO_LIST_END, ''))).toContain('SPEC220')
     })
 
     test.each([
       ['a lead instead of the bullets', ['Run the bench.']],
-      ['no time', [name, id, ...body]],
+      ['no time', [name, id, waits, ...body]],
       ['only the time and the thread name', [added, name, ...body]],
-      ['the bullets in another order', [name, added, id, ...body]],
-      ['a time not in Pacific time', ['- Added: 2026-11-24 22:19 UTC', name, id, ...body]],
-      ['a time without its minutes', ['- Added: 2026-11-24 22 PST', name, id, ...body]],
-      ['an ID that is not one', [added, name, '- T3 thread ID: `none`', ...body]],
-      ['nothing after the bullets', [added, name, id]],
+      ['nothing about what it waits for', [added, name, id, ...body]],
+      ['somebody unknown to wait for', [added, name, id, '- Waits for: a miracle', ...body]],
+      ['a task to wait for that there is not', [added, name, id, '- Waits for: the task "Buy a bench"', ...body]],
+      ['the bullets in another order', [name, added, id, waits, ...body]],
+      ['a time not in Pacific time', ['- Added: 2026-11-24 22:19 UTC', name, id, waits, ...body]],
+      ['a time without its minutes', ['- Added: 2026-11-24 22 PST', name, id, waits, ...body]],
+      ['an ID that is not one', [added, name, '- T3 thread ID: `none`', waits, ...body]],
+      ['nothing after the bullets', [added, name, id, waits]],
     ])('rejects a task with %s', (_name, task) => {
       expect(diagnosticCodes(taskList(task))).toEqual(['SPEC219'])
     })
@@ -1161,6 +1183,7 @@ describe('specification linter', () => {
     test.each([
       [['- TODO: Choose the numeric representation.']],
       [['- TODO (later): Skill gained from a Combat.']],
+      [['- TODO (decide): Whether skill is gained from a Combat.']],
       [['- TODO: Choose the numeric representation.', '- TODO (later): Skill gained from a Combat.']],
     ])('accepts a specification with TODO items %j', (items) => {
       expect(diagnosticCodes(withTodos(items))).toEqual([])

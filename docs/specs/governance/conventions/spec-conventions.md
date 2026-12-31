@@ -232,10 +232,10 @@ A specification marks something as unspecified in one of two ways. Silence is no
 
 | Kind | Meaning | Where it is written | How it is marked |
 | --- | --- | --- | --- |
-| TODO | It will be specified, but is not yet. | Only in the closing `# TODOs` section, one list item per TODO. Each item links the section it affects, when that section exists. | `TODO:` when the game cannot be built without the decision it asks for; `TODO (later):` when the specification is complete without it and the feature is to be added later. |
+| TODO | It will be specified, but is not yet. | Only in the closing `# TODOs` section, one list item per TODO. Each item links the section it affects, when that section exists. | `TODO:` when the game cannot be built without the decision it asks for; `TODO (decide):` when the game can be built, but the Game designer has something to decide; `TODO (later):` when the specification is complete without it and the feature is to be added later. |
 | Out of scope | It is not part of the game, and there is no plan to specify it. | Nowhere, unless a reader would expect the rule; then [one sentence in the topic section](design-spec-conventions.md#scope-exclusions). | The words "out of scope". |
 
-No TODO text appears outside the TODOs section. A specification may omit a section whose content is not written yet, and the TODO item names the section to be written. A `TODO:` item marks content without which the section it affects cannot be implemented. A `TODO (later):` item does not: without it, the specification is a complete contract for the game as it is now.
+No TODO text appears outside the TODOs section. A specification may omit a section whose content is not written yet, and the TODO item names the section to be written. A `TODO:` item marks content without which the section it affects cannot be implemented. The two others do not: without them, the specification is a complete contract for the game as it is now. A `TODO (decide):` item says what is to be decided, what follows from each answer, and what the agent recommends.
 
 A TODO states what is missing and what a complete answer must include. E.g., prefer:
 
@@ -245,6 +245,21 @@ Avoid vague placeholders; e.g., "TODO: implement discounts." Documentation TODOs
 
 Do not invent a default to close a TODO unless it is explicitly labeled as a proposal.
 
+## One list of everything open
+
+The Game designer finds everything that is still to be done or decided in one place, which is [TODOs](../process/todos.md). Whatever is open is written once, where it belongs, and that list leads to it:
+
+| What is open | Where it is written | How it gets into the list |
+| --- | --- | --- |
+| Something that a specification does not say yet, or a decision about it | A TODO in the TODOs section of that specification | By itself |
+| Work that was set aside | A [Set-aside task](#set-aside-tasks) | By itself |
+| A decision that the Game designer was asked for anywhere else, e.g. under "Decisions for you to make" on an Artifact, in a study, or at the end of a T3 thread | There, as long as it is not answered | Whoever asks adds a Set-aside task that leads to the question, or names it in the task to which it belongs |
+| Work that is left in the code of an Implementation | A TODO or a Set-aside task, and never a comment in the code alone | By itself |
+
+A question is added before the work that raised it ends, and it goes as soon as it is answered. So nothing waits for the Game designer without their finding it there.
+
+`npm run docs:generate` writes the list between two markers in TODOs, and nobody edits it. What waits for the Game designer stands first, then what waits for something else, and then what is planned for later.
+
 ## Set-aside tasks
 
 Work often surfaces in a T3 thread that is about something else, e.g. a question the Game designer wants to think over, or a step that has to wait a few days. Such work is recorded as a Set-aside task in [TODOs](../process/todos.md), completely enough that an agent or the Game designer can pick it up later without the thread's context.
@@ -252,7 +267,7 @@ Work often surfaces in a T3 thread that is about something else, e.g. a question
 A Set-aside task is added when the Game designer sets work aside, and removed in the change that does it, or when the Game designer drops it; Git history is the record. A task is never marked done.
 
 - **Heading:** each Set-aside task is a topic section of TODOs of its own, whose heading names the work as an instruction, e.g. "Review the bench".
-- **Opening bullets:** the section opens with three bullets, in this order: `Added:` followed by when the task was added, as `YYYY-MM-DD hh:mm PST`, in Pacific time on a 24-hour clock, e.g. `Added: 2026-11-24 22:19 PST`; `T3 thread:` followed by the name of the thread where the work was set aside; and `T3 thread ID:` followed by its ID in backticks.
-- **Body:** after the three bullets, the section says what to do and what a finished task looks like, completely enough to act on without reading the thread, e.g. which questions are open and which recommendations are not yet applied.
+- **Opening bullets:** the section opens with four bullets, in this order: `Added:` followed by when the task was added, as `YYYY-MM-DD hh:mm PST`, in Pacific time on a 24-hour clock, e.g. `Added: 2026-11-24 22:19 PST`; `T3 thread:` followed by the name of the thread where the work was set aside; `T3 thread ID:` followed by its ID in backticks; and `Waits for:` followed by `the Game designer, who` and what they have to do, by `the task` and its heading in quotation marks, or by `nothing`.
+- **Body:** after the four bullets, the section says what to do and what a finished task looks like, completely enough to act on without reading the thread, e.g. which questions are open and which recommendations are not yet applied.
 
-The linter checks the three bullets. A Set-aside task needs no links to the terms it mentions, and its words count toward no word budget, because tasks come and go.
+The linter checks the four bullets. A Set-aside task needs no links to the terms it mentions, and its words count toward no word budget, because tasks come and go.

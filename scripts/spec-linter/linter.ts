@@ -25,7 +25,6 @@ import {
   textOf,
   topLevelHeadings,
   visit,
-  type ParsedDocument,
 } from './markdown.ts'
 import {
   FAMILY_DIAGRAM_END,
@@ -43,6 +42,15 @@ import {
   kindOverviewTitle,
 } from './overviews.ts'
 import { decodeUrlPart, directoryOf, isExternalUrl, normalizePath, resolvePath, splitUrl } from './paths.ts'
+import {
+  TASK_LIST_PATH,
+  taskHeadings,
+  TODO_LIST_END,
+  TODO_LIST_START,
+  TODO_PREFIX,
+  todoListMarkers,
+  withoutGeneratedTodoList,
+} from './task-list.ts'
 import { findFirstMentions, type TermMention } from './term-mentions.ts'
 import type {
   Diagnostic,
@@ -100,21 +108,16 @@ const CLOSING_HEADINGS = [TODOS_HEADING]
 const REMOVED_CLOSING_HEADING = 'Edge cases and failure behavior'
 /** The order of the closing sections, with the removed one where it stood, so a document awaiting its cut keeps its order. */
 const CLOSING_ORDER = [REMOVED_CLOSING_HEADING, TODOS_HEADING]
-/**
- * The one specification that lists Set-aside tasks. Every topic section of it is one task: it opens with the bullets
- * naming when it was added and its T3 thread instead of a lead, and its words count toward no word budget and need no
- * Term links, since tasks come and go.
- */
-const TASK_LIST_PATH = 'docs/specs/governance/process/todos.md'
 const TASK_ADDED = /^Added: \d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]) ([01]\d|2[0-3]):[0-5]\d PST$/
 const TASK_THREAD_NAME = /^T3 thread: \S/
 const TASK_THREAD_ID = /^T3 thread ID: [0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+const TASK_WAITS_FOR = /^Waits for: (?:nothing|the Game designer, who \S.*|the task "(?<task>[^"]+)")$/
 /** Phrases that state no rule: a claim that a list is whole, or that nothing happens. */
 const REPETITION_PHRASES =
   /\b(?:is|are) exhaustive\b|\bthe following (?:[\w-]+ ){1,4}(?:is|are) complete\b|\bnot listed\b[^.]{0,60}\bis impossible\b|\bno rounding occurs\b|\bImplementer['’]s choice\b/gi
 /** A sentence shorter than this many words is too short to be judged a repetition. */
 const REPEATED_SENTENCE_MINIMUM_WORDS = 12
-const TODO_PREFIX = /^TODO(?: \(later\))?:/
+const TODO_ITEM_STARTS = '"TODO:", "TODO (decide):", or "TODO (later):"'
 const BLOCKING_TODO_PREFIX = 'TODO:'
 const OVERVIEW_WORD_LIMIT = 200
 const DOCUMENT_DESCRIBING_PHRASES =
@@ -264,7 +267,7 @@ function parseInput(input: LintInput, diagnostics: Diagnostic[]): ParsedInput {
     }
     casePaths.set(lowercasePath, filePath)
     if (filePath.endsWith('.md')) {
-      allDocuments.set(filePath, parseDocument({ path: filePath, content: file.content }))
+      allDocuments.set(filePath, parseDocument(withoutGeneratedTodoList({ path: filePath, content: file.content })))
     }
   }
   const specifications: Specification[] = []
@@ -514,28 +517,24 @@ function validateLead(specification: Specification, heading: Heading, diagnostic
   )
 }
 
-/** The top-level sections of the task list that are Set-aside tasks; none in any other specification. */
-function taskHeadings(specification: { readonly path: string; readonly document: ParsedDocument }): readonly Heading[] {
-  if (specification.path !== TASK_LIST_PATH) return []
-  return topLevelHeadings(specification.document)
-    .slice(1)
-    .filter((heading) => !FRAMING_HEADINGS.includes(headingText(heading)) && headingText(heading) !== TODOS_HEADING)
-}
-
 /**
- * Requires a Set-aside task to open with exactly three bullets, when it was added in Pacific time, its T3 thread's name,
- * and the thread's ID in a code span, and to say after them what the task is.
+ * Requires a Set-aside task to open with exactly four bullets, when it was added in Pacific time, its T3 thread's name,
+ * the thread's ID in a code span, and for whom or for what it waits, and to say after them what the task is.
  */
 function validateTaskOpening(specification: Specification, heading: Heading, diagnostics: Diagnostic[]): void {
   const nodes = sectionNodes(specification.document, heading).filter((node) => node.type !== 'html')
   const [first, ...rest] = nodes
   const items = first && first.type === 'list' ? first.children : []
   const texts = items.map((item) => textOf(item).trim())
+  const waitsFor = TASK_WAITS_FOR.exec(texts[3] ?? '')
+  const awaited = waitsFor?.groups?.['task']
   const opens =
-    texts.length === 3 &&
+    texts.length === 4 &&
     TASK_ADDED.test(texts[0] ?? '') &&
     TASK_THREAD_NAME.test(texts[1] ?? '') &&
     TASK_THREAD_ID.test(texts[2] ?? '') &&
+    waitsFor !== null &&
+    (awaited === undefined || taskHeadings(specification.document).some((other) => headingText(other) === awaited)) &&
     rest.length > 0
   if (opens) return
   addDiagnostic(
@@ -543,7 +542,7 @@ function validateTaskOpening(specification: Specification, heading: Heading, dia
     specification.path,
     heading,
     'SPEC219',
-    `Set-aside task "${headingText(heading)}" must open with three bullets, "Added: YYYY-MM-DD hh:mm PST", "T3 thread: <name>", and "T3 thread ID: \`<ID>\`", followed by what the task is.`,
+    `Set-aside task "${headingText(heading)}" must open with four bullets, "Added: YYYY-MM-DD hh:mm PST", "T3 thread: <name>", "T3 thread ID: \`<ID>\`", and "Waits for: nothing", "Waits for: the Game designer, who <does what>", or "Waits for: the task "<heading of a task>"", followed by what the task is.`,
   )
 }
 
@@ -661,7 +660,16 @@ function validateLayout(parsed: ParsedInput, diagnostics: Diagnostic[]): void {
     let previousCategory = 0
     let previousClosing = -1
     let orderReported = false
-    const tasks = new Set(taskHeadings(specification))
+    const tasks = new Set(taskHeadings(specification.document))
+    if (specification.path === TASK_LIST_PATH && !todoListMarkers(specification.document)) {
+      addDiagnostic(
+        diagnostics,
+        specification.path,
+        undefined,
+        'SPEC220',
+        `The task list must hold "${TODO_LIST_START}" and after it "${TODO_LIST_END}", each on its own line.`,
+      )
+    }
     for (const heading of topLevel) {
       const text = headingText(heading)
       if (text === RENAMED_TODOS_HEADING) {
@@ -1485,12 +1493,12 @@ function validateTodosSection(specification: Specification, todos: readonly Todo
     addDiagnostic(diagnostics, specification.path, node, 'SPEC608', message)
   for (const node of nodes) {
     if (node.type !== 'list') {
-      report(node, `The ${TODOS_HEADING} section must contain only list items beginning "TODO:" or "TODO (later):".`)
+      report(node, `The ${TODOS_HEADING} section must contain only list items beginning ${TODO_ITEM_STARTS}.`)
       continue
     }
     for (const item of node.children) {
       if (todoText(item) === undefined) {
-        report(item, `Every item in the ${TODOS_HEADING} section must begin "TODO:" or "TODO (later):".`)
+        report(item, `Every item in the ${TODOS_HEADING} section must begin ${TODO_ITEM_STARTS}.`)
       }
     }
   }
@@ -1678,7 +1686,7 @@ function firstMentions(parsed: ParsedInput, glossary: readonly GlossaryTerm[]): 
   const specifications = parsed.specifications.flatMap((specification) => {
     if (!isSpecificationFamily(specification.family) || specification.path === parsed.indexPath) return []
     // Set-aside tasks mention the game's terms in passing and come and go, so only the text before them is scanned.
-    const firstTask = taskHeadings(specification)[0]
+    const firstTask = taskHeadings(specification.document)[0]
     const document =
       firstTask === undefined
         ? specification.document

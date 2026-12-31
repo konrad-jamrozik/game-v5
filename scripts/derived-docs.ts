@@ -21,6 +21,7 @@ import {
 } from './spec-docs/generator.ts'
 import { loadFormatterConfig, type FormatterConfig } from './spec-docs/format-markdown.ts'
 import { renderReviewChecklist } from './spec-docs/review-checklist.ts'
+import { renderTodoList } from './spec-docs/todo-list.ts'
 import { drawingNames, loadDrawing, renderVisuals, VISUALS_DIRECTORY, type VisualSources } from './spec-docs/visuals.ts'
 import { analyzeSpecifications, formatDiagnostic, lintSectionReferences } from './spec-linter/linter.ts'
 import { columnOf, headingSlugs, isLink, lineOf, parseDocument, visit } from './spec-linter/markdown.ts'
@@ -73,6 +74,10 @@ export function derivedLinkFindings(
       .map((file) => [file.path.replace(/\\/g, '/'), parseDocument(file)]),
   )
   for (const [path, content] of outputs) documents.set(path, parseDocument({ path, content }))
+  // A file that is not Markdown, e.g. a page of the Implementation, has no headings to check a fragment against.
+  const otherFiles = new Set(
+    sourceFiles.map((file) => file.path.replace(/\\/g, '/')).filter((path) => !path.endsWith('.md')),
+  )
   const casePaths = new Map([...documents.keys()].map((path) => [path.toLowerCase(), path]))
   const slugCache = new Map<string, ReadonlySet<string>>()
   const findings: string[] = []
@@ -92,6 +97,7 @@ export function derivedLinkFindings(
       const destinationPath = decodedPath ? resolvePath(path, decodedPath) : path
       const destination = documents.get(destinationPath)
       if (!destination) {
+        if (otherFiles.has(destinationPath)) return
         const actualPath = casePaths.get(destinationPath.toLowerCase())
         findings.push(
           actualPath
@@ -159,7 +165,11 @@ export async function renderDerivedOutputs(
     : { outputs: new Map<string, string>(), findings: [] }
   if (visuals.findings.length > 0) return { findings: visuals.findings }
   const sources = new Map(files.map((file) => [file.path.replace(/\\/g, '/'), file.content]))
-  const overviews = await renderFamilyOverviews(analysis.corpus, sources, formatterConfig)
+  // The documents that hold a generated part between two markers, beside what somebody wrote.
+  const overviews = new Map([
+    ...(await renderFamilyOverviews(analysis.corpus, sources, formatterConfig)),
+    ...(await renderTodoList(analysis.corpus, sources, formatterConfig)),
+  ])
   const checklist = await renderReviewChecklist(analysis.corpus, sources, formatterConfig)
   const expectedMarkdown = new Map([
     ...(await renderDerivedDocumentation(analysis.corpus, formatterConfig, furtherViews)),

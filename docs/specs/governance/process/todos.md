@@ -1,22 +1,200 @@
 # TODOs
 
-| Metadata    | Value                                                           |
-| ----------- | --------------------------------------------------------------- |
-| Spec ID     | TODOS                                                           |
-| Family      | Process                                                         |
-| Audience    | Game designer                                                   |
-| Owns        | The work the Game designer has set aside for later.             |
-| Conventions | [Specification Conventions](../conventions/spec-conventions.md) |
+| Metadata    | Value                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------- |
+| Spec ID     | TODOS                                                                                 |
+| Family      | Process                                                                               |
+| Audience    | Game designer                                                                         |
+| Owns        | Everything that is still to be done or decided, and where each part of it is written. |
+| Conventions | [Specification Conventions](../conventions/spec-conventions.md)                       |
 
 # Overview
 
-Each topic section below is one [Set-aside task](../conventions/spec-conventions.md#set-aside-tasks): work the Game designer has set aside for later, with the T3 thread it came from.
+This is the one place to look for everything that is still open in the game, and first of all for what waits for the Game designer.
+
+A command gathers the list below, so it is never out of date. It leads to two kinds of open work:
+
+- **Set-aside tasks:** the sections after the list. Each is a piece of [work that was set aside](../conventions/spec-conventions.md#set-aside-tasks), with the T3 thread it came from.
+- **TODOs:** what a specification does not say yet. Each stands in the specification that it belongs to.
+
+<!-- generated:todo-list:start -->
+
+_Generated from the Set-aside tasks below and from the TODOs of all specifications by `npm run docs:generate`; do not edit between the markers._
+
+# What waits for the Game designer
+
+18 Set-aside tasks and 7 TODOs go on only after the Game designer has decided or tried something.
+
+## Tasks
+
+| Task | What the Game designer does | Added |
+| --- | --- | --- |
+| [Give the specifications the visuals of the artifacts](#give-the-specifications-the-visuals-of-the-artifacts) | Looks at the upgraded pages, says what they want changed, and whether it goes on | 2026-12-29 |
+| [Decide what becomes of the page with the Tactical AI tests in pictures](#decide-what-becomes-of-the-page-with-the-tactical-ai-tests-in-pictures) | Chooses one of three ways | 2026-12-30 |
+| [Bring the combat terms closer to military usage](#bring-the-combat-terms-closer-to-military-usage) | Decides about seven renames, three new terms, and a few optional changes | 2026-12-29 |
+| [Look over what was built in late December](#look-over-what-was-built-in-late-december) | Tries out the Combat maps, the Flag, and the development tools, and decides about the Match-ups | 2026-12-29 |
+| [Answer the small open offers](#answer-the-small-open-offers) | Says yes or no to each of five offers | 2026-12-29 |
+| [Settle the open decisions from slimming the specifications](#settle-the-open-decisions-from-slimming-the-specifications) | Decides what still stands of the 14 decisions of a page, once an agent has checked them again | 2026-11-24 |
+| [Let a quick shooter pay a smaller Shot cost](#let-a-quick-shooter-pay-a-smaller-shot-cost) | Says which Attribute makes a shot cheaper, and which part of it | 2026-12-23 |
+| [Give the Tactical AI another design for real-time fights](#give-the-tactical-ai-another-design-for-real-time-fights) | Decides whether Turn-based stays and whether steps 1 and 2 begin | 2026-12-25 |
+| [Make large Tactical combats faster without a screen](#make-large-tactical-combats-faster-without-a-screen) | Says whether one large fight may be profiled | 2026-12-27 |
+| [Tune the Turn-based Tactical combat](#tune-the-turn-based-tactical-combat) | Plays a Turn-based Tactical combat and says how it feels | 2026-12-23 |
+| [Specify the Balance report and open it on the Values screen](#specify-the-balance-report-and-open-it-on-the-values-screen) | Says whether the Balance Report specification is right | 2026-12-29 |
+| [Make the Combats of the game simpler than those of the simulators](#make-the-combats-of-the-game-simpler-than-those-of-the-simulators) | Looks at a Tactical combat at the size of the Reference window and names what is to go | 2026-12-29 |
+| [Let Agents grow apart from one another](#let-agents-grow-apart-from-one-another) | Says what an Agent is to get better at, and by what | 2026-12-27 |
+| [Add augmentations that raise Attributes](#add-augmentations-that-raise-attributes) | Says which augmentations there are and what they cost | 2026-12-30 |
+| [Add Motion to panels and dialogs](#add-motion-to-panels-and-dialogs) | Tries the variants on the page "Motion Lab" and chooses one for each part of the screen | 2026-12-01 |
+| [Decide the future of the Prologue](#decide-the-future-of-the-prologue) | Says whether one of two options is worked out | 2026-12-01 |
+| [Decide whether to raise the art of the Quick combat replay](#decide-whether-to-raise-the-art-of-the-quick-combat-replay) | Drops this work or says what it is for | 2026-12-01 |
+| [Write one art bible for images, Sounds and music](#write-one-art-bible-for-images-sounds-and-music) | Raises it again once they have decided on the art direction | 2026-12-01 |
+
+## Decisions in the specifications
+
+- [Autopilot](../../design/foundation/autopilot.md#todos): Define how an Autopilot AI becomes available beyond those the [Game build](../../design/foundation/core-concepts.md#game-build-and-content) offers, e.g. whether the player can register one.
+- [Configuration](../../design/foundation/configuration.md#todos): Define the inventory of Campaign configuration values that are adjustable during play, e.g. the values representing difficulty, and the Mechanics specification that introduces each. The values that exist so far, i.e. [starting money and starting funding](../../design/mechanics/economy-and-upgrades.md#campaign-configuration-values) and the [Prologue](../../design/mechanics/turn-advancement.md#prologue), are all fixed after Campaign creation, so none is adjustable during play.
+- [Developer Access](../../design/foundation/developer-access.md#todos): Define the terms of the [Inspection contract](../../design/foundation/developer-access.md#inspection-contract) without duplicating shared definitions, and add them to the Glossary.
+- [Developer Access](../../design/foundation/developer-access.md#todos): State which further [Player cheat actions](../../design/foundation/developer-access.md#player-cheat-actions) are needed beyond adding money and adding Agents.
+- [Leads and Progression](../../design/mechanics/leads-and-progression.md#todos): Decide whether the [Turn report](../../design/foundation/campaign-state.md#glossary) holds the Faction that a Lead's completion made Eliminated, and the Campaign that a Lead's completion won, as it holds both for a Won Mission; today the player learns of them only from the Faction and from the [Campaign ending](../../design/mechanics/domain-model.md#campaign-standing).
+- [Result Basis](../../implementation/mandatory/result-basis.md#todos): Whether four tools stop using Quick combats, as the agent recommends. They still do, although [no result may rest on them](../../implementation/mandatory/result-basis.md#quick-combats): an Odds sample and a Match-up run choose with them how many Agents each team has, the [Test team](../../design/ui/screens/values-screen.md#glossary) of the Values screen fights them as soon as a value changes, and a [What-if](../../design/ui/screens/autopilot-simulator.md#glossary) can fight them beside Tactical combats. The odds would choose the size of the teams, and a What-if would fight only Tactical combats. The Test team would show what a changed Weapon does only after minutes, because the odds know nothing of the change.
+- [Result Basis](../../implementation/mandatory/result-basis.md#todos): Whether the [Autopilot simulator](../../design/ui/screens/autopilot-simulator.md#glossary) and the reports of the game say "Modeled odds" where they say "Settled quickly" today, as the agent recommends. The button of the Player would stay "[Settle quickly](../../design/mechanics/missions.md#glossary)", because it says what it does.
+
+# What waits for something else
+
+These Set-aside tasks need nothing from the Game designer at the moment.
+
+| Task | Waits for | Added |
+| --- | --- | --- |
+| [Design a Faction suppression mechanic](#design-a-faction-suppression-mechanic) | [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | 2026-11-27 |
+| [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | [Specify the Balance report and open it on the Values screen](#specify-the-balance-report-and-open-it-on-the-values-screen) | 2026-12-28 |
+| [Let the agent balance the game alone](#let-the-agent-balance-the-game-alone) | [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | 2026-12-29 |
+
+# What the specifications leave for later
+
+68 TODOs are planned for later and ask for no decision. Each stands in the specification that it belongs to.
+
+## Conventions
+
+- [Visual Conventions](../conventions/visual-conventions.md#todos)
+  - Try-outs, whose source and check are missing in [Making a Visual](../conventions/visual-conventions.md#making-a-visual).
+  - Results of formulas that a drawing takes from the code of the [Implementation](../conventions/spec-conventions.md#artifacts), in [Making a Visual](../conventions/visual-conventions.md#making-a-visual).
+
+## Foundation
+
+- [Configuration](../../design/foundation/configuration.md#todos)
+  - Allow Campaign-specific overrides of Global configuration preferences, see [Global configuration](../../design/foundation/configuration.md#global-configuration).
+  - Store a selected preset or Preset edits beyond the Session, e.g. a player-saved custom preset or a remembered last selection, see [Preset selection and edits](../../design/foundation/configuration.md#preset-selection-and-edits).
+
+## Mechanics
+
+- [Agent Recovery](../../design/mechanics/agent-recovery.md#todos)
+  - Recovery that depends on the kind of attack that took an Agent's Health.
+- [Agents](../../design/mechanics/agents-spec.md#todos)
+  - Career statistics beyond Participation history and the [Service record](../../design/mechanics/agents-spec.md#service-record).
+  - [Transit](../../design/mechanics/agents-spec.md#transit-rule) durations that differ between Assignments.
+  - Selection among several [AgentArchetypes](../../design/mechanics/agents-spec.md#agentarchetype).
+- [Attributes](../../design/mechanics/attributes.md#todos)
+  - Attacks on the mind, which Willpower resists.
+- [Compendium](../../design/mechanics/compendium.md#todos)
+  - Values of the current Campaign in an article, e.g. a rate after the Agency's Upgrades. Affects [Placeholders](../../design/mechanics/compendium.md#placeholders).
+  - A way to keep one mention of an Article term from becoming an Article link. Affects [Article links](../../design/mechanics/compendium.md#article-links).
+- [Economy and Upgrades](../../design/mechanics/economy-and-upgrades.md#todos)
+  - Upgrade prices that rise with each [acquisition](../../design/mechanics/economy-and-upgrades.md#glossary).
+  - Selling an [Upgrade](../../design/mechanics/economy-and-upgrades.md#upgrades).
+  - Lowering a [cap](../../design/mechanics/economy-and-upgrades.md#agency-caps).
+  - A refund on [dismissal](../../design/mechanics/economy-and-upgrades.md#dismissing-agents).
+  - [Campaign configuration values](../../design/mechanics/economy-and-upgrades.md#campaign-configuration-values) of the Agency's economy that are adjustable during play.
+- [Equipment](../../design/mechanics/equipment.md#todos)
+  - Armor taken as spoils of war, e.g. a chance that an Enemy's Armor survives the fight.
+- [Factions](../../design/mechanics/factions.md#todos)
+  - Faction suppression of [Faction activity](../../design/mechanics/factions.md#faction-activity).
+- [Investigations](../../design/mechanics/investigations.md#todos)
+  - Selection among several [InvestigationArchetypes](../../design/mechanics/investigations.md#investigationarchetype).
+- [Leads and Progression](../../design/mechanics/leads-and-progression.md#todos)
+  - In [Lead availability](../../design/mechanics/leads-and-progression.md#lead-availability), Leads that expire and appear again while they are not investigated. The Game designer's notes are in [Lead repeatability](../../../design-notes/lead-repeatability.md).
+  - Further Condition kinds that the `discovered_when` of a [Lead](../../design/mechanics/leads-and-progression.md#lead) may use, e.g. that the Agency holds an item.
+  - Further [Effect kinds](../../design/foundation/effect-lists.md#glossary) for the [Completion effect](../../design/mechanics/leads-and-progression.md#completion-effect), e.g. a Lead completion that gives information, money, funding, Agent improvement, or a Campaign objective directly.
+- [Missions](../../design/mechanics/missions.md#todos)
+  - Faction suppression as one of the [Consequences](../../design/mechanics/missions.md#consequences) of a Mission or a Mission site.
+  - A second attempt at a Mission site, as a transition of the [Mission site lifecycle](../../design/mechanics/missions.md#mission-site-lifecycle).
+- [Panic and Endings](../../design/mechanics/panic-and-endings.md#todos)
+  - Effects of Panic other than Defeat, e.g. an effect on funding, in [Panic and Campaign ending state](../../design/mechanics/panic-and-endings.md#panic-and-campaign-ending-state).
+- [Tactical AI](../../design/mechanics/tactical-ai.md#todos)
+  - Plans of several Fire teams that are made for each other, e.g. so that two of them go in at the same moment.
+  - What a building offers, worked out from the Combat map, e.g. its rooms, its Doors, and the places from which each room is held or taken, and Combatants who go in as a team.
+  - A command that whoever plays gives to a whole Fire team, e.g. to go round by the left, and for which its Team leader then settles the Jobs.
+  - An [Explosive](../../design/mechanics/tactical-combat.md#blasts) that a Plan counts on, e.g. one that goes into a room before the Fire team does.
+  - A personality of the Tactician of a side, which shapes the Stances of its Combatants and how boldly the side goes forward.
+  - A Stance that engages from long range.
+  - A Stance with which a Combatant waits unseen and holds their fire until an opponent is near.
+  - How well a Combatant decides, as a value of the Combatant.
+  - A Fire team that goes to look at a Contact while the rest of its side covers it, and a Combatant who goes round an opponent to strike them from behind.
+  - The least Hit chance at which a decision gives the [Shoot](../../design/mechanics/tactical-combat.md#play). A decision gives it at any Hit chance, e.g. at one under 1%.
+  - A Combatant who gets away from an Explosive under way, one who breaks a Piece to open a way or a [Line of fire](../../design/mechanics/tactical-combat.md#shots), and one who sets an Explosive.
+  - A [Use explosive](../../design/mechanics/tactical-combat.md#play) weighed by where the Combatants will stand when its Explosive bursts. A decision weighs it by where they stand, so its Blast may harm one of its own side who has moved since.
+- [Tactical Combat](../../design/mechanics/tactical-combat.md#todos)
+  - A Combatant who lies prone.
+  - A shot that goes through a Piece or a body, and a Voxel column that a shot breaks, e.g. the shot of a rail gun.
+  - The look of a kind of Piece as a 3D model that the Game designer imports from Tripo as a glTF file, drawn over its Voxels.
+- [Tactical Detection](../../design/mechanics/tactical-detection.md#todos)
+  - A Combatant who knows only what they saw or heard themselves and what the others of their side told them.
+  - Darkness and smoke, which hide a Combatant, and a light that shows the Combatant.
+  - A Noise that tells only roughly where it came from.
+- [Tactical Strain](../../design/mechanics/tactical-strain.md#todos)
+  - Morale damage that an objective reached and the arrival of others of the side take off.
+  - What becomes of an Unconscious [Enemy](../../design/mechanics/domain-model.md#combatants) whom the Agents leave with.
+
+## Content
+
+- [GDRs](../../design/content/gdrs.md#todos)
+  - Faction suppression after a Won Mission. Affects [Faction activity](../../design/mechanics/factions.md#faction-activity) in Factions.
+  - Partial success of a Lost Mission. Affects [Consequences](../../design/mechanics/missions.md#consequences) in Missions.
+  - A Lead Deep state. Affects [Leads and Progression GDRs](../../design/content/gdrs.md#leads-and-progression-gdrs).
+
+## UI
+
+- [Autopilot Simulator](../../design/ui/screens/autopilot-simulator.md#todos)
+  - A [Screenshot](../../design/ui/visual-design.md#glossary) of the Autopilot simulator.
+- [Combat Simulator](../../design/ui/screens/combat-simulator.md#todos)
+  - Making a new Combatant archetype in the setup, and not only changing one of the Game build.
+  - A [Screenshot](../../design/ui/visual-design.md#glossary) of the Combat simulator.
+  - A fight that stops by itself at the moments at which steering it is worth most, e.g. when an opponent comes into view or when a Combatant falls.
+- [Compendium View](../../design/ui/screens/compendium-view.md#todos)
+  - A picture of [Article art](../../design/ui/screens/compendium-view.md#glossary) for each article, in place of the placeholder, painted at twice the size it is shown at, so that it stays sharp on a display of twice the density.
+  - Opening an article from elsewhere in the graphical user interface, e.g. from the word "exhaustion" in the Agents View.
+  - Searching the text of articles as well as their displayed titles.
+  - Values of the current [Campaign](../../design/foundation/core-concepts.md#campaign-and-session) in a [Data sheet](../../design/ui/screens/compendium-view.md#subject-data-sheets), e.g. whether a Faction is Eliminated or how often an Upgrade was acquired.
+- [Quick Combat Simulator](../../design/ui/screens/quick-combat-simulator.md#todos)
+  - Limited [Ammo](../../design/mechanics/combat.md#ammo) in the Quick combat simulator, other than through a [Tactical setup seed](../../design/ui/screens/quick-combat-simulator.md#seed).
+- [Tactical Recordings](../../design/ui/tactical-recordings.md#todos)
+  - [Coming back to a fight](../../design/ui/tactical-recordings.md#coming-back-to-a-fight): a Tactical recording is also opened from its file, so that the Game designer can watch one that somebody sent them.
+- [Tactics Simulator](../../design/ui/screens/tactics-simulator.md#todos)
+  - A [Screenshot](../../design/ui/visual-design.md#glossary) of the Tactics simulator.
+  - A Drill that the Game designer draws in the [Map editor](../../design/ui/screens/combat-map-editor.md#glossary) and saves.
+- [Test Suite Screen](../../design/ui/screens/test-suite-screen.md#todos)
+  - A [Screenshot](../../design/ui/visual-design.md#glossary) of the Test suite screen.
+- [Turn Summary](../../design/ui/screens/turn-summary.md#todos)
+  - A picture of [Event art](../../design/ui/screens/turn-summary.md#glossary) for each kind of Summary event, in place of the placeholder, painted at twice the size it is shown at, so that it stays sharp on a display of twice the density.
+- [Tutorials](../../design/ui/tutorials.md#todos)
+  - Tutorial bubbles for the [Detail views](../../design/ui/gui.md#glossary) other than the Agents View.
+
+## Mandatory
+
+- [Balance Report](../../implementation/mandatory/balance-report.md#todos)
+  - The data of the report and the command that builds the page, in [Forms of the report](../../implementation/mandatory/balance-report.md#forms-of-the-report). Until then, the agent writes both by hand.
+  - Suggestions as Variants, in [Suggestions](../../implementation/mandatory/balance-report.md#suggestions).
+  - A Balance report that opens on the Values screen, in [Charts](../../implementation/mandatory/balance-report.md#charts) and in [Forms of the report](../../implementation/mandatory/balance-report.md#forms-of-the-report).
+  - The part for each Variant, in [Variants that were tried](../../implementation/mandatory/balance-report.md#variants-that-were-tried).
+- [Result Basis](../../implementation/mandatory/result-basis.md#todos)
+  - The charts on the [Autopilot simulator](../../design/ui/screens/autopilot-simulator.md#glossary), on the Values screen, and in the report of a [Balance pass](../../implementation/mandatory/balance-pass.md#glossary) do not show their Result basis yet.
+
+<!-- generated:todo-list:end -->
 
 # Give the specifications the visuals of the artifacts
 
 - Added: 2026-12-29 23:30 PST
 - T3 thread: HTML spec visual upgrade
 - T3 thread ID: `0475fe3b-cb99-427c-acce-cfaab224c9a0`
+- Waits for: the Game designer, who looks at the upgraded pages, says what they want changed, and whether it goes on
 
 Bring the drawings, charts, and tables that the Game designer liked on the agent's claude.ai pages into the specifications that were written from those pages, as [Visual Conventions](../conventions/visual-conventions.md) says. The content comes from the specification of today, because the pages may be out of date, and only the visuals come from the page. A specification that never had such a page stays as it is.
 
@@ -36,6 +214,7 @@ Finished when every specification that the plan names is upgraded.
 - Added: 2026-12-30 03:06 PST
 - T3 thread: HTML spec visual upgrade
 - T3 thread ID: `0475fe3b-cb99-427c-acce-cfaab224c9a0`
+- Waits for: the Game designer, who chooses one of three ways
 
 The page [Tactical AI tests in pictures](../../../tactical-ai-tests.html) is in use: [Tactical AI Tests](../../implementation/mandatory/tactical-ai-tests.md) leads to it, and `npm run ai:test:draw` in `game-v5-impl-web` writes it. It draws and explains each test, and leads to its fight in the game. But it is older than the Specification pages and does not fit among them:
 
@@ -56,6 +235,7 @@ Finished when the chosen way is carried out, in the command that writes the page
 - Added: 2026-12-29 23:30 PST
 - T3 thread: Game terms vs military terms
 - T3 thread ID: `c5944f79-ea19-4147-84e1-036f96b25baf`
+- Waits for: the Game designer, who decides about seven renames, three new terms, and a few optional changes
 
 Rename the combat terms that a military reader would misunderstand, and define the ones that are missing. The page "Military terms review", <https://claude.ai/artifact/MDyTS86xS7EKqWAzALzdVj>, compares the Glossaries with manuals of the US Army and the NATO glossary, and says what speaks against each change and how large it is. On 2026-12-27 the Game designer left this out of the integration of Tactical combat for the time being, as its step 10.
 
@@ -88,6 +268,7 @@ Finished when the Game designer has decided about each, and the specifications, 
 - Added: 2026-12-29 23:30 PST
 - T3 thread: Simulator tooling cleanup
 - T3 thread ID: `1d1f503f-7601-4bb6-b847-31a000e8c126`
+- Waits for: the Game designer, who tries out the Combat maps, the Flag, and the development tools, and decides about the Match-ups
 
 The Game designer looks over what agents built and decided alone between 2026-12-27 and 2026-12-29. An agent cannot do this for them, and only carries out what they want changed:
 
@@ -103,6 +284,7 @@ Finished when the Game designer has said what they want changed, or that it stay
 - Added: 2026-12-29 23:30 PST
 - T3 thread: Pending plans and to-dos
 - T3 thread ID: `09c52429-96f7-4471-bdd9-f3d196e26566`
+- Waits for: the Game designer, who says yes or no to each of five offers
 
 Agents offered each of the following at the end of a T3 thread, and the Game designer has not answered yet. Each needs only a yes or a no, and is small enough for one change:
 
@@ -119,6 +301,7 @@ Remove each one from this list once it is done or declined. Finished when none i
 - Added: 2026-11-24 22:21 PST
 - T3 thread: Merging Spec and Code Repositories
 - T3 thread ID: `82296efa-3238-472a-9f0e-8ceb41fe87d2`
+- Waits for: the Game designer, who decides what still stands of the 14 decisions of a page, once an agent has checked them again
 
 Settle the open decisions left from slimming the specifications. The 14 decisions the code cannot settle are on the page "Fourteen open specification decisions", <https://claude.ai/artifact/PDobEiPRZ1Vvh3Gr6ix6Ru>, each with a recommendation. The page is of 2026-11-23, i.e. older than the cut of the Design specifications of 2026-12-18 and than Attributes in the Campaign, so check first whether each decision still stands, e.g. decision 36 is about Combat experience, which no Design specification mentions any more. Two changes are recommended, still stand, and are not yet applied:
 
@@ -130,6 +313,7 @@ Settle the open decisions left from slimming the specifications. The 14 decision
 - Added: 2026-11-27 07:21 PST
 - T3 thread: Autopilot Full Team Share Impact
 - T3 thread ID: `3261ab9d-3d64-43b7-a059-cdfe14153942`
+- Waits for: the task "Balance the Campaign with Tactical combat"
 
 Design and add a Faction suppression mechanic, so that a player who presses a Faction early is not overrun by its first existential operation. The Autopilot studies of 2026-11-27 found that every existential defeat came from a level 5 operation at about Turn 150, when no Agency the AI could field rated more than about 100% of its 99 Enemies.
 
@@ -151,6 +335,7 @@ Finished when Factions specifies the mechanic with its GDR values, the Implement
 - Added: 2026-12-23 18:54 PST
 - T3 thread: Turn-based vs real-time AI
 - T3 thread ID: `e507a598-b2c6-440c-add3-4ea6fde69552`
+- Waits for: the Game designer, who says which Attribute makes a shot cheaper, and which part of it
 
 Let a Combatant who is very good at fast shooting pay less for their shots in a Turn-based Tactical combat, e.g. a Shot cost 10% smaller, and perhaps raise their weapon or aim sooner. In a Phase every Combatant has the same time, and today only their Steps take less when they are quick: a Shot cost depends on the Weapon and the Shot type alone. The Game designer postponed this because it was not clear whether there is an Attribute for it.
 
@@ -166,6 +351,7 @@ Finished when Tactical Combat says what makes a shot cheaper and the Implementat
 - Added: 2026-12-25 22:45 PST
 - T3 thread: Turn-based vs real-time AI
 - T3 thread ID: `e507a598-b2c6-440c-add3-4ea6fde69552`
+- Waits for: the Game designer, who decides whether Turn-based stays and whether steps 1 and 2 begin
 
 Change the design of the Tactical AI so that it passes its whole Test run in the Simultaneous Combat mode as well. On 2026-12-25 the Game designer decided to publish it before it did, since more tuning no longer brought it nearer. The T3 thread "Tactical AI design options" proposes what to change, on the page "Smarter Tactical AI", <https://claude.ai/artifact/A5h2LmAZTPWWrZoK1DMXMi>: above all, the Tactical AI should know the rooms, Doors, and windows of a building as places, and send teams in together.
 
@@ -197,6 +383,7 @@ Finished when the Tactical AI passes its whole Test run in both Combat modes and
 - Added: 2026-12-27 20:25 PST
 - T3 thread: Combat V2 headless slowdown
 - T3 thread ID: `ed536eb0-aa6c-49bc-984e-9a0d8bd21f85`
+- Waits for: the Game designer, who says whether one large fight may be profiled
 
 Make a large Tactical combat that is fought to its end without a screen, as in an Autopilot run, take far less time. The page "Large fight speed estimate", <https://claude.ai/artifact/BkhvUcWomGGmtC5n8G8XmZ>, says where the time goes, lists 15 nested loops with their place in the code, estimates what each change saves, and says what is easy to get wrong. By its estimates, the large fight of the Tactical combat benchmark takes 17 s on one core today. All of it is worked out by math: nothing was measured for it and nothing is built.
 
@@ -217,6 +404,7 @@ Finished when the Game designer is content with how long the large fight takes w
 - Added: 2026-12-23 18:54 PST
 - T3 thread: Turn-based vs real-time AI
 - T3 thread ID: `e507a598-b2c6-440c-add3-4ea6fde69552`
+- Waits for: the Game designer, who plays a Turn-based Tactical combat and says how it feels
 
 Tune the values of a Turn-based Tactical combat once the Game designer has played it on the Combat simulator. They were set so that its systems make sense together, and not so that a fight is balanced: how much harm a shot does, how much Composure damage it does, and how much Energy a Sprint step takes are the same as in a Simultaneous one. The values to look at first are `phase_time` and `reaction_lead` in `tactical_combat_parameters.yaml` and the `shot_costs` of each Weapon in `weapon_handlings.yaml`. The Tactical AI must still pass its Test run with whatever they become.
 
@@ -227,6 +415,7 @@ Finished when the Game designer is content with how a Turn-based Tactical combat
 - Added: 2026-12-29 23:30 PST
 - T3 thread: Quick vs tactical combat
 - T3 thread ID: `5ffe6be4-9fa6-4f33-b9cd-a9e63a994b92`
+- Waits for: the Game designer, who says whether the Balance Report specification is right
 
 Specify how a Balance pass reports, and let the Game designer try out its suggestions, and Variants of their own, on the Values screen. The proposal is the page "From balance report to Variants", <https://claude.ai/artifact/VxaEeY4VUojGuGJBocxRLn>. On 2026-12-29 the Game designer decided that this comes before any suggestion of the first report is applied.
 
@@ -255,6 +444,7 @@ Finished when the Game designer can open a report on the Values screen, save a V
 - Added: 2026-12-28 01:10 PST
 - T3 thread: Attribute scale redesign
 - T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
+- Waits for: the task "Specify the Balance report and open it on the Values screen"
 
 Balance the whole Campaign, together with the Game designer, now that every Mission is a Tactical combat. The `balance-the-game` skill carries it out. It begins with the study of the first [Balance pass](../../implementation/mandatory/balance-pass.md#rounds-of-a-balance-pass), [Balance Pass Study, 2026-12-29](../../implementation/autopilot-studies/balance-pass-2026-12-29.md). That Balance pass only measured and changed nothing. Its study says how far the game is from each Balance target and why, and which changes the agent suggests.
 
@@ -265,6 +455,11 @@ The Game designer wants to help with the balance, so do not start it alone. On 2
 3. They also decide whether the Basic Autopilot AI is repaired before the values are tuned. On 2026-12-28 they wanted it to wait, and the study gives a reason to begin with it.
 4. The next Balance pass tries out what they approved, and what they accept goes into the game through the `apply` skill.
 
+Two rules of the Balance passes are to be decided with it, which [the first study of balance left open](../../implementation/autopilot-studies/balance-pass-2026-12-29.md#where-to-go-on):
+
+- Whether the Balance target for Response Missions of operation level 3 counts until Turn 150 in place of Turn 100. The agent recommends it if the Factions grow more slowly.
+- Whether the values that belong to no Balance category get one of their own, e.g. what an Upgrade does. The agent recommends it.
+
 Finished when every Balance target holds, or the Game designer is content without that, with the values in the game data.
 
 # Let the agent balance the game alone
@@ -272,6 +467,7 @@ Finished when every Balance target holds, or the Game designer is content withou
 - Added: 2026-12-29 20:30 PST
 - T3 thread: Quick vs tactical combat
 - T3 thread ID: `5ffe6be4-9fa6-4f33-b9cd-a9e63a994b92`
+- Waits for: the task "Balance the Campaign with Tactical combat"
 
 Let the agent do more of a Balance pass alone, step by step, as [How far the agent is trusted](../../implementation/mandatory/balance-pass.md#how-far-the-agent-is-trusted) says. It begins after the next Balance pass, and goes in this order:
 
@@ -286,6 +482,7 @@ Finished when the Game designer has decided about the last step.
 - Added: 2026-12-29 08:50 PST
 - T3 thread: Simulator tooling cleanup
 - T3 thread ID: `1d1f503f-7601-4bb6-b847-31a000e8c126`
+- Waits for: the Game designer, who looks at a Tactical combat at the size of the Reference window and names what is to go
 
 Take out of the Tactical combat of a Campaign the buttons and the information that a Player does not need there. In a Campaign it has to fit the Reference window, while the simulators, which only the Game designer uses, keep everything and have a much larger window. Its screen is apart from the simulators already, so nothing of these changes with it.
 
@@ -298,6 +495,7 @@ Finished when nothing is cut off at that size, and a Player can still lead a Tac
 - Added: 2026-12-27 02:53 PST
 - T3 thread: Attribute scale redesign
 - T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
+- Waits for: the Game designer, who says what an Agent is to get better at, and by what
 
 Make the growth of Agents more interesting. As the page "Attribute ladder", <https://claude.ai/artifact/Q5ne29StntJwZa6h4yPk52>, proposed, each Mission gives an Agent the same Attribute points in each of the twelve Attributes, so all Agents who survived as many Missions are alike. The Game designer accepted this for now. What an Agent does on a Mission could decide what they get better at, e.g. more Shooting accuracy for one who shoots, and Training could do the same.
 
@@ -308,6 +506,7 @@ Finished when two Agents who survived as many Missions can differ in their Attri
 - Added: 2026-12-30 02:08 PST
 - T3 thread: Attribute scale redesign
 - T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
+- Waits for: the Game designer, who says which augmentations there are and what they cost
 
 Design augmentations, e.g. an implant or a power armor that raises Strength. The Game designer has decided one thing about them, on 2026-12-27 and for the page "Attribute ladder", <https://claude.ai/artifact/Q5ne29StntJwZa6h4yPk52>: an augmentation adds a fixed number of Attribute points. Each level of an Attribute costs more points than the one before, so an augmentation mostly repairs a weak Attribute, and lifts a strong one only by a part of a level.
 
@@ -320,6 +519,7 @@ Finished when Attributes says what an augmentation does, and the game has the fi
 - Added: 2026-12-01 17:06 PST
 - T3 thread: Game UI Panel and Popup Animations
 - T3 thread ID: `ef07f7be-74c5-4e30-bf19-4ee02325a90e`
+- Waits for: the Game designer, who tries the variants on the page "Motion Lab" and chooses one for each part of the screen
 
 The proposal: a Motion section of the [Design tokens](../../design/ui/visual-design.md#glossary) in [Visual Design](../../design/ui/visual-design.md#design-tokens), with two or three durations and two easings; one rule for every view, which arrives by fading in and moving a few pixels and leaves faster than it arrived; no animation ever delays input; reduced motion replaces movement with an instant change or a plain fade; the [Screenshot](../../design/ui/visual-design.md#glossary) capture and the Playwright tests run with reduced motion. It rolls out in two passes: first the tokens, the reduced-motion rule and dialogs; then [Detail views](../../design/ui/gui.md#glossary), the [Settings panel](../../design/ui/gui.md#glossary), the open-Detail-view marker and numbers that count to their new value after [Advance turn](../../design/foundation/engine-contract.md#player-actions-and-turns).
 
@@ -338,6 +538,7 @@ Finished when both passes are in the game.
 - Added: 2026-12-01 17:06 PST
 - T3 thread: Showcase Campaign Prologue Tradeoffs
 - T3 thread ID: `d16ff654-76bf-4bd6-93b8-396988680cbb`
+- Waits for: the Game designer, who says whether one of two options is worked out
 
 The [Prologue](../../design/mechanics/turn-advancement.md#prologue) exists so that every screen, and every Screenshot, shows content from the first moment. Replacing it with a richer [Initial Campaign state](../../design/mechanics/domain-model.md#initial-campaign-state) would break the rule that every Campaign has the same initial [Campaign instances](../../design/foundation/core-concepts.md#campaign-instances), leave the [History](../../design/foundation/campaign-state.md#glossary) empty, and risk [Campaign states](../../design/foundation/core-concepts.md#campaign-and-session) no play can reach. Removing it would drop about 1,070 lines of policy code that breaks when balance changes.
 
@@ -355,6 +556,7 @@ Finished when the Game designer has decided, and the Prologue is changed or stay
 - Added: 2026-12-01 17:06 PST
 - T3 thread: Combat Replay Visual Upgrade Ideas
 - T3 thread ID: `ad29d65a-3462-4ef4-91c7-ba2aca1ff431`
+- Waits for: the Game designer, who drops this work or says what it is for
 
 Decide whether this work is dropped, or whether it goes on for the figures of a Tactical combat. Since 2026-12-29 no Campaign has Quick combats, so the Quick combat replay is only seen in the simulators, and better art for it has lost most of its use. What follows is the plan as it stood on 2026-12-01. The sources of the prototypes lay in temporary folders and may be gone, so rebuild from the published pages. It also came from the T3 thread `Isometric Wireframe of Armored Soldier`, ID `5823a6e6-4870-4937-a243-f359390294cc`.
 
@@ -387,6 +589,7 @@ Finished when the Game designer has dropped it, or has said what the rigged mode
 - Added: 2026-12-01 17:40 PST
 - T3 thread: Combat Replay Visual Upgrade Ideas
 - T3 thread ID: `ad29d65a-3462-4ef4-91c7-ba2aca1ff431`
+- Waits for: the Game designer, who raises it again once they have decided on the art direction
 
 Requested on 2026-12-01 by the Game designer, from the "Combatant Art Bible", <https://claude.ai/artifact/Fo76KfRBekqjw7eDRFqjnJ>, which the T3 thread `Combat Replay Visual Upgrade Ideas`, ID `ad29d65a-3462-4ef4-91c7-ba2aca1ff431`, wrote on 2026-11-28.
 
