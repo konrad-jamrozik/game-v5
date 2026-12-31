@@ -97,6 +97,7 @@ export interface RenderedDocument {
   readonly title: string
   /** The rows of the metadata table, e.g. "Spec ID", or none for a document that is no specification. */
   readonly metadata: ReadonlyMap<string, string>
+  /** Every heading below the title. */
   readonly sections: readonly Section[]
   readonly html: string
   /** The files that the page links but that are no pages, e.g. Screenshots. */
@@ -465,7 +466,7 @@ export function renderDocument(document: ParsedDocument, page: string, context: 
     title: titleHeading === undefined ? document.path : headingText(titleHeading),
     metadata: metadata.rows,
     sections: headingsWithSlugs(document)
-      .filter(({ heading }) => heading !== titleHeading && heading.depth <= 2)
+      .filter(({ heading }) => heading !== titleHeading)
       .map(({ heading, slug }) => ({ slug, title: headingText(heading), depth: heading.depth })),
     html: toHtml(html, { allowDangerousHtml: true }),
     assets: [...renderer.assets],

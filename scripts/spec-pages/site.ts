@@ -18,10 +18,13 @@ import { renderDocument, SOURCE_URL, termIndex, type PageContext, type RenderedD
 const GAME_URL = 'https://konrad-jamrozik.github.io/game-v5-impl-web/'
 const INDEX_DOCUMENT = 'docs/specs/README.md'
 const SITE_NAME = 'Game v5'
+export const HEADINGS_SCRIPT = 'look/headings.js'
 
 export interface Site {
   /** The content of every page and of its style sheet, by path in the directory of the site. */
   readonly pages: ReadonlyMap<string, string>
+  /** The script that tells the search of every page which headings there are. */
+  readonly headings: string
   /** The files under `docs` that the pages show or link, which lie at the same path in the site without `docs/`. */
   readonly assets: ReadonlySet<string>
 }
@@ -120,10 +123,12 @@ function navigationHtml(
     if (path !== current) {
       return `<li data-find="${find}"><a href="${relativeUrl(page, pagePath(path))}">${label}</a></li>`
     }
-    const inside = sections.map(
-      (section) =>
-        `<li class="depth-${String(section.depth)}"><a href="#${section.slug}">${escapeXml(section.title)}</a></li>`,
-    )
+    const inside = sections
+      .filter((section) => section.depth <= 2)
+      .map(
+        (section) =>
+          `<li class="depth-${String(section.depth)}"><a href="#${section.slug}">${escapeXml(section.title)}</a></li>`,
+      )
     return `<li data-find="${find}" class="current"><a href="#content" aria-current="page">${label}</a><ul>${inside.join('')}</ul></li>`
   }
   const groupHtml = (group: NavGroup): string => {
@@ -137,6 +142,12 @@ function navigationHtml(
       (part) => `${part.title === '' ? '' : `<h2>${escapeXml(part.title)}</h2>`}${part.groups.map(groupHtml).join('')}`,
     )
     .join('')
+}
+
+/** A script and not a data file, because a browser that opens the pages from the disk reads no data files. */
+function headingsScript(sections: ReadonlyMap<string, RenderedDocument['sections']>): string {
+  const headings = [...sections].map(([page, all]) => [page, all.map(({ title, slug }) => [title, slug])])
+  return `window.headingsOfPages = ${JSON.stringify(Object.fromEntries(headings))}\n`
 }
 
 const ICON = `data:image/svg+xml,${encodeURIComponent(
@@ -170,6 +181,7 @@ function pageHtml(options: {
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="${ICON}">
 <link rel="stylesheet" href="${relativeUrl(page, 'look/page.css')}">
+<script src="${relativeUrl(page, HEADINGS_SCRIPT)}" defer></script>
 <script src="${relativeUrl(page, 'look/page.js')}" defer></script>
 </head>
 <body>
@@ -178,7 +190,8 @@ function pageHtml(options: {
 <nav id="navigation" aria-label="Specifications">
 <div class="site">
 <p><a href="${home}">${SITE_NAME}</a><a href="${GAME_URL}">Play the game</a></p>
-<input type="search" placeholder="Find a specification" aria-label="Find a specification">
+<input type="search" placeholder="Find a specification or heading" aria-label="Find a specification or heading">
+<p class="nothing" role="status" hidden>Nothing has these words.</p>
 </div>
 ${navigation}
 </nav>
@@ -251,14 +264,16 @@ export function buildSite(
   const navigation = navigationOf(documents, corpus)
   const pages = new Map<string, string>()
   const assets = new Set<string>()
+  const sections = new Map<string, RenderedDocument['sections']>()
   for (const [path, document] of documents) {
     const page = pagePath(path)
     const rendered = renderDocument(document, page, context)
     for (const asset of rendered.assets) assets.add(asset)
+    sections.set(page, rendered.sections)
     pages.set(
       page,
       pageHtml({ page, path, rendered, navigation: navigationHtml(navigation, path, page, rendered.sections) }),
     )
   }
-  return { pages, assets }
+  return { pages, headings: headingsScript(sections), assets }
 }

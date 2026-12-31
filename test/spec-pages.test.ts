@@ -6,7 +6,14 @@ import { posix, resolve } from 'node:path'
 import { describe, expect, test } from 'vitest'
 
 import { removePages, siteOf, STYLE_SHEET } from '../scripts/spec-pages/build.ts'
-import { buildSite, FONT_FILES, pagePath, siteStyleSheet, type Site } from '../scripts/spec-pages/site.ts'
+import {
+  buildSite,
+  FONT_FILES,
+  HEADINGS_SCRIPT,
+  pagePath,
+  siteStyleSheet,
+  type Site,
+} from '../scripts/spec-pages/site.ts'
 import type { SourceFile, SpecificationCorpus } from '../scripts/spec-linter/types.ts'
 import { Canvas } from '../visuals/kit/canvas.ts'
 import { svgDocument } from '../visuals/kit/svg.ts'
@@ -78,6 +85,15 @@ describe('the page of a specification', () => {
     const site = siteWith('# Weight\n\nText.')
     expect(site.pages.get('index.html')).toContain('<a href="specs/design/mechanics/parcels.html">Parcels</a>')
     expect(site.pages.get(PAGE)).toContain('<li class="depth-1"><a href="#weight">Weight</a></li>')
+  })
+
+  test('is found by every heading at any depth, each with its anchor', () => {
+    const { headings, pages } = siteWith('# Weight\n\nText.\n\n## Heavy lids\n\nText.\n\n### Lids of iron\n\nText.')
+    expect(headings).toBe(
+      `window.headingsOfPages = {"index.html":[],"${PAGE}":[["Weight","weight"],["Heavy lids","heavy-lids"],["Lids of iron","lids-of-iron"]]}\n`,
+    )
+    expect(pages.get(PAGE)).toContain('<script src="../../../look/headings.js" defer></script>')
+    expect(pages.get(PAGE)).not.toContain('<a href="#lids-of-iron">')
   })
 
   test('leads to the pages of other documents, and to GitHub for everything that has none', () => {
@@ -160,7 +176,12 @@ describe('the pages of this repository', () => {
     )
     expect([...assets].filter((path) => !onDisk.has(path))).toEqual([])
 
-    const others = new Set([STYLE_SHEET, 'look/page.js', ...[...assets].map((path) => path.slice('docs/'.length))])
+    const others = new Set([
+      STYLE_SHEET,
+      HEADINGS_SCRIPT,
+      'look/page.js',
+      ...[...assets].map((path) => path.slice('docs/'.length)),
+    ])
     const anchors = new Map(
       [...pages].map(([path, html]) => [path, new Set([...html.matchAll(/ id="([^"]*)"/g)].map((match) => match[1]))]),
     )

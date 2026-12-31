@@ -7,7 +7,7 @@ import { collectDocumentationFiles, readWordBudgets } from '../lint-specs.ts'
 import { IMAGES_DIRECTORY } from '../spec-docs/generator.ts'
 import { VISUALS_DIRECTORY } from '../spec-docs/visuals.ts'
 import { analyzeSpecifications } from '../spec-linter/linter.ts'
-import { buildSite, FONT_FILES, siteStyleSheet, type Site } from './site.ts'
+import { buildSite, FONT_FILES, HEADINGS_SCRIPT, siteStyleSheet, type Site } from './site.ts'
 
 /**
  * Builds the HTML pages of the specifications from the files under `docs`, which must be up to date.
@@ -51,11 +51,12 @@ export async function removePages(output: string): Promise<void> {
 
 /** Writes every page of the repository at `root` into the directory `output`, and returns the number of pages. */
 export async function buildPages(root: string, output: string): Promise<number> {
-  const { pages, assets } = await siteOf(root)
+  const { pages, headings, assets } = await siteOf(root)
   const here = dirname(fileURLToPath(import.meta.url))
   const texts = new Map([
     ...pages,
     [STYLE_SHEET, siteStyleSheet(await readFile(resolve(here, 'page.css'), 'utf8'))],
+    [HEADINGS_SCRIPT, headings],
     ['look/page.js', await readFile(resolve(here, 'page.js'), 'utf8')],
   ])
   await removePages(output)

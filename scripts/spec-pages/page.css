@@ -578,6 +578,31 @@ nav .current li a.now {
 nav [hidden] {
   display: none;
 }
+/* While something is searched for, only the headings that were found stand below a specification. */
+nav.searching .current > ul:not(.found) {
+  display: none;
+}
+nav .found {
+  margin-bottom: 8px;
+}
+nav .found li a {
+  padding: 3px 0 3px 12px;
+  color: var(--soft);
+  font-size: 15px;
+}
+nav .found li a:hover {
+  color: var(--ink);
+}
+nav.searching details [data-find] > a {
+  color: var(--ink);
+}
+.site .nothing[hidden] {
+  display: none;
+}
+.site .nothing {
+  margin: 12px 0 0;
+  color: var(--soft);
+}
 nav .date {
   white-space: nowrap;
 }

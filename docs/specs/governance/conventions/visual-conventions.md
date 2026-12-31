@@ -116,7 +116,7 @@ No part of a Visual is drawn or typed twice, so that keeping it up to date takes
 - **Drawings:** each has a file of its own, `visuals/<document>/<drawing>.ts`, written as `visuals/README.md` says. `npm run docs:generate` writes its image, which nobody edits.
 - **Values:** a drawing that shows a value of the game reads it from the game data. Nobody types such a value into a drawing or into the words beside it.
 - **Changes:** whoever changes what a specification says changes its Visuals in the same change.
-- **Specification pages:** `npm run docs:pages` builds them, and each push to `main` publishes them at <https://konrad-jamrozik.github.io/game-v5/>. The [Game designer](spec-conventions.md#participants) reads them there, while links between documents lead from Markdown file to Markdown file.
+- **Specification pages:** `npm run docs:pages` builds them, and each push to `main` publishes them at <https://konrad-jamrozik.github.io/game-v5/>. The [Game designer](spec-conventions.md#participants) reads them there, while links between documents lead from Markdown file to Markdown file. The search in the navigation of each page finds every document by its title and its Spec ID, and every heading at any depth.
 
 # Deterministic validation
 
