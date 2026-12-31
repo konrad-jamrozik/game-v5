@@ -316,6 +316,7 @@ class PageRenderer {
   markedTable = (state: State, node: MarkedTable): Element => {
     const { table, mark } = node
     if (mark.name === 'cards') return this.#cards(state, table, mark)
+    if (mark.name === 'gallery') return this.#gallery(state, table)
     const plain = this.table(state, table)
     if (['numbers', 'legend', 'basis'].includes(mark.name)) return plain
     if (mark.name === 'verdicts') {
@@ -346,6 +347,45 @@ class PageRenderer {
     const colored = visitCells(table)
     if (colored.type !== 'element') return table
     return { ...colored, properties: { ...colored.properties, className: ['scroll', 'table', name] } }
+  }
+
+  /** Each row as a card: its name, a drawing of another document that leads to it there, and the rest beside it. */
+  #gallery(state: State, table: Table): Element {
+    const [head, ...rows] = table.children
+    const labels = head?.children.map((cell) => textOf(cell)) ?? []
+    return element(
+      'div',
+      { className: ['gallery'] },
+      rows.map((row) => {
+        const name = textOf(row.children[0] ?? row)
+        const link = row.children[1]?.children.find((node) => node.type === 'link')
+        const image = link?.children.find((node) => node.type === 'image')
+        const path = image === undefined ? '' : resolvePath(this.#document.path, decodeUrlPart(image.url) ?? image.url)
+        const svg = this.#context.drawings.get(path)
+        if (link === undefined || image === undefined || svg === undefined) {
+          throw new Error(`${this.#document.path}: "${name}" of a gallery needs a drawing that is a link.`)
+        }
+        const href = `${this.url(link.url).split('#')[0] ?? ''}#drawing-${posix.basename(path, '.svg')}`
+        return element('section', {}, [
+          element('h4', {}, [name]),
+          element('a', { href, title: 'Open it in full size' }, [{ type: 'raw', value: inlineSvg(svg).markup }]),
+          element(
+            'dl',
+            {},
+            labels.flatMap((label, index) =>
+              index > 1
+                ? [
+                    element('div', {}, [
+                      element('dt', {}, [label]),
+                      element('dd', {}, this.#cell(state, row.children[index])),
+                    ]),
+                  ]
+                : [],
+            ),
+          ),
+        ])
+      }),
+    )
   }
 
   /** Each row as a card: its number, its title, what it changes, and the rest with the names of the columns. */

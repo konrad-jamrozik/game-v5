@@ -15,6 +15,8 @@ const MARK_OPTIONS = {
   matrix: ['strong', 'quiet'],
   /** Each row as a card: its first column is the number, its second the title. */
   cards: ['old', 'new'],
+  /** Each row as a card with a drawing of another document: its first column is the name, its second the linked drawing. */
+  gallery: [],
   /** Cells that tell whether something is good, by their text; what no option names stays plain. */
   verdicts: ['good', 'care', 'bad'],
 } as const satisfies Record<string, readonly string[]>

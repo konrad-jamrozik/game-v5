@@ -344,6 +344,57 @@ tbody .number {
   grid-column: 2/-1;
 }
 
+/* a table whose rows are cards with a drawing of another document */
+.gallery {
+  display: grid;
+  gap: 14px;
+  margin: 22px 0 28px;
+}
+.gallery section {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+  gap: 12px 30px;
+  border: 1px solid var(--edge);
+  padding: 18px 22px 20px;
+}
+.gallery h4 {
+  grid-column: 1/-1;
+  margin: 0;
+  font-size: 23px;
+  font-weight: 600;
+}
+.gallery a > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 1060px;
+}
+.gallery a:has(> svg):is(:hover, :focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+.gallery dl {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.42;
+}
+.gallery dt {
+  color: var(--quiet);
+  font-size: 15px;
+}
+.gallery dd {
+  margin: 0;
+}
+@media (max-width: 1039px) {
+  .gallery section {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+}
+
 /* drawings and pictures */
 figure {
   margin: 26px 0 32px;

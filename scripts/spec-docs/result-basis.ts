@@ -1,17 +1,20 @@
 import type { Table } from 'mdast'
 
-import { tableText } from '../spec-linter/markdown.ts'
+import { isLink, tableText, visit } from '../spec-linter/markdown.ts'
 
 /** The documents whose every chart shows something of the game, so that it needs a Result basis. */
 const STUDIES = 'docs/specs/implementation/autopilot-studies/'
 
 const NONE = '–'
 
+/** The column whose every name is a link to the section that defines it. */
+const RESOLUTION = 'Combat resolution'
+
 /** The columns after the first one, which names the part of the chart, and how an answer in each of them begins. */
 const ANSWERS: readonly (readonly [column: string, starts: readonly string[]])[] = [
   ['Campaigns', ['Autopilot runs', 'Campaign estimator', 'Player', NONE]],
   ['Autopilot AI', ['Basic', NONE]],
-  ['Missions', ['Tactical combats', 'Settled quickly', 'Mission dice', 'Assumed share', 'Quick combats', NONE]],
+  [RESOLUTION, ['Tactical combats', 'Settled quickly', 'Mission dice', 'Assumed share', 'Quick combats', NONE]],
   ['Tactical AI', ['Simultaneous', 'Turn-based', NONE]],
   ['Combat rating', ['Baseline', 'Variant', NONE]],
   ['Values', ['Baseline', 'Variant']],
@@ -28,15 +31,35 @@ export function resultBasisProblems(table: Table): readonly string[] {
   if (columns.join('|') !== wanted.join('|')) {
     return [`a Result basis has the columns ${wanted.join(', ')} after its first one.`]
   }
-  return rows.flatMap(([part = '', ...cells]) =>
-    ANSWERS.flatMap(([column, starts], index) => {
-      const cell = cells[index] ?? ''
-      // Whatever has to be known beside the name follows after a comma.
-      return starts.some((start) => cell === start || (start !== NONE && cell.startsWith(`${start},`)))
-        ? []
-        : [
-            `the Result basis of "${part}" has "${cell}" under "${column}", which begins with none of: ${starts.join('; ')}.`,
-          ]
-    }),
-  )
+  return [
+    ...rows.flatMap(([part = '', ...cells]) =>
+      ANSWERS.flatMap(([column, starts], index) => {
+        const cell = cells[index] ?? ''
+        // Whatever has to be known beside the name follows after a comma.
+        return starts.some((start) => cell === start || (start !== NONE && cell.startsWith(`${start},`)))
+          ? []
+          : [
+              `the Result basis of "${part}" has "${cell}" under "${column}", which begins with none of: ${starts.join('; ')}.`,
+            ]
+      }),
+    ),
+    ...unlinked(table),
+  ]
+}
+
+/** The rows whose Combat resolution does not lead to the section that defines it, e.g. "#settled-quickly". */
+function unlinked(table: Table): readonly string[] {
+  const at = ANSWERS.findIndex(([column]) => column === RESOLUTION) + 1
+  const names = ANSWERS[at - 1]?.[1].filter((name) => name !== NONE) ?? []
+  return tableText(table).flatMap(([part = '', ...cells], index) => {
+    const [name = ''] = (cells[at - 1] ?? '').split(',')
+    const cell = table.children[index]?.children[at]
+    if (index === 0 || !names.includes(name) || cell === undefined) return []
+    const anchor = `result-basis.md#${name.toLowerCase().replaceAll(' ', '-')}`
+    let found = false
+    visit(cell, (node) => {
+      if (isLink(node) && node.url.endsWith(anchor)) found = true
+    })
+    return found ? [] : [`the Combat resolution of "${part}" must be a link to "${anchor}".`]
+  })
 }

@@ -20,7 +20,7 @@ import { pagePath } from './site.ts'
 const OUTPUT = 'dist/look'
 const IMPLEMENTATION = 'game-v5-impl-web'
 /** Everything on a page that this command takes a picture of. */
-const SHOWN = 'main > :is(figure.drawing, .matrix, .verdicts, .cards)'
+const SHOWN = 'main > :is(figure.drawing, .matrix, .verdicts, .cards, .gallery)'
 
 interface Locator {
   all(): Promise<readonly Locator[]>

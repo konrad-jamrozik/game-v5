@@ -92,6 +92,7 @@ A table that is to be seen as a whole stays a Markdown table, and only a Specifi
 | `visual: matrix strong="Yes*" quiet="No"` | Each cell gets the colour of how strongly it holds. A text that is neither strong nor quiet holds in part. |
 | `visual: verdicts good="Met" care="Close" bad="Missed"` | Each cell with one of these results gets its colour and its sign. |
 | `visual: cards old="Today" new="Suggested"` | Each row becomes a card. Its first two cells are the heading, and the old stands beside the new. |
+| `visual: gallery` | Each row becomes a card with a drawing of another document, which leads to that drawing. It is an example of how something looks, so it may be smaller than the drawing itself. |
 | `visual: basis` | The table says in fixed columns how each part of the chart above it came about. It stands before the Detailed legend. |
 | `visual: legend` | The table is the Detailed legend of the chart above it. |
 | `visual: numbers` | The table holds the numbers of the chart above it. |

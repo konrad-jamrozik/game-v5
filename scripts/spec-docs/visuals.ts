@@ -106,6 +106,11 @@ export function visualsOf(document: ParsedDocument): {
           findings.push(`${at}: the mark of a table must stand directly before the table.`)
         } else {
           findings.push(...markProblems(mark, next).map((problem) => `${at}: ${problem}`))
+          if (mark.name === 'gallery') {
+            visit(next, (inner) => {
+              if (isImage(inner)) alone.add(inner)
+            })
+          }
         }
       } catch (error: unknown) {
         findings.push(`${at}: ${error instanceof Error ? error.message : String(error)}`)

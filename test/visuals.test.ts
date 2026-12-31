@@ -149,8 +149,8 @@ function numbersTable(value: number): string {
 const legend = '<!-- visual: legend -->\n\n| What is drawn | What it shows |\n| --- | --- |\n| Line | Price |'
 
 /** The Result basis of a chart, with its mark, in which `missions` says what decided the Missions. */
-function basisWith(missions: string): string {
-  return `<!-- visual: basis -->\n\n| Part | Campaigns | Autopilot AI | Missions | Tactical AI | Combat rating | Values |\n| --- | --- | --- | --- | --- | --- | --- |\n| Line | Autopilot runs, 200 | Basic | ${missions} | – | – | Baseline |\n\n`
+function basisWith(resolution: string): string {
+  return `<!-- visual: basis -->\n\n| Part | Campaigns | Autopilot AI | Combat resolution | Tactical AI | Combat rating | Values |\n| --- | --- | --- | --- | --- | --- | --- |\n| Line | Autopilot runs, 200 | Basic | ${resolution} | – | – | Baseline |\n\n`
 }
 
 /** The files of drawings, as a run on the repository finds them. */
@@ -357,15 +357,18 @@ describe('the drawings of the documents', () => {
       visualsOf(parseDocument({ path: study, content: `${image}\n\n${tables}${legend}\n\n${numbersTable(1)}` }))
         .findings
     const at = `${study}:1:`
-    expect(findingsWith(basisWith('Mission dice, no losses'))).toEqual([])
+    expect(findingsWith(basisWith('[Mission dice](../mandatory/result-basis.md#mission-dice), no losses'))).toEqual([])
+    expect(findingsWith(basisWith('Mission dice, no losses'))).toEqual([
+      `${at} the Combat resolution of "Line" must be a link to "result-basis.md#mission-dice".`,
+    ])
     expect(findingsWith('')).toEqual([
       `${at} the chart "parcels/weight" needs a Result basis, i.e. a table marked "basis" directly below it.`,
     ])
     expect(findingsWith(basisWith('Dice'))).toEqual([
-      `${at} the Result basis of "Line" has "Dice" under "Missions", which begins with none of: Tactical combats; Settled quickly; Mission dice; Assumed share; Quick combats; –.`,
+      `${at} the Result basis of "Line" has "Dice" under "Combat resolution", which begins with none of: Tactical combats; Settled quickly; Mission dice; Assumed share; Quick combats; –.`,
     ])
     expect(findingsWith(basisWith('–').replace('Tactical AI', 'AI'))).toEqual([
-      `${at} a Result basis has the columns Campaigns, Autopilot AI, Missions, Tactical AI, Combat rating, Values after its first one.`,
+      `${at} a Result basis has the columns Campaigns, Autopilot AI, Combat resolution, Tactical AI, Combat rating, Values after its first one.`,
     ])
   })
 
@@ -378,7 +381,7 @@ describe('the drawings of the documents', () => {
       `${path}:5: the mark of a table must stand directly before the table.`,
     ])
     expect(await findingsOf(`# Weight\n\n${image}\n\n<!-- visual: rainbow -->\n\nText.\n`)).toEqual([
-      `${path}:5: "rainbow" is no way to show a table; there are basis, legend, numbers, matrix, cards, verdicts.`,
+      `${path}:5: "rainbow" is no way to show a table; there are basis, legend, numbers, matrix, cards, gallery, verdicts.`,
     ])
   })
 })

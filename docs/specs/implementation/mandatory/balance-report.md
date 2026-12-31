@@ -31,7 +31,7 @@ A Balance report must have these parts in this order. A part of which there is n
 | Part | What stands there |
 | --- | --- |
 | The verdict | A title that says what came out, not what was done, e.g. "The odds are right. The [Campaign](../../design/foundation/core-concepts.md#campaign-and-session) is not balanced yet." Below it a sentence on what the reader should do, the date, what was changed, the three numbers that matter most, each with its [Balance target](balance-pass.md#glossary), and a list of the parts |
-| The odds and the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) | The chart of both beside a small table of how far each is off. Then where the odds are less sure, what helped them and what did not, and whether Campaigns that are Settled quickly go like those that are fought |
+| The odds and the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) | The chart of both beside a small table of how far each is off. Then where the odds are less sure, what helped them and what did not, and whether Campaigns that are [Settled quickly](result-basis.md#glossary) go like those that are fought |
 | The Balance targets | One table: what is measured, what the Game designer wants, what it is, whether it is met, missed, or not measured, and the likely cause. The chart of the targets shows each row on a scale of its own, on the page within the table |
 | Why they are missed | The causes, the largest first. Each has a number that says how much of the miss it explains, and a chart or a table that shows it. What the [Campaign estimator](../../design/ui/campaign-estimator.md#glossary) had said stands beside what came out |
 | What was tried | One table of all Variants, then [a part for each](#variants-that-were-tried), and at last whatever else was tried and given up |
@@ -46,7 +46,7 @@ A Balance report must have these parts in this order. A part of which there is n
 
 # Charts
 
-Each chart must have the same frame, so that a reader has to learn it only once. From top to bottom:
+Each chart must have the same frame, so that a reader has to learn it only once. From top to bottom, as e.g. [the chart of the odds](../autopilot-studies/balance-pass-2026-12-29.md#how-well-the-winner-was-foretold) shows it:
 
 1. A title that states the finding, e.g. "The odds keep their promise. The Combat rating promises too much."
 2. One or two sentences on how to read it.
@@ -54,20 +54,22 @@ Each chart must have the same frame, so that a reader has to learn it only once.
 4. Its [Result basis](result-basis.md#what-every-result-says), always in sight.
 5. Its [Detailed legend](../../governance/conventions/visual-conventions.md#detailed-legend) and its numbers, both closed at first.
 
-The first five charts and the last one belong to every Balance report. The other two depend on what the Balance pass was asked and on what it found.
+The first five charts and the last one belong to every Balance report. The other two depend on what the Balance pass was asked and on what it found. Each must look like its example, which is the real chart of the first Balance report and leads to it in full size, with its [Result basis](result-basis.md#glossary), its Detailed legend, and its numbers.
 
-| Chart | What it shows | Axis below | Axis at the left | Where else it is to stand |
-| --- | --- | --- | --- | --- |
-| Odds | How often teams should win, by the odds and by the Combat rating, and how often they did, with how far chance may shift each dot | Should win, of 100 teams | Did win, of 100 teams | The tab of the Combat rating |
-| Targets | For each Balance target, what is wanted as a bar and what was measured as a dot, with how far chance may shift it. What is counted, e.g. pairs of Weapons, is a row of squares. | The scale of each row | The Balance targets | Beside each target, on the tab where it is worked out |
-| Clock | The Combat rating of the [Agency](../../design/mechanics/domain-model.md#agency-and-agents) beside what the Missions of each operation level need, and when the first of each level was Won | Turn | Combat rating, each step twice the one below | The tab of a whole Campaign |
-| Panic | Which cause adds how much to [Panic](../../design/mechanics/domain-model.md#campaign-standing) after [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns) 100, and what takes some of it away | Panic, added up from cause to cause | The causes | The tab of a whole Campaign |
-| Limit | How many Campaigns can still be won with which share of the Missions Won, with the usual losses and without any | Missions Won | Campaigns won | The tab of a whole Campaign |
-| Items | What each Weapon, Armor, and [Explosive](../../design/mechanics/tactical-combat.md#blasts) adds to a team, today and by the [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map) | Combat rating | The [Items](../../design/mechanics/equipment.md#glossary) | The tab of the Combat rating |
-| Shots | How often shots should hit and how often they did, by what the target did before | Shots that hit, of 100 | The situations | None |
-| Time | What the agent worked on, what the computer played, and how many threads of the processor it asked for and used | Time of day | Threads, in the lowest row | None |
+<!-- visual: gallery -->
 
-The last column names the tab of the [Values screen](../../design/ui/screens/values-screen.md#layout) on which the chart is to stand once a Balance report can be opened there. The charts go where their values are, and not all on a tab of their own, because the Game designer wants to see what a changed value does to them.
+| Chart | Example | What it shows | Axis below | Axis at the left | Where else it is to stand |
+| --- | --- | --- | --- | --- | --- |
+| Odds | [![Two rising lines of five dots beside a dashed diagonal](../../../images/visuals/balance-pass-2026-12-29/foretold-winner.svg)](../autopilot-studies/balance-pass-2026-12-29.md#how-well-the-winner-was-foretold) | How often teams should win, by the odds and by the Combat rating, and how often they did, with how far chance may shift each dot | Should win, of 100 teams | Did win, of 100 teams | The tab of the Combat rating |
+| Targets | [![Twelve rows, each with a scale, a wide grey bar, and a dot](../../../images/visuals/balance-pass-2026-12-29/targets.svg)](../autopilot-studies/balance-pass-2026-12-29.md#balance-targets) | For each Balance target, what is wanted as a bar and what was measured as a dot, with how far chance may shift it. What is counted, e.g. pairs of Weapons, is a row of squares. | The scale of each row | The Balance targets | Beside each target, on the tab where it is worked out |
+| Clock | [![Two rising lines below three bands that begin one after another](../../../images/visuals/balance-pass-2026-12-29/ahead-of-the-agency.svg)](../autopilot-studies/balance-pass-2026-12-29.md#the-factions-are-far-ahead-of-the-agency) | The Combat rating of the [Agency](../../design/mechanics/domain-model.md#agency-and-agents) beside what the Missions of each operation level need, and when the first of each level was Won | Turn | Combat rating, each step twice the one below | The tab of a whole Campaign |
+| Panic | [![Bars that begin where the one above them ends, and a dashed line](../../../images/visuals/balance-pass-2026-12-29/panic-by-cause.svg)](../autopilot-studies/balance-pass-2026-12-29.md#where-panic-comes-from) | Which cause adds how much to [Panic](../../design/mechanics/domain-model.md#campaign-standing) after [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns) 100, and what takes some of it away | Panic, added up from cause to cause | The causes | The tab of a whole Campaign |
+| Limit | [![Two rising lines, one far above the other](../../../images/visuals/balance-pass-2026-12-29/won-mission-costs.svg)](../autopilot-studies/balance-pass-2026-12-29.md#what-a-won-mission-costs) | How many Campaigns can still be won with which share of the Missions Won, with the usual losses and without any | Missions Won | Campaigns won | The tab of a whole Campaign |
+| Items | [![Rows with two dots each, joined by a line](../../../images/visuals/balance-pass-2026-12-29/worth-of-each-item.svg)](../autopilot-studies/balance-pass-2026-12-29.md#what-each-item-is-worth) | What each Weapon, Armor, and [Explosive](../../design/mechanics/tactical-combat.md#blasts) adds to a team, today and by the [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map) | Combat rating | The [Items](../../design/mechanics/equipment.md#glossary) | The tab of the Combat rating |
+| Shots | [![Four rows with two dots each, joined by a line](../../../images/visuals/balance-pass-2026-12-29/promised-hits.svg)](../autopilot-studies/balance-pass-2026-12-29.md#surprises-and-what-is-worth-watching) | How often shots should hit and how often they did, by what the target did before | Shots that hit, of 100 | The situations | None |
+| Time | [![Three rows of boxes above a scale of hours](../../../images/visuals/balance-pass-2026-12-29/time-by-step.svg)](../autopilot-studies/balance-pass-2026-12-29.md#where-the-time-went) | What the agent worked on, what the computer played, and how many threads of the processor it asked for and used | Time of day | Threads, in the lowest row | None |
+
+"Where else it is to stand" names the tab of the [Values screen](../../design/ui/screens/values-screen.md#layout) on which the chart is to stand once a Balance report can be opened there. The charts go where their values are, and not all on a tab of their own, because the Game designer wants to see what a changed value does to them.
 
 # Suggestions
 

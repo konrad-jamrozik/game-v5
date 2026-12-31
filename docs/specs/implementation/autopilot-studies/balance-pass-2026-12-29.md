@@ -56,13 +56,13 @@ Nothing was changed, so there is one measurement and no comparison.
 
 <!-- visual: basis -->
 
-| Part of the chart | Campaigns | Autopilot AI | Missions | Tactical AI | Combat rating | Values |
+| Part of the chart | Campaigns | Autopilot AI | Combat resolution | Tactical AI | Combat rating | Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| Fewest Missions Won | [Autopilot runs](../../design/ui/screens/autopilot-simulator.md#glossary), 640 | Basic, by 120% of the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) | Mission dice | – | – | Variant, only with [Cheats](../../design/foundation/variants.md#glossary), `792cb69` |
+| Fewest Missions Won | [Autopilot runs](../../design/ui/screens/autopilot-simulator.md#glossary), 640 | Basic, by 120% of the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) | [Mission dice](../mandatory/result-basis.md#mission-dice) | – | – | Variant, only with [Cheats](../../design/foundation/variants.md#glossary), `792cb69` |
 | Weapons and Armor | – | – | – | – | Baseline | Baseline, `4882443` |
-| Combat rating and Odds of a Mission | – | – | Tactical combats, 567 of `o-d4o0` | Simultaneous | Baseline | Baseline, `4882443` |
-| Panic, Response Missions, and Armor worn | Autopilot runs, 12, `mrpm` | Basic, by odds of 70% | Tactical combats | Simultaneous | – | Baseline, `29c1aba` |
-| Campaigns won and the two rows of the Victory | Autopilot runs, 200, `i273` | Basic, by odds of 70% | Settled quickly | – | – | Baseline, `29c1aba` |
+| Combat rating and Odds of a Mission | – | – | [Tactical combats](../mandatory/result-basis.md#tactical-combats), 567 of `o-d4o0` | Simultaneous | Baseline | Baseline, `4882443` |
+| Panic, Response Missions, and Armor worn | Autopilot runs, 12, `mrpm` | Basic, by odds of 70% | [Tactical combats](../mandatory/result-basis.md#tactical-combats) | Simultaneous | – | Baseline, `29c1aba` |
+| Campaigns won and the two rows of the Victory | Autopilot runs, 200, `i273` | Basic, by odds of 70% | [Settled quickly](../mandatory/result-basis.md#settled-quickly) | – | – | Baseline, `29c1aba` |
 
 <!-- visual: legend -->
 
@@ -121,20 +121,20 @@ Most of the missed [Balance targets](../mandatory/balance-pass.md#glossary) have
 
 In the 200 Campaigns of `i273`, the first Mission site of an operation level came 60 to 80 Turns before the first one of that level was Won, and nobody ever won one of level 4.
 
-![The Combat rating of the Agency beside what the Missions of each operation level need, by Turn: level 2, from Turn 27 on, with the first one Won at Turn 91, level 3, from Turn 50 on, with the first one Won at Turn 131, and level 4, from Turn 79 on, which lies above even all Agents together. The Deployable Agents have less than half of the Combat rating of all Agents.](../../../images/visuals/balance-pass-2026-12-29/ahead-of-the-agency.svg 'Every operation level comes long before the Agency can answer it. A band shows with which Combat rating a team wins every second Mission of that level, and it begins where the first Mission site comes up. The lines show the median of 200 Campaigns whose Missions were settled quickly by the odds, without a fight. Each step of the scale is twice the one below it.')
+![The Combat rating of the Agency beside what the Missions of each operation level need, by Turn: level 2, from Turn 27 on, with the first one Won at Turn 91, level 3, from Turn 50 on, with the first one Won at Turn 131, and level 4, from Turn 79 on, which lies above even all Agents together. The Deployable Agents have less than half of the Combat rating of all Agents.](../../../images/visuals/balance-pass-2026-12-29/ahead-of-the-agency.svg 'Every operation level comes long before the Agency can answer it. A band shows with which Combat rating a team wins every second Mission of that level, and it begins where the first Mission site comes up. The lines show the median of 200 Campaigns, with the Combat resolution Settled quickly. Each step of the scale is twice the one below it.')
 
 <!-- visual: basis -->
 
-| Part of the chart | Campaigns | Autopilot AI | Missions | Tactical AI | Combat rating | Values |
+| Part of the chart | Campaigns | Autopilot AI | Combat resolution | Tactical AI | Combat rating | Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| Both lines, the dots, and where each band begins | [Autopilot runs](../../design/ui/screens/autopilot-simulator.md#glossary), 200, `i273` | Basic, by odds of 70% | Settled quickly | – | Baseline | Baseline, `29c1aba` |
-| Height of the bands | – | – | Tactical combats, of the Odds sample `o-d4o0` | Simultaneous | Baseline | Baseline, `4882443` |
+| Both lines, the dots, and where each band begins | [Autopilot runs](../../design/ui/screens/autopilot-simulator.md#glossary), 200, `i273` | Basic, by odds of 70% | [Settled quickly](../mandatory/result-basis.md#settled-quickly) | – | Baseline | Baseline, `29c1aba` |
+| Height of the bands | – | – | [Tactical combats](../mandatory/result-basis.md#tactical-combats), of the Odds sample `o-d4o0` | Simultaneous | Baseline | Baseline, `4882443` |
 
 <!-- visual: legend -->
 
 | What is drawn | What it shows | Where it comes from |
 | --- | --- | --- |
-| Blue line, Deployable Agents | The Combat rating of all Agents who are Deployable at the end of a Turn, rated as one side. Each point is the median over the Campaigns still going on and over the five Turns up to it. | 200 whole [Autopilot runs](../../design/ui/screens/autopilot-simulator.md#glossary), `i273`, by the Basic Autopilot AI. Their Missions were settled quickly: one draw against the Odds of a Mission decided each of them. No Tactical combat was fought, and the [Campaign estimator](../../design/ui/campaign-estimator.md#glossary) has no part in it. |
+| Blue line, Deployable Agents | The Combat rating of all Agents who are Deployable at the end of a Turn, rated as one side. Each point is the median over the Campaigns still going on and over the five Turns up to it. | 200 whole [Autopilot runs](../../design/ui/screens/autopilot-simulator.md#glossary), `i273`, by the Basic Autopilot AI. [Combat resolution](../mandatory/result-basis.md#glossary): [Settled quickly](../mandatory/result-basis.md#settled-quickly). |
 | Grey line, all Agents | The same for all Agents, also those who are away, e.g. on Contracting or Recovery. | The same 200 Autopilot runs |
 | Orange bands | With which Combat rating a team wins every second [Response Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of that operation level, from the weakest to the strongest Mission site. A band begins at the median Turn in which the first one comes up. | Height: computed, as 1.35 times the Combat rating of the Enemies there. The 1.35 comes from the Tactical combats of the Odds sample, `o-d4o0`. Beginning: the same 200 Autopilot runs. |
 | Blue dots | The median Turn of the first such Mission that was Won, counting only the Campaigns that Won one: 179 of 200 at level 2, and 78 at level 3. | The same 200 Autopilot runs |
@@ -193,9 +193,9 @@ On average the 12 Campaigns with Tactical combats stood at 40.2% after Turn 100.
 
 <!-- visual: basis -->
 
-| Part of the chart | Campaigns | Autopilot AI | Missions | Tactical AI | Combat rating | Values |
+| Part of the chart | Campaigns | Autopilot AI | Combat resolution | Tactical AI | Combat rating | Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| The whole chart | Autopilot runs, 12, `mrpm` | Basic, by odds of 70% | Tactical combats, 262 | Simultaneous | – | Baseline, `29c1aba` |
+| The whole chart | Autopilot runs, 12, `mrpm` | Basic, by odds of 70% | [Tactical combats](../mandatory/result-basis.md#tactical-combats), 262 | Simultaneous | – | Baseline, `29c1aba` |
 
 <!-- visual: legend -->
 
@@ -246,14 +246,14 @@ It is a little too kind, because the 200 Campaigns ended at Turn 146.
 
 In the Limit cases Mission dice decided the Missions, so only the losses and the share of the Missions Won differed. The share holds for the Missions on which the Basic Autopilot AI sent a team. It still left Mission sites alone, and those Expired: that is how Panic ended 21 of the 40 Campaigns in which every Mission was Won with the usual losses.
 
-![The number of Campaigns won of 40, by the share of the Missions Won. When nobody is hurt, it rises from none at 50% over 19 of 40 at 70% to all at 100%. With the usual losses, it stays near none up to 90% and reaches 19 of 40 at 100%.](../../../images/visuals/balance-pass-2026-12-29/won-mission-costs.svg 'With the usual losses, even a Player who wins every Mission wins only half of the Campaigns. Each dot stands for 40 Campaigns with Mission dice: nobody fought, and each Mission was Won with the chance that stands below, whoever went.')
+![The number of Campaigns won of 40, by the share of the Missions Won. When nobody is hurt, it rises from none at 50% over 19 of 40 at 70% to all at 100%. With the usual losses, it stays near none up to 90% and reaches 19 of 40 at 100%.](../../../images/visuals/balance-pass-2026-12-29/won-mission-costs.svg 'With the usual losses, even a Player who wins every Mission wins only half of the Campaigns. Each dot stands for 40 Campaigns, with the Combat resolution Mission dice.')
 
 <!-- visual: basis -->
 
-| Part of the chart | Campaigns | Autopilot AI | Missions | Tactical AI | Combat rating | Values |
+| Part of the chart | Campaigns | Autopilot AI | Combat resolution | Tactical AI | Combat rating | Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| Blue, nobody is hurt | Autopilot runs, 40 for each dot | Basic, by 120% of the Combat rating | Mission dice, no losses | – | Baseline, only to choose the Missions | Variant, only with this [Cheat](../../design/foundation/variants.md#glossary), `792cb69` |
-| Orange, usual losses | Autopilot runs, 40 for each dot | Basic, by 120% of the Combat rating | Mission dice, with the usual losses | – | Baseline, only to choose the Missions | Variant, only with this Cheat, `792cb69` |
+| Blue, nobody is hurt | Autopilot runs, 40 for each dot | Basic, by 120% of the Combat rating | [Mission dice](../mandatory/result-basis.md#mission-dice), no losses | – | Baseline, only to choose the Missions | Variant, only with this [Cheat](../../design/foundation/variants.md#glossary), `792cb69` |
+| Orange, usual losses | Autopilot runs, 40 for each dot | Basic, by 120% of the Combat rating | [Mission dice](../mandatory/result-basis.md#mission-dice), with the usual losses | – | Baseline, only to choose the Missions | Variant, only with this Cheat, `792cb69` |
 
 <!-- visual: legend -->
 
@@ -284,10 +284,10 @@ A fifth of the Odds sample was set aside for this test, so the [Odds model](../.
 
 <!-- visual: basis -->
 
-| Part of the chart | Campaigns | Autopilot AI | Missions | Tactical AI | Combat rating | Values |
+| Part of the chart | Campaigns | Autopilot AI | Combat resolution | Tactical AI | Combat rating | Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| Blue, Odds of a Mission | – | – | Tactical combats, 567 of `o-d4o0` | Simultaneous | – | Baseline, `4882443` |
-| Orange, Combat rating | – | – | Tactical combats, the same 567 | Simultaneous | Baseline | Baseline, `4882443` |
+| Blue, Odds of a Mission | – | – | [Tactical combats](../mandatory/result-basis.md#tactical-combats), 567 of `o-d4o0` | Simultaneous | – | Baseline, `4882443` |
+| Orange, Combat rating | – | – | [Tactical combats](../mandatory/result-basis.md#tactical-combats), the same 567 | Simultaneous | Baseline | Baseline, `4882443` |
 
 <!-- visual: legend -->
 
@@ -371,10 +371,10 @@ The Combat rating of a [Standard Agent](../../design/mechanics/combat.md#conditi
 
 <!-- visual: basis -->
 
-| Part of the chart | Campaigns | Autopilot AI | Missions | Tactical AI | Combat rating | Values |
+| Part of the chart | Campaigns | Autopilot AI | Combat resolution | Tactical AI | Combat rating | Values |
 | --- | --- | --- | --- | --- | --- | --- |
 | Orange, today | – | – | – | – | Baseline | Baseline, of 2026-12-29 |
-| Blue, by the Tactical combats | – | – | Tactical combats, 2,293 of `o-d4o0` | Simultaneous | Baseline, only as the scale | Baseline, `4882443` |
+| Blue, by the Tactical combats | – | – | [Tactical combats](../mandatory/result-basis.md#tactical-combats), 2,293 of `o-d4o0` | Simultaneous | Baseline, only as the scale | Baseline, `4882443` |
 
 <!-- visual: legend -->
 
@@ -470,9 +470,9 @@ The agent had expected none of the following:
 
 <!-- visual: basis -->
 
-| Part of the chart | Campaigns | Autopilot AI | Missions | Tactical AI | Combat rating | Values |
+| Part of the chart | Campaigns | Autopilot AI | Combat resolution | Tactical AI | Combat rating | Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| The whole chart | – | – | Tactical combats, 89 of `o-d4o0`, fought once more | Simultaneous | – | Baseline, `4882443` |
+| The whole chart | – | – | [Tactical combats](../mandatory/result-basis.md#tactical-combats), 89 of `o-d4o0`, fought once more | Simultaneous | – | Baseline, `4882443` |
 
 <!-- visual: legend -->
 
@@ -512,12 +512,12 @@ The computer fought and played for 4 h 10 min, on 12 threads with one core left 
 
 <!-- visual: basis -->
 
-| Part of the chart | Campaigns | Autopilot AI | Missions | Tactical AI | Combat rating | Values |
+| Part of the chart | Campaigns | Autopilot AI | Combat resolution | Tactical AI | Combat rating | Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| Limit cases, 13:06 | Autopilot runs, 640 and 12 | Basic, by 120% of the Combat rating | Mission dice, and Tactical combats in the 12 | Simultaneous | – | Variant, only with Cheats, and the [Baseline](../../design/foundation/variants.md#glossary) in the 12, `792cb69` |
-| Odds sample, 13:51 to 16:53 | – | – | Tactical combats, 2,860, `o-d4o0` | Simultaneous | – | Baseline, `4882443` |
-| Campaigns, 17:53 | Autopilot runs, 200 and 12, `i273` and `mrpm` | Basic, by odds of 70% | Settled quickly, and Tactical combats in the 12 | Simultaneous | – | Baseline, `29c1aba` |
-| Fights watched again, 18:31 | – | – | Tactical combats, 116 of `o-d4o0` | Simultaneous | – | Baseline, `4882443` |
+| Limit cases, 13:06 | Autopilot runs, 640 and 12 | Basic, by 120% of the Combat rating | [Mission dice](../mandatory/result-basis.md#mission-dice), and [Tactical combats](../mandatory/result-basis.md#tactical-combats) in the 12 | Simultaneous | – | Variant, only with Cheats, and the [Baseline](../../design/foundation/variants.md#glossary) in the 12, `792cb69` |
+| Odds sample, 13:51 to 16:53 | – | – | [Tactical combats](../mandatory/result-basis.md#tactical-combats), 2,860, `o-d4o0` | Simultaneous | – | Baseline, `4882443` |
+| Campaigns, 17:53 | Autopilot runs, 200 and 12, `i273` and `mrpm` | Basic, by odds of 70% | [Settled quickly](../mandatory/result-basis.md#settled-quickly), and [Tactical combats](../mandatory/result-basis.md#tactical-combats) in the 12 | Simultaneous | – | Baseline, `29c1aba` |
+| Fights watched again, 18:31 | – | – | [Tactical combats](../mandatory/result-basis.md#tactical-combats), 116 of `o-d4o0` | Simultaneous | – | Baseline, `4882443` |
 
 <!-- visual: legend -->
 
