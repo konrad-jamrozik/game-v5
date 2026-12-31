@@ -186,9 +186,9 @@ The game is balanced when every Balance target holds and the Game designer likes
 | 1. Weapons and Armor | [Items that cost more and are not rated higher](#items-that-cost-more-and-are-not-rated-higher) | None | A Player compares equipment by its Combat rating |
 | 2. Single Missions | [Combat rating, largest gap in points](#combat-rating-largest-gap-in-points) | At most 10 | A Player has to be able to read it, so it may be rough, but it must not mislead |
 | 2. Single Missions | [Odds of a Mission, largest gap in points](#odds-of-a-mission-largest-gap-in-points) | At most 5, [as they promise](../../design/mechanics/odds-of-a-mission.md#how-exact-the-odds-are) | They decide whether a team is sent |
-| 3. The first 100 Turns | [Panic after Turn 100](#panic-after-turn-100) | At most 20% | Later Turns bring more of it, so there has to be room left |
-| 3. The first 100 Turns | [Response Missions of level 3 that are Won](#response-missions-of-level-3-that-are-won) | At least half | They are the first that cost much Panic when nobody comes |
-| 3. The first 100 Turns | [Agents who wear Armor after Turn 100](#agents-who-wear-armor-after-turn-100) | At least half | There has to be money for more than Weapons |
+| 3. The first 150 Turns | [Panic after Turn 100](#panic-after-turn-100) | At most 20% | Later Turns bring more of it, so there has to be room left |
+| 3. The first 150 Turns | [Response Missions of level 3 that are Won](#response-missions-of-level-3-that-are-won) | At least half | They are the first that cost much Panic when nobody comes |
+| 3. The first 150 Turns | [Agents who wear Armor after Turn 100](#agents-who-wear-armor-after-turn-100) | At least half | There has to be money for more than Weapons |
 | 4. Whole Campaigns | [Campaigns won](#campaigns-won) | What the [Expectations](../../design/autopilot-ais/autopilot-ai-expectations.md#expectations) demand | The Basic Autopilot AI plays as a sound player would |
 | 4. Whole Campaigns | [Turn of the Victory](#turn-of-the-victory) | From 250 to 350 | Long enough to build an [Agency](../../design/mechanics/domain-model.md#agency-and-agents) up, and short enough to be played to its end |
 | 4. Whole Campaigns | [Victories with at most 70% of the Missions Won](#victories-with-at-most-70-of-the-missions-won) | What the [Expectations](../../design/autopilot-ais/autopilot-ai-expectations.md#expectations) demand | What the Limit cases allow has to happen in play too |
@@ -299,7 +299,7 @@ The Basic Autopilot AI plays 12 Campaigns, and every Mission in them is a Tactic
 
 | Question | Answer |
 | --- | --- |
-| What is played | 12 Campaigns, for 100 [Turns](../../design/foundation/engine-contract.md#player-actions-and-turns) each. This takes some minutes. |
+| What is played | 12 Campaigns, for 150 [Turns](../../design/foundation/engine-contract.md#player-actions-and-turns) each, because [another target](#response-missions-of-level-3-that-are-won) needs that many. This takes some minutes. |
 | Step of the loop | [6. Play Campaigns](#balance-pass-loop) |
 | [Campaign mode](result-basis.md#campaign-modes) | Autopilot run |
 | Autopilot AI | Basic. It sends a team once it has the [Promised odds](../../design/autopilot-ais/autopilot-ai-expectations.md#glossary). |
@@ -311,7 +311,7 @@ The Basic Autopilot AI plays 12 Campaigns, and every Mission in them is a Tactic
 
 ### Response Missions of level 3 that are Won
 
-The [operations](../../design/mechanics/factions.md#glossary) of the Factions have levels, and level 3 is the first that costs much Panic when nobody comes. This is the share of the [Response Mission sites](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of that level whose [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) is Won, in the first 100 Turns of 12 Campaigns with Tactical combats.
+The [operations](../../design/mechanics/factions.md#glossary) of the Factions have levels, and level 3 is the first that costs much Panic when nobody comes. This is the share of the [Response Mission sites](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of that level whose [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) is Won, in the first 150 Turns of 12 Campaigns with Tactical combats. The first of these Mission sites comes only at about Turn 50, so fewer Turns would leave little to judge by.
 
 | Question | Answer |
 | --- | --- |
@@ -322,7 +322,7 @@ The [operations](../../design/mechanics/factions.md#glossary) of the Factions ha
 | [Combat mode](result-basis.md#combat-modes) | [Tactical – Simultaneous](result-basis.md#tactical) |
 | Values | The game as it is, or the Variant that is tried |
 | How the number comes about | = [Response Mission sites](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of [Faction operation level](../../design/mechanics/factions.md#glossary) 3 whose Mission is Won ÷ all of them that are over, of all 12 Campaigns together |
-| What is not counted | A Mission site that is still open after Turn 100. One to which nobody went Expires, and counts as not Won. |
+| What is not counted | A Mission site that is still open after Turn 150. One to which nobody went Expires, and counts as not Won. |
 | How far chance may move it | [By the formula for a share](#how-many-runs--how-far-chance-moves-a-share) |
 | Played by | `npm run balance:targets -- --play 3` |
 
@@ -490,7 +490,7 @@ Of each Balance tier the two samples hold so much:
 | Before them: the Limit cases | 10 Campaigns for each share of the Missions Won from 60% to 90% | 40 Campaigns for each Limit case |
 | 1. Weapons and Armor | 1 Combat of each team | 4 Combats of each team |
 | 2. Single Missions | 100 Combats | 300 Combats |
-| 3. The first 100 Turns | 40 Campaigns with Modeled odds | 12 Campaigns with Tactical combats |
+| 3. The first 150 Turns | 40 Campaigns with Modeled odds | 12 Campaigns with Tactical combats |
 | 4. Whole Campaigns | 40 Campaigns with Modeled odds | 200 of the same kind |
 
 A small sample may mislead, because chance moves it far. So the second gate must drop only what is clearly worse, and it must use the same teams and the same seeds as for the game as it is, which takes out part of the chance. The gate is checked as well: now and then a Variant that it has dropped is measured in full anyway. Where one of these turns out to be good, the gate is too strict.

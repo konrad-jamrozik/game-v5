@@ -28,7 +28,7 @@ Then send the Game designer a Balancing request for the whole study: the baselin
 
 ## 2. How it fares now
 
-Play the baseline as an [Expectations run](../../../docs/specs/design/autopilot-ais/autopilot-ai-expectations.md#glossary) on each of two seeds, and 12 Campaigns with Tactical combats for their first 100 Turns: `npm run balance:targets -- --play 3,4 --seed one`, and then `--play 4 --seed two`. The command also lays the [Balance targets](../../../docs/specs/implementation/mandatory/balance-pass.md#balance-targets) of these tiers beside what came of it, i.e. what the Autopilot AI has to reach. Then answer, with ranges, the questions the study's question needs, e.g. for the general question:
+Play the baseline as an [Expectations run](../../../docs/specs/design/autopilot-ais/autopilot-ai-expectations.md#glossary) on each of two seeds, and 12 Campaigns with Tactical combats for their first 150 Turns: `npm run balance:targets -- --play 3,4 --seed one`, and then `--play 4 --seed two`. The command also lays the [Balance targets](../../../docs/specs/implementation/mandatory/balance-pass.md#balance-targets) of these tiers beside what came of it, i.e. what the Autopilot AI has to reach. Then answer, with ranges, the questions the study's question needs, e.g. for the general question:
 
 - Does any Campaign end in Victory?
 - If not, how many Turns until Defeat, and by which Ending reasons?

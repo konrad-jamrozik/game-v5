@@ -494,7 +494,7 @@ These changes are agreed:
 - **New Agents differ:** chance decides [what a new Agent is good at](../../design/mechanics/agents-spec.md#attributes-of-a-new-agent). Done on 2026-12-31.
 - **What work brings:** it counts from an average new Agent, and a better Agent adds less to it than before, as [Work contribution](../../design/mechanics/agents-spec.md#work-contribution) says. Done on 2026-12-31.
 - **The Basic Autopilot AI:** the agent repairs its three faults below, which are suggestion 6 of [the report](../../implementation/autopilot-studies/balance-pass-2026-12-29.md#suggested-changes).
-- **The Balance target for [Response Missions of level 3](../../implementation/mandatory/balance-pass.md#response-missions-of-level-3-that-are-won):** it counts the first 150 Turns in place of the first 100. The first of these Mission sites comes only at about Turn 50, so 100 Turns leave little to judge by.
+- **The Balance target for [Response Missions of level 3](../../implementation/mandatory/balance-pass.md#response-missions-of-level-3-that-are-won):** it counts the first 150 Turns in place of the first 100. Done on 2026-12-31.
 
 The other suggestions of the report wait. The new Balance report says again which of them are still worth it:
 
