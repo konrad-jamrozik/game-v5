@@ -614,9 +614,9 @@ What the time brought, and what should change next time:
 
 No Variant was tried, so all [suggested changes](#suggested-changes) wait for the next Balance pass. Nothing of this begins before the Game designer has answered, and each step waits for the one before it.
 
-1. **The Game designer chooses** which suggestions may be tried and gives the [Permission levels](../mandatory/balancing.md#glossary). Suggestions 1 to 5 need level 2 for the clock of the Factions, Recovery and research, and [Attribute points](../../design/mechanics/attributes.md#glossary), and suggestion 6 needs it for the Basic Autopilot AI.
+1. **The Game designer chooses** which suggestions may be tried and gives the [Permission levels](../mandatory/balancing.md#glossary). Suggestion 5 is dropped: on 2026-12-31 the Game designer said that a single Turn is on purpose. Suggestions 1 to 4 need level 2 for the clock of the Factions, Recovery and research, and [Attribute points](../../design/mechanics/attributes.md#glossary), and suggestion 6 needs it for the Basic Autopilot AI.
 2. **The agent would begin with the Basic Autopilot AI,** in a study of its own, because the values would otherwise be tuned to a Player who makes its mistakes. On 2026-12-28 the Game designer had wanted it to wait until the game is balanced, so this is for them to decide.
-3. **Suggestions 1 to 5 are tried each alone,** then the best ones together. They change no Tactical combat, so the Odds sample stays valid, and 200 Campaigns with Modeled odds take 1.5 minutes. At the end 12 Campaigns with Tactical combats check the result.
+3. **Suggestions 1 to 4 are tried each alone,** then the best ones together. They change no Tactical combat, so the Odds sample stays valid, and 200 Campaigns with Modeled odds take 1.5 minutes. At the end 12 Campaigns with Tactical combats check the result.
 4. **Suggestion 7** needs about 500 Tactical combats and no Campaign.
 5. **Suggestions 8 and 9 come last and together,** because each makes the Odds sample stale.
 

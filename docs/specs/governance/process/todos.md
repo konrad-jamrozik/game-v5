@@ -38,10 +38,10 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 | [Settle the open decisions from slimming the specifications](#settle-the-open-decisions-from-slimming-the-specifications) | Decides what still stands of the 14 decisions of a page, once an agent has checked them again | 2026-11-24 |
 | [Let a quick shooter pay a smaller Shot cost](#let-a-quick-shooter-pay-a-smaller-shot-cost) | Says which Attribute makes a shot cheaper, and which part of it | 2026-12-23 |
 | [Give the Tactical AI another design for real-time fights](#give-the-tactical-ai-another-design-for-real-time-fights) | Decides whether Turn-based stays and whether steps 1 and 2 begin | 2026-12-25 |
-| [Make large Tactical combats faster without a screen](#make-large-tactical-combats-faster-without-a-screen) | Says whether one large fight may be profiled | 2026-12-27 |
+| [Make large Tactical combats faster without a screen](#make-large-tactical-combats-faster-without-a-screen) | Answers question AD | 2026-12-27 |
 | [Tune the Turn-based Tactical combat](#tune-the-turn-based-tactical-combat) | Plays a Turn-based Tactical combat and says how it feels | 2026-12-23 |
 | [Specify the Balance report and open it on the Values screen](#specify-the-balance-report-and-open-it-on-the-values-screen) | Says whether the Balance Report specification is right | 2026-12-29 |
-| [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | Answers four questions, and then approves two Balancing requests | 2026-12-28 |
+| [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | Answers three questions, and then approves two Balancing requests | 2026-12-28 |
 | [Make the Combats of the game simpler than those of the simulators](#make-the-combats-of-the-game-simpler-than-those-of-the-simulators) | Looks at a Tactical combat at the size of the Reference window and names what is to go | 2026-12-29 |
 | [Let Agents grow apart from one another](#let-agents-grow-apart-from-one-another) | Says what an Agent is to get better at, and by what | 2026-12-27 |
 | [Add augmentations that raise Attributes](#add-augmentations-that-raise-attributes) | Says which augmentations there are and what they cost | 2026-12-30 |
@@ -279,7 +279,7 @@ It also recommends three new terms: Cover, Concealment, and Bound.
 
 Open questions for the Game designer:
 
-- Whether the first five renames and the three new terms are done, as one change. The page recommends it.
+- **AC:** whether the first five renames and the three new terms are done now, as one change. The page and the agent recommend yes. On 2026-12-31 the Game designer asked whether this comes before the next Balance pass. It need not, but it should come before the Tactical AI is worked on, whose code uses nearly all of these terms.
 - Whether Stance becomes Standing order. It is the largest rename, with about 36 mentions in the specifications and up to 40 files of the Implementation.
 - Whether Volley becomes Shot process, which is more accurate but sounds dry.
 - Whether Cautious step becomes Glide step. The thread recommends to keep Cautious step.
@@ -407,7 +407,7 @@ Finished when the Tactical AI passes its whole Test run in both Combat modes and
 - Added: 2026-12-27 20:25 PST
 - T3 thread: Combat V2 headless slowdown
 - T3 thread ID: `ed536eb0-aa6c-49bc-984e-9a0d8bd21f85`
-- Waits for: the Game designer, who says whether one large fight may be profiled
+- Waits for: the Game designer, who answers question AD
 
 Make a large Tactical combat that is fought to its end without a screen, as in an Autopilot run, take far less time. The page "Large fight speed estimate", <https://claude.ai/artifact/BkhvUcWomGGmtC5n8G8XmZ>, says where the time goes, lists 15 nested loops with their place in the code, estimates what each change saves, and says what is easy to get wrong. By its estimates, the large fight of the Tactical combat benchmark takes 17 s on one core today. All of it is worked out by math: nothing was measured for it and nothing is built.
 
@@ -421,7 +421,20 @@ What the page proposes, in this order:
 
 The Game designer decided on 2026-12-27 that the cores of the machine go to many Autopilot runs at once, one core for each, and that no single fight is split over several cores.
 
-Finished when the Game designer is content with how long the large fight takes without a screen, and the Tactical AI passes its Test run at least as well as before.
+What it would save in a Balance pass, by the fights that were kept on 2026-12-29. The Combatants of both sides are counted together:
+
+- **Campaigns:** hardly anything is known. Of the 262 Tactical combats of 12 Campaigns, 258 had at most 26 Combatants, and the estimates of the page hold only for larger ones. These 12 Campaigns take 6 minutes, and 200 Campaigns with Modeled odds, which fight nothing, take 1.5 minutes.
+- **The Odds sample:** much. It took 3 hours, and 88% of that went into fights of more than 26 Combatants. If they all became faster like the one large fight of the page, it would take about 2.4 hours with the shorter loops, 1.7 with the stored places too, and 1 with the brief look too.
+
+The shorter loops change no decision, so everything that was fought stays valid. The stored places and the brief look change what Combatants decide, so the Odds sample has to be fought anew after them.
+
+On 2026-12-31 the Game designer set the bar for the Tactical AI that comes out of this: it does at least as well as the present one in the Test run and in real time.
+
+Open question for the Game designer:
+
+- **AD:** whether the agent does the first three points after the values of the Campaign are settled, i.e. in step 4 of "Balance the Campaign with Tactical combat", and may profile one large and one small fight for it. The agent recommends yes. Before that it would save next to nothing.
+
+Finished when the Game designer is content with how long the large fight takes without a screen, and the Tactical AI does at least as well as before in its Test run and in real time.
 
 # Tune the Turn-based Tactical combat
 
@@ -468,28 +481,36 @@ Finished when the Game designer can open a report on the Values screen, save a V
 - Added: 2026-12-28 01:10 PST
 - T3 thread: Attribute scale redesign
 - T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
-- Waits for: the Game designer, who answers four questions, and then approves two Balancing requests
+- Waits for: the Game designer, who answers three questions, and then approves two Balancing requests
 
 Balance the whole Campaign, together with the Game designer, now that every Mission is a Tactical combat. The `balance-the-game` skill carries it out. It is a new [Balance pass](../../implementation/mandatory/balance-pass.md#balance-pass-loop), which begins with the Balance report of the first one, in [Balance Pass Audit Log, 2026-12-29](../../implementation/autopilot-studies/balance-pass-2026-12-29.md). The first one only measured, and on 2026-12-30 the Game designer gave it up. Its Balance report says how far the game is from each Balance target and why, and which changes the agent suggests.
 
 The Game designer wants to help with the balance, so do not start it alone. On 2026-12-29 they liked the report but did not want its suggestions applied before "Specify the Balance report and open it on the Values screen" is done. On 2026-12-31 they thought of beginning now, and asked what has to be settled first.
 
-Four questions have to be answered before it begins. The suggestions are those of [the report](../../implementation/autopilot-studies/balance-pass-2026-12-29.md#suggested-changes):
+Three questions have to be answered before the next Balance pass begins. The suggestions are those of [the report](../../implementation/autopilot-studies/balance-pass-2026-12-29.md#suggested-changes):
 
-- **AA, the order:** whether it begins without the rest of "Specify the Balance report and open it on the Values screen". The agent recommends yes. Nothing in this work needs the report on that screen, and the Game designer reviews Balance Report by the next real report.
-- **A, the Basic Autopilot AI first:** whether its three faults of suggestion 6 are repaired before any value is tried. On 2026-12-28 the Game designer wanted this to wait. The agent recommends yes, because six Balance targets are measured by how it plays.
-- **AB, one Turn for a Response Mission site:** whether it is on purpose that those of operation levels 1 to 4 last a single Turn, so that suggestion 5 is left out. The agent recommends yes. By the estimates of the report, suggestion 5 brings the least of the first five, and the Basic Autopilot AI would first have to learn to call Agents back for such a Mission site. So this has to be known before it is repaired.
-- **D, the Balance targets:** whether the one for [Response Missions of level 3](../../implementation/mandatory/balance-pass.md#response-missions-of-level-3-that-are-won) counts until Turn 150 in place of Turn 100, while all others stay. The agent recommends yes, because with slower Factions the first of these Mission sites comes at about Turn 68. It takes a small change of the code, and the command allows no other Balance target once a Balance pass has begun.
+- **AA, the Values screen:** may the next Balance pass begin before Balance reports open on the Values screen? On 2026-12-29 the Game designer wanted that screen first, which is the task "Specify the Balance report and open it on the Values screen". The agent recommends yes, because trying out the suggestions does not need that screen.
+- **A, the Basic Autopilot AI first:** does the agent repair the three faults of suggestion 6 before any value is tried? On 2026-12-28 the Game designer wanted this to wait. The agent recommends yes, because six Balance targets are measured by how it plays.
+- **D, the Balance target for [Response Missions of level 3](../../implementation/mandatory/balance-pass.md#response-missions-of-level-3-that-are-won):** does it count the first 150 Turns in place of the first 100? Today the first of these Mission sites comes at about Turn 50. With the slower Factions of suggestion 1 it would come at about Turn 68, so only about 30 Turns would be left to judge by. The agent recommends yes. Nothing in the game changes with it, but it has to be settled before the next Balance pass begins, because its command allows no other Balance target afterwards.
 
-Then it goes on in this order:
+Suggestion 5 is dropped: on 2026-12-31 the Game designer said that the single Turn of the Response Mission sites of operation levels 1 to 4 is on purpose.
 
-1. The agent repairs the Basic Autopilot AI by the `improve-autopilot-ai` skill, with a Balancing request of its own.
-2. The next Balance pass begins with another Balancing request. The game is measured again, and suggestions 1 to 4 are tried, each alone and then together.
-3. The agent brings a new Balance report. This goes round until the Game designer accepts a Variant, which then goes into the game through the `apply` skill.
+What the Basic Autopilot AI does wrong, and what the agent would change. Each change is tried alone, and kept only when it helps by more than chance:
+
+- **It hardly ever buys Armor.** Whenever more than 20% of the Agents are on Recovery, it buys the Health recovery Upgrade for 1,000 money before it even considers Armor, and it saves for that Upgrade without buying anything else. In 10 of the 12 Campaigns with Tactical combats it had bought no Armor by Turn 100. It would weigh both by what they bring for their money, and saving for an Upgrade would no longer hold back Armor for those who go on Missions.
+- **It leaves money idle.** It never goes below 2 Turns of the whole upkeep, i.e. 1,040 money at Turn 100, even while the income covers the upkeep. It would keep what a drop of the income could cost. That is less than today at first, and more once a Faction can act at operation level 5: then everybody is called back from Contracting for up to 3 Turns, which cost up to 750 money each.
+- **It goes bankrupt,** in 25 of 200 Campaigns. In 7 of them it had called everybody back for a Mission site of operation level 5, for which the higher reserve above is meant. In the other 18 it had free places on Contracting to the end. It works out the size of the Strike team from all Agents, also from those on Recovery, so after a heavy loss it keeps fit Agents back from Contracting, and it never dismisses anybody. It would count only Agents who can work, send some of the Strike team to Contracting before the money runs out, and dismiss the weakest only if that is not enough.
+
+Then the work goes on in this order:
+
+1. The military terms, if the Game designer wants them now, as "Bring the combat terms closer to military usage" says. They change no fight and no value, so they may also go beside the next steps, but they come before any work on the Tactical AI.
+2. The agent repairs the Basic Autopilot AI by the `improve-autopilot-ai` skill, with a Balancing request of its own.
+3. The next Balance pass begins with another Balancing request. The game is measured again, and suggestions 1 to 4 are tried, each alone and then together. A new Balance report follows, and this goes round until the Game designer accepts a Variant, which then goes into the game through the `apply` skill.
+4. Whatever changes how fights go comes together: the faster Tactical AI of "Make large Tactical combats faster without a screen", and suggestions 7 to 9. Then the Odds model and the Modeled aftermath learn anew once, and not after each of them.
 
 The other questions of the page "First balance report", <https://claude.ai/artifact/WrPDtj61i5b9fA7nPqyPkr>, can wait:
 
-- **B, the Combat rating by the numbers of the fights,** and **C, the laser rifle and the shots at nobody:** they change how fights go or what foretells them, so they come after the values of the Campaign.
+- **B, the Combat rating by the numbers of the fights,** and **C, the laser rifle and the shots at nobody:** they change how fights go or what foretells them, so they belong to step 4.
 - **E, a Balance category of its own** for the values that belong to none, e.g. what an Upgrade does: suggestions 1 to 4 change none of these. The agent recommends it for later.
 - **F, the planted mistake:** it comes after the next Balance pass.
 

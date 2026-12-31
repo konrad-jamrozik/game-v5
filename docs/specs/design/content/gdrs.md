@@ -73,6 +73,8 @@ The three Factions share every MissionSiteArchetype, and each supplies only its 
 
 Each MissionSiteArchetype has a [Combat map](../mechanics/tactical-combat.md#combat-map) of its own, made by hand, which shows what a Mission there is about, e.g. a fenced outpost. The Enemies are inside that place, and hardly ever at the rim of the ground. How many Enemies there are sets the size of the Combat map, and that size sets the [Team limit](../mechanics/missions.md#glossary).
 
+A [Response Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of [operation levels](../mechanics/factions.md#glossary) 1 to 4 waits for a single [Turn](../foundation/engine-contract.md#player-actions-and-turns) on purpose, so only [Agents](../mechanics/domain-model.md#combatants) who are ready in that Turn can go there.
+
 Only a Terminate Lead makes a Faction Eliminated: no `on_win` of a MissionSiteArchetype holds an `eliminate_faction` [Effect](../foundation/effect-lists.md#glossary).
 
 One ScheduledMissionSite opens every Campaign with a Foil recruitment push of Red Dawn, so that the Player meets a [Response Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) early and on a known [Turn](../foundation/engine-contract.md#player-actions-and-turns), before Red Dawn's first [Faction operation occurrence](../mechanics/domain-model.md#factions) can come.
