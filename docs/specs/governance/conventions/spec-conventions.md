@@ -77,7 +77,7 @@ Every registered specification declares exactly one of these Families in metadat
 
 The Builds on column states which Families a Family builds on. A specification depends only on specifications of its own Family, of the Families its Family builds on, and of the Families those build on in turn; every specification also follows Specification Conventions, as its Conventions metadata row shows. Foundation and Mechanics together form the game engine, which Content, UI, and Autopilot AIs build on; every Implementation Family builds on all the Design Families, and Recipes and Autopilot Studies also build on Mandatory. The Conventions specifications rely on no Design or Implementation specification, because they govern them: they state their rules without the terms those specifications own and do not link them, and a writing rule about one such term belongs to the specification that owns it. [Family architecture](../../README.md#family-architecture) in the specification index shows a diagram generated from the links between the specifications, so it can be compared with this table.
 
-The Game Specification Index has Family Conventions and remains at `docs/specs/README.md` as the navigation entry point. Family describes ownership; the Builds on column limits which Families a specification may depend on. Moving a specification between Families changes its declared ownership category and requires updating its metadata, path, and links together.
+The Game Specification Index has Family Conventions and remains at [`docs/specs/README.md`](../../README.md) as the navigation entry point. Family describes ownership; the Builds on column limits which Families a specification may depend on. Moving a specification between Families changes its declared ownership category and requires updating its metadata, path, and links together.
 
 ## What belongs in a specification
 
@@ -138,6 +138,8 @@ A reader who is told that something was worked out, counted, or decided wants to
 | Something was estimated, assumed, or adjusted by hand | To the list that holds the value, who assumed it, and why |
 | A rule, a method, or an order of steps decides something | To the section that states it |
 | Only the code holds how something is decided | To the file of the code |
+| A kind of document is described of which some exist, e.g. a log or a report | To the list of all that exist, already in the Overview and in the Glossary. A list that would grow out of date is generated. |
+| A document serves as an example, e.g. the log of one day | To that very document, and never only the name of its file |
 
 Where no place shows it yet, that place is written first. A sentence that only says that there is a formula tells nothing, even when it is true.
 
@@ -237,6 +239,7 @@ Run `npm run lint:specs` to validate the complete registered specification corpu
 - [Word budgets](#word-budgets).
 - A formula or an operation of the engine API in a Design specification, which [belong in the code](design-spec-conventions.md#what-belongs-in-a-design-specification). The word budgets file lists the documents exempt from this check, e.g. one for which the Game designer asked that a formula be specified.
 - A paragraph or a table cell that names a formula and [leads to none](#leading-to-the-source), outside the Governance specifications and the reports of what was measured on one day.
+- A file name in code formatting that [names a document](#leading-to-the-source) and does not lead to it.
 - Repetition: the removed closing section for boundary cases, a phrase that claims a list is whole or that nothing happens, a clause that only names a section, and a sentence of twelve words or more that another place already holds.
 
 It performs no network access and offers no automatic fixes.

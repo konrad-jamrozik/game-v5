@@ -100,7 +100,7 @@ A Tactical combat slows down in bursts, e.g. a Tick in which many Combatants dec
 
 # Recording a Performance change
 
-The Performance Log keeps every Performance change considered, also those never applied, so that a later investigation does not repeat a rejected idea without its reasons. Each Performance investigation records its date in Pacific time, the T3 thread's name and ID, its Artifacts, the benchmark it used, and one row for each Performance change with:
+The [Performance Log](performance-log.md) keeps every Performance change considered, also those never applied, so that a later investigation does not repeat a rejected idea without its reasons. Each Performance investigation records its date in Pacific time, the T3 thread's name and ID, its Artifacts, the benchmark it used, and one row for each Performance change with:
 
 - **Subsystem:** Engine commit, Engine actions, Advance turn, Engine views, Campaign saves, Autopilot AI, Tactical combat, Tactical AI, GUI, or Tools.
 - **Performance change status**, and for every status other than Proposed, the reason and the date of the decision.

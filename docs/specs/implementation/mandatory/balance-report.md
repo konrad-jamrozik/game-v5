@@ -14,6 +14,8 @@ In a Balance pass the agent plays for hours, and the Game designer has a few min
 
 Every report has the same parts in the same order. So the Game designer finds everything again where it was the last time, and can lay two reports beside each other to see what a change has done.
 
+> **The Balance reports so far:** [all of them, the newest first](balance-pass.md#every-balance-pass-and-balance-report-so-far)
+
 [Balance Pass](balance-pass.md) says how the results come about, and [Result Basis](result-basis.md) how each of them says what it rests on.
 
 # Parts
@@ -48,7 +50,7 @@ Each chart must have the same frame, so that a reader has to learn it only once.
 4. Its [Result basis](result-basis.md#what-every-result-says), always in sight.
 5. Its [Detailed legend](../../governance/conventions/visual-conventions.md#detailed-legend) and its numbers, both closed at first.
 
-The first five charts and the last one belong to every Balance report. The other two depend on what the [Balance pass](balance-pass.md#glossary) was asked and on what it found. Each must look like its example, which is the real chart of the first Balance report and leads to it in full size, with its [Result basis](result-basis.md#glossary), its Detailed legend, and its numbers.
+The first five charts and the last one belong to every Balance report. The other two depend on what the [Balance pass](balance-pass.md#glossary) was asked and on what it found. Each must look like its example, which is the real chart of the [first Balance report](../autopilot-studies/balance-pass-2026-12-29.md#the-balance-report-of-2026-12-29) and leads to it in full size, with its [Result basis](result-basis.md#glossary), its Detailed legend, and its numbers.
 
 <!-- visual: gallery -->
 
@@ -133,7 +135,7 @@ The results are data, and the page is built from them. Otherwise each page would
 
 - **The data** is kept under the name of its Balance pass, beside [whatever else was played](../../design/ui/tactical-recordings.md#folder). It holds every number, chart, and suggestion, and the texts that the agent wrote.
 - **The page** is an Artifact that a command builds from the data, and it is what the Game designer reads. While the Balance pass goes on, the agent must keep it up to date as far as the results are known, so that the Game designer can see how far it is and stop it early.
-- **The [audit log](balance-pass.md#balance-pass-audit-log)** of the Balance pass holds the same with the same charts, as a section of its own, and the next lap must begin by reading it. The [report of 2026-12-29](../autopilot-studies/balance-pass-2026-12-29.md) is the example for all later ones.
+- **The [audit log](balance-pass.md#balance-pass-audit-log)** of the Balance pass holds the same with the same charts, as a section of its own, and the next lap must begin by reading it. The [report of 2026-12-29](../autopilot-studies/balance-pass-2026-12-29.md#the-balance-report-of-2026-12-29) is the example for all later ones.
 - **On the [Values screen](../../design/ui/screens/values-screen.md#glossary)** the Game designer opens the same data. Each chart says there whether it was measured or is estimated for the values on the screen, and since when the game has changed.
 
 # TODOs

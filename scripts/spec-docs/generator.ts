@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm'
 
 import { isLink, visit } from '../spec-linter/markdown.ts'
 import { formatMarkdown, type FormatterConfig } from './format-markdown.ts'
+import { spliceGeneratedPart } from './generated-part.ts'
 import {
   FAMILY_DIAGRAM_END,
   FAMILY_DIAGRAM_START,
@@ -666,24 +667,6 @@ function familyOverviewOutputPath(corpus: SpecificationCorpus, family: Specifica
   return member ? `${directoryOf(member.path)}/${familyOverviewFileName(family)}` : undefined
 }
 
-function spliceFamilyDiagram(content: string, path: string, diagram: string): string {
-  const normalized = content.replace(/\r\n?/g, '\n')
-  const start = normalized.indexOf(FAMILY_DIAGRAM_START)
-  const end = normalized.indexOf(FAMILY_DIAGRAM_END)
-  if (start === -1 || end === -1 || end < start) {
-    throw new Error(`Family overview ${path} is missing its generated diagram markers.`)
-  }
-  return [
-    normalized.slice(0, start + FAMILY_DIAGRAM_START.length),
-    '',
-    FAMILY_DIAGRAM_NOTICE,
-    '',
-    diagram,
-    '',
-    normalized.slice(end),
-  ].join('\n')
-}
-
 /**
  * Returns each existing family overview with its generated diagram block refreshed. Overviews that are absent from
  * `sources` are skipped; the specification linter reports them.
@@ -698,7 +681,8 @@ export async function renderFamilyOverviews(
     const path = familyOverviewOutputPath(corpus, family)
     const source = path === undefined ? undefined : sources.get(path)
     if (path === undefined || source === undefined) continue
-    const spliced = spliceFamilyDiagram(source, path, renderFamilyDiagram(corpus, family))
+    const lines = [FAMILY_DIAGRAM_NOTICE, '', renderFamilyDiagram(corpus, family)]
+    const spliced = spliceGeneratedPart(source, path, [FAMILY_DIAGRAM_START, FAMILY_DIAGRAM_END], lines)
     outputs.set(path, normalizeOutput(await formatMarkdown(path, spliced, formatterConfig)))
   }
   return outputs

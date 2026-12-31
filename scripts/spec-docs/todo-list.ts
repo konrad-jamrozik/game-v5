@@ -15,6 +15,7 @@ import { directoryOf } from '../spec-linter/paths.ts'
 import { TASK_LIST_PATH, taskHeadings, TODO_LIST_END, TODO_LIST_START, TODO_PREFIX } from '../spec-linter/task-list.ts'
 import type { SpecificationCorpus } from '../spec-linter/types.ts'
 import { formatMarkdown, type FormatterConfig } from './format-markdown.ts'
+import { spliceGeneratedPart } from './generated-part.ts'
 import { rewriteInlineLinks } from './generator.ts'
 
 const NOTICE =
@@ -172,22 +173,14 @@ export async function renderTodoList(
 ): Promise<ReadonlyMap<string, string>> {
   const content = sources.get(TASK_LIST_PATH)?.replace(/\r\n?/g, '\n')
   if (content === undefined) return new Map()
-  const start = content.indexOf(TODO_LIST_START)
-  const end = content.indexOf(TODO_LIST_END)
-  if (start === -1 || end < start) throw new Error(`${TASK_LIST_PATH} is missing the markers of its generated part.`)
   const tasks = tasksOf(parseDocument({ path: TASK_LIST_PATH, content }))
   const documents = todosByDocument(corpus, sources)
-  const spliced = [
-    content.slice(0, start + TODO_LIST_START.length),
-    '',
-    NOTICE,
-    '',
-    ...waitingLines(tasks, documents),
-    '',
-    ...laterLines(documents),
-    '',
-    content.slice(end),
-  ].join('\n')
+  const spliced = spliceGeneratedPart(
+    content,
+    TASK_LIST_PATH,
+    [TODO_LIST_START, TODO_LIST_END],
+    [NOTICE, '', ...waitingLines(tasks, documents), '', ...laterLines(documents)],
+  )
   const formatted = await formatMarkdown(TASK_LIST_PATH, spliced, formatterConfig)
   return new Map([[TASK_LIST_PATH, `${formatted.replace(/\r\n?/g, '\n').trimEnd()}\n`]])
 }

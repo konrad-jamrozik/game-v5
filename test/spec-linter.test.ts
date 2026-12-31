@@ -1072,6 +1072,18 @@ describe('specification linter', () => {
     })
   })
 
+  test('rejects the file name of a document that leads nowhere', () => {
+    const alpha = 'docs/specs/design/foundation/alpha.md'
+    const conventions = 'docs/specs/governance/conventions/spec-conventions.md'
+    const codes = (text: string): readonly string[] =>
+      diagnosticCodes(mutate(validCorpus(), conventions, 'The implicit inventory.', text))
+    expect(codes('One of them is `alpha.md`.')).toEqual(['SPEC617'])
+    expect(codes(`One of them is \`${alpha}\`.`)).toEqual(['SPEC617'])
+    expect(codes('See `README.md`, `beta.md`, and `spec-conventions.md`.')).toEqual([])
+    const linked = 'See [`spec-conventions.md`](../../governance/conventions/spec-conventions.md).'
+    expect(diagnosticCodes(mutate(validCorpus(), alpha, 'Contract.', linked))).toEqual([])
+  })
+
   describe('word budgets', () => {
     const alpha = 'docs/specs/design/foundation/alpha.md'
 

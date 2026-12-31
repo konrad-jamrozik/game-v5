@@ -13,6 +13,7 @@ import {
   type GameData,
 } from './compendium/compendium.ts'
 import { collectDocumentationFiles, readWordBudgets } from './lint-specs.ts'
+import { renderBalancePasses } from './spec-docs/balance-passes.ts'
 import {
   IMAGES_DIRECTORY,
   renderDerivedDiagramFiles,
@@ -177,6 +178,7 @@ export async function renderDerivedOutputs(
   const overviews = new Map([
     ...(await renderFamilyOverviews(analysis.corpus, sources, formatterConfig)),
     ...(await renderTodoList(analysis.corpus, sources, formatterConfig)),
+    ...(await renderBalancePasses(sources, formatterConfig)),
   ])
   const checklist = await renderReviewChecklist(analysis.corpus, sources, formatterConfig)
   const expectedMarkdown = new Map([

@@ -958,6 +958,36 @@ function validateFormulaLinks(parsed: ParsedInput, diagnostics: Diagnostic[]): v
   }
 }
 
+/**
+ * Rejects a code span that names a document under `docs`, e.g. "`alpha.md`", where nothing leads to that document. A
+ * reader who is told its name has to search for it. Every `README.md` is exempt, since its name alone names no document.
+ */
+function validateNamedDocuments(parsed: ParsedInput, diagnostics: Diagnostic[]): void {
+  const named = new Map<string, string>()
+  for (const path of parsed.allDocuments.keys()) {
+    named.set(path.split('/').at(-1) ?? path, path)
+    named.set(path, path)
+    named.set(path.replace(`${parsed.specificationRoot}/`, ''), path)
+  }
+  named.delete('README.md')
+  for (const { path, document } of [...parsed.specifications, ...parsed.overviews]) {
+    const walk = (node: Node): void => {
+      if (isLink(node)) return
+      if (isParent(node)) for (const child of node.children) walk(child)
+      const target = node.type === 'inlineCode' ? named.get(textOf(node).trim()) : undefined
+      if (target === undefined || target === path) return
+      addDiagnostic(
+        diagnostics,
+        path,
+        node,
+        'SPEC617',
+        `"${textOf(node)}" names a document and does not lead to it; link ${target}.`,
+      )
+    }
+    walk(document.tree)
+  }
+}
+
 function validateOverviewLength(specification: Specification, overview: Heading, diagnostics: Diagnostic[]): void {
   const words = wordCount(sectionNodes(specification.document, overview).map(renderedText).join(' '))
   if (words > OVERVIEW_WORD_LIMIT) {
@@ -1706,6 +1736,7 @@ export function analyzeSpecifications(input: LintInput): SpecificationAnalysis {
   validateRepetition(parsed, diagnostics)
   validateLeftToTheCode(parsed, diagnostics)
   validateFormulaLinks(parsed, diagnostics)
+  validateNamedDocuments(parsed, diagnostics)
   validateLinks(parsed, diagnostics)
   validateFamilyOverviews(parsed, diagnostics)
   validateNoRelationshipsSection(parsed.specifications, diagnostics)

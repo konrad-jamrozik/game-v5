@@ -79,6 +79,8 @@ What the Game designer has seen as a picture stays a picture. Whenever something
 
 Never keep the Game designer guessing where something comes from. Whenever a specification, an Artifact, a report of the game, or a reply in chat says that something was worked out, counted, measured, assumed, or adjusted, the same sentence links the exact place that shows how, as [Leading to the source](docs/specs/governance/conventions/spec-conventions.md#leading-to-the-source) says. E.g., never write "worked out by a formula", but link the formula itself: every formula of the game has a row with an address of its own in [Formulas of the Game](docs/derived/formulas.md), and the page of it is <https://konrad-jamrozik.github.io/game-v5/derived/formulas.html>.
 
+The same holds for documents. Whatever describes a kind of document, e.g. the audit log of a Balance pass, leads to those that exist, and never names one only by its file name. The [list of every Balance pass and Balance report so far](docs/specs/implementation/mandatory/balance-pass.md#every-balance-pass-and-balance-report-so-far) is generated.
+
 ## Implementing the game
 
 When changing the Implementation, follow every specification in `docs/specs/implementation/mandatory/`, e.g. [Implementation Placement](docs/specs/implementation/mandatory/implementation-placement.md) and [Campaign Tests](docs/specs/implementation/mandatory/campaign-tests.md). No other instruction waives them.

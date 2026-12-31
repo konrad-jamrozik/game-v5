@@ -36,7 +36,7 @@ It is the only [Balance report](../mandatory/balance-pass.md#glossary) of this B
 
 ## Method
 
-Everything was measured with the values of the day and kept, so each number below can be read again by the name of its run. The Game designer read the same results first on the page "First balance report", <https://claude.ai/artifact/WrPDtj61i5b9fA7nPqyPkr>.
+Everything was measured with the values of the day and kept, so each number below can be read again by the name of its run. The Game designer read the same results first on the page [First balance report](https://claude.ai/artifact/WrPDtj61i5b9fA7nPqyPkr).
 
 ### What was approved
 

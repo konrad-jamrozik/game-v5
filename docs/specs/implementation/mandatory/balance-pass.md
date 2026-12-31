@@ -14,7 +14,9 @@ Balancing goes from cheap to expensive. Changing a value takes a second, and wor
 
 The Game designer says when the game is balanced: they set a Balance target for each thing that counts, from the price of a single Weapon up to how many Campaigns are won. In a Balance pass the Game designer proposes, an agent tries it out alone and brings a Balance report, and the Game designer decides. This goes round until a Variant convinces them. The Balance pass is done only when that Variant is in the game, and its audit log keeps everything that was tried.
 
-[Balancing](balancing.md) says what an agent may do to the balance of the game at all, and Balance Pass says how it goes about it together with the Game designer.
+> **The Balance reports so far:** [every Balance pass and its audit log](#every-balance-pass-and-balance-report-so-far)
+
+[Balancing](balancing.md) says what an agent may do to the balance of the game at all.
 
 # Glossary
 
@@ -22,10 +24,10 @@ The Game designer says when the game is balanced: they set a Balance target for 
 | --- | --- |
 | Balance target | What the game has to reach in one [measure of how it plays](#balance-targets), as the Game designer has set it, e.g. how many Campaigns are won. |
 | Balance tier | One of the four groups into which the Balance targets are sorted. Each builds on those before it, from a single Weapon up to a whole [Campaign](../../design/foundation/core-concepts.md#campaign-and-session). |
-| Balance pass | The work on the balance of the game from the first proposal of the Game designer until a [Variant](../../design/foundation/variants.md#glossary) goes into the game. It may take several Balance reports. |
+| Balance pass | The work on the balance of the game from the first proposal of the Game designer until a [Variant](../../design/foundation/variants.md#glossary) goes into the game. It may take several Balance reports. There is a [list of every Balance pass so far](#every-balance-pass-and-balance-report-so-far). |
 | Balance pass loop | The [eight steps](#balance-pass-loop) of a Balance pass, with the five loops that lead back from a later step to an earlier one. One way through them that ends in a loop is a lap of that loop, e.g. a loop 4 lap. |
-| Balance report | What the agent brings the Game designer when it is done with the approved Variants: the results, their causes, and its suggestions, in the [same parts](balance-report.md#parts) every time. It ends the part of the agent, and not the Balance pass. |
-| Balance pass audit log | The specification that keeps everything of one Balance pass, also [what was rejected and why](#balance-pass-audit-log). |
+| Balance report | What the agent brings the Game designer when it is done with the approved Variants: the results, their causes, and its suggestions, in the [same parts](balance-report.md#parts) every time. It ends the part of the agent, and not the Balance pass. There is a [list of every Balance report so far](#every-balance-pass-and-balance-report-so-far). |
+| Balance pass audit log | The specification that keeps everything of one Balance pass, also [what was rejected and why](#balance-pass-audit-log). There is a [list of every audit log so far](#every-balance-pass-and-balance-report-so-far). |
 | Limit case | The game played as far as it can go in one direction, so that it shows [what is possible at all](#limit-cases), e.g. a Campaign in which every Mission is Won. |
 
 # Balance pass loop
@@ -40,7 +42,7 @@ This table says what is done in each step. What is simulated in it is shown in [
 
 | Step | Who | What they do | It goes on when |
 | --- | --- | --- | --- |
-| 1. Propose | The Game designer | Look at the last Balance report, try values on the [Values screen](../../design/ui/screens/values-screen.md#glossary), and keep what is worth trying as Variants. Say how the game should grow, e.g. which level an average Agent has by Turn 50. Answer the [Balancing request](balancing.md#balancing-request) in which the agent sums all of this up. | The Balancing request is approved |
+| 1. Propose | The Game designer | Look at the [newest Balance report](#every-balance-pass-and-balance-report-so-far), try values on the [Values screen](../../design/ui/screens/values-screen.md#glossary), and keep what is worth trying as Variants. Say how the game should grow, e.g. which level an average Agent has by Turn 50. Answer the [Balancing request](balancing.md#balancing-request) in which the agent sums all of this up. | The Balancing request is approved |
 | 2. Set the values | The agent | Takes the next Variant, one change at a time. It is one of the Game designer or, where the approval allows it, one of the agent. Before the first one, the game is measured as it is, as far as that is not known yet. | The command of a Balance pass finds nothing in the Variant that was not approved |
 | 3. Estimate | The agent | Works out with the [Campaign estimator](../../design/ui/campaign-estimator.md) what a Player has by each [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns), and lays the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) of such a team beside that of the [Enemies](../../design/mechanics/domain-model.md#combatants). This takes seconds and plays nothing. | The growth has the shape that the Game designer wants |
 | 4. Check the limits | The agent | Has the Basic Autopilot AI play the [Limit cases](#limit-cases) with [Assumed odds](../../design/foundation/variants.md#glossary), once with [No aftermath and once with a Modeled aftermath](result-basis.md#what-becomes-of-the-agents). Draws the [Combat setups](#combat-setups) anew where a Player would now have other teams. | The Limit cases allow what the Balance targets ask for |
@@ -276,7 +278,7 @@ In steps 2 to 6 of the [Balance pass loop](#balance-pass-loop) the agent works a
 
 Five rules keep the results worth something:
 
-- **Nothing is tried twice:** before the agent suggests a Variant, it must look through every [audit log](#balance-pass-audit-log) for one like it. One that was rejected may be tried again only where something on which its rejection rested has changed since, and the agent says what.
+- **Nothing is tried twice:** before the agent suggests a Variant, it must look through [every audit log so far](#every-balance-pass-and-balance-report-so-far) for one like it. One that was rejected may be tried again only where something on which its rejection rested has changed since, and the agent says what.
 - **No value without Tactical combats:** Campaigns with [Modeled odds](result-basis.md#modeled-odds) are fast enough to search with, but they only estimate how a Tactical combat ends. So nothing may go into the game that only these have judged.
 - **No Quick combats:** a Balance pass uses no [Quick combat](result-basis.md#quick-combats) for anything, also not to search.
 - **What changes a fight is fought:** the Odds of a Mission know nothing of a [Variant](../../design/foundation/variants.md#glossary) that changes what happens in a fight, e.g. the damage of a Weapon. With [Modeled odds](../../design/mechanics/odds-of-a-mission.md#glossary), whole Campaigns would tell that it changes nothing. So they must be played with Tactical combats, unless the Odds model has learned with that Variant first.
@@ -391,16 +393,32 @@ The command changes nothing in the game. What is decided at the end goes into it
 
 # Balance pass audit log
 
-A Variant that was rejected is worth as much as one that was accepted, but only when somebody finds it again. So each Balance pass must have an audit log: a specification of the [Autopilot Studies family](../autopilot-studies/about-autopilot-studies.md), named by the day of its first Balance report, e.g. `balance-pass-2026-12-29.md`. The agent begins it with that Balance report and adds each further one as soon as it is there. So nothing is lost when a Balance pass takes weeks.
+A Variant that was rejected is worth as much as one that was accepted, but only when somebody finds it again. So each Balance pass must have an audit log: a specification of the [Autopilot Studies family](../autopilot-studies/about-autopilot-studies.md), named by the day of its first Balance report, e.g. the [audit log of 2026-12-29](../autopilot-studies/balance-pass-2026-12-29.md). The agent begins it with that Balance report and adds each further one as soon as it is there. So nothing is lost when a Balance pass takes weeks.
 
-It must have these parts in this order. A part of which there is nothing to say stays, and says so.
+## Every Balance pass and Balance report so far
+
+The newest one stands first. A Balance report is a section of the audit log, and the Game designer reads it first [on a page of its own](balance-report.md#forms-of-the-report).
+
+<!-- generated:balance-passes:start -->
+
+<!-- Generated from the audit logs by `npm run docs:generate`; do not edit between the markers. -->
+
+| Audit log | How it stands | Its Balance reports |
+| --- | --- | --- |
+| [Balance Pass Audit Log, 2026-12-29](../autopilot-studies/balance-pass-2026-12-29.md) | Given up | [2026-12-29](../autopilot-studies/balance-pass-2026-12-29.md#the-balance-report-of-2026-12-29), also as [its page](https://claude.ai/artifact/WrPDtj61i5b9fA7nPqyPkr) |
+
+<!-- generated:balance-passes:end -->
+
+## Parts of an audit log
+
+An audit log must have these parts in this order. A part of which there is nothing to say stays, and says so.
 
 | Part | What stands there | What it is good for |
 | --- | --- | --- |
-| What came of it | [How the Balance pass ended](#how-a-balance-pass-ends). When it is done: which Variant went into the game, on which day, and with which commit. When it is given up: on which day, and why. Until then: "still open" | To see at a glance why the game has the values that it has |
+| What came of it | [How the Balance pass ended](#how-a-balance-pass-ends), beginning with its state in bold, e.g. "**Given up.**". When it is done: which Variant went into the game, on which day, and with which commit. When it is given up: on which day, and why. Until then: "**Still open.**" | To see at a glance why the game has the values that it has |
 | Every Variant that was tried | One table over all Balance reports: its name, what it changed, how many laps it took, how far it came, what came out, and whether it was approved or rejected | To try nothing twice |
 | Why each one was rejected | The step at which it failed, the number that decided, and the words of the Game designer where they decided | To know when it is worth trying again, e.g. after another value has changed |
-| Each Balance report | A section for each, named by its day: what was approved for it, the [report with its charts](balance-report.md#parts), the names of everything that was played, and what the Game designer decided, also about [Combat setups](../../design/mechanics/tactical-combat.md#play) and AIs | To look up any result again |
+| Each Balance report | A section for each, named by its day, e.g. [The Balance report of 2026-12-29](../autopilot-studies/balance-pass-2026-12-29.md#the-balance-report-of-2026-12-29): a link to the page on which the Game designer read it, what was approved for it, the [report with its charts](balance-report.md#parts), the names of everything that was played, and what the Game designer decided, also about [Combat setups](../../design/mechanics/tactical-combat.md#play) and AIs | To look up any result again |
 | What is still open | Suggestions that nobody has tried, and questions that the Game designer has not answered. [TODOs](../../governance/process/todos.md) leads to them. | To begin the next Balance pass |
 
 What a Balance report said stays as it was, because it is the record of its day. Only the other parts change with what is decided later.

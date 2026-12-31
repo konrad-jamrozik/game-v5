@@ -20,6 +20,7 @@ import {
   kindDirectoryName,
 } from '../spec-linter/overviews.ts'
 import type { SourceFile, SpecificationCorpus, SpecificationKind } from '../spec-linter/types.ts'
+import { auditLogs } from '../spec-docs/balance-passes.ts'
 import { renderDocument, SOURCE_URL, type PageContext, type RenderedDocument } from './document.ts'
 import { formulasOfTerms, PageTerms } from './page-terms.ts'
 
@@ -58,6 +59,8 @@ interface NavEntry {
   readonly title: string
   readonly path: string
   readonly id: string
+  /** Whether it stands a second time where it belongs, which alone shows the sections of the open page. */
+  readonly isShortcut?: true
 }
 
 interface NavGroup {
@@ -84,12 +87,17 @@ function navigationOf(documents: ReadonlyMap<string, ParsedDocument>, corpus: Sp
     left.delete(path)
     return [{ title: title ?? titleOf(document), path, id }]
   }
+  // Whoever looks for what was last found out about the balance of the game knows the report and not its Family.
+  const [newest] = auditLogs(documents.keys())
+  const newestReport: readonly NavEntry[] =
+    newest === undefined ? [] : [{ title: 'Newest Balance report', path: newest, id: '', isShortcut: true }]
   const start: NavGroup = {
     title: 'Start here',
     entries: [
       ...entry(INDEX_DOCUMENT, 'All specifications'),
       ...entry('docs/game-design-brief.md'),
       ...entry(FORMULAS_PATH),
+      ...newestReport,
     ],
   }
   const kindParts = KIND_ORDER.map((kind: SpecificationKind): NavPart => {
@@ -130,10 +138,10 @@ function navigationHtml(
   page: string,
   sections: RenderedDocument['sections'],
 ): string {
-  const entryHtml = ({ title, path, id }: NavEntry): string => {
+  const entryHtml = ({ title, path, id, isShortcut }: NavEntry): string => {
     const label = escapeXml(title).replace(/\d{4}-\d{2}-\d{2}/g, '<span class="date">$&</span>')
     const find = escapeXml(`${title} ${id}`.toLowerCase())
-    if (path !== current) {
+    if (path !== current || isShortcut === true) {
       return `<li data-find="${find}"><a href="${relativeUrl(page, pagePath(path))}">${label}</a></li>`
     }
     const inside = sections

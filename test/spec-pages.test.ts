@@ -109,6 +109,17 @@ describe('the page of a specification', () => {
     expect(site.pages.get(PAGE)).toContain('<li class="depth-1"><a href="#weight">Weight</a></li>')
   })
 
+  test('leads to the newest Balance report from every page', () => {
+    const logs = ['2026-01-02', '2026-03-04'].map((day) => ({
+      path: `docs/specs/implementation/autopilot-studies/balance-pass-${day}.md`,
+      content: `# Audit Log, ${day}\n`,
+    }))
+    const { pages } = siteWith('Text.', logs)
+    const newest = 'implementation/autopilot-studies/balance-pass-2026-03-04.html'
+    expect(pages.get('index.html')).toContain(`<a href="specs/${newest}">Newest Balance report</a>`)
+    expect(pages.get(`specs/${newest}`)?.match(/aria-current="page"/g)).toHaveLength(1)
+  })
+
   test('is found by every heading at any depth, each with its anchor', () => {
     const { headings, pages } = siteWith('# Weight\n\nText.\n\n## Heavy lids\n\nText.\n\n### Lids of iron\n\nText.')
     expect(headings).toBe(
