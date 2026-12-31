@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="424" viewBox="0 0 1060 424" role="img" aria-label="The number of Campaigns that are not lost yet, of 100, by the Turn of the Campaign. Now it falls from 97 at Turn 130 to half at Turn 167 and to 28 at Turn 200, and at the end 19 are left. In the first Balance report it fell to half at Turn 145 and to none at Turn 198. Wanted: 80 are won." data-smallest-text="14">
+<!-- Drawn by visuals/balance-pass-2026-12-31/not-lost-yet.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-axis{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#9C978A}
+.v-smallStrong{font:600 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-cross{fill:none;stroke:#B8B3A6;stroke-width:1;opacity:0}
+.v-first{fill:none;stroke:#4AA3DF;stroke-width:2.5;stroke-linejoin:round}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-hit{fill:transparent}
+.v-ideal{fill:none;stroke:#E8E4D8;stroke-width:1.5;stroke-dasharray:5 5}
+.v-third{fill:none;stroke:#B8B3A6;stroke-width:2.5;stroke-linejoin:round}
+.v-end{text-anchor:end}
+.v-halo{paint-order:stroke;stroke:#0D0D0B;stroke-width:7px;stroke-linejoin:round}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1060" height="424" fill="#0D0D0B"/>
+<path class="v-base" d="M60 364H920"/>
+<path class="v-grid" d="M60 300H920"/>
+<path class="v-grid" d="M60 236H920"/>
+<path class="v-grid" d="M60 172H920"/>
+<path class="v-grid" d="M60 108H920"/>
+<path class="v-grid" d="M60 44H920"/>
+<path class="v-ideal" d="M60 108H920"/>
+<path class="v-third" d="M60 44H81.5H103H124.5H146H167.5H189H210.5H232L253.5 47.2H275L296.5 50.4L318 53.6L339.5 101.6L361 172L382.5 239.2L404 303.2L425.5 335.2L447 351.2L468.5 360.8L490 364H511.5H533H554.5H576H597.5H619H640.5H662H683.5H705H726.5H748H769.5H791H812.5H834H855.5H877H898.5H920"/>
+<path class="v-first" d="M60 44H81.5H103H124.5H146H167.5H189H210.5H232H253.5H275H296.5H318L339.5 53.6L361 79.2L382.5 111.2L404 162.4L425.5 223.2L447 252L468.5 268L490 274.4L511.5 277.6L533 284L554.5 287.2L576 290.4L597.5 293.6H619L640.5 296.8H662L683.5 300H705H726.5H748L769.5 303.2H791H812.5H834H855.5H877H898.5H920"/>
+<g class="v-tip"><title>After Turn 0 not lost yet
+Now: 100 of 100
+In the first Balance report: 100 of 100</title><rect class="v-hit" x="60" y="44" width="10.8" height="320"/><path class="v-cross" d="M60 44v320"/></g>
+<g class="v-tip"><title>After Turn 10 not lost yet
+Now: 100 of 100
+In the first Balance report: 100 of 100</title><rect class="v-hit" x="70.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M81.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 20 not lost yet
+Now: 100 of 100
+In the first Balance report: 100 of 100</title><rect class="v-hit" x="92.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M103 44v320"/></g>
+<g class="v-tip"><title>After Turn 30 not lost yet
+Now: 100 of 100
+In the first Balance report: 100 of 100</title><rect class="v-hit" x="113.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M124.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 40 not lost yet
+Now: 100 of 100
+In the first Balance report: 100 of 100</title><rect class="v-hit" x="135.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M146 44v320"/></g>
+<g class="v-tip"><title>After Turn 50 not lost yet
+Now: 100 of 100
+In the first Balance report: 100 of 100</title><rect class="v-hit" x="156.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M167.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 60 not lost yet
+Now: 100 of 100
+In the first Balance report: 100 of 100</title><rect class="v-hit" x="178.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M189 44v320"/></g>
+<g class="v-tip"><title>After Turn 70 not lost yet
+Now: 100 of 100
+In the first Balance report: 100 of 100</title><rect class="v-hit" x="199.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M210.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 80 not lost yet
+Now: 100 of 100
+In the first Balance report: 100 of 100</title><rect class="v-hit" x="221.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M232 44v320"/></g>
+<g class="v-tip"><title>After Turn 90 not lost yet
+Now: 100 of 100
+In the first Balance report: 99 of 100</title><rect class="v-hit" x="242.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M253.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 100 not lost yet
+Now: 100 of 100
+In the first Balance report: 99 of 100</title><rect class="v-hit" x="264.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M275 44v320"/></g>
+<g class="v-tip"><title>After Turn 110 not lost yet
+Now: 100 of 100
+In the first Balance report: 98 of 100</title><rect class="v-hit" x="285.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M296.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 120 not lost yet
+Now: 100 of 100
+In the first Balance report: 97 of 100</title><rect class="v-hit" x="307.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M318 44v320"/></g>
+<g class="v-tip"><title>After Turn 130 not lost yet
+Now: 97 of 100
+In the first Balance report: 82 of 100</title><rect class="v-hit" x="328.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M339.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 140 not lost yet
+Now: 89 of 100
+In the first Balance report: 60 of 100</title><rect class="v-hit" x="350.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M361 44v320"/></g>
+<g class="v-tip"><title>After Turn 150 not lost yet
+Now: 79 of 100
+In the first Balance report: 39 of 100</title><rect class="v-hit" x="371.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M382.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 160 not lost yet
+Now: 63 of 100
+In the first Balance report: 19 of 100</title><rect class="v-hit" x="393.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M404 44v320"/></g>
+<g class="v-tip"><title>After Turn 170 not lost yet
+Now: 44 of 100
+In the first Balance report: 9 of 100</title><rect class="v-hit" x="414.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M425.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 180 not lost yet
+Now: 35 of 100
+In the first Balance report: 4 of 100</title><rect class="v-hit" x="436.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M447 44v320"/></g>
+<g class="v-tip"><title>After Turn 190 not lost yet
+Now: 30 of 100
+In the first Balance report: 1 of 100</title><rect class="v-hit" x="457.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M468.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 200 not lost yet
+Now: 28 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="479.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M490 44v320"/></g>
+<g class="v-tip"><title>After Turn 210 not lost yet
+Now: 27 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="500.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M511.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 220 not lost yet
+Now: 25 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="522.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M533 44v320"/></g>
+<g class="v-tip"><title>After Turn 230 not lost yet
+Now: 24 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="543.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M554.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 240 not lost yet
+Now: 23 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="565.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M576 44v320"/></g>
+<g class="v-tip"><title>After Turn 250 not lost yet
+Now: 22 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="586.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M597.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 260 not lost yet
+Now: 22 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="608.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M619 44v320"/></g>
+<g class="v-tip"><title>After Turn 270 not lost yet
+Now: 21 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="629.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M640.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 280 not lost yet
+Now: 21 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="651.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M662 44v320"/></g>
+<g class="v-tip"><title>After Turn 290 not lost yet
+Now: 20 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="672.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M683.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 300 not lost yet
+Now: 20 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="694.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M705 44v320"/></g>
+<g class="v-tip"><title>After Turn 310 not lost yet
+Now: 20 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="715.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M726.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 320 not lost yet
+Now: 20 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="737.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M748 44v320"/></g>
+<g class="v-tip"><title>After Turn 330 not lost yet
+Now: 19 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="758.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M769.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 340 not lost yet
+Now: 19 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="780.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M791 44v320"/></g>
+<g class="v-tip"><title>After Turn 350 not lost yet
+Now: 19 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="801.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M812.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 360 not lost yet
+Now: 19 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="823.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M834 44v320"/></g>
+<g class="v-tip"><title>After Turn 370 not lost yet
+Now: 19 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="844.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M855.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 380 not lost yet
+Now: 19 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="866.3" y="44" width="21.5" height="320"/><path class="v-cross" d="M877 44v320"/></g>
+<g class="v-tip"><title>After Turn 390 not lost yet
+Now: 19 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="887.8" y="44" width="21.5" height="320"/><path class="v-cross" d="M898.5 44v320"/></g>
+<g class="v-tip"><title>After Turn 400 not lost yet
+Now: 19 of 100
+In the first Balance report: 0 of 100</title><rect class="v-hit" x="909.3" y="44" width="10.8" height="320"/><path class="v-cross" d="M920 44v320"/></g>
+<text class="v-tick v-end" x="50" y="369" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-end" x="50" y="305" textLength="16.8" lengthAdjust="spacingAndGlyphs">20</text>
+<text class="v-tick v-end" x="50" y="241" textLength="16.8" lengthAdjust="spacingAndGlyphs">40</text>
+<text class="v-tick v-end" x="50" y="177" textLength="16.8" lengthAdjust="spacingAndGlyphs">60</text>
+<text class="v-tick v-end" x="50" y="113" textLength="16.8" lengthAdjust="spacingAndGlyphs">80</text>
+<text class="v-tick v-end" x="50" y="49" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-tick v-middle" x="60" y="386" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-middle" x="167.5" y="386" textLength="16.8" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-tick v-middle" x="275" y="386" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-tick v-middle" x="382.5" y="386" textLength="25.2" lengthAdjust="spacingAndGlyphs">150</text>
+<text class="v-tick v-middle" x="490" y="386" textLength="25.2" lengthAdjust="spacingAndGlyphs">200</text>
+<text class="v-tick v-middle" x="597.5" y="386" textLength="25.2" lengthAdjust="spacingAndGlyphs">250</text>
+<text class="v-tick v-middle" x="705" y="386" textLength="25.2" lengthAdjust="spacingAndGlyphs">300</text>
+<text class="v-tick v-middle" x="812.5" y="386" textLength="25.2" lengthAdjust="spacingAndGlyphs">350</text>
+<text class="v-tick v-middle" x="920" y="386" textLength="25.2" lengthAdjust="spacingAndGlyphs">400</text>
+<text class="v-axis v-end" x="920" y="410" textLength="146.3" lengthAdjust="spacingAndGlyphs">Turn of the Campaign</text>
+<text class="v-axis" x="60" y="28" textLength="259.6" lengthAdjust="spacingAndGlyphs">Campaigns that are not lost yet, of 100</text>
+<text class="v-smallStrong v-end v-halo" x="920" y="98" textLength="138.3" lengthAdjust="spacingAndGlyphs">Wanted: 80 are won</text>
+<text class="v-smallStrong" x="934" y="308.2" textLength="31.3" lengthAdjust="spacingAndGlyphs">Now</text>
+<text class="v-smallStrong v-end v-halo" x="338.1" y="209" textLength="177.2" lengthAdjust="spacingAndGlyphs">In the first Balance report</text>
+</svg>

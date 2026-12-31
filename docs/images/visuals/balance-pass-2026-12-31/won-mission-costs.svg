@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="454" viewBox="0 0 1060 454" role="img" aria-label="The number of Campaigns won of 40, by the Share of the Missions Won. With No aftermath it rises from none at 50% over 29 of 40 at 80% to all at 100%. With a Modeled aftermath it is 1 of 40 at 80%, 5 at 90%, and 21 at 100%. The same before was a little higher with No aftermath, and about as high with a Modeled aftermath." data-smallest-text="14">
+<!-- Drawn by visuals/balance-pass-2026-12-31/won-mission-costs.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-axis{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#9C978A}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-smallStrong{font:600 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-first{fill:none;stroke:#4AA3DF;stroke-width:2.5;stroke-linejoin:round}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-firstThin{fill:none;stroke:#4AA3DF;stroke-width:1.5;opacity:.7}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-hit{fill:transparent}
+.v-second{fill:none;stroke:#F07015;stroke-width:2.5;stroke-linejoin:round}
+.v-secondDot{fill:#F07015;stroke:#0D0D0B;stroke-width:2}
+.v-secondThin{fill:none;stroke:#F07015;stroke-width:1.5;opacity:.7}
+.v-end{text-anchor:end}
+.v-halo{paint-order:stroke;stroke:#0D0D0B;stroke-width:7px;stroke-linejoin:round}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1060" height="454" fill="#0D0D0B"/>
+<path class="v-base" d="M60 394H860"/>
+<path class="v-grid" d="M60 314H860"/>
+<path class="v-grid" d="M60 234H860"/>
+<path class="v-grid" d="M60 154H860"/>
+<path class="v-grid" d="M60 74H860"/>
+<path class="v-firstThin" d="M90.8 394L244.6 346L398.5 242L552.3 130L706.2 106L860 74"/>
+<path class="v-secondThin" d="M90.8 394H244.6H398.5H552.3L706.2 386L860 242"/>
+<path class="v-second" d="M90.8 394H244.6H398.5L552.3 386L706.2 354L860 226"/>
+<path class="v-first" d="M90.8 394L244.6 354L398.5 282L552.3 162L706.2 98L860 74"/>
+<path class="v-first" d="M16 15h30"/>
+<path class="v-second" d="M175.3 15h30"/>
+<path class="v-firstThin" d="M372.8 15h30"/>
+<path class="v-secondThin" d="M555.3 15h30"/>
+<g class="v-tip"><title>Modeled aftermath, 50% of the Missions Won
+0 of 40 Campaigns won</title><circle class="v-secondDot" cx="90.8" cy="394" r="7"/><circle class="v-hit" cx="90.8" cy="394" r="13"/></g>
+<g class="v-tip"><title>Modeled aftermath, 60% of the Missions Won
+0 of 40 Campaigns won</title><circle class="v-secondDot" cx="244.6" cy="394" r="7"/><circle class="v-hit" cx="244.6" cy="394" r="13"/></g>
+<g class="v-tip"><title>Modeled aftermath, 70% of the Missions Won
+0 of 40 Campaigns won</title><circle class="v-secondDot" cx="398.5" cy="394" r="7"/><circle class="v-hit" cx="398.5" cy="394" r="13"/></g>
+<g class="v-tip"><title>Modeled aftermath, 80% of the Missions Won
+1 of 40 Campaigns won</title><circle class="v-secondDot" cx="552.3" cy="386" r="7"/><circle class="v-hit" cx="552.3" cy="386" r="13"/></g>
+<g class="v-tip"><title>Modeled aftermath, 90% of the Missions Won
+5 of 40 Campaigns won</title><circle class="v-secondDot" cx="706.2" cy="354" r="7"/><circle class="v-hit" cx="706.2" cy="354" r="13"/></g>
+<g class="v-tip"><title>Modeled aftermath, 100% of the Missions Won
+21 of 40 Campaigns won</title><circle class="v-secondDot" cx="860" cy="226" r="7"/><circle class="v-hit" cx="860" cy="226" r="13"/></g>
+<g class="v-tip"><title>No aftermath, 50% of the Missions Won
+0 of 40 Campaigns won</title><circle class="v-firstDot" cx="90.8" cy="394" r="7"/><circle class="v-hit" cx="90.8" cy="394" r="13"/></g>
+<g class="v-tip"><title>No aftermath, 60% of the Missions Won
+5 of 40 Campaigns won</title><circle class="v-firstDot" cx="244.6" cy="354" r="7"/><circle class="v-hit" cx="244.6" cy="354" r="13"/></g>
+<g class="v-tip"><title>No aftermath, 70% of the Missions Won
+14 of 40 Campaigns won</title><circle class="v-firstDot" cx="398.5" cy="282" r="7"/><circle class="v-hit" cx="398.5" cy="282" r="13"/></g>
+<g class="v-tip"><title>No aftermath, 80% of the Missions Won
+29 of 40 Campaigns won</title><circle class="v-firstDot" cx="552.3" cy="162" r="7"/><circle class="v-hit" cx="552.3" cy="162" r="13"/></g>
+<g class="v-tip"><title>No aftermath, 90% of the Missions Won
+37 of 40 Campaigns won</title><circle class="v-firstDot" cx="706.2" cy="98" r="7"/><circle class="v-hit" cx="706.2" cy="98" r="13"/></g>
+<g class="v-tip"><title>No aftermath, 100% of the Missions Won
+40 of 40 Campaigns won</title><circle class="v-firstDot" cx="860" cy="74" r="7"/><circle class="v-hit" cx="860" cy="74" r="13"/></g>
+<text class="v-smallNote" x="54" y="20" textLength="91.3" lengthAdjust="spacingAndGlyphs">No aftermath</text>
+<text class="v-smallNote" x="213.3" y="20" textLength="129.5" lengthAdjust="spacingAndGlyphs">Modeled aftermath</text>
+<text class="v-smallNote" x="410.8" y="20" textLength="114.6" lengthAdjust="spacingAndGlyphs">The same before</text>
+<text class="v-smallNote" x="593.3" y="20" textLength="114.6" lengthAdjust="spacingAndGlyphs">The same before</text>
+<text class="v-tick v-end" x="50" y="399" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-end" x="50" y="319" textLength="16.8" lengthAdjust="spacingAndGlyphs">10</text>
+<text class="v-tick v-end" x="50" y="239" textLength="16.8" lengthAdjust="spacingAndGlyphs">20</text>
+<text class="v-tick v-end" x="50" y="159" textLength="16.8" lengthAdjust="spacingAndGlyphs">30</text>
+<text class="v-tick v-end" x="50" y="79" textLength="16.8" lengthAdjust="spacingAndGlyphs">40</text>
+<text class="v-tick v-middle" x="90.8" y="416" textLength="25.2" lengthAdjust="spacingAndGlyphs">50%</text>
+<text class="v-tick v-middle" x="244.6" y="416" textLength="25.2" lengthAdjust="spacingAndGlyphs">60%</text>
+<text class="v-tick v-middle" x="398.5" y="416" textLength="25.2" lengthAdjust="spacingAndGlyphs">70%</text>
+<text class="v-tick v-middle" x="552.3" y="416" textLength="25.2" lengthAdjust="spacingAndGlyphs">80%</text>
+<text class="v-tick v-middle" x="706.2" y="416" textLength="25.2" lengthAdjust="spacingAndGlyphs">90%</text>
+<text class="v-tick v-middle" x="860" y="416" textLength="33.6" lengthAdjust="spacingAndGlyphs">100%</text>
+<text class="v-axis v-end" x="860" y="440" textLength="179.4" lengthAdjust="spacingAndGlyphs">Share of the Missions Won</text>
+<text class="v-axis" x="60" y="58" textLength="149.8" lengthAdjust="spacingAndGlyphs">Campaigns won, of 40</text>
+<text class="v-smallStrong v-end v-halo" x="538.3" y="376" textLength="44.7" lengthAdjust="spacingAndGlyphs">1 of 40</text>
+<text class="v-smallStrong" x="878" y="231" textLength="131.9" lengthAdjust="spacingAndGlyphs">Modeled aftermath</text>
+<text class="v-smallStrong v-halo" x="566.3" y="182" textLength="56.2" lengthAdjust="spacingAndGlyphs">29 of 40</text>
+<text class="v-smallStrong" x="878" y="79" textLength="92.7" lengthAdjust="spacingAndGlyphs">No aftermath</text>
+</svg>

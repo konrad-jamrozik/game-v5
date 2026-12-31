@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="384" viewBox="0 0 1060 384" role="img" aria-label="A grid of four rows and six columns. The rows are the Faction operation level of the Response Mission site, and the columns are the Turns in which it came up. Blue cells, where the Agents are strong enough, fill Level 1, Level 2 from Turn 51 on, and Level 3 from Turn 101 on. All others are orange, i.e. the Agents are too weak: at Level 4 up to Turn 150." data-smallest-text="16">
+<!-- Drawn by visuals/balance-pass-2026-12-31/how-much-stronger.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-axis{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#9C978A}
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-smallStrong{font:600 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-firstBand{fill:#4AA3DF;opacity:.25}
+.v-firstDeep{fill:#4AA3DF;opacity:.5}
+.v-outline{fill:none;stroke:#3A382F;stroke-width:1.5}
+.v-secondBand{fill:#F07015;opacity:.2}
+.v-secondDeep{fill:#F07015;opacity:.45}
+.v-secondFill{fill:#F07015}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+.v-ink-ink{fill:#E8E4D8}
+.v-ink-onAccent{fill:#1C0D02}
+</style>
+<rect width="1060" height="384" fill="#0D0D0B"/>
+<g class="v-tip"><title>Level 1, Turns 1 to 25
+The Agents would have to be 0.4 times as strong
+89% Won</title><rect class="v-firstDeep" x="120" y="116" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 1, Turns 26 to 50
+The Agents would have to be 0.3 times as strong
+88% Won</title><rect class="v-firstDeep" x="274.3" y="116" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 1, Turns 51 to 75
+The Agents would have to be 0.2 times as strong
+94% Won</title><rect class="v-firstDeep" x="428.7" y="116" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 1, Turns 76 to 100
+The Agents would have to be 0.1 times as strong
+97% Won</title><rect class="v-firstDeep" x="583" y="116" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 1, Turns 101 to 125
+The Agents would have to be 0.1 times as strong
+98% Won</title><rect class="v-firstDeep" x="737.3" y="116" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 1, Turns 126 to 150
+The Agents would have to be 0.1 times as strong
+97% Won</title><rect class="v-firstDeep" x="891.7" y="116" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 2, Turns 1 to 25
+The Agents would have to be 1.7 times as strong
+13% Won</title><rect class="v-secondDeep" x="120" y="182" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 2, Turns 26 to 50
+The Agents would have to be 1.2 times as strong
+28% Won</title><rect class="v-secondBand" x="274.3" y="182" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 2, Turns 51 to 75
+The Agents would have to be 0.8 times as strong
+57% Won</title><rect class="v-firstBand" x="428.7" y="182" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 2, Turns 76 to 100
+The Agents would have to be 0.5 times as strong
+79% Won</title><rect class="v-firstDeep" x="583" y="182" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 2, Turns 101 to 125
+The Agents would have to be 0.3 times as strong
+91% Won</title><rect class="v-firstDeep" x="737.3" y="182" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 2, Turns 126 to 150
+The Agents would have to be 0.3 times as strong
+94% Won</title><rect class="v-firstDeep" x="891.7" y="182" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 3, Turns 1 to 25
+The Agents would have to be 5.5 times as strong
+0% Won</title><rect class="v-secondFill" x="120" y="248" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 3, Turns 26 to 50
+The Agents would have to be 4.5 times as strong
+0% Won</title><rect class="v-secondFill" x="274.3" y="248" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 3, Turns 51 to 75
+The Agents would have to be 2.6 times as strong
+0% Won</title><rect class="v-secondDeep" x="428.7" y="248" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 3, Turns 76 to 100
+The Agents would have to be 1.6 times as strong
+18% Won</title><rect class="v-secondBand" x="583" y="248" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 3, Turns 101 to 125
+The Agents would have to be 0.9 times as strong
+49% Won</title><rect class="v-firstBand" x="737.3" y="248" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 3, Turns 126 to 150
+The Agents would have to be 0.7 times as strong
+70% Won</title><rect class="v-firstDeep" x="891.7" y="248" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 4, Turns 1 to 25
+Fewer than ten Mission sites</title><rect class="v-outline" x="120.8" y="314.8" width="148.8" height="60.5"/></g>
+<g class="v-tip"><title>Level 4, Turns 26 to 50
+The Agents would have to be 9.9 times as strong
+0% Won</title><rect class="v-secondFill" x="274.3" y="314" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 4, Turns 51 to 75
+The Agents would have to be 6.5 times as strong
+0% Won</title><rect class="v-secondFill" x="428.7" y="314" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 4, Turns 76 to 100
+The Agents would have to be 3.7 times as strong
+0% Won</title><rect class="v-secondFill" x="583" y="314" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 4, Turns 101 to 125
+The Agents would have to be 2.2 times as strong
+1% Won</title><rect class="v-secondDeep" x="737.3" y="314" width="150.3" height="62"/></g>
+<g class="v-tip"><title>Level 4, Turns 126 to 150
+The Agents would have to be 1.5 times as strong
+14% Won</title><rect class="v-secondBand" x="891.7" y="314" width="150.3" height="62"/></g>
+<path class="v-firstDeep" d="M16 12h24v14h-24Z"/>
+<path class="v-firstBand" d="M188.3 12h24v14h-24Z"/>
+<path class="v-secondBand" d="M295.4 12h24v14h-24Z"/>
+<path class="v-secondDeep" d="M414.9 12h24v14h-24Z"/>
+<path class="v-secondFill" d="M524.6 12h24v14h-24Z"/>
+<text class="v-smallNote" x="48" y="24" textLength="110.3" lengthAdjust="spacingAndGlyphs">Up to 0.75 times</text>
+<text class="v-smallNote" x="220.3" y="24" textLength="45.1" lengthAdjust="spacingAndGlyphs">Up to 1</text>
+<text class="v-smallNote" x="327.4" y="24" textLength="57.6" lengthAdjust="spacingAndGlyphs">Up to 1.6</text>
+<text class="v-smallNote" x="446.9" y="24" textLength="47.7" lengthAdjust="spacingAndGlyphs">Up to 3</text>
+<text class="v-smallNote" x="556.6" y="24" textLength="79.2" lengthAdjust="spacingAndGlyphs">More than 3</text>
+<text class="v-axis" x="16" y="68" textLength="353.5" lengthAdjust="spacingAndGlyphs">Faction operation level of the Response Mission site</text>
+<text class="v-axis v-end" x="1044" y="68" textLength="172.7" lengthAdjust="spacingAndGlyphs">Turns in which it came up</text>
+<text class="v-smallNote v-middle" x="195.2" y="102" textLength="85.1" lengthAdjust="spacingAndGlyphs">Turns 1 to 25</text>
+<text class="v-smallNote v-middle" x="349.5" y="102" textLength="96.6" lengthAdjust="spacingAndGlyphs">Turns 26 to 50</text>
+<text class="v-smallNote v-middle" x="503.8" y="102" textLength="92.2" lengthAdjust="spacingAndGlyphs">Turns 51 to 75</text>
+<text class="v-smallNote v-middle" x="658.2" y="102" textLength="101.9" lengthAdjust="spacingAndGlyphs">Turns 76 to 100</text>
+<text class="v-smallNote v-middle" x="812.5" y="102" textLength="105" lengthAdjust="spacingAndGlyphs">Turns 101 to 125</text>
+<text class="v-smallNote v-middle" x="966.8" y="102" textLength="107.6" lengthAdjust="spacingAndGlyphs">Turns 126 to 150</text>
+<text class="v-smallStrong" x="16" y="153" textLength="46.5" lengthAdjust="spacingAndGlyphs">Level 1</text>
+<text class="v-name v-middle v-ink-ink" x="195.2" y="144" textLength="65.1" lengthAdjust="spacingAndGlyphs">0.4 times</text>
+<text class="v-smallNote v-middle v-ink-ink" x="195.2" y="166" textLength="63.9" lengthAdjust="spacingAndGlyphs">89% Won</text>
+<text class="v-name v-middle v-ink-ink" x="349.5" y="144" textLength="64.5" lengthAdjust="spacingAndGlyphs">0.3 times</text>
+<text class="v-smallNote v-middle v-ink-ink" x="349.5" y="166" textLength="63.9" lengthAdjust="spacingAndGlyphs">88% Won</text>
+<text class="v-name v-middle v-ink-ink" x="503.8" y="144" textLength="64.5" lengthAdjust="spacingAndGlyphs">0.2 times</text>
+<text class="v-smallNote v-middle v-ink-ink" x="503.8" y="166" textLength="64.3" lengthAdjust="spacingAndGlyphs">94% Won</text>
+<text class="v-name v-middle v-ink-ink" x="658.2" y="144" textLength="61.5" lengthAdjust="spacingAndGlyphs">0.1 times</text>
+<text class="v-smallNote v-middle v-ink-ink" x="658.2" y="166" textLength="63.1" lengthAdjust="spacingAndGlyphs">97% Won</text>
+<text class="v-name v-middle v-ink-ink" x="812.5" y="144" textLength="61.5" lengthAdjust="spacingAndGlyphs">0.1 times</text>
+<text class="v-smallNote v-middle v-ink-ink" x="812.5" y="166" textLength="63.9" lengthAdjust="spacingAndGlyphs">98% Won</text>
+<text class="v-name v-middle v-ink-ink" x="966.8" y="144" textLength="61.5" lengthAdjust="spacingAndGlyphs">0.1 times</text>
+<text class="v-smallNote v-middle v-ink-ink" x="966.8" y="166" textLength="63.1" lengthAdjust="spacingAndGlyphs">97% Won</text>
+<text class="v-smallStrong" x="16" y="219" textLength="49.6" lengthAdjust="spacingAndGlyphs">Level 2</text>
+<text class="v-name v-middle v-ink-ink" x="195.2" y="210" textLength="60.3" lengthAdjust="spacingAndGlyphs">1.7 times</text>
+<text class="v-smallNote v-middle v-ink-ink" x="195.2" y="232" textLength="61.1" lengthAdjust="spacingAndGlyphs">13% Won</text>
+<text class="v-name v-middle v-ink-ink" x="349.5" y="210" textLength="61" lengthAdjust="spacingAndGlyphs">1.2 times</text>
+<text class="v-smallNote v-middle v-ink-ink" x="349.5" y="232" textLength="64.1" lengthAdjust="spacingAndGlyphs">28% Won</text>
+<text class="v-name v-middle v-ink-ink" x="503.8" y="210" textLength="64.6" lengthAdjust="spacingAndGlyphs">0.8 times</text>
+<text class="v-smallNote v-middle v-ink-ink" x="503.8" y="232" textLength="63" lengthAdjust="spacingAndGlyphs">57% Won</text>
+<text class="v-name v-middle v-ink-ink" x="658.2" y="210" textLength="64.5" lengthAdjust="spacingAndGlyphs">0.5 times</text>
+<text class="v-smallNote v-middle v-ink-ink" x="658.2" y="232" textLength="63.1" lengthAdjust="spacingAndGlyphs">79% Won</text>
+<text class="v-name v-middle v-ink-ink" x="812.5" y="210" textLength="64.5" lengthAdjust="spacingAndGlyphs">0.3 times</text>
+<text class="v-smallNote v-middle v-ink-ink" x="812.5" y="232" textLength="61.2" lengthAdjust="spacingAndGlyphs">91% Won</text>
+<text class="v-name v-middle v-ink-ink" x="966.8" y="210" textLength="64.5" lengthAdjust="spacingAndGlyphs">0.3 times</text>
+<text class="v-smallNote v-middle v-ink-ink" x="966.8" y="232" textLength="64.3" lengthAdjust="spacingAndGlyphs">94% Won</text>
+<text class="v-smallStrong" x="16" y="285" textLength="49.3" lengthAdjust="spacingAndGlyphs">Level 3</text>
+<text class="v-name v-middle v-ink-onAccent" x="195.2" y="276" textLength="64.1" lengthAdjust="spacingAndGlyphs">5.5 times</text>
+<text class="v-smallNote v-middle v-ink-onAccent" x="195.2" y="298" textLength="56.3" lengthAdjust="spacingAndGlyphs">0% Won</text>
+<text class="v-name v-middle v-ink-onAccent" x="349.5" y="276" textLength="64.7" lengthAdjust="spacingAndGlyphs">4.5 times</text>
+<text class="v-smallNote v-middle v-ink-onAccent" x="349.5" y="298" textLength="56.3" lengthAdjust="spacingAndGlyphs">0% Won</text>
+<text class="v-name v-middle v-ink-ink" x="503.8" y="276" textLength="64" lengthAdjust="spacingAndGlyphs">2.6 times</text>
+<text class="v-smallNote v-middle v-ink-ink" x="503.8" y="298" textLength="56.3" lengthAdjust="spacingAndGlyphs">0% Won</text>
+<text class="v-name v-middle v-ink-ink" x="658.2" y="276" textLength="61.1" lengthAdjust="spacingAndGlyphs">1.6 times</text>
+<text class="v-smallNote v-middle v-ink-ink" x="658.2" y="298" textLength="61.2" lengthAdjust="spacingAndGlyphs">18% Won</text>
+<text class="v-name v-middle v-ink-ink" x="812.5" y="276" textLength="64.4" lengthAdjust="spacingAndGlyphs">0.9 times</text>
+<text class="v-smallNote v-middle v-ink-ink" x="812.5" y="298" textLength="64.3" lengthAdjust="spacingAndGlyphs">49% Won</text>
+<text class="v-name v-middle v-ink-ink" x="966.8" y="276" textLength="63.8" lengthAdjust="spacingAndGlyphs">0.7 times</text>
+<text class="v-smallNote v-middle v-ink-ink" x="966.8" y="298" textLength="63.8" lengthAdjust="spacingAndGlyphs">70% Won</text>
+<text class="v-smallStrong" x="16" y="351" textLength="50.1" lengthAdjust="spacingAndGlyphs">Level 4</text>
+<text class="v-smallNote v-middle" x="195.2" y="351" textLength="7.1" lengthAdjust="spacingAndGlyphs">–</text>
+<text class="v-name v-middle v-ink-onAccent" x="349.5" y="342" textLength="63.9" lengthAdjust="spacingAndGlyphs">9.9 times</text>
+<text class="v-smallNote v-middle v-ink-onAccent" x="349.5" y="364" textLength="56.3" lengthAdjust="spacingAndGlyphs">0% Won</text>
+<text class="v-name v-middle v-ink-onAccent" x="503.8" y="342" textLength="64.1" lengthAdjust="spacingAndGlyphs">6.5 times</text>
+<text class="v-smallNote v-middle v-ink-onAccent" x="503.8" y="364" textLength="56.3" lengthAdjust="spacingAndGlyphs">0% Won</text>
+<text class="v-name v-middle v-ink-onAccent" x="658.2" y="342" textLength="63.3" lengthAdjust="spacingAndGlyphs">3.7 times</text>
+<text class="v-smallNote v-middle v-ink-onAccent" x="658.2" y="364" textLength="56.3" lengthAdjust="spacingAndGlyphs">0% Won</text>
+<text class="v-name v-middle v-ink-ink" x="812.5" y="342" textLength="64" lengthAdjust="spacingAndGlyphs">2.2 times</text>
+<text class="v-smallNote v-middle v-ink-ink" x="812.5" y="364" textLength="53" lengthAdjust="spacingAndGlyphs">1% Won</text>
+<text class="v-name v-middle v-ink-ink" x="966.8" y="342" textLength="61.1" lengthAdjust="spacingAndGlyphs">1.5 times</text>
+<text class="v-smallNote v-middle v-ink-ink" x="966.8" y="364" textLength="61.6" lengthAdjust="spacingAndGlyphs">14% Won</text>
+</svg>

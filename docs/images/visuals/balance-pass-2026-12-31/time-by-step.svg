@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="432" viewBox="0 0 1060 432" role="img" aria-label="What the agent worked on, step by step, and below it What the computer fought and played, as fifteen numbered boxes, by the Time of day on 2026-12-31, Pacific time. The first eleven boxes belong to the study of the repairs, and five of them are yellow, because their forms were dropped. The lowest row shows the Threads of the processor. Available: 30 of 32. Frame: asked for, always 12. Filled: with a job, about 11 with Modeled odds and 9 with Tactical combats." data-smallest-text="14">
+<!-- Drawn by visuals/balance-pass-2026-12-31/time-by-step.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-axis{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#9C978A}
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-smallStrong{font:600 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-box{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-careFill{fill:#E3C14B}
+.v-firstFill{fill:#4AA3DF}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-ideal{fill:none;stroke:#E8E4D8;stroke-width:1.5;stroke-dasharray:5 5}
+.v-raised{fill:#22211C}
+.v-end{text-anchor:end}
+.v-halo{paint-order:stroke;stroke:#0D0D0B;stroke-width:7px;stroke-linejoin:round}
+.v-middle{text-anchor:middle}
+.v-ink-ground{fill:#0D0D0B}
+.v-ink-onBlue{fill:#07131C}
+</style>
+<rect width="1060" height="432" fill="#0D0D0B"/>
+<path class="v-grid" d="M73.1 34V372"/>
+<path class="v-grid" d="M301.6 34V372"/>
+<path class="v-grid" d="M530 34V372"/>
+<path class="v-grid" d="M758.4 34V372"/>
+<path class="v-grid" d="M986.9 34V372"/>
+<path class="v-base" d="M16 360H1044"/>
+<path class="v-ideal" d="M16 270H1044"/>
+<g class="v-tip"><title>Causes: The causes of the three faults, and the first form of each repair
+4:55 to 5:32</title><rect class="v-raised" x="54.1" y="34" width="137.9" height="84"/></g>
+<g class="v-tip"><title>Repairs, form by form: Each form beside the game without it, and then the next one
+5:32 to 6:41</title><rect class="v-raised" x="194.9" y="34" width="259.7" height="84"/></g>
+<g class="v-tip"><title>Publish: The repair that helps into the game, after all checks
+6:41 to 6:53</title><rect class="v-raised" x="457.7" y="34" width="42.7" height="84"/></g>
+<g class="v-tip"><title>Study: The study of the repairs, while the last runs began
+6:53 to 7:11</title><rect class="v-raised" x="503.3" y="34" width="65.5" height="84"/></g>
+<g class="v-tip"><title>Counting: What the Campaigns tell, and why the Balance targets are missed
+7:11 to 7:45</title><rect class="v-raised" x="571.9" y="34" width="126.5" height="84"/></g>
+<g class="v-tip"><title>Page: The page for the Game designer
+7:45 to 8:01</title><rect class="v-raised" x="701.3" y="34" width="57.9" height="84"/></g>
+<g class="v-tip"><title>Audit log: Every number of the page counted once more, and this audit log
+8:01 to 8:55</title><rect class="v-raised" x="762.3" y="34" width="202.6" height="84"/></g>
+<g class="v-tip"><title>Before the repairs, 200 Campaigns with Modeled odds
+5:00 to 5:11, 11 min 13 s</title><rect class="v-firstFill" x="73.1" y="164" width="38.9" height="52"/></g>
+<g class="v-tip"><title>Before the repairs, 12 Campaigns with Tactical combats
+5:11 to 5:22, 11 min 20 s</title><rect class="v-firstFill" x="115" y="164" width="38.9" height="52"/></g>
+<g class="v-tip"><title>Before the repairs, 200 more with other seeds
+5:24 to 5:32, 8 min 21 s</title><rect class="v-firstFill" x="164.5" y="164" width="27.5" height="52"/></g>
+<g class="v-tip"><title>The money has to last, 200 Campaigns
+5:32 to 5:43, 10 min 39 s</title><rect class="v-firstFill" x="194.9" y="164" width="38.9" height="52"/></g>
+<g class="v-tip"><title>Armor, first form, 200 Campaigns
+5:43 to 5:52, 9 min 31 s</title><rect class="v-careFill" x="236.8" y="164" width="31.3" height="52"/></g>
+<g class="v-tip"><title>The money has to last, 200 more with other seeds
+5:52 to 6:02, 9 min 41 s</title><rect class="v-firstFill" x="271.1" y="164" width="35.1" height="52"/></g>
+<g class="v-tip"><title>Armor, second form, 200 Campaigns
+6:02 to 6:11, 8 min 51 s</title><rect class="v-careFill" x="309.2" y="164" width="31.3" height="52"/></g>
+<g class="v-tip"><title>The money has to last, 12 Campaigns with Tactical combats
+6:11 to 6:21, 10 min 3 s</title><rect class="v-firstFill" x="343.4" y="164" width="35.1" height="52"/></g>
+<g class="v-tip"><title>Armor, third form, 200 Campaigns
+6:21 to 6:29, 7 min 44 s</title><rect class="v-careFill" x="381.5" y="164" width="27.5" height="52"/></g>
+<g class="v-tip"><title>Idle money, first form, 200 Campaigns
+6:29 to 6:38, 9 min 11 s</title><rect class="v-careFill" x="412" y="164" width="31.3" height="52"/></g>
+<g class="v-tip"><title>Idle money, second form, 200 Campaigns
+6:40 to 6:48, 7 min 23 s</title><rect class="v-careFill" x="453.9" y="164" width="27.5" height="52"/></g>
+<g class="v-tip"><title>16 kept Tactical combats once more, to see how much it helps to play side by side
+6:53 to 6:54, 1 min 12 s</title><rect class="v-firstFill" x="503.3" y="164" width="3" height="52"/></g>
+<g class="v-tip"><title>The game as it is, 200 Campaigns with Modeled odds
+6:57 to 7:05, 8 min 39 s</title><rect class="v-firstFill" x="518.6" y="164" width="27.5" height="52"/></g>
+<g class="v-tip"><title>The game as it is, 12 Campaigns with Tactical combats
+7:05 to 7:14, 8 min 19 s</title><rect class="v-firstFill" x="549" y="164" width="31.3" height="52"/></g>
+<g class="v-tip"><title>The 15 Limit cases, 600 Campaigns with Assumed odds
+7:14 to 7:33, 19 min 10 s</title><rect class="v-firstFill" x="583.3" y="164" width="69.3" height="52"/></g>
+<g class="v-tip"><title>Before the repairs, 200 Campaigns with Modeled odds
+5:00 to 5:11
+Asked for: 12
+With a job: 11.5</title><rect class="v-box" x="73.9" y="324.8" width="37.4" height="34.5"/></g>
+<g class="v-tip"><title>Before the repairs, 200 Campaigns with Modeled odds
+5:00 to 5:11
+Asked for: 12
+With a job: 11.5</title><rect class="v-firstFill" x="73.1" y="325.5" width="38.9" height="34.5"/></g>
+<g class="v-tip"><title>Before the repairs, 12 Campaigns with Tactical combats
+5:11 to 5:22
+Asked for: 12
+With a job: 9.1</title><rect class="v-box" x="115.7" y="324.8" width="37.4" height="34.5"/></g>
+<g class="v-tip"><title>Before the repairs, 12 Campaigns with Tactical combats
+5:11 to 5:22
+Asked for: 12
+With a job: 9.1</title><rect class="v-firstFill" x="115" y="332.7" width="38.9" height="27.3"/></g>
+<g class="v-tip"><title>Before the repairs, 200 more with other seeds
+5:24 to 5:32
+Asked for: 12
+With a job: 11.1</title><rect class="v-box" x="165.2" y="324.8" width="26" height="34.5"/></g>
+<g class="v-tip"><title>Before the repairs, 200 more with other seeds
+5:24 to 5:32
+Asked for: 12
+With a job: 11.1</title><rect class="v-firstFill" x="164.5" y="326.7" width="27.5" height="33.3"/></g>
+<g class="v-tip"><title>The money has to last, 200 Campaigns
+5:32 to 5:43
+Asked for: 12
+With a job: 11.5</title><rect class="v-box" x="195.7" y="324.8" width="37.4" height="34.5"/></g>
+<g class="v-tip"><title>The money has to last, 200 Campaigns
+5:32 to 5:43
+Asked for: 12
+With a job: 11.5</title><rect class="v-firstFill" x="194.9" y="325.5" width="38.9" height="34.5"/></g>
+<g class="v-tip"><title>Armor, first form, 200 Campaigns
+5:43 to 5:52
+Asked for: 12
+With a job: 10.9</title><rect class="v-box" x="237.6" y="324.8" width="29.8" height="34.5"/></g>
+<g class="v-tip"><title>Armor, first form, 200 Campaigns
+5:43 to 5:52
+Asked for: 12
+With a job: 10.9</title><rect class="v-careFill" x="236.8" y="327.3" width="31.3" height="32.7"/></g>
+<g class="v-tip"><title>The money has to last, 200 more with other seeds
+5:52 to 6:02
+Asked for: 12
+With a job: 11.2</title><rect class="v-box" x="271.8" y="324.8" width="33.6" height="34.5"/></g>
+<g class="v-tip"><title>The money has to last, 200 more with other seeds
+5:52 to 6:02
+Asked for: 12
+With a job: 11.2</title><rect class="v-firstFill" x="271.1" y="326.4" width="35.1" height="33.6"/></g>
+<g class="v-tip"><title>Armor, second form, 200 Campaigns
+6:02 to 6:11
+Asked for: 12
+With a job: 11.0</title><rect class="v-box" x="309.9" y="324.8" width="29.8" height="34.5"/></g>
+<g class="v-tip"><title>Armor, second form, 200 Campaigns
+6:02 to 6:11
+Asked for: 12
+With a job: 11.0</title><rect class="v-careFill" x="309.2" y="327" width="31.3" height="33"/></g>
+<g class="v-tip"><title>The money has to last, 12 Campaigns with Tactical combats
+6:11 to 6:21
+Asked for: 12
+With a job: 9.2</title><rect class="v-box" x="344.2" y="324.8" width="33.6" height="34.5"/></g>
+<g class="v-tip"><title>The money has to last, 12 Campaigns with Tactical combats
+6:11 to 6:21
+Asked for: 12
+With a job: 9.2</title><rect class="v-firstFill" x="343.4" y="332.4" width="35.1" height="27.6"/></g>
+<g class="v-tip"><title>Armor, third form, 200 Campaigns
+6:21 to 6:29
+Asked for: 12
+With a job: 11.0</title><rect class="v-box" x="382.3" y="324.8" width="26" height="34.5"/></g>
+<g class="v-tip"><title>Armor, third form, 200 Campaigns
+6:21 to 6:29
+Asked for: 12
+With a job: 11.0</title><rect class="v-careFill" x="381.5" y="327" width="27.5" height="33"/></g>
+<g class="v-tip"><title>Idle money, first form, 200 Campaigns
+6:29 to 6:38
+Asked for: 12
+With a job: 11.3</title><rect class="v-box" x="412.7" y="324.8" width="29.8" height="34.5"/></g>
+<g class="v-tip"><title>Idle money, first form, 200 Campaigns
+6:29 to 6:38
+Asked for: 12
+With a job: 11.3</title><rect class="v-careFill" x="412" y="326.1" width="31.3" height="33.9"/></g>
+<g class="v-tip"><title>Idle money, second form, 200 Campaigns
+6:40 to 6:48
+Asked for: 12
+With a job: 10.9</title><rect class="v-box" x="454.6" y="324.8" width="26" height="34.5"/></g>
+<g class="v-tip"><title>Idle money, second form, 200 Campaigns
+6:40 to 6:48
+Asked for: 12
+With a job: 10.9</title><rect class="v-careFill" x="453.9" y="327.3" width="27.5" height="32.7"/></g>
+<g class="v-tip"><title>16 kept Tactical combats once more, to see how much it helps to play side by side
+6:53 to 6:54
+Asked for: 12
+With a job: 4.7</title><rect class="v-box" x="504.1" y="324.8" width="1.5" height="34.5"/></g>
+<g class="v-tip"><title>16 kept Tactical combats once more, to see how much it helps to play side by side
+6:53 to 6:54
+Asked for: 12
+With a job: 4.7</title><rect class="v-firstFill" x="503.3" y="345.9" width="3" height="14.1"/></g>
+<g class="v-tip"><title>The game as it is, 200 Campaigns with Modeled odds
+6:57 to 7:05
+Asked for: 12
+With a job: 11.1</title><rect class="v-box" x="519.3" y="324.8" width="26" height="34.5"/></g>
+<g class="v-tip"><title>The game as it is, 200 Campaigns with Modeled odds
+6:57 to 7:05
+Asked for: 12
+With a job: 11.1</title><rect class="v-firstFill" x="518.6" y="326.7" width="27.5" height="33.3"/></g>
+<g class="v-tip"><title>The game as it is, 12 Campaigns with Tactical combats
+7:05 to 7:14
+Asked for: 12
+With a job: 9.2</title><rect class="v-box" x="549.8" y="324.8" width="29.8" height="34.5"/></g>
+<g class="v-tip"><title>The game as it is, 12 Campaigns with Tactical combats
+7:05 to 7:14
+Asked for: 12
+With a job: 9.2</title><rect class="v-firstFill" x="549" y="332.4" width="31.3" height="27.6"/></g>
+<g class="v-tip"><title>The 15 Limit cases, 600 Campaigns with Assumed odds
+7:14 to 7:33
+Asked for: 12
+With a job: 9.9</title><rect class="v-box" x="584.1" y="324.8" width="67.8" height="34.5"/></g>
+<g class="v-tip"><title>The 15 Limit cases, 600 Campaigns with Assumed odds
+7:14 to 7:33
+Asked for: 12
+With a job: 9.9</title><rect class="v-firstFill" x="583.3" y="330.3" width="69.3" height="29.7"/></g>
+<text class="v-tick v-middle" x="73.1" y="392" textLength="33.6" lengthAdjust="spacingAndGlyphs">5:00</text>
+<text class="v-tick v-middle" x="301.6" y="392" textLength="33.6" lengthAdjust="spacingAndGlyphs">6:00</text>
+<text class="v-tick v-middle" x="530" y="392" textLength="33.6" lengthAdjust="spacingAndGlyphs">7:00</text>
+<text class="v-tick v-middle" x="758.4" y="392" textLength="33.6" lengthAdjust="spacingAndGlyphs">8:00</text>
+<text class="v-tick v-middle" x="986.9" y="392" textLength="33.6" lengthAdjust="spacingAndGlyphs">9:00</text>
+<text class="v-axis v-end" x="1044" y="418" textLength="265.2" lengthAdjust="spacingAndGlyphs">Time of day on 2026-12-31, Pacific time</text>
+<text class="v-name" x="16" y="22" textLength="182.9" lengthAdjust="spacingAndGlyphs">What the agent worked on</text>
+<text class="v-name v-halo" x="16" y="152" textLength="263" lengthAdjust="spacingAndGlyphs">What the computer fought and played</text>
+<text class="v-name" x="62.1" y="57" textLength="50.3" lengthAdjust="spacingAndGlyphs">Causes</text>
+<text class="v-name" x="202.9" y="57" textLength="152.3" lengthAdjust="spacingAndGlyphs">Repairs, form by form</text>
+<text class="v-smallNote" x="202.9" y="76" textLength="241.6" lengthAdjust="spacingAndGlyphs">Each form beside the game without</text>
+<text class="v-smallNote" x="202.9" y="93" textLength="164.2" lengthAdjust="spacingAndGlyphs">it, and then the next one</text>
+<text class="v-name" x="511.3" y="57" textLength="39.3" lengthAdjust="spacingAndGlyphs">Study</text>
+<text class="v-name" x="579.9" y="57" textLength="61.7" lengthAdjust="spacingAndGlyphs">Counting</text>
+<text class="v-name" x="709.3" y="57" textLength="34.4" lengthAdjust="spacingAndGlyphs">Page</text>
+<text class="v-name" x="770.3" y="57" textLength="60.9" lengthAdjust="spacingAndGlyphs">Audit log</text>
+<text class="v-smallNote" x="770.3" y="76" textLength="174.2" lengthAdjust="spacingAndGlyphs">Every number of the page</text>
+<text class="v-smallNote" x="770.3" y="93" textLength="164.7" lengthAdjust="spacingAndGlyphs">counted once more, and</text>
+<text class="v-smallNote" x="770.3" y="110" textLength="87.6" lengthAdjust="spacingAndGlyphs">this audit log</text>
+<text class="v-smallStrong v-middle v-ink-onBlue" x="92.6" y="196" textLength="5.6" lengthAdjust="spacingAndGlyphs">1</text>
+<text class="v-smallStrong v-middle v-ink-onBlue" x="134.4" y="196" textLength="8.7" lengthAdjust="spacingAndGlyphs">2</text>
+<text class="v-smallStrong v-middle v-ink-onBlue" x="178.2" y="196" textLength="8.4" lengthAdjust="spacingAndGlyphs">3</text>
+<text class="v-smallStrong v-middle v-ink-onBlue" x="214.4" y="196" textLength="9.2" lengthAdjust="spacingAndGlyphs">4</text>
+<text class="v-smallStrong v-middle v-ink-ground" x="252.5" y="196" textLength="8.4" lengthAdjust="spacingAndGlyphs">5</text>
+<text class="v-smallStrong v-middle v-ink-onBlue" x="288.6" y="196" textLength="8.3" lengthAdjust="spacingAndGlyphs">6</text>
+<text class="v-smallStrong v-middle v-ink-ground" x="324.8" y="196" textLength="7.7" lengthAdjust="spacingAndGlyphs">7</text>
+<text class="v-smallStrong v-middle v-ink-onBlue" x="361" y="196" textLength="8.4" lengthAdjust="spacingAndGlyphs">8</text>
+<text class="v-smallStrong v-middle v-ink-ground" x="395.2" y="196" textLength="8.3" lengthAdjust="spacingAndGlyphs">9</text>
+<text class="v-smallStrong v-middle v-ink-ground" x="427.6" y="196" textLength="14.5" lengthAdjust="spacingAndGlyphs">10</text>
+<text class="v-smallStrong v-middle v-ink-ground" x="467.6" y="196" textLength="11.1" lengthAdjust="spacingAndGlyphs">11</text>
+<text class="v-smallStrong v-middle v-ink-onBlue" x="532.3" y="196" textLength="13.9" lengthAdjust="spacingAndGlyphs">13</text>
+<text class="v-smallStrong v-middle v-ink-onBlue" x="564.7" y="196" textLength="14.8" lengthAdjust="spacingAndGlyphs">14</text>
+<text class="v-smallStrong v-middle v-ink-onBlue" x="618" y="196" textLength="13.9" lengthAdjust="spacingAndGlyphs">15</text>
+<text class="v-name v-halo" x="16" y="252" textLength="176.2" lengthAdjust="spacingAndGlyphs">Threads of the processor</text>
+<text class="v-smallStrong v-ink-onBlue" x="591.3" y="348" textLength="56.2" lengthAdjust="spacingAndGlyphs">9.9 of 12</text>
+<text class="v-smallNote v-halo" x="701.9" y="290" textLength="124" lengthAdjust="spacingAndGlyphs">Available: 30 of 32</text>
+<text class="v-smallNote v-halo" x="701.9" y="330" textLength="116.3" lengthAdjust="spacingAndGlyphs">Frame: asked for</text>
+<text class="v-smallNote v-halo" x="701.9" y="351" textLength="110.7" lengthAdjust="spacingAndGlyphs">Filled: with a job</text>
+</svg>

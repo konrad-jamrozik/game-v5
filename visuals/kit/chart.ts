@@ -98,6 +98,15 @@ export function dot(canvas: Canvas, at: Point, series: Series, tip: string): voi
   canvas.dot(at, 7, `${series}Dot`, { tip })
 }
 
+function diamondPath({ x, y }: Point, radius: number): string {
+  return `M${n(x)} ${n(y - radius)}L${n(x + radius)} ${n(y)}L${n(x)} ${n(y + radius)}L${n(x - radius)} ${n(y)}Z`
+}
+
+/** Draws a value of another time beside the dots of today, e.g. what the last Balance report measured. */
+export function diamond(canvas: Canvas, at: Point, style: ShapeStyle, tip: string): void {
+  canvas.path(diamondPath(at, 9), style, { tip })
+}
+
 /** Draws a bar whose far end, i.e. where its value is read, has round corners. */
 export function bar(canvas: Canvas, rect: Rect, series: Series, tip: string, end: 'right' | 'left' = 'right'): void {
   const { x, y, w, h } = rect
@@ -163,7 +172,7 @@ export function pairRow(
   dot(canvas, { x: after, y }, 'first', row.tip)
 }
 
-export type LegendMark = 'dot' | 'line' | 'bar'
+export type LegendMark = 'dot' | 'diamond' | 'line' | 'bar'
 
 export interface LegendEntry {
   readonly mark: LegendMark
@@ -179,6 +188,9 @@ export function legend(canvas: Canvas, x: number, y: number, entries: readonly L
     if (mark === 'dot') {
       canvas.path(`M${n(cursor)} ${n(middle)}a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z`, style)
       cursor += 22
+    } else if (mark === 'diamond') {
+      canvas.path(diamondPath({ x: cursor + 8, y: middle }, 8), style)
+      cursor += 24
     } else if (mark === 'line') {
       canvas.path(`M${n(cursor)} ${n(middle)}h30`, style)
       cursor += 38

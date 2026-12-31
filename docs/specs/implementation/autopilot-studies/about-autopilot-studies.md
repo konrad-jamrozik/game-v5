@@ -22,6 +22,14 @@ It also keeps the audit log of each Balance pass, which needs no acceptance, bec
 
 [Balance Pass Audit Log, 2026-12-29](balance-pass-2026-12-29.md) answers _how far is the game from its Balance targets, and why?_ It found that the Factions grow faster than the Agency, and that the Odds of a Mission can be trusted while the Combat rating cannot yet. This first Balance pass only measured, and the Game designer has given it up.
 
+## Basic Autopilot AI Study, 2026-12-31, Armor, idle money, and bankruptcy
+
+[Basic Autopilot AI Study, 2026-12-31, Armor, idle money, and bankruptcy](basic-autopilot-ai-study-2026-12-31-armor-money-bankruptcy.md) answers _which of three faults of the Basic Autopilot AI are worth a repair?_ It found that only the bankruptcy is. Buying Armor earlier makes the Agency weaker at the prices of today, and the idle money is too little to matter.
+
+## Balance Pass Audit Log, 2026-12-31
+
+[Balance Pass Audit Log, 2026-12-31](balance-pass-2026-12-31.md) answers _how far is the game from its Balance targets now that the first Missions teach the most, new Agents differ, and the Basic Autopilot AI no longer runs out of money?_ It found that a Campaign can be won now, but that the Factions are still ahead of the Agency when the first dangerous Mission sites come up. It suggests eight changes, and this second Balance pass waits for the answers of the Game designer.
+
 A study answers either a general question or one the Game designer names, e.g. whether to deploy more Agents on Missions. A further study is added as a document of its own, named by its date and by the subject of a named question, rather than by changing an earlier one, so that each stays the record of its time. Only the audit log of a Balance pass grows, with each further Balance report, until the Balance pass is done or given up.
 
 # How they relate

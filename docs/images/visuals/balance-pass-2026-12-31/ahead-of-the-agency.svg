@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="584" viewBox="0 0 1060 584" role="img" aria-label="The Combat rating of the Agency beside what the Missions of each operation level need, by Turn of the Campaign. What they need are three bands: Level 2, from Turn 27 on, Level 3, from Turn 52 on, and Level 4, from Turn 82 on. The line of the Deployable Agents enters the band of level 3 at about Turn 83 and does not reach the one of level 4. Two dots on it say First one Won at Turn 56 and First one Won at Turn 108. The same before is a thin line, less than half as high from Turn 20 on. The line of All Agents lies more than twice as high as the one of the Deployable Agents." data-smallest-text="14">
+<!-- Drawn by visuals/balance-pass-2026-12-31/ahead-of-the-agency.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-axis{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#9C978A}
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallStrong{font:600 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-cross{fill:none;stroke:#B8B3A6;stroke-width:1;opacity:0}
+.v-first{fill:none;stroke:#4AA3DF;stroke-width:2.5;stroke-linejoin:round}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-firstThin{fill:none;stroke:#4AA3DF;stroke-width:1.5;opacity:.7}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-hit{fill:transparent}
+.v-leader{fill:none;stroke:#B8B3A6;stroke-width:1.2}
+.v-secondBand{fill:#F07015;opacity:.2}
+.v-third{fill:none;stroke:#B8B3A6;stroke-width:2.5;stroke-linejoin:round}
+.v-end{text-anchor:end}
+.v-halo{paint-order:stroke;stroke:#0D0D0B;stroke-width:7px;stroke-linejoin:round}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1060" height="584" fill="#0D0D0B"/>
+<rect class="v-secondBand" x="219.4" y="295.3" width="680.6" height="81"/>
+<rect class="v-secondBand" x="357.7" y="167.9" width="542.3" height="80.5"/>
+<rect class="v-secondBand" x="523.7" y="99.3" width="376.3" height="21.1"/>
+<path class="v-base" d="M70 524H900"/>
+<path class="v-grid" d="M70 460.7H900"/>
+<path class="v-grid" d="M70 397.4H900"/>
+<path class="v-grid" d="M70 334.2H900"/>
+<path class="v-grid" d="M70 270.9H900"/>
+<path class="v-grid" d="M70 207.6H900"/>
+<path class="v-grid" d="M70 144.3H900"/>
+<path class="v-grid" d="M70 81H900"/>
+<path class="v-firstThin" d="M153 487.7L180.7 443.5L208.3 439L236 469.1L263.7 459.3L291.3 453.7L319 442.9L346.7 431L374.3 415.8L402 405.6L429.7 397.8L457.3 384.4L485 371.4L512.7 356.4L540.3 339.4L568 320.2L595.7 310.8L623.3 301.9L651 294.1L678.7 287.9L706.3 283.2L734 264.6L761.7 257.7L789.3 246.5L817 245L844.7 236.8L872.3 231.8L900 221.8"/>
+<path class="v-third" d="M97.7 383.7L125.3 347.8L153 302.1L180.7 283.5L208.3 278.3L236 272.2L263.7 253.6L291.3 237.2L319 226L346.7 214.2L374.3 206L402 198.8L429.7 189.5L457.3 179.8L485 168.4L512.7 159.6L540.3 153L568 144.3L595.7 136.8L623.3 129.3L651 121.2L678.7 115.5L706.3 109.1L734 104.3L761.7 101.2L789.3 98.1L817 93.2L844.7 88.2L872.3 82L900 77.3"/>
+<path class="v-first" d="M97.7 478.8L125.3 439L153 417.4L180.7 369.9L208.3 363.6L236 372.4L263.7 354.4L291.3 343.4L319 330L346.7 320.5L374.3 311.8L402 298.4L429.7 285.8L457.3 277.3L485 263.3L512.7 254.6L540.3 245.1L568 236.2L595.7 226L623.3 213L651 205.3L678.7 196.2L706.3 191L734 183.5L761.7 181.5L789.3 180.3L817 169.1L844.7 162.2L872.3 159L900 154.9"/>
+<path class="v-leader" d="M379.9 309.1V429.1"/>
+<g class="v-tip"><title>Turn 5
+All Agents: 581
+Deployable Agents: 205
+The same before: 57</title><rect class="v-hit" x="83.8" y="44" width="27.7" height="480"/><path class="v-cross" d="M97.7 44v480"/></g>
+<g class="v-tip"><title>Turn 10
+All Agents: 861
+Deployable Agents: 317
+The same before: 61</title><rect class="v-hit" x="111.5" y="44" width="27.7" height="480"/><path class="v-cross" d="M125.3 44v480"/></g>
+<g class="v-tip"><title>Turn 15
+All Agents: 1,421
+Deployable Agents: 402
+The same before: 186</title><rect class="v-hit" x="139.2" y="44" width="27.7" height="480"/><path class="v-cross" d="M153 44v480"/></g>
+<g class="v-tip"><title>Turn 20
+All Agents: 1,741
+Deployable Agents: 676
+The same before: 302</title><rect class="v-hit" x="166.8" y="44" width="27.7" height="480"/><path class="v-cross" d="M180.7 44v480"/></g>
+<g class="v-tip"><title>Turn 25
+All Agents: 1,844
+Deployable Agents: 724
+The same before: 317</title><rect class="v-hit" x="194.5" y="44" width="27.7" height="480"/><path class="v-cross" d="M208.3 44v480"/></g>
+<g class="v-tip"><title>Turn 30
+All Agents: 1,971
+Deployable Agents: 658
+The same before: 228</title><rect class="v-hit" x="222.2" y="44" width="27.7" height="480"/><path class="v-cross" d="M236 44v480"/></g>
+<g class="v-tip"><title>Turn 35
+All Agents: 2,417
+Deployable Agents: 801
+The same before: 254</title><rect class="v-hit" x="249.8" y="44" width="27.7" height="480"/><path class="v-cross" d="M263.7 44v480"/></g>
+<g class="v-tip"><title>Turn 40
+All Agents: 2,892
+Deployable Agents: 904
+The same before: 270</title><rect class="v-hit" x="277.5" y="44" width="27.7" height="480"/><path class="v-cross" d="M291.3 44v480"/></g>
+<g class="v-tip"><title>Turn 45
+All Agents: 3,269
+Deployable Agents: 1,047
+The same before: 304</title><rect class="v-hit" x="305.2" y="44" width="27.7" height="480"/><path class="v-cross" d="M319 44v480"/></g>
+<g class="v-tip"><title>Turn 50
+All Agents: 3,722
+Deployable Agents: 1,161
+The same before: 346</title><rect class="v-hit" x="332.8" y="44" width="27.7" height="480"/><path class="v-cross" d="M346.7 44v480"/></g>
+<g class="v-tip"><title>Turn 55
+All Agents: 4,068
+Deployable Agents: 1,278
+The same before: 409</title><rect class="v-hit" x="360.5" y="44" width="27.7" height="480"/><path class="v-cross" d="M374.3 44v480"/></g>
+<g class="v-tip"><title>Turn 60
+All Agents: 4,405
+Deployable Agents: 1,479
+The same before: 457</title><rect class="v-hit" x="388.2" y="44" width="27.7" height="480"/><path class="v-cross" d="M402 44v480"/></g>
+<g class="v-tip"><title>Turn 65
+All Agents: 4,876
+Deployable Agents: 1,699
+The same before: 498</title><rect class="v-hit" x="415.8" y="44" width="27.7" height="480"/><path class="v-cross" d="M429.7 44v480"/></g>
+<g class="v-tip"><title>Turn 70
+All Agents: 5,424
+Deployable Agents: 1,863
+The same before: 577</title><rect class="v-hit" x="443.5" y="44" width="27.7" height="480"/><path class="v-cross" d="M457.3 44v480"/></g>
+<g class="v-tip"><title>Turn 75
+All Agents: 6,143
+Deployable Agents: 2,174
+The same before: 665</title><rect class="v-hit" x="471.2" y="44" width="27.7" height="480"/><path class="v-cross" d="M485 44v480"/></g>
+<g class="v-tip"><title>Turn 80
+All Agents: 6,765
+Deployable Agents: 2,389
+The same before: 784</title><rect class="v-hit" x="498.8" y="44" width="27.7" height="480"/><path class="v-cross" d="M512.7 44v480"/></g>
+<g class="v-tip"><title>Turn 85
+All Agents: 7,272
+Deployable Agents: 2,653
+The same before: 944</title><rect class="v-hit" x="526.5" y="44" width="27.7" height="480"/><path class="v-cross" d="M540.3 44v480"/></g>
+<g class="v-tip"><title>Turn 90
+All Agents: 8,002
+Deployable Agents: 2,923
+The same before: 1,165</title><rect class="v-hit" x="554.2" y="44" width="27.7" height="480"/><path class="v-cross" d="M568 44v480"/></g>
+<g class="v-tip"><title>Turn 95
+All Agents: 8,681
+Deployable Agents: 3,268
+The same before: 1,292</title><rect class="v-hit" x="581.8" y="44" width="27.7" height="480"/><path class="v-cross" d="M595.7 44v480"/></g>
+<g class="v-tip"><title>Turn 100
+All Agents: 9,430
+Deployable Agents: 3,769
+The same before: 1,423</title><rect class="v-hit" x="609.5" y="44" width="27.7" height="480"/><path class="v-cross" d="M623.3 44v480"/></g>
+<g class="v-tip"><title>Turn 105
+All Agents: 10,308
+Deployable Agents: 4,102
+The same before: 1,551</title><rect class="v-hit" x="637.2" y="44" width="27.7" height="480"/><path class="v-cross" d="M651 44v480"/></g>
+<g class="v-tip"><title>Turn 110
+All Agents: 10,963
+Deployable Agents: 4,531
+The same before: 1,660</title><rect class="v-hit" x="664.8" y="44" width="27.7" height="480"/><path class="v-cross" d="M678.7 44v480"/></g>
+<g class="v-tip"><title>Turn 115
+All Agents: 11,758
+Deployable Agents: 4,797
+The same before: 1,747</title><rect class="v-hit" x="692.5" y="44" width="27.7" height="480"/><path class="v-cross" d="M706.3 44v480"/></g>
+<g class="v-tip"><title>Turn 120
+All Agents: 12,399
+Deployable Agents: 5,207
+The same before: 2,141</title><rect class="v-hit" x="720.2" y="44" width="27.7" height="480"/><path class="v-cross" d="M734 44v480"/></g>
+<g class="v-tip"><title>Turn 125
+All Agents: 12,830
+Deployable Agents: 5,324
+The same before: 2,311</title><rect class="v-hit" x="747.8" y="44" width="27.7" height="480"/><path class="v-cross" d="M761.7 44v480"/></g>
+<g class="v-tip"><title>Turn 130
+All Agents: 13,270
+Deployable Agents: 5,392
+The same before: 2,611</title><rect class="v-hit" x="775.5" y="44" width="27.7" height="480"/><path class="v-cross" d="M789.3 44v480"/></g>
+<g class="v-tip"><title>Turn 135
+All Agents: 14,002
+Deployable Agents: 6,100
+The same before: 2,654</title><rect class="v-hit" x="803.2" y="44" width="27.7" height="480"/><path class="v-cross" d="M817 44v480"/></g>
+<g class="v-tip"><title>Turn 140
+All Agents: 14,786
+Deployable Agents: 6,575
+The same before: 2,905</title><rect class="v-hit" x="830.8" y="44" width="27.7" height="480"/><path class="v-cross" d="M844.7 44v480"/></g>
+<g class="v-tip"><title>Turn 145
+All Agents: 15,824
+Deployable Agents: 6,807
+The same before: 3,068</title><rect class="v-hit" x="858.5" y="44" width="27.7" height="480"/><path class="v-cross" d="M872.3 44v480"/></g>
+<g class="v-tip"><title>Turn 150
+All Agents: 16,674
+Deployable Agents: 7,127
+The same before: 3,422</title><rect class="v-hit" x="886.2" y="44" width="13.8" height="480"/><path class="v-cross" d="M900 44v480"/></g>
+<g class="v-tip"><title>First one Won at Turn 56</title><circle class="v-firstDot" cx="379.9" cy="309.1" r="7"/><circle class="v-hit" cx="379.9" cy="309.1" r="13"/></g>
+<g class="v-tip"><title>First one Won at Turn 108</title><circle class="v-firstDot" cx="667.6" cy="199.8" r="7"/><circle class="v-hit" cx="667.6" cy="199.8" r="13"/></g>
+<text class="v-tick v-end" x="60" y="529" textLength="25.2" lengthAdjust="spacingAndGlyphs">125</text>
+<text class="v-tick v-end" x="60" y="465.7" textLength="25.2" lengthAdjust="spacingAndGlyphs">250</text>
+<text class="v-tick v-end" x="60" y="402.4" textLength="25.2" lengthAdjust="spacingAndGlyphs">500</text>
+<text class="v-tick v-end" x="60" y="339.2" textLength="42" lengthAdjust="spacingAndGlyphs">1,000</text>
+<text class="v-tick v-end" x="60" y="275.9" textLength="42" lengthAdjust="spacingAndGlyphs">2,000</text>
+<text class="v-tick v-end" x="60" y="212.6" textLength="42" lengthAdjust="spacingAndGlyphs">4,000</text>
+<text class="v-tick v-end" x="60" y="149.3" textLength="42" lengthAdjust="spacingAndGlyphs">8,000</text>
+<text class="v-tick v-end" x="60" y="86" textLength="50.4" lengthAdjust="spacingAndGlyphs">16,000</text>
+<text class="v-tick v-middle" x="70" y="546" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-middle" x="208.3" y="546" textLength="16.8" lengthAdjust="spacingAndGlyphs">25</text>
+<text class="v-tick v-middle" x="346.7" y="546" textLength="16.8" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-tick v-middle" x="485" y="546" textLength="16.8" lengthAdjust="spacingAndGlyphs">75</text>
+<text class="v-tick v-middle" x="623.3" y="546" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-tick v-middle" x="761.7" y="546" textLength="25.2" lengthAdjust="spacingAndGlyphs">125</text>
+<text class="v-tick v-middle" x="900" y="546" textLength="25.2" lengthAdjust="spacingAndGlyphs">150</text>
+<text class="v-axis v-end" x="900" y="570" textLength="146.3" lengthAdjust="spacingAndGlyphs">Turn of the Campaign</text>
+<text class="v-axis" x="70" y="28" textLength="310.3" lengthAdjust="spacingAndGlyphs">Combat rating, each step twice the one below</text>
+<text class="v-smallStrong v-end" x="890" y="366.3" textLength="165.9" lengthAdjust="spacingAndGlyphs">Level 2, from Turn 27 on</text>
+<text class="v-smallStrong" x="369.7" y="238.3" textLength="166.3" lengthAdjust="spacingAndGlyphs">Level 3, from Turn 52 on</text>
+<text class="v-smallStrong v-end" x="511.7" y="120.3" textLength="167.2" lengthAdjust="spacingAndGlyphs">Level 4, from Turn 82 on</text>
+<text class="v-smallStrong" x="914" y="82.3" textLength="70.5" lengthAdjust="spacingAndGlyphs">All Agents</text>
+<text class="v-smallStrong" x="914" y="159.9" textLength="129.5" lengthAdjust="spacingAndGlyphs">Deployable Agents</text>
+<text class="v-smallStrong" x="914" y="226.8" textLength="116.6" lengthAdjust="spacingAndGlyphs">The same before</text>
+<text class="v-smallBody v-halo" x="379.9" y="445.1" textLength="165.8" lengthAdjust="spacingAndGlyphs">First one Won at Turn 56</text>
+<text class="v-smallBody v-halo" x="667.6" y="226.8" textLength="172.3" lengthAdjust="spacingAndGlyphs">First one Won at Turn 108</text>
+</svg>

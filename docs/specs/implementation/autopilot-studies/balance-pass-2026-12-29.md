@@ -612,7 +612,7 @@ What the time brought, and what should change next time:
 
 # What is still open
 
-No Variant was tried, so all [suggested changes](#suggested-changes) wait for the next Balance pass. Nothing of this begins before the Game designer has answered, and each step waits for the one before it.
+No Variant was tried, so all [suggested changes](#suggested-changes) went on to the next Balance pass. [What became of each](balance-pass-2026-12-31.md#what-became-of-the-first-suggestions) stands in its audit log. This was the plan until then:
 
 1. **The Game designer chooses** which suggestions may be tried and gives the [Permission levels](../mandatory/balancing.md#glossary). Suggestion 5 is dropped: on 2026-12-31 the Game designer said that a single Turn is on purpose. Suggestions 1 to 4 need level 2 for the clock of the Factions, Recovery and research, and [Attribute points](../../design/mechanics/attributes.md#glossary), and suggestion 6 needs it for the Basic Autopilot AI.
 2. **The agent would begin with the Basic Autopilot AI,** in a study of its own, because the values would otherwise be tuned to a Player who makes its mistakes. On 2026-12-28 the Game designer had wanted it to wait until the game is balanced, so this is for them to decide.
@@ -620,7 +620,7 @@ No Variant was tried, so all [suggested changes](#suggested-changes) wait for th
 4. **Suggestion 7** needs about 500 Tactical combats and no Campaign.
 5. **Suggestions 8 and 9 come last and together,** because each makes the Odds sample stale.
 
-Two rules of the Balance passes themselves are open as well:
+Two rules of the Balance passes themselves were open as well. The first is decided since then, and the second is [asked again](balance-pass-2026-12-31.md#what-is-still-open):
 
 - **The Balance target for Response Missions of operation level 3** counts the first 100 Turns. With suggestion 1 the first of them would come at about Turn 68, so the agent would count until Turn 150.
 - **Some values belong to no Balance category,** so nobody may change them: what an Upgrade does, the [Agent cap](../../design/mechanics/domain-model.md#agency-and-agents) at the start, and with how many Agents and with which level, Weapon, and Armor a Campaign starts. The agent suggests a category of their own.

@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="594" viewBox="0 0 1060 594" role="img" aria-label="Four small charts by the Turn of the Campaign, each with one line for Now and one for In the first Balance report. Panic rises to 20% at about Turn 83, and before it was Turn 72. Serving Agents are 65 after Turn 100, and before it was 40. The Combat rating of the Deployable Agents is 3,769 after Turn 100, and before it was 1,423. Money left at the end of a Turn is a little more than before. Wanted: at most 20% Panic after Turn 100." data-smallest-text="14">
+<!-- Drawn by visuals/balance-pass-2026-12-31/course-of-a-campaign.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-axis{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#9C978A}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-cross{fill:none;stroke:#B8B3A6;stroke-width:1;opacity:0}
+.v-first{fill:none;stroke:#4AA3DF;stroke-width:2.5;stroke-linejoin:round}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-hit{fill:transparent}
+.v-ideal{fill:none;stroke:#E8E4D8;stroke-width:1.5;stroke-dasharray:5 5}
+.v-third{fill:none;stroke:#B8B3A6;stroke-width:2.5;stroke-linejoin:round}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1060" height="594" fill="#0D0D0B"/>
+<path class="v-base" d="M64 254H484"/>
+<path class="v-grid" d="M64 211.5H484"/>
+<path class="v-grid" d="M64 169H484"/>
+<path class="v-grid" d="M64 126.5H484"/>
+<path class="v-grid" d="M64 84H484"/>
+<path class="v-ideal" d="M64 211.5H484"/>
+<path class="v-third" d="M92 254L120 251.9L148 247.6L176 241.3L204 234.9L232 225.3L260 213.6L288 199.8L316 181.3L344 163.7L372 140.3L400 118L428 96.3L456 84.4"/>
+<path class="v-first" d="M92 254H120L148 249.8L176 245.5L204 242.5L232 237L260 227.7L288 215.5L316 200.9L344 187.7L372 171.1L400 156.3L428 141.4L456 126.5L484 116.3"/>
+<path class="v-base" d="M604 254H1024"/>
+<path class="v-grid" d="M604 197.3H1024"/>
+<path class="v-grid" d="M604 140.7H1024"/>
+<path class="v-grid" d="M604 84H1024"/>
+<path class="v-third" d="M632 238.4L660 225.7H688L716 212.9L744 205.8L772 198.8L800 197.3H828H856H884H912L940 187.4L968 169L996 161.9"/>
+<path class="v-first" d="M632 238.4L660 225.7L688 221.4L716 207.3L744 201.6L772 197.3L800 193.1L828 183.2L856 169L884 161.9L912 147.8L940 143.5L968 140.7L996 133.6L1024 112.3"/>
+<path class="v-base" d="M64 534H484"/>
+<path class="v-grid" d="M64 491.5H484"/>
+<path class="v-grid" d="M64 449H484"/>
+<path class="v-grid" d="M64 406.5H484"/>
+<path class="v-grid" d="M64 364H484"/>
+<path class="v-third" d="M92 532.7L120 527.6L148 529.2L176 528.3L204 526.6L232 524.3L260 521.7L288 517.3L316 509.2L344 503.8L372 498.6L400 489L428 479L456 472.2"/>
+<path class="v-first" d="M92 527.3L120 519.6L148 520L176 514.8L204 509.3L232 502.6L260 494.4L288 483.2L316 471.9L344 453.9L372 437.7L400 423.4L428 419.4L456 394.3L484 382.6"/>
+<path class="v-base" d="M604 534H1024"/>
+<path class="v-grid" d="M604 477.3H1024"/>
+<path class="v-grid" d="M604 420.7H1024"/>
+<path class="v-grid" d="M604 364H1024"/>
+<path class="v-third" d="M632 497.3L660 500.8L688 450.6L716 487.4L744 466.4L772 460.7L800 458.7L828 458.5L856 457.4L884 461.7L912 460.1L940 460.8L968 456.7L996 448.2"/>
+<path class="v-first" d="M632 493.8L660 477.7L688 501.6L716 480.8L744 460L772 454.5L800 457.5L828 453.6L856 445.5L884 437.6L912 431.4L940 430.4L968 422.8L996 413.1L1024 406.8"/>
+<g class="v-tip"><title>Panic, Turn 10
+Now: 0%
+In the first Balance report: 0%</title><rect class="v-hit" x="78" y="84" width="28" height="170"/><path class="v-cross" d="M92 84v170"/></g>
+<g class="v-tip"><title>Panic, Turn 20
+Now: 0%
+In the first Balance report: 1%</title><rect class="v-hit" x="106" y="84" width="28" height="170"/><path class="v-cross" d="M120 84v170"/></g>
+<g class="v-tip"><title>Panic, Turn 30
+Now: 2%
+In the first Balance report: 3%</title><rect class="v-hit" x="134" y="84" width="28" height="170"/><path class="v-cross" d="M148 84v170"/></g>
+<g class="v-tip"><title>Panic, Turn 40
+Now: 4%
+In the first Balance report: 6%</title><rect class="v-hit" x="162" y="84" width="28" height="170"/><path class="v-cross" d="M176 84v170"/></g>
+<g class="v-tip"><title>Panic, Turn 50
+Now: 5.4%
+In the first Balance report: 9%</title><rect class="v-hit" x="190" y="84" width="28" height="170"/><path class="v-cross" d="M204 84v170"/></g>
+<g class="v-tip"><title>Panic, Turn 60
+Now: 8%
+In the first Balance report: 13.5%</title><rect class="v-hit" x="218" y="84" width="28" height="170"/><path class="v-cross" d="M232 84v170"/></g>
+<g class="v-tip"><title>Panic, Turn 70
+Now: 12.4%
+In the first Balance report: 19%</title><rect class="v-hit" x="246" y="84" width="28" height="170"/><path class="v-cross" d="M260 84v170"/></g>
+<g class="v-tip"><title>Panic, Turn 80
+Now: 18.1%
+In the first Balance report: 25.5%</title><rect class="v-hit" x="274" y="84" width="28" height="170"/><path class="v-cross" d="M288 84v170"/></g>
+<g class="v-tip"><title>Panic, Turn 90
+Now: 25%
+In the first Balance report: 34.2%</title><rect class="v-hit" x="302" y="84" width="28" height="170"/><path class="v-cross" d="M316 84v170"/></g>
+<g class="v-tip"><title>Panic, Turn 100
+Now: 31.2%
+In the first Balance report: 42.5%</title><rect class="v-hit" x="330" y="84" width="28" height="170"/><path class="v-cross" d="M344 84v170"/></g>
+<g class="v-tip"><title>Panic, Turn 110
+Now: 39%
+In the first Balance report: 53.5%</title><rect class="v-hit" x="358" y="84" width="28" height="170"/><path class="v-cross" d="M372 84v170"/></g>
+<g class="v-tip"><title>Panic, Turn 120
+Now: 46%
+In the first Balance report: 64%</title><rect class="v-hit" x="386" y="84" width="28" height="170"/><path class="v-cross" d="M400 84v170"/></g>
+<g class="v-tip"><title>Panic, Turn 130
+Now: 53%
+In the first Balance report: 74.2%</title><rect class="v-hit" x="414" y="84" width="28" height="170"/><path class="v-cross" d="M428 84v170"/></g>
+<g class="v-tip"><title>Panic, Turn 140
+Now: 60%
+In the first Balance report: 79.8%</title><rect class="v-hit" x="442" y="84" width="28" height="170"/><path class="v-cross" d="M456 84v170"/></g>
+<g class="v-tip"><title>Panic, Turn 150
+Now: 64.8%
+In the first Balance report: –</title><rect class="v-hit" x="470" y="84" width="14" height="170"/><path class="v-cross" d="M484 84v170"/></g>
+<g class="v-tip"><title>Serving Agents, Turn 10
+Now: 11
+In the first Balance report: 11</title><rect class="v-hit" x="618" y="84" width="28" height="170"/><path class="v-cross" d="M632 84v170"/></g>
+<g class="v-tip"><title>Serving Agents, Turn 20
+Now: 20
+In the first Balance report: 20</title><rect class="v-hit" x="646" y="84" width="28" height="170"/><path class="v-cross" d="M660 84v170"/></g>
+<g class="v-tip"><title>Serving Agents, Turn 30
+Now: 23
+In the first Balance report: 20</title><rect class="v-hit" x="674" y="84" width="28" height="170"/><path class="v-cross" d="M688 84v170"/></g>
+<g class="v-tip"><title>Serving Agents, Turn 40
+Now: 33
+In the first Balance report: 29</title><rect class="v-hit" x="702" y="84" width="28" height="170"/><path class="v-cross" d="M716 84v170"/></g>
+<g class="v-tip"><title>Serving Agents, Turn 50
+Now: 37
+In the first Balance report: 34</title><rect class="v-hit" x="730" y="84" width="28" height="170"/><path class="v-cross" d="M744 84v170"/></g>
+<g class="v-tip"><title>Serving Agents, Turn 60
+Now: 40
+In the first Balance report: 39</title><rect class="v-hit" x="758" y="84" width="28" height="170"/><path class="v-cross" d="M772 84v170"/></g>
+<g class="v-tip"><title>Serving Agents, Turn 70
+Now: 43
+In the first Balance report: 40</title><rect class="v-hit" x="786" y="84" width="28" height="170"/><path class="v-cross" d="M800 84v170"/></g>
+<g class="v-tip"><title>Serving Agents, Turn 80
+Now: 50
+In the first Balance report: 40</title><rect class="v-hit" x="814" y="84" width="28" height="170"/><path class="v-cross" d="M828 84v170"/></g>
+<g class="v-tip"><title>Serving Agents, Turn 90
+Now: 60
+In the first Balance report: 40</title><rect class="v-hit" x="842" y="84" width="28" height="170"/><path class="v-cross" d="M856 84v170"/></g>
+<g class="v-tip"><title>Serving Agents, Turn 100
+Now: 65
+In the first Balance report: 40</title><rect class="v-hit" x="870" y="84" width="28" height="170"/><path class="v-cross" d="M884 84v170"/></g>
+<g class="v-tip"><title>Serving Agents, Turn 110
+Now: 75
+In the first Balance report: 40</title><rect class="v-hit" x="898" y="84" width="28" height="170"/><path class="v-cross" d="M912 84v170"/></g>
+<g class="v-tip"><title>Serving Agents, Turn 120
+Now: 78
+In the first Balance report: 47</title><rect class="v-hit" x="926" y="84" width="28" height="170"/><path class="v-cross" d="M940 84v170"/></g>
+<g class="v-tip"><title>Serving Agents, Turn 130
+Now: 80
+In the first Balance report: 60</title><rect class="v-hit" x="954" y="84" width="28" height="170"/><path class="v-cross" d="M968 84v170"/></g>
+<g class="v-tip"><title>Serving Agents, Turn 140
+Now: 85
+In the first Balance report: 65</title><rect class="v-hit" x="982" y="84" width="28" height="170"/><path class="v-cross" d="M996 84v170"/></g>
+<g class="v-tip"><title>Serving Agents, Turn 150
+Now: 100
+In the first Balance report: –</title><rect class="v-hit" x="1010" y="84" width="14" height="170"/><path class="v-cross" d="M1024 84v170"/></g>
+<g class="v-tip"><title>Combat rating of the Deployable Agents, Turn 10
+Now: 317
+In the first Balance report: 61</title><rect class="v-hit" x="78" y="364" width="28" height="170"/><path class="v-cross" d="M92 364v170"/></g>
+<g class="v-tip"><title>Combat rating of the Deployable Agents, Turn 20
+Now: 676
+In the first Balance report: 302</title><rect class="v-hit" x="106" y="364" width="28" height="170"/><path class="v-cross" d="M120 364v170"/></g>
+<g class="v-tip"><title>Combat rating of the Deployable Agents, Turn 30
+Now: 658
+In the first Balance report: 228</title><rect class="v-hit" x="134" y="364" width="28" height="170"/><path class="v-cross" d="M148 364v170"/></g>
+<g class="v-tip"><title>Combat rating of the Deployable Agents, Turn 40
+Now: 904
+In the first Balance report: 270</title><rect class="v-hit" x="162" y="364" width="28" height="170"/><path class="v-cross" d="M176 364v170"/></g>
+<g class="v-tip"><title>Combat rating of the Deployable Agents, Turn 50
+Now: 1,161
+In the first Balance report: 346</title><rect class="v-hit" x="190" y="364" width="28" height="170"/><path class="v-cross" d="M204 364v170"/></g>
+<g class="v-tip"><title>Combat rating of the Deployable Agents, Turn 60
+Now: 1,479
+In the first Balance report: 457</title><rect class="v-hit" x="218" y="364" width="28" height="170"/><path class="v-cross" d="M232 364v170"/></g>
+<g class="v-tip"><title>Combat rating of the Deployable Agents, Turn 70
+Now: 1,863
+In the first Balance report: 577</title><rect class="v-hit" x="246" y="364" width="28" height="170"/><path class="v-cross" d="M260 364v170"/></g>
+<g class="v-tip"><title>Combat rating of the Deployable Agents, Turn 80
+Now: 2,389
+In the first Balance report: 784</title><rect class="v-hit" x="274" y="364" width="28" height="170"/><path class="v-cross" d="M288 364v170"/></g>
+<g class="v-tip"><title>Combat rating of the Deployable Agents, Turn 90
+Now: 2,923
+In the first Balance report: 1,166</title><rect class="v-hit" x="302" y="364" width="28" height="170"/><path class="v-cross" d="M316 364v170"/></g>
+<g class="v-tip"><title>Combat rating of the Deployable Agents, Turn 100
+Now: 3,769
+In the first Balance report: 1,423</title><rect class="v-hit" x="330" y="364" width="28" height="170"/><path class="v-cross" d="M344 364v170"/></g>
+<g class="v-tip"><title>Combat rating of the Deployable Agents, Turn 110
+Now: 4,531
+In the first Balance report: 1,668</title><rect class="v-hit" x="358" y="364" width="28" height="170"/><path class="v-cross" d="M372 364v170"/></g>
+<g class="v-tip"><title>Combat rating of the Deployable Agents, Turn 120
+Now: 5,207
+In the first Balance report: 2,120</title><rect class="v-hit" x="386" y="364" width="28" height="170"/><path class="v-cross" d="M400 364v170"/></g>
+<g class="v-tip"><title>Combat rating of the Deployable Agents, Turn 130
+Now: 5,392
+In the first Balance report: 2,587</title><rect class="v-hit" x="414" y="364" width="28" height="170"/><path class="v-cross" d="M428 364v170"/></g>
+<g class="v-tip"><title>Combat rating of the Deployable Agents, Turn 140
+Now: 6,575
+In the first Balance report: 2,906</title><rect class="v-hit" x="442" y="364" width="28" height="170"/><path class="v-cross" d="M456 364v170"/></g>
+<g class="v-tip"><title>Combat rating of the Deployable Agents, Turn 150
+Now: 7,127
+In the first Balance report: –</title><rect class="v-hit" x="470" y="364" width="14" height="170"/><path class="v-cross" d="M484 364v170"/></g>
+<g class="v-tip"><title>Money left at the end of a Turn, Turn 10
+Now: 709
+In the first Balance report: 648</title><rect class="v-hit" x="618" y="364" width="28" height="170"/><path class="v-cross" d="M632 364v170"/></g>
+<g class="v-tip"><title>Money left at the end of a Turn, Turn 20
+Now: 993
+In the first Balance report: 586</title><rect class="v-hit" x="646" y="364" width="28" height="170"/><path class="v-cross" d="M660 364v170"/></g>
+<g class="v-tip"><title>Money left at the end of a Turn, Turn 30
+Now: 572
+In the first Balance report: 1,472</title><rect class="v-hit" x="674" y="364" width="28" height="170"/><path class="v-cross" d="M688 364v170"/></g>
+<g class="v-tip"><title>Money left at the end of a Turn, Turn 40
+Now: 939
+In the first Balance report: 822</title><rect class="v-hit" x="702" y="364" width="28" height="170"/><path class="v-cross" d="M716 364v170"/></g>
+<g class="v-tip"><title>Money left at the end of a Turn, Turn 50
+Now: 1,306
+In the first Balance report: 1,193</title><rect class="v-hit" x="730" y="364" width="28" height="170"/><path class="v-cross" d="M744 364v170"/></g>
+<g class="v-tip"><title>Money left at the end of a Turn, Turn 60
+Now: 1,403
+In the first Balance report: 1,294</title><rect class="v-hit" x="758" y="364" width="28" height="170"/><path class="v-cross" d="M772 364v170"/></g>
+<g class="v-tip"><title>Money left at the end of a Turn, Turn 70
+Now: 1,350
+In the first Balance report: 1,329</title><rect class="v-hit" x="786" y="364" width="28" height="170"/><path class="v-cross" d="M800 364v170"/></g>
+<g class="v-tip"><title>Money left at the end of a Turn, Turn 80
+Now: 1,419
+In the first Balance report: 1,332</title><rect class="v-hit" x="814" y="364" width="28" height="170"/><path class="v-cross" d="M828 364v170"/></g>
+<g class="v-tip"><title>Money left at the end of a Turn, Turn 90
+Now: 1,561
+In the first Balance report: 1,351</title><rect class="v-hit" x="842" y="364" width="28" height="170"/><path class="v-cross" d="M856 364v170"/></g>
+<g class="v-tip"><title>Money left at the end of a Turn, Turn 100
+Now: 1,701
+In the first Balance report: 1,276</title><rect class="v-hit" x="870" y="364" width="28" height="170"/><path class="v-cross" d="M884 364v170"/></g>
+<g class="v-tip"><title>Money left at the end of a Turn, Turn 110
+Now: 1,810
+In the first Balance report: 1,305</title><rect class="v-hit" x="898" y="364" width="28" height="170"/><path class="v-cross" d="M912 364v170"/></g>
+<g class="v-tip"><title>Money left at the end of a Turn, Turn 120
+Now: 1,828
+In the first Balance report: 1,292</title><rect class="v-hit" x="926" y="364" width="28" height="170"/><path class="v-cross" d="M940 364v170"/></g>
+<g class="v-tip"><title>Money left at the end of a Turn, Turn 130
+Now: 1,962
+In the first Balance report: 1,365</title><rect class="v-hit" x="954" y="364" width="28" height="170"/><path class="v-cross" d="M968 364v170"/></g>
+<g class="v-tip"><title>Money left at the end of a Turn, Turn 140
+Now: 2,134
+In the first Balance report: 1,514</title><rect class="v-hit" x="982" y="364" width="28" height="170"/><path class="v-cross" d="M996 364v170"/></g>
+<g class="v-tip"><title>Money left at the end of a Turn, Turn 150
+Now: 2,244
+In the first Balance report: –</title><rect class="v-hit" x="1010" y="364" width="14" height="170"/><path class="v-cross" d="M1024 364v170"/></g>
+<path class="v-first" d="M16 19h30"/>
+<path class="v-third" d="M114.6 19h30"/>
+<path class="v-ideal" d="M356.7 19h30"/>
+<text class="v-smallNote" x="54" y="24" textLength="30.6" lengthAdjust="spacingAndGlyphs">Now</text>
+<text class="v-smallNote" x="152.6" y="24" textLength="174.1" lengthAdjust="spacingAndGlyphs">In the first Balance report</text>
+<text class="v-smallNote" x="394.7" y="24" textLength="286.6" lengthAdjust="spacingAndGlyphs">Wanted: at most 20% Panic after Turn 100</text>
+<text class="v-tick v-end" x="54" y="259" textLength="16.8" lengthAdjust="spacingAndGlyphs">0%</text>
+<text class="v-tick v-end" x="54" y="216.5" textLength="25.2" lengthAdjust="spacingAndGlyphs">20%</text>
+<text class="v-tick v-end" x="54" y="174" textLength="25.2" lengthAdjust="spacingAndGlyphs">40%</text>
+<text class="v-tick v-end" x="54" y="131.5" textLength="25.2" lengthAdjust="spacingAndGlyphs">60%</text>
+<text class="v-tick v-end" x="54" y="89" textLength="25.2" lengthAdjust="spacingAndGlyphs">80%</text>
+<text class="v-tick v-middle" x="64" y="276" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-middle" x="204" y="276" textLength="16.8" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-tick v-middle" x="344" y="276" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-tick v-middle" x="484" y="276" textLength="25.2" lengthAdjust="spacingAndGlyphs">150</text>
+<text class="v-axis v-end" x="484" y="300" textLength="146.3" lengthAdjust="spacingAndGlyphs">Turn of the Campaign</text>
+<text class="v-axis" x="64" y="68" textLength="38.1" lengthAdjust="spacingAndGlyphs">Panic</text>
+<text class="v-tick v-end" x="594" y="259" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-end" x="594" y="202.3" textLength="16.8" lengthAdjust="spacingAndGlyphs">40</text>
+<text class="v-tick v-end" x="594" y="145.7" textLength="16.8" lengthAdjust="spacingAndGlyphs">80</text>
+<text class="v-tick v-end" x="594" y="89" textLength="25.2" lengthAdjust="spacingAndGlyphs">120</text>
+<text class="v-tick v-middle" x="604" y="276" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-middle" x="744" y="276" textLength="16.8" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-tick v-middle" x="884" y="276" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-tick v-middle" x="1024" y="276" textLength="25.2" lengthAdjust="spacingAndGlyphs">150</text>
+<text class="v-axis v-end" x="1024" y="300" textLength="146.3" lengthAdjust="spacingAndGlyphs">Turn of the Campaign</text>
+<text class="v-axis" x="604" y="68" textLength="103.1" lengthAdjust="spacingAndGlyphs">Serving Agents</text>
+<text class="v-tick v-end" x="54" y="539" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-end" x="54" y="496.5" textLength="42" lengthAdjust="spacingAndGlyphs">2,000</text>
+<text class="v-tick v-end" x="54" y="454" textLength="42" lengthAdjust="spacingAndGlyphs">4,000</text>
+<text class="v-tick v-end" x="54" y="411.5" textLength="42" lengthAdjust="spacingAndGlyphs">6,000</text>
+<text class="v-tick v-end" x="54" y="369" textLength="42" lengthAdjust="spacingAndGlyphs">8,000</text>
+<text class="v-tick v-middle" x="64" y="556" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-middle" x="204" y="556" textLength="16.8" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-tick v-middle" x="344" y="556" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-tick v-middle" x="484" y="556" textLength="25.2" lengthAdjust="spacingAndGlyphs">150</text>
+<text class="v-axis v-end" x="484" y="580" textLength="146.3" lengthAdjust="spacingAndGlyphs">Turn of the Campaign</text>
+<text class="v-axis" x="64" y="348" textLength="269.9" lengthAdjust="spacingAndGlyphs">Combat rating of the Deployable Agents</text>
+<text class="v-tick v-end" x="594" y="539" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-end" x="594" y="482.3" textLength="42" lengthAdjust="spacingAndGlyphs">1,000</text>
+<text class="v-tick v-end" x="594" y="425.7" textLength="42" lengthAdjust="spacingAndGlyphs">2,000</text>
+<text class="v-tick v-end" x="594" y="369" textLength="42" lengthAdjust="spacingAndGlyphs">3,000</text>
+<text class="v-tick v-middle" x="604" y="556" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-middle" x="744" y="556" textLength="16.8" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-tick v-middle" x="884" y="556" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-tick v-middle" x="1024" y="556" textLength="25.2" lengthAdjust="spacingAndGlyphs">150</text>
+<text class="v-axis v-end" x="1024" y="580" textLength="146.3" lengthAdjust="spacingAndGlyphs">Turn of the Campaign</text>
+<text class="v-axis" x="604" y="348" textLength="205.3" lengthAdjust="spacingAndGlyphs">Money left at the end of a Turn</text>
+</svg>

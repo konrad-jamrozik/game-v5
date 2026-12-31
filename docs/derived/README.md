@@ -24,7 +24,7 @@ These informative views are derived from the registered Markdown specifications.
 | Implementation     | Mandatory         | 11             |
 | Implementation     | Guidance          | 6              |
 | Implementation     | Recipes           | 2              |
-| Implementation     | Autopilot Studies | 3              |
+| Implementation     | Autopilot Studies | 5              |
 
 ## Conventions
 
@@ -193,4 +193,6 @@ These informative views are derived from the registered Markdown specifications.
 | --- | --- | --- |
 | AISTUDY1 | [Basic Autopilot AI Study, 2026-11-25](../specs/implementation/autopilot-studies/basic-autopilot-ai-study-2026-11-25.md) | What the Autopilot Lab study of the Basic Autopilot AI of 2026-11-25 measured, the root causes of its defeats it found, the changes it tried and how each worked, and the balance issues it suggests, with retreat and in a follow-up without it. |
 | AISTUDY4 | [Basic Autopilot AI Study, 2026-11-27, current AI](../specs/implementation/autopilot-studies/basic-autopilot-ai-study-2026-11-27-current-ai.md) | What the Autopilot Lab study of 2026-11-27 measured of the Basic Autopilot AI after the exhaustion factor of the Combat rating, a Combat margin of 120%, and 2 Enemies per Agent, the root causes of its defeats and of its highest-rated losses, and the change it proposes. |
+| AISTUDY5 | [Basic Autopilot AI Study, 2026-12-31, Armor, idle money, and bankruptcy](../specs/implementation/autopilot-studies/basic-autopilot-ai-study-2026-12-31-armor-money-bankruptcy.md) | What the study of 2026-12-31 found about three faults that the first Balance report had named, i.e. that the Basic Autopilot AI hardly ever buys an Armor, that it leaves money idle, and that it goes bankrupt: their causes, each form of each repair with what came of it, and the one repair that is in the game. |
 | BPSTUDY1 | [Balance Pass Audit Log, 2026-12-29](../specs/implementation/autopilot-studies/balance-pass-2026-12-29.md) | What came of the first Balance pass, which is given up, and what its Balance report of 2026-12-29 measured of the game with unchanged values: how far it was from its Balance targets and why, how well the Combat rating and the Odds of a Mission foretold the winner, which changes the agent suggests, and where the time went. |
+| BPSTUDY2 | [Balance Pass Audit Log, 2026-12-31](../specs/implementation/autopilot-studies/balance-pass-2026-12-31.md) | What came of the second Balance pass, and what its Balance report of 2026-12-31 measured of the game: how far it was from its Balance targets and why, what the changes since the first Balance report had brought, which further changes the agent suggests, and where the time went. |

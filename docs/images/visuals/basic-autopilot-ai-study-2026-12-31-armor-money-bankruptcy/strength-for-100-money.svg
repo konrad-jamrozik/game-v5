@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="622" viewBox="0 0 1060 622" role="img" aria-label="Fifteen purchases, each with a bar for How much stronger the Strike team gets for 100 money. The longest bars are those of the rifle with 1.52%, of 8 more places in Transport with 0.99%, of a faster recovery of Health with 0.89%, and of the augmented rifle with 0.83%. The best Armor for its money is the padded jacket with 0.37%. All Armor above a reinforced ballistic vest, the machine gun, and the laser Weapons are grey, i.e. Not unlocked at Turn 100." data-smallest-text="14">
+<!-- Drawn by visuals/basic-autopilot-ai-study-2026-12-31-armor-money-bankruptcy/strength-for-100-money.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-axis{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#9C978A}
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-value{font:500 16px "JetBrains Mono", Consolas, monospace;fill:#E8E4D8}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-firstFill{fill:#4AA3DF}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-secondFill{fill:#F07015}
+.v-thirdFill{fill:#B8B3A6}
+.v-end{text-anchor:end}
+.v-halo{paint-order:stroke;stroke:#0D0D0B;stroke-width:7px;stroke-linejoin:round}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1060" height="622" fill="#0D0D0B"/>
+<path class="v-base" d="M304 52V562"/>
+<path class="v-grid" d="M469 52V562"/>
+<path class="v-grid" d="M634 52V562"/>
+<path class="v-grid" d="M799 52V562"/>
+<path class="v-grid" d="M964 52V562"/>
+<g class="v-tip"><title>Rifle: 1.52% for 100 money
+Price: 30 money
+Unlocked at Turn 100: 10 of 15 Campaigns</title><rect class="v-firstFill" x="304" y="59" width="627" height="20" rx="2"/></g>
+<g class="v-tip"><title>Transport cap, 8 more places: 0.99% for 100 money
+Price: 1,500 money
+Unlocked at Turn 100: Always</title><rect class="v-firstFill" x="304" y="93" width="408.4" height="20" rx="2"/></g>
+<g class="v-tip"><title>Faster recovery of Health: 0.89% for 100 money
+Price: 1,000 money
+Unlocked at Turn 100: Always</title><rect class="v-firstFill" x="304" y="127" width="367.1" height="20" rx="2"/></g>
+<g class="v-tip"><title>Augmented rifle: 0.83% for 100 money
+Price: 80 money
+Unlocked at Turn 100: 19 of 24 Campaigns</title><rect class="v-firstFill" x="304" y="161" width="342.4" height="20" rx="2"/></g>
+<g class="v-tip"><title>Laser pistol: 0.54% for 100 money
+Price: 300 money
+Unlocked at Turn 100: 0 of 24 Campaigns</title><rect class="v-thirdFill" x="304" y="195" width="222.8" height="20" rx="2"/></g>
+<g class="v-tip"><title>Machine gun: 0.43% for 100 money
+Price: 140 money
+Unlocked at Turn 100: 0 of 24 Campaigns</title><rect class="v-thirdFill" x="304" y="229" width="177.4" height="20" rx="2"/></g>
+<g class="v-tip"><title>Padded jacket: 0.37% for 100 money
+Price: 50 money
+Unlocked at Turn 100: 24 of 24 Campaigns</title><rect class="v-secondFill" x="304" y="263" width="152.6" height="20" rx="2"/></g>
+<g class="v-tip"><title>Ballistic vest: 0.36% for 100 money
+Price: 200 money
+Unlocked at Turn 100: 19 of 24 Campaigns</title><rect class="v-secondFill" x="304" y="297" width="148.5" height="20" rx="2"/></g>
+<g class="v-tip"><title>Reinforced ballistic vest: 0.33% for 100 money
+Price: 270 money
+Unlocked at Turn 100: 19 of 24 Campaigns</title><rect class="v-secondFill" x="304" y="331" width="136.1" height="20" rx="2"/></g>
+<g class="v-tip"><title>Tactical armor: 0.28% for 100 money
+Price: 500 money
+Unlocked at Turn 100: 0 of 24 Campaigns</title><rect class="v-thirdFill" x="304" y="365" width="115.5" height="20" rx="2"/></g>
+<g class="v-tip"><title>Augmented laser rifle: 0.18% for 100 money
+Price: 1,000 money
+Unlocked at Turn 100: 0 of 24 Campaigns</title><rect class="v-thirdFill" x="304" y="399" width="74.3" height="20" rx="2"/></g>
+<g class="v-tip"><title>Battle suit: 0.14% for 100 money
+Price: 1,200 money
+Unlocked at Turn 100: 0 of 24 Campaigns</title><rect class="v-thirdFill" x="304" y="433" width="57.8" height="20" rx="2"/></g>
+<g class="v-tip"><title>Laser rifle: 0.13% for 100 money
+Price: 800 money
+Unlocked at Turn 100: 0 of 24 Campaigns</title><rect class="v-thirdFill" x="304" y="467" width="53.6" height="20" rx="2"/></g>
+<g class="v-tip"><title>Reinforced battle suit: 0.10% for 100 money
+Price: 2,100 money
+Unlocked at Turn 100: 0 of 24 Campaigns</title><rect class="v-thirdFill" x="304" y="501" width="41.3" height="20" rx="2"/></g>
+<g class="v-tip"><title>Augmented battle suit: 0.07% for 100 money
+Price: 4,000 money
+Unlocked at Turn 100: 0 of 24 Campaigns</title><rect class="v-thirdFill" x="304" y="535" width="28.9" height="20" rx="2"/></g>
+<path class="v-firstFill" d="M16 12h24v14h-24Z"/>
+<path class="v-secondFill" d="M212.8 12h24v14h-24Z"/>
+<path class="v-thirdFill" d="M317.5 12h24v14h-24Z"/>
+<text class="v-smallNote" x="48" y="24" textLength="134.8" lengthAdjust="spacingAndGlyphs">Weapon or Upgrade</text>
+<text class="v-smallNote" x="244.8" y="24" textLength="42.7" lengthAdjust="spacingAndGlyphs">Armor</text>
+<text class="v-smallNote" x="349.5" y="24" textLength="168.6" lengthAdjust="spacingAndGlyphs">Not unlocked at Turn 100</text>
+<text class="v-tick v-middle" x="304" y="584" textLength="16.8" lengthAdjust="spacingAndGlyphs">0%</text>
+<text class="v-tick v-middle" x="469" y="584" textLength="33.6" lengthAdjust="spacingAndGlyphs">0.4%</text>
+<text class="v-tick v-middle" x="634" y="584" textLength="33.6" lengthAdjust="spacingAndGlyphs">0.8%</text>
+<text class="v-tick v-middle" x="799" y="584" textLength="33.6" lengthAdjust="spacingAndGlyphs">1.2%</text>
+<text class="v-tick v-middle" x="964" y="584" textLength="33.6" lengthAdjust="spacingAndGlyphs">1.6%</text>
+<text class="v-axis v-end" x="964" y="608" textLength="373.5" lengthAdjust="spacingAndGlyphs">How much stronger the Strike team gets for 100 money</text>
+<text class="v-smallBody v-end" x="290" y="75" textLength="31.3" lengthAdjust="spacingAndGlyphs">Rifle</text>
+<text class="v-value v-halo" x="941" y="75" textLength="48" lengthAdjust="spacingAndGlyphs">1.52%</text>
+<text class="v-smallBody v-end" x="290" y="109" textLength="197.8" lengthAdjust="spacingAndGlyphs">Transport cap, 8 more places</text>
+<text class="v-value v-halo" x="722.4" y="109" textLength="48" lengthAdjust="spacingAndGlyphs">0.99%</text>
+<text class="v-smallBody v-end" x="290" y="143" textLength="172.5" lengthAdjust="spacingAndGlyphs">Faster recovery of Health</text>
+<text class="v-value v-halo" x="681.1" y="143" textLength="48" lengthAdjust="spacingAndGlyphs">0.89%</text>
+<text class="v-smallBody v-end" x="290" y="177" textLength="109.7" lengthAdjust="spacingAndGlyphs">Augmented rifle</text>
+<text class="v-value v-halo" x="656.4" y="177" textLength="48" lengthAdjust="spacingAndGlyphs">0.83%</text>
+<text class="v-smallBody v-end" x="290" y="211" textLength="80.1" lengthAdjust="spacingAndGlyphs">Laser pistol</text>
+<text class="v-value v-halo" x="536.8" y="211" textLength="48" lengthAdjust="spacingAndGlyphs">0.54%</text>
+<text class="v-smallBody v-end" x="290" y="245" textLength="85.5" lengthAdjust="spacingAndGlyphs">Machine gun</text>
+<text class="v-value v-halo" x="491.4" y="245" textLength="48" lengthAdjust="spacingAndGlyphs">0.43%</text>
+<text class="v-smallBody v-end" x="290" y="279" textLength="96.9" lengthAdjust="spacingAndGlyphs">Padded jacket</text>
+<text class="v-value v-halo" x="466.6" y="279" textLength="48" lengthAdjust="spacingAndGlyphs">0.37%</text>
+<text class="v-smallBody v-end" x="290" y="313" textLength="87.1" lengthAdjust="spacingAndGlyphs">Ballistic vest</text>
+<text class="v-value v-halo" x="462.5" y="313" textLength="48" lengthAdjust="spacingAndGlyphs">0.36%</text>
+<text class="v-smallBody v-end" x="290" y="347" textLength="164.7" lengthAdjust="spacingAndGlyphs">Reinforced ballistic vest</text>
+<text class="v-value v-halo" x="450.1" y="347" textLength="48" lengthAdjust="spacingAndGlyphs">0.33%</text>
+<text class="v-smallBody v-end" x="290" y="381" textLength="99.1" lengthAdjust="spacingAndGlyphs">Tactical armor</text>
+<text class="v-value v-halo" x="429.5" y="381" textLength="48" lengthAdjust="spacingAndGlyphs">0.28%</text>
+<text class="v-smallBody v-end" x="290" y="415" textLength="146.2" lengthAdjust="spacingAndGlyphs">Augmented laser rifle</text>
+<text class="v-value v-halo" x="388.3" y="415" textLength="48" lengthAdjust="spacingAndGlyphs">0.18%</text>
+<text class="v-smallBody v-end" x="290" y="449" textLength="70.4" lengthAdjust="spacingAndGlyphs">Battle suit</text>
+<text class="v-value v-halo" x="371.8" y="449" textLength="48" lengthAdjust="spacingAndGlyphs">0.14%</text>
+<text class="v-smallBody v-end" x="290" y="483" textLength="69.3" lengthAdjust="spacingAndGlyphs">Laser rifle</text>
+<text class="v-value v-halo" x="367.6" y="483" textLength="48" lengthAdjust="spacingAndGlyphs">0.13%</text>
+<text class="v-smallBody v-end" x="290" y="517" textLength="147.9" lengthAdjust="spacingAndGlyphs">Reinforced battle suit</text>
+<text class="v-value v-halo" x="355.3" y="517" textLength="48" lengthAdjust="spacingAndGlyphs">0.10%</text>
+<text class="v-smallBody v-end" x="290" y="551" textLength="151.4" lengthAdjust="spacingAndGlyphs">Augmented battle suit</text>
+<text class="v-value v-halo" x="342.9" y="551" textLength="48" lengthAdjust="spacingAndGlyphs">0.07%</text>
+</svg>

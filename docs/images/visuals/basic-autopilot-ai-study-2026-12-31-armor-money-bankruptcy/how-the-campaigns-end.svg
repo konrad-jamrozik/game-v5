@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="474" viewBox="0 0 1060 474" role="img" aria-label="Eight bars, each for 100% of the Campaigns, divided by how they ended: Won, Not over at Turn 400, Lost by Panic, Lost by an operation of level 5, and Lost by money below zero. Bankruptcy, 400 Campaigns each: the Unrepaired AI wins 16% and loses 54% by Panic, 25% by an operation of level 5, and 3% by money below zero. The Repaired AI wins 16% as well and loses none by money below zero. Armor and idle money, 200 Campaigns each: the Repaired AI wins 18%, Armor, first form 13%, Armor, second form 12%, Armor, third form 13%, Idle money, first form 17%, and Idle money, second form 19%. With Armor, 60% and more are lost by Panic, beside 52% without it. The axis below is the Share of the Campaigns." data-smallest-text="14">
+<!-- Drawn by visuals/basic-autopilot-ai-study-2026-12-31-armor-money-bankruptcy/how-the-campaigns-end.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-axis{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#9C978A}
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-smallStrong{font:600 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-careFill{fill:#E3C14B}
+.v-firstFill{fill:#4AA3DF}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-quietBox{fill:#151512;stroke:#3A382F;stroke-width:1.5}
+.v-secondFill{fill:#F07015}
+.v-thirdFill{fill:#B8B3A6}
+.v-end{text-anchor:end}
+.v-halo{paint-order:stroke;stroke:#0D0D0B;stroke-width:7px;stroke-linejoin:round}
+.v-middle{text-anchor:middle}
+.v-ink-ground{fill:#0D0D0B}
+.v-ink-onAccent{fill:#1C0D02}
+.v-ink-onBlue{fill:#07131C}
+.v-ink-soft{fill:#B8B3A6}
+</style>
+<rect width="1060" height="474" fill="#0D0D0B"/>
+<path class="v-base" d="M324 52V412"/>
+<path class="v-grid" d="M464 52V412"/>
+<path class="v-grid" d="M604 52V412"/>
+<path class="v-grid" d="M744 52V412"/>
+<path class="v-grid" d="M884 52V412"/>
+<path class="v-grid" d="M1024 52V412"/>
+<g class="v-tip"><title>Unrepaired AI
+Won: 62 of 400</title><rect class="v-firstFill" x="324" y="94" width="106.5" height="24" rx="2"/></g>
+<g class="v-tip"><title>Unrepaired AI
+Not over at Turn 400: 13 of 400</title><rect class="v-quietBox" x="433.3" y="94.8" width="19.3" height="22.5" rx="2"/></g>
+<g class="v-tip"><title>Unrepaired AI
+Lost by Panic: 214 of 400</title><rect class="v-secondFill" x="455.3" y="94" width="372.5" height="24" rx="2"/></g>
+<g class="v-tip"><title>Unrepaired AI
+Lost by an operation of level 5: 101 of 400</title><rect class="v-thirdFill" x="829.8" y="94" width="174.8" height="24" rx="2"/></g>
+<g class="v-tip"><title>Unrepaired AI
+Lost by money below zero: 10 of 400</title><rect class="v-careFill" x="1006.5" y="94" width="15.5" height="24" rx="2"/></g>
+<g class="v-tip"><title>Repaired AI
+Won: 65 of 400</title><rect class="v-firstFill" x="324" y="130" width="111.8" height="24" rx="2"/></g>
+<g class="v-tip"><title>Repaired AI
+Not over at Turn 400: 11 of 400</title><rect class="v-quietBox" x="438.5" y="130.8" width="15.8" height="22.5" rx="2"/></g>
+<g class="v-tip"><title>Repaired AI
+Lost by Panic: 214 of 400</title><rect class="v-secondFill" x="457" y="130" width="372.5" height="24" rx="2"/></g>
+<g class="v-tip"><title>Repaired AI
+Lost by an operation of level 5: 110 of 400</title><rect class="v-thirdFill" x="831.5" y="130" width="190.5" height="24" rx="2"/></g>
+<g class="v-tip"><title>Repaired AI
+Won: 35 of 200</title><rect class="v-firstFill" x="324" y="202" width="120.5" height="24" rx="2"/></g>
+<g class="v-tip"><title>Repaired AI
+Not over at Turn 400: 6 of 200</title><rect class="v-quietBox" x="447.3" y="202.8" width="17.5" height="22.5" rx="2"/></g>
+<g class="v-tip"><title>Repaired AI
+Lost by Panic: 103 of 200</title><rect class="v-secondFill" x="467.5" y="202" width="358.5" height="24" rx="2"/></g>
+<g class="v-tip"><title>Repaired AI
+Lost by an operation of level 5: 56 of 200</title><rect class="v-thirdFill" x="828" y="202" width="194" height="24" rx="2"/></g>
+<g class="v-tip"><title>Armor, first form
+Won: 25 of 200</title><rect class="v-firstFill" x="324" y="238" width="85.5" height="24" rx="2"/></g>
+<g class="v-tip"><title>Armor, first form
+Not over at Turn 400: 8 of 200</title><rect class="v-quietBox" x="412.3" y="238.8" width="24.5" height="22.5" rx="2"/></g>
+<g class="v-tip"><title>Armor, first form
+Lost by Panic: 127 of 200</title><rect class="v-secondFill" x="439.5" y="238" width="442.5" height="24" rx="2"/></g>
+<g class="v-tip"><title>Armor, first form
+Lost by an operation of level 5: 40 of 200</title><rect class="v-thirdFill" x="884" y="238" width="138" height="24" rx="2"/></g>
+<g class="v-tip"><title>Armor, second form
+Won: 23 of 200</title><rect class="v-firstFill" x="324" y="274" width="78.5" height="24" rx="2"/></g>
+<g class="v-tip"><title>Armor, second form
+Not over at Turn 400: 8 of 200</title><rect class="v-quietBox" x="405.3" y="274.8" width="24.5" height="22.5" rx="2"/></g>
+<g class="v-tip"><title>Armor, second form
+Lost by Panic: 121 of 200</title><rect class="v-secondFill" x="432.5" y="274" width="421.5" height="24" rx="2"/></g>
+<g class="v-tip"><title>Armor, second form
+Lost by an operation of level 5: 48 of 200</title><rect class="v-thirdFill" x="856" y="274" width="166" height="24" rx="2"/></g>
+<g class="v-tip"><title>Armor, third form
+Won: 26 of 200</title><rect class="v-firstFill" x="324" y="310" width="89" height="24" rx="2"/></g>
+<g class="v-tip"><title>Armor, third form
+Not over at Turn 400: 5 of 200</title><rect class="v-quietBox" x="415.8" y="310.8" width="14" height="22.5" rx="2"/></g>
+<g class="v-tip"><title>Armor, third form
+Lost by Panic: 119 of 200</title><rect class="v-secondFill" x="432.5" y="310" width="414.5" height="24" rx="2"/></g>
+<g class="v-tip"><title>Armor, third form
+Lost by an operation of level 5: 49 of 200</title><rect class="v-thirdFill" x="849" y="310" width="169.5" height="24" rx="2"/></g>
+<g class="v-tip"><title>Armor, third form
+Lost by money below zero: 1 of 200</title><rect class="v-careFill" x="1020.5" y="310" width="2" height="24" rx="2"/></g>
+<g class="v-tip"><title>Idle money, first form
+Won: 34 of 200</title><rect class="v-firstFill" x="324" y="346" width="117" height="24" rx="2"/></g>
+<g class="v-tip"><title>Idle money, first form
+Not over at Turn 400: 5 of 200</title><rect class="v-quietBox" x="443.8" y="346.8" width="14" height="22.5" rx="2"/></g>
+<g class="v-tip"><title>Idle money, first form
+Lost by Panic: 107 of 200</title><rect class="v-secondFill" x="460.5" y="346" width="372.5" height="24" rx="2"/></g>
+<g class="v-tip"><title>Idle money, first form
+Lost by an operation of level 5: 50 of 200</title><rect class="v-thirdFill" x="835" y="346" width="173" height="24" rx="2"/></g>
+<g class="v-tip"><title>Idle money, first form
+Lost by money below zero: 4 of 200</title><rect class="v-careFill" x="1010" y="346" width="12" height="24" rx="2"/></g>
+<g class="v-tip"><title>Idle money, second form
+Won: 37 of 200</title><rect class="v-firstFill" x="324" y="382" width="127.5" height="24" rx="2"/></g>
+<g class="v-tip"><title>Idle money, second form
+Not over at Turn 400: 6 of 200</title><rect class="v-quietBox" x="454.3" y="382.8" width="17.5" height="22.5" rx="2"/></g>
+<g class="v-tip"><title>Idle money, second form
+Lost by Panic: 108 of 200</title><rect class="v-secondFill" x="474.5" y="382" width="376" height="24" rx="2"/></g>
+<g class="v-tip"><title>Idle money, second form
+Lost by an operation of level 5: 48 of 200</title><rect class="v-thirdFill" x="852.5" y="382" width="166" height="24" rx="2"/></g>
+<g class="v-tip"><title>Idle money, second form
+Lost by money below zero: 1 of 200</title><rect class="v-careFill" x="1020.5" y="382" width="2" height="24" rx="2"/></g>
+<path class="v-firstFill" d="M16 12h24v14h-24Z"/>
+<path class="v-quietBox" d="M108.9 12h24v14h-24Z"/>
+<path class="v-secondFill" d="M310.6 12h24v14h-24Z"/>
+<path class="v-thirdFill" d="M463.8 12h24v14h-24Z"/>
+<path class="v-careFill" d="M728.1 12h24v14h-24Z"/>
+<text class="v-smallNote" x="48" y="24" textLength="30.9" lengthAdjust="spacingAndGlyphs">Won</text>
+<text class="v-smallNote" x="140.9" y="24" textLength="139.7" lengthAdjust="spacingAndGlyphs">Not over at Turn 400</text>
+<text class="v-smallNote" x="342.6" y="24" textLength="91.1" lengthAdjust="spacingAndGlyphs">Lost by Panic</text>
+<text class="v-smallNote" x="495.8" y="24" textLength="202.3" lengthAdjust="spacingAndGlyphs">Lost by an operation of level 5</text>
+<text class="v-smallNote" x="760.1" y="24" textLength="175.4" lengthAdjust="spacingAndGlyphs">Lost by money below zero</text>
+<text class="v-tick v-middle" x="324" y="434" textLength="16.8" lengthAdjust="spacingAndGlyphs">0%</text>
+<text class="v-tick v-middle" x="464" y="434" textLength="25.2" lengthAdjust="spacingAndGlyphs">20%</text>
+<text class="v-tick v-middle" x="604" y="434" textLength="25.2" lengthAdjust="spacingAndGlyphs">40%</text>
+<text class="v-tick v-middle" x="744" y="434" textLength="25.2" lengthAdjust="spacingAndGlyphs">60%</text>
+<text class="v-tick v-middle" x="884" y="434" textLength="25.2" lengthAdjust="spacingAndGlyphs">80%</text>
+<text class="v-tick v-middle" x="1024" y="434" textLength="33.6" lengthAdjust="spacingAndGlyphs">100%</text>
+<text class="v-axis v-end" x="1024" y="458" textLength="162.1" lengthAdjust="spacingAndGlyphs">Share of the Campaigns</text>
+<text class="v-name v-halo v-ink-soft" x="16" y="77" textLength="233.6" lengthAdjust="spacingAndGlyphs">Bankruptcy, 400 Campaigns each</text>
+<text class="v-smallBody v-end" x="306" y="112" textLength="93.2" lengthAdjust="spacingAndGlyphs">Unrepaired AI</text>
+<text class="v-smallStrong v-ink-onBlue" x="331" y="112" textLength="27" lengthAdjust="spacingAndGlyphs">16%</text>
+<text class="v-smallStrong v-ink-onAccent" x="462.3" y="112" textLength="30.7" lengthAdjust="spacingAndGlyphs">54%</text>
+<text class="v-smallStrong v-ink-ground" x="836.8" y="112" textLength="30.2" lengthAdjust="spacingAndGlyphs">25%</text>
+<text class="v-smallBody v-end" x="306" y="148" textLength="78.4" lengthAdjust="spacingAndGlyphs">Repaired AI</text>
+<text class="v-smallStrong v-ink-onBlue" x="331" y="148" textLength="27" lengthAdjust="spacingAndGlyphs">16%</text>
+<text class="v-smallStrong v-ink-onAccent" x="464" y="148" textLength="30.7" lengthAdjust="spacingAndGlyphs">54%</text>
+<text class="v-smallStrong v-ink-ground" x="838.5" y="148" textLength="30.2" lengthAdjust="spacingAndGlyphs">28%</text>
+<text class="v-name v-halo v-ink-soft" x="16" y="185" textLength="305.2" lengthAdjust="spacingAndGlyphs">Armor and idle money, 200 Campaigns each</text>
+<text class="v-smallBody v-end" x="306" y="220" textLength="78.4" lengthAdjust="spacingAndGlyphs">Repaired AI</text>
+<text class="v-smallStrong v-ink-onBlue" x="331" y="220" textLength="27.1" lengthAdjust="spacingAndGlyphs">18%</text>
+<text class="v-smallStrong v-ink-onAccent" x="474.5" y="220" textLength="30.2" lengthAdjust="spacingAndGlyphs">52%</text>
+<text class="v-smallStrong v-ink-ground" x="835" y="220" textLength="30.2" lengthAdjust="spacingAndGlyphs">28%</text>
+<text class="v-smallBody v-end" x="306" y="256" textLength="114.8" lengthAdjust="spacingAndGlyphs">Armor, first form</text>
+<text class="v-smallStrong v-ink-onBlue" x="331" y="256" textLength="27.1" lengthAdjust="spacingAndGlyphs">13%</text>
+<text class="v-smallStrong v-ink-onAccent" x="446.5" y="256" textLength="30.7" lengthAdjust="spacingAndGlyphs">64%</text>
+<text class="v-smallStrong v-ink-ground" x="891" y="256" textLength="30.8" lengthAdjust="spacingAndGlyphs">20%</text>
+<text class="v-smallBody v-end" x="306" y="292" textLength="136" lengthAdjust="spacingAndGlyphs">Armor, second form</text>
+<text class="v-smallStrong v-ink-onBlue" x="331" y="292" textLength="27.4" lengthAdjust="spacingAndGlyphs">12%</text>
+<text class="v-smallStrong v-ink-onAccent" x="439.5" y="292" textLength="27" lengthAdjust="spacingAndGlyphs">61%</text>
+<text class="v-smallStrong v-ink-ground" x="863" y="292" textLength="31" lengthAdjust="spacingAndGlyphs">24%</text>
+<text class="v-smallBody v-end" x="306" y="328" textLength="118.7" lengthAdjust="spacingAndGlyphs">Armor, third form</text>
+<text class="v-smallStrong v-ink-onBlue" x="331" y="328" textLength="27.1" lengthAdjust="spacingAndGlyphs">13%</text>
+<text class="v-smallStrong v-ink-onAccent" x="439.5" y="328" textLength="30.4" lengthAdjust="spacingAndGlyphs">60%</text>
+<text class="v-smallStrong v-ink-ground" x="856" y="328" textLength="30.2" lengthAdjust="spacingAndGlyphs">25%</text>
+<text class="v-smallBody v-end" x="306" y="364" textLength="145.8" lengthAdjust="spacingAndGlyphs">Idle money, first form</text>
+<text class="v-smallStrong v-ink-onBlue" x="331" y="364" textLength="26.4" lengthAdjust="spacingAndGlyphs">17%</text>
+<text class="v-smallStrong v-ink-onAccent" x="467.5" y="364" textLength="30.7" lengthAdjust="spacingAndGlyphs">54%</text>
+<text class="v-smallStrong v-ink-ground" x="842" y="364" textLength="30.2" lengthAdjust="spacingAndGlyphs">25%</text>
+<text class="v-smallBody v-end" x="306" y="400" textLength="166.9" lengthAdjust="spacingAndGlyphs">Idle money, second form</text>
+<text class="v-smallStrong v-ink-onBlue" x="331" y="400" textLength="27" lengthAdjust="spacingAndGlyphs">19%</text>
+<text class="v-smallStrong v-ink-onAccent" x="481.5" y="400" textLength="30.7" lengthAdjust="spacingAndGlyphs">54%</text>
+<text class="v-smallStrong v-ink-ground" x="859.5" y="400" textLength="31" lengthAdjust="spacingAndGlyphs">24%</text>
+</svg>
