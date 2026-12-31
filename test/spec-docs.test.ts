@@ -56,6 +56,7 @@ function sampleCorpus(): SpecificationCorpus {
         prohibitedSynonymsMarkdown: '',
         ownerId: 'ZZZ',
         ownerPath: 'docs/specs/design/mechanics/zulu.md',
+        anchor: 'glossary',
       },
       {
         term: 'alpha term',
@@ -64,6 +65,7 @@ function sampleCorpus(): SpecificationCorpus {
         prohibitedSynonymsMarkdown: 'Beta term; see [Rule](#rule)',
         ownerId: 'AAA',
         ownerPath: 'docs/specs/design/foundation/alpha.md',
+        anchor: 'glossary',
       },
     ],
     relationships: [

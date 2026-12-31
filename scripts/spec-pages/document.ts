@@ -16,8 +16,6 @@ import {
   type ParsedDocument,
 } from '../spec-linter/markdown.ts'
 import { decodeUrlPart, isExternalUrl, resolvePath, splitUrl } from '../spec-linter/paths.ts'
-import { normalizeTerm, termForms } from '../spec-linter/term-mentions.ts'
-import type { SpecificationCorpus } from '../spec-linter/types.ts'
 import { SMALLEST_TEXT } from '../../visuals/kit/look.ts'
 import {
   isHtml,
@@ -27,9 +25,13 @@ import {
   tablesOfDrawing,
   type VisualMark,
 } from '../spec-docs/visual-marks.ts'
+import { TermLinker, type PageTerm, type PageTerms } from './page-terms.ts'
 
 /** Where the sources lie on GitHub, for whatever has no page. */
 export const SOURCE_URL = 'https://github.com/konrad-jamrozik/game-v5/blob/main'
+
+/** Where the diagrams of the specifications lie, i.e. of what depends on what. */
+const DIAGRAMS_DIRECTORY = 'docs/images/diagrams'
 
 /** An SVG image that a page holds itself, so that its texts use the fonts of the page. */
 interface Drawing extends Node {
@@ -62,27 +64,10 @@ declare module 'mdast' {
   }
 }
 
-/** The terms of the Glossaries, by the path of their owner and by each spelling. */
-export type TermIndex = ReadonlyMap<string, ReadonlyMap<string, string>>
-
-export function termIndex(corpus: SpecificationCorpus, plain: (markdown: string) => string): TermIndex {
-  const index = new Map<string, Map<string, string>>()
-  for (const record of corpus.glossary) {
-    const terms = index.get(record.ownerPath) ?? new Map<string, string>()
-    for (const form of termForms(record.term)) {
-      for (const spelling of [form, `${form}s`, `${form}es`]) {
-        terms.set(normalizeTerm(spelling), plain(record.definitionMarkdown))
-      }
-    }
-    index.set(record.ownerPath, terms)
-  }
-  return index
-}
-
 export interface PageContext {
   /** The path of the page for a document or another file under `docs`, or `undefined` when it has none. */
   readonly pageOf: (path: string) => string | undefined
-  readonly terms: TermIndex
+  readonly terms: PageTerms
   /** The content of the SVG images that a page holds itself, by path. */
   readonly drawings: ReadonlyMap<string, string>
 }
@@ -97,6 +82,8 @@ export interface RenderedDocument {
   readonly title: string
   /** The rows of the metadata table, e.g. "Spec ID", or none for a document that is no specification. */
   readonly metadata: ReadonlyMap<string, string>
+  /** What the document is responsible for, or nothing for a document that is no specification. */
+  readonly owns: string
   /** Every heading below the title. */
   readonly sections: readonly Section[]
   readonly html: string
@@ -185,6 +172,7 @@ class PageRenderer {
   readonly #context: PageContext
   readonly #page: string
   readonly #slugs: ReadonlyMap<Heading, string>
+  readonly linker: TermLinker
   readonly assets = new Set<string>()
 
   constructor(document: ParsedDocument, page: string, context: PageContext) {
@@ -192,6 +180,7 @@ class PageRenderer {
     this.#context = context
     this.#page = page
     this.#slugs = new Map(headingsWithSlugs(document).map(({ heading, slug }) => [heading, slug]))
+    this.linker = new TermLinker({ terms: context.terms, path: document.path, urlOf: (term) => this.#urlOf(term) })
   }
 
   /** The URL on the page for a URL in the Markdown. */
@@ -208,6 +197,12 @@ class PageRenderer {
     return posix.relative(posix.dirname(this.#page), target.slice('docs/'.length))
   }
 
+  /** The URL on the page of the Glossary that defines `term`. */
+  #urlOf({ ownerPath, anchor }: PageTerm): string {
+    const page = ownerPath === this.#document.path ? undefined : this.#context.pageOf(ownerPath)
+    return `${page === undefined ? '' : posix.relative(posix.dirname(this.#page), page)}#${anchor}`
+  }
+
   heading = (state: State, node: Heading): Element => {
     const id = this.#slugs.get(node) ?? ''
     return element(`h${String(Math.min(node.depth + 1, 6))}`, { id }, [
@@ -221,10 +216,10 @@ class PageRenderer {
     const { path } = splitUrl(node.url)
     if (!isExternalUrl(node.url)) {
       const target = path === '' ? this.#document.path : resolvePath(this.#document.path, decodeUrlPart(path) ?? path)
-      const definition = this.#context.terms.get(target)?.get(normalizeTerm(textOf(node)))
-      if (definition !== undefined) {
+      const term = this.#context.terms.named(textOf(node))
+      if (term?.ownerPath === target) {
         properties['className'] = ['term']
-        properties['dataTip'] = definition
+        properties['dataTip'] = term.definition
       }
     }
     return element('a', properties, state.all(node))
@@ -232,11 +227,13 @@ class PageRenderer {
 
   drawing = (state: State, node: Drawing): Element => {
     const { markup, width, minWidth } = inlineSvg(node.svg)
+    // The boxes of a diagram of the specifications hold their titles, and no terms.
+    const isOfSpecifications = resolvePath(this.#document.path, node.image.url).startsWith(`${DIAGRAMS_DIRECTORY}/`)
     const children: ElementContent[] = [
       element('figcaption', {}, captionOf(node.image)),
       element('div', { className: ['scroll'], tabIndex: 0 }, [
         element('div', { style: `min-width:${String(minWidth)}px;max-width:${String(width)}px` }, [
-          { type: 'raw', value: markup },
+          { type: 'raw', value: isOfSpecifications ? markup : this.linker.drawing(markup) },
         ]),
       ]),
     ]
@@ -462,13 +459,19 @@ export function renderDocument(document: ParsedDocument, page: string, context: 
       markedTable: renderer.markedTable,
     },
   })
+  const linked = (content: readonly HtmlRootContent[]): string =>
+    toHtml(
+      { type: 'root', children: content.flatMap((node) => renderer.linker.link(node)) },
+      { allowDangerousHtml: true },
+    )
   return {
     title: titleHeading === undefined ? document.path : headingText(titleHeading),
     metadata: metadata.rows,
+    owns: linked([element('p', { className: ['owns'] }, [metadata.rows.get('Owns') ?? ''])]),
     sections: headingsWithSlugs(document)
       .filter(({ heading }) => heading !== titleHeading)
       .map(({ heading, slug }) => ({ slug, title: headingText(heading), depth: heading.depth })),
-    html: toHtml(html, { allowDangerousHtml: true }),
+    html: linked(html.type === 'root' ? html.children : []),
     assets: [...renderer.assets],
   }
 }

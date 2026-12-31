@@ -80,20 +80,21 @@ export function normalizeTerm(value: string): string {
 }
 
 /**
- * One pattern for all terms, longest first so a longer term wins over a term it contains. A lowercase term may start a
- * sentence capitalized; a capitalized term must keep its capital. A plural "s" or "es" may follow.
- */
-/**
  * The spellings that mention a term: the term itself, or for a term written with its abbreviation, e.g.
- * "Game Data Record (GDR)", either the full name or the abbreviation.
+ * "Game Data Record (GDR)", either the full name or the abbreviation. A term that opens with what it is one of, e.g.
+ * "Combat mode – Averages", is also mentioned by the rest of it alone, e.g. "Averages". A plural is a spelling of its own
+ * where it is more than the term with "s" or "es", e.g. "Enemies".
  */
 export function termForms(term: string): readonly string[] {
   const abbreviated = /^(.+?)\s+\((.+)\)$/.exec(term)
-  return abbreviated?.[1] && abbreviated[2] ? [abbreviated[1], abbreviated[2]] : [term]
+  const short = /^.+? – (.+)$/.exec(term)?.[1]
+  const forms =
+    abbreviated?.[1] && abbreviated[2] ? [abbreviated[1], abbreviated[2]] : [term, ...(short ? [short] : [])]
+  return forms.flatMap((form) => (/[^aeiou]y$/.test(form) ? [form, form.replace(/y$/, 'ies')] : [form]))
 }
 
 /** Replaces each match of a pattern with spaces, keeping every other character where it was. */
-function mask(text: string, pattern: RegExp): string {
+export function mask(text: string, pattern: RegExp): string {
   return text.replace(pattern, (match) => ' '.repeat(match.length))
 }
 
@@ -135,7 +136,7 @@ function sourceRange(
  * Whether source offset `start` begins a sentence, a list item, or a table cell. Emphasis markers and whitespace before
  * it are ignored, e.g. in "**Fixed:** The".
  */
-function startsSentence(content: string, start: number): boolean {
+export function startsSentence(content: string, start: number): boolean {
   const raw = content.slice(Math.max(0, start - 200), start)
   // A blank line before the text starts a new paragraph.
   if (/\n[ \t]*\n[\s*_]*$/.test(raw)) return true
@@ -143,7 +144,18 @@ function startsSentence(content: string, start: number): boolean {
   return before === '' || /[.!?:|]$/.test(before) || /(?:^|\n)\s*(?:[-+]|\d+\.)$/.test(before)
 }
 
-export function termPattern(terms: readonly string[]): RegExp | undefined {
+/** One pattern for names that are written exactly like this, longest first. */
+export function namePattern(names: readonly string[]): RegExp | undefined {
+  if (names.length === 0) return undefined
+  const alternatives = names.toSorted((left, right) => right.length - left.length).map(escapeRegExp)
+  return new RegExp(`(?<![\\p{L}\\p{N}])(?:${alternatives.join('|')})(?![\\p{L}\\p{N}])`, 'gu')
+}
+
+/**
+ * One pattern for all terms, longest first so a longer term wins over a term it contains. A lowercase term may start a
+ * sentence capitalized; a capitalized term must keep its capital. A plural "s" or "es" may follow.
+ */
+function termPattern(terms: readonly string[]): RegExp | undefined {
   if (terms.length === 0) return undefined
   const alternatives = terms
     .toSorted((left, right) => right.length - left.length)
@@ -161,27 +173,30 @@ function lowerFirst(value: string): string {
   return (value[0]?.toLowerCase() ?? '') + value.slice(1)
 }
 
+interface SpellingCount {
+  lower: number
+  upper: number
+}
+
 /**
- * The terms written in prose with a lowercase first letter, e.g. "current health", although a Glossary table starts
- * every term with a capital. A term of several words is one of them when its owner's own text writes it lowercase more
- * often than capitalized; a one-word term, when at least five times as often. Uses that open a sentence, and uses
- * inside a longer term, e.g. "state" inside "Campaign state", or inside a name written with underscores, are not
- * counted. Every other term keeps its capital, so
- * that ordinary words, e.g. "turn", are not read as the term "Turn".
+ * How often the specifications write each term with a lowercase and with a capital first letter, or, with `ownOnly`, how
+ * often its owner does. Uses that open a sentence, and uses inside a longer term, e.g. "state" inside "Campaign state",
+ * or inside a name written with underscores, are not counted.
  */
-function lowercaseTerms(
+function countSpellings(
   specifications: readonly MentionSpecification[],
-  definitions: readonly TermDefinition[],
   byForm: ReadonlyMap<string, TermDefinition>,
-): ReadonlySet<string> {
+  { ownOnly }: { readonly ownOnly: boolean },
+): ReadonlyMap<string, SpellingCount> {
   const anyCase = termPattern([...byForm.keys()])
-  const counts = new Map<string, { lower: number; upper: number }>()
-  if (!anyCase) return new Set()
+  const counts = new Map<string, SpellingCount>()
+  if (!anyCase) return counts
   for (const specification of specifications) {
     const { content } = specification.document
     for (const match of content.matchAll(anyCase)) {
       const definition = byForm.get(normalizeTerm(match[1] ?? ''))
-      if (definition?.ownerPath !== specification.path || startsSentence(content, match.index)) continue
+      if (definition === undefined || (ownOnly && definition.ownerPath !== specification.path)) continue
+      if (startsSentence(content, match.index)) continue
       // A word of a name written with underscores, e.g. "advance" in `advance_caution`, is no use of the term.
       const end = match.index + match[0].length
       if (/[\p{L}\p{N}]_$/u.test(content.slice(0, match.index)) || /^_[\p{L}\p{N}]/u.test(content.slice(end, end + 2)))
@@ -192,6 +207,21 @@ function lowercaseTerms(
       counts.set(definition.term, count)
     }
   }
+  return counts
+}
+
+/**
+ * The terms written in prose with a lowercase first letter, e.g. "current health", although a Glossary table starts
+ * every term with a capital. A term of several words is one of them when its owner's own text writes it lowercase more
+ * often than capitalized; a one-word term, when at least five times as often. Every other term keeps its capital, so
+ * that ordinary words, e.g. "turn", are not read as the term "Turn".
+ */
+function lowercaseTerms(
+  specifications: readonly MentionSpecification[],
+  definitions: readonly TermDefinition[],
+  byForm: ReadonlyMap<string, TermDefinition>,
+): ReadonlySet<string> {
+  const counts = countSpellings(specifications, byForm, { ownOnly: true })
   return new Set(
     definitions
       .filter((definition) => {
@@ -201,6 +231,49 @@ function lowercaseTerms(
         return /\s/.test(definition.term) ? count.lower > count.upper : count.lower >= 5 * Math.max(count.upper, 1)
       })
       .map((definition) => definition.term),
+  )
+}
+
+/**
+ * The one-word terms that are ordinary words more often than terms, e.g. "Step", because the specifications mostly write
+ * them with a lowercase first letter.
+ */
+export function ordinaryWords(
+  specifications: readonly MentionSpecification[],
+  definitions: readonly TermDefinition[],
+): ReadonlySet<string> {
+  const counts = countSpellings(specifications, definitionsByForm(definitions), { ownOnly: false })
+  return new Set([...counts].flatMap(([term, { lower, upper }]) => (!/\s/.test(term) && lower > upper ? [term] : [])))
+}
+
+/** The terms that a specification writes with a capital first letter only, so that it never means the ordinary word. */
+export function capitalizedTerms(
+  specification: MentionSpecification,
+  definitions: readonly TermDefinition[],
+): ReadonlySet<string> {
+  const counts = countSpellings([specification], definitionsByForm(definitions), { ownOnly: false })
+  return new Set([...counts].flatMap(([term, { lower }]) => (lower === 0 ? [term] : [])))
+}
+
+/** Each term by each of its spellings, without regard to capitals. */
+export function definitionsByForm<Definition extends TermDefinition>(
+  definitions: readonly Definition[],
+): ReadonlyMap<string, Definition> {
+  return new Map(
+    definitions.flatMap((definition) =>
+      termForms(definition.term).map((form) => [normalizeTerm(form), definition] as const),
+    ),
+  )
+}
+
+/** The pattern that finds every term as prose writes it. Its first group is the spelling without the plural. */
+export function prosePattern(
+  specifications: readonly MentionSpecification[],
+  definitions: readonly TermDefinition[],
+): RegExp | undefined {
+  const lowercase = lowercaseTerms(specifications, definitions, definitionsByForm(definitions))
+  return termPattern(
+    definitions.flatMap(({ term }) => termForms(term).map((form) => (lowercase.has(term) ? lowerFirst(form) : form))),
   )
 }
 
@@ -215,37 +288,18 @@ export function findFirstMentions(
   definitions: readonly TermDefinition[],
 ): readonly TermMention[] {
   const titleByPath = new Map(specifications.map((specification) => [specification.path, specification.title]))
-  const byForm = new Map(
-    definitions.flatMap((definition) =>
-      termForms(definition.term).map((form) => [normalizeTerm(form), definition] as const),
-    ),
-  )
+  const byForm = definitionsByForm(definitions)
   const spellings = new Set(definitions.flatMap((definition) => termForms(definition.term)))
   // A title or Family name spelled differently from every term names a specification or a Family, e.g. "Campaign
   // State" is not the term "State", and "Autopilot AIs" is not the plural of the term "Autopilot AI".
   const titles = [...specifications.map((specification) => specification.title), ...FAMILY_ORDER].filter(
     (title) => !spellings.has(title),
   )
-  const titlePattern =
-    titles.length === 0
-      ? undefined
-      : new RegExp(
-          `(?<![\\p{L}\\p{N}])(?:${titles
-            .toSorted((left, right) => right.length - left.length)
-            .map(escapeRegExp)
-            .join('|')})(?![\\p{L}\\p{N}])`,
-          'gu',
-        )
+  const titlePattern = namePattern(titles)
   const kindByPath = new Map(
     specifications.map((specification) => [specification.path, FAMILY_KIND[specification.family]]),
   )
-  const lowercase = lowercaseTerms(specifications, definitions, byForm)
-  const pattern = termPattern(
-    [...spellings].map((spelling) => {
-      const definition = byForm.get(normalizeTerm(spelling))
-      return definition && lowercase.has(definition.term) ? lowerFirst(spelling) : spelling
-    }),
-  )
+  const pattern = prosePattern(specifications, definitions)
   // The anchors that land in an owner's Glossary; any other anchor of the owner is one of its sections.
   const glossaryAnchors = new Map<string, Set<string>>()
   for (const definition of definitions) {

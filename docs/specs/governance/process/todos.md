@@ -23,7 +23,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 
 # What waits for the Game designer
 
-18 Set-aside tasks and 6 TODOs go on only after the Game designer has decided or tried something.
+18 Set-aside tasks and 7 TODOs go on only after the Game designer has decided or tried something.
 
 ## Tasks
 
@@ -55,6 +55,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 - [Developer Access](../../design/foundation/developer-access.md#todos): Define the terms of the [Inspection contract](../../design/foundation/developer-access.md#inspection-contract) without duplicating shared definitions, and add them to the Glossary.
 - [Developer Access](../../design/foundation/developer-access.md#todos): State which further [Player cheat actions](../../design/foundation/developer-access.md#player-cheat-actions) are needed beyond adding money and adding Agents.
 - [Leads and Progression](../../design/mechanics/leads-and-progression.md#todos): Decide whether the [Turn report](../../design/foundation/campaign-state.md#glossary) holds the Faction that a Lead's completion made Eliminated, and the Campaign that a Lead's completion won, as it holds both for a Won Mission; today the player learns of them only from the Faction and from the [Campaign ending](../../design/mechanics/domain-model.md#campaign-standing).
+- [Campaign Estimator](../../design/ui/campaign-estimator.md#todos): Whether the Campaign estimator also counts the [Spoils of war](../../design/mechanics/equipment.md#glossary), as the agent recommends. They would then make the teams stronger and bring money, as they do in a Campaign.
 - [Result Basis](../../implementation/mandatory/result-basis.md#todos): Whether Assumed odds decide only who wins, while the [Aftermath model](../../design/mechanics/odds-of-a-mission.md#glossary) draws the rest, as the agent recommends. It would then be called "Modeled aftermath", as the Game designer proposed, and replace the Usual losses, which are one average for everybody. "No losses" would become "No aftermath".
 
 # What waits for something else

@@ -1676,6 +1676,17 @@ describe('term mentions', () => {
     expect(mentions('Each [Widget](alpha.md#parts) is counted.')).toEqual(['beta.md Widget correct #parts'])
   })
 
+  test('finds a plural in "ies", and a term that opens with what it is one of by the rest alone', () => {
+    const files = mentionCorpus('Two Assemblies are Deep red.').map((file) => ({
+      ...file,
+      content: file.content.replace('| Widget |', '| Assembly |').replace('| Gear |', '| Widget colour – Deep red |'),
+    }))
+    expect(termMentionsRaw({ files: withOverviews(files) }).map(({ term, text }) => [term, text])).toEqual([
+      ['Assembly', 'Assemblies'],
+      ['Widget colour – Deep red', 'Deep red'],
+    ])
+  })
+
   test('skips a capitalized one-word term that opens a sentence', () => {
     expect(mentions('Widget counting is exact. Each Widgets total is kept.')).toEqual(['beta.md Widgets none #parts'])
   })

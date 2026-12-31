@@ -256,6 +256,7 @@ describe('the drawings of the documents', () => {
         prohibitedSynonymsMarkdown: 'Postal box, “cardboard thing”',
         ownerId: 'PARCEL',
         ownerPath: path,
+        anchor: 'glossary',
       },
     ],
   }

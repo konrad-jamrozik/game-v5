@@ -29,7 +29,7 @@ Equipment builds on [Combat](combat.md), [Tactical Combat](tactical-combat.md), 
 | Sale value | The money that selling Items and rounds brings: [a share of their `price`](#selling-items). |  |
 | Ammo short | Whether Storage holds fewer rounds of an AmmoType than the Serving Agents whose Weapons use it, counting at most the [Transport cap](domain-model.md#agency-and-agents) of them, should have at hand. |  |
 | Recovered Item | An Item that an Agent [Killed](agents-spec.md#agent-statuses) in a Won [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) had on them, which goes back into Storage. Spoils of war are never Recovered Items. | Returned item |
-| Spoils of war | The Weapons, the Explosives, and the [Ammo](combat.md#ammo) that a Won [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) adds to Storage out of what its Enemies carried. | Loot |
+| Spoils of war | The Weapons, the Explosives, and the [Ammo](combat.md#ammo) that a Won [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) adds to Storage out of what its [Enemies](domain-model.md#combatants) carried. | Loot |
 | Restocking | What the survivors of a Mission do once it is resolved: they take from Storage as many Explosives as they have used in it. | Resupply; refill, naming that of Explosives |
 
 # Equipment GDRs

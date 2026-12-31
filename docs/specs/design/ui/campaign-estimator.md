@@ -27,7 +27,7 @@ It is an estimate and no result. It shows early that something is far off, and s
 For each Turn it tells what the [Agency](../mechanics/domain-model.md#agency-and-agents) has on average, and what that is good for:
 
 - **The Agency:** how many [Serving](../mechanics/agents-spec.md#agent-statuses) Agents there are and which [Average level](../mechanics/attributes.md#glossary) they have, what those who go on a [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) carry, how many of them can go, and how much money a Turn brings.
-- **Whether they are strong enough:** the [Combat rating](../mechanics/combat.md#condition-and-strength-in-a-fight) of such a team, beside that of the Enemies at the [Response Mission sites](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of the same Turn.
+- **Whether they are strong enough:** the [Combat rating](../mechanics/combat.md#condition-and-strength-in-a-fight) of such a team, beside that of the [Enemies](../mechanics/domain-model.md#combatants) at the [Response Mission sites](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of the same Turn.
 - **How it ends:** by which Turn each kind of [Initiative Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) is Won for the first time, by which Turn the Campaign is won, and whether [Panic](../mechanics/domain-model.md#campaign-standing) loses it before.
 
 # Why it works with averages
@@ -108,3 +108,7 @@ When real Campaigns lie far from the estimate, what the Player does is counted a
 The Game designer sees the estimate where they review and change the values of the game. What is assumed, and the values that matter the most, stand there beside lines that move as soon as something is changed. While a [Variant](../foundation/variants.md#glossary) is tried, the lines of the game as it is stay beside them, because the difference is what counts.
 
 A command prints the same as a table, so that whoever balances the game from a terminal can ask the same questions.
+
+# TODOs
+
+- TODO (decide): Whether the Campaign estimator also counts the [Spoils of war](../mechanics/equipment.md#glossary), as the agent recommends. They would then make the teams stronger and bring money, as they do in a Campaign.

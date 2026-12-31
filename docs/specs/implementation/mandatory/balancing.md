@@ -37,7 +37,7 @@ The Game designer names these when they say what an agent may do, so each holds 
 | The clock of the Factions | When which [Faction](../../design/mechanics/domain-model.md#factions) operation comes |
 | Panic | What adds to it, and what takes it away |
 | Recovery and research | How long they take |
-| The number of Enemies | How many are at each kind of [Mission site](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) |
+| The number of [Enemies](../../design/mechanics/domain-model.md#combatants) | How many are at each kind of [Mission site](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) |
 | The Enemies themselves | Their Attributes, Weapons, and Armor |
 | What equipment does | What a Weapon, an Armor, or an Explosive does, e.g. its damage |
 | [Combat maps](../../design/mechanics/tactical-combat.md#combat-map) and [Team limits](../../design/mechanics/missions.md#glossary) | The ground of each Combat, and how many Agents may go |

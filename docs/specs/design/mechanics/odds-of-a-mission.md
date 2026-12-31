@@ -51,7 +51,7 @@ These numbers are the same for every Agent, whoever else is in the team. So the 
 
 ## How strong it has to be
 
-For each kind of Mission site the model knows how much Odds strength a team needs to win there every second time. This one number stands for all that is special about the place: the [Combat map](tactical-combat.md#combat-map), how many Enemies wait there, how good they are, and how they fight. One number is enough for that, because the same Enemies wait at every Mission site of a kind.
+For each kind of Mission site the model knows how much Odds strength a team needs to win there every second time. This one number stands for all that is special about the place: the [Combat map](tactical-combat.md#combat-map), how many [Enemies](domain-model.md#combatants) wait there, how good they are, and how they fight. One number is enough for that, because the same Enemies wait at every Mission site of a kind.
 
 A second number says how fast the odds rise when a team is stronger than that. Where many fight on both sides, luck evens out, so a team that is a little stronger wins much more often. Where only a few fight, a single lucky shot may decide.
 

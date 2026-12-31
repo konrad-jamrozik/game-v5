@@ -12,7 +12,8 @@ import {
   kindDirectoryName,
 } from '../spec-linter/overviews.ts'
 import type { SourceFile, SpecificationCorpus, SpecificationKind } from '../spec-linter/types.ts'
-import { renderDocument, SOURCE_URL, termIndex, type PageContext, type RenderedDocument } from './document.ts'
+import { renderDocument, SOURCE_URL, type PageContext, type RenderedDocument } from './document.ts'
+import { PageTerms } from './page-terms.ts'
 
 /** The game itself, which every page links. */
 const GAME_URL = 'https://konrad-jamrozik.github.io/game-v5-impl-web/'
@@ -196,7 +197,7 @@ function pageHtml(options: {
 ${navigation}
 </nav>
 <main id="content">
-<header>${place}<h1>${escapeXml(rendered.title)}</h1>${owns === '' ? '' : `<p class="owns">${owns}</p>`}<p class="facts">${facts.join(' · ')}</p></header>
+<header>${place}<h1>${escapeXml(rendered.title)}</h1>${owns === '' ? '' : rendered.owns}<p class="facts">${facts.join(' · ')}</p></header>
 ${rendered.html}
 </main>
 </body>
@@ -256,9 +257,14 @@ export function buildSite(
   const documents = new Map(
     files.filter((file) => file.path.endsWith('.md')).map((file) => [file.path, parseDocument(file)]),
   )
+  const specifications = corpus.specifications.flatMap(({ path, title, family }) => {
+    const document = documents.get(path)
+    return document === undefined ? [] : [{ path, title, family, document }]
+  })
+  const terms = corpus.glossary.map((record) => ({ ...record, definition: plainText(record.definitionMarkdown) }))
   const context: PageContext = {
     pageOf: (path) => (documents.has(path) ? pagePath(path) : undefined),
-    terms: termIndex(corpus, plainText),
+    terms: new PageTerms(specifications, terms),
     drawings,
   }
   const navigation = navigationOf(documents, corpus)

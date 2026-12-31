@@ -27,7 +27,7 @@ The Quick combat replay is a part of the [Quick Combat Simulator](quick-combat-s
 
 # Battlefield layout
 
-The Battlefield places the two sides apart so that every shot reads as crossing from one to the other. It is a grid 40 cells wide and 32 cells high: the Agents stand on its left half and the Enemies on its right half. The same Quick combat always shows every figure in the same place. The Battlefield stands at the left, as large as the height of the screen lets it be, and what stands beside it takes the rest of the width.
+The Battlefield places the two sides apart so that every shot reads as crossing from one to the other. It is a grid 40 cells wide and 32 cells high: the Agents stand on its left half and the [Enemies](../../mechanics/domain-model.md#combatants) on its right half. The same Quick combat always shows every figure in the same place. The Battlefield stands at the left, as large as the height of the screen lets it be, and what stands beside it takes the rest of the width.
 
 Both sides start a little farther back and move up together as they [meet](../../mechanics/quick-combat.md#how-the-sides-meet), so that the Player sees them come closer. The grid is far too small to draw their distance to scale, so it stands in [Tiles](../../mechanics/tactical-combat.md#combat-map) on a line above them. Otherwise a figure never leaves its place, except to lunge with a blade.
 

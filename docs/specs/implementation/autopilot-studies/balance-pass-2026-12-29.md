@@ -59,7 +59,7 @@ The [Balance pass](../mandatory/balance-pass.md#glossary) itself is `b-pjh8`. Th
 | Name | What it is | Game build | Seeds |
 | --- | --- | --- | --- |
 | `o-d4o0` | The [Odds sample](../../design/mechanics/odds-of-a-mission.md#glossary): 2,860 Tactical combats, each of another team, 2,293 to learn from and 567 to test by | `4882443` | `odds1` |
-| `tyie` | 12 Campaigns of 100 [Turns](../../design/foundation/engine-contract.md#player-actions-and-turns) with 248 Tactical combats, each fought again with Agents who always hit and with Enemies who always hit | `792cb69` | `plan5-1` to `plan5-12` |
+| `tyie` | 12 Campaigns of 100 [Turns](../../design/foundation/engine-contract.md#player-actions-and-turns) with 248 Tactical combats, each fought again with Agents who always hit and with [Enemies](../../design/mechanics/domain-model.md#combatants) who always hit | `792cb69` | `plan5-1` to `plan5-12` |
 | 16 [Launches](../../design/ui/screens/autopilot-simulator.md#glossary), each named beside [its result](#what-a-won-mission-costs) | The Limit cases, 40 Campaigns each, with [Assumed odds](../../design/foundation/variants.md#glossary) | `792cb69` | `plan5-1` to `plan5-40` |
 | `mrpm` | 12 Campaigns of 100 Turns with 262 Tactical combats | `29c1aba` | `pjh8-1` to `pjh8-12` |
 | `i273` | 200 Campaigns of at most 400 Turns with [Modeled odds](../../design/mechanics/odds-of-a-mission.md#glossary) | `29c1aba` | `pjh8-1` to `pjh8-200` |

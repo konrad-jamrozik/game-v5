@@ -19,7 +19,7 @@ The [Basic Autopilot AI](../../design/autopilot-ais/basic-autopilot-ai.md) won 2
 | Term | Definition |
 | --- | --- |
 | Current baseline | The Basic Autopilot AI of the Implementation when the study began, with its [Game designer values](../../design/autopilot-ais/basic-autopilot-ai.md#game-designer-values). |
-| Strike count change | The Current baseline with the Enemies of the [Strike goal](../../design/autopilot-ais/basic-autopilot-ai.md#glossary) taken as the most of the [Threat](../../design/autopilot-ais/basic-autopilot-ai.md#glossary)'s and the weakest [Next rung](../../design/autopilot-ais/basic-autopilot-ai.md#glossary)'s, rather than those of whichever of the two sets its [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight). |
+| Strike count change | The Current baseline with the [Enemies](../../design/mechanics/domain-model.md#combatants) of the [Strike goal](../../design/autopilot-ais/basic-autopilot-ai.md#glossary) taken as the most of the [Threat](../../design/autopilot-ais/basic-autopilot-ai.md#glossary)'s and the weakest [Next rung](../../design/autopilot-ais/basic-autopilot-ai.md#glossary)'s, rather than those of whichever of the two sets its [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight). |
 
 # Method
 

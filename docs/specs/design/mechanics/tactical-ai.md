@@ -197,7 +197,7 @@ Whoever is shot at on their way never gets to use their place. So a way counts f
 
 A side that thinks anew at every chance runs to and fro and gets nowhere. So a new Plan goes on with the one before it where it can: with the same opponent, on the same side of them, and toward the same Goal Tile. In a [Turn-based](tactical-combat.md#play) Tactical combat a Plan lasts for a Phase, unless the side comes to know of another opponent. In a [Simultaneous](tactical-combat.md#play) one nobody stands still for long, so a Fire team that fights has its Plan settled anew every second or two.
 
-A side grows bolder the longer nobody is harmed, since two sides that watch the same ground would otherwise wait for each other for good. So does each Combatant who has had nothing to do, whatever the others of their side do meanwhile. They soon go on toward the fight, so that nobody stays behind cover for long while others fight. The Agents came to fight: until the first Fire, [Blow](tactical-combat.md#shots), or [Release](tactical-combat.md#blasts) of the Tactical combat they take less care than the Enemies do.
+A side grows bolder the longer nobody is harmed, since two sides that watch the same ground would otherwise wait for each other for good. So does each Combatant who has had nothing to do, whatever the others of their side do meanwhile. They soon go on toward the fight, so that nobody stays behind cover for long while others fight. The Agents came to fight: until the first Fire, [Blow](tactical-combat.md#shots), or [Release](tactical-combat.md#blasts) of the Tactical combat they take less care than the [Enemies](domain-model.md#combatants) do.
 
 ## How a Fire team searches
 

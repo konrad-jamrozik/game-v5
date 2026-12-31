@@ -69,7 +69,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 15 | AVIEW Agents View | AGENT, ATTR, COMBAT, CORE, DOM, EQUIP, GUI, TCOMBAT, TSTRAIN |
 | 15 | CRPLAY Quick Combat Replay | ATTR, COMBAT, DOM, GUI, QCOMBAT, TCOMBAT, TSTRAIN |
 | 15 | CVIEW Charts View | AGENT, COMBAT, CORE, DOM, ECON, ENDING, GUI |
-| 15 | ESTIM Campaign Estimator | AGENT, ATTR, COMBAT, CORE, DOM, ECON, ENG, ODDS, TCOMBAT, VARIANT |
+| 15 | ESTIM Campaign Estimator | AGENT, ATTR, COMBAT, CORE, DOM, ECON, ENG, EQUIP, ODDS, TCOMBAT, VARIANT |
 | 15 | SITP Situation Panel | AGENT, CORE, DOM, ENG, GUI |
 | 15 | TSUM Turn Summary | AGENT, CORE, CSTATE, DOM, ENG, GUI |
 | 15 | VALUES Values Screen | AGENT, COMBAT, CORE, DOM, ENG, TCOMBAT, VARIANT |
@@ -115,14 +115,14 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 
 ![References relationships: Governance specifications](../../images/diagrams/references-governance.svg)
 
-| Layer | Specification                                  | References |
-| ----- | ---------------------------------------------- | ---------- |
-| 1     | CONV Specification Conventions                 |            |
-| 2     | LOOP Development Loop                          | CONV       |
-| 2     | REL Artifact Relationships                     | CONV       |
-| 2     | TERM Terminology Conventions                   | CONV       |
-| 2     | VCONV Visual Conventions                       | CONV       |
-| 3     | DCONV Design Specification Conventions         | CONV, TERM |
-| 3     | GLOSS Glossary Conventions                     | CONV, TERM |
-| 3     | ICONV Implementation Specification Conventions | CONV, REL  |
-| 3     | OVW Overview Conventions                       | CONV, REL  |
+| Layer | Specification                                  | References  |
+| ----- | ---------------------------------------------- | ----------- |
+| 1     | CONV Specification Conventions                 |             |
+| 2     | LOOP Development Loop                          | CONV        |
+| 2     | TERM Terminology Conventions                   | CONV        |
+| 2     | VCONV Visual Conventions                       | CONV        |
+| 3     | DCONV Design Specification Conventions         | CONV, TERM  |
+| 3     | GLOSS Glossary Conventions                     | CONV, TERM  |
+| 3     | REL Artifact Relationships                     | CONV, VCONV |
+| 4     | ICONV Implementation Specification Conventions | CONV, REL   |
+| 4     | OVW Overview Conventions                       | CONV, REL   |

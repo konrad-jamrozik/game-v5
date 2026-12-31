@@ -41,6 +41,20 @@ The structure the References form.
 
 # Term links
 
+Whoever meets a term must be able to look it up where it stands, so a person who reads a specification finds a Term link at every mention. An LLM reads the Markdown file, where so many links would hide the text, so the file holds only those that make a Reference.
+
+## On a Specification page
+
+On a [Specification page](visual-conventions.md#glossary) every [mention](#mentions) of a term is a Term link, with the definition of the term as its tooltip. This holds for the second mention in a sentence as well as for the first, for a term of the specification itself, for a Governance term anywhere, and for mentions in an Overview, an example, a heading, a table, a caption, or a label inside a drawing. `npm run docs:pages` makes these links, so nobody writes them. Only these mentions stay without one:
+
+- **Where a click does something else already:** a link keeps its own target, and the words above a closed table open it. When the whole text is the term, it still shows the definition as its tooltip.
+- **Code, and the title of the page.**
+- **The Glossary row and the Glossary group that define the term:** they would lead to themselves.
+- **The name of a specification:** e.g. in a box of a Family diagram.
+- **A picture that is only shown:** e.g. a Screenshot.
+
+## In a Markdown file
+
 The first mention of a term in a specification's Rule text must be a Term link when another specification is the term's Term owner. Its target is the heading of the Glossary group whose table defines the term, or the Glossary heading when the Glossary has no groups, e.g. `[Widget](widget-model.md#parts-and-assemblies)`. Later mentions may be Term links too. Two kinds of mention need no Term link:
 
 - **Governance terms outside Governance:** a specification outside the Governance specifications follows the conventions without linking the terms they own.
@@ -57,15 +71,15 @@ Rule text excludes everything that states no rule, so that what a specification 
 - **Overview:** the section that orients a reader.
 - **Examples:** a clause introduced with "e.g.", up to the end of its sentence, table cell, paragraph, or list item; a block that opens with "e.g."; the block after a paragraph that opens with "e.g." and ends with a colon; a table column headed "Example"; and a section whose heading starts with "Example" or "Worked example". These are the forms that [Marking examples](spec-conventions.md#marking-examples) requires.
 - **Informative rationale:** a block that opens with the label Informative rationale.
-- **The words of a Visual:** its caption, its alternative text, and the labels inside a drawing, because none of them can hold a link.
+- **The words of a Visual:** its caption, its alternative text, and the labels inside a drawing, because none of them can hold a link in a Markdown file.
 
 # Mentions
 
-A mention is the term as written, or followed by "s" or "es" for its plural. A term written with its abbreviation, e.g. "Widget Assembly Record (WAR)", is mentioned by either the full name or the abbreviation. Whether a word is a mention follows from how the Term owner writes the term:
+A mention is the term as written, or its plural in "s", "es", or "ies". A term written with its abbreviation, e.g. "Widget Assembly Record (WAR)", is mentioned by either the full name or the abbreviation. A term that opens with what it is one of, e.g. "Widget colour – Deep red", is mentioned by the rest of it alone as well, e.g. "Deep red". Whether a word is a mention follows from how the Term owner writes the term:
 
 - **Capitalized terms:** a term its owner writes with a capital mid-sentence is mentioned only with that capital, so that an ordinary word, e.g. "order", is not read as the term "Order".
 - **Lowercase terms:** a term of several words that its owner writes lowercase more often than capitalized, or a one-word term that its owner writes lowercase at least five times as often, is mentioned in either case, e.g. "widget weight" and, opening a sentence, "Widget weight". A Glossary table capitalizes every term, so the table alone does not decide.
-- **Sentence openings:** a capitalized one-word term opening a sentence, a list item, or a table cell is not a mention, because it can be an ordinary word, e.g. "State the result".
+- **Sentence openings:** a capitalized one-word term opening a sentence, a list item, or a table cell makes no Reference, because it can be an ordinary word, e.g. "State the result". A Specification page still links it, unless the specifications write the word lowercase more often than capitalized, or a word such as "the" follows it.
 - **Specification titles and [Family](spec-conventions.md#specifications) names:** a title or Family name spelled differently from every term names that specification or Family, so the words in it are not mentions, e.g. "Widget Model" is not a mention of the term "Model". A term spelled exactly like its owner's title names that specification too, and makes no Reference.
 - **Longer terms first:** where one term contains another, the longer one is the mention, e.g. "widget weight" rather than "widget".
 

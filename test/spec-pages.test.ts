@@ -32,6 +32,23 @@ const CORPUS: SpecificationCorpus = {
       prohibitedSynonymsMarkdown: '',
       ownerId: 'PARCEL',
       ownerPath: PARCELS,
+      anchor: 'glossary',
+    },
+    {
+      term: 'Parcel weight',
+      definitionMarkdown: 'How heavy a Parcel is.',
+      prohibitedSynonymsMarkdown: 'Load',
+      ownerId: 'PARCEL',
+      ownerPath: PARCELS,
+      anchor: 'glossary',
+    },
+    {
+      term: 'Order',
+      definitionMarkdown: 'What a customer asks for.',
+      prohibitedSynonymsMarkdown: '',
+      ownerId: 'PARCEL',
+      ownerPath: PARCELS,
+      anchor: 'glossary',
     },
   ],
 }
@@ -39,6 +56,7 @@ const CORPUS: SpecificationCorpus = {
 function weightDrawing(): string {
   const canvas = new Canvas(400, 100)
   canvas.text(20, 50, 'Heavy', 'body')
+  canvas.text(200, 50, ['The Parcel', 'weight & price'], 'body')
   return svgDocument(canvas.finish(), 'Heavy.', 'Drawn by a test.')
 }
 
@@ -75,7 +93,7 @@ describe('the page of a specification', () => {
 
   test('opens with its title and with what it is responsible for, and shows no metadata table', () => {
     const page = pageWith('# Weight\n\nText.')
-    expect(page).toContain('<h1>Parcels</h1><p class="owns">How Parcels travel.</p>')
+    expect(page).toMatch(/<h1>Parcels<\/h1><p class="owns">How .*travel\.<\/p>/)
     expect(page).toContain('<p class="place">Design / Mechanics</p>')
     expect(page).toContain('<h2 id="weight">Weight')
     expect(page).not.toContain('Metadata')
@@ -110,14 +128,60 @@ describe('the page of a specification', () => {
     expect(page).toContain('<a href="#glossary" class="term" data-tip="A box that a customer sends.">Parcels</a>')
   })
 
+  /** The page with each Term link as its words and the first word of its tooltip in brackets. */
+  function marked(body: string): string {
+    return pageWith(body).replace(
+      /<a (?:class="term" href="#glossary"|href="#glossary" class="term") data-tip="(\w+)[^"]*">([^<]*)<\/a>/g,
+      '[$2: $1]',
+    )
+  }
+
+  test('links every mention of a term, wherever it stands', () => {
+    const page = marked(
+      'A Parcel is a Parcel.\n\n- **Parcels** for all\n\n## The Parcel weight\n\n| Parcel | Price |\n| --- | --- |\n| Two Parcels | 20 |',
+    )
+    expect(page).toContain('<p>A [Parcel: A] is a [Parcel: A].</p>')
+    expect(page).toContain('<strong>[Parcels: A]</strong> for all')
+    expect(page).toMatch(/<h3 id="the-parcel-weight">The \[Parcel weight: How\]</)
+    expect(page).toMatch(/<th [^>]*scope="col">\[Parcel: A\]</)
+    expect(page).toMatch(/<th [^>]*scope="row">Two \[Parcels: A\]</)
+    expect(page).toContain('<p class="owns">How [Parcels: A] travel.</p>')
+  })
+
+  test('leaves alone what is no mention, or a link already', () => {
+    const page = marked(
+      'A `Parcel` and [this Parcel](#weight), but [Parcels](../../README.md) explain themselves.\n\nOrder the lids. An order comes in, and every order leaves, but an Order is kept.\n\n# Weight\n\nText.',
+    )
+    expect(page).toContain('<code>Parcel</code> and <a href="#weight">this Parcel</a>')
+    expect(page).toContain('<a href="../../../index.html" data-tip="A box that a customer sends.">Parcels</a>')
+    expect(page).toContain(
+      '<p>Order the lids. An order comes in, and every order leaves, but an [Order: What] is kept.</p>',
+    )
+  })
+
+  test('does not lead from the Glossary to the very row that is read', () => {
+    const page = marked(
+      '# Glossary\n\n| Term | Definition | Prohibited synonyms |\n| --- | --- | --- |\n| Parcel weight | How heavy a Parcel is; no Parcel weight is 0. | Parcel load |',
+    )
+    expect(page).toMatch(/scope="row">Parcel weight</)
+    expect(page).toContain('>How heavy a [Parcel: A] is; no Parcel weight is 0.<')
+    expect(page).toContain('>Parcel load<')
+  })
+
+  test('links the terms inside a drawing, also one that runs over two lines', () => {
+    const page = marked('![Heavy.](../../../images/visuals/parcels/weight.svg "Heavy.")')
+    expect(page).toMatch(/<text [^>]*>The \[Parcel: How\]<\/text>\n<text [^>]*>\[weight: How\] &amp; price<\/text>/)
+    expect(page).toMatch(/<svg [^>]*role="group"/)
+  })
+
   test('holds each drawing itself, under a headline, with its legend and its numbers folded away', () => {
     const image =
-      '![Heavy.](../../../images/visuals/parcels/weight.svg "Heavy Parcels cost more. The line tells the price.")'
+      '![Heavy.](../../../images/visuals/parcels/weight.svg "Heavy boxes cost more. The line tells the price.")'
     const numbers = '<!-- visual: numbers -->\n\n| Weight | Price |\n| --- | --- |\n| 1 | 20 |'
     const legend = '<!-- visual: legend -->\n\n| What is drawn | What it shows |\n| --- | --- |\n| Line | Price |'
     const page = pageWith(`Text.\n\n${image}\n\n${legend}\n\n${numbers}\n\nMore.`)
     expect(page).toContain(
-      '<figure class="drawing" id="drawing-weight"><figcaption><b>Heavy Parcels cost more</b><span>The line tells the price.</span></figcaption>',
+      '<figure class="drawing" id="drawing-weight"><figcaption><b>Heavy boxes cost more</b><span>The line tells the price.</span></figcaption>',
     )
     expect(page).toContain('aria-label="Heavy."')
     expect(page).toContain('<details class="legend"><summary>Detailed legend</summary>')

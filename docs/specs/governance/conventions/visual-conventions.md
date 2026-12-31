@@ -61,6 +61,7 @@ Whoever has only the words must learn from them what the picture shows, because 
 
 - **Caption:** its first sentence is the headline and says what there is to see. The rest says how to read it, e.g. what a thick line means.
 - **Alternative text:** it says in sentences all that the drawing says: each label word for word, what stands where, and where each line leads.
+- **Terms:** a label names a concept by its whole term, because a Specification page [links every term](artifact-relationships.md#on-a-specification-page) to its definition, also inside a drawing.
 - **Numbers:** a chart is drawn from a table that stands directly below it, so that the two cannot differ. A Specification page keeps this table closed until the reader opens it.
 
 ## Detailed legend

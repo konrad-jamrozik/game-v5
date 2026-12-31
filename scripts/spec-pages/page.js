@@ -11,8 +11,8 @@ for (const title of document.querySelectorAll('.v-tip > title')) {
   title.remove()
 }
 
-/** @type {Element | undefined} */
-let shown
+/** What the tooltip is about: a term or a shape, or a term and the shape that it stands on. @type {Element[]} */
+let shown = []
 
 /** In a drawing of what depends on what, the lines of the box `target` stand out as long as its text is shown. */
 function markLinks(/** @type {Element} */ target, /** @type {boolean} */ on) {
@@ -25,19 +25,21 @@ function markLinks(/** @type {Element} */ target, /** @type {boolean} */ on) {
 }
 
 /**
- * Shows the text of `target` next to the point, and never beyond the edge of the window.
+ * Shows the texts of `targets` next to the point, and never beyond the edge of the window.
  *
- * @param {Element} target
+ * @param {Element[]} targets
  * @param {number} x
  * @param {number} y
  */
-function showTip(target, x, y) {
-  if (shown !== target) {
+function showTip(targets, x, y) {
+  if (shown.length !== targets.length || targets.some((target, index) => target !== shown[index])) {
     hideTip()
-    shown = target
-    target.classList.add('on')
-    markLinks(target, true)
-    tip.textContent = target.getAttribute('data-tip')
+    shown = targets
+    for (const target of targets) {
+      target.classList.add('on')
+      markLinks(target, true)
+    }
+    tip.textContent = targets.map((target) => target.getAttribute('data-tip')).join('\n\n')
   }
   const { width, height } = tip.getBoundingClientRect()
   const left = Math.min(Math.max(12, x - width / 2), window.innerWidth - width - 12)
@@ -47,22 +49,25 @@ function showTip(target, x, y) {
 }
 
 function hideTip() {
-  if (shown) {
-    shown.classList.remove('on')
-    markLinks(shown, false)
+  for (const target of shown) {
+    target.classList.remove('on')
+    markLinks(target, false)
   }
-  shown = undefined
+  shown = []
   tip.style.visibility = 'hidden'
 }
 
-// A label of a drawing lies on the shape that it names, so the text belongs to whatever is below the pointer.
+// A label of a drawing lies on the shape that it names, so the text belongs to whatever is below the pointer. A term in
+// the label has a text of its own, which comes first.
 document.addEventListener('pointermove', ({ target, clientX: x, clientY: y }) => {
   const inDrawing = target instanceof Element && target.closest('svg') !== null
   const candidates = inDrawing ? document.elementsFromPoint(x, y) : [target]
-  const found = candidates
-    .map((candidate) => (candidate instanceof Element ? candidate.closest('[data-tip]') : null))
-    .find((candidate) => candidate !== null)
-  if (found) showTip(found, x, y)
+  const found = candidates.flatMap((candidate) =>
+    candidate instanceof Element ? (candidate.closest('[data-tip]') ?? []) : [],
+  )
+  const [first] = found
+  const below = first?.matches('a') ? found.find((candidate) => !candidate.matches('a')) : undefined
+  if (first) showTip(below ? [first, below] : [first], x, y)
   else hideTip()
 })
 document.addEventListener('pointerleave', hideTip)
@@ -70,7 +75,7 @@ document.addEventListener('focusin', (event) => {
   const target = event.target instanceof Element ? event.target.closest('[data-tip]') : null
   if (!target?.matches(':focus-visible')) return
   const { left, top, width } = target.getBoundingClientRect()
-  showTip(target, left + width / 2, top)
+  showTip([target], left + width / 2, top)
 })
 document.addEventListener('focusout', hideTip)
 document.addEventListener('scroll', hideTip, { capture: true, passive: true })

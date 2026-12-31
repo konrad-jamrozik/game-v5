@@ -1620,6 +1620,7 @@ function buildCorpus(
       prohibitedSynonymsMarkdown: entry.prohibitedSynonymsMarkdown,
       ownerId: owner.id,
       ownerPath: owner.path,
+      anchor: entry.anchor,
     })
   }
   glossary.sort(

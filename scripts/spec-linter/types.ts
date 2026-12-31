@@ -68,6 +68,8 @@ export interface GlossaryRecord {
   readonly prohibitedSynonymsMarkdown: string
   readonly ownerId: string
   readonly ownerPath: string
+  /** The anchor a link to the term uses: its Glossary group heading, or the Glossary heading. */
+  readonly anchor: string
 }
 
 export interface RelationshipRecord {

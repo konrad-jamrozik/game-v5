@@ -63,7 +63,7 @@ How the Game designer looks at a fight seldom changes, so the screen opens as it
 
 # Map selection
 
-There are many [Combat maps](../../mechanics/tactical-combat.md#combat-map), and the name of one does not tell what a fight on it is like. So the Map selection shows them all at once, each from above with both of its [Starting areas](../../mechanics/tactical-combat.md#combat-map), and tells of each what decides the choice: how large it is, how many Enemies fight there and of which EnemyArchetypes, how many Agents can be sent, and how well its ground suits a fight.
+There are many [Combat maps](../../mechanics/tactical-combat.md#combat-map), and the name of one does not tell what a fight on it is like. So the Map selection shows them all at once, each from above with both of its [Starting areas](../../mechanics/tactical-combat.md#combat-map), and tells of each what decides the choice: how large it is, how many [Enemies](../../mechanics/domain-model.md#combatants) fight there and of which EnemyArchetypes, how many Agents can be sent, and how well its ground suits a fight.
 
 The Game designer mostly looks for the Combat map of one [Mission](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). So the Combat maps of the Missions come first, each under its Mission, and all others come after them, e.g. those that the Game designer [made](combat-map-editor.md#custom-combat-maps).
 

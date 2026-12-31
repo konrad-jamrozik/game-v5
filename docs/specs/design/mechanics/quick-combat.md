@@ -79,7 +79,7 @@ They hold for the game in which they were measured, and they are not measured an
 
 # QuickCombatModel
 
-What holds on every Combat map is one [GDR](../foundation/core-concepts.md#game-build-and-content) of [Type](../foundation/core-concepts.md#data-modeling) QuickCombatModel, in `quick_combat_model.yaml`, which serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. A property with a value for `agents` and one for `enemies` holds for each side by itself, because the Agents come and the Enemies wait for them.
+What holds on every Combat map is one [GDR](../foundation/core-concepts.md#game-build-and-content) of [Type](../foundation/core-concepts.md#data-modeling) QuickCombatModel, in `quick_combat_model.yaml`, which serves the [Calculation parameter](../foundation/game-data-records.md#gdr-purpose-calculation-parameter) purpose. A property with a value for `agents` and one for `enemies` holds for each side by itself, because the Agents come and the [Enemies](domain-model.md#combatants) wait for them.
 
 | Property | Meaning |
 | --- | --- |

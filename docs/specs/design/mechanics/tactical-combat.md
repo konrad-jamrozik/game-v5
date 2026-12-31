@@ -72,7 +72,7 @@ How a Tactical combat goes from its start, as its time passes.
 | Use explosive | The Tactical order to send one Explosive to one Tile. | Bomb, naming a Tactical order; throw, naming a Tactical order; grenade, naming a Tactical order |
 | Tactical input | One thing that whoever plays a Tactical combat does to it from outside, e.g. giving a Combatant a Tactical order. | Player action, naming a Tactical input |
 | Tactical log | The list of what happened in one Tactical combat that is worth reading back, each with the time at which it happened. | Combat log, naming a Tactical log |
-| Combat setup | Who meets whom, and where, when a Tactical combat begins: a kind of [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions), its Enemies, its Combat map, and a team of Agents. It holds no seed, so the same Combat setup can be fought many times and end in different ways. |  |
+| Combat setup | Who meets whom, and where, when a Tactical combat begins: a kind of [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions), its [Enemies](domain-model.md#combatants), its Combat map, and a team of Agents. It holds no seed, so the same Combat setup can be fought many times and end in different ways. |  |
 | Tactical setup seed | One line of text from which a Tactical combat is fought again exactly as the one it was taken from: it holds everything as it was at the start, and every Tactical input with its time. | Combat setup seed, naming a Tactical setup seed |
 
 ## Position and sight

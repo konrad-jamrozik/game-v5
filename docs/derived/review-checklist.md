@@ -61,6 +61,8 @@ Applies to every specification and every overview.
 Applies to every specification.
 
 - [Term links](../specs/governance/conventions/artifact-relationships.md#term-links)
+  - [On a Specification page](../specs/governance/conventions/artifact-relationships.md#on-a-specification-page)
+  - [In a Markdown file](../specs/governance/conventions/artifact-relationships.md#in-a-markdown-file)
 - [Rule text](../specs/governance/conventions/artifact-relationships.md#rule-text)
 - [Mentions](../specs/governance/conventions/artifact-relationships.md#mentions)
 - [References](../specs/governance/conventions/artifact-relationships.md#references-1)
