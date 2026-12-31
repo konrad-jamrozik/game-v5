@@ -23,7 +23,7 @@ This document is the place to look the names up. It says first which Campaign mo
 | Result basis | How a result about the game came about, in the [five answers](#five-answers) that every chart and every report gives. |
 | Campaign mode | [Who or what takes a Campaign](#campaign-modes) from [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns) to Turn when a result about the game is made: an [Autopilot run](../../design/ui/screens/autopilot-simulator.md#glossary), the [Campaign estimator](../../design/ui/campaign-estimator.md#glossary), or a Player. |
 | Usual losses | What a [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) costs its Agents on average, [counted in Tactical combats](#the-usual-losses): how many of a hundred are dead, [Incapacitated](../../design/mechanics/combat.md#condition-and-strength-in-a-fight), or hurt after a Won one, and how many after a Lost one, how exhausted they are, and what they have used up. |
-| Averages | The [Combat mode](../../design/mechanics/tactical-combat.md#play) of the [Campaign estimator](../../design/ui/campaign-estimator.md#glossary), in which there is no single Mission: the usual part of all Missions [counts as Won](#averages). |
+| Combat mode – Averages | The [Combat mode](../../design/mechanics/tactical-combat.md#play) that the [Campaign estimator](../../design/ui/campaign-estimator.md#glossary) has: there is no single Mission, and the average share of all Missions [counts as Won](#averages). Beside other Combat modes it is called Averages for short. The Campaign mode goes by averages as well: the Campaign estimator works out everything else in a [Campaign](../../design/foundation/core-concepts.md#campaign-and-session) in the same way, e.g. its money. So the two always come together. |
 
 # Five answers
 
@@ -185,4 +185,4 @@ Nobody should have to ask how a result came about, or look it up in another plac
 
 # TODOs
 
-- TODO (decide): Whether the Usual losses are called "Usual aftermath", and "no losses" becomes "no aftermath", as the agent recommends. Both hold for the whole [Aftermath](../../design/mechanics/odds-of-a-mission.md#glossary), e.g. also for exhaustion, and "losses" says only a part of it.
+- TODO (decide): Whether Assumed odds decide only who wins, while the [Aftermath model](../../design/mechanics/odds-of-a-mission.md#glossary) draws the rest, as the agent recommends. It would then be called "Modeled aftermath", as the Game designer proposed, and replace the Usual losses, which are one average for everybody. "No losses" would become "No aftermath".
