@@ -80,3 +80,11 @@ The Combat ratings are worked out as [set on the screen](#the-formula-of-the-com
 After any other change, the Combats that would now go otherwise no longer count, and the screen says how many these are. E.g., once the damage of a Weapon is changed, they are all Combats in which somebody has it. A later [Game build](../../foundation/core-concepts.md#game-build-and-content) may fight otherwise in a way that no value tells. So a few of the Tactical combats are fought again there first, and when one of them ends otherwise, none of them counts any more.
 
 The Combat rating becomes right for the teams by which it is measured, so these must be teams that a Player might really send. Only the Game designer can judge that. So the screen also shows which Match-ups there are, and what the teams in them have.
+
+# TODOs
+
+- TODO (decide): Which more drawings with sliders from earlier pages come to the Values screen:
+  1. How many Missions an Agent needs until they are as good as each Enemy, from the page ["Attribute ladder"](https://claude.ai/artifact/Q5ne29StntJwZa6h4yPk52#everybody).
+  2. How far each Step type is noticed at each Perception, and how a higher Perception sees through cover, from the page "Detection redesign", in [its lanes](https://claude.ai/artifact/5wZPPEEAtanf4N2NXEq5D2#lanes) and [its curves of cover](https://claude.ai/artifact/5wZPPEEAtanf4N2NXEq5D2#covers).
+  3. Where a thrown [Explosive](../../mechanics/tactical-combat.md#blasts) lands by its [Throw scatter](../../mechanics/tactical-combat.md#blasts), and how far its [Blast](../../mechanics/tactical-combat.md#blasts) reaches, on the tab "Combat", from the page ["Attribute ladder"](https://claude.ai/artifact/Q5ne29StntJwZa6h4yPk52#land).
+  4. The [Hit chance](../../mechanics/combat.md#combat-rounds-and-results) at each level of Shooting accuracy, on the [Shooting simulator](shooting-simulator.md), from the page ["Attribute ladder"](https://claude.ai/artifact/Q5ne29StntJwZa6h4yPk52#cone).
