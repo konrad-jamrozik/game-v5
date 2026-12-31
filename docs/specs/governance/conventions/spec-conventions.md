@@ -134,6 +134,7 @@ A reader who is told that something was worked out, counted, or decided wants to
 | What is said | Where the link leads |
 | --- | --- |
 | Something is worked out, e.g. by a formula | To that very formula, or to the section that writes it out. Where several are needed, each has its link. |
+| Something is worked out by a formula that stands elsewhere, but this document obtains what goes into it in a way of its own, e.g. as an average | To the place in this document that says how, and only from there to the formula. A link straight to the formula would leave out the half that is particular here. |
 | Something was counted, measured, or learned | To what was counted, with its name and its day. The text beside it says from which numbers the result comes, e.g. "232 ÷ 262 = 88.5%", and which command shows them again. |
 | Something was estimated, assumed, or adjusted by hand | To the list that holds the value, who assumed it, and why |
 | A rule, a method, or an order of steps decides something | To the section that states it |

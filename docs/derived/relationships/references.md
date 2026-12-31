@@ -69,7 +69,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 15 | AVIEW Agents View | AGENT, ATTR, COMBAT, CORE, DOM, EQUIP, GUI, TCOMBAT, TSTRAIN |
 | 15 | CRPLAY Quick Combat Replay | ATTR, COMBAT, DOM, GUI, QCOMBAT, TCOMBAT, TSTRAIN |
 | 15 | CVIEW Charts View | AGENT, COMBAT, CORE, DOM, ECON, ENDING, GUI |
-| 15 | ESTIM Campaign Estimator | AGENT, ATTR, COMBAT, CORE, DOM, ECON, ENG, EQUIP, FACTION, ODDS, TCOMBAT, VARIANT |
+| 15 | ESTIM Campaign Estimator | AGENT, ATTR, COMBAT, CORE, DOM, ECON, ENG, EQUIP, FACTION, MISSION, ODDS, TCOMBAT, VARIANT |
 | 15 | SITP Situation Panel | AGENT, CORE, DOM, ENG, GUI |
 | 15 | TSUM Turn Summary | AGENT, CORE, CSTATE, DOM, ENG, GUI |
 | 15 | VALUES Values Screen | AGENT, COMBAT, CORE, DOM, ENG, TCOMBAT, VARIANT |

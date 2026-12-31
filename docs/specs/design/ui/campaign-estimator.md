@@ -69,7 +69,7 @@ These averages were counted on 2026-12-29 in [`mrpm`](../../implementation/autop
 | Agents who go on each Mission, of all Agents | 25% | Counted: 6.6 Agents went on a Mission on average, about 19% of all. It was adjusted until the estimate fitted. | Little matters as much. The more go, the stronger the Enemies whom they can defeat, and the fewer Response Mission sites Expire. The others work, train, or recover. |
 | The Combat rating from which a team goes, in percent of that of the Enemies | 100% | Adjusted. A real team needs about 120%, but its Agents are about a quarter better than the average ones. | Every Response Mission site for which they are too weak Expires. So a weak Agency loses by Panic, as it does in a Campaign, and not by sending Agents where they cannot win. |
 | Turns from one Initiative Mission to the next, at least | 10 | An earlier guess of the agent that nobody has counted. It was kept, because the estimate fits with it. | These Missions bring the most money. The Player wins one kind of them after the other for each [Faction](../mechanics/domain-model.md#factions), as a Victory demands. While they are too weak for the next kind, they go on the strongest one before it again. |
-| Agents on [Contracting](../mechanics/agents-spec.md#assignments), of all Agents | 40% | Counted: 35% over all 100 Turns, and 36% over the last 25. It was set a little higher, because the [Contracting cap](../mechanics/economy-and-upgrades.md#glossary) limits them in the estimate as well. | It brings money in every Turn. |
+| Agents on [Contracting](../mechanics/agents-spec.md#assignments), of all Agents | 40% | Counted: 35% over all 100 Turns, and 36% over the last 25. It was set a little higher, because the [Contracting cap](#step-1-spend-the-money--contracting-cap) limits them in the estimate as well. | It brings money in every Turn. |
 | Agents in [Training](../mechanics/agents-spec.md#assignments), of all Agents | 10% | Counted: 12% over all 100 Turns, and 11% over the last 25 | It raises the Average level. |
 | Agents who investigate | 2 | Counted: 2.1 on average over all 100 Turns | They find the [Initiative Mission sites](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). |
 | Money for new Agents, of all that is left after the upkeep | 20% | Counted: 2,838 money for hiring ÷ 13,826 spent in a Campaign = 21% | It sets how fast the Agency grows. |
@@ -80,22 +80,39 @@ With these averages the estimate comes close to the Campaigns in which they were
 
 ## How a Turn is worked out
 
-The estimate begins with what a new Campaign has, and then goes through the same six steps in each Turn. What is left at the end is what the next Turn begins with. What a new Campaign has, or the Turn before has left, is only named here. Whatever the game itself works out is a link to [its formula](../../../derived/formulas.md). And the percentages are the [averages above](#what-the-player-does-and-how-they-fare), e.g. the 25% of all Agents who go on each Mission.
+The estimate begins with [what a new Campaign has](#what-it-begins-with), and then goes through the same six steps in each Turn. What is left at the end is what the next Turn begins with. The percentages are the [averages above](#what-the-player-does-and-how-they-fare), e.g. the 25% of all Agents who go on each Mission.
 
-### Step 1: spend the money
+Whatever the game itself works out is a link to [its formula](../../../derived/formulas.md). Many of these formulas need something that changes during a Campaign, e.g. how often an Upgrade was bought, or which Missions were Won. In the estimate nothing happens as a whole, so each of these has a row of its own here, which says how the estimate comes by it. E.g., the [Contracting cap](#step-1-spend-the-money--contracting-cap) grows with parts of Won Missions.
 
-The upkeep of a Turn is kept back. The rest is divided among new Agents, equipment, and Upgrades.
+### What it begins with
+
+At first there is only what every new Campaign has. Nothing has been bought, Won, or found out yet:
 
 | What | Formula |
 | --- | --- |
-| Money to spend | = money − the [upkeep of a Turn](../../../derived/formulas.md#hiring-and-upkeep--upkeep-each-turn), at least 0 |
-| New Agents | = the least of these three, at least 0: [20%](#what-the-player-does-and-how-they-fare) × [Money to spend](#step-1-spend-the-money--money-to-spend) ÷ [what it costs to hire one](../../../derived/formulas.md#hiring-and-upkeep--hire-cost); [Regular money](#step-1-spend-the-money--regular-money) ÷ the [upkeep of one Agent](../../../derived/formulas.md#hiring-and-upkeep--upkeep-each-turn); the [Agent cap](../../../derived/formulas.md#hiring-and-upkeep--agent-cap) − all Agents |
-| Regular money | = [Funding](#step-5-count-what-it-brings--funding) + [Agents on Contracting](#step-1-spend-the-money--agents-on-contracting) × [the income of one of them](../../../derived/formulas.md#contracting--income-of-one-agent-each-turn) − the upkeep of a Turn |
-| Agents on Contracting | = [40%](#what-the-player-does-and-how-they-fare) × all Agents, at most the [Contracting cap](../../../derived/formulas.md#contracting--contracting-cap) |
+| Money and Funding at first | The [starting money and the starting funding](../mechanics/economy-and-upgrades.md#campaign-configuration-values) of the [Game build default preset](../foundation/configuration.md#game-build-default-preset) |
+| Agents at first | The `initial_roster_size` of [AgentParameters](../mechanics/agents-spec.md#agentparameters), each with the [Attribute level of a new Agent](../../../derived/formulas.md#attributes--a-new-agent) |
+| Panic at first | [0%](../../../derived/formulas.md#panic--at-the-start) |
+| All else at first | = 0. That is so for [Upgrades bought so far](#step-1-spend-the-money--upgrades-bought-so-far), [Initiative Missions Won so far](#step-4-go-on-the-missions--initiative-missions-won-so-far), [Progress made so far](#step-3-find-the-mission-sites--progress-made-so-far), and [Cost of all equipment](#step-6-count-the-agents--cost-of-all-equipment) |
+
+### Step 1: spend the money
+
+The upkeep of a Turn is kept back. The rest is divided among new Agents, equipment, and Upgrades. How many Agents can be on Contracting is worked out here too, because their income decides how many new ones can be kept.
+
+| What | Formula |
+| --- | --- |
+| Money to spend | = the [money](#step-5-count-what-it-brings--money) that the Turn before has left − the [upkeep of a Turn](../../../derived/formulas.md#hiring-and-upkeep--upkeep-each-turn), at least 0 |
+| New Agents | = the least of these three, at least 0: [20%](#what-the-player-does-and-how-they-fare) × [Money to spend](#step-1-spend-the-money--money-to-spend) ÷ [what it costs to hire one](../../../derived/formulas.md#hiring-and-upkeep--hire-cost); [Regular money](#step-1-spend-the-money--regular-money) ÷ the [upkeep of one Agent](../../../derived/formulas.md#hiring-and-upkeep--upkeep-each-turn); the [Agent cap](#step-1-spend-the-money--agent-cap-transport-cap-and-training-cap) − all Agents |
+| Regular money | = the [Funding](#step-5-count-what-it-brings--funding) that the Turn before has left + [Agents on Contracting](#step-1-spend-the-money--agents-on-contracting) × [the income of one of them](../../../derived/formulas.md#contracting--income-of-one-agent-each-turn) − the upkeep of a Turn. Each of them has the [Average level](#step-6-count-the-agents--average-level) and the [Exhaustion of whoever works](#step-1-spend-the-money--exhaustion-of-whoever-works). It is worked out twice: first without the [New Agents](#step-1-spend-the-money--new-agents), to see how many of them can be kept, and then with them, for the [Money](#step-5-count-what-it-brings--money) of the Turn. |
+| Agents on Contracting | = [40%](#what-the-player-does-and-how-they-fare) × all Agents, at most the [Contracting cap](#step-1-spend-the-money--contracting-cap) |
+| [Contracting cap](../mechanics/economy-and-upgrades.md#glossary) | = 0 until the investigators have made [enough progress for the Lead](#step-3-find-the-mission-sites--progress-that-a-lead-needs) that unlocks Contracting. After that = [what the game gives at first](../../../derived/formulas.md#contracting--contracting-cap) + a rise for each kind of [Initiative Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). How much a kind adds follows from how many [Missions of it are Won so far](#step-4-go-on-the-missions--initiative-missions-won-so-far), by the [rises of the game](../../../derived/formulas.md#contracting--raising-the-contracting-cap): the first Won Mission brings the rise for the first Faction, the second one that for the second Faction, and so on. A part of a Won Mission brings the same part of its rise. The [example](#an-example) works one out. |
 | Exhaustion of whoever works | = the middle between the [exhaustion](../mechanics/agents-spec.md#condition-of-a-combatant) [with which they may still start](../../../derived/formulas.md#exhaustion--new-work-can-start-at-most-at) and the one [with which they have to stop](../../../derived/formulas.md#exhaustion--work-ends-at). It sets their [Work capacity](../../../derived/formulas.md#exhaustion--work-capacity-the-share-of-their-work-that-an-agent-does) in every step. |
-| Money for equipment | = [5%](#what-the-player-does-and-how-they-fare) ÷ (100% − [20%](#what-the-player-does-and-how-they-fare)) × what the new Agents leave of the [Money to spend](#step-1-spend-the-money--money-to-spend), at most [What the team lacks](#step-1-spend-the-money--what-the-team-lacks) |
-| What the team lacks | = [Agents who go](#step-2-see-who-can-go--agents-who-go) × the price of the best equipment that can be bought by then − [Cost of all equipment](#step-6-count-the-agents--cost-of-all-equipment), at least 0 |
-| Money for Upgrades | = all the rest. Each kind is bought as often as every other, also in parts. Upgrades of a cap end once the largest team that any Mission site takes can go. When nothing is left to buy, this money goes to equipment as well. |
+| Money for equipment | = [5%](#what-the-player-does-and-how-they-fare) ÷ (100% − [20%](#what-the-player-does-and-how-they-fare)) × what the [New Agents](#step-1-spend-the-money--new-agents) leave of the [Money to spend](#step-1-spend-the-money--money-to-spend), at most [What the team lacks](#step-1-spend-the-money--what-the-team-lacks). Once no Upgrade is left to buy, it is all that they leave, up to the same limit. |
+| What the team lacks | = [Agents who go](#step-2-see-who-can-go--agents-who-go) × the price of the [Best equipment that can be bought by then](#step-1-spend-the-money--best-equipment-that-can-be-bought-by-then) − [Cost of all equipment](#step-6-count-the-agents--cost-of-all-equipment), at least 0. The team is that for the Mission site with the highest [Team limit](../../../derived/formulas.md#missions--team-limit). |
+| Best equipment that can be bought by then | = the Weapon, the Armor, and at most one Explosive with which a Recruit has the highest [Combat rating](../../../derived/formulas.md#combat-rating--combat-rating-of-a-combatant), out of all that is [Unlocked](../mechanics/equipment.md#unlocked-items) by then. At first that is what can be bought without any Won Mission. As soon as the [Initiative Missions Won so far](#step-4-go-on-the-missions--initiative-missions-won-so-far) of one kind come to a whole one, it is also whatever the [Leads](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) up to the [Initiative operation level](../mechanics/leads-and-progression.md#initiative-operation-level) of that kind unlock. |
+| Money for Upgrades | = all the rest, at most what the Upgrades cost that can still be bought. Whatever is left even then stays for the next Turn. |
+| Upgrades bought so far | = as many as in the Turns before + [Money for Upgrades](#step-1-spend-the-money--money-for-upgrades) ÷ what one of each kind costs together. So each kind is bought as often as every other, also in parts, e.g. 1.4 times each. A kind is left out from the time that the Agency has as many of it as it [can have](../mechanics/economy-and-upgrades.md#upgrade). One that raises a cap is left out as soon as the [Transport cap](../mechanics/domain-model.md#agency-and-agents) lets the largest team go that any Mission site takes. |
+| [Agent cap](../mechanics/domain-model.md#agency-and-agents), Transport cap, and [Training cap](../mechanics/economy-and-upgrades.md#glossary) | = what the game gives for the [Agent cap](../../../derived/formulas.md#hiring-and-upkeep--agent-cap), the [Transport cap](../../../derived/formulas.md#missions--transport-cap), and the [Training cap](../../../derived/formulas.md#training--training-cap) with as many purchases as there are [Upgrades bought so far](#step-1-spend-the-money--upgrades-bought-so-far), also in parts. [New Agents](#step-1-spend-the-money--new-agents) and [What the team lacks](#step-1-spend-the-money--what-the-team-lacks) are worked out before the Upgrades of the Turn are bought, and everything in the later steps after it. |
 
 ### Step 2: see who can go
 
@@ -103,34 +120,36 @@ The team is a part of all Agents. What they carry follows from what their equipm
 
 | What | Formula |
 | --- | --- |
-| Agents who go | = the least of [25%](#what-the-player-does-and-how-they-fare) × all Agents, the [Transport cap](../../../derived/formulas.md#missions--transport-cap), and the [Team limit](../../../derived/formulas.md#missions--team-limit) of the Mission site |
-| What each of them carries | = the Weapon, the Armor, and at most one Explosive with the highest Combat rating that [Cost of all equipment](#step-6-count-the-agents--cost-of-all-equipment) ÷ [Agents who go](#step-2-see-who-can-go--agents-who-go) can buy. Where the money lies between two such sets, a part of the team has the better one already. |
+| Agents who go | = the least of [25%](#what-the-player-does-and-how-they-fare) × all Agents, the [Transport cap](#step-1-spend-the-money--agent-cap-transport-cap-and-training-cap), and the [Team limit](../../../derived/formulas.md#missions--team-limit) of the Mission site |
+| What each of them carries | = the Weapon, the Armor, and at most one Explosive with the highest Combat rating that [Cost of all equipment](#step-6-count-the-agents--cost-of-all-equipment) ÷ [Agents who go](#step-2-see-who-can-go--agents-who-go) can buy, out of what [can be bought by then](#step-1-spend-the-money--best-equipment-that-can-be-bought-by-then). The team is the same as for [What the team lacks](#step-1-spend-the-money--what-the-team-lacks). Where the money lies between two such sets, a part of the team has the better one already. For no money at all, they have what the [first Agents of a Campaign](../mechanics/equipment.md#equipment-of-new-and-departing-agents) come with. |
 | Combat rating of the team | = [Agents who go](#step-2-see-who-can-go--agents-who-go) × the [Combat rating](../../../derived/formulas.md#combat-rating--combat-rating-of-a-combatant) of one of them, [Rested](../mechanics/agents-spec.md#condition-of-a-combatant) and unhurt, with the [Average level](#step-6-count-the-agents--average-level) and with [What each of them carries](#step-2-see-who-can-go--what-each-of-them-carries) |
-| Whether they go | = [Combat rating of the team](#step-2-see-who-can-go--combat-rating-of-the-team) ≥ 100% × the [Combat rating of the Enemies](../../../derived/formulas.md#combat-rating--combat-rating-of-a-side) |
+| Whether they go | = [Combat rating of the team](#step-2-see-who-can-go--combat-rating-of-the-team) ≥ [100%](#what-the-player-does-and-how-they-fare) × the [Combat rating of the Enemies](../../../derived/formulas.md#combat-rating--combat-rating-of-a-side) of the Mission site |
 
 ### Step 3: find the Mission sites
 
-Those of the Factions appear in parts, and an Initiative Mission site is found once the investigators have made enough progress.
+Response Mission sites appear in parts, as often as the Factions act on average. An Initiative Mission site is found once the investigators have made enough progress, and it counts in parts too.
 
 | What | Formula |
 | --- | --- |
-| Faction operations of a Turn | = 1 ÷ the middle of `operation_every_turns` of the [Faction activity level](../mechanics/factions.md#factionactivitylevel) at which a Faction is, added up over all Factions. A Faction comes to its next level after the middle of `lasts_turns`, and from the first one after that of `initial_lasts_turns`. |
-| Response Mission sites of one kind | = [Faction operations of a Turn](#step-3-find-the-mission-sites--faction-operations-of-a-turn) × the weight of their [Faction operation level](../mechanics/factions.md#glossary) ÷ the sum of all weights ÷ the number of kinds of that level |
-| Progress of a Turn | = the [Investigation progress](../../../derived/formulas.md#investigations--progress-each-turn) of 2 Agents with the [Average level](#step-6-count-the-agents--average-level) |
+| Faction operations of a Turn | = for each Faction, 1 ÷ the middle of `operation_every_turns` of the [Faction activity level](../mechanics/factions.md#factionactivitylevel) at which it is. It comes to its next level after the middle of `lasts_turns`, and from the first one after that of `initial_lasts_turns`. |
+| Response Mission sites of one kind | = for each Faction, its [Faction operations of a Turn](#step-3-find-the-mission-sites--faction-operations-of-a-turn) × the weight of the [Faction operation level](../mechanics/factions.md#glossary) of this kind ÷ the sum of all weights ÷ the number of kinds of that level; then added up over all Factions. The weights are the `operation_level_weights` of the [Faction activity level](../mechanics/factions.md#glossary) at which the Faction is. |
+| Progress of a Turn | = the [Investigation progress](../../../derived/formulas.md#investigations--progress-each-turn) of [2](#what-the-player-does-and-how-they-fare) Agents with the [Average level](#step-6-count-the-agents--average-level) and the [Exhaustion of whoever works](#step-1-spend-the-money--exhaustion-of-whoever-works). While the Agency has fewer than 2 whole Agents, it is that of the whole ones. |
 | Progress that a [Lead](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) needs | = the middle between the least and the most that its [target](../../../derived/formulas.md#investigations--target) can be |
-| Initiative Mission sites of a Turn | = the progress made so far ÷ the progress that the Leads to this Mission site need, at most 1 ÷ 10. The same part of what they need is taken off the progress. |
-
-The first progress goes to the Lead that unlocks Contracting and to those before the Leads of the Factions. The progress that the way to a Mission site needs is the average over the Factions.
+| Progress made so far | = what the Turn before has left of it + [Progress of a Turn](#step-3-find-the-mission-sites--progress-of-a-turn). In a new Campaign it goes first to the Lead that unlocks Contracting, then to the Leads for which those of the Factions wait, and only after that to the Initiative Mission sites. |
+| Progress that an Initiative Mission site needs | = what [all Leads of a Faction need](#step-3-find-the-mission-sites--progress-that-a-lead-needs) that come after the Mission site before it and lead to this one, on average over the Factions |
+| Initiative Mission on which they go | = the furthest kind for which they are [strong enough](#step-2-see-who-can-go--whether-they-go), up to the next one. The kinds follow each other by their [Initiative operation level](../mechanics/leads-and-progression.md#initiative-operation-level), and the next one is the first of which fewer [are Won so far](#step-4-go-on-the-missions--initiative-missions-won-so-far) than there are Factions. While they are too weak for all of them, they go on none, and the progress adds up. |
+| Initiative Mission sites of a Turn | = [Progress made so far](#step-3-find-the-mission-sites--progress-made-so-far) ÷ [Progress that an Initiative Mission site needs](#step-3-find-the-mission-sites--progress-that-an-initiative-mission-site-needs), at most 1 ÷ [10](#what-the-player-does-and-how-they-fare), for the [kind on which they go](#step-3-find-the-mission-sites--initiative-mission-on-which-they-go). The same part of what it needs is taken off the progress. Progress beyond what one such Mission site needs is lost. |
 
 ### Step 4: go on the Missions
 
 Where the Combat rating is high enough, the team goes, and the average share counts as Won. Every other Response Mission site Expires.
 
-| What    | Formula                                                                                        |
-| ------- | ---------------------------------------------------------------------------------------------- |
-| Won     | = [90%](#what-the-player-does-and-how-they-fare) × the part of a Mission site to which they go |
-| Lost    | = the part to which they go − [Won](#step-4-go-on-the-missions--won)                           |
-| Expired | = the part to which nobody goes                                                                |
+| What | Formula |
+| --- | --- |
+| Won | = [90%](#what-the-player-does-and-how-they-fare) × the part of a Mission site to which they go |
+| Lost | = the part to which they go − [Won](#step-4-go-on-the-missions--won) |
+| Expired | = the part to which nobody goes |
+| Initiative Missions Won so far | = for each kind of Initiative Mission site, all that was [Won](#step-4-go-on-the-missions--won) of it up to now, e.g. 1.5 Missions. Step 1 of the next Turn is the first that counts it. As soon as one kind comes to as many as there are Factions, the next kind begins, and with it the progress begins at 0 again. |
 
 ### Step 5: count what it brings
 
@@ -138,13 +157,13 @@ Contracting and Funding bring their money, and so do the Won Missions. Of the Sp
 
 | What | Formula |
 | --- | --- |
-| Money | = money − all that was spent + [Regular money](#step-1-spend-the-money--regular-money) + [Won](#step-4-go-on-the-missions--won) × what the Mission site brings + [Spoils of war sold](#step-5-count-what-it-brings--spoils-of-war-sold). The game reckons [the same way](../../../derived/formulas.md#money-and-funding--money-after-a-turn). |
-| Spoils of war sold | = [the share of the price that a sale brings](../../../derived/formulas.md#equipment-and-storage--selling) × ([Won](#step-4-go-on-the-missions--won) × the price of what the Enemies leave − [What the team takes](#step-5-count-what-it-brings--what-the-team-takes)) |
-| What the team takes | = [Won](#step-4-go-on-the-missions--won) × the price of their Explosives and of every Weapon better than its own, at most [What the team lacks](#step-1-spend-the-money--what-the-team-lacks) |
-| Funding | = Funding + [Won](#step-4-go-on-the-missions--won) × what a win adds − ([Lost](#step-4-go-on-the-missions--lost) + [Expired](#step-4-go-on-the-missions--expired)) × the penalty, [at least 0](../../../derived/formulas.md#money-and-funding--funding-after-a-turn) |
-| Panic | = Panic + ([Lost](#step-4-go-on-the-missions--lost) + [Expired](#step-4-go-on-the-missions--expired)) × the penalty − [Won](#step-4-go-on-the-missions--won) × what an Initiative Mission takes away, [from 0% to 100%](../../../derived/formulas.md#panic--panic-after-a-turn) |
-
-One thing is simpler than in the game: a Lost Mission counts with the whole penalty here, and in the game only with [a part of it](../../../derived/formulas.md#missions--loss-severity).
+| Money | = money − all that was spent + [Regular money](#step-1-spend-the-money--regular-money) + [Won](#step-4-go-on-the-missions--won) × [the money that a Won Mission brings](#step-5-count-what-it-brings--what-a-won-mission-brings) + [Spoils of war sold](#step-5-count-what-it-brings--spoils-of-war-sold). The game reckons [the same way](../../../derived/formulas.md#money-and-funding--money-after-a-turn). |
+| What a Won Mission brings | For a Response Mission site, the `on_win` of its [FactionOperationLevel](../mechanics/factions.md#factionoperationlevel). For an Initiative Mission site, its [own `on_win`](../mechanics/missions.md#missionsitearchetype), which can also lower Panic. |
+| Penalty | For a Response Mission site, the `on_ignored_or_lost` of its [FactionOperationLevel](../mechanics/factions.md#factionoperationlevel). An Initiative Mission site [has none](../mechanics/missions.md#consequences). |
+| Spoils of war sold | = [the share of the price that a sale brings](../../../derived/formulas.md#equipment-and-storage--selling) × ([Won](#step-4-go-on-the-missions--won) × the price of [what the Enemies leave](#what-the-rules-decide) − [What the team takes](#step-5-count-what-it-brings--what-the-team-takes)) |
+| What the team takes | = [Won](#step-4-go-on-the-missions--won) × the price of the Explosives that the Enemies leave, and of each of their Weapons with which a Recruit has a higher Combat rating than with [what most of the team carry](#step-2-see-who-can-go--what-each-of-them-carries). It is at most [What the team lacks](#step-1-spend-the-money--what-the-team-lacks) after the purchases of this Turn. |
+| Funding | = Funding + [Won](#step-4-go-on-the-missions--won) × [what a Won Mission brings](#step-5-count-what-it-brings--what-a-won-mission-brings) − ([Lost](#step-4-go-on-the-missions--lost) + [Expired](#step-4-go-on-the-missions--expired)) × [the penalty](#step-5-count-what-it-brings--penalty), [at least 0](../../../derived/formulas.md#money-and-funding--funding-after-a-turn) |
+| Panic | = Panic + ([Lost](#step-4-go-on-the-missions--lost) + [Expired](#step-4-go-on-the-missions--expired)) × [the penalty](#step-5-count-what-it-brings--penalty) − [Won](#step-4-go-on-the-missions--won) × [what a Won Initiative Mission takes away](#step-5-count-what-it-brings--what-a-won-mission-brings), [from 0% to 100%](../../../derived/formulas.md#panic--panic-after-a-turn) |
 
 ### Step 6: count the Agents
 
@@ -153,20 +172,52 @@ Those who are Killed are taken off. What the others learn by Missions and Traini
 | What | Formula |
 | --- | --- |
 | Killed | = [6%](#what-the-player-does-and-how-they-fare) × those who went on the [Won](#step-4-go-on-the-missions--won) part + [40%](#what-the-player-does-and-how-they-fare) × those who went on the [Lost](#step-4-go-on-the-missions--lost) part |
-| Agents in Training | = [10%](#what-the-player-does-and-how-they-fare) × all Agents, at most the [Training cap](../../../derived/formulas.md#training--training-cap) |
-| [Attribute points](../mechanics/attributes.md#glossary) that an Agent gains | = ([Agents in Training](#step-6-count-the-agents--agents-in-training) × [what a Turn brings](../../../derived/formulas.md#training--attribute-points-gained-each-turn) × [the chance to gain it](../../../derived/formulas.md#training--chance-to-gain-them) + those who live through a Mission × [what it brings](../../../derived/formulas.md#growth--each-mission-survived)) ÷ all Agents |
-| Average level | = the [Attribute level](../../../derived/formulas.md#growth--attribute-level) that comes of all points gained so far. [New Agents](#step-1-spend-the-money--new-agents) bring none, so they lower it. |
+| Agents in Training | = [10%](#what-the-player-does-and-how-they-fare) × all Agents, at most the [Training cap](#step-1-spend-the-money--agent-cap-transport-cap-and-training-cap) |
+| [Attribute points](../mechanics/attributes.md#glossary) that an Agent gains | = ([Agents in Training](#step-6-count-the-agents--agents-in-training) × [what a Turn brings](../../../derived/formulas.md#training--attribute-points-gained-each-turn) with the [Upgrades bought so far](#step-1-spend-the-money--upgrades-bought-so-far) × [the chance to gain it](../../../derived/formulas.md#training--chance-to-gain-them) with the [Exhaustion of whoever works](#step-1-spend-the-money--exhaustion-of-whoever-works) + those who live through a Mission × [what it brings](../../../derived/formulas.md#growth--each-mission-survived)) ÷ all Agents |
+| Average level | = the [Attribute level](../../../derived/formulas.md#growth--attribute-level) that comes of all points gained so far. [New Agents](#step-1-spend-the-money--new-agents) bring none, so they lower it. A Turn is worked out with the level that the Turn before has left, so whatever changes it counts from the next Turn on. |
 | All Agents | = all Agents + [New Agents](#step-1-spend-the-money--new-agents) − [Killed](#step-6-count-the-agents--killed). When the money is below 0, those whom it cannot pay leave: the debt ÷ the [upkeep of one Agent](../../../derived/formulas.md#hiring-and-upkeep--upkeep-each-turn). |
 | Cost of all equipment | = what it was + [Money for equipment](#step-1-spend-the-money--money-for-equipment) + [What the team takes](#step-5-count-what-it-brings--what-the-team-takes) − [Killed](#step-6-count-the-agents--killed) on the [Lost](#step-4-go-on-the-missions--lost) part × Cost of all equipment ÷ [Agents who go](#step-2-see-who-can-go--agents-who-go) |
 
 ### When the Campaign ends
 
-It is won in the Turn in which the last kind of Initiative Mission has been Won against every Faction and the progress is made that the Leads after it need. It is lost in the Turn in which Panic comes to [its limit](../../../derived/formulas.md#panic--defeat-at).
+It is won once the last kind of Initiative Mission has been [Won as often as there are Factions](#step-4-go-on-the-missions--initiative-missions-won-so-far), and the investigators have then also made the [progress that the last Leads need](#step-3-find-the-mission-sites--progress-that-a-lead-needs). These are the Leads of a Faction after its last Mission site, on average over the Factions, and those that win the Campaign. It is lost in the Turn in which Panic comes to [its limit](../../../derived/formulas.md#panic--defeat-at). Where both happen in the same Turn, it is won.
+
+### What the estimate tells
+
+Most of what it tells of a Turn is one of the rows above. The Average level is the one with which the Turn was worked out, and all else is as at the end of the Turn. The rest is put together from these rows:
+
+| What it tells | How it is worked out |
+| --- | --- |
+| How many go on a Mission, and their Combat rating | [Agents who go](#step-2-see-who-can-go--agents-who-go) and the [Combat rating of the team](#step-2-see-who-can-go--combat-rating-of-the-team), for the Mission site with the highest [Team limit](../mechanics/missions.md#glossary) |
+| What most of them carry | Of the two sets between which the money lies for [What each of them carries](#step-2-see-who-can-go--what-each-of-them-carries), the one that at least half of the team have |
+| Combat rating of the Enemies | Three numbers: the Combat rating that the Enemies of 50%, of 70%, and of 90% of the [Response Mission sites](#step-3-find-the-mission-sites--response-mission-sites-of-one-kind) of this Turn do not exceed |
+| Strong enough | The part of these Response Mission sites for which the Agents are [strong enough](#step-2-see-who-can-go--whether-they-go) |
+| Money in a Turn | = [Regular money](#step-1-spend-the-money--regular-money) + [the money that the Won Missions bring](#step-5-count-what-it-brings--what-a-won-mission-brings) + [Spoils of war sold](#step-5-count-what-it-brings--spoils-of-war-sold) |
+| By which Turn a kind of Initiative Mission is Won for the first time | The first Turn at whose end the [Missions of it that are Won so far](#step-4-go-on-the-missions--initiative-missions-won-so-far) come to a whole one |
+| The Turns in brackets | The same, when [10 more of 100 Missions are Won, and 10 fewer](#what-the-player-does-and-how-they-fare) |
+
+### What is simpler than in the game
+
+Some rules can only be followed for a single Agent or a whole Mission, and the estimate has neither. Others are left out to keep it simple:
+
+| In the game | In the estimate |
+| --- | --- |
+| A Lost Mission costs only [a part of the penalty](../../../derived/formulas.md#missions--loss-severity). | It costs the whole penalty. |
+| Some Faction operations [lose the Campaign at once](../mechanics/panic-and-endings.md#defeat) when they are not stopped, and [some Turns lie between two of them](../mechanics/factions.md#operation-level-spacing). | They count only with the Panic and the Funding of their penalty, and come as often as their weight says. |
+| Money below 0 [loses the Campaign](../mechanics/panic-and-endings.md#defeat). | The [Agents whom it cannot pay](#step-6-count-the-agents--all-agents) leave. |
+| A Faction can be [Eliminated](../mechanics/factions.md#elimination), and then does nothing more. | Every Faction goes on until the Campaign ends. |
+| A second win of one kind against the same Faction adds nothing to the Contracting cap. | Every win of a kind counts as one against another Faction, until each has had its turn. |
+| The Transport cap holds for all Missions together. | It holds for each Mission alone. |
+| An Agent does one thing at a time, spends Turns [in transit](../mechanics/agents-spec.md#agent-statuses), and may have to recover. | Each share is taken of all Agents, and nobody checks whether one Agent stands in two of them. |
+| [Two Upgrades](../mechanics/economy-and-upgrades.md#upgrade-effects) let the Agents recover sooner. | They are paid for like the others, but change nothing. |
+| Rounds [cost money](../mechanics/equipment.md#buying-items) and can run out. | They cost nothing. |
+| A hired Agent comes [without a Weapon of any use](../mechanics/equipment.md#equipment-of-new-and-departing-agents). | They come with that of the first Agents of a Campaign. |
 
 ### An example
 
-E.g., the Agency has 40 Agents, and 0.3 of a Response Mission site appears, for which they are strong enough:
+E.g., the Agency has 40 Agents, 1.5 Missions of the first kind of Initiative Mission site are Won so far, and 0.3 of a Response Mission site appears, for which the Agents are strong enough:
 
+- **Contracting:** the [Contracting cap](#step-1-spend-the-money--contracting-cap) is 4 at first. A win at the first kind raises it by 4, and one against a second Faction by 2. So it is 4 + 1 × 4 + 0.5 × 2 = 9 now. 40% of 40 Agents would be 16, so only 9 are on Contracting.
 - **Who goes:** a team is 25% of 40, i.e. 10 Agents. To 0.3 of a Mission site go 0.3 × 10 = 3 Agents.
 - **Won and Lost:** 0.3 × 90% = 0.27 of a Mission is Won, and 0.03 is Lost.
 - **Spoils of war:** to buy the Weapons and the rounds of these Enemies would cost 80 money. The Won part brings 0.27 × 80 = 21.6 of that. None of the Weapons is better than those of the team, so all are sold for half of what they cost, i.e. for 10.8 money.
@@ -178,6 +229,7 @@ The Campaign estimator is right about directions, and only rough about numbers:
 
 - **A comparison is better than a number:** two estimates that assume the same differ only by the values. So how much sooner something happens after a change is more certain than the Turn in which it happens.
 - **The first 100 Turns are better than later ones:** there it comes close to what the Basic Autopilot AI has in its Campaigns. Every mistake grows from Turn to Turn, because what is won today pays for tomorrow.
+- **It leaves out some rules of the game:** a table lists [what is simpler than in the game](#what-is-simpler-than-in-the-game).
 - **It knows nothing of the Combats:** how many Missions are Won is set beforehand, so a better Weapon wins no more of them. It shows only in the Combat rating, and so in where the Player dares to go.
 - **It knows equipment only by what it costs:** a Weapon out of the Spoils of war makes the team as much stronger as any other equipment for the same money, even when nobody can buy such a Weapon yet.
 
