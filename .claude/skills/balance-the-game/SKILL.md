@@ -19,7 +19,7 @@ Nothing in this step plays anything new, so it needs no approval.
 
 1. Read the audit log of the last Balance pass, the first one in the [list of all](../../../docs/specs/implementation/mandatory/balance-pass.md#every-balance-pass-and-balance-report-so-far): whether it is still open, what its last Balance report suggests, what the Game designer has decided about it since, and what should go better next time. When it is still open, this work goes on with it, and otherwise a new Balance pass begins. Look through the older audit logs as well for every Variant that was rejected, and suggest none of them again without a new reason.
 2. Lay the Balance targets beside what was measured last: `npm run balance:targets`. When the Game designer has named a Variant with their values, e.g. `my-prices`, add `--variant my-prices`, here and to every command that judges the values.
-3. See how a Campaign goes on average with these values: `npm run balance:estimate`. The [Campaign Estimator](../../../docs/specs/design/ui/campaign-estimator.md) says how far it can be trusted.
+3. See how a Campaign goes on average with these values: `npm run balance:estimate`. The [Campaign Estimator](../../../docs/specs/design/designer-tools/campaign-estimator.md) says how far it can be trusted.
 4. Find the lowest Balance tier that misses a Balance target or of which nothing is known. When the request names a part of the game, e.g. the Weapons, begin at the tier in which that part is measured.
 
 ## 2. Ask

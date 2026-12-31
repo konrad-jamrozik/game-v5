@@ -33,6 +33,7 @@ Each Specification kind and each Family has an informative overview that explain
   - [About the Foundation family](design/foundation/about-foundation.md)
   - [About the Mechanics family](design/mechanics/about-mechanics.md)
   - [About the Content family](design/content/about-content.md)
+  - [About the Designer Tools family](design/designer-tools/about-designer-tools.md)
   - [About the UI family](design/ui/about-ui.md)
   - [About the Autopilot AIs family](design/autopilot-ais/about-autopilot-ais.md)
 - [About Implementation specifications](implementation/about-implementation.md)

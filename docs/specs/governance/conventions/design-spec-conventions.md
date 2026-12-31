@@ -57,7 +57,7 @@ An outline names influences, not numbers, and consequences, not conditions. E.g.
 
 An outline says what a result depends on, and whoever wants the number needs the formula. So a section that outlines something the game works out ends with a line that begins with "**Formulas:**" and [links each of them](spec-conventions.md#leading-to-the-source) in [Formulas of the Game](../../../derived/formulas.md). That page is generated from the game data, so it always shows the values of today, and nobody has to copy a formula.
 
-A tool that has formulas of its own, which are no part of the game, writes them into its specification, in a table with the columns "What" and "Formula". They say in words what is taken times what, and link every formula of the game that they use.
+A tool that has formulas of its own, which are no part of the game, writes them into its specification in [Designer Tools](spec-conventions.md#a-screen-and-what-it-shows), and never into that of a screen, in a table with the columns "What" and "Formula". They say in words what is taken times what, and link every formula of the game that they use.
 
 ## Structure of a game concept
 

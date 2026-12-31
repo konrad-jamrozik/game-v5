@@ -1,4 +1,4 @@
-import { Canvas, measure, type Rect } from '../../visuals/kit/canvas.ts'
+import { Canvas, measure, wrap, type Rect } from '../../visuals/kit/canvas.ts'
 import { FAMILY_KIND } from '../spec-linter/overviews.ts'
 import type { SpecificationCorpus, SpecificationFamily, SpecificationRecord } from '../spec-linter/types.ts'
 import { computeLayers, generatedSvg } from './svg-diagram.ts'
@@ -174,7 +174,7 @@ export function renderStackDiagram(corpus: SpecificationCorpus): string {
     ...(layout.besideFamilies.length > 0
       ? [`${joinTitles(layout.besideFamilies)} specifications sit beside the stack and are not drawn.`]
       : []),
-  ]
+  ].flatMap((note) => wrap(note, 'smallNote', WIDTH - 2 * MARGIN))
   const notesTop = y - BAND_GAP + 30
   const canvas = new Canvas(WIDTH, notesTop + (notes.length - 1) * NOTE_LINE + MARGIN)
 

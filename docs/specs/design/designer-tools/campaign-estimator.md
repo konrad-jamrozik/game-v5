@@ -3,9 +3,9 @@
 | Metadata | Value |
 | --- | --- |
 | Spec ID | ESTIM |
-| Family | UI |
-| Audience | Game designer, UI designer, Implementer |
-| Owns | Which questions the Campaign estimator answers, why it works with averages, how each average is obtained, by which formulas it goes from Turn to Turn, how far it can be trusted, and where it is seen. |
+| Family | Designer Tools |
+| Audience | Game designer, Implementer |
+| Owns | Which questions the Campaign estimator answers, why it works with averages, how each average is obtained, by which formulas it goes from Turn to Turn, and how far it can be trusted. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -24,7 +24,7 @@ It is an estimate and no result. It shows early that something is far off, and s
 
 # What it answers
 
-For each Turn it tells what the [Agency](../mechanics/domain-model.md#agency-and-agents) has on average, and what that is good for:
+The Game designer asks it while they change the values of the game, on a screen or by a command, and both run the same code. For each Turn it tells what the [Agency](../mechanics/domain-model.md#agency-and-agents) has on average, and what that is good for:
 
 - **The Agency:** how many [Serving](../mechanics/agents-spec.md#agent-statuses) Agents there are and which [Average level](../mechanics/attributes.md#glossary) they have, what those who go on a [Mission](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) carry, how many of them can go, and how much money a Turn brings.
 - **Whether they are strong enough:** the [Combat rating](../mechanics/combat.md#condition-and-strength-in-a-fight) of such a team, beside that of the [Enemies](../mechanics/domain-model.md#combatants) at the [Response Mission sites](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of the same Turn.
@@ -234,9 +234,3 @@ The Campaign estimator is right about directions, and only rough about numbers:
 - **It knows equipment only by what it costs:** a Weapon out of the Spoils of war makes the team as much stronger as any other equipment for the same money, even when nobody can buy such a Weapon yet.
 
 When real Campaigns lie far from the estimate, what the Player does is counted anew first, e.g. how many Agents a Lost Mission costs. The Campaign estimator itself stays as simple as it is. Whatever it cannot tell, a Campaign that is played tells better.
-
-# Where it is seen
-
-The Game designer sees the estimate where they review and change the values of the game. What is assumed, and the values that matter the most, stand there beside lines that move as soon as something is changed. While a [Variant](../foundation/variants.md#glossary) is tried, the lines of the game as it is stay beside them, because the difference is what counts.
-
-A command prints the same as a table, so that whoever balances the game from a terminal can ask the same questions.

@@ -68,16 +68,30 @@ Every registered specification declares exactly one of these Families in metadat
 | Design | Foundation | `design/foundation/` | Cross-cutting vocabulary, modeling, engine execution, numeric, undo and redo, and save contracts | Nothing |
 | Design | Mechanics | `design/mechanics/` | Game concepts, the outline of each game system, the meaning of the game data it reads, and the invariants that hold across systems | Foundation |
 | Design | Content | `design/content/` | Versioned game data, named parameters, catalogs, and starting configurations | Foundation, Mechanics |
-| Design | UI | `design/ui/` | Non-behavioural guidance on how user interfaces present the engine API to the Player | Foundation, Mechanics |
+| Design | Designer Tools | `design/designer-tools/` | What the tools work out, try out, and measure by which the Game designer judges the game, and how, whatever shows it | Foundation, Mechanics |
+| Design | UI | `design/ui/` | Non-behavioural guidance on how user interfaces present the engine API to the Player and the tools to the Game designer | Foundation, Mechanics, Designer Tools |
 | Design | Autopilot AIs | `design/autopilot-ais/` | The goals and priorities of each AI that plays the game for the player | Foundation, Mechanics |
-| Implementation | Mandatory | `implementation/mandatory/` | Repository constraints that every Implementation must meet | Foundation, Mechanics, Content, UI, Autopilot AIs |
-| Implementation | Guidance | `implementation/guidance/` | Technical suggestions on matters the Design specifications leave open, e.g. architecture guidance | Foundation, Mechanics, Content, UI, Autopilot AIs |
-| Implementation | Recipes | `implementation/recipes/` | Suggested steps for carrying out one recurring implementation task, e.g. publishing an Implementation | Foundation, Mechanics, Content, UI, Autopilot AIs, Mandatory |
-| Implementation | Autopilot Studies | `implementation/autopilot-studies/` | What studies of an Implementation's Autopilot AIs found and suggest, e.g. why an Autopilot AI loses and which changes helped | Foundation, Mechanics, Content, UI, Autopilot AIs, Mandatory |
+| Implementation | Mandatory | `implementation/mandatory/` | Repository constraints that every Implementation must meet | Foundation, Mechanics, Content, Designer Tools, UI, Autopilot AIs |
+| Implementation | Guidance | `implementation/guidance/` | Technical suggestions on matters the Design specifications leave open, e.g. architecture guidance | Foundation, Mechanics, Content, Designer Tools, UI, Autopilot AIs |
+| Implementation | Recipes | `implementation/recipes/` | Suggested steps for carrying out one recurring implementation task, e.g. publishing an Implementation | Foundation, Mechanics, Content, Designer Tools, UI, Autopilot AIs, Mandatory |
+| Implementation | Autopilot Studies | `implementation/autopilot-studies/` | What studies of an Implementation's Autopilot AIs found and suggest, e.g. why an Autopilot AI loses and which changes helped | Foundation, Mechanics, Content, Designer Tools, UI, Autopilot AIs, Mandatory |
 
-The Builds on column states which Families a Family builds on. A specification depends only on specifications of its own Family, of the Families its Family builds on, and of the Families those build on in turn; every specification also follows Specification Conventions, as its Conventions metadata row shows. Foundation and Mechanics together form the game engine, which Content, UI, and Autopilot AIs build on; every Implementation Family builds on all the Design Families, and Recipes and Autopilot Studies also build on Mandatory. The Conventions specifications rely on no Design or Implementation specification, because they govern them: they state their rules without the terms those specifications own and do not link them, and a writing rule about one such term belongs to the specification that owns it. [Family architecture](../../README.md#family-architecture) in the specification index shows a diagram generated from the links between the specifications, so it can be compared with this table.
+The Builds on column states which Families a Family builds on. A specification depends only on specifications of its own Family, of the Families its Family builds on, and of the Families those build on in turn; every specification also follows Specification Conventions, as its Conventions metadata row shows. Foundation and Mechanics together form the game engine, which the other Design Families build on; every Implementation Family builds on all the Design Families, and Recipes and Autopilot Studies also build on Mandatory. The Conventions specifications rely on no Design or Implementation specification, because they govern them: they state their rules without the terms those specifications own and do not link them, and a writing rule about one such term belongs to the specification that owns it. [Family architecture](../../README.md#family-architecture) in the specification index shows a diagram generated from the links between the specifications, so it can be compared with this table.
 
 The Game Specification Index has Family Conventions and remains at [`docs/specs/README.md`](../../README.md) as the navigation entry point. Family describes ownership; the Builds on column limits which Families a specification may depend on. Moving a specification between Families changes its declared ownership category and requires updating its metadata, path, and links together.
+
+## A screen and what it shows
+
+That a screen shows something is no reason to specify it in the UI Family. Whatever is seen on a screen has two sides, and each stands in its own specification:
+
+| What is said | Where it stands |
+| --- | --- |
+| What something is, how it comes about, by which formula, and how far it can be trusted | In the Family that owns the subject, e.g. Mechanics for a rule of the game, and Designer Tools for what a tool works out. That holds even when one screen alone shows it. |
+| Which question of the reader it answers on the screen, what stands beside it, and why | In UI. The specification of the screen links the other one, and repeats nothing of it. |
+
+E.g., a sales forecast is worked out from the Orders of the last weeks. The way it is worked out belongs to Designer Tools. The specification of the screen says that the forecast is shown beside the stock, because both decide what is bought next.
+
+To tell the two apart, think the screen away. Whatever would still be true, e.g. of a command that prints the same numbers, is no UI.
 
 ## What belongs in a specification
 

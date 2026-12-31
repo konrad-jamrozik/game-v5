@@ -23,12 +23,13 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 
 # What waits for the Game designer
 
-18 Set-aside tasks and 5 TODOs go on only after the Game designer has decided or tried something.
+19 Set-aside tasks and 5 TODOs go on only after the Game designer has decided or tried something.
 
 ## Tasks
 
 | Task | What the Game designer does | Added |
 | --- | --- | --- |
+| [Move what the tools do out of the UI specifications](#move-what-the-tools-do-out-of-the-ui-specifications) | Says whether five more documents are split, question Z | 2026-12-31 |
 | [Give the specifications the visuals of the artifacts](#give-the-specifications-the-visuals-of-the-artifacts) | Looks at the upgraded pages, says what they want changed, and whether it goes on | 2026-12-29 |
 | [Decide what becomes of the page with the Tactical AI tests in pictures](#decide-what-becomes-of-the-page-with-the-tactical-ai-tests-in-pictures) | Chooses one of three ways | 2026-12-30 |
 | [Bring the combat terms closer to military usage](#bring-the-combat-terms-closer-to-military-usage) | Decides about seven renames, three new terms, and a few optional changes | 2026-12-29 |
@@ -186,6 +187,31 @@ These Set-aside tasks need nothing from the Game designer at the moment.
   - The part for each Variant, in [Variants that were tried](../../implementation/mandatory/balance-report.md#variants-that-were-tried).
 
 <!-- generated:todo-list:end -->
+
+# Move what the tools do out of the UI specifications
+
+- Added: 2026-12-31 01:20 PST
+- T3 thread: Pending plans and to-dos
+- T3 thread ID: `09c52429-96f7-4471-bdd9-f3d196e26566`
+- Waits for: the Game designer, who says whether five more documents are split, question Z
+
+On 2026-12-31 the Game designer saw the formulas of the Campaign estimator under UI and called it a mistake: UI is to talk only about UI. The [Campaign Estimator](../../design/designer-tools/campaign-estimator.md) has moved to the Family Designer Tools since then, and [the rule](../conventions/spec-conventions.md#a-screen-and-what-it-shows) says which side of a tool stands where. An agent then held the other documents under UI against that rule, and these break it too:
+
+| Document under UI | What in it is not about UI | Where the agent would put it |
+| --- | --- | --- |
+| [Tactical Recordings](../../design/ui/tactical-recordings.md) | All of it: what is kept of a fight, what a Flag and a Cut-out are, and the folder | The whole document in Designer Tools |
+| [Autopilot Simulator](../../design/ui/screens/autopilot-simulator.md) | What an Autopilot run, a Launch, a Speed-up, and a What-if are, and how they are played, named, and kept | A new document Autopilot Runs in Designer Tools |
+| [Test Suite Screen](../../design/ui/screens/test-suite-screen.md) | What a Tactical AI test, a Test tier, a Test expectation, and a Test run are, and how a Test run is kept | A new document Tactical AI Test Suite in Designer Tools |
+| [Values Screen](../../design/ui/screens/values-screen.md) | What a Match-up is, and how it is measured how well the winner is foretold | A new document Match-ups in Designer Tools |
+| [Tactics Simulator](../../design/ui/screens/tactics-simulator.md) | What a Drill is, and what makes one good | A new document Drills in Designer Tools |
+
+Each screen keeps its document, which then says only what is seen there and why. The words move as they are, and no rule changes. One effect is that [Autopilot AI Expectations](../../design/autopilot-ais/autopilot-ai-expectations.md) no longer builds on a screen, which the [table of Families](../conventions/spec-conventions.md#specification-kinds-and-families) does not allow.
+
+It was not done at once because it takes five documents apart and makes four new ones, and because about 250 comments in the code of the Implementation name sections of these documents, which have to follow.
+
+The [Completion estimate](../../design/ui/gui.md#completion-estimate) of the GUI has a small table of formulas as well. The agent would leave it, because only the GUI works it out and no tool does.
+
+Finished when no document under UI says how something comes about that is no UI, every link and every comment leads to the new place, and each old address on the pages leads on to the new one.
 
 # Give the specifications the visuals of the artifacts
 

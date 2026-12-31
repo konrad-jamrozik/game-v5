@@ -43,9 +43,11 @@ The Game designer has questions, and no single value answers them. So each tab w
 - **Money:** after how many Turns has a new Agent earned what it cost to hire them? How many Agents have to earn money so that all the others can be paid?
 - **Leads:** how many Turns does a team need for all [Leads](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of a [Faction](../../mechanics/domain-model.md#factions), and for the whole way to a Victory?
 - **Factions:** from which Turn on does a Faction do what? How do [Panic](../../mechanics/domain-model.md#campaign-standing), the money, and the strength of the [Enemies](../../mechanics/domain-model.md#combatants) grow over a [Campaign](../../foundation/core-concepts.md#campaign-and-session)?
-- **Campaign:** how do all of these work together? The [Campaign estimator](../campaign-estimator.md) tells what the [Agency](../../mechanics/domain-model.md#agency-and-agents) has by each Turn, for which Missions that is enough, and when the Campaign is won or lost.
+- **Campaign:** how do all of these work together? The [Campaign estimator](../../designer-tools/campaign-estimator.md) tells what the [Agency](../../mechanics/domain-model.md#agency-and-agents) has by each Turn, for which Missions that is enough, and when the Campaign is won or lost.
 
-What follows is worked out by the [formulas of the game](../../../../derived/formulas.md), and never by some of the screen that only resemble them. Some answers also depend on what a Player does, or on chance. For these the Game designer sets what is assumed, e.g. how many of the Response Missions are won, and the screen shows what is to be expected on average. The tab "Campaign" goes by the [formulas of the Campaign estimator](../campaign-estimator.md#how-a-turn-is-worked-out).
+What follows is worked out by the [formulas of the game](../../../../derived/formulas.md), and never by some of the screen that only resemble them. Some answers also depend on what a Player does, or on chance. For these the Game designer sets what is assumed, e.g. how many of the Response Missions are won, and the screen shows what is to be expected on average. The tab "Campaign" goes by the [formulas of the Campaign estimator](../../designer-tools/campaign-estimator.md#how-a-turn-is-worked-out).
+
+On that tab, what is assumed and the values that matter the most stand beside lines that move as soon as something is changed. While a [Variant](../../foundation/variants.md#glossary) is tried, the lines of the game as it is stay beside them, because the difference is what counts.
 
 # The Test team
 

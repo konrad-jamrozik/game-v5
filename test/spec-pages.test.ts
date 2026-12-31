@@ -6,6 +6,7 @@ import { posix, resolve } from 'node:path'
 import { describe, expect, test } from 'vitest'
 
 import { removePages, siteOf, STYLE_SHEET } from '../scripts/spec-pages/build.ts'
+import { MOVED_DOCUMENTS } from '../scripts/spec-pages/moved.ts'
 import {
   buildSite,
   FONT_FILES,
@@ -94,6 +95,16 @@ describe('the page of a specification', () => {
     expect(pagePath('docs/derived/README.md')).toBe('derived/index.html')
     expect(pagePath('docs/game-design-brief.md')).toBe('game-design-brief.html')
     expect([...siteWith('Text.').pages.keys()]).toEqual(['index.html', PAGE])
+  })
+
+  test('is found at the address where its document lay before', () => {
+    for (const [from, to] of MOVED_DOCUMENTS) {
+      const { pages } = siteWith('Text.', [{ path: to, content: '# Prices\n\nText.\n' }])
+      const old = pages.get(pagePath(from)) ?? ''
+      const url = posix.relative(posix.dirname(pagePath(from)), pagePath(to))
+      expect(old).toContain(`location.replace('${url}' + location.hash)`)
+      expect(old).toContain(`<a href="${url}">Prices</a>`)
+    }
   })
 
   test('opens with its title and with what it is responsible for, and shows no metadata table', () => {

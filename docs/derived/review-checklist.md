@@ -11,6 +11,7 @@ Every rule section of the conventions is a review check. A check marked **linted
 Applies to every specification.
 
 - [Specification kinds and Families](../specs/governance/conventions/spec-conventions.md#specification-kinds-and-families) — **linted**
+  - [A screen and what it shows](../specs/governance/conventions/spec-conventions.md#a-screen-and-what-it-shows)
   - [What belongs in a specification](../specs/governance/conventions/spec-conventions.md#what-belongs-in-a-specification)
   - [Following the conventions](../specs/governance/conventions/spec-conventions.md#following-the-conventions) — **linted**
 - [Document lifecycle and ownership](../specs/governance/conventions/spec-conventions.md#document-lifecycle-and-ownership)

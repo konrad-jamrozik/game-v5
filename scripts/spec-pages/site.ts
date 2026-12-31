@@ -24,6 +24,7 @@ import {
 import type { SourceFile, SpecificationCorpus, SpecificationKind } from '../spec-linter/types.ts'
 import { auditLogs } from '../spec-docs/balance-passes.ts'
 import { renderDocument, SOURCE_URL, type PageContext, type RenderedDocument } from './document.ts'
+import { MOVED_DOCUMENTS, movedPageHtml } from './moved.ts'
 import { formulasOfTerms, PageTerms } from './page-terms.ts'
 
 /** The game itself, which every page links. */
@@ -324,6 +325,11 @@ export function buildSite(
       page,
       pageHtml({ page, path, rendered, navigation: navigationHtml(navigation, path, page, rendered.sections) }),
     )
+  }
+  for (const [from, to] of MOVED_DOCUMENTS) {
+    const document = documents.get(to)
+    if (document === undefined || documents.has(from)) continue
+    pages.set(pagePath(from), movedPageHtml(pagePath(from), pagePath(to), titleOf(document)))
   }
   return { pages, headings: headingsScript(sections), assets }
 }

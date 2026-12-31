@@ -6,6 +6,8 @@
 
 The UI family says what the game's user interfaces (UIs) are for: which screens the Player needs, which questions of the Player each one answers, and why it answers them as it does. The controls, the layout, and the wording of a screen are left to the code, and its Screenshot shows them. A UI only presents what the engine API already offers, so the family adds no gameplay information.
 
+The same holds for the screens of the Game designer. What a tool works out, and how, stands in the [Designer Tools family](../designer-tools/about-designer-tools.md), even where one screen alone shows it.
+
 It also says how the graphical user interface looks as a whole, so that a new screen fits beside the others.
 
 # Documents
@@ -38,17 +40,13 @@ It also says how the graphical user interface looks as a whole, so that a new sc
 
 [Tactical Recordings](tactical-recordings.md) answers _how does the Game designer come back to a moment of a fight?_ It says what the game keeps of every Tactical combat by itself, and what a Flag is for.
 
-## Campaign Estimator
-
-[Campaign Estimator](campaign-estimator.md) answers _how does a Campaign go on average with these values?_ It says how each average is obtained, and how far the estimate can be trusted.
-
 ## Screens
 
 The `screens/` directory groups one specification per screen, panel, or dialog of the graphical user interface, so that each answers _what is this part for, and why is it as it is?_ next to its Screenshot. The [Main Menu](screens/main-menu.md) is where the GUI opens, and the [Campaign Screen](screens/campaign-screen.md) is where a Campaign is played. The parts of the Campaign screen that need more than a line have their own: the [Situation Panel](screens/situation-panel.md), the [Turn Summary](screens/turn-summary.md), and each Detail view, i.e. the [Missions View](screens/missions-view.md), [Leads View](screens/leads-view.md), [Agents View](screens/agents-view.md), [Storage View](screens/storage-view.md), and [Upgrades View](screens/upgrades-view.md), in which the Player acts, and the [Turn Report View](screens/turn-report-view.md), [History View](screens/history-view.md), [Charts View](screens/charts-view.md), and [Compendium View](screens/compendium-view.md), in which the Player reads what has happened and how the game works. The [Mission Screen](screens/mission-screen.md) is where the Player plays or watches the Tactical combat of a Mission. The [Autopilot Simulator](screens/autopilot-simulator.md) is a screen for the Game designer, on which an Autopilot AI plays whole Campaigns, which are summed up together, and each Combat of them is watched and fought again. The [Combat Simulator](screens/combat-simulator.md) is another, on which a Combat map is seen in three dimensions and, with the [Combat Map Editor](screens/combat-map-editor.md), drawn, and where the [Piece Catalogue](screens/piece-catalogue.md) shows each kind of Piece for review. A part of it, the [Quick Combat Simulator](screens/quick-combat-simulator.md), has teams of any making fight Quick combats, and the [Quick Combat Replay](screens/quick-combat-replay.md) plays one back. The [Shooting Simulator](screens/shooting-simulator.md) is the one on which the shots of one shooter at one target are measured and tuned, the [Tactics Simulator](screens/tactics-simulator.md) the one on which the Tactical AI of each side is watched in small situations, forced, and read back, the [Test Suite Screen](screens/test-suite-screen.md) the one on which every fight by which the Tactical AI is judged is watched again, and the [Values Screen](screens/values-screen.md) the one on which the values of the game are reviewed and changed, beside what follows from them.
 
 # How they relate
 
-Both interfaces present the same engine API and neither depends on the other. The Graphical User Interface lists the screen specifications, and the Situation Panel, the Turn Summary, and every Detail view specification are parts of the Campaign Screen. Every screen specification uses Visual Design for its look and the Mechanics specifications that detail the concepts it shows. Music and Sounds each use Configuration for their settings. Tactical Recordings is shared by the screens on which a Tactical combat is tried or watched, and the Main Menu leads to what was recorded there. The Values Screen shows what the Campaign Estimator works out.
+Both interfaces present the same engine API and neither depends on the other. The Graphical User Interface lists the screen specifications, and the Situation Panel, the Turn Summary, and every Detail view specification are parts of the Campaign Screen. Every screen specification uses Visual Design for its look and the Mechanics specifications that detail the concepts it shows. Music and Sounds each use Configuration for their settings. Tactical Recordings is shared by the screens on which a Tactical combat is tried or watched, and the Main Menu leads to what was recorded there. The Values Screen shows what the Campaign Estimator of the Designer Tools family works out.
 
 <!-- generated:family-diagram:start -->
 

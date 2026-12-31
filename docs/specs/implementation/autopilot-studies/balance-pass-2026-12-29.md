@@ -247,7 +247,7 @@ The Basic Autopilot AI sends only about a quarter of its Agents on each Mission.
 - **Money until Turn 100:** 46,000 come in, of which Contracting brings 33,000. Upkeep takes 31,500, [Upgrades](../../design/mechanics/domain-model.md#agency-and-agents) 10,100, hiring 2,800, and [Items](../../design/mechanics/equipment.md#glossary) 900. The Basic Autopilot AI leaves 1,200 to 1,500 idle all the time.
 - **Losses:** 11% of those who go on a Mission die. The [Average level](../../design/mechanics/attributes.md#glossary) of the middle Agent stays at 3.6 from Turn 50 to Turn 150.
 
-The [Campaign estimator](../../design/ui/campaign-estimator.md#glossary) with the values of today and other assumptions about the Player tells the [Panic](../../design/mechanics/domain-model.md#campaign-standing) after Turn 100 and the end:
+The [Campaign estimator](../../design/designer-tools/campaign-estimator.md#glossary) with the values of today and other assumptions about the Player tells the [Panic](../../design/mechanics/domain-model.md#campaign-standing) after Turn 100 and the end:
 
 <!-- visual: verdicts good="*Victory*" bad="*Defeat*" -->
 

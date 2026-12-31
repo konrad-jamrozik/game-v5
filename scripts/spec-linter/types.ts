@@ -43,6 +43,7 @@ export type SpecificationFamily =
   | 'Foundation'
   | 'Mechanics'
   | 'Content'
+  | 'Designer Tools'
   | 'UI'
   | 'Autopilot AIs'
   | 'Mandatory'
