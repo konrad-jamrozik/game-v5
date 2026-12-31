@@ -43,8 +43,8 @@ EconomyParameters bundles the values that hiring, upkeep, the Agency's income, a
 | --- | --- |
 | `hire_cost` | The money one hire costs. |
 | `upkeep_per_agent` | The money each [Serving](agents-spec.md#agent-statuses) Agent costs in one [Advance turn](../foundation/engine-contract.md#player-actions-and-turns). |
-| `contracting_income_per_agent` | The money that an Agent working on Contracting earns in one Advance turn while they are as good as a new Agent and get all their work done. |
-| `contracting_income_per_level` | How much more an Agent earns for each [Attribute level](attributes.md#glossary) by which their [Average level](attributes.md#glossary) is above that of a new Agent. Raise it, and better Agents are worth more on Contracting. |
+| `contracting_income_per_agent` | The money that an Agent working on Contracting earns in one Advance turn while they are as good as an average new Agent and get all their work done. |
+| `contracting_income_per_level` | How much more an Agent earns for each [Attribute level](attributes.md#glossary) by which their [Average level](attributes.md#glossary) is above that of an average new Agent, and how much less for each one below it. Raise it, and better Agents are worth more on Contracting, and worse ones less. |
 | `base_agent_cap` | The [Agent cap](domain-model.md#agency-and-agents) before any Upgrade. |
 | `base_transport_cap` | The [Transport cap](domain-model.md#agency-and-agents) before any Upgrade. |
 | `base_training_cap` | The Training cap before any Upgrade. |

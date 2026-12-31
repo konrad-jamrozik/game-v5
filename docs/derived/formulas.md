@@ -21,6 +21,18 @@ Every formula by which the game works something out, with the numbers that it ha
 
 [What the Compendium says about it](compendium.md#able-to-fight)
 
+## Agents
+
+| What | Formula |
+| --- | --- |
+| Starting team | 8 Agents, ready for orders on the first [turn](compendium.md#turns), each armed with a Combat pistol |
+| A new Agent | An Attribute level of 4 in each Attribute on average, and each Attribute at most 1 higher or lower, always by whole levels; no exhaustion |
+| How good a new Agent is | Every Attribute begins at 4 − 1. Three numbers from 0 to 8 × 1 are drawn, and their sum is how many levels are added in all, so most new Agents end near the average. Chance decides which Attribute each of these levels goes to, at most 2 × 1 to one Attribute |
+| A hired Agent | Starts on Standby, armed with only a Knife, and arrives next turn; you see how good they are once you have hired them; equip them before you [deploy](#missions) them |
+| Killed or dismissed | The Agent is gone for good, and all they have learned with them |
+
+[What the Compendium says about it](compendium.md#agents)
+
 ## Attributes
 
 | What | Formula |
@@ -38,7 +50,7 @@ Every formula by which the game works something out, with the numbers that it ha
 | [Willpower](#willpower) | How much loss and fear they bear before they may lose their nerve |
 | [Reflexes](#reflexes) | How soon they answer what happens, and how fast they bring a weapon to bear |
 | Average level | = the sum of the twelve Attribute levels ÷ 12, rounded down to hundredths; [Contracting](#contracting), [Investigations](#investigations), and an Agent's Rank go by it |
-| A new Agent | An Attribute level of 3 in every Attribute |
+| A new Agent | An Attribute level of 4 in each Attribute on average, and each Attribute at most 1 higher or lower, always by whole levels |
 | An Enemy | Equally good at all twelve, so that one number tells how dangerous they are |
 
 [What the Compendium says about it](compendium.md#attributes)
@@ -90,7 +102,7 @@ Every formula by which the game works something out, with the numbers that it ha
 
 | What | Formula |
 | --- | --- |
-| Income of one Agent each turn | = (30 + 15 × ([Average level](#attributes) − 3)) × Work capacity |
+| Income of one Agent each turn | = (30 + 10 × ([Average level](#attributes) − 4)) × Work capacity |
 | Average level | = the sum of the twelve Attribute levels ÷ 12, rounded down to hundredths |
 | Work capacity | = 100% − 1% × (exhaustion − 30), at least 0% and at most 100% |
 | Contracting income | = the sum of the income of every Agent on Contracting, rounded down |
@@ -125,7 +137,7 @@ Every formula by which the game works something out, with the numbers that it ha
 | Where they are | [In base](compendium.md#in-base-agent), on [Standby](compendium.md#assignments) or [Training](#training), and not [in transit](compendium.md#transit) |
 | What they carry | Any weapon but a Knife |
 | How worn down they may be | [Health](#health) left of more than 0.1 × Health, and exhaustion below 100 |
-| Never deployable | An [Agent](compendium.md#agents) in transit, deployed, [recovering](#recovery), on [Contracting](#contracting), or on an [Investigation](#investigations) |
+| Never deployable | An [Agent](#agents) in transit, deployed, [recovering](#recovery), on [Contracting](#contracting), or on an [Investigation](#investigations) |
 
 [What the Compendium says about it](compendium.md#deployable-agent)
 
@@ -206,7 +218,7 @@ Every formula by which the game works something out, with the numbers that it ha
 
 | What | Formula |
 | --- | --- |
-| Each Mission survived | = 200 Attribute points to each Attribute, whether the Mission is won or lost |
+| Each Mission survived | = 400 Attribute points to each Attribute for the first Mission they survive, 360 for the second, 320 for the third, 280 for the fourth, 240 for the fifth, and 200 for every later one, whether the Mission is won or lost |
 | Each [turn](compendium.md#turns) of Training | = 10 + 2 × purchases of the [Upgrade](#upgrades) Training gain, to each Attribute |
 | Attribute points from a whole Attribute level to the next | = 100 × 1.5^n, where n is the level they start from, e.g. 0 for the first one |
 | Attribute level | = n + the Attribute points gained since n ÷ the Attribute points from n to the next, rounded down to hundredths, where n is the last whole level reached |
@@ -254,7 +266,7 @@ Every formula by which the game works something out, with the numbers that it ha
 | What | Formula |
 | --- | --- |
 | Progress each turn | = the sum of what every Agent of the team brings × team efficiency, rounded down to hundredths |
-| What one Agent brings | = (1 + 1 × ([Average level](#attributes) − 3)) × [Work capacity](#exhaustion), rounded down to hundredths |
+| What one Agent brings | = (1 + 0.5 × ([Average level](#attributes) − 4)) × [Work capacity](#exhaustion), rounded down to hundredths |
 | Average level | = the sum of the twelve Attribute levels ÷ 12, rounded down to hundredths |
 | Work capacity | = 100% − 1% × (exhaustion − 30), at least 0% and at most 100% |
 | Team efficiency | = n^0.8 ÷ n for n Agents at work: 1 for one Agent, and less for each Agent as the team grows |
@@ -298,7 +310,7 @@ Every formula by which the game works something out, with the numbers that it ha
 | Loss severity | = S ÷ A, where S is the sum of [Attribute level](#attributes) × [Health](#health) left ÷ Health over the Enemies still able to fight, and A the sum of the Attribute levels of all the Enemies of the Mission site |
 | [Panic](#panic) after a lost Mission | = the Panic of the penalty × Loss severity, rounded up to tenths of a percentage point |
 | [Funding](#money-and-funding) after a lost Mission | = the funding of the penalty × Loss severity, the loss rounded up |
-| What survivors learn | +200 [Attribute points](#growth) to each Attribute |
+| What survivors learn | +400 [Attribute points](#growth) to each Attribute for the first Mission they survive, a little less for each of the next ones, and +200 from the sixth on |
 | Exhaustion of survivors | = 15 + 1 × 100 × Agents killed ÷ Agents deployed, rounded up, on top of what the fight itself cost |
 | Afterwards | Survivors who have lost Health go to [Recovery](#recovery), the others to Standby; all are [in transit](compendium.md#transit) for a turn |
 
@@ -327,7 +339,7 @@ Every formula by which the game works something out, with the numbers that it ha
 | Why the adviser is unsure | They have never seen this team fight, but they know thousands of other fights from war games. And they look only at levels, [Health](#health), [armor](#damage), weapons, [Explosives](#equipment-and-storage), and [exhaustion](#exhaustion) |
 | What to do with it | Decide by the "Good, about 85%", and use the 5 points as a warning of how bad it could be: if you would still go at 80%, then go |
 | Odds to win | = 1 ÷ (1 + (N ÷ S)^d), where the article of the Mission site states N, the Odds strength that wins there every second time, and d; the higher d is, the less luck decides there |
-| S, the Odds strength of your team | = the sum of the Odds strengths of its [Agents](compendium.md#agents) [able to fight](#able-to-fight) |
+| S, the Odds strength of your team | = the sum of the Odds strengths of its [Agents](#agents) [able to fight](#able-to-fight) |
 | Odds strength of an Agent | = L × H × T × W + E |
 | L, for their [Attributes](#attributes) | = 2.8^log₂(Average level ÷ 5), so twice the level counts 2.8 times |
 | H, for their Health and armor | = 1.59^log₂((Health left + armor left) ÷ 50), so twice as much counts 1.59 times |
@@ -398,7 +410,7 @@ Every formula by which the game works something out, with the numbers that it ha
 | --- | --- |
 | Exhaustion | 0 |
 | Exhaustion lost each [turn](compendium.md#turns) on [Standby](compendium.md#assignments) or [Recovery](#recovery) | = 5 + 1 × purchases of the [Upgrade](#upgrades) Exhaustion recovery |
-| Rested [Combat rating](#combat-rating) | The Combat rating the [Agent](compendium.md#agents) would have if they were Rested and had lost no Health |
+| Rested [Combat rating](#combat-rating) | The Combat rating the [Agent](#agents) would have if they were Rested and had lost no Health |
 
 [What the Compendium says about it](compendium.md#rested-agent)
 

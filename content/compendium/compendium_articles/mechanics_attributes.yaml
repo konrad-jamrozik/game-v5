@@ -37,7 +37,7 @@ formulas:
   - label: 'Average level'
     text: "= the sum of the twelve Attribute levels ÷ 12, rounded down to hundredths; Contracting, Investigations, and an Agent's Rank go by it"
   - label: 'A new Agent'
-    text: 'An Attribute level of {field_agent.level} in every Attribute'
+    text: 'An Attribute level of {field_agent.level} in each Attribute on average, and each Attribute at most {field_agent.level_spread} higher or lower, always by whole levels'
   - label: 'An Enemy'
     text: 'Equally good at all twelve, so that one number tells how dangerous they are'
 see_also: [mechanics_growth, mechanics_health, mechanics_exhaustion, mechanics_combat]

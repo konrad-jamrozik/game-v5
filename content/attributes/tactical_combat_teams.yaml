@@ -2,18 +2,18 @@ id: field_team
 type: TacticalCombatTeam
 name: Field team
 side: agents
-combatants: # the Missions of an Agent are how many they have survived; what a line does not name is as in the archetype
+combatants: # their level is a fixed one, so that the fights of these teams stay comparable when a new Agent changes; what a line does not name is as in the archetype
   - archetype: field_agent
     count: 3
-    missions: 5
+    level: 5.2
     weapon: rifle
     armor: padded_jacket
     explosives: { frag_grenade: 1 }
-  - { archetype: field_agent, count: 1, missions: 5, weapon: machine_gun, armor: ballistic_vest }
-  - { archetype: field_agent, count: 1, missions: 5, weapon: sniper_rifle, armor: padded_jacket }
+  - { archetype: field_agent, count: 1, level: 5.2, weapon: machine_gun, armor: ballistic_vest }
+  - { archetype: field_agent, count: 1, level: 5.2, weapon: sniper_rifle, armor: padded_jacket }
   - archetype: field_agent
     count: 1
-    missions: 5
+    level: 5.2
     weapon: submachine_gun
     armor: padded_jacket
     explosives: { frag_grenade: 3, incendiary_grenade: 1, rocket: 1 }
@@ -23,7 +23,7 @@ type: TacticalCombatTeam
 name: Recruits
 side: agents
 combatants:
-  - { archetype: field_agent, count: 8, weapon: rifle, explosives: { frag_grenade: 1 } }
+  - { archetype: field_agent, count: 8, level: 3, weapon: rifle, explosives: { frag_grenade: 1 } }
 ---
 id: veteran_team
 type: TacticalCombatTeam
@@ -32,7 +32,7 @@ side: agents
 combatants:
   - archetype: field_agent
     count: 4
-    missions: 20
+    level: 7.73
     weapon: augmented_rifle
     armor: ballistic_vest
     explosives: { frag_grenade: 1, stun_grenade: 1 }
@@ -44,20 +44,20 @@ side: agents
 combatants:
   - archetype: field_agent
     count: 3
-    missions: 5
+    level: 5.2
     weapon: shotgun
     armor: ballistic_vest
     explosives: { stun_grenade: 2 }
-  - { archetype: field_agent, count: 2, missions: 5, weapon: machine_gun, armor: ballistic_vest }
+  - { archetype: field_agent, count: 2, level: 5.2, weapon: machine_gun, armor: ballistic_vest }
   - archetype: field_agent
     count: 1
-    missions: 5
+    level: 5.2
     weapon: submachine_gun
     armor: padded_jacket
     explosives: { c4_charge: 1 }
   - archetype: field_agent
     count: 1
-    missions: 5
+    level: 5.2
     weapon: submachine_gun
     armor: padded_jacket
     explosives: { frag_grenade: 3, incendiary_grenade: 1, rocket: 1 }
@@ -69,27 +69,27 @@ side: agents
 combatants: # the large fight of the Tactical combat benchmark, 30 against the 99 of the HQ assault
   - archetype: field_agent
     count: 4
-    missions: 20
+    level: 7.73
     weapon: augmented_rifle
     armor: ballistic_vest
     explosives: { frag_grenade: 1, stun_grenade: 1 }
   - archetype: field_agent
     count: 14
-    missions: 5
+    level: 5.2
     weapon: rifle
     armor: padded_jacket
     explosives: { frag_grenade: 1 }
-  - { archetype: field_agent, count: 4, missions: 5, weapon: machine_gun, armor: ballistic_vest }
-  - { archetype: field_agent, count: 3, missions: 10, weapon: sniper_rifle, armor: padded_jacket }
+  - { archetype: field_agent, count: 4, level: 5.2, weapon: machine_gun, armor: ballistic_vest }
+  - { archetype: field_agent, count: 3, level: 6.34, weapon: sniper_rifle, armor: padded_jacket }
   - archetype: field_agent
     count: 3
-    missions: 5
+    level: 5.2
     weapon: submachine_gun
     armor: padded_jacket
     explosives: { frag_grenade: 3, incendiary_grenade: 1, rocket: 1 }
   - archetype: field_agent
     count: 2
-    missions: 5
+    level: 5.2
     weapon: shotgun
     armor: ballistic_vest
     explosives: { stun_grenade: 2 }

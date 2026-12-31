@@ -11,9 +11,11 @@ formulas:
   - label: 'Starting team'
     text: '{agent_parameters.initial_roster_size} Agents, ready for orders on the first turn, each armed with a {field_agent.weapon}'
   - label: 'A new Agent'
-    text: 'An Attribute level of {field_agent.level} in every Attribute, and no exhaustion'
+    text: 'An Attribute level of {field_agent.level} in each Attribute on average, and each Attribute at most {field_agent.level_spread} higher or lower, always by whole levels; no exhaustion'
+  - label: 'How good a new Agent is'
+    text: 'Every Attribute begins at {field_agent.level} − {field_agent.level_spread}. Three numbers from 0 to 8 × {field_agent.level_spread} are drawn, and their sum is how many levels are added in all, so most new Agents end near the average. Chance decides which Attribute each of these levels goes to, at most 2 × {field_agent.level_spread} to one Attribute'
   - label: 'A hired Agent'
-    text: 'Starts on Standby, armed with only a {combat_parameters.fallback_weapon}, and arrives next turn; equip them before you deploy them'
+    text: 'Starts on Standby, armed with only a {combat_parameters.fallback_weapon}, and arrives next turn; you see how good they are once you have hired them; equip them before you deploy them'
   - label: 'Killed or dismissed'
     text: 'The Agent is gone for good, and all they have learned with them'
 see_also:

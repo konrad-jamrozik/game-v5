@@ -34,7 +34,7 @@ formulas:
   - label: 'Funding after a lost Mission'
     text: '= the funding of the penalty × Loss severity, the loss rounded up'
   - label: 'What survivors learn'
-    text: '+{attribute_parameters.mission_points} Attribute points to each Attribute'
+    text: '+{attribute_parameters.mission_points.1} Attribute points to each Attribute for the first Mission they survive, a little less for each of the next ones, and +{attribute_parameters.mission_points.6} from the sixth on'
   - label: 'Exhaustion of survivors'
     text: '= {agent_parameters.exhaustion_per_mission} + {agent_parameters.exhaustion_per_pct_killed} × 100 × Agents killed ÷ Agents deployed, rounded up, on top of what the fight itself cost'
   - label: 'Afterwards'

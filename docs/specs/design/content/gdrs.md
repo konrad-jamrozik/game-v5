@@ -85,11 +85,11 @@ The EnemyArchetypes form a ladder, and each tier of the Victory path brings its 
 
 ## Attributes GDRs
 
-The nine kinds of Enemy that a Campaign knows are nine rungs of one ladder, and each has one [Attribute level](../mechanics/attributes.md#glossary) for all twelve [Attributes](../mechanics/attributes.md#glossary), so that one number tells the Player how dangerous an Enemy is. A new Agent starts below a Soldier, about as good as an Operative, and it takes them several survived Missions to draw level.
+The nine kinds of Enemy that a Campaign knows are nine rungs of one ladder, and each has one [Attribute level](../mechanics/attributes.md#glossary) for all twelve [Attributes](../mechanics/attributes.md#glossary), so that one number tells the Player how dangerous an Enemy is. An average new Agent starts below a Soldier, about as good as a Handler, and it takes them a few survived Missions to draw level.
 
-One [Combatant archetype](../mechanics/attributes.md#glossary) stands for every Agent. What tells two Agents apart is how many Missions they have survived, how much they have trained, and what they carry, e.g. a machine gun, and never a kind of their own.
+One [Combatant archetype](../mechanics/attributes.md#glossary) stands for every Agent. What tells two Agents apart is what each was good at when they were hired, how many Missions they have survived, how much they have trained, and what they carry, e.g. a machine gun, and never a kind of their own.
 
-The heaviest gear is for those who have grown strong enough: a new Agent carries a rifle and a ballistic vest with ease, and a machine gun with the same vest is already too much for them.
+The heaviest gear is for those who have grown strong enough: every new Agent carries a rifle and a ballistic vest with ease, and a machine gun with the same vest is already too much for one with little Strength.
 
 ## Factions GDRs
 

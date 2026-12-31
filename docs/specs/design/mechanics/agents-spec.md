@@ -83,7 +83,7 @@ How an Agent gets better.
 
 # Agent GDRs
 
-One AgentArchetype says what every new Agent is like, the NameLists give them their [Agent name](#agent-names), and AgentParameters holds the values that tune how Agents tire, work, and learn.
+One AgentArchetype says what new Agents are like and how much they differ, the NameLists give them their [Agent name](#agent-names), and AgentParameters holds the values that tune how Agents tire, work, and learn.
 
 ## AgentArchetype
 
@@ -93,7 +93,8 @@ An AgentArchetype is the [Archetype](../foundation/core-concepts.md#campaign-ins
 | --- | --- |
 | `name` | The display name of the kind of Agent. |
 | `description` | One line on who the Agents are. |
-| `level` | The Attribute level of a new Agent in each of the twelve Attributes, more than 0. |
+| `level` | The Attribute level that a new Agent has on average in each of the twelve Attributes, more than `level_spread`. |
+| `level_spread` | By how many Attribute levels an [Attribute](attributes.md#glossary) of a new Agent can lie above or below the `level`: a whole number of at least 0. Raise it, and new Agents differ more from one another. At 0 they are all alike. |
 | `weapon` | A reference to the [Weapon](combat.md#weapon) a new Agent starts with, except one who is hired, who [comes without it](equipment.md#equipment-of-new-and-departing-agents). |
 | `armor` | A reference to the [Armor](combat.md#armor) that a new Agent wears. |
 
@@ -237,7 +238,7 @@ An Agent whose exhaustion is within the free amount gets all their work done. Ea
 
 ## Work contribution
 
-What an Agent adds to their work rises evenly with their Average level, from what a new Agent adds, and their Work capacity takes its share off. Contracting counts it in [money](economy-and-upgrades.md#agency-income), and an Investigation in [progress points](investigations.md#investigation-progress), each by numbers of its own. So how much a better Agent is worth differs from one kind of work to the other.
+An Agent as good as an average new one adds a fixed amount to their work. Each Attribute level by which their Average level lies above that adds as much more, and each one below takes as much off. Then their Work capacity takes its share off. Contracting counts it in [money](economy-and-upgrades.md#agency-income), and an Investigation in [progress points](investigations.md#investigation-progress), each by numbers of its own. So how much a better Agent is worth differs from one kind of work to the other.
 
 **Formulas:** [income of one Agent on Contracting](../../../derived/formulas.md#contracting--income-of-one-agent-each-turn) and [what one Agent brings to an Investigation](../../../derived/formulas.md#investigations--what-one-agent-brings).
 
@@ -263,7 +264,7 @@ How much it brings does not depend on the Agent, and Upgrades raise it for every
 
 # Mission growth
 
-An Agent learns most from the Missions they live through. Every survivor of a Mission earns the same Attribute points for each of the twelve Attributes, whether the Mission is Won or Lost and whatever they did in it.
+An Agent learns most from the Missions they live through, and most of all from the first ones. So a new Agent soon becomes somebody whom it hurts to lose, and a veteran gets better slowly. Each of the first Missions brings fewer Attribute points than the one before it, and from some Mission on each brings the same. How many of them an Agent has survived is all that counts. It does not matter whether the Mission is Won or Lost or what they did in it, and each of the twelve Attributes gets as many.
 
 A Killed Agent takes what they learned with them, so with a veteran a team is more likely to win, but it risks losing all that made them one.
 
@@ -271,7 +272,17 @@ A Killed Agent takes what they learned with them, so with a veteran a team is mo
 
 # Agent creation
 
-However an Agent comes to the Agency, they start alike: unhurt, Rested, and at the `level` of the AgentArchetype in each of the twelve Attributes. A hired Agent must first travel to Standby. The Agents of the initial roster are already there, so that they are at hand from the first Turn.
+However an Agent comes to the Agency, they start unhurt and Rested. A hired Agent must first travel to Standby. The Agents of the initial roster are already there, so that they are at hand from the first Turn.
+
+## Attributes of a new Agent
+
+No two new Agents need be alike, so that each is a person of their own, and hiring is a small gamble. The player learns what an Agent is good at only once they have hired them, and pays the same for a good one as for a bad one.
+
+Chance decides twice. First it decides how good the Agent is on the whole: most have an Average level near the `level` of the AgentArchetype, and one who is much better or much worse is rare. Then it decides which of the twelve Attributes they are better or worse at. Each ends at a whole number of Attribute levels from the `level`, and at most `level_spread` away from it.
+
+As with their [Agent name](#agent-names), what an Agent is good at changes no other random outcome, and an Agent who is hired again after an undo is as good as before.
+
+**Formula:** [how good a new Agent is](../../../derived/formulas.md#agents--how-good-a-new-agent-is).
 
 ## Agent names
 

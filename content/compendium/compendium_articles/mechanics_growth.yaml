@@ -7,11 +7,11 @@ section: Agent mechanics
 terms: [Growth, Attribute points]
 body: >-
   An Agent gets better in two ways: by the Missions they survive, and by Training. Both bring Attribute points to all
-  twelve Attributes alike, and enough of them raise an Attribute to its next level. Each level costs more than the one
-  before it, so a new Agent gets better soon and a master slowly.
+  twelve Attributes alike, and enough of them raise an Attribute to its next level. The first Missions teach the most,
+  and each level costs more than the one before it, so a new Agent gets better soon and a master slowly.
 formulas:
   - label: 'Each Mission survived'
-    text: '= {attribute_parameters.mission_points} Attribute points to each Attribute, whether the Mission is won or lost'
+    text: '= {attribute_parameters.mission_points.1} Attribute points to each Attribute for the first Mission they survive, {attribute_parameters.mission_points.2} for the second, {attribute_parameters.mission_points.3} for the third, {attribute_parameters.mission_points.4} for the fourth, {attribute_parameters.mission_points.5} for the fifth, and {attribute_parameters.mission_points.6} for every later one, whether the Mission is won or lost'
   - label: 'Each turn of Training'
     text: '= {agent_parameters.training_points_per_turn} + {training_gain.increment} × purchases of the Upgrade {training_gain.name}, to each Attribute'
   - label: 'Attribute points from a whole Attribute level to the next'

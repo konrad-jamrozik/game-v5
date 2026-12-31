@@ -1,7 +1,7 @@
 id: investigation_parameters
 type: InvestigationParameters
-progress_per_agent: 1 # progress points per turn, from each working member who is no better than a Recruit
-progress_per_level: 1 # and this much more for each level of their Average level above that of a Recruit
+progress_per_agent: 1 # progress points per turn, from each working member who is as good as an average new Agent
+progress_per_level: 0.5 # and this much more, or less, for each level by which their Average level is above, or below, that of an average new Agent
 team_efficiency_exponent: 0.8 # team efficiency is n^0.8 / n for n working members
 required_progress_max_pct: 150 # Actual required progress is drawn from 100% to this % of required_progress
 assessment_threshold_pct: 25 # required_progress is revealed once progress reaches this % of it

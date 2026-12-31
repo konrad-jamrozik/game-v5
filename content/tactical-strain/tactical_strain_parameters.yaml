@@ -1,7 +1,7 @@
 id: tactical_strain_parameters
 type: TacticalStrainParameters
 # Load: every weight is in kilograms.
-carrying_capacity: 5 # what each level of Strength carries with ease: a Recruit 15 kg, and a Soldier 25
+carrying_capacity: 5 # what each level of Strength carries with ease: an average new Agent 20 kg, and a Soldier 25
 armor_weight: 0.3 # for each point of armor: a Ballistic vest of 20 weighs 6
 least_pace: 0.05 # what is left of their pace of somebody who carries twice their Carrying capacity or more
 # Energy: what exertions take, and what comes back in each Time Unit.
@@ -24,7 +24,7 @@ composure_damage_radius: 1.5 # in Tiles: a shot that passes does evenly less, an
 blast_composure_damage: 40
 blast_reach: 2 # in blast_radius of the Explosive
 ducking_composure_share: 0.25 # what of that a shot still does to somebody who is Ducking
-ducking_threshold: 5 # for each level of Composure: a Recruit is Ducking after two close shots at once, and a Soldier after three
+ducking_threshold: 5 # for each level of Composure: somebody of level 3 is Ducking after two close shots at once, and a Soldier after three
 ducking_end: 0.5 # the share of the Ducking threshold at which a head comes up again
 composure_fade: 1.4 # percent of the Ducking threshold in each Time Unit: all of it is gone after 7 seconds
 ducking_spread: 0.5 # at the Ducking threshold a Firing cone is half again as wide
@@ -35,7 +35,7 @@ fall_morale_damage_most: 20
 win_morale_damage: 80 # what the fall of an opponent takes off again
 win_morale_damage_most: 10
 wound_morale_damage: 40 # for all of their Health, and a part of that for a part of it
-nerve_threshold: 10 # for each level of Willpower: a Recruit bears the fall of one friend, and a Soldier that of two
+nerve_threshold: 10 # for each level of Willpower: an average new Agent bears the fall of one friend, and a Soldier that of two
 unnerved_time: 1500 # 150 Time Units, i.e. 15 seconds
 rally_share: 0.8 # what they have left at the most once they have their wits again, as a share of the Nerve threshold
 freezing_weight: 2

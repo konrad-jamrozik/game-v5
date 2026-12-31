@@ -57,7 +57,7 @@ The twelve are four of the body, the four Combat skills, and four of the mind an
 
 An Attribute level is read as a word first and as a number beside it. The word belongs to the whole part of the number, and the rest tells how far the Combatant is on the way to the next word. The Combat skills have words of their own, because nobody is a professional at being strong, e.g. "Average professional" beside "Average". Both lists of words run along the same numbers, so that an Attribute level is equally good whichever word it has. Past the last word the list goes on by counting, e.g. "Superhuman II".
 
-The two lists stand side by side, the highest Attribute level at the top, as on a ladder. Beside each Attribute level stand the Combatant archetypes whose Attribute level it is, so that a Player who reads a word knows whom it matches: a new [Agent](domain-model.md#agency-and-agents) stands where the AgentArchetype stands, and each kind of [Enemy](domain-model.md#combatants) where their EnemyArchetype stands.
+The two lists stand side by side, the highest Attribute level at the top, as on a ladder. Beside each Attribute level stand the Combatant archetypes whose Attribute level it is, so that a Player who reads a word knows whom it matches: an average new [Agent](domain-model.md#agency-and-agents) stands where the AgentArchetype stands, and each kind of [Enemy](domain-model.md#combatants) where their EnemyArchetype stands.
 
 ![A ladder of the Attribute levels from 0 at the bottom to 13 at the top. Each row gives the Attribute level, the word of a Combat skill, the word of any other Attribute, and who stands there, i.e. the Combatant archetypes of the game data whose Attribute level it is. Thick lines part the four ranges of colour: 0 to 3, 4 to 7, 8 and 9, and 10 and more.](../../../images/visuals/attributes/attribute-ladder.svg 'The words of the Attribute levels, in the colours in which the game shows them, and who stands there in the game data of today.')
 
@@ -109,7 +109,7 @@ A trained soldier is as good as an [Enemy](domain-model.md#combatants) who is a 
 
 # Combatant archetypes
 
-A Combatant archetype has one Attribute level for all twelve Attributes, so that one number tells how dangerous an [Enemy](domain-model.md#combatants) of a kind is. Each kind of Enemy has a Combatant archetype of its own. One serves every [Agent](domain-model.md#agency-and-agents), whom only what they have lived through and learned tells apart.
+A Combatant archetype has one Attribute level for all twelve Attributes, so that one number tells how dangerous an [Enemy](domain-model.md#combatants) of a kind is. Each kind of Enemy has a Combatant archetype of its own. One serves every [Agent](domain-model.md#agency-and-agents) and stands for an average new one. What tells two Agents apart is [what they were good at when they came](agents-spec.md#attributes-of-a-new-agent), and what they have lived through and learned since.
 
 A fight that a simulator starts reads the same Combatant archetypes as a [Campaign](../foundation/core-concepts.md#campaign-and-session) does, so that what is found out there holds for a [Mission](domain-model.md#leads-investigations-mission-sites-and-missions).
 
@@ -129,7 +129,7 @@ Each line has these properties, and what it leaves out is as in the Combatant ar
 | --- | --- |
 | `archetype` | A reference to the Combatant archetype: the AgentArchetype where the `side` of the team is `agents`, and an EnemyArchetype where it is `enemies`. |
 | `count` | How many of them there are: a whole number of at least 1. |
-| `missions` | Optional, and only for Agents: how many Missions each of them has survived, which raises their Attribute levels: a whole number, and 0 when absent. |
+| `level` | Optional: the Attribute level of each of them in all twelve Attributes, more than 0, in place of that of the Combatant archetype. With it a team stays as good as it is when the Combatant archetype changes, so that what was found out in its fights still counts. |
 | `weapon`, `armor`, `explosives` | Optional: what each of them carries in place of what the Combatant archetype does. |
 
 # AttributeParameters
@@ -140,7 +140,7 @@ How fast somebody gets better is content, so that a career is made longer or sho
 | --- | --- |
 | `level_cost` | The Attribute points that the first Attribute level costs. Raise it, and everybody gets better more slowly. |
 | `level_cost_growth` | How many times as much each further Attribute level costs as the one before it: at least 1. Raise it, and the best pull ahead less. |
-| `mission_points` | The Attribute points that a Mission brings to each of the twelve Attributes of an Agent who survives it. |
+| `mission_points` | The Attribute points that a Mission brings to each of the twelve Attributes of an Agent who survives it: a non-empty list of whole numbers of at least 0. The first entry is for the first Mission that the Agent survives, the second for the second, and so on, and the last entry also holds for every Mission after it. |
 
 # TODOs
 
