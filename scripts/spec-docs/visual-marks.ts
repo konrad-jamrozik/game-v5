@@ -130,7 +130,11 @@ export function tablesOfDrawing(nodes: readonly Node[], index: number): TablesOf
 export function numbersOfTable(table: Table): {
   readonly columns: readonly string[]
   readonly rows: readonly (readonly string[])[]
+  readonly links: readonly (string | undefined)[]
 } {
   const [columns = [], ...rows] = tableText(table)
-  return { columns, rows }
+  const links = table.children
+    .slice(1)
+    .map((row) => row.children[0]?.children.find((node) => node.type === 'link')?.url)
+  return { columns, rows, links }
 }

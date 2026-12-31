@@ -5,8 +5,10 @@ import { escapeXml } from '../../visuals/kit/canvas.ts'
 import { FORMULAS_PATH } from '../compendium/compendium.ts'
 import {
   formulaRows,
+  headingsWithSlugs,
   headingText,
   isHeading,
+  loneImage,
   parseDocument,
   textOf,
   type ParsedDocument,
@@ -267,6 +269,14 @@ export const FONT_FILES = [
   { family: 'JetBrains Mono', weight: 500, package: 'jetbrains-mono', file: 'jetbrains-mono-latin-500-normal.woff2' },
 ] as const
 
+/** The paragraph with which each section of a document begins, by its path, "#", and the address of the heading. */
+function beginningsOf(path: string, document: ParsedDocument): readonly (readonly [place: string, text: string])[] {
+  return headingsWithSlugs(document).flatMap(({ heading, slug }) => {
+    const next = document.children[document.children.indexOf(heading) + 1]
+    return next?.type === 'paragraph' && loneImage(next) === undefined ? [[`${path}#${slug}`, textOf(next)]] : []
+  })
+}
+
 /**
  * Builds a page for every Markdown file of `files`. `drawings` holds the content of the SVG images that a page shows
  * itself, by path.
@@ -298,6 +308,7 @@ export function buildSite(
         formulaRows(document).map(({ slug, label, formula }) => [`${path}#${slug}`, `${label}\n${formula}`] as const),
       ),
     ),
+    beginnings: new Map([...documents].flatMap(([path, document]) => beginningsOf(path, document))),
     drawings,
   }
   const navigation = navigationOf(documents, corpus)

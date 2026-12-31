@@ -5,6 +5,7 @@
 .v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
 .v-smallStrong{font:600 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
 .v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-ask{fill:#0D0D0B;stroke:#9C978A;stroke-width:1.5}
 .v-box{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
 .v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
 .v-firstThin{fill:none;stroke:#4AA3DF;stroke-width:1.5;opacity:.7}
@@ -381,89 +382,101 @@ Missed</title><rect class="v-box" x="462.8" y="705.8" width="8.5" height="8.5"/>
 <path class="v-firstDot" d="M306.1 15a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
 <path class="v-secondThin" d="M459.1 15h30"/>
 <path class="v-goMark" d="M711.9 15a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<g class="ask" data-href="../mandatory/balance-pass.md#fewest-missions-won-with-which-a-victory-is-possible" data-name="Fewest Missions Won with which a Victory is possible"><circle class="v-hit" cx="439" cy="72" r="15"/><circle class="v-ask" cx="439" cy="72" r="9"/><text class="v-smallNote v-middle" x="439" y="77.7">?</text></g>
 <g class="v-tip"><title>Fewest Missions Won with which a Victory is possible
 60% without any losses</title><circle class="v-goMark" cx="690" cy="72" r="7"/><circle class="v-hit" cx="690" cy="72" r="13"/></g>
 <g class="v-tip"><title>Fewest Missions Won with which a Victory is possible
 Wanted: At most 70%
 Measured: 100%
 Missed</title><circle class="v-secondDot" cx="842" cy="72" r="7"/><circle class="v-hit" cx="842" cy="72" r="13"/></g>
+<g class="ask" data-href="../mandatory/balance-pass.md#items-that-cost-more-and-win-less" data-name="Weapons that cost more and win less"><circle class="v-hit" cx="439" cy="130" r="15"/><circle class="v-ask" cx="439" cy="130" r="9"/><text class="v-smallNote v-middle" x="439" y="135.7">?</text></g>
+<g class="ask" data-href="../mandatory/balance-pass.md#items-that-cost-more-and-are-not-rated-higher" data-name="Weapons that cost more and are not rated higher"><circle class="v-hit" cx="439" cy="188" r="15"/><circle class="v-ask" cx="439" cy="188" r="9"/><text class="v-smallNote v-middle" x="439" y="193.7">?</text></g>
+<g class="ask" data-href="../mandatory/balance-pass.md#items-that-cost-more-and-are-not-rated-higher" data-name="Armor that costs more and is not rated higher"><circle class="v-hit" cx="439" cy="246" r="15"/><circle class="v-ask" cx="439" cy="246" r="9"/><text class="v-smallNote v-middle" x="439" y="251.7">?</text></g>
+<g class="ask" data-href="../mandatory/balance-pass.md#combat-rating-largest-gap-in-points" data-name="Combat rating, largest gap in points"><circle class="v-hit" cx="439" cy="304" r="15"/><circle class="v-ask" cx="439" cy="304" r="9"/><text class="v-smallNote v-middle" x="439" y="309.7">?</text></g>
 <g class="v-tip"><title>Combat rating, largest gap in points
 Wanted: At most 10
 Measured: 27 points
 Missed</title><circle class="v-secondDot" cx="718.5" cy="304" r="7"/><circle class="v-hit" cx="718.5" cy="304" r="13"/></g>
+<g class="ask" data-href="../mandatory/balance-pass.md#odds-of-a-mission-largest-gap-in-points" data-name="Odds of a Mission, largest gap in points"><circle class="v-hit" cx="439" cy="362" r="15"/><circle class="v-ask" cx="439" cy="362" r="9"/><text class="v-smallNote v-middle" x="439" y="367.7">?</text></g>
 <g class="v-tip"><title>Odds of a Mission, largest gap in points
 Wanted: At most 5
 Measured: 2 points
 Met</title><circle class="v-firstDot" cx="481" cy="362" r="7"/><circle class="v-hit" cx="481" cy="362" r="13"/></g>
+<g class="ask" data-href="../mandatory/balance-pass.md#panic-after-turn-100" data-name="Panic after Turn 100"><circle class="v-hit" cx="439" cy="420" r="15"/><circle class="v-ask" cx="439" cy="420" r="9"/><text class="v-smallNote v-middle" x="439" y="425.7">?</text></g>
 <g class="v-tip"><title>Panic after Turn 100
 Wanted: At most 20%
 Measured: 42%
 Missed</title><circle class="v-secondDot" cx="621.6" cy="420" r="7"/><circle class="v-hit" cx="621.6" cy="420" r="13"/></g>
+<g class="ask" data-href="../mandatory/balance-pass.md#response-missions-of-level-3-that-are-won" data-name="Response Missions of level 3 that are Won"><circle class="v-hit" cx="439" cy="478" r="15"/><circle class="v-ask" cx="439" cy="478" r="9"/><text class="v-smallNote v-middle" x="439" y="483.7">?</text></g>
 <g class="v-tip"><title>Response Missions of level 3 that are Won
 Wanted: At least 50%
 Measured: 0%
 Missed</title><circle class="v-secondDot" cx="462" cy="478" r="7"/><circle class="v-hit" cx="462" cy="478" r="13"/></g>
+<g class="ask" data-href="../mandatory/balance-pass.md#agents-who-wear-armor-after-turn-100" data-name="Agents who wear Armor after Turn 100"><circle class="v-hit" cx="439" cy="536" r="15"/><circle class="v-ask" cx="439" cy="536" r="9"/><text class="v-smallNote v-middle" x="439" y="541.7">?</text></g>
 <g class="v-tip"><title>Agents who wear Armor after Turn 100
 Wanted: At least 50%
 Measured: 0%
 Missed</title><circle class="v-secondDot" cx="462" cy="536" r="7"/><circle class="v-hit" cx="462" cy="536" r="13"/></g>
+<g class="ask" data-href="../mandatory/balance-pass.md#campaigns-won" data-name="Campaigns won"><circle class="v-hit" cx="439" cy="594" r="15"/><circle class="v-ask" cx="439" cy="594" r="9"/><text class="v-smallNote v-middle" x="439" y="599.7">?</text></g>
 <g class="v-tip"><title>Campaigns won
 Wanted: At least 80%
 Measured: 0%
 Missed</title><circle class="v-secondDot" cx="462" cy="594" r="7"/><circle class="v-hit" cx="462" cy="594" r="13"/></g>
+<g class="ask" data-href="../mandatory/balance-pass.md#turn-of-the-victory" data-name="Turn of the Victory"><circle class="v-hit" cx="439" cy="652" r="15"/><circle class="v-ask" cx="439" cy="652" r="9"/><text class="v-smallNote v-middle" x="439" y="657.7">?</text></g>
+<g class="ask" data-href="../mandatory/balance-pass.md#victories-with-at-most-70-of-the-missions-won" data-name="Victories with at most 70% of the Missions Won"><circle class="v-hit" cx="439" cy="710" r="15"/><circle class="v-ask" cx="439" cy="710" r="9"/><text class="v-smallNote v-middle" x="439" y="715.7">?</text></g>
 <text class="v-smallNote" x="48" y="20" textLength="53.1" lengthAdjust="spacingAndGlyphs">Wanted</text>
 <text class="v-smallNote" x="153.1" y="20" textLength="123" lengthAdjust="spacingAndGlyphs">Measured, missed</text>
 <text class="v-smallNote" x="328.1" y="20" textLength="101" lengthAdjust="spacingAndGlyphs">Measured, met</text>
 <text class="v-smallNote" x="497.1" y="20" textLength="184.8" lengthAdjust="spacingAndGlyphs">How far chance may shift it</text>
 <text class="v-smallNote" x="733.9" y="20" textLength="128.3" lengthAdjust="spacingAndGlyphs">Without any losses</text>
-<text class="v-smallBody v-end" x="432" y="77" textLength="361.5" lengthAdjust="spacingAndGlyphs">Fewest Missions Won with which a Victory is possible</text>
+<text class="v-smallBody v-end" x="424" y="77" textLength="361.5" lengthAdjust="spacingAndGlyphs">Fewest Missions Won with which a Victory is possible</text>
 <text class="v-smallStrong" x="872" y="77" textLength="36.6" lengthAdjust="spacingAndGlyphs">100%</text>
 <text class="v-tick v-middle" x="462" y="97" textLength="16.8" lengthAdjust="spacingAndGlyphs">0%</text>
 <text class="v-tick v-middle" x="842" y="97" textLength="33.6" lengthAdjust="spacingAndGlyphs">100%</text>
 <text class="v-tick v-middle" x="728" y="97" textLength="25.2" lengthAdjust="spacingAndGlyphs">70%</text>
-<text class="v-smallBody v-end" x="432" y="135" textLength="252.7" lengthAdjust="spacingAndGlyphs">Weapons that cost more and win less</text>
+<text class="v-smallBody v-end" x="424" y="135" textLength="252.7" lengthAdjust="spacingAndGlyphs">Weapons that cost more and win less</text>
 <text class="v-smallNote" x="872" y="135" textLength="96.4" lengthAdjust="spacingAndGlyphs">Not measured</text>
-<text class="v-smallBody v-end" x="432" y="193" textLength="333" lengthAdjust="spacingAndGlyphs">Weapons that cost more and are not rated higher</text>
+<text class="v-smallBody v-end" x="424" y="193" textLength="333" lengthAdjust="spacingAndGlyphs">Weapons that cost more and are not rated higher</text>
 <text class="v-smallStrong" x="872" y="193" textLength="46.4" lengthAdjust="spacingAndGlyphs">5 of 28</text>
-<text class="v-smallBody v-end" x="432" y="251" textLength="309" lengthAdjust="spacingAndGlyphs">Armor that costs more and is not rated higher</text>
+<text class="v-smallBody v-end" x="424" y="251" textLength="309" lengthAdjust="spacingAndGlyphs">Armor that costs more and is not rated higher</text>
 <text class="v-smallStrong" x="872" y="251" textLength="44.2" lengthAdjust="spacingAndGlyphs">0 of 21</text>
-<text class="v-smallBody v-end" x="432" y="309" textLength="242.4" lengthAdjust="spacingAndGlyphs">Combat rating, largest gap in points</text>
+<text class="v-smallBody v-end" x="424" y="309" textLength="242.4" lengthAdjust="spacingAndGlyphs">Combat rating, largest gap in points</text>
 <text class="v-smallStrong" x="872" y="309" textLength="63.4" lengthAdjust="spacingAndGlyphs">27 points</text>
 <text class="v-tick v-middle" x="462" y="329" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
 <text class="v-tick v-middle" x="842" y="329" textLength="16.8" lengthAdjust="spacingAndGlyphs">40</text>
 <text class="v-tick v-middle" x="557" y="329" textLength="16.8" lengthAdjust="spacingAndGlyphs">10</text>
-<text class="v-smallBody v-end" x="432" y="367" textLength="263" lengthAdjust="spacingAndGlyphs">Odds of a Mission, largest gap in points</text>
+<text class="v-smallBody v-end" x="424" y="367" textLength="263" lengthAdjust="spacingAndGlyphs">Odds of a Mission, largest gap in points</text>
 <text class="v-smallStrong" x="872" y="367" textLength="55.7" lengthAdjust="spacingAndGlyphs">2 points</text>
 <text class="v-tick v-middle" x="462" y="387" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
 <text class="v-tick v-middle" x="842" y="387" textLength="16.8" lengthAdjust="spacingAndGlyphs">40</text>
 <text class="v-tick v-middle" x="509.5" y="387" textLength="8.4" lengthAdjust="spacingAndGlyphs">5</text>
-<text class="v-smallBody v-end" x="432" y="425" textLength="136.1" lengthAdjust="spacingAndGlyphs">Panic after Turn 100</text>
+<text class="v-smallBody v-end" x="424" y="425" textLength="136.1" lengthAdjust="spacingAndGlyphs">Panic after Turn 100</text>
 <text class="v-smallStrong" x="872" y="425" textLength="31" lengthAdjust="spacingAndGlyphs">42%</text>
 <text class="v-tick v-middle" x="462" y="445" textLength="16.8" lengthAdjust="spacingAndGlyphs">0%</text>
 <text class="v-tick v-middle" x="842" y="445" textLength="33.6" lengthAdjust="spacingAndGlyphs">100%</text>
 <text class="v-tick v-middle" x="538" y="445" textLength="25.2" lengthAdjust="spacingAndGlyphs">20%</text>
-<text class="v-smallBody v-end" x="432" y="483" textLength="283.6" lengthAdjust="spacingAndGlyphs">Response Missions of level 3 that are Won</text>
+<text class="v-smallBody v-end" x="424" y="483" textLength="283.6" lengthAdjust="spacingAndGlyphs">Response Missions of level 3 that are Won</text>
 <text class="v-smallStrong" x="872" y="483" textLength="22.1" lengthAdjust="spacingAndGlyphs">0%</text>
 <text class="v-tick v-middle" x="462" y="503" textLength="16.8" lengthAdjust="spacingAndGlyphs">0%</text>
 <text class="v-tick v-middle" x="842" y="503" textLength="33.6" lengthAdjust="spacingAndGlyphs">100%</text>
 <text class="v-tick v-middle" x="652" y="503" textLength="25.2" lengthAdjust="spacingAndGlyphs">50%</text>
-<text class="v-smallBody v-end" x="432" y="541" textLength="260.3" lengthAdjust="spacingAndGlyphs">Agents who wear Armor after Turn 100</text>
+<text class="v-smallBody v-end" x="424" y="541" textLength="260.3" lengthAdjust="spacingAndGlyphs">Agents who wear Armor after Turn 100</text>
 <text class="v-smallStrong" x="872" y="541" textLength="22.1" lengthAdjust="spacingAndGlyphs">0%</text>
 <text class="v-tick v-middle" x="462" y="561" textLength="16.8" lengthAdjust="spacingAndGlyphs">0%</text>
 <text class="v-tick v-middle" x="842" y="561" textLength="33.6" lengthAdjust="spacingAndGlyphs">100%</text>
 <text class="v-tick v-middle" x="652" y="561" textLength="25.2" lengthAdjust="spacingAndGlyphs">50%</text>
-<text class="v-smallBody v-end" x="432" y="599" textLength="107.5" lengthAdjust="spacingAndGlyphs">Campaigns won</text>
+<text class="v-smallBody v-end" x="424" y="599" textLength="107.5" lengthAdjust="spacingAndGlyphs">Campaigns won</text>
 <text class="v-smallStrong" x="872" y="599" textLength="22.1" lengthAdjust="spacingAndGlyphs">0%</text>
 <text class="v-tick v-middle" x="462" y="619" textLength="16.8" lengthAdjust="spacingAndGlyphs">0%</text>
 <text class="v-tick v-middle" x="842" y="619" textLength="33.6" lengthAdjust="spacingAndGlyphs">100%</text>
 <text class="v-tick v-middle" x="766" y="619" textLength="25.2" lengthAdjust="spacingAndGlyphs">80%</text>
-<text class="v-smallBody v-end" x="432" y="657" textLength="126.8" lengthAdjust="spacingAndGlyphs">Turn of the Victory</text>
+<text class="v-smallBody v-end" x="424" y="657" textLength="126.8" lengthAdjust="spacingAndGlyphs">Turn of the Victory</text>
 <text class="v-smallNote" x="872" y="657" textLength="96.4" lengthAdjust="spacingAndGlyphs">Not measured</text>
 <text class="v-tick v-middle" x="462" y="677" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
 <text class="v-tick v-middle" x="842" y="677" textLength="25.2" lengthAdjust="spacingAndGlyphs">500</text>
 <text class="v-tick v-middle" x="652" y="677" textLength="25.2" lengthAdjust="spacingAndGlyphs">250</text>
 <text class="v-tick v-middle" x="728" y="677" textLength="25.2" lengthAdjust="spacingAndGlyphs">350</text>
-<text class="v-smallBody v-end" x="432" y="715" textLength="321.7" lengthAdjust="spacingAndGlyphs">Victories with at most 70% of the Missions Won</text>
+<text class="v-smallBody v-end" x="424" y="715" textLength="321.7" lengthAdjust="spacingAndGlyphs">Victories with at most 70% of the Missions Won</text>
 <text class="v-smallStrong" x="872" y="715" textLength="9" lengthAdjust="spacingAndGlyphs">0</text>
 <text class="v-smallNote" x="482" y="715" textLength="128.8" lengthAdjust="spacingAndGlyphs">This one is missing</text>
 </svg>

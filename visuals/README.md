@@ -37,7 +37,7 @@ A drawing about 1,040 pixels wide fills a Specification page on a monitor. A nar
 | File | What it holds |
 | --- | --- |
 | `kit/look.ts` | Every colour, text style, and shape style. A drawing names them, and a new one is added there and nowhere else. |
-| `kit/canvas.ts` | `Canvas`, which draws texts, boxes, lines, arrows, dots, and any other shape, and finds what touches what. `wrap` splits a text into lines. |
+| `kit/canvas.ts` | `Canvas`, which draws texts, boxes, lines, arrows, dots, question marks, and any other shape, and finds what touches what. `wrap` splits a text into lines. |
 | `kit/flow.ts` | Steps, lanes, and ends of a flow, the points at which a line leaves a box, and the legend that says who decides. |
 | `kit/strip.ts` | Marks, boxes, and arrows on a line of time, with their legend. |
 | `kit/chart.ts` | Scales, axes, curves, bars, dots, pairs of values, readouts, and the legend of a chart. |
@@ -53,5 +53,6 @@ A file whose name begins with `_` holds what several drawings share, mostly thos
 - **Every chart has a Detailed legend.** Write it as a table between the image and its numbers, with `<!-- visual: legend -->` above it, as [Visual Conventions](../docs/specs/governance/conventions/visual-conventions.md#detailed-legend) says. Each axis needs a title, which the legend repeats word for word.
 - **Every chart about the game has a Result basis.** It is a table with `<!-- visual: basis -->` above it, between the image and the Detailed legend, as [Result Basis](../docs/specs/implementation/mandatory/result-basis.md#what-every-result-says) says.
 - **Values of the game come from the game data.** Read them with `recordOf`, and let the drawing fail with a clear message when the record that it shows is gone.
+- **A name that is defined elsewhere has a question mark.** Make the first cell of its row in the table of numbers a link to the definition. `numbersOf` gives that link among the `links`, and `question` of the canvas draws the mark. On a page it is a link, and its tooltip is the first paragraph below the heading to which it leads.
 - **A tooltip only repeats.** Give a mark a `tip` where the exact value helps, and never hide something in it that stands nowhere else.
 - **GitHub shows the image with other fonts.** The letters are then squeezed to the same width, so nothing moves.

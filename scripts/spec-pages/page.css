@@ -182,6 +182,16 @@ svg a.term {
 svg a.term:focus-visible {
   color: var(--accentText);
 }
+/* A question mark in a drawing, which leads to what the name beside it means exactly. */
+svg a.ask {
+  text-decoration: none;
+}
+svg a.ask:is(:hover, :focus-visible) .v-ask {
+  stroke: var(--accent);
+}
+svg a.ask:is(:hover, :focus-visible) text {
+  fill: var(--accentText);
+}
 /* A soft edge shows on the side on which something is hidden, and goes when the reader has scrolled there. */
 .scroll {
   overflow-x: auto;

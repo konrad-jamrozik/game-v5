@@ -179,31 +179,216 @@ The game is balanced when every Balance target holds and the Game designer likes
 
 > **How they stand:** each Balance report shows it in [the chart of the targets](balance-report.md#charts), e.g. [that of 2026-12-29](../autopilot-studies/balance-pass-2026-12-29.md#balance-targets)
 
-| Balance tier | What is measured | Balance target | Why |
+| Balance tier | What is measured, and how exactly | Balance target | Why |
 | --- | --- | --- | --- |
-| Before them: the Limit cases | The least share of the Missions Won with which a Campaign can still end in Victory, with a [Modeled aftermath](../../design/mechanics/odds-of-a-mission.md#glossary). It can where at least 1 of 10 Campaigns does. | At most 70% | Every Player loses some Missions, and must still be able to win |
-| 1. Weapons and Armor | Pairs of [Items](../../design/mechanics/equipment.md#glossary) of one kind that a Player can buy, e.g. of two Weapons, of which the one that costs more wins less often in the same Match-ups, by more than chance explains | None | Whoever pays more has to get more |
-| 1. Weapons and Armor | Such pairs of which the one that costs more does not have the higher Combat rating | None | A Player compares equipment by its Combat rating |
-| 2. Single Missions | The Combat rating: how many more of 100 teams, or how many fewer, it foretells to win than win as Tactical combats. The teams are sorted by what it foretells of them, and the group in which it is off the most counts. | At most 10 | A Player has to be able to read it, so it may be rough, but it must not mislead |
-| 2. Single Missions | The [Odds of a Mission](../../design/mechanics/odds-of-a-mission.md#glossary): the same | At most 5, [as they promise](../../design/mechanics/odds-of-a-mission.md#how-exact-the-odds-are) | They decide whether a team is sent |
-| 3. The first 100 [Turns](../../design/foundation/engine-contract.md#player-actions-and-turns) | Panic after Turn 100 | At most 20% | Later Turns bring more of it, so there has to be room left |
-| 3. The first 100 Turns | [Response Mission sites](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of [Faction operation level](../../design/mechanics/factions.md#glossary) 3 whose [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) is Won | At least half | They are the first that cost much Panic when nobody comes |
-| 3. The first 100 Turns | Serving Agents who wear an Armor other than the [Fallback Armor](../../design/mechanics/equipment.md#glossary) after Turn 100 | At least half | There has to be money for more than Weapons |
-| 4. Whole Campaigns | Campaigns that the Basic Autopilot AI wins | What the [Expectations](../../design/autopilot-ais/autopilot-ai-expectations.md#expectations) demand | It plays as a sound player would |
-| 4. Whole Campaigns | The Turn of the Victory | From 250 to 350 | Long enough to build an [Agency](../../design/mechanics/domain-model.md#agency-and-agents) up, and short enough to be played to its end |
-| 4. Whole Campaigns | Victories in which many Missions were not Won | What the [Expectations](../../design/autopilot-ais/autopilot-ai-expectations.md#expectations) demand | What the Limit cases allow has to happen in play too |
+| Before them: the Limit cases | [Fewest Missions Won with which a Victory is possible](#fewest-missions-won-with-which-a-victory-is-possible) | At most 70% | Every Player loses some Missions, and must still be able to win |
+| 1. Weapons and Armor | [Items that cost more and win less](#items-that-cost-more-and-win-less) | None | Whoever pays more has to get more |
+| 1. Weapons and Armor | [Items that cost more and are not rated higher](#items-that-cost-more-and-are-not-rated-higher) | None | A Player compares equipment by its Combat rating |
+| 2. Single Missions | [Combat rating, largest gap in points](#combat-rating-largest-gap-in-points) | At most 10 | A Player has to be able to read it, so it may be rough, but it must not mislead |
+| 2. Single Missions | [Odds of a Mission, largest gap in points](#odds-of-a-mission-largest-gap-in-points) | At most 5, [as they promise](../../design/mechanics/odds-of-a-mission.md#how-exact-the-odds-are) | They decide whether a team is sent |
+| 3. The first 100 Turns | [Panic after Turn 100](#panic-after-turn-100) | At most 20% | Later Turns bring more of it, so there has to be room left |
+| 3. The first 100 Turns | [Response Missions of level 3 that are Won](#response-missions-of-level-3-that-are-won) | At least half | They are the first that cost much Panic when nobody comes |
+| 3. The first 100 Turns | [Agents who wear Armor after Turn 100](#agents-who-wear-armor-after-turn-100) | At least half | There has to be money for more than Weapons |
+| 4. Whole Campaigns | [Campaigns won](#campaigns-won) | What the [Expectations](../../design/autopilot-ais/autopilot-ai-expectations.md#expectations) demand | The Basic Autopilot AI plays as a sound player would |
+| 4. Whole Campaigns | [Turn of the Victory](#turn-of-the-victory) | From 250 to 350 | Long enough to build an [Agency](../../design/mechanics/domain-model.md#agency-and-agents) up, and short enough to be played to its end |
+| 4. Whole Campaigns | [Victories with at most 70% of the Missions Won](#victories-with-at-most-70-of-the-missions-won) | What the [Expectations](../../design/autopilot-ais/autopilot-ai-expectations.md#expectations) demand | What the Limit cases allow has to happen in play too |
 
-- **Decided or proposed:** the Game designer has decided on the Balance targets of the Limit cases and of tier 2, and on those that the [Expectations](../../design/autopilot-ais/autopilot-ai-expectations.md#glossary) demand. The others were proposed to them and hold for a start. So where one of these looks wrong, the agent should say so. The two numbers of tier 2 are meant for the first Balance pass, and the Game designer looks at them again after it.
-- **Tier 1** is measured by the Tactical combats of [Match-ups](../../design/ui/screens/values-screen.md#glossary), at least 4 of each team. These take hours, so only those are fought again that a change has made worthless.
-- **Tier 2** is measured by the Tactical combats of an Odds sample from which the [Odds model](../../design/mechanics/odds-of-a-mission.md#glossary) has not learned. 300 of them show what is badly wrong. To show that all is right takes some thousands.
-- **Tier 3** is measured by 12 Campaigns that the Basic Autopilot AI plays with Tactical combats, 100 Turns of each. They take some minutes.
-- **Tier 4** is measured by an [Expectations run](../../design/autopilot-ais/autopilot-ai-expectations.md#glossary), which takes some minutes as well.
+**Decided or proposed:** the Game designer has decided on the Balance targets of the Limit cases and of tier 2, and on those that the [Expectations](../../design/autopilot-ais/autopilot-ai-expectations.md#glossary) demand. The others were proposed to them and hold for a start. So where one of these looks wrong, the agent should say so. The two numbers of tier 2 are meant for the first Balance pass, and the Game designer looks at them again after it.
+
+`npm run balance:targets` in the [Implementation repo](implementation-placement.md#glossary) lays each Balance target beside what was measured last with the same values. It also says when the values or the rules have changed so much that the [Odds model](../../design/mechanics/odds-of-a-mission.md#glossary) has to learn anew. It plays nothing by itself but a few of the kept Tactical combats, to see whether they still end as they did, so it needs no approval. With `--play` it plays the tiers that are named before it tells of them, and then it is a [Balancing run](balancing.md#glossary).
+
+## How each Balance target is measured
+
+Whoever reads "Campaigns won: 0%" has to know which Campaigns these were, and who won or lost them. So each Balance target has its exact definition here. In [the chart of a Balance report](balance-report.md#charts) the question mark after its name leads to it. These rules hold for all of them:
+
+- **The same values:** only what was played with the values that are asked about counts, i.e. with the game as it is or with the Variant that is tried. Except in the Limit cases, nothing that was played with a [Cheat](../../design/foundation/variants.md#glossary) counts.
+- **How much is played:** the definitions name the full sample, which decides. A [smaller one](#three-gates-for-a-variant) only sorts out Variants that are clearly worse. What a report really had stands [below its chart](result-basis.md#what-every-result-says).
 - **One value for many Campaigns:** the one that stands in the middle counts. A Campaign that ended earlier counts with how it stood at its end.
 - **All of them or none:** when the time was up before every Campaign had ended, none of them counts, because the longest are missing.
 - **Chance:** a Balance target is met, or missed, only where chance does not explain it. Otherwise it is open, and more has to be played.
 - **The worst of many:** where the worst counts, e.g. of all Match-ups, chance explains more than for a single number. Of 45 numbers that are all right, the worst nearly always looks wrong.
 
-`npm run balance:targets` in the [Implementation repo](implementation-placement.md#glossary) lays each Balance target beside what was measured last with the same values. It also says when the values or the rules have changed so much that the Odds model has to learn anew. It plays nothing by itself but a few of the kept Tactical combats, to see whether they still end as they did, so it needs no approval. With `--play` it plays the tiers that are named before it tells of them, and then it is a [Balancing run](balancing.md#glossary).
+The code that works them out is in [`targets.ts`](https://github.com/konrad-jamrozik/game-v5-impl-web/blob/main/scripts/targets.ts), and what is played for them is set in [`target-lines.ts`](https://github.com/konrad-jamrozik/game-v5-impl-web/blob/main/scripts/target-lines.ts).
+
+### Fewest Missions Won with which a Victory is possible
+
+In the [Limit cases](#limit-cases) nobody fights, and it is assumed which share of its Missions a Campaign wins. This is the lowest such share with which at least 10 of 100 Campaigns still end in Victory.
+
+| Question | Answer |
+| --- | --- |
+| What is played | 40 Campaigns for each share of the Missions Won: 100%, 90%, 80%, 70%, 60%, 50%, and 0%. Each is played until it ends, or for 500 Turns. |
+| Step of the loop | [4. Check the limits](#balance-pass-loop) |
+| [Campaign mode](result-basis.md#campaign-modes) | [Autopilot run](../../design/ui/screens/autopilot-simulator.md#glossary) |
+| [Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access) | Basic. It sends a team once it has the [Promised odds](../../design/autopilot-ais/autopilot-ai-expectations.md#glossary). It does not know what is assumed. |
+| [Combat mode](result-basis.md#combat-modes) | [Assumed odds](result-basis.md#assumed-odds), with a [Modeled aftermath](result-basis.md#what-becomes-of-the-agents) |
+| Values | A Variant, because Assumed odds are a [Cheat](../../design/foundation/variants.md#glossary). Everything else is the game as it is, or the Variant that is tried. |
+| How the number comes about | For each share, the Campaigns that end in Victory are counted. Of the shares with at least 10% of them, the lowest counts. There may be none. |
+| What is not counted | The share is one of the Missions to which a team goes. A [Mission site](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) to which nobody goes Expires and is not part of it. The same cases with [No aftermath](result-basis.md#what-becomes-of-the-agents) do not count either. A chart may show them beside it. |
+| How far chance may move it | As for [Campaigns won](#campaigns-won), for each share |
+| Played by | `npm run balance:targets -- --play limits` |
+
+### Items that cost more and win less
+
+Two [Items](../../design/mechanics/equipment.md#glossary) of one kind that a Player can buy, and of which one costs more, are a pair. This is the number of pairs of which the one that costs more wins fewer Tactical combats, with the same team and against the same Enemies.
+
+| Question | Answer |
+| --- | --- |
+| What is played | [Match-ups](#match-ups) at every kind of Mission site, with 4 Combats of each team. They take hours, so only those are fought again that a change has made worthless. |
+| Which Items | The Weapons, the Armors, and the [Explosives](../../design/mechanics/tactical-combat.md#blasts), each kind by itself and with a number of its own |
+| Step of the loop | [5. Fight](#balance-pass-loop) |
+| [Campaign mode](result-basis.md#campaign-modes) | None. They are single Combats. |
+| Autopilot AI | None. The teams are built by [what a Player could have](#which-match-ups-count). |
+| [Combat mode](result-basis.md#combat-modes) | [Tactical – Simultaneous](result-basis.md#tactical) |
+| Values | The game as it is, or the Variant that is tried |
+| How the number comes about | In each Match-up, the team in which everybody has the one Item is compared with the team in which everybody has the other. All Match-ups together tell [how many times as likely](https://github.com/konrad-jamrozik/game-v5-impl-web/blob/main/src/simulators/match-ups/comparing.ts) the one is to win as the other. A pair counts where the more expensive Item wins less often, and chance alone would not explain it. |
+| How far chance may move it | Only pairs that would stand out even as the worst of all pairs of their kind are certain. The others may be chance. |
+| Played by | `npm run balance:targets -- --play 1` |
+
+### Items that cost more and are not rated higher
+
+Two Items of one kind of which one costs more should have different Combat ratings too. This is the number of such pairs of which the one that costs more does not have the higher Combat rating. Nothing is played for it.
+
+| Question | Answer |
+| --- | --- |
+| What is played | Nothing. It is read from the values. |
+| Which Items | The same as for the pairs [that win less](#items-that-cost-more-and-win-less) |
+| Step of the loop | [5. Fight](#balance-pass-loop), but it is known as soon as a value is changed |
+| [Campaign mode](result-basis.md#campaign-modes) | None |
+| Autopilot AI | None |
+| [Combat mode](result-basis.md#combat-modes) | None |
+| Values | The game as it is, or the Variant that is tried |
+| How the number comes about | The [Combat rating](../../../derived/formulas.md#combat-rating--combat-rating-of-a-combatant) of the same [Agent](../../design/mechanics/domain-model.md#agency-and-agents) is worked out with each Item of the pair |
+| How far chance may move it | Not at all |
+| Played by | Nothing. `npm run balance:targets` prints it at once. |
+
+### Combat rating, largest gap in points
+
+The Combat rating foretells how many of 100 teams win. This is how many more, or how many fewer, really win their Tactical combat, in the group of teams for which it is off the most.
+
+| Question | Answer |
+| --- | --- |
+| What is played | 300 teams of an [Odds sample](../../design/mechanics/odds-of-a-mission.md#glossary), with one Combat for each. The [Odds model](../../design/mechanics/odds-of-a-mission.md#glossary) must not have [learned from them](#learning-and-testing). 300 show what is badly wrong. To show that all is right takes some thousands. |
+| Step of the loop | [5. Fight](#balance-pass-loop) |
+| [Campaign mode](result-basis.md#campaign-modes) | None. They are single Combats. |
+| Autopilot AI | None. The teams are [drawn](../../design/mechanics/odds-of-a-mission.md#which-teams-fight). |
+| [Combat mode](result-basis.md#combat-modes) | [Tactical – Simultaneous](result-basis.md#tactical) |
+| Values | The game as it is, or the Variant that is tried |
+| How the number comes about | [A formula](../../design/mechanics/combat.md#what-a-higher-combat-rating-is-worth--combats-that-the-side-should-win) turns the Combat ratings of both sides into how often the team should win. By this, the teams are sorted into five groups: up to 20 wins of 100, up to 40, up to 60, up to 80, and up to 100. In each group, what was foretold on average is laid beside how many of the teams won. The largest of the five gaps counts, whether too much or too little was foretold. |
+| How far chance may move it | [By the formula for a share](#how-many-runs--how-far-chance-moves-a-share), for each group, and further than that because the worst of five counts |
+| Played by | `npm run balance:targets -- --play 2` |
+
+### Odds of a Mission, largest gap in points
+
+The [Odds of a Mission](../../design/mechanics/odds-of-a-mission.md#glossary) foretell how many of 100 teams win. This is how many more, or how many fewer, really win their Tactical combat, in the group of teams for which the odds are off the most.
+
+| Question | Answer |
+| --- | --- |
+| What is played | The same 300 teams as for the [Combat rating](#combat-rating-largest-gap-in-points) |
+| Step of the loop | [5. Fight](#balance-pass-loop) |
+| [Campaign mode](result-basis.md#campaign-modes) | None. They are single Combats. |
+| Autopilot AI | None. The teams are [drawn](../../design/mechanics/odds-of-a-mission.md#which-teams-fight). |
+| [Combat mode](result-basis.md#combat-modes) | [Tactical – Simultaneous](result-basis.md#tactical). The Combats are really fought. The odds only foretell them. |
+| Values | The game as it is, or the Variant that is tried |
+| How the number comes about | [The formula of the odds](../../../derived/formulas.md#odds-of-a-mission--odds-to-win) says how often each team should win. By this, the teams are sorted into five groups, and the largest gap counts, as for the Combat rating. |
+| How far chance may move it | As for the [Combat rating](#combat-rating-largest-gap-in-points) |
+| Played by | `npm run balance:targets -- --play 2` |
+
+### Panic after Turn 100
+
+The Basic Autopilot AI plays 12 Campaigns, and every Mission in them is a Tactical combat. This is the [Panic](../../design/mechanics/domain-model.md#campaign-standing) at the end of Turn 100 in the middle one of them.
+
+| Question | Answer |
+| --- | --- |
+| What is played | 12 Campaigns, for 100 [Turns](../../design/foundation/engine-contract.md#player-actions-and-turns) each. This takes some minutes. |
+| Step of the loop | [6. Play Campaigns](#balance-pass-loop) |
+| [Campaign mode](result-basis.md#campaign-modes) | Autopilot run |
+| Autopilot AI | Basic. It sends a team once it has the [Promised odds](../../design/autopilot-ais/autopilot-ai-expectations.md#glossary). |
+| [Combat mode](result-basis.md#combat-modes) | [Tactical – Simultaneous](result-basis.md#tactical) |
+| Values | The game as it is, or the Variant that is tried |
+| How the number comes about | The 12 values of Panic are sorted, and the middle counts. A Campaign that Panic has ended before Turn 100 counts with the Panic at its end. |
+| How far chance may move it | From the third lowest to the third highest value |
+| Played by | `npm run balance:targets -- --play 3` |
+
+### Response Missions of level 3 that are Won
+
+The [operations](../../design/mechanics/factions.md#glossary) of the Factions have levels, and level 3 is the first that costs much Panic when nobody comes. This is the share of the [Response Mission sites](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of that level whose [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) is Won, in the first 100 Turns of 12 Campaigns with Tactical combats.
+
+| Question | Answer |
+| --- | --- |
+| What is played | The same 12 Campaigns as for [Panic after Turn 100](#panic-after-turn-100) |
+| Step of the loop | [6. Play Campaigns](#balance-pass-loop) |
+| [Campaign mode](result-basis.md#campaign-modes) | Autopilot run |
+| Autopilot AI | Basic. It sends a team once it has the [Promised odds](../../design/autopilot-ais/autopilot-ai-expectations.md#glossary). |
+| [Combat mode](result-basis.md#combat-modes) | [Tactical – Simultaneous](result-basis.md#tactical) |
+| Values | The game as it is, or the Variant that is tried |
+| How the number comes about | = [Response Mission sites](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of [Faction operation level](../../design/mechanics/factions.md#glossary) 3 whose Mission is Won ÷ all of them that are over, of all 12 Campaigns together |
+| What is not counted | A Mission site that is still open after Turn 100. One to which nobody went Expires, and counts as not Won. |
+| How far chance may move it | [By the formula for a share](#how-many-runs--how-far-chance-moves-a-share) |
+| Played by | `npm run balance:targets -- --play 3` |
+
+### Agents who wear Armor after Turn 100
+
+This is the share of the [Serving Agents](../../design/mechanics/agents-spec.md#agent-statuses) who wear more than the [Fallback Armor](../../design/mechanics/equipment.md#glossary) at the end of Turn 100, in the middle one of 12 Campaigns with Tactical combats.
+
+| Question | Answer |
+| --- | --- |
+| What is played | The same 12 Campaigns as for [Panic after Turn 100](#panic-after-turn-100) |
+| Step of the loop | [6. Play Campaigns](#balance-pass-loop) |
+| [Campaign mode](result-basis.md#campaign-modes) | Autopilot run |
+| Autopilot AI | Basic. It sends a team once it has the [Promised odds](../../design/autopilot-ais/autopilot-ai-expectations.md#glossary). It also buys the equipment. |
+| [Combat mode](result-basis.md#combat-modes) | [Tactical – Simultaneous](result-basis.md#tactical) |
+| Values | The game as it is, or the Variant that is tried |
+| How the number comes about | In each Campaign: = Serving Agents with another Armor than the Fallback Armor ÷ all Serving Agents. The 12 shares are sorted, and the middle counts. |
+| How far chance may move it | From the third lowest to the third highest value |
+| Played by | `npm run balance:targets -- --play 3` |
+
+### Campaigns won
+
+The Basic Autopilot AI plays 200 whole Campaigns, and [Modeled odds](../../design/mechanics/odds-of-a-mission.md#glossary) decide their Missions. This is the share of these Campaigns that end in Victory.
+
+| Question | Answer |
+| --- | --- |
+| What is played | An [Expectations run](../../design/autopilot-ais/autopilot-ai-expectations.md#glossary), i.e. 200 Campaigns, each until it ends, or for 400 Turns. This takes some minutes. |
+| Step of the loop | [6. Play Campaigns](#balance-pass-loop) |
+| [Campaign mode](result-basis.md#campaign-modes) | Autopilot run |
+| Autopilot AI | Basic. It sends a team once it has the [Promised odds](../../design/autopilot-ais/autopilot-ai-expectations.md#glossary). |
+| [Combat mode](result-basis.md#combat-modes) | [Modeled odds](result-basis.md#modeled-odds) |
+| Values | The game as it is, or the Variant that is tried |
+| How the number comes about | = Campaigns that end in Victory ÷ all Campaigns. One that is still going on after Turn 400 counts as not won. |
+| How far chance may move it | [By the formula for a share](#how-many-runs--how-far-chance-moves-a-share) |
+| Played by | `npm run balance:targets -- --play 4` |
+
+### Turn of the Victory
+
+Of 200 whole Campaigns with Modeled odds, only those count here that end in Victory. This is the Turn of the Victory in the middle one of them.
+
+| Question | Answer |
+| --- | --- |
+| What is played | The same 200 Campaigns as for [Campaigns won](#campaigns-won) |
+| Step of the loop | [6. Play Campaigns](#balance-pass-loop) |
+| [Campaign mode](result-basis.md#campaign-modes) | Autopilot run |
+| Autopilot AI | Basic. It sends a team once it has the [Promised odds](../../design/autopilot-ais/autopilot-ai-expectations.md#glossary). |
+| [Combat mode](result-basis.md#combat-modes) | [Modeled odds](result-basis.md#modeled-odds) |
+| Values | The game as it is, or the Variant that is tried |
+| How the number comes about | The Turns of all Victories are sorted, and the middle counts. Campaigns that are not won have no part in it, so without a Victory nothing is measured. |
+| How far chance may move it | The true value lies between two of the sorted Turns. The fewer Victories there are, the further these two lie apart. |
+| Played by | `npm run balance:targets -- --play 4` |
+
+### Victories with at most 70% of the Missions Won
+
+This is how many of 200 whole Campaigns with Modeled odds end in Victory although at least 30% of their Mission sites were not Won.
+
+| Question | Answer |
+| --- | --- |
+| What is played | The same 200 Campaigns as for [Campaigns won](#campaigns-won) |
+| Step of the loop | [6. Play Campaigns](#balance-pass-loop) |
+| [Campaign mode](result-basis.md#campaign-modes) | Autopilot run |
+| Autopilot AI | Basic. It sends a team once it has the [Promised odds](../../design/autopilot-ais/autopilot-ai-expectations.md#glossary). |
+| [Combat mode](result-basis.md#combat-modes) | [Modeled odds](result-basis.md#modeled-odds) |
+| Values | The game as it is, or the Variant that is tried |
+| How the number comes about | The Victories with a [Loss share](../../design/autopilot-ais/autopilot-ai-expectations.md#glossary) of at least 30% are counted. For the Loss share, a Mission site to which nobody went counts as not Won. That is stricter than in the [Limit cases](#fewest-missions-won-with-which-a-victory-is-possible), where such a Mission site is left out. |
+| How far chance may move it | It is not worked out, because one such Victory is enough |
+| Played by | `npm run balance:targets -- --play 4` |
 
 # Limit cases
 

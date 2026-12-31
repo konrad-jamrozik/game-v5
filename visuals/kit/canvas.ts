@@ -84,6 +84,8 @@ export const HEAD_LENGTH = 11
 export const HEAD_WIDTH = 10
 /** The free space between the tip of an arrow and what it points at. */
 export const TIP_GAP = 2
+/** How wide and how high the circle of a question mark is. */
+export const QUESTION_SIZE = 18
 /** The length and the width of the arrowhead of a link. */
 export const LINK_HEAD = 9
 
@@ -337,6 +339,26 @@ export class Canvas {
     const circle = `<circle class="${this.#class(style)}" cx="${n(center.x)}" cy="${n(center.y)}" r="${n(radius)}"/>`
     const hit = `<circle class="${this.#class('hit')}" cx="${n(center.x)}" cy="${n(center.y)}" r="${n(radius + 6)}"/>`
     this.#marks.push(options.tip === undefined ? circle : this.#shape(circle + hit, options.tip))
+  }
+
+  /**
+   * Draws a question mark in a circle beside `name`. On a page it is a link to `url`, i.e. to what the name means
+   * exactly, and tells the beginning of that when the reader points at it. `url` is as the document of the drawing has it.
+   */
+  question({ x, y }: Point, name: string, url: string): void {
+    const radius = QUESTION_SIZE / 2
+    this.#obstacles.push({
+      rect: { x: x - radius, y: y - radius, w: QUESTION_SIZE, h: QUESTION_SIZE },
+      padding: 0,
+      open: true,
+    })
+    const circle = (style: ShapeStyle, r: number): string =>
+      `<circle class="${this.#class(style)}" cx="${n(x)}" cy="${n(y)}" r="${n(r)}"/>`
+    const baseline = y + (CAP_HEIGHT * TEXT_LOOKS.smallNote.size) / 2
+    const mark = `<text class="${this.#class('smallNote', 'middle')}" x="${n(x)}" y="${n(baseline)}">?</text>`
+    this.#marks.push(
+      `<g class="ask" data-href="${escapeXml(url)}" data-name="${escapeXml(name)}">${circle('hit', radius + 6)}${circle('ask', radius)}${mark}</g>`,
+    )
   }
 
   /** Lets a reader who points anywhere in `rect` see `tip`, and a line at `x` that shows what it is about. */

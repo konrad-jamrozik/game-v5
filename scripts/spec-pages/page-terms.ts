@@ -345,7 +345,7 @@ function continues(before: Line | undefined, line: Line | undefined): boolean {
   return down > 0 && down < size * 1.6
 }
 
-function unescapeXml(value: string): string {
+export function unescapeXml(value: string): string {
   return value
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')

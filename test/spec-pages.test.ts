@@ -57,6 +57,7 @@ function weightDrawing(): string {
   const canvas = new Canvas(400, 100)
   canvas.text(20, 50, 'Heavy', 'body')
   canvas.text(200, 50, ['The Parcel', 'weight & price'], 'body')
+  canvas.question({ x: 90, y: 44 }, 'Heavy', '#what-heavy-means')
   return svgDocument(canvas.finish(), 'Heavy.', 'Drawn by a test.')
 }
 
@@ -204,6 +205,16 @@ describe('the page of a specification', () => {
     const page = marked('![Heavy.](../../../images/visuals/parcels/weight.svg "Heavy.")')
     expect(page).toMatch(/<text [^>]*>The \[Parcel: How\]<\/text>\n<text [^>]*>\[weight: How\] &amp; price<\/text>/)
     expect(page).toMatch(/<svg [^>]*role="group"/)
+  })
+
+  test('makes a question mark in a drawing a link that tells how the definition begins', () => {
+    const image = '![Heavy.](../../../images/visuals/parcels/weight.svg "Heavy.")'
+    const page = pageWith(`${image}\n\n# What heavy means\n\nMore than **20** kg.\n\nWithout the box.`)
+    const link = /<a class="ask" ([^>]*)>([\s\S]*?)<\/a>/.exec(page)
+    expect(link?.[1]).toBe(
+      'href="#what-heavy-means" aria-label="Heavy: what it means exactly" data-tip="More than 20 kg."',
+    )
+    expect(link?.[2]).toContain('>?</text>')
   })
 
   test('holds each drawing itself, under a headline, with its legend and its numbers folded away', () => {

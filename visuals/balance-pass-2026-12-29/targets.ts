@@ -2,7 +2,8 @@ import { Canvas, type Drawing } from '../kit/canvas.ts'
 import { digits, dot, legend, linear, type Series } from '../kit/chart.ts'
 import { numbersOf, type VisualInput } from '../kit/input.ts'
 
-const NAMES = 432
+const NAMES = 424
+const QUESTIONS = 439
 const TRACK = { x: 462, w: 380 }
 const VALUES = 872
 const TOP = 72
@@ -14,7 +15,7 @@ const numbersIn = (cell: string): readonly number[] =>
   [...cell.matchAll(/\d[\d,]*/g)].map(([digitsOf]) => Number(digitsOf.replaceAll(',', '')))
 
 export default function targets(input: VisualInput): Drawing {
-  const { rows } = numbersOf(input)
+  const { rows, links = [] } = numbersOf(input)
   const canvas = new Canvas(1060, TOP + rows.length * ROW + 4)
   legend(canvas, 16, 20, [
     { mark: 'bar', style: 'thirdFill', text: 'Wanted' },
@@ -30,6 +31,8 @@ export default function targets(input: VisualInput): Drawing {
     const tip = `${name}\nWanted: ${wanted}\nMeasured: ${measured}\n${result}`
     const [value] = numbersIn(measured)
     canvas.text(NAMES, y + 5, name, 'smallBody', { anchor: 'end' })
+    const definition = links[index]
+    if (definition !== undefined) canvas.question({ x: QUESTIONS, y }, name, definition)
     canvas.text(
       VALUES,
       y + 5,

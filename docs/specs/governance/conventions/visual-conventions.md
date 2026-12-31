@@ -78,6 +78,8 @@ Its table is as wide as the chart or wider, and never stands in a narrow column 
 
 A last row says how far to trust the chart where a reader could be misled, e.g. because only a few runs last until its right end.
 
+Some names in a chart stand for more than words can say in it, e.g. the name of a measure that is defined elsewhere. Such a name has a question mark in a circle right after it. It is a link to that definition, and pointing at it tells how the definition begins. So the reader finds it where the question comes up, and need not search a document for it.
+
 Every axis also has its name in the chart itself, with its unit, and the Detailed legend repeats that name word for word. The same holds for a chart on an [Artifact](spec-conventions.md#artifacts). A chart with invented numbers needs no Detailed legend, and its caption says that they are invented.
 
 ## What does not exist yet

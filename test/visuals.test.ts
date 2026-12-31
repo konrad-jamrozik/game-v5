@@ -122,6 +122,16 @@ describe('the layout of a drawing', () => {
     expect(smallestText).toBe(TEXT_LOOKS.tick.size)
   })
 
+  test('keeps every text out of a question mark', () => {
+    const withMarkAt = (x: number): readonly string[] =>
+      problemsOf((canvas) => {
+        canvas.text(20, 40, 'Late', 'body')
+        canvas.question({ x, y: 34 }, 'Late', 'parcels.md#late')
+      })
+    expect(withMarkAt(80)).toEqual([])
+    expect(withMarkAt(50)).toHaveLength(1)
+  })
+
   test('breaks a text into lines that fit, and refuses a character that its fonts lack', () => {
     const lines = wrap('A Parcel that travels far costs more', 'body', 140)
     expect(lines.join(' ')).toBe('A Parcel that travels far costs more')
@@ -212,9 +222,20 @@ describe('the mark of a table', () => {
     const tables = tablesOfDrawing(children, 0)
     expect(tables.legend && numbersOfTable(tables.legend).rows).toEqual([['Line', 'Price']])
     expect(tables.numbers.map((table) => numbersOfTable(table))).toEqual([
-      { columns: ['Day'], rows: [['1']] },
-      { columns: ['Day'], rows: [['2']] },
+      { columns: ['Day'], rows: [['1']], links: [undefined] },
+      { columns: ['Day'], rows: [['2']], links: [undefined] },
     ])
+  })
+
+  test('tells where the first cell of each row leads', () => {
+    const { children } = parseDocument({
+      path: '',
+      content:
+        '| Measure | Value |\n| --- | --- |\n| [Late Parcels](parcels.md#late) | [2](two.md) |\n| Lost | [1](one.md) |',
+    })
+    const [table] = children
+    if (table === undefined || !isTable(table)) throw new Error('The example has no table.')
+    expect(numbersOfTable(table).links).toEqual(['parcels.md#late', undefined])
   })
 })
 

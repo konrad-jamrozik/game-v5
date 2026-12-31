@@ -4,6 +4,8 @@ import type { Drawing } from './canvas.ts'
 export interface Numbers {
   readonly columns: readonly string[]
   readonly rows: readonly (readonly string[])[]
+  /** Where the first cell of each row leads, as the Markdown has it. */
+  readonly links?: readonly (string | undefined)[]
 }
 
 /** One record of the game data, as its file under `content/` holds it. */

@@ -17,6 +17,7 @@ import {
   type ParsedDocument,
 } from '../spec-linter/markdown.ts'
 import { decodeUrlPart, isExternalUrl, resolvePath, splitUrl } from '../spec-linter/paths.ts'
+import { escapeXml } from '../../visuals/kit/canvas.ts'
 import { SMALLEST_TEXT } from '../../visuals/kit/look.ts'
 import {
   isHtml,
@@ -26,7 +27,7 @@ import {
   tablesOfDrawing,
   type VisualMark,
 } from '../spec-docs/visual-marks.ts'
-import { TermLinker, tipOf, type PageTerm, type PageTerms } from './page-terms.ts'
+import { TermLinker, tipOf, unescapeXml, type PageTerm, type PageTerms } from './page-terms.ts'
 
 /** Where the sources lie on GitHub, for whatever has no page. */
 export const SOURCE_URL = 'https://github.com/konrad-jamrozik/game-v5/blob/main'
@@ -71,6 +72,8 @@ export interface PageContext {
   readonly terms: PageTerms
   /** What each formula with an address says, by the path of its document, "#", and that address. */
   readonly formulas: ReadonlyMap<string, string>
+  /** The paragraph with which each section begins, by the path of its document, "#", and the address of its heading. */
+  readonly beginnings: ReadonlyMap<string, string>
   /** The content of the SVG images that a page holds itself, by path. */
   readonly drawings: ReadonlyMap<string, string>
 }
@@ -224,17 +227,36 @@ class PageRenderer {
     ])
   }
 
+  /** The path of the document to which a URL in the Markdown leads, and the same with "#" and the address in it. */
+  #target(url: string): { readonly path: string; readonly place: string } {
+    const { path, fragment = '' } = splitUrl(url)
+    const target = path === '' ? this.#document.path : resolvePath(this.#document.path, decodeUrlPart(path) ?? path)
+    return { path: target, place: `${target}#${decodeUrlPart(fragment) ?? fragment}` }
+  }
+
+  /** The markup of a drawing in which each question mark is a link that tells how the section begins to which it leads. */
+  #withQuestions(markup: string): string {
+    return markup.replace(
+      /<g class="ask" data-href="([^"]*)" data-name="([^"]*)">([\s\S]*?)<\/g>/g,
+      (_, href: string, name: string, mark: string) => {
+        const url = unescapeXml(href)
+        const beginning = isExternalUrl(url) ? undefined : this.#context.beginnings.get(this.#target(url).place)
+        const tip = beginning === undefined ? '' : ` data-tip="${escapeXml(beginning)}"`
+        return `<a class="ask" href="${escapeXml(this.url(url))}" aria-label="${name}: what it means exactly"${tip}>${mark}</a>`
+      },
+    )
+  }
+
   link = (state: State, node: Link): Element => {
     const properties: Properties = { href: this.url(node.url) }
-    const { path, fragment = '' } = splitUrl(node.url)
     if (!isExternalUrl(node.url)) {
-      const target = path === '' ? this.#document.path : resolvePath(this.#document.path, decodeUrlPart(path) ?? path)
+      const { path, place } = this.#target(node.url)
       const term = this.#context.terms.named(textOf(node))
-      if (term?.ownerPath === target) {
+      if (term?.ownerPath === path) {
         properties['className'] = ['term']
         properties['dataTip'] = tipOf(term)
       }
-      const formula = this.#context.formulas.get(`${target}#${decodeUrlPart(fragment) ?? fragment}`)
+      const formula = this.#context.formulas.get(place)
       if (formula !== undefined) properties['dataTip'] = formula
     }
     return element('a', properties, state.all(node))
@@ -248,7 +270,7 @@ class PageRenderer {
       element('figcaption', {}, captionOf(node.image)),
       element('div', { className: ['scroll'], tabIndex: 0 }, [
         element('div', { style: `min-width:${String(minWidth)}px;max-width:${String(width)}px` }, [
-          { type: 'raw', value: isOfSpecifications ? markup : this.linker.drawing(markup) },
+          { type: 'raw', value: isOfSpecifications ? markup : this.#withQuestions(this.linker.drawing(markup)) },
         ]),
       ]),
     ]

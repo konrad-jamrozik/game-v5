@@ -109,6 +109,8 @@ export const SHAPE_LOOKS = {
   backMark: `fill:${COLORS.ground};stroke:${COLORS.blue};stroke-width:2`,
   goneMark: `fill:${COLORS.ground};stroke:${COLORS.quiet};stroke-width:2;stroke-dasharray:3 3`,
   nowMark: `fill:none;stroke:${COLORS.accent};stroke-width:3`,
+  /** The circle around a question mark, which leads to what a name means. */
+  ask: `fill:${COLORS.ground};stroke:${COLORS.quiet};stroke-width:1.5`,
   // Fills.
   goHead: `fill:${COLORS.ink}`,
   backHead: `fill:${COLORS.blue}`,
