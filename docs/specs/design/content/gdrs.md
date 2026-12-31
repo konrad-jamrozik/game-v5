@@ -97,13 +97,13 @@ Each [Faction operation level](../mechanics/factions.md#glossary), the existenti
 
 ## Compendium GDRs
 
-Every AgentArchetype, EnemyArchetype, Armor, AmmoType, [Upgrade](../mechanics/domain-model.md#agency-and-agents), FactionArchetype, Lead, and MissionSiteArchetype of the GDRs has a [Subject article](../mechanics/compendium.md#glossary), and so has every Weapon and every [Explosive](../mechanics/tactical-combat.md#blasts) that the Agency can have. Each mechanic the Player meets has one Mechanics article, with the formulas of that mechanic, and so has each of the twelve Attributes.
+Every AgentArchetype, EnemyArchetype, Armor, AmmoType, [Upgrade](../mechanics/domain-model.md#agency-and-agents), FactionArchetype, Lead, and MissionSiteArchetype of the GDRs has a [Subject article](../mechanics/compendium.md#glossary), and so has every Weapon and every [Explosive](../mechanics/tactical-combat.md#blasts) that the Agency can have. Each mechanic the Player meets has one Mechanics article, with [the formulas of that mechanic](../../../derived/formulas.md), and so has each of the twelve Attributes.
 
 An article has `visible_when` only where it would otherwise come before its subject: the article of a Faction waits until its profile Lead is completed, and the Contracting article until the Lead that unlocks Contracting is.
 
 The identifier of a [Guide article](../mechanics/compendium.md#glossary) starts with `guide_`, that of a Mechanics article with `mechanics_`, or with `attribute_` where it explains an [Attribute](../mechanics/attributes.md#glossary), and that of a Subject article is the identifier of its subject followed by `_article`, so that no article's identifier equals that of another GDR. The identifiers carry no meaning beyond that.
 
-Every value of a GDR that an article states is a [Placeholder](../mechanics/compendium.md#glossary). Only a number that is part of a rule itself is written out, e.g. a constant of a formula.
+Every value of a GDR that an article states is a [Placeholder](../mechanics/compendium.md#glossary). Only a number that is part of a rule itself is written out, e.g. a constant of [a formula](../../../derived/formulas.md).
 
 # GDR files
 
@@ -144,10 +144,10 @@ Every property of a parameter GDR is either [explained by a Compendium article](
 | --- | --- | --- |
 | `configuration_parameters` | `default_preset` | It names the preset that campaign creation starts from, which the Player sees while creating a Campaign. |
 | `agent_parameters` | `female_name_percent` | It shapes only the [Agent names](../mechanics/agents-spec.md#agent-names), which no rule reads. |
-| `combat_rating_parameters` | `level_form` | The article on the [Combat rating](../mechanics/combat.md#combat-rating) writes the formula out in the form that this property gives it, so whoever changes the property writes the formula anew. |
+| `combat_rating_parameters` | `level_form` | The article on the [Combat rating](../mechanics/combat.md#combat-rating) writes [the formula](../../../derived/formulas.md#combat-rating) out in the form that this property gives it, so whoever changes the property writes the formula anew. |
 | `combat_rating_parameters` | `item_form` | As for `level_form`. |
-| `equipment` | `starting_ammo` | It is no part of a formula, and the Player sees the rounds it gives in [Storage](../mechanics/equipment.md#glossary) from the first Turn. |
-| `tactical_combat_parameters` | `door_opening_time` | It is a detail of how a [Tactical combat](../mechanics/tactical-combat.md#combat-map) goes, which the Player sees in the fight, and part of no formula that an article gives. |
+| `equipment` | `starting_ammo` | It is no part of [any formula](../../../derived/formulas.md), and the Player sees the rounds it gives in [Storage](../mechanics/equipment.md#glossary) from the first Turn. |
+| `tactical_combat_parameters` | `door_opening_time` | It is a detail of how a [Tactical combat](../mechanics/tactical-combat.md#combat-map) goes, which the Player sees in the fight, and part of [no formula](../../../derived/formulas.md) that an article gives. |
 | `tactical_combat_parameters` | `kneel_time` | As for `door_opening_time`. |
 | `tactical_combat_parameters` | `stand_up_time` | As for `door_opening_time`. |
 | `tactical_combat_parameters` | `lean_time` | As for `door_opening_time`. |

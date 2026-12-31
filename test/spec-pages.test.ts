@@ -60,8 +60,8 @@ function weightDrawing(): string {
   return svgDocument(canvas.finish(), 'Heavy.', 'Drawn by a test.')
 }
 
-/** The site of an index and of one specification that holds `body` after its metadata. */
-function siteWith(body: string): Site {
+/** The site of an index, of one specification that holds `body` after its metadata, and of `others`. */
+function siteWith(body: string, others: readonly SourceFile[] = []): Site {
   const files: readonly SourceFile[] = [
     { path: INDEX, content: '# All specifications\n\nSee [Parcels](design/mechanics/parcels.md).\n' },
     {
@@ -73,9 +73,13 @@ function siteWith(body: string): Site {
         '',
       ].join('\n\n'),
     },
+    ...others,
   ]
   return buildSite(files, CORPUS, new Map([['docs/images/visuals/parcels/weight.svg', weightDrawing()]]))
 }
+
+/** A table of formulas that has a single row. */
+const formulaTable = (row: string): string => `| What | Formula |\n| --- | --- |\n| ${row} |`
 
 /** The page of that specification. */
 function pageWith(body: string): string {
@@ -146,6 +150,23 @@ describe('the page of a specification', () => {
     expect(page).toMatch(/<th [^>]*scope="col">\[Parcel: A\]</)
     expect(page).toMatch(/<th [^>]*scope="row">Two \[Parcels: A\]</)
     expect(page).toContain('<p class="owns">How [Parcels: A] travel.</p>')
+  })
+
+  test('gives every formula an address, a place in the search, and a tooltip on its links and its term', () => {
+    const { pages, headings } = siteWith(
+      `See [the fare](#price--fare) of a Parcel weight.\n\n# Price\n\n${formulaTable('Fare | = 2 × weight')}`,
+      [
+        {
+          path: 'docs/derived/formulas.md',
+          content: `# Formulas\n\n## Box\n\n${formulaTable('Parcel weight | = lid + box')}\n`,
+        },
+      ],
+    )
+    const page = pages.get(PAGE) ?? ''
+    expect(page).toMatch(/<tr id="price--fare">/)
+    expect(page).toMatch(/<a href="#price--fare"[^>]*data-tip="Fare\n= 2 × weight">the fare<\/a>/)
+    expect(headings).toContain('"price--fare"')
+    expect(page).toContain('data-tip="How heavy a Parcel is.\n\nFormula: = lid + box">Parcel weight</a>')
   })
 
   test('leaves alone what is no mention, or a link already', () => {

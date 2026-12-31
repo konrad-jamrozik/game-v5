@@ -66,7 +66,7 @@ E.g., a Balance pass that takes three Balance reports could go like this:
 
 A Balance pass is always in one of three states:
 
-- **Done:** a Variant that the Game designer has approved is in the game, with every other update that they approved, e.g. of a formula or of an AI, and the audit log says so. A Balance report alone never ends a Balance pass, however good its results are.
+- **Done:** a Variant that the Game designer has approved is in the game, with every other update that they approved, e.g. of [a formula](../../../derived/formulas.md) or of an AI, and the audit log says so. A Balance report alone never ends a Balance pass, however good its results are.
 - **Given up:** the Game designer, and nobody else, may close a Balance pass that has changed nothing in the game. Its audit log then says when and why. It does not count as done, but it no longer waits for anybody either.
 - **Still open:** everything else, also when nobody has worked on it for weeks.
 
@@ -76,7 +76,7 @@ A loop that leads back from a late step costs hours. Four rules keep the laps fe
 
 - **Rough first, exact last:** the first laps look for large mistakes, with few Combats. The many Combats that exact numbers need are fought only once the equipment and the Enemies no longer change.
 - **One kind of change in each lap:** otherwise nobody knows what has helped.
-- **Values first, formulas second:** a wrong value is common. A formula is changed only where it foretells badly although the values are settled.
+- **Values first, formulas second:** a wrong value is common. The formula [of the Combat rating](../../../derived/formulas.md#combat-rating) or [of the Odds of a Mission](../../../derived/formulas.md#odds-of-a-mission) is changed only where it foretells badly although the values are settled.
 - **The cheapest question first:** where a Campaign cannot be won often enough even with good [Assumed odds](../../design/foundation/variants.md#glossary), the values are wrong, and no fight is needed to see that. Where it can, the fights and the Basic Autopilot AI are looked at.
 
 ## What is changed in which loop
@@ -97,7 +97,7 @@ Each loop shows other mistakes, so the values that repair them differ too. Loops
 | The Enemies themselves | Yes | Yes | No |
 | What equipment does | No | Yes | No |
 | [Combat maps](../../design/mechanics/tactical-combat.md#combat-map) and [Team limits](../../design/mechanics/missions.md#glossary) | No | Yes | No |
-| The formula of the Combat rating | No | Yes | No |
+| The [formula](../../../derived/formulas.md#combat-rating) of the Combat rating | No | Yes | No |
 | The Odds of a Mission | No | Yes | No |
 | The Basic Autopilot AI | No | No | Yes |
 | How a Combat works | Better not | Better not | Better not |
@@ -119,14 +119,14 @@ Not every change leads through all steps again. A Combat or a Campaign tells onl
 | How a Combat works, or the Tactical AI | Stays | Stays, until the [Aftermath model](../../design/mechanics/odds-of-a-mission.md#glossary) has learned anew | Again, all of it | Again |
 | The Enemies or the [Combat map](../../design/mechanics/tactical-combat.md#combat-map) of one kind of [Mission site](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) | Again, for the Enemies | Again | Again, only there | Again |
 | What one kind of [Enemy](../../design/mechanics/domain-model.md#combatants) is like | Again | Again | Again, wherever they appear | Again |
-| The formula of the Combat rating | Only the comparison with the Enemies | Stays | The same Combats serve again, and a few new ones check the result | Again |
+| The [formula](../../../derived/formulas.md#combat-rating) of the Combat rating | Only the comparison with the Enemies | Stays | The same Combats serve again, and a few new ones check the result | Again |
 | The Basic Autopilot AI | Stays | Again | Stays | Again |
 
-So how long a lap takes depends on what may be changed. One that changes only prices and the formula of the Combat rating is cheap, because most Tactical combats serve again. One that changes what equipment does is expensive. That should therefore be settled early, while prices and rewards can move until the end.
+So how long a lap takes depends on what may be changed. One that changes only prices and [the formula](../../../derived/formulas.md#combat-rating) of the Combat rating is cheap, because most Tactical combats serve again. One that changes what equipment does is expensive. That should therefore be settled early, while prices and rewards can move until the end.
 
-The teams that fight follow from how fast Agents grow. So when that has changed much, the teams for each moment of a Campaign are worked out anew before anything is fought.
+The teams that fight follow from how fast Agents grow. So when that has changed much, the teams for each moment of a Campaign are [chosen anew](#which-match-ups-count) before anything is fought.
 
-Whatever shows [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map) that would now go otherwise must say that they no longer count. A changed formula of the Combat rating leaves them as they are but for one thing: a side considers retreating by it. So formulas may be compared on the old ones, but the one that is chosen must be checked on new ones.
+Whatever shows [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map) that would now go otherwise must say that they no longer count. [A changed formula](../../../derived/formulas.md#combat-rating) of the Combat rating leaves them as they are but for one thing: a side considers retreating by it. So formulas may be compared on the old ones, but the one that is chosen must be checked on new ones.
 
 ## Whether the game is wrong, or what measures it
 
@@ -207,7 +207,7 @@ Before anybody tunes a value, the Game designer should know what the game allows
 
 | Limit case | How it is played | What becomes of the Agents | What it tells |
 | --- | --- | --- | --- |
-| The clock of the [Factions](../../design/mechanics/domain-model.md#factions) alone | It is only worked out | – | The first [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns) in which each kind of [Mission site](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) can appear, which the Player cannot change |
+| The clock of the [Factions](../../design/mechanics/domain-model.md#factions) alone | It is only [worked out](https://github.com/konrad-jamrozik/game-v5-impl-web/blob/main/scripts/faction-clock.ts), from every random outcome that the rules of the Factions can have | – | The first [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns) in which each kind of [Mission site](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) can appear, which the Player cannot change |
 | The Player wins no [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) | Assumed odds, with 0% of the Missions Won | Twice: [with No aftermath, and with a Modeled aftermath](result-basis.md#what-becomes-of-the-agents) | How soon [Panic](../../design/mechanics/domain-model.md#campaign-standing) ends the Campaign |
 | The Player wins every Mission, and knows it | Assumed odds, with all Missions Won, and a single [Agent](../../design/mechanics/domain-model.md#agency-and-agents) on each | [No aftermath](result-basis.md#how-right-the-modeled-aftermath-is), because nobody knows what such a win would cost | The most money, and the earliest Victory |
 | The Player wins every Mission, but does not know it | Assumed odds, with all Missions Won, and teams of the usual size | Twice: [with No aftermath, and with a Modeled aftermath](result-basis.md#what-becomes-of-the-agents) | What the teams cost, and beside it what the Won Missions cost |
@@ -233,7 +233,7 @@ How well the [Combat rating](../../design/mechanics/combat.md#what-a-higher-comb
 
 The Combat rating becomes right for the Match-ups that are chosen. So each must be a Combat that a Player might really start. They are built in three steps:
 
-1. **What a Player could have:** for an early, a middle, and a late [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns) it is set how much [money](../../design/mechanics/domain-model.md#campaign-standing) there is for equipment, which [Items](../../design/mechanics/equipment.md#glossary) can be bought by then, how many [Agents](../../design/mechanics/domain-model.md#agency-and-agents) can be sent, and how many Missions they have survived. The [Limit cases](#limit-cases) tell how poor or how rich a Player can be by then.
+1. **What a Player could have:** for an early, a middle, and a late [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns) it is [set in one list](https://github.com/konrad-jamrozik/game-v5-impl-web/blob/main/src/simulators/match-ups/moments.ts) how much [money](../../design/mechanics/domain-model.md#campaign-standing) there is for equipment, which [Items](../../design/mechanics/equipment.md#glossary) can be bought by then, how many [Agents](../../design/mechanics/domain-model.md#agency-and-agents) can be sent, and how many Missions they have survived. The [Limit cases](#limit-cases) tell how poor or how rich a Player can be by then.
 2. **Different ways to use it:** from the same means very different teams are built. They are either many weak Agents with two very good ones, or a few very good Agents with very good equipment. Some, but fewer, have somewhat more Agents than are needed. No team is built that no Player would send, e.g. a few new Agents where they cannot win, or new Agents with the best equipment beside very good ones with a knife.
 3. **Only those that are open:** a Match-up that nearly always ends in the same way by its [Odds of a Mission](../../design/mechanics/odds-of-a-mission.md#glossary), whatever is changed in it, tells nothing and is left out.
 
@@ -265,7 +265,7 @@ What is learned is only as good as the Combats from which it is learned. Three q
 | Question | How it is found out | If not |
 | --- | --- | --- |
 | Are there enough to learn from? | The numbers are found once from half of them and once from all. Where all of them do no better in the test than half, more would not help either. | More are fought |
-| Are there enough to test with? | It is worked out how far chance alone can move the result of the test. That has to be clearly less than the Balance target allows. | More are fought |
+| Are there enough to test with? | It is worked out [how far chance alone can move](#how-many-runs--how-far-chance-moves-a-share) the result of the test. That has to be clearly less than the Balance target allows. | More are fought |
 | Are they like those of a Campaign? | What is foretold is laid beside the Actual win rate of the teams that the Basic Autopilot AI chose in Campaigns | Half of the Combats of these Campaigns join those to learn from, and the other half becomes the test |
 
 After the last of these remedies the numbers are either right for Campaigns or still wrong. If they are right, the wrong Combats had been chosen, and that is repaired with it. Where the [Campaign estimator](../../design/ui/campaign-estimator.md#glossary) had led to the wrong teams, it is corrected as well. If they are still wrong, what foretells the winner misses something that matters, e.g. how open a Combat map is. Then more Combats do not help, and it has to be built otherwise.
@@ -317,7 +317,13 @@ The agent must stop and report as soon as one of these is true:
 
 ## How many runs
 
-Chance alone moves every share that is measured. In 95 of 100 cases it moves one near a half by at most so much:
+Chance alone moves every share that is measured, e.g. that of the Campaigns won. The more is played, the less it does:
+
+| What | Formula |
+| --- | --- |
+| How far chance moves a share | = 1.96 × √(share × (1 − share) ÷ how many were played), to either side, in 95 of 100 cases |
+
+For a share near a half that comes to:
 
 | Played        | How far of 100 |
 | ------------- | -------------- |

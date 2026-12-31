@@ -12,6 +12,7 @@ import {
   parseTemplate,
   PLACEHOLDER_SOURCES,
   renderCompendiumPreview,
+  renderFormulas,
   resolveArticles,
 } from '../scripts/compendium/compendium.ts'
 import type { SourceFile } from '../scripts/spec-linter/types.ts'
@@ -259,6 +260,26 @@ describe('Article resolution', () => {
     expect(preview).toContain('A [Mission site](#mission-sites) hosts a Mission.')
     expect(preview).toContain('See also: [Missions](#missions) · [Soldier](#soldier)')
     expect(preview).toContain('| `base_skill` | `120` |')
+  })
+
+  test('renders the formulas of every article that reckons with something, and leads to those of the others', () => {
+    const reckoning = loadGameData([
+      ...GAME,
+      ...files,
+      mechanics('mechanics_loads', 'Loads', [
+        'terms: [Load]',
+        'body: A Load is heavy.',
+        'formulas:',
+        '  - label: Load of a Mission',
+        "    text: '= {agent_parameters.exhaustion_per_mission} × the Load of the Rifle'",
+      ]),
+    ])
+    const formulas = renderFormulas(loadCompendium(reckoning), reckoning.gdrs)
+    expect(formulas.match(/^## .*/gm)).toEqual(['## Loads'])
+    expect(formulas).toContain(
+      '| Load of a [Mission](compendium.md#missions) | = 5 × the Load of the [Rifle](compendium.md#soldier) |',
+    )
+    expect(formulas).toContain('[What the Compendium says about it](compendium.md#loads)')
   })
 })
 

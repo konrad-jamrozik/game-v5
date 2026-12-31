@@ -72,9 +72,13 @@ The player plans around what a team will add, so the game shows it beforehand, b
 
 How much work an Investigation takes is drawn when it starts, so that the player cannot know it in advance: the Lead sets only the least it can be, and the Actual required progress stays hidden for good. Reaching it, however, completes the Investigation for certain.
 
+**Formulas:** [progress each turn](../../../derived/formulas.md#investigations--progress-each-turn), [what one Agent brings](../../../derived/formulas.md#investigations--what-one-agent-brings), [team efficiency](../../../derived/formulas.md#investigations--team-efficiency), and [the target, which is drawn](../../../derived/formulas.md#investigations--target).
+
 ## Assessment
 
 Assessment is how the player learns how much work a Lead takes. Once an Investigation has made a set share of the Lead's Required progress, the Lead is an Assessed Lead, and the player sees the range in which the target of any Investigation of it lies. Nothing takes this knowledge away again: it outlasts the Investigation that brought it, even an Abandoned one, so a later Investigation of the Lead starts with the range known.
+
+**Formula:** [when a Lead is assessed](../../../derived/formulas.md#investigations--assessment).
 
 ## Completion
 
@@ -87,6 +91,8 @@ The members carry the current context of the work, and those who contribute most
 A member still [In transit](domain-model.md#agency-and-agents) to the Investigation carries none of the work yet. So an Investigation whose Working members all leave loses its whole progress, although a newcomer on their way keeps it Active.
 
 An Investigation that has lost its whole team has nobody left who knows the work, so it becomes Abandoned.
+
+**Formula:** [progress after removing Agents](../../../derived/formulas.md#investigations--progress-after-removing-agents).
 
 # Lead no longer available
 

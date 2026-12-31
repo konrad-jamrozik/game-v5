@@ -29,7 +29,7 @@ A [Balance report](balance-pass.md#glossary) must have these parts in this order
 | The Balance targets | One table: what is measured, what the Game designer wants, what it is, whether it is met, missed, or not measured, and the likely cause. The chart of the targets shows each row on a scale of its own, on the page within the table |
 | Why they are missed | The causes, the largest first. Each has a number that says how much of the miss it explains, and a chart or a table that shows it. What the [Campaign estimator](../../design/ui/campaign-estimator.md#glossary) had said stands beside what came out |
 | What was tried | One table of all Variants, then [a part for each](#variants-that-were-tried), and at last whatever else was tried and given up |
-| What the agent would change | The [suggestions](#suggestions), the most important one first. They may concern the values, the [Combat setups](balance-pass.md#combat-setups), the formulas, and the AIs. |
+| What the agent would change | The [suggestions](#suggestions), the most important one first. They may concern the values, the [Combat setups](balance-pass.md#combat-setups), the [formulas](../../../derived/formulas.md), and the AIs. |
 | The question of this pass | The answer to what the Game designer had asked in the Balancing request, e.g. whether the rifle is worth more than the combat pistol. It has the chart that suits the question. |
 | What makes no sense | A table of oddities in the values, also where no Balance target shows them, each with how sure the agent is |
 | Surprises | What the agent had not expected, and a table of links to a few Combats and to three [Autopilot runs](../../design/ui/screens/autopilot-simulator.md#glossary), each with the reason why it is worth watching |

@@ -87,7 +87,7 @@ Nothing was changed, so there is one measurement and no comparison.
 | Wide grey bar, Wanted | Where the value should lie | Decided by the Game designer, or proposed to them, as [Balance targets](../mandatory/balance-pass.md#balance-targets) says |
 | Orange or blue dot, Measured | What came out: orange where the [Balance target](../mandatory/balance-pass.md#glossary) is missed, blue where it is met. For [Panic](../../design/mechanics/domain-model.md#campaign-standing) and for the Armor worn, it is the middle one of 12 Campaigns. | Counted in what the [Result basis](../mandatory/result-basis.md#glossary) names |
 | White ring | The fewest Missions Won when nothing ever happens to the Agents | Counted in the same Limit cases, played without losses |
-| Thin line above a scale, How far chance may shift it | The true value lies within it in 95 of 100 cases | Computed from how many Combats or Campaigns were played. It is missing where the command works out none. |
+| Thin line above a scale, How far chance may shift it | The true value lies within it in 95 of 100 cases | [Computed](../mandatory/balance-pass.md#how-many-runs--how-far-chance-moves-a-share) from how many Combats or Campaigns were played. It is missing where the command works out none. |
 | Squares | One for each pair in which one costs more than the other. A filled one breaks the rule, and a dim one was not measured. The last row has a single square for the one Victory that is wanted, and it is empty because there was none. | Read from the values themselves, without any Combat |
 | Axis of each row | From the lowest to the highest number under it. The scales differ from row to row, so only the place of a dot beside its own grey bar can be compared. | – |
 
@@ -155,7 +155,7 @@ In the 200 Campaigns of `i273`, the first Mission site of an operation level cam
 | Orange bands | With which Combat rating a team wins every second [Response Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of that operation level, from the weakest to the strongest Mission site. A band begins at the median Turn in which the first one comes up. | Height: computed, as 1.35 times the Combat rating of the Enemies there. The 1.35 comes from the Tactical combats of the Odds sample, `o-d4o0`. Beginning: the same 200 Autopilot runs. |
 | Blue dots | The median Turn of the first such Mission that was Won, counting only the Campaigns that Won one: 179 of 200 at level 2, and 78 at level 3. | The same 200 Autopilot runs |
 | Axis below | Turn of the Campaign, from 0 to 150 | All 200 Campaigns go on until Turn 80, 194 until Turn 120, and 84 until Turn 150. So the right end shows only those that lasted. |
-| Axis at the left | Combat rating, each step twice the one below | The formula of the game. It foretells the winner wrongly by up to 27 points, so the bands are rough. |
+| Axis at the left | Combat rating, each step twice the one below | [The formula](../../../derived/formulas.md#combat-rating) of the game. It foretells the winner wrongly by up to 27 points, so the bands are rough. |
 | How far to trust it | The lines come close to Campaigns that are really fought. There the Deployable Agents had 392 at Turn 50 and 1,206 at Turn 100, beside 346 and 1,423 here. | 12 Autopilot runs of 100 Turns, `mrpm`, with all 262 Tactical combats fought |
 
 <!-- visual: numbers -->
@@ -328,8 +328,8 @@ A fifth of the Odds sample was set aside for this test, so the [Odds model](../.
 | What is drawn | What it shows | Where it comes from |
 | --- | --- | --- |
 | Blue line and dots, Odds of a Mission | Teams that should win about equally often by the odds, in five groups from 0% to 100%, and how often they did win | 567 Tactical combats of the Odds sample, `o-d4o0`, all really fought, each by another team. The Odds model learned from 2,293 others and had never seen these. |
-| Orange line and dots, Combat rating | The same teams, put into five groups by what the Combat rating foretells | The same 567 Tactical combats. How likely a team should win is computed from its share of the Combat rating of the Enemies, with even odds when both are equal. |
-| Thin lines | How far chance may shift a dot: in 95 of 100 cases, the truth lies within them | Computed from the number of Tactical combats in the group, 37 to 242 |
+| Orange line and dots, Combat rating | The same teams, put into five groups by what the Combat rating foretells | The same 567 Tactical combats. How likely a team should win is [computed](../../design/mechanics/combat.md#what-a-higher-combat-rating-is-worth--combats-that-the-side-should-win) from its share of the Combat rating of the Enemies, with even odds when both are equal. |
+| Thin lines | How far chance may shift a dot: in 95 of 100 cases, the truth lies within them | [Computed](../mandatory/balance-pass.md#how-many-runs--how-far-chance-moves-a-share) from the number of Tactical combats in the group, 37 to 242 |
 | Dashed line | As many win as should | It is where every dot of a perfect forecast would lie. |
 | Axis below | Should win, of 100 teams | The average forecast of the group |
 | Axis at the left | Did win, of 100 teams | Counted in the Tactical combats |
@@ -414,7 +414,7 @@ The Combat rating of a [Standard Agent](../../design/mechanics/combat.md#conditi
 
 | What is drawn | What it shows | Where it comes from |
 | --- | --- | --- |
-| Orange dots, today | The Combat rating of a Standard Agent with this one Item, by the formula and the values of 2026-12-29 | Computed. Nothing was played for it. |
+| Orange dots, today | The Combat rating of a Standard Agent with this one Item, by [the formula](../../../derived/formulas.md#combat-rating) and the values of 2026-12-29 | Computed. Nothing was played for it. |
 | Blue dots, by the Tactical combats | The Combat rating that the Standard Agent would need for the Item to count as much as it did in the fights. The rifle is set to 100. | Taken from the numbers of the Odds model, which learned them from 2,293 Tactical combats of the Odds sample, `o-d4o0`. No Item was tried alone. |
 | Range in brackets, in the numbers | How uncertain a blue dot is: in about two of three cases, the truth lies within it | One standard error of the Odds model. Armor has its range only through Health, so it is less sure than it looks. |
 | Axis below | Combat rating of a Standard Agent with the Item. The scale begins at 50 and not at 0. | – |

@@ -223,6 +223,8 @@ Whoever has nothing to shoot with, because their Weapon is a knife or their roun
 
 Nobody knows who waits where nobody has looked yet, so such ground counts as danger too, and most of all right beside a Doorway. Where much of it comes into view on the way, e.g. as a Combatant opens a Door, they stop, look about, and only then weigh how to go on. What one Combatant has looked at in a Phase, the whole side keeps in mind until the Phase ends.
 
+**In the code:** [what a Tile is worth](https://github.com/konrad-jamrozik/game-v5-impl-web/blob/main/src/engine/mechanics/tactical-combat/tactical-ai/weigh.ts).
+
 ## Forecast
 
 What a place is worth depends on what everybody does meanwhile. Whoever comes into view while an opponent is Ducking fares better than one who comes a moment later, and two who come at once fare better than two who come one by one. Nothing that is said of one Tile alone tells that. So in a Simultaneous Tactical combat a Combatant plays the likeliest of what they may do ahead for some seconds, in a fight far rougher than the real one, without [Voxels](tactical-combat.md#combat-map) and without random outcomes. In it the others of their side do what they have settled on, and each opponent does what is likeliest of them.
@@ -241,9 +243,13 @@ Two opponents who come to see each other would both step back and out again with
 
 What a Combatant deals and what they take are counted in one measure, the Damage rate, so that one is weighed against the other. It assumes a shooter whom nothing disturbs and a target who stands still, so that a place is worth the same whichever way a Combatant happens to look or go.
 
+**In the code:** [Damage rate](https://github.com/konrad-jamrozik/game-v5-impl-web/blob/main/src/engine/mechanics/tactical-combat/tactical-ai/attacks.ts).
+
 ## Estimated Hit chance
 
 The [Hit chance](combat.md#combat-rounds-and-results) of a shot follows from everything in its way, which is far too much work for every place that a Combatant weighs. So a place is weighed by an Estimated Hit chance, and only a shot about to be given by its true Hit chance. The two may disagree, e.g. where a Piece halfway between the two Combatants hides part of the target.
+
+**In the code:** [Estimated Hit chance](https://github.com/konrad-jamrozik/game-v5-impl-web/blob/main/src/engine/mechanics/tactical-combat/tactical-ai/estimate.ts).
 
 ## Masked opponents
 
@@ -258,6 +264,8 @@ Every way to do harm is weighed in one measure, by how much nearer it brings the
 - **An [Explosive](tactical-combat.md#blasts)** is also worth the [Stun](tactical-strain.md#the-body) and the burns it brings, and the cover it breaks, since an opponent whose cover falls can be shot at at once. None is sent whose [Blast](tactical-combat.md#blasts) would harm one of its own side, or at an opponent whom another Explosive of the side is already about to reach.
 
 A Combatant with nobody to shoot at reloads where their [Magazine](tactical-combat.md#shots) has run low, since one who waits until it is empty reloads just when their side needs them. Then they kneel with their weapon raised, and look toward where the nearest opponent would come from, round a corner where there is one.
+
+**In the code:** [what each way to do harm is worth](https://github.com/konrad-jamrozik/game-v5-impl-web/blob/main/src/engine/mechanics/tactical-combat/tactical-ai/attacks.ts).
 
 ## Step type of a Go to
 
@@ -276,6 +284,8 @@ Those who pin act first, then those who attack, and only then those who go in or
 # Retreat of the Agents' side
 
 Agents who are losing [leave the fight by themselves](combat.md#combat-end): when their side has grown too weak, measured by [Combat rating](combat.md#condition-and-strength-in-a-fight) against the opponents it knows of. Whoever plays may cancel that retreat, and the Tactical AI then starts none for the rest of the fight.
+
+**Formula:** [when a team retreats](../../../derived/formulas.md#retreat--the-team-retreats-when-both-hold).
 
 # Strengths and weaknesses
 

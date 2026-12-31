@@ -90,6 +90,11 @@ A Progress circle lets the Player read in one glyph, on a line too short for a [
 
 A Completion estimate tells the Player roughly when an Active Investigation will complete, so that a plan can be made without reading the Progress bar. It names the earliest and the latest Advance turn that the Required progress range allows if the progress made in each Advance turn stays as it is. Where nothing can be estimated it says why, e.g. because the Agents are still [In transit](../mechanics/domain-model.md#agency-and-agents) or the Lead is not an Assessed Lead.
 
+| What | Formula |
+| --- | --- |
+| The earliest Advance turn | = (the [Required progress](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) − the [Investigation progress](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions)) ÷ the [progress of each turn](../../../derived/formulas.md#investigations--progress-each-turn), rounded up, at least 1 |
+| The latest Advance turn | = (the most that the [target](../../../derived/formulas.md#investigations--target) can be − the Investigation progress) ÷ the progress of each turn, rounded up, at least 1 |
+
 The GUI works it out from [Player-visible information](../foundation/engine-contract.md#api-surfaces) only, so it reveals nothing that the Player could not work out, and it is no [Derived value](../foundation/core-concepts.md#value-classification) of the engine.
 
 # Digit grouping

@@ -6,7 +6,7 @@ import {
   findHeading,
   headingsWithSlugs,
   headingText,
-  headingSlugs,
+  addressesIn,
   inlineMarkdown,
   isHeading,
   isImage,
@@ -914,6 +914,50 @@ function validateLeftToTheCode(parsed: ParsedInput, diagnostics: Diagnostic[]): 
   }
 }
 
+/** The generated page that holds every formula of the game. */
+const FORMULAS_PATH = 'docs/derived/formulas.md'
+const NAMES_A_FORMULA = /\bformulas?\b/i
+/** What is about the documents themselves, and the reports of one day, whose formulas may have changed since. */
+const MAY_NAME_FORMULAS = ['governance/', 'implementation/autopilot-studies/']
+
+/**
+ * Rejects a paragraph or a table cell that names a formula and leads to none. A link leads to one when it opens the page
+ * of the formulas, or when its words say so.
+ */
+function validateFormulaLinks(parsed: ParsedInput, diagnostics: Diagnostic[]): void {
+  for (const { path, document } of [...parsed.specifications, ...parsed.overviews]) {
+    if (MAY_NAME_FORMULAS.some((directory) => path.startsWith(`${parsed.specificationRoot}/${directory}`))) continue
+    const [first] = document.children.filter(isTable)
+    const metadata = first !== undefined && tableText(first)[0]?.[0] === 'Metadata' ? first : undefined
+    const walk = (node: Node): void => {
+      if (node === metadata) return
+      if (node.type !== 'paragraph' && node.type !== 'tableCell') {
+        if (isParent(node)) for (const child of node.children) walk(child)
+        return
+      }
+      let words = ''
+      let isLinked = false
+      visit(node, (part) => {
+        if (part.type === 'text') words += ` ${textOf(part)}`
+        if (!isLink(part)) return
+        const target = isExternalUrl(part.url) ? '' : resolvePath(path, splitUrl(part.url).path)
+        isLinked ||= target === FORMULAS_PATH || NAMES_A_FORMULA.test(textOf(part))
+      })
+      if (isLinked || !NAMES_A_FORMULA.test(words)) return
+      // The name of a column says what stands below it.
+      if (node.type === 'tableCell' && words.trim() === 'Formula') return
+      addDiagnostic(
+        diagnostics,
+        path,
+        node,
+        'SPEC616',
+        `"${words.trim().slice(0, 60)}…" names a formula and leads to none; link it, e.g. a row of ${FORMULAS_PATH}, or the section that writes it out.`,
+      )
+    }
+    walk(document.tree)
+  }
+}
+
 function validateOverviewLength(specification: Specification, overview: Heading, diagnostics: Diagnostic[]): void {
   const words = wordCount(sectionNodes(specification.document, overview).map(renderedText).join(' '))
   if (words > OVERVIEW_WORD_LIMIT) {
@@ -993,7 +1037,7 @@ function validateLinks(parsed: ParsedInput, diagnostics: Diagnostic[]): void {
       if (decodedFragment) {
         let slugs = slugCache.get(destinationPath)
         if (!slugs) {
-          slugs = headingSlugs(destination)
+          slugs = addressesIn(destination)
           slugCache.set(destinationPath, slugs)
         }
         if (!slugs.has(decodedFragment)) {
@@ -1509,11 +1553,8 @@ function validateTodosSection(specification: Specification, todos: readonly Todo
 
 function validateSectionReferences(parsed: ParsedInput, diagnostics: Diagnostic[], includeDerived: boolean): void {
   const specificationIds = new Set(parsed.specifications.map((specification) => specification.id))
-  const sectionsByPath = new Map(
-    parsed.specifications.map((specification) => [
-      specification.path,
-      new Map(headingsWithSlugs(specification.document).map(({ heading, slug }) => [slug, headingText(heading)])),
-    ]),
+  const addressesByPath = new Map(
+    parsed.specifications.map((specification) => [specification.path, addressesIn(specification.document)]),
   )
   for (const [path, document] of parsed.allDocuments) {
     if (!includeDerived && path.startsWith('docs/derived/')) continue
@@ -1538,16 +1579,13 @@ function validateSectionReferences(parsed: ParsedInput, diagnostics: Diagnostic[
       const fragment = parts.fragment === undefined ? undefined : decodeUrlPart(parts.fragment)
       if (decodedPath === undefined || !fragment) return
       const destinationPath = decodedPath ? resolvePath(path, decodedPath) : path
-      const sections = sectionsByPath.get(destinationPath)
-      if (!sections) return
-      const title = sections.get(fragment)
-      if (title === undefined) {
+      if (addressesByPath.get(destinationPath)?.has(fragment) === false) {
         addDiagnostic(
           diagnostics,
           path,
           node,
           'SPEC606',
-          'Section reference "' + node.url + '" does not resolve to a specification heading.',
+          'Section reference "' + node.url + '" does not resolve to a heading or a formula of a specification.',
         )
       }
     })
@@ -1667,6 +1705,7 @@ export function analyzeSpecifications(input: LintInput): SpecificationAnalysis {
   validateWordBudgets(parsed, diagnostics)
   validateRepetition(parsed, diagnostics)
   validateLeftToTheCode(parsed, diagnostics)
+  validateFormulaLinks(parsed, diagnostics)
   validateLinks(parsed, diagnostics)
   validateFamilyOverviews(parsed, diagnostics)
   validateNoRelationshipsSection(parsed.specifications, diagnostics)

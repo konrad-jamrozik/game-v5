@@ -50,6 +50,8 @@ What presses on the mind of a Combatant, and what they do when that is too much.
 
 What a Combatant carries may be too much for them. Their Load is their Weapon, their armor, which weighs the more the better it protects, and the [Explosives](tactical-combat.md#blasts) they have left. Up to their Carrying capacity it costs them nothing. Beyond that they go the slower, the more too much it is, so that a machine gun and heavy armor are for the strong. The [Strength](attributes.md#the-twelve-attributes) of a Combatant sets their Carrying capacity.
 
+**Formulas:** [Load](../../../derived/formulas.md#strength--load), [Carrying capacity](../../../derived/formulas.md#strength--carrying-capacity), and [what is left of their pace](../../../derived/formulas.md#strength--what-is-left-of-their-pace).
+
 # Energy
 
 Nobody sprints all the time. A [Sprint step](tactical-combat.md#position-and-sight) takes Energy, and so do a throw and a [Blow](tactical-combat.md#shots), while every slower [Step](tactical-combat.md#position-and-sight) takes none. Energy comes back all the while, but for the time of a Sprint step, and in a [Turn-based](tactical-combat.md#play) [Tactical combat](tactical-combat.md#combat-map) all at once when the [Phase](combat.md#combat-rounds-and-results) of their side ends. So how far a Combatant sprints before they are out of breath follows from their [Endurance](attributes.md#the-twelve-attributes) alone, which sets both their Energy capacity and their Energy recovery, and their [Speed](attributes.md#the-twelve-attributes) only tells how soon they are there.
@@ -58,9 +60,13 @@ A Combatant with too little Energy left for another Sprint step is [Winded](tact
 
 Energy, the [exhaustion](agents-spec.md#condition-of-a-combatant) of a fight, Composure damage, Morale damage, and Stun are each a [Decimal quantity](../foundation/numbers.md#glossary), since all of them change little by little.
 
+**Formulas:** [Energy capacity](../../../derived/formulas.md#endurance--energy-capacity), [Energy recovery](../../../derived/formulas.md#endurance--energy-recovery-in-each-time-unit), and [Energy taken](../../../derived/formulas.md#exhaustion--energy-taken).
+
 # Exhaustion of a fight
 
 What a fight takes out of a Combatant does not come back before it ends, and an [Agent](domain-model.md#agency-and-agents) takes it home with them. Their [exhaustion](agents-spec.md#condition-of-a-combatant) rises slowly as time passes, and faster with all the Energy they spend. A little of it costs nothing. More of it lowers the Energy recovery of the Combatant and does Morale damage that lasts as long as the exhaustion, and through these alone it makes a tired Combatant fight worse: no shot and no Blow is the worse for it directly. One who has too much of it drops, i.e. they are [Incapacitated](combat.md#condition-and-strength-in-a-fight) until the fight ends.
+
+**Formulas:** [exhaustion in a Tactical combat](../../../derived/formulas.md#exhaustion--in-a-tactical-combat) and [Morale damage that it does](../../../derived/formulas.md#exhaustion--morale-damage-in-a-fight).
 
 # Composure damage
 
@@ -69,6 +75,8 @@ Bullets that pass close keep a head down, whether they hit or not. Each shot of 
 The [Composure](attributes.md#the-twelve-attributes) of a Combatant sets their Ducking threshold. Until the damage comes to it, the shots of the Combatant stray the farther and their Steps take the longer, the more of it there is. From the threshold on they are Ducking, until a good part of the damage has faded. So two who shoot at one opponent keep them down while a third goes round them. Few shots are enough for that, since going round an opponent pays only where others can keep them down meanwhile, and the opponent recovers soon after the others stop.
 
 In a Turn-based Tactical combat nobody would feel how Composure damage fades, since the fire comes in one Phase and the Combatant acts in the next. So there it does one thing only: as much as the Ducking threshold leaves the Combatant Ducking at once, which [costs them their time](tactical-combat.md#held-back). It lasts until the side of the Combatant acts again, so that whoever was kept down stays down while others go round them, and then all of it is gone.
+
+**Formulas:** [Ducking threshold](../../../derived/formulas.md#composure--ducking-threshold), [Composure damage of a shot](../../../derived/formulas.md#composure--composure-damage-of-a-shot-of-an-opponent), [Composure damage of an explosion](../../../derived/formulas.md#composure--composure-damage-of-an-explosion), and [how it fades](../../../derived/formulas.md#composure--fading-in-each-time-unit).
 
 # Morale damage
 
@@ -83,17 +91,23 @@ Morale damage answers to what happens and to nothing else: it neither grows nor 
 
 The [Willpower](attributes.md#the-twelve-attributes) of a Combatant sets their Nerve threshold, i.e. how much of all that they bear.
 
+**Formulas:** [Morale damage](../../../derived/formulas.md#willpower--m-their-morale-damage), [when one of their side falls](../../../derived/formulas.md#willpower--somebody-of-their-side-falls), [when an opponent falls](../../../derived/formulas.md#willpower--an-opponent-falls), [of a wound](../../../derived/formulas.md#willpower--a-wound), and [Nerve threshold](../../../derived/formulas.md#willpower--nerve-threshold).
+
 # Losing one's nerve
 
 Above their Nerve threshold a Combatant may lose control of themselves, and the farther above it they are, the likelier that is. So whenever new Morale damage leaves them there, they make a Nerve check. One who fails it is [Unnerved](tactical-combat.md#state-of-a-combatant) for a while, and chance decides whether they are Freezing, Fleeing, or Firing wildly. A Combatant who has fled all the way back goes on to be Freezing there.
 
 Once that time has passed the Combatant has their wits again, with their Morale damage somewhat below their Nerve threshold, so that it takes another loss to shake them once more.
 
+**Formula:** [chance to lose their nerve](../../../derived/formulas.md#willpower--chance-to-lose-their-nerve).
+
 # Stun
 
 A Combatant can be put out of the fight without being wounded. The Blast of some Explosives adds to their Stun, the more the nearer it bursts and the more of the body it reaches, whatever armor the Combatant has, and so does every Blow that hits them. Stun fades slowly.
 
 A Combatant whose Stun comes to be as great as the [Health](attributes.md#glossary) they have left is [Unconscious](tactical-combat.md#state-of-a-combatant), and they come to once their Stun has faded well below that. So a wound makes a Combatant easier to knock out, and [Toughness](attributes.md#the-twelve-attributes) makes them harder to.
+
+**Formulas:** [Stun and how it fades](../../../derived/formulas.md#able-to-fight--stun), [when somebody is Unconscious](../../../derived/formulas.md#able-to-fight--unconscious), and [when they come to](../../../derived/formulas.md#able-to-fight--awake-again).
 
 # TacticalStrainParameters
 

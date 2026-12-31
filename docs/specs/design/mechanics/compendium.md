@@ -42,7 +42,7 @@ Each Compendium article is one GDR of [Type](../foundation/core-concepts.md#game
 | `title` | Only for a Guide article or a Mechanics article, and required: the title the Player sees. No two articles have the same title, so that a title identifies one article. A Subject article is titled with the `name` of its subject instead, so that the name of a GDR is authored once. |
 | `body` | The introduction of a Guide article or a Mechanics article, or the description of a Subject article, as templated text. Every article has one. |
 | `subject` | Only for a Subject article, and required: the identifier of the GDR the article is about, which has a `name`. No two articles have the same subject. |
-| `formulas` | Only for a Mechanics article, and required: the rows of its table, in their order. Each row has a `label` and a `text`, both templated text: what the row is about, and its formula or effect. |
+| `formulas` | Only for a Mechanics article, and required: the rows of its table, in their order. Each row has a `label` and a `text`, both templated text: what the row is about, and its [formula or effect](#formulas-in-full). |
 | `terms` | Optional: the Article terms of the article, each a word or phrase, e.g. the singular and the plural of its subject. Upper and lower case make no difference, and no two articles share an Article term. Without it, no other article links to the article by itself. |
 | `see_also` | Optional: the identifiers of other Compendium articles to which the article points the Player although its text does not mention them, in their order. |
 | `listed_under` | Optional, only for a Guide article or a Mechanics article: where a user interface lists the article instead of with the other articles of its `category`. It is the name of a Type about whose GDRs there are Subject articles, e.g. `AgentArchetype`, to list the article with those, or `combat`, to list it with the other articles on how a fight goes. The article keeps the shape of its `category`. |
@@ -156,11 +156,11 @@ A user interface can use the Article terms in the same way to link a word of its
 
 # Formulas in full
 
-A Player who looks up a mechanic wants to be able to work its numbers out by hand. So wherever a Mechanics article tells what a number comes to, it gives the whole formula, and never only what raises or lowers that number, e.g. not "it grows with the Health".
+A Player who looks up a mechanic wants to be able to work its numbers out by hand. So wherever a Mechanics article tells what a number comes to, it gives the whole formula, and never only what raises or lowers that number, e.g. not "it grows with the Health". A generated page holds [all of them together](../../../derived/formulas.md).
 
 - The `label` of the row names the result, and its `text` starts with "=" and gives the calculation, with its rounding and its limits.
-- A formula too long to read at once is split into sub-formulas, each a row of its own below the formula that uses it, e.g. a rating that is "100 × A × H", then a row for A and a row for H. A single letter may stand for a part that no Glossary names.
-- Everything a formula names is a number, a value that the Player sees in the game, a row of the same article, or the subject of another article that explains it. A value that differs for each GDR of a Type, e.g. for each Weapon, is on the Data sheet of its Subject article.
+- A formula too long to read at once is split into sub-formulas, each a row of its own below the formula that uses it, e.g. [that of the Combat rating](../../../derived/formulas.md#combat-rating), with a row for each of its letters. A single letter may stand for a part that no Glossary names.
+- Everything that a row reckons with is a number, a value that the Player sees in the game, a row of the same article, or the subject of another article that explains it. A value that differs for each GDR of a Type, e.g. for each Weapon, is on the Data sheet of its Subject article.
 
 A row that states no number, e.g. who may be deployed, says exactly when it holds.
 

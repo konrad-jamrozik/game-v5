@@ -15,6 +15,7 @@ export const CUT_CONTENT_DIRECTORY = 'content/cut'
 export const ARTICLE_TYPE = 'CompendiumArticle'
 export const ARTICLE_DIRECTORY = 'content/compendium/compendium_articles'
 export const COMPENDIUM_PREVIEW_PATH = 'docs/derived/compendium.md'
+export const FORMULAS_PATH = 'docs/derived/formulas.md'
 
 export interface Gdr {
   readonly id: string
@@ -686,12 +687,8 @@ function rawValueCell(value: unknown): string {
   return `\`${text.replace(/\r?\n/g, ' ').replace(/\|/g, '\\|')}\``
 }
 
-/**
- * Renders the Compendium preview: every article, grouped by category, with every placeholder replaced by its value,
- * every term link as a link within the page, and the path of its source file.
- */
-export function renderCompendiumPreview(compendium: Compendium, gdrs: ReadonlyMap<string, Gdr>): string {
-  const groups = previewGroups(resolveArticles(compendium.articles, gdrs))
+/** The address of each article in the Compendium preview, by its identifier. */
+function previewAnchors(groups: readonly PreviewGroup[]): ReadonlyMap<string, string> {
   const slugger = new GithubSlugger()
   slugger.slug('Compendium Preview')
   const anchors = new Map<string, string>()
@@ -699,11 +696,69 @@ export function renderCompendiumPreview(compendium: Compendium, gdrs: ReadonlyMa
     slugger.slug(group.title)
     for (const item of group.articles) anchors.set(item.article.id, slugger.slug(item.article.title))
   }
+  return anchors
+}
+
+function renderSegments(
+  segments: readonly Segment[],
+  escape: (text: string) => string,
+  link: (text: string, target: string) => string,
+): string {
+  return segments
+    .map((segment) => (segment.kind === 'link' ? link(segment.text, segment.target) : escape(segment.text)))
+    .join('')
+}
+
+/** What a row holds that reckons with something, e.g. "= 10 × Toughness" or "below 0.4 × what it was". */
+const RECKONS = /^=| × | ÷ /
+
+/**
+ * Renders the formulas of the game: the table of every article that holds a formula, with every placeholder replaced by
+ * its value. A row of a table with a column "Formula" has an address, so a link can lead to one formula.
+ */
+export function renderFormulas(compendium: Compendium, gdrs: ReadonlyMap<string, Gdr>): string {
+  const groups = previewGroups(resolveArticles(compendium.articles, gdrs))
+  const articles = groups
+    .flatMap((group) => group.articles)
+    .filter((item) => item.formulas.some((row) => RECKONS.test(row.text.map(({ text }) => text).join(''))))
+  const slugger = new GithubSlugger()
+  slugger.slug('Formulas of the Game')
+  const own = new Map(articles.map((item) => [item.article.id, slugger.slug(item.article.title)]))
+  const others = previewAnchors(groups)
+  const link = (text: string, target: string): string => {
+    const anchor = own.get(target)
+    const url = anchor === undefined ? `compendium.md#${others.get(target) ?? ''}` : `#${anchor}`
+    return `[${escapeMarkdown(text)}](${url})`
+  }
+  const cell = (segments: readonly Segment[]): string => renderSegments(segments, escapeCell, link)
+  const lines = [
+    '# Formulas of the Game',
+    '',
+    '> **Generated — do not edit.** Run `npm run docs:generate` after changing a file under `content/`.',
+    '',
+    'Every formula by which the game works something out, with the numbers that it has today. They are those of the Mechanics articles in the Compendium, where the Player reads them too. Whatever a formula names has a row of its own in the same section, or a link.',
+    '',
+    '[Back to the derived specification catalog](README.md)',
+  ]
+  for (const { article, formulas } of articles) {
+    lines.push('', `## ${escapeMarkdown(article.title)}`, '', '| What | Formula |', '| --- | --- |')
+    for (const row of formulas) lines.push(`| ${cell(row.label)} | ${cell(row.text)} |`)
+    const anchor = others.get(article.id) ?? ''
+    lines.push('', `[What the Compendium says about it](compendium.md#${anchor})`)
+  }
+  return `${lines.join('\n')}\n`
+}
+
+/**
+ * Renders the Compendium preview: every article, grouped by category, with every placeholder replaced by its value,
+ * every term link as a link within the page, and the path of its source file.
+ */
+export function renderCompendiumPreview(compendium: Compendium, gdrs: ReadonlyMap<string, Gdr>): string {
+  const groups = previewGroups(resolveArticles(compendium.articles, gdrs))
+  const anchors = previewAnchors(groups)
   const link = (text: string, target: string): string => `[${escapeMarkdown(text)}](#${anchors.get(target) ?? ''})`
   const render = (segments: readonly Segment[], escape: (text: string) => string): string =>
-    segments
-      .map((segment) => (segment.kind === 'link' ? link(segment.text, segment.target) : escape(segment.text)))
-      .join('')
+    renderSegments(segments, escape, link)
 
   const lines = [
     '# Compendium Preview',

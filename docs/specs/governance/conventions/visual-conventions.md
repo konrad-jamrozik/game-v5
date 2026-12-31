@@ -70,7 +70,7 @@ A reader who comes back to a chart after a month no longer knows how it was made
 
 - **What is drawn:** the colour and the form, with the name that the chart gives it.
 - **What it shows:** the quantity in plain words, and how many values became one, e.g. the median of 200 runs.
-- **Where it comes from:** whether it was measured, computed by a formula, estimated, assumed, or decided, and from how much of which run. Where a run leaves something out or takes a shortcut, the row says so, e.g. that dice decided what is otherwise played.
+- **Where it comes from:** whether it was measured, computed by a formula, estimated, assumed, or decided, and from how much of which run, with [a link to what shows it](spec-conventions.md#leading-to-the-source), e.g. to the formula. Where a run leaves something out or takes a shortcut, the row says so, e.g. that dice decided what is otherwise played.
 
 Whoever does not know what a computed value means cannot read its chart. So its row says in plain words what it is computed from, at which moment, and who acts on it. Where the chart lays it beside what truly happened, a row says why the two differ. A word like "promised" or "expected" alone says none of that.
 

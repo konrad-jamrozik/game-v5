@@ -43,7 +43,7 @@ An author writes a Decimal quantity of a [GDR](core-concepts.md#game-build-and-c
 
 # Exact evaluation
 
-A result is calculated as if by hand with fractions: exactly, and rounded only where its formula says so, always down or always up, never to the nearest. So the order in which a computer happens to calculate makes no difference, and no small error builds up over a long [Campaign](core-concepts.md#campaign-and-session). A value that is a ratio rather than a quantity, e.g. a damage range of 0.5, is read as exactly what it is written as.
+A result is calculated as if by hand with fractions: exactly, and rounded only where [its formula](../../../derived/formulas.md) says so, always down or always up, never to the nearest. So the order in which a computer happens to calculate makes no difference, and no small error builds up over a long [Campaign](core-concepts.md#campaign-and-session). A value that is a ratio rather than a quantity, e.g. a damage range of 0.5, is read as exactly what it is written as.
 
 # Percent values
 

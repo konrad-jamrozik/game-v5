@@ -75,6 +75,10 @@ What the Game designer has seen as a picture stays a picture. Whenever something
 
 [Visual Conventions](docs/specs/governance/conventions/visual-conventions.md) says what a Visual looks like and what its words have to say, and [`visuals/README.md`](visuals/README.md) says how to make a drawing. Every chart names its axes and has a [Detailed legend](docs/specs/governance/conventions/visual-conventions.md#detailed-legend) that says where each line comes from, also on an Artifact and in chat. Every chart or table of results of the game also has its [Result basis](docs/specs/implementation/mandatory/result-basis.md#what-every-result-says): who played, in which [Combat mode](docs/specs/implementation/mandatory/result-basis.md#combat-modes), and whether it is the Baseline or a Variant. Take pictures of the finished ones with `npm run docs:look -- <document>`, and look at them before you call the work complete, because no check tells whether a drawing is right or easy to read.
 
+## Leading to the source
+
+Never keep the Game designer guessing where something comes from. Whenever a specification, an Artifact, a report of the game, or a reply in chat says that something was worked out, counted, measured, assumed, or adjusted, the same sentence links the exact place that shows how, as [Leading to the source](docs/specs/governance/conventions/spec-conventions.md#leading-to-the-source) says. E.g., never write "worked out by a formula", but link the formula itself: every formula of the game has a row with an address of its own in [Formulas of the Game](docs/derived/formulas.md), and the page of it is <https://konrad-jamrozik.github.io/game-v5/derived/formulas.html>.
+
 ## Implementing the game
 
 When changing the Implementation, follow every specification in `docs/specs/implementation/mandatory/`, e.g. [Implementation Placement](docs/specs/implementation/mandatory/implementation-placement.md) and [Campaign Tests](docs/specs/implementation/mandatory/campaign-tests.md). No other instruction waives them.

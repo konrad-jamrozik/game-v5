@@ -54,6 +54,8 @@ How well Combatants see and hear is content, so that hiding and searching are tu
 | `noise_per_level` | By how many Tiles each Attribute level that Stealth lies above the Perception of whoever listens makes a Noise shorter, and each that it lies below longer. |
 | `contact_time` | How long a side keeps a [Contact](tactical-combat.md#position-and-sight) of a Combatant whom it neither sees nor hears, in [Ticks](tactical-combat.md#play). Raise it, and a side reckons longer with opponents it has lost. |
 
+**Formulas:** [Sight range](../../../derived/formulas.md#perception--sight-range), [Noticing distance](../../../derived/formulas.md#perception--noticing-distance), [Detection chance](../../../derived/formulas.md#perception--detection-chance-to-notice-an-opponent-within-the-noticing-distance), [Hiding distance](../../../derived/formulas.md#perception--hiding-distance), and [how far off somebody is heard](../../../derived/formulas.md#perception--how-far-off-they-hear-somebody).
+
 # TODOs
 
 - TODO (later): A Combatant who knows only what they saw or heard themselves and what the others of their side told them.

@@ -7,6 +7,7 @@ These informative views are derived from the registered Markdown specifications.
 - [Alphabetical glossary](glossary.md)
 - [Specification relationship graphs](relationships.md)
 - [Compendium preview](compendium.md), derived from the game data under `content/`
+- [Formulas of the Game](formulas.md), derived from the game data under `content/`
 
 ## Counts by family
 
@@ -112,7 +113,7 @@ These informative views are derived from the registered Markdown specifications.
 | CSCR | [Campaign Screen](../specs/design/ui/screens/campaign-screen.md) | What the Campaign screen of the graphical user interface is for, how the Player moves from one Detail view to another and back, and why its globe, its status bar, its Autopilot controls, and its Missions dialog show what they do. |
 | CSIM | [Combat Simulator](../specs/design/ui/screens/combat-simulator.md) | What the Combat simulator is for, which questions about a Tactical combat it answers, how a Combat map is chosen for one, why its Map view and its Combat panel work as they do, and how its Map view draws the Pieces, the Combatants, the Blasts, and the marks of a fight. |
 | CVIEW | [Charts View](../specs/design/ui/screens/charts-view.md) | What the Charts View of the Campaign screen is for, and which question of the Player each chart answers. |
-| ESTIM | [Campaign Estimator](../specs/design/ui/campaign-estimator.md) | Which questions the Campaign estimator answers, why it works with averages, how each average is obtained, how far it can be trusted, and where it is seen. |
+| ESTIM | [Campaign Estimator](../specs/design/ui/campaign-estimator.md) | Which questions the Campaign estimator answers, why it works with averages, how each average is obtained, by which formulas it goes from Turn to Turn, how far it can be trusted, and where it is seen. |
 | GUI | [Graphical User Interface](../specs/design/ui/gui.md) | Which screens the graphical user interface has and what each is for, how all of them show progress, numbers, Attributes, Agents, Enemies, and Mission sites, and why, what its settings and developer tools are for, and what the Rank GDRs mean. |
 | HVIEW | [History View](../specs/design/ui/screens/history-view.md) | What the History View of the Campaign screen is for, and what it tells the Player of each Turn. |
 | LVIEW | [Leads View](../specs/design/ui/screens/leads-view.md) | What the Leads View of the Campaign screen is for, and why it shows Leads and the Agents who may investigate them the way it does. |

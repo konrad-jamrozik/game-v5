@@ -1,4 +1,4 @@
-import type { Code, Heading, Image, Link, Root, RootContent, Table, TableCell } from 'mdast'
+import type { Code, Heading, Image, Link, Root, RootContent, Table, TableCell, TableRow } from 'mdast'
 import type { Node, Parent } from 'unist'
 import GithubSlugger from 'github-slugger'
 import { remark } from 'remark'
@@ -185,8 +185,9 @@ export function headingAtLine(document: ParsedDocument, line: number, depth: num
   return current
 }
 
-export function headingSlugs(document: ParsedDocument): ReadonlySet<string> {
-  return new Set(headingsWithSlugs(document).map(({ slug }) => slug))
+/** Every address in a document: of its headings, and of its rows that hold a formula. */
+export function addressesIn(document: ParsedDocument): ReadonlySet<string> {
+  return new Set([...headingsWithSlugs(document), ...formulaRows(document)].map(({ slug }) => slug))
 }
 
 export function headingsWithSlugs(
@@ -194,4 +195,42 @@ export function headingsWithSlugs(
 ): readonly { readonly heading: Heading; readonly slug: string }[] {
   const slugger = new GithubSlugger()
   return document.headings.map((heading) => ({ heading, slug: slugger.slug(headingText(heading)) }))
+}
+
+/** The name of the column that makes a table one of formulas. */
+const FORMULA_COLUMN = 'Formula'
+
+export interface FormulaRow {
+  readonly row: TableRow
+  /** The address of the section, two hyphens, and the first cell as the address of a heading would have it. */
+  readonly slug: string
+  readonly section: string
+  /** What the formula tells, and the formula, without their formatting. */
+  readonly label: string
+  readonly formula: string
+}
+
+/** The rows of every table with a column "Formula", so that a link can lead to a single formula. */
+export function formulaRows(document: ParsedDocument): readonly FormulaRow[] {
+  const slugs = new Map(headingsWithSlugs(document).map(({ heading, slug }) => [heading, slug]))
+  const slugger = new GithubSlugger()
+  const found: FormulaRow[] = []
+  let section: Heading | undefined
+  for (const node of document.children) {
+    if (isHeading(node)) section = node
+    if (!isTable(node)) continue
+    const [head = [], ...texts] = tableText(node)
+    const column = head.indexOf(FORMULA_COLUMN)
+    if (column < 1 || section === undefined) continue
+    const title = headingText(section)
+    const address = slugs.get(section) ?? ''
+    for (const [index, cells] of texts.entries()) {
+      const row = node.children[index + 1]
+      const label = cells[0] ?? ''
+      if (row === undefined || label === '') continue
+      const slug = slugger.slug(`${address}--${label}`)
+      found.push({ row, slug, section: title, label, formula: cells[column] ?? '' })
+    }
+  }
+  return found
 }

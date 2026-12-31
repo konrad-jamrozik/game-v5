@@ -280,6 +280,8 @@ A Combatant may be made invincible, e.g. so that a shot at a target who stays is
 
 A wound spoils what takes a steady hand: the less of their [Health](attributes.md#glossary) a Combatant has left, the lower the [Attribute levels](attributes.md#glossary) that their [Shooting accuracy](attributes.md#the-twelve-attributes), their Throwing accuracy, and their Melee skill count as. It takes as much from everybody, so that nobody is too good to be worn down.
 
+**Formula:** [Attribute levels that wounds take](../../../derived/formulas.md#health--attribute-levels-that-wounds-take-in-a-tactical-combat).
+
 ## Placement
 
 Where a side starts is its first decision, so a Tactical combat starts with Placement rather than with the fight. No time passes in it. The seed first draws where each Combatant stands, so that no two Tactical combats need start alike: the Combatants of a side stand spread out in one Starting location.
@@ -312,6 +314,8 @@ If nobody could answer in the Phase of the other side, whoever acts could walk p
 
 One who looks away, is Ducking, is Unnerved, or has an empty Magazine makes none, so a side gets past its opponents by coming from where they do not look, by keeping their heads down, or while they reload. Nobody answers a Reaction shot, nor what one does who is Ducking already.
 
+**Formula:** [Reaction time](../../../derived/formulas.md#reflexes--reaction-time).
+
 ## What is shown of a Phase
 
 A side of a hundred Combatants who went one after another would take minutes to watch. So whatever does not depend on each other is shown at the same time, e.g. two Combatants who walk through different rooms, and only what depends on something else waits until that has been shown. What is shown never contradicts the order in which it came about, e.g. an opponent whom the second of two shooters brings down is not seen to fall before the shot of the first, however far the first had to go for it.
@@ -322,11 +326,15 @@ Everything a Combatant does takes time, so that who is ready first matters. A Co
 
 The weapon of a Combatant is lowered, at the hip, or raised, and this sets being ready to shoot against everything else. A Hip shot and a Refill need it at the hip, every other shot and a Cautious step need it raised, and the faster Steps and a Release need it lowered. A Raise and a Lower both take time, and less of it where they start or end at the hip. E.g., a Combatant who stands with their weapon raised and has a Doorway in sight needs only the Aim for a shot at a Combatant who steps into the Doorway, while that Combatant needs a Raise and an Aim after a Standard step, and only the Aim after a Cautious step.
 
+**Formulas:** [time to raise a weapon](../../../derived/formulas.md#reflexes--time-to-raise-their-weapon) and [time of a turn](../../../derived/formulas.md#reflexes--time-of-a-turn-by-45).
+
 ## Step
 
 How fast a Combatant goes is a choice: one who hurries is across open ground sooner, and one who goes slowly keeps their weapon up and shoots more steadily afterwards. Their [Speed](attributes.md#the-twelve-attributes) sets their Standard pace, and each Step type goes at a share of it. A Door that they open lengthens a Step, and too great a [Load](tactical-strain.md#load) and [the strain of the fight](tactical-strain.md#composure-damage) slow every one.
 
 A Step goes only to a Tile that is free, and a diagonal one only past a corner at which no Piece stands, so that no Combatant cuts the corner of a wall or slips between two Pieces.
+
+**Formulas:** [pace](../../../derived/formulas.md#speed--pace) and [Standard pace](../../../derived/formulas.md#speed--standard-pace).
 
 ## Kneeling and Lean
 
@@ -376,6 +384,8 @@ A Shot type trades time for a narrower Spread, or one Aim for several shots. The
 
 A Hip shot is the soonest made of all, since the weapon comes up only to the hip and no time goes into an Aim. It pays for that twice. An Aim made before it gains nothing for it, and it leaves lower than every other shot, so that cover which the shooter looks over may stop it. E.g., a Combatant who kneels behind a Half-wall may make a Snap shot, an Aimed shot, or a Burst over it, but no Hip shot, since the Half-wall stands before their hip.
 
+**Formulas:** [time of an Aim](../../../derived/formulas.md#reflexes--time-of-an-aim) and [length of an Aim](../../../derived/formulas.md#shooting-accuracy--n-the-length-of-the-aim).
+
 ## Magazine
 
 Nobody shoots without end. Each Fire takes one from the Magazine, a Volley stops with the last one that the Magazine holds, and a Combatant whose Magazine is empty makes no shot before they have refilled it. So Combatants who are to keep an opponent Ducking have to take turns, and whoever reloads where opponents see them pays for it.
@@ -392,6 +402,8 @@ A weapon that has just come to bear strays far, and one that has rested on its t
 
 The Spread belongs to the Weapon and to how it is held, and not to who holds it. In the hands of a Kneeling shooter it settles faster, and the recoil widens it less. Where the target crosses the view of the shooter, the Aim follows them and narrows it more slowly.
 
+**Formula:** [Spread after an Aim](../../../derived/formulas.md#shooting-accuracy--s-the-spread-of-their-weapon-after-an-aim).
+
 ## Firing cone
 
 How far a shot strays is the Firing cone in the Tick of its Fire. It is a multiple of the Spread, so that a good shooter gains by every Shot type and with every Weapon, and nobody is so good that they need not aim:
@@ -406,9 +418,13 @@ How far a shot strays is the Firing cone in the Tick of its Fire. It is a multip
 
 To shoot straight and to shoot soon are two things. Shooting accuracy makes no shot sooner, and [Reflexes](attributes.md#the-twelve-attributes), which shorten the Handling time, make none straighter.
 
+**Formula:** [Firing cone](../../../derived/formulas.md#shooting-accuracy--firing-cone).
+
 ## Unsteadiness
 
 A Combatant who has just run shoots worse, and they steady by themselves, so that none has to aim at nothing in order to shoot well later. A Step leaves an Unsteadiness, the greater the faster its Step type, and it fades at the same pace whatever the Combatant does meanwhile.
+
+**Formula:** [Unsteadiness](../../../derived/formulas.md#shooting-accuracy--u-the-unsteadiness-that-a-step-leaves).
 
 ## What a shot hits
 
@@ -424,17 +440,23 @@ E.g., a shot at a target who kneels behind Sandbags is aimed at the half that sh
 
 A hit takes [armor first and Health only once the armor is gone](combat.md#damage). A shot also does [Composure damage](tactical-strain.md#composure-damage) to the opponents it passes or hits.
 
+**Formulas:** [damage of a hit](../../../derived/formulas.md#damage--damage-of-a-hit) and [Composure damage of a shot](../../../derived/formulas.md#composure--composure-damage-of-a-shot-of-an-opponent).
+
 ## Combatants out of the fight
 
 A Combatant can be out of a fight that they live through. They are [Incapacitated](combat.md#condition-and-strength-in-a-fight) when their wounds leave them too small a share of their [Health](attributes.md#glossary), when they [drop from exhaustion](tactical-strain.md#exhaustion-of-a-fight), or while they are Unconscious, which is the only one of the three that they recover from before the Tactical combat ends.
 
 A Combatant who is dead or Incapacitated drops their Tactical order and what they were doing, and they are neither a target nor in the way of a shot. They hold their Tile no longer, so that no fallen Combatant closes a Doorway.
 
+**Formula:** [who is Able to fight](../../../derived/formulas.md#able-to-fight).
+
 # Strikes
 
 Beside an opponent a weapon is as good as a club, and who fights better hand to hand wins. A Strike reaches an opponent on a Tile to which the striker could step, and it is made by a Blow. The Strike chance rises with the [Melee skill](attributes.md#the-twelve-attributes) of the striker and falls with that of the target, and only the difference between the two counts. A target who does not face the striker is hit for certain, since nobody wards off what they do not see coming.
 
 A Blow does the same harm with every Weapon that is made for shooting. A Weapon without any Shot type, e.g. a knife, is made for Blows, so that its Blows do harm of their own. Every Blow also [stuns](tactical-strain.md#stun) its target.
+
+**Formulas:** [Strike chance](../../../derived/formulas.md#melee-skill--strike-chance), [damage of a Blow](../../../derived/formulas.md#melee-skill--damage-of-a-blow-that-hits), and [Stun of a Blow](../../../derived/formulas.md#melee-skill--stun-of-a-blow-that-hits).
 
 # Blasts
 
@@ -454,11 +476,15 @@ Nobody throws exactly, so a thrown Explosive has a Throw scatter: the farther it
 
 Once released, an Explosive is under way: it flies, its fuse burns, and nothing moves it, stops it, or sets it off sooner, whatever becomes of the Combatant who sent it. In a Phase a Combatant makes at most one Release, and the Explosive bursts before anybody does anything else, so that nobody runs away from it.
 
+**Formulas:** [Throw range](../../../derived/formulas.md#strength--throw-range), [how far they throw an Explosive](../../../derived/formulas.md#strength--how-far-they-throw-an-explosive), and [how far a throw strays](../../../derived/formulas.md#throwing-accuracy--throw-scatter).
+
 ## Blast
 
 A Blast acts on everything near its Blast point, and near is measured along the ground, so a Blast breaks a Wall from the ground to its top. First it breaks the Voxel columns around it, and a Piece of which most are broken falls. Then it harms each Combatant Able to fight near enough, of either side, the more the nearer they are and the more of their body the Blast reaches past the Pieces that still stand. So a Wall that a Blast brings down shields nobody from it, while a Half-wall that stands takes much of the harm away.
 
 Some Explosives [stun](tactical-strain.md#stun) as well, and the Blast of some leaves Burning Tiles.
+
+**Formulas:** [damage of an Explosive](../../../derived/formulas.md#damage--damage-of-an-explosive), [Stun of an Explosive](../../../derived/formulas.md#damage--stun-of-an-explosive), and [Composure damage of an explosion](../../../derived/formulas.md#composure--composure-damage-of-an-explosion).
 
 ## Burning Tiles
 

@@ -58,6 +58,8 @@ Research and Contracting share the Free Agents. One Investigation is staffed fir
 
 In each [Turn](../foundation/engine-contract.md#player-actions-and-turns) the Basic Autopilot AI does first what cannot wait. It equips its Agents before it deploys them, because a team must leave with its gear, and it deploys before it fills the roles, because a Mission site expires, while every role can be filled on a later Turn. What it buys and sells comes last.
 
+**In the code:** [how it plays a Turn](https://github.com/konrad-jamrozik/game-v5-impl-web/blob/main/src/ai/basic/basic-autopilot-ai.ts) and [how it reckons the Strike team](https://github.com/konrad-jamrozik/game-v5-impl-web/blob/main/src/ai/basic/strategy.ts).
+
 ## Equipping
 
 The best gear goes to the Agents deployed to fight first and then to the strongest Agents, and returns to the strongest once the team is back. The best Weapon is the one that raises the Odds strength of an Agent most, and nobody gets an Armor that is too heavy for them beside what else they carry. An Agent carries a Weapon only when the Agency has the rounds that go with it.

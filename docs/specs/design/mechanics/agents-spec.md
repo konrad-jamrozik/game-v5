@@ -157,6 +157,8 @@ How much harm an Agent takes before they die is their Health, which follows from
 
 Armor absorbs the damage of hits before Health is lost, and it is whole again for every fight. So it protects an Agent without the lasting wounds that send them to Recovery.
 
+**Formula:** [Health](../../../derived/formulas.md#health--health).
+
 ## Combatant Role Type
 
 Agents and Enemies have the same Attributes and wear down in the same way, so one set of rules covers both. The [Combatant Role Type](domain-model.md#combatants) is the [Role Type](../foundation/campaign-instances.md#role-types) that says so:
@@ -175,6 +177,8 @@ Exhaustion makes the player rotate Agents between work and rest. Up to a free am
 
 Work and the player read exhaustion in whole points, rounded up, and an Agent counts as Rested only once the last point is gone entirely. A fight reads the Exact exhaustion, since there it rises little by little.
 
+**Formulas:** [Work capacity](../../../derived/formulas.md#exhaustion--work-capacity-the-share-of-their-work-that-an-agent-does), [when new work can start](../../../derived/formulas.md#exhaustion--new-work-can-start-at-most-at), [when work ends](../../../derived/formulas.md#exhaustion--work-ends-at), [when they cannot fight any more](../../../derived/formulas.md#exhaustion--unable-to-fight-at), and [what a Tactical combat adds](../../../derived/formulas.md#exhaustion--in-a-tactical-combat).
+
 # Assignments and transit
 
 An Agent's Assignment says what they are doing, and transit is the price of changing it. An Agent In transit keeps the Assignment they are travelling to, so transit is not a second Assignment, and an Agent In transit to an Investigation already belongs to its Current team.
@@ -191,6 +195,8 @@ The player can change what an Agent does only once they have arrived at work the
 An Agent worn down by work or by a Mission must rest, and heal, before they take on new work, so that tiredness builds up only as far as the player lets it. Only an Agent who is Fit to start work may be given a Work Assignment.
 
 The gate applies only when the work starts: an Agent already on a Work Assignment keeps working until they are assigned elsewhere, their Investigation ends, or they have a Forced return. It does not apply to deploying, so the player may send even a worn-down Agent on a Mission.
+
+**Formula:** [the most exhaustion with which work can start](../../../derived/formulas.md#exhaustion--new-work-can-start-at-most-at).
 
 ## Assignment changes
 
@@ -227,17 +233,25 @@ Work pays by how good an Agent is and by how rested they are, and every Advance 
 
 An Agent whose exhaustion is within the free amount gets all their work done. Each point beyond it takes the same share off, until nothing is left. Wounds play no part in it, since nobody works hurt.
 
+**Formula:** [Work capacity](../../../derived/formulas.md#exhaustion--work-capacity-the-share-of-their-work-that-an-agent-does).
+
 ## Work contribution
 
 What an Agent adds to their work rises evenly with their Average level, from what a new Agent adds, and their Work capacity takes its share off. Contracting counts it in [money](economy-and-upgrades.md#agency-income), and an Investigation in [progress points](investigations.md#investigation-progress), each by numbers of its own. So how much a better Agent is worth differs from one kind of work to the other.
+
+**Formulas:** [income of one Agent on Contracting](../../../derived/formulas.md#contracting--income-of-one-agent-each-turn) and [what one Agent brings to an Investigation](../../../derived/formulas.md#investigations--what-one-agent-brings).
 
 ## Work exhaustion
 
 The work of an Advance turn counts in full before the exhaustion it causes, so a turn of work never lowers what that same turn achieves.
 
+**Formulas:** [a turn of Contracting](../../../derived/formulas.md#exhaustion--each-turn-of-contracting), [a turn of Training](../../../derived/formulas.md#exhaustion--each-turn-of-training), and [a turn on an Investigation](../../../derived/formulas.md#exhaustion--each-turn-on-an-investigation).
+
 ## Forced return
 
 An Agent worn down too far stops working on their own, so that work never brings them to the point at which a fight would find them unable to go on. They move to Standby, travelling there when they worked away from base, and an Agent who was on an Investigation leaves their team.
+
+**Formula:** [the exhaustion at which work ends](../../../derived/formulas.md#exhaustion--work-ends-at).
 
 # Training growth
 
@@ -245,11 +259,15 @@ An Agent on Training gets better a little at a time, in all twelve Attributes al
 
 How much it brings does not depend on the Agent, and Upgrades raise it for every Agent. Since each Attribute level costs more than the one before it, Training soon lifts a new Agent and hardly lifts a veteran.
 
+**Formulas:** [what a turn of Training brings](../../../derived/formulas.md#training--attribute-points-gained-each-turn), [the chance to gain it](../../../derived/formulas.md#training--chance-to-gain-them), and [the Attribute level that comes of it](../../../derived/formulas.md#growth--attribute-level).
+
 # Mission growth
 
 An Agent learns most from the Missions they live through. Every survivor of a Mission earns the same Attribute points for each of the twelve Attributes, whether the Mission is Won or Lost and whatever they did in it.
 
 A Killed Agent takes what they learned with them, so with a veteran a team is more likely to win, but it risks losing all that made them one.
+
+**Formula:** [what each Mission survived brings](../../../derived/formulas.md#growth--each-mission-survived).
 
 # Agent creation
 

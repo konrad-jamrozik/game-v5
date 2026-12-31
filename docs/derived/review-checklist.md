@@ -17,6 +17,7 @@ Applies to every specification.
   - [Personas](../specs/governance/conventions/spec-conventions.md#personas)
   - [Changing specifications](../specs/governance/conventions/spec-conventions.md#changing-specifications)
   - [One owner per rule](../specs/governance/conventions/spec-conventions.md#one-owner-per-rule)
+  - [Leading to the source](../specs/governance/conventions/spec-conventions.md#leading-to-the-source) — **linted**
 - [Predictable layout and allowed variation](../specs/governance/conventions/spec-conventions.md#predictable-layout-and-allowed-variation)
   - [One subject per specification](../specs/governance/conventions/spec-conventions.md#one-subject-per-specification)
   - [Subject before document](../specs/governance/conventions/spec-conventions.md#subject-before-document) — **linted**
@@ -77,6 +78,7 @@ Applies to Design specifications.
 - [What belongs in a Design specification](../specs/governance/conventions/design-spec-conventions.md#what-belongs-in-a-design-specification) — **linted**
   - [When it is not clear](../specs/governance/conventions/design-spec-conventions.md#when-it-is-not-clear)
 - [Writing an outline](../specs/governance/conventions/design-spec-conventions.md#writing-an-outline)
+  - [Leading to the formulas](../specs/governance/conventions/design-spec-conventions.md#leading-to-the-formulas)
   - [Structure of a game concept](../specs/governance/conventions/design-spec-conventions.md#structure-of-a-game-concept)
   - [Invariants](../specs/governance/conventions/design-spec-conventions.md#invariants)
 - [Writing the meaning of game data](../specs/governance/conventions/design-spec-conventions.md#writing-the-meaning-of-game-data)

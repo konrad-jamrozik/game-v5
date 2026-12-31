@@ -42,7 +42,7 @@ The Game designer names these when they say what an agent may do, so each holds 
 | What equipment does | What a Weapon, an Armor, or an Explosive does, e.g. its damage |
 | [Combat maps](../../design/mechanics/tactical-combat.md#combat-map) and [Team limits](../../design/mechanics/missions.md#glossary) | The ground of each Combat, and how many Agents may go |
 | How a Combat works | The rules and values of a [Tactical combat](../../design/mechanics/tactical-combat.md#combat-map), e.g. of aiming, Composure, and sight |
-| The formula of the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) | Its form and its numbers |
+| The [formula](../../../derived/formulas.md#combat-rating) of the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) | Its form and its numbers |
 | The Odds of a Mission | How the [Odds model](../../design/mechanics/odds-of-a-mission.md#glossary) and the [Aftermath model](../../design/mechanics/odds-of-a-mission.md#glossary) work out how a [Mission](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) goes, and from which Tactical combats they learn |
 | The logic of [Quick combat](../../design/mechanics/quick-combat.md#glossary) | How a Quick combat is worked out, with its numbers. No [Campaign](../../design/foundation/core-concepts.md#campaign-and-session) has one, so it is only opened for the sake of the simulators. |
 | The Tactical AI | How the [Combatants](../../design/mechanics/domain-model.md#combatants) of a Tactical combat decide, with the values that they weigh |

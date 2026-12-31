@@ -127,6 +127,22 @@ What follows from a rule is not written down either. A specification that relies
 
 When a rule uses something another specification decides, link that section where the rule uses it. The link is the whole pointer, and any words of the sentence may carry it; the title of the section need not appear. Do not write a sentence or clause whose only content is that another specification owns something. The one exception is a place where a reader would conclude that a rule is missing from all specifications; there, one clause with a link is enough. E.g., write "the Order is cancelled when its payment fails" with "payment fails" linked to the section that decides it, not "Payments owns when a payment fails". A table column that names the owner of each row is data a reader looks up, not narration, and remains valid.
 
+## Leading to the source
+
+A reader who is told that something was worked out, counted, or decided wants to see how, and must never have to guess where to look. So wherever a specification says where a number, a result, or a choice comes from, the same sentence or table cell links the exact place that shows it:
+
+| What is said | Where the link leads |
+| --- | --- |
+| Something is worked out, e.g. by a formula | To that very formula, or to the section that writes it out. Where several are needed, each has its link. |
+| Something was counted, measured, or learned | To what was counted, with its name and its day. The text beside it says from which numbers the result comes, e.g. "232 ÷ 262 = 88.5%", and which command shows them again. |
+| Something was estimated, assumed, or adjusted by hand | To the list that holds the value, who assumed it, and why |
+| A rule, a method, or an order of steps decides something | To the section that states it |
+| Only the code holds how something is decided | To the file of the code |
+
+Where no place shows it yet, that place is written first. A sentence that only says that there is a formula tells nothing, even when it is true.
+
+A row of a table with a column "Formula" has an address of its own on the pages: that of its section, two hyphens, and the words of its first cell, e.g. `#refunds--part-that-is-paid-back`. So a link leads to one formula and not only to the table, and shows that formula as its tooltip.
+
 # Predictable layout and allowed variation
 
 Readers find their way through many specifications by knowing where everything sits. A specification has three parts, in this order:
@@ -220,6 +236,7 @@ Run `npm run lint:specs` to validate the complete registered specification corpu
 - The length limit of the [Overview](overview-conventions.md#specification-overview), the phrases that describe the document in [any section](#subject-before-document), and a [Glossary that opens with anything but its terms](glossary-conventions.md#glossary-groups).
 - [Word budgets](#word-budgets).
 - A formula or an operation of the engine API in a Design specification, which [belong in the code](design-spec-conventions.md#what-belongs-in-a-design-specification). The word budgets file lists the documents exempt from this check, e.g. one for which the Game designer asked that a formula be specified.
+- A paragraph or a table cell that names a formula and [leads to none](#leading-to-the-source), outside the Governance specifications and the reports of what was measured on one day.
 - Repetition: the removed closing section for boundary cases, a phrase that claims a list is whole or that nothing happens, a clause that only names a section, and a sentence of twelve words or more that another place already holds.
 
 It performs no network access and offers no automatic fixes.

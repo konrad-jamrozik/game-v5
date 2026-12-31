@@ -81,13 +81,19 @@ The Agency buys Unlocked Items and rounds at their `price`, as many as it can pa
 
 What costs more has to be worth more. Of two Weapons, a team must win more often with the one that has the higher `price`, on average over all the Missions that a player might start, and that one must have the higher [Combat rating](combat.md#condition-and-strength-in-a-fight). The same holds for Armors and for [Explosives](tactical-combat.md#blasts). In a single Combat the cheaper one may still be the better one, e.g. where it suits the ground.
 
+**Formula:** [price of rounds](../../../derived/formulas.md#equipment-and-storage--price-of-rounds).
+
 # Selling Items
 
 The Agency can sell any Item and any rounds it owns, Unlocked or not, for a share of their `price`. Selling may also take Items off the Agents who have them, from those of the lowest [Average level](attributes.md#glossary) first. Whoever gives up their Weapon or their Armor in this way is left with the Fallback Weapon or the Fallback Armor.
 
+**Formula:** [what a sale brings](../../../derived/formulas.md#equipment-and-storage--selling).
+
 # Ammo short
 
 The Agency should not send Agents on a [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) with too few rounds for their Weapons, and their [Combat rating](combat.md#condition-and-strength-in-a-fight) gives no warning of it, because it does not read the rounds in Storage. So each AmmoType is Ammo short or not, for the Player to see. It depends on how large the [Magazines](tactical-combat.md#shots) of the Weapons that use it are and on how many Agents have such a Weapon, but on no more of them than the [Transport cap](domain-model.md#agency-and-agents) lets fight at once.
+
+**Formula:** [when there are too few rounds](../../../derived/formulas.md#equipment-and-storage--too-few-rounds).
 
 # Mission equipment
 
@@ -96,6 +102,8 @@ A [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) set
 ## Rounds for a Mission
 
 Nobody has to hand out rounds: they stay in Storage until they are shot, and each Agent sets out with as many as the Agency can give them. All [Deployed](agents-spec.md#assignments) Agents whose Weapons use the same AmmoType share its rounds evenly, whichever Mission each of them goes to, so that no team goes short because another one was deployed before it. Nobody takes along more than a few [Magazines](tactical-combat.md#shots), so that whoever wastes their rounds can run out of them, however many the Agency holds.
+
+**Formulas:** [rounds that an Agent takes along](../../../derived/formulas.md#equipment-and-storage--rounds-an-agent-takes-along) and [their share of the rounds in Storage](../../../derived/formulas.md#equipment-and-storage--their-share).
 
 ## Rounds and Explosives used up
 
@@ -114,6 +122,8 @@ What becomes of the Items that the Agents of the team still have on them depends
 ## Spoils of war
 
 A Won Mission brings back what the [Enemies](domain-model.md#combatants) carried, except their Armor, which the fight has ruined. For every [Enemy](domain-model.md#combatants) of the [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions), whatever became of them, the Agency gains their Weapon, if that is an Item, a few rounds for it, and the Explosives that they have not used. So Weapons and Explosives can be won, and Armor only bought.
+
+**Formula:** [what a Won Mission brings](../../../derived/formulas.md#equipment-and-storage--spoils-of-war).
 
 ## Restocking
 

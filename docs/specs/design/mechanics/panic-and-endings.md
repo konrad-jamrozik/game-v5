@@ -32,6 +32,8 @@ Panic never fades with time. A Panic decay, i.e. a small fall in every Advance t
 
 A Campaign ending is Victory or Defeat, and it is final: nothing changes one into the other or takes it away. It records its Ending reasons and the Ending turn, i.e. the number of the [Turn](../foundation/engine-contract.md#player-actions-and-turns) whose Advance turn brought it. Only [returning to a World state](../foundation/timeline.md#returning-to-a-world-state) from before it, e.g. by loading a save, lets play go on from there.
 
+**Formula:** [Panic after a turn](../../../derived/formulas.md#panic--panic-after-a-turn).
+
 # EndingParameters
 
 How much alarm the public bears is content, so that the pressure on the player is tuned without a change of rule.

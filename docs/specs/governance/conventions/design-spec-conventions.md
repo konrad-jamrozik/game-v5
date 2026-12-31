@@ -31,7 +31,7 @@ A statement belongs in a [Design specification](spec-conventions.md#specificatio
 
 A statement is left to the code, or to the game data files, when it is one of these:
 
-1. **Arithmetic:** a formula, its rounding, its thresholds, and its tie-breaks.
+1. **Arithmetic:** a formula, its rounding, its thresholds, and its tie-breaks. The outline [leads to it](#leading-to-the-formulas) instead.
 2. **Procedure:** the order of steps, the exact conditions under which something happens, and how an AI decides.
 3. **A value:** it lives in the game data file that holds it.
 4. **The details of a screen:** its controls, keys, layout, and wording.
@@ -52,6 +52,12 @@ Specifications grow back one reasonable sentence at a time, so doubt is settled 
 An outline lets a reader predict how a system behaves without working anything out. It opens with the reason the system exists, then says what the system does, and then what it depends on, naming for each influence whether more of it helps or hurts. It stands in the Overview when it fits there, and otherwise in topic sections, each a paragraph or two on one part of the system.
 
 An outline names influences, not numbers, and consequences, not conditions. E.g., write "Sending a parcel costs more the heavier it is and the farther it goes, and a regular customer pays less", not the formula of the price, the weight from which it applies, or the step in which it is charged.
+
+## Leading to the formulas
+
+An outline says what a result depends on, and whoever wants the number needs the formula. So a section that outlines something the game works out ends with a line that begins with "**Formulas:**" and [links each of them](spec-conventions.md#leading-to-the-source) in [Formulas of the Game](../../../derived/formulas.md). That page is generated from the game data, so it always shows the values of today, and nobody has to copy a formula.
+
+A tool that has formulas of its own, which are no part of the game, writes them into its specification, in a table with the columns "What" and "Formula". They say in words what is taken times what, and link every formula of the game that they use.
 
 ## Structure of a game concept
 

@@ -147,6 +147,8 @@ How likely a team is to win at this Mission site is told by the Odds of a Missio
 
 A tired Agent can still be deployed, even one who is not [Fit to start work](agents-spec.md#assignments), because sending a tired team may be the only way to answer a Mission site. Only an Agent who could take no part in the fight, i.e. one who is not Capable for deployment, is never sent.
 
+**Formulas:** [Transport cap](../../../derived/formulas.md#missions--transport-cap), [odds to win](../../../derived/formulas.md#odds-of-a-mission--odds-to-win), and [who is Able to fight](../../../derived/formulas.md#able-to-fight).
+
 # Mission resolution
 
 The end of a Turn resolves every deployment. Each Mission is a [Tactical combat](tactical-combat.md#combat-map) on the Combat map of its Mission site, in the [Simultaneous](tactical-combat.md#play) [Combat mode](tactical-combat.md#play), between the Agents and the Enemies as they are at that moment. For each the player decides whether they [play it](#playing-a-mission), [auto-resolve it](#auto-resolving-a-mission), or [settle it quickly](#settling-a-mission-quickly) without having it fought.
@@ -190,6 +192,8 @@ The Missions take most of the time of a Campaign that an [Autopilot AI](../found
 
 The Tactical combat report of such a Mission says that it was settled quickly, so that nobody looks for a fight that never was.
 
+**Formulas:** [odds to win](../../../derived/formulas.md#odds-of-a-mission--odds-to-win) and [everything that is drawn afterwards](../../../derived/formulas.md#settling-a-mission-quickly).
+
 ## Resolving one Mission
 
 When the fight is over, every Agent who is still alive comes home, whether the Mission was Won or Lost, and one who is Incapacitated too. Survivors who were hurt go to [Recovery](agents-spec.md#assignments), and the others to Standby. They are worn out, they have [grown](agents-spec.md#mission-growth) from what they lived through, and the [equipment of the team](equipment.md#mission-equipment) is settled. Last, the Consequences apply.
@@ -197,6 +201,8 @@ When the fight is over, every Agent who is still alive comes home, whether the M
 ## Mission exhaustion
 
 A Mission wears out its survivors beyond what the fight itself took out of them, and the more so the larger the share of the team that was [Killed](agents-spec.md#agent-statuses), so that a bloody Mission takes its survivors out of action for a long rest. Every survivor of a team tires alike by it, and whatever the Combat outcome, so that retreating is never a way to spare exhaustion.
+
+**Formula:** [exhaustion of survivors](../../../derived/formulas.md#missions--exhaustion-of-survivors).
 
 # Tactical combat report
 
@@ -218,6 +224,8 @@ What a Mission site changes in the end depends on its kind: an Initiative Missio
 ## Loss scaling
 
 A team that fails but wears its Enemies down spares the Campaign part of the harm, so that attempting a [Response Mission](domain-model.md#leads-investigations-mission-sites-and-missions) and failing differs materially from ignoring it, as [F. Mission commitment: force concentration, casualties, and partial success](../../../game-design-brief.md#f-mission-commitment-force-concentration-casualties-and-partial-success) in the game design brief requires. The loss of funding and the rise of Panic shrink in proportion to the Loss severity: the fewer and the weaker the Enemies left standing, the smaller both are. A `defeat` is never softened: whatever the team achieved, a Lost Mission of that kind loses the Campaign.
+
+**Formulas:** [Loss severity](../../../derived/formulas.md#missions--loss-severity), [Panic after a Lost Mission](../../../derived/formulas.md#missions--panic-after-a-lost-mission), and [funding after a Lost Mission](../../../derived/formulas.md#missions--funding-after-a-lost-mission).
 
 # Player-visible information
 

@@ -5,9 +5,11 @@ import { fileURLToPath } from 'node:url'
 import { collectContentFiles } from './compendium-check.ts'
 import {
   COMPENDIUM_PREVIEW_PATH,
+  FORMULAS_PATH,
   loadCompendium,
   loadGameData,
   renderCompendiumPreview,
+  renderFormulas,
   type GameData,
 } from './compendium/compendium.ts'
 import { collectDocumentationFiles, readWordBudgets } from './lint-specs.ts'
@@ -24,7 +26,7 @@ import { renderReviewChecklist } from './spec-docs/review-checklist.ts'
 import { renderTodoList } from './spec-docs/todo-list.ts'
 import { drawingNames, loadDrawing, renderVisuals, VISUALS_DIRECTORY, type VisualSources } from './spec-docs/visuals.ts'
 import { analyzeSpecifications, formatDiagnostic, lintSectionReferences } from './spec-linter/linter.ts'
-import { columnOf, headingSlugs, isLink, lineOf, parseDocument, visit } from './spec-linter/markdown.ts'
+import { addressesIn, columnOf, isLink, lineOf, parseDocument, visit } from './spec-linter/markdown.ts'
 import { decodeUrlPart, isExternalUrl, resolvePath, splitUrl } from './spec-linter/paths.ts'
 import type { SourceFile, WordBudgets } from './spec-linter/types.ts'
 
@@ -109,7 +111,7 @@ export function derivedLinkFindings(
       if (!decodedFragment) return
       let slugs = slugCache.get(destinationPath)
       if (!slugs) {
-        slugs = headingSlugs(destination)
+        slugs = addressesIn(destination)
         slugCache.set(destinationPath, slugs)
       }
       if (!slugs.has(decodedFragment)) {
@@ -128,15 +130,22 @@ export interface DerivedOutputs {
   readonly sources: ReadonlyMap<string, string>
 }
 
-/** The Compendium preview of `gameData`, or the findings that prevent rendering it. */
-function compendiumPreviewView(gameData: GameData): FurtherView | { readonly findings: readonly string[] } {
+/** The Compendium preview and the formulas of `gameData`, or the findings that prevent rendering them. */
+function compendiumViews(gameData: GameData): readonly FurtherView[] | { readonly findings: readonly string[] } {
   const compendium = loadCompendium(gameData)
   if (compendium.findings.length > 0) return { findings: compendium.findings }
-  return {
-    path: COMPENDIUM_PREVIEW_PATH,
-    catalogEntry: '[Compendium preview](compendium.md), derived from the game data under `content/`',
-    content: renderCompendiumPreview(compendium, gameData.gdrs),
-  }
+  return [
+    {
+      path: COMPENDIUM_PREVIEW_PATH,
+      catalogEntry: '[Compendium preview](compendium.md), derived from the game data under `content/`',
+      content: renderCompendiumPreview(compendium, gameData.gdrs),
+    },
+    {
+      path: FORMULAS_PATH,
+      catalogEntry: '[Formulas of the Game](formulas.md), derived from the game data under `content/`',
+      content: renderFormulas(compendium, gameData.gdrs),
+    },
+  ]
 }
 
 /**
@@ -145,21 +154,20 @@ function compendiumPreviewView(gameData: GameData): FurtherView | { readonly fin
  * documents show only when `visualSources` is.
  */
 export async function renderDerivedOutputs(
-  files: readonly SourceFile[],
+  givenFiles: readonly SourceFile[],
   formatterConfig: FormatterConfig = {},
   contentFiles?: readonly SourceFile[],
   wordBudgets?: WordBudgets,
   visualSources?: VisualSources,
 ): Promise<DerivedOutputs | { readonly findings: readonly string[] }> {
+  const gameData = contentFiles ? loadGameData(contentFiles) : undefined
+  const furtherViews = gameData ? compendiumViews(gameData) : []
+  if ('findings' in furtherViews) return furtherViews
+  // The specifications link single formulas, so their links are checked against the formulas of today.
+  const views = new Set(furtherViews.map(({ path }) => path))
+  const files = [...givenFiles.filter((file) => !views.has(file.path.replace(/\\/g, '/'))), ...furtherViews]
   const analysis = analyzeSpecifications(wordBudgets ? { files, wordBudgets } : { files })
   if (analysis.diagnostics.length > 0) return { findings: analysis.diagnostics.map(formatDiagnostic) }
-  const furtherViews: FurtherView[] = []
-  const gameData = contentFiles ? loadGameData(contentFiles) : undefined
-  if (gameData) {
-    const preview = compendiumPreviewView(gameData)
-    if ('findings' in preview) return preview
-    furtherViews.push(preview)
-  }
   const visuals = visualSources
     ? await renderVisuals(files, analysis.corpus, visualSources, gameData?.gdrs)
     : { outputs: new Map<string, string>(), findings: [] }

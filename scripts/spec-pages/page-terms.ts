@@ -22,9 +22,44 @@ import {
  * its tooltip. The Markdown holds such a link at the first mention only, so that it stays readable.
  */
 
+/** The formula by which the game works out what a term names. */
+export interface TermFormula {
+  readonly text: string
+  /** Where it stands: the path of the document, and the address in it. */
+  readonly path: string
+  readonly anchor: string
+}
+
 export interface PageTerm extends TermDefinition {
   /** The definition without its formatting. */
   readonly definition: string
+  readonly formula: TermFormula | undefined
+}
+
+/** What the tooltip of a term says. */
+export const tipOf = ({ definition, formula }: PageTerm): string =>
+  formula === undefined ? definition : `${definition}\n\nFormula: ${formula.text}`
+
+/** What a row tells, without a letter that stands for it, and without what is said about it after a colon. */
+const bareLabel = (label: string): string =>
+  normalizeTerm(label.replace(/^\S{1,3}, (?:the|their) /, '').replace(/:.*$/, ''))
+
+/**
+ * Finds the formula of a term among all rows that hold one: the row that is named like the term, or else the one that
+ * tells it of somebody, e.g. "Combat rating of a Combatant".
+ */
+export function formulasOfTerms(
+  rows: readonly { readonly label: string; readonly formula: string; readonly slug: string }[],
+  path: string,
+): (term: string) => TermFormula | undefined {
+  const formulas = rows
+    .filter(({ formula }) => formula.startsWith('='))
+    .map(({ label, formula, slug }) => ({ name: bareLabel(label), found: { text: formula, path, anchor: slug } }))
+  return (term) => {
+    const name = normalizeTerm(term)
+    const ofSomebody = new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} of an? \\w+$`)
+    return (formulas.find((each) => each.name === name) ?? formulas.find((each) => ofSomebody.test(each.name)))?.found
+  }
 }
 
 interface Mention {
@@ -125,6 +160,8 @@ export interface LinkingOptions {
   readonly path: string
   /** The URL on the page of the Glossary that defines a term. */
   readonly urlOf: (term: PageTerm) => string
+  /** The URL on the page of an address in another document. */
+  readonly urlOfPlace: (path: string, anchor: string) => string
 }
 
 /** Links every mention of a term on one page, in the order in which a reader comes to it. */
@@ -170,7 +207,7 @@ export class TermLinker {
       // Whatever names a term explains it, also where a click on it does something else.
       const term = node.tagName === 'a' || node.tagName === 'summary' ? this.#options.terms.named(text) : undefined
       if (term === undefined || node.properties['dataTip'] !== undefined) return node
-      return { ...node, properties: { ...node.properties, dataTip: term.definition } }
+      return { ...node, properties: { ...node.properties, dataTip: tipOf(term) } }
     }
     if (!this.#inGlossary || node.tagName !== 'tr') return this.#children(node)
     return this.#glossaryRow(node)
@@ -184,8 +221,28 @@ export class TermLinker {
     const cells = others.map((cell) =>
       cell.type === 'element' && cell.properties['dataLabel'] !== 'Prohibited synonyms' ? this.#element(cell) : cell,
     )
+    const formula = this.#defined?.ownerPath === this.#options.path ? this.#defined.formula : undefined
     this.#defined = undefined
-    return { ...row, children: [first, ...cells] }
+    const [definition, ...rest] = cells
+    if (formula === undefined || definition?.type !== 'element') return { ...row, children: [first, ...cells] }
+    return { ...row, children: [first, this.#withFormula(definition, formula), ...rest] }
+  }
+
+  /** The definition of a term with the formula by which the game works it out below it. */
+  #withFormula(definition: Element, { text, path, anchor }: TermFormula): Element {
+    const link: Element = {
+      type: 'element',
+      tagName: 'a',
+      properties: { href: this.#options.urlOfPlace(path, anchor) },
+      children: [{ type: 'text', value: 'Formula' }],
+    }
+    const line: Element = {
+      type: 'element',
+      tagName: 'div',
+      properties: { className: ['formula'] },
+      children: [link, { type: 'text', value: ` ${text}` }],
+    }
+    return { ...definition, children: [...definition.children, line] }
   }
 
   #mentions(text: string, before: string): readonly Mention[] {
@@ -206,7 +263,7 @@ export class TermLinker {
         properties: {
           href: this.#options.urlOf(mention.term),
           className: ['term'],
-          dataTip: mention.term.definition,
+          dataTip: tipOf(mention.term),
         },
         children: [{ type: 'text', value: text.slice(mention.start, mention.end) }],
       })
@@ -251,7 +308,7 @@ export class TermLinker {
       const to = Math.min(text.length, mention.end - offset)
       if (from >= to) continue
       const href = escapeXml(this.#options.urlOf(mention.term))
-      const tip = escapeXml(mention.term.definition)
+      const tip = escapeXml(tipOf(mention.term))
       result += `${escapeXml(text.slice(end, from))}<a class="term" href="${href}" data-tip="${tip}">${escapeXml(text.slice(from, to))}</a>`
       end = to
     }

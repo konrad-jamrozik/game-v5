@@ -33,7 +33,7 @@ Two results can be compared when they agree in all of these answers but one, bec
 | **[Campaign mode](#campaign-modes):** who or what played the [Campaigns](../../design/foundation/core-concepts.md#campaign-and-session)? | An Autopilot run, the Campaign estimator, a Player, or none, where only single Combats were fought or something was computed |
 | **[Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access):** which one, and by what does it choose its Missions? | The Basic Autopilot AI is the only one so far. It has changed more than once, so the answer names what matters of it. |
 | **[Combat mode](#combat-modes):** what decided the Missions or the Combats? | [Tactical – Simultaneous](#tactical), [Tactical – Turn-based](#tactical), [Modeled odds](#modeled-odds), [Assumed odds](#assumed-odds), [Averages](#averages), or none, where there was no Mission and no Combat |
-| **[Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight):** by which formula? | That of the [Baseline](../../design/foundation/variants.md#glossary) or that of a [Variant](../../design/foundation/variants.md#glossary), or none, where it plays no part |
+| **[Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight):** by which [formula](../../../derived/formulas.md#combat-rating)? | That of the [Baseline](../../design/foundation/variants.md#glossary) or that of a [Variant](../../design/foundation/variants.md#glossary), or none, where it plays no part |
 | **Values:** which game was it? | The Baseline or a Variant, with the [Game build](../../design/foundation/core-concepts.md#game-build-and-content) that played it |
 
 # Campaign modes
@@ -131,7 +131,7 @@ What is needed here is the [Odds strength](../../design/mechanics/odds-of-a-miss
 
 Even the single Missions are left out. The Campaign estimator plays no Campaign. It adds up averages from Turn to Turn, so it holds parts of Missions and parts of Agents, and nobody can ask it which Mission was Won.
 
-Unlike Assumed odds, the averages are not assumed, unless the Game designer sets one otherwise. What the rules decide is worked out by formula, and what the Player does was counted in Campaigns that were played. Campaign Estimator says [how each average is obtained](../../design/ui/campaign-estimator.md#how-the-averages-are-obtained).
+Unlike Assumed odds, the averages are not assumed, unless the Game designer sets one otherwise. What the rules decide is worked out by the [formulas of each step](../../design/ui/campaign-estimator.md#how-a-turn-is-worked-out), and what the Player does was [counted in Campaigns](../../design/ui/campaign-estimator.md#what-the-player-does-and-how-they-fare) that were played. Campaign Estimator says [how each average is obtained](../../design/ui/campaign-estimator.md#how-the-averages-are-obtained).
 
 - **Won or Lost:** the average share of all Missions counts as Won. E.g., with a share of 90%, 20 Missions count as 18 Won and 2 Lost, and nobody knows which 2. A single Mission adds 0.9 to the Won ones and 0.1 to the Lost ones, and brings nine tenths of its money.
 - **The Agents:** there are only their number, their [Average level](../../design/mechanics/attributes.md#glossary), and the average price of what they carry. The average part of those who go counts as [Killed](../../design/mechanics/agents-spec.md#agent-statuses), a smaller one in Won Missions and a larger one in Lost ones. Nobody is hurt or Incapacitated.
@@ -151,7 +151,7 @@ Nearly everything that measures or estimates the game belongs to a step of the [
 
 ![Steps 1 to 7 of the Balance pass loop, one below the other at the left, with its five loops. The columns say for each Step What is made, its Campaign mode, and its Combat mode. 1. Propose, the Game designer: the estimate, on the Values screen, by the Campaign estimator with Averages. 2. Set the values, the agent, in minutes: nothing is played. 3. Estimate, the agent, in seconds: the estimate, by the Campaign estimator with Averages. 4. Check the limits, the agent, in minutes: Limit cases, whole Campaigns, each an Autopilot run with Assumed odds, with No aftermath or with a Modeled aftermath. 5. Fight, the agent, in hours: Match-ups, the Odds sample, and Limit cases, one side always hits. All three are single Combats in Tactical – Simultaneous. 6. Play Campaigns, in minutes to hours: many Campaigns, to search, each an Autopilot run with Modeled odds. Fewer Campaigns, to confirm, each an Autopilot run in Tactical – Simultaneous. Then comes the Balance report. 7. Play and decide, the Game designer: one Campaign, as a Player, in Tactical – Simultaneous, or Modeled odds where they settle quickly. Loop 1, Loop 2, Loop 3, and Loop 4 lead from steps 3 to 6 back to step 2, and Loop 5 leads from step 7 back to step 1.](../../../images/visuals/result-basis/usage-of-modes.svg 'Which Campaign mode and which Combat mode each step uses. Step 8 plays nothing, so it is left out. A dash means that there is none, e.g. because only single Combats are fought.')
 
-The table says the same with the other answers of each Result basis. The formula of the Combat rating is that of the Baseline, unless a Variant changes it.
+The table says the same with the other answers of each Result basis. The [formula](../../../derived/formulas.md#combat-rating) of the Combat rating is that of the Baseline, unless a Variant changes it.
 
 | Step | What is made | Campaign mode | Autopilot AI | Combat mode | Baseline or Variant | What it is for |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -173,7 +173,7 @@ Four kinds of result belong to no step:
 | What-if | – | – | Tactical – Simultaneous: one Combat of an Autopilot run, fought again on many seeds | Both | Whether a Combat went as it usually would |
 | [Test run](../../design/ui/screens/test-suite-screen.md#glossary) | – | – | Tactical – Simultaneous or Tactical – Turn-based: the [Tactical AI tests](../../design/ui/screens/test-suite-screen.md#glossary) | Both | Whether the Tactical AI has become better |
 | [Test team](../../design/ui/screens/values-screen.md#glossary) of the [Values screen](../../design/ui/screens/values-screen.md#glossary) | – | – | Tactical – Simultaneous, on request, beside the Odds of a Mission | Both | What the equipment and the level of Agents are worth at each kind of Mission site |
-| [Values screen](../../design/ui/screens/values-screen.md#glossary), without a run | – | – | – | Both | What follows from a formula alone, e.g. the Combat rating of a Weapon |
+| [Values screen](../../design/ui/screens/values-screen.md#glossary), without a run | – | – | – | Both | What follows from [a formula](../../../derived/formulas.md) alone, e.g. the Combat rating of a Weapon |
 
 # What every result says
 

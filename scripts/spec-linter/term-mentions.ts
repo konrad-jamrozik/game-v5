@@ -71,6 +71,9 @@ const EXAMPLE_CLAUSE = /\be\.g\.[\s\S]*?(?=[.!?](?:\s|$)|\||\n\s*\n|\n\s*[-*+]\s
  */
 const OPENS_WITH_EXAMPLE = /^(?:[-*+]\s+|\d+\.\s+)?[*_]*(?:e\.g\.|Informative rationale)/i
 
+/** Where a link leads, e.g. "](agents-spec.md#growth)", whose words nobody reads. */
+const LINK_TARGET = /\]\([^()\s]*/g
+
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
@@ -181,7 +184,7 @@ interface SpellingCount {
 /**
  * How often the specifications write each term with a lowercase and with a capital first letter, or, with `ownOnly`, how
  * often its owner does. Uses that open a sentence, and uses inside a longer term, e.g. "state" inside "Campaign state",
- * or inside a name written with underscores, are not counted.
+ * inside a name written with underscores, or inside the target of a link, are not counted.
  */
 function countSpellings(
   specifications: readonly MentionSpecification[],
@@ -192,7 +195,7 @@ function countSpellings(
   const counts = new Map<string, SpellingCount>()
   if (!anyCase) return counts
   for (const specification of specifications) {
-    const { content } = specification.document
+    const content = mask(specification.document.content, LINK_TARGET)
     for (const match of content.matchAll(anyCase)) {
       const definition = byForm.get(normalizeTerm(match[1] ?? ''))
       if (definition === undefined || (ownOnly && definition.ownerPath !== specification.path)) continue

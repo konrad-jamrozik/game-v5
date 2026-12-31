@@ -23,10 +23,10 @@ Odds of a Mission builds on [Combat](combat.md) and [Tactical Combat](tactical-c
 | Term | Definition | Prohibited synonyms |
 | --- | --- | --- |
 | Odds of a Mission | How likely a team of Agents is to win at a [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions), [as the Odds model works it out](#how-the-odds-model-works). | Win chance; win probability; success chance |
-| Odds model | What the game works the Odds of a Mission out by: a short formula and its numbers, which were [found in Tactical combats](#how-the-odds-model-learns). | Win model; prediction model |
+| Odds model | What the game works the Odds of a Mission out by: a [short formula](../../../derived/formulas.md#odds-of-a-mission) and its numbers, which were [found in Tactical combats](#how-the-odds-model-learns). | Win model; prediction model |
 | Odds strength | For how many Standard Agents an [Agent](domain-model.md#agency-and-agents) counts [in the Odds model](#how-strong-the-team-is). That of a team is the sum over its Agents. | Team strength |
 | Aftermath | What a fight [leaves behind](#aftermath): who of both sides is dead, [Incapacitated](combat.md#condition-and-strength-in-a-fight), or hurt, how [exhausted](agents-spec.md#condition-of-a-combatant) they are, and which rounds and [Explosives](tactical-combat.md#blasts) they have used. | Casualties or losses, naming all of it; toll |
-| Aftermath model | What the game draws the Aftermath of a [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) by that nobody fights: a few formulas and their numbers, which were [found in the same Tactical combats](#how-the-aftermath-model-learns) as those of the Odds model. | Loss model; casualty model |
+| Aftermath model | What the game draws the Aftermath of a [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) by that nobody fights: [a few formulas](../../../derived/formulas.md#settling-a-mission-quickly) and their numbers, which were [found in the same Tactical combats](#how-the-aftermath-model-learns) as those of the Odds model. | Loss model; casualty model |
 | Modeled odds | The [Combat mode](tactical-combat.md#play) in which nobody fights: one draw against the Odds of a Mission decides whether it is Won, and the Aftermath model draws what becomes of everybody. | Settled quickly, naming the Combat mode |
 | Modeled aftermath | An Aftermath that the Aftermath model [has drawn](#what-decides-how-somebody-comes-out), because nobody fought. A Mission with Modeled odds always has one. |  |
 | Odds sample | Many different [Combat setups](tactical-combat.md#play), [each with another team](#which-teams-fight) and each fought once as a [Tactical combat](tactical-combat.md#combat-map), from which the Odds model and the Aftermath model learn and by which both are tested. | Training set; test set |
@@ -50,11 +50,15 @@ Everybody in the team has an Odds strength. That of a [Standard Agent](combat.md
 
 These numbers are the same for every Agent, whoever else is in the team. So the order in which the Agents are named plays no part, a team may have any size, and one more Agent never makes the odds worse. With numbers of its own for each place in a team, the model would also need far more fights to learn from.
 
+**Formulas:** [Odds strength of the team](../../../derived/formulas.md#odds-of-a-mission--s-the-odds-strength-of-your-team), [Odds strength of an Agent](../../../derived/formulas.md#odds-of-a-mission--odds-strength-of-an-agent), [their level](../../../derived/formulas.md#odds-of-a-mission--l-for-their-attributes), [Health and armor](../../../derived/formulas.md#odds-of-a-mission--h-for-their-health-and-armor), [Weapon](../../../derived/formulas.md#odds-of-a-mission--w-for-their-weapon), [exhaustion](../../../derived/formulas.md#odds-of-a-mission--t-for-their-exhaustion), and [Explosives](../../../derived/formulas.md#odds-of-a-mission--e-for-their-explosives).
+
 ## How strong it has to be
 
 For each kind of Mission site the model knows how much Odds strength a team needs to win there every second time. This one number stands for all that is special about the place: the [Combat map](tactical-combat.md#combat-map), how many [Enemies](domain-model.md#combatants) wait there, how good they are, and how they fight. One number is enough for that, because the same Enemies wait at every Mission site of a kind.
 
 A second number says how fast the odds rise when a team is stronger than that. Where many fight on both sides, luck evens out, so a team that is a little stronger wins much more often. Where only a few fight, a single lucky shot may decide.
+
+**Formula:** [odds to win](../../../derived/formulas.md#odds-of-a-mission--odds-to-win).
 
 ## What it leaves out
 
@@ -77,7 +81,7 @@ It begins with a guess of each number, e.g. for a Weapon with what its Combat ra
 
 A hundred Tactical combats of one team tell much about this team and nothing about any other. So in an Odds sample nearly every Tactical combat is fought by another team. The teams are such as a player could have:
 
-- **From several moments of a Campaign:** for each of them it is estimated how good the Agents are by then and what the player can buy. Some teams are better than any player can have today, because the values of the game may change.
+- **From several moments of a Campaign:** for [each of them](https://github.com/konrad-jamrozik/game-v5-impl-web/blob/main/src/simulators/match-ups/moments.ts) it is assumed how good the Agents are by then and what the player can buy. Some teams are better than any player can have today, because the values of the game may change.
 - **Put together in several ways:** e.g. Agents who are all alike, two very good ones among many weak ones, or a crowd with cheap Weapons. Some are drawn at random, so that the model also meets what nobody has thought of.
 - **At every kind of Mission site:** all of them take turns. Most of the teams there come from the moment at which a player first meets such a Mission site, because much later ones would win nearly every time.
 - **Large enough that the fight is in doubt:** a team that always wins teaches nothing. So each gets as many Agents as it needs for odds that were drawn before, from hardly any to nearly certain. How many these are is told by the Odds model as it is until then. That it may be wrong does no harm, because only the fights themselves are learned from.
@@ -139,11 +143,15 @@ Then everybody of both sides has a fate of their own: they are unhurt, hurt, Inc
 
 The game also draws how much Health the hurt have left, how exhausted everybody is, which rounds and Explosives they have used, and who has harmed whom. Each of these has the average that it had in the Tactical combats.
 
+**Formulas:** [chance to be Wiped](../../../derived/formulas.md#settling-a-mission-quickly--chance-that-a-lost-mission-is-wiped), [chance to be dead, Incapacitated, or hurt](../../../derived/formulas.md#settling-a-mission-quickly--chance-of-a-combatant-to-be-dead-to-be-out-of-the-fight-or-to-be-hurt), [Health left](../../../derived/formulas.md#settling-a-mission-quickly--health-left-of-whoever-is-hurt), [exhaustion from the fight](../../../derived/formulas.md#settling-a-mission-quickly--exhaustion-from-the-fight), [rounds used](../../../derived/formulas.md#settling-a-mission-quickly--rounds-that-an-agent-uses), and [Explosives used](../../../derived/formulas.md#settling-a-mission-quickly--chance-of-each-explosive-to-be-used).
+
 ## Harsh fights and mild ones
 
 In a Tactical combat the losses come together. Once a few Agents have fallen, each of the others faces more Enemies, and a single grenade may hit five of them. So of two fights that are Won, one costs nobody and the other half of the team.
 
 If chance decided about everybody by themselves, a large team would lose nearly the same share of its Agents every time. So the game first draws for each side how harsh the fight was for it, and this one draw counts for everybody of the side. So the losses are spread as widely as in the Tactical combats, and not only right on average.
+
+**Formula:** [how harsh a fight was](../../../derived/formulas.md#settling-a-mission-quickly--r-for-how-harsh-the-fight-was).
 
 ## Everybody has their own luck
 

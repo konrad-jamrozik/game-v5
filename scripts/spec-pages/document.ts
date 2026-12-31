@@ -6,6 +6,7 @@ import type { Heading, Image, Link, Node, Root, RootContent, Table, TableCell, T
 import { toHast, type State } from 'mdast-util-to-hast'
 
 import {
+  formulaRows,
   headingsWithSlugs,
   headingText,
   isHeading,
@@ -25,7 +26,7 @@ import {
   tablesOfDrawing,
   type VisualMark,
 } from '../spec-docs/visual-marks.ts'
-import { TermLinker, type PageTerm, type PageTerms } from './page-terms.ts'
+import { TermLinker, tipOf, type PageTerm, type PageTerms } from './page-terms.ts'
 
 /** Where the sources lie on GitHub, for whatever has no page. */
 export const SOURCE_URL = 'https://github.com/konrad-jamrozik/game-v5/blob/main'
@@ -68,6 +69,8 @@ export interface PageContext {
   /** The path of the page for a document or another file under `docs`, or `undefined` when it has none. */
   readonly pageOf: (path: string) => string | undefined
   readonly terms: PageTerms
+  /** What each formula with an address says, by the path of its document, "#", and that address. */
+  readonly formulas: ReadonlyMap<string, string>
   /** The content of the SVG images that a page holds itself, by path. */
   readonly drawings: ReadonlyMap<string, string>
 }
@@ -86,6 +89,8 @@ export interface RenderedDocument {
   readonly owns: string
   /** Every heading below the title. */
   readonly sections: readonly Section[]
+  /** Every formula that has a row of its own, which the search finds as it finds a heading. */
+  readonly formulas: readonly Omit<Section, 'depth'>[]
   readonly html: string
   /** The files that the page links but that are no pages, e.g. Screenshots. */
   readonly assets: readonly string[]
@@ -172,6 +177,8 @@ class PageRenderer {
   readonly #context: PageContext
   readonly #page: string
   readonly #slugs: ReadonlyMap<Heading, string>
+  /** The address of each row that holds a formula. */
+  readonly #rows: ReadonlyMap<TableRow, string>
   readonly linker: TermLinker
   readonly assets = new Set<string>()
 
@@ -180,7 +187,13 @@ class PageRenderer {
     this.#context = context
     this.#page = page
     this.#slugs = new Map(headingsWithSlugs(document).map(({ heading, slug }) => [heading, slug]))
-    this.linker = new TermLinker({ terms: context.terms, path: document.path, urlOf: (term) => this.#urlOf(term) })
+    this.#rows = new Map(formulaRows(document).map(({ row, slug }) => [row, slug]))
+    this.linker = new TermLinker({
+      terms: context.terms,
+      path: document.path,
+      urlOf: (term) => this.#urlOf(term),
+      urlOfPlace: (path, anchor) => this.#urlOf({ ownerPath: path, anchor }),
+    })
   }
 
   /** The URL on the page for a URL in the Markdown. */
@@ -198,7 +211,7 @@ class PageRenderer {
   }
 
   /** The URL on the page of the Glossary that defines `term`. */
-  #urlOf({ ownerPath, anchor }: PageTerm): string {
+  #urlOf({ ownerPath, anchor }: Pick<PageTerm, 'ownerPath' | 'anchor'>): string {
     const page = ownerPath === this.#document.path ? undefined : this.#context.pageOf(ownerPath)
     return `${page === undefined ? '' : posix.relative(posix.dirname(this.#page), page)}#${anchor}`
   }
@@ -213,14 +226,16 @@ class PageRenderer {
 
   link = (state: State, node: Link): Element => {
     const properties: Properties = { href: this.url(node.url) }
-    const { path } = splitUrl(node.url)
+    const { path, fragment = '' } = splitUrl(node.url)
     if (!isExternalUrl(node.url)) {
       const target = path === '' ? this.#document.path : resolvePath(this.#document.path, decodeUrlPart(path) ?? path)
       const term = this.#context.terms.named(textOf(node))
       if (term?.ownerPath === target) {
         properties['className'] = ['term']
-        properties['dataTip'] = term.definition
+        properties['dataTip'] = tipOf(term)
       }
+      const formula = this.#context.formulas.get(`${target}#${decodeUrlPart(fragment) ?? fragment}`)
+      if (formula !== undefined) properties['dataTip'] = formula
     }
     return element('a', properties, state.all(node))
   }
@@ -283,18 +298,24 @@ class PageRenderer {
       ]
       return names.length > 0 ? { className: names } : {}
     })
-    const row = (cells: TableRow): Element =>
-      element(
+    const row = (cells: TableRow): Element => {
+      const id = this.#rows.get(cells)
+      const here =
+        id === undefined
+          ? []
+          : [element('a', { className: ['here'], href: `#${id}`, ariaLabel: 'Link to this formula' }, ['#'])]
+      return element(
         'tr',
-        {},
+        id === undefined ? {} : { id },
         labels.map((label, index) =>
           element(
             index === 0 ? 'th' : 'td',
             { ...columns[index], ...(index === 0 ? { scope: 'row' } : { dataLabel: label }) },
-            this.#cell(state, cells.children[index]),
+            [...this.#cell(state, cells.children[index]), ...(index === 0 ? here : [])],
           ),
         ),
       )
+    }
     return element('div', { className: ['scroll', 'table'] }, [
       element('table', { className: [`columns-${String(labels.length)}`] }, [
         element('thead', {}, [
@@ -471,6 +492,7 @@ export function renderDocument(document: ParsedDocument, page: string, context: 
     sections: headingsWithSlugs(document)
       .filter(({ heading }) => heading !== titleHeading)
       .map(({ heading, slug }) => ({ slug, title: headingText(heading), depth: heading.depth })),
+    formulas: formulaRows(document).map(({ section, label, slug }) => ({ slug, title: `${section}: ${label}` })),
     html: linked(html.type === 'root' ? html.children : []),
     assets: [...renderer.assets],
   }

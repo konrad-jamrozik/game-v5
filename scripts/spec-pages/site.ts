@@ -2,7 +2,15 @@ import { posix } from 'node:path'
 
 import { allStyleNames, COLORS, FONT_FAMILIES, styleSheet } from '../../visuals/kit/look.ts'
 import { escapeXml } from '../../visuals/kit/canvas.ts'
-import { headingText, isHeading, parseDocument, textOf, type ParsedDocument } from '../spec-linter/markdown.ts'
+import { FORMULAS_PATH } from '../compendium/compendium.ts'
+import {
+  formulaRows,
+  headingText,
+  isHeading,
+  parseDocument,
+  textOf,
+  type ParsedDocument,
+} from '../spec-linter/markdown.ts'
 import {
   FAMILY_KIND,
   FAMILY_ORDER,
@@ -13,7 +21,7 @@ import {
 } from '../spec-linter/overviews.ts'
 import type { SourceFile, SpecificationCorpus, SpecificationKind } from '../spec-linter/types.ts'
 import { renderDocument, SOURCE_URL, type PageContext, type RenderedDocument } from './document.ts'
-import { PageTerms } from './page-terms.ts'
+import { formulasOfTerms, PageTerms } from './page-terms.ts'
 
 /** The game itself, which every page links. */
 const GAME_URL = 'https://konrad-jamrozik.github.io/game-v5-impl-web/'
@@ -78,7 +86,11 @@ function navigationOf(documents: ReadonlyMap<string, ParsedDocument>, corpus: Sp
   }
   const start: NavGroup = {
     title: 'Start here',
-    entries: [...entry(INDEX_DOCUMENT, 'All specifications'), ...entry('docs/game-design-brief.md')],
+    entries: [
+      ...entry(INDEX_DOCUMENT, 'All specifications'),
+      ...entry('docs/game-design-brief.md'),
+      ...entry(FORMULAS_PATH),
+    ],
   }
   const kindParts = KIND_ORDER.map((kind: SpecificationKind): NavPart => {
     const directory = `docs/specs/${kindDirectoryName(kind)}`
@@ -146,7 +158,7 @@ function navigationHtml(
 }
 
 /** A script and not a data file, because a browser that opens the pages from the disk reads no data files. */
-function headingsScript(sections: ReadonlyMap<string, RenderedDocument['sections']>): string {
+function headingsScript(sections: ReadonlyMap<string, RenderedDocument['formulas']>): string {
   const headings = [...sections].map(([page, all]) => [page, all.map(({ title, slug }) => [title, slug])])
   return `window.headingsOfPages = ${JSON.stringify(Object.fromEntries(headings))}\n`
 }
@@ -261,21 +273,32 @@ export function buildSite(
     const document = documents.get(path)
     return document === undefined ? [] : [{ path, title, family, document }]
   })
-  const terms = corpus.glossary.map((record) => ({ ...record, definition: plainText(record.definitionMarkdown) }))
+  const formulas = documents.get(FORMULAS_PATH)
+  const formulaOf = formulasOfTerms(formulas === undefined ? [] : formulaRows(formulas), FORMULAS_PATH)
+  const terms = corpus.glossary.map((record) => ({
+    ...record,
+    definition: plainText(record.definitionMarkdown),
+    formula: formulaOf(record.term),
+  }))
   const context: PageContext = {
     pageOf: (path) => (documents.has(path) ? pagePath(path) : undefined),
     terms: new PageTerms(specifications, terms),
+    formulas: new Map(
+      [...documents].flatMap(([path, document]) =>
+        formulaRows(document).map(({ slug, label, formula }) => [`${path}#${slug}`, `${label}\n${formula}`] as const),
+      ),
+    ),
     drawings,
   }
   const navigation = navigationOf(documents, corpus)
   const pages = new Map<string, string>()
   const assets = new Set<string>()
-  const sections = new Map<string, RenderedDocument['sections']>()
+  const sections = new Map<string, RenderedDocument['formulas']>()
   for (const [path, document] of documents) {
     const page = pagePath(path)
     const rendered = renderDocument(document, page, context)
     for (const asset of rendered.assets) assets.add(asset)
-    sections.set(page, rendered.sections)
+    sections.set(page, [...rendered.sections, ...rendered.formulas])
     pages.set(
       page,
       pageHtml({ page, path, rendered, navigation: navigationHtml(navigation, path, page, rendered.sections) }),

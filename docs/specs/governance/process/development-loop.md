@@ -29,10 +29,10 @@ Each question about the game has one source of truth, and no other artifact answ
 | Question | Source of truth |
 | --- | --- |
 | What does a term mean, why does a system exist, what does it depend on, and what must stay true across systems? | The specifications, each stated once |
-| How exactly does a rule work, e.g. its formula, its conditions, or its place in the order of steps? | The code and tests of the Implementation |
+| How exactly does a rule work, e.g. its formula, its conditions, or its place in the order of steps? | The code and tests of the Implementation. [Formulas of the Game](../../../derived/formulas.md) shows every formula as the game tells it to the [Player](../conventions/spec-conventions.md#participants), with the values of today. |
 | What is a value, e.g. a cost or a rate? | The game data under `content/`; a specification says what a property means and never repeats its value |
 | How does a screen look? | The Implementation; a [Screenshot](../../design/ui/visual-design.md#glossary) generated from it shows the screen in its specification |
-| What does a generated view say, e.g. the derived glossary or the Compendium preview? | Whatever it is generated from; a file under `docs/derived/` is never edited and never cited |
+| What does a generated view say, e.g. the derived glossary or the Compendium preview? | Whatever it is generated from; a file under `docs/derived/` is never edited and decides nothing. Of these files only [Formulas of the Game](../../../derived/formulas.md) is [linked by the specifications](../conventions/design-spec-conventions.md#leading-to-the-formulas). |
 | What was the intent behind the design? | The [game design brief](../../../game-design-brief.md), which decides no rule |
 
 When two artifacts disagree, the source of truth for the question stands and the other one changes:

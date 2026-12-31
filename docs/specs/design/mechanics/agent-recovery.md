@@ -50,9 +50,13 @@ In each [Advance turn](../foundation/engine-contract.md#player-actions-and-turns
 
 Recovery ends by itself, and only once the Agent is unhurt. The Agent is then on [Standby](agents-spec.md#assignments) at once, without transit. The player cannot end Recovery sooner.
 
+**Formulas:** [Health regained each turn](../../../derived/formulas.md#recovery--health-regained-each-turn) and [Turns until healed](../../../derived/formulas.md#recovery--turns-until-healed).
+
 # Exhaustion recovery
 
 [Exhaustion](agents-spec.md#condition-of-a-combatant) falls by the same amount in each Advance turn of rest, however good the [Agent](domain-model.md#agency-and-agents) is, and as fast on Standby as on Recovery. How long an Agent must rest therefore depends only on how worn down they are.
+
+**Formula:** [Exhaustion lost each turn](../../../derived/formulas.md#recovery--exhaustion-lost-each-turn).
 
 # TODOs
 

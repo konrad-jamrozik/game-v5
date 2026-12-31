@@ -73,6 +73,8 @@ E.g., a Lead `rumours`, discovered from the start, creates no Mission site, so i
 
 Each new depth the Agency reaches in its fight against the [Factions](domain-model.md#factions) opens more paid work to its Agents, so that pressing on pays. It brings the most the first time the Agency wins at that [Initiative operation level](#glossary) against any Faction, less for each further Faction beaten there, and nothing for beating the same Faction there twice. So beating every Faction at one level pays more than beating one, and winning the same easy Mission again pays nothing here.
 
+**Formula:** [what each win adds](../../../derived/formulas.md#contracting--raising-the-contracting-cap).
+
 # Lead availability
 
 A Lead is available when it can be investigated now. It must be discovered, its `investigate_again` must still allow it, its Faction must not be [Eliminated](domain-model.md#factions), and, where it creates a [Mission site](domain-model.md#leads-investigations-mission-sites-and-missions), the last one it created must be finished and its MissionSiteArchetype must allow another. So the Agency finishes with one Mission site of a Lead before it can seek the next.

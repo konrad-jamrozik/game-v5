@@ -86,6 +86,8 @@ Money is what the Agency has, and funding is the recurring part of what it recei
 
 Nothing about the Agency's economy is hidden, because the player plans hires and purchases around it.
 
+**Formulas:** [money after a turn](../../../derived/formulas.md#money-and-funding--money-after-a-turn) and [funding after a turn](../../../derived/formulas.md#money-and-funding--funding-after-a-turn).
+
 ## Money and funding Effect kinds
 
 Game data changes the Agency's money and funding through two [Effect kinds](../foundation/effect-lists.md#glossary), so that every reward and every penalty changes them in the same way.
@@ -112,9 +114,13 @@ A cap limits how many Agents the Agency has in one situation. Each cap but the C
 
 A cap stops additions and never takes anything away: where the Agency has more Agents than a cap allows, e.g. through a [Player cheat action](../foundation/engine-contract.md#player-actions-and-turns), it keeps them and can only add no more.
 
+**Formulas:** [Agent cap](../../../derived/formulas.md#hiring-and-upkeep--agent-cap), [Transport cap](../../../derived/formulas.md#missions--transport-cap), [Training cap](../../../derived/formulas.md#training--training-cap), and [Contracting cap](../../../derived/formulas.md#contracting--contracting-cap).
+
 ## Contracting cap
 
 The Agency finds paid work for its Agents only once it has learned where to look, and each new depth it reaches in its fight against the [Factions](domain-model.md#factions) opens more of it. So the Contracting cap is 0 until a [Lead](domain-model.md#leads-investigations-mission-sites-and-missions) unlocks Contracting, and from then on it rises with the [Contracting cap growth](leads-and-progression.md#glossary). Wins that came before Contracting was unlocked count as well. No Upgrade raises it.
+
+**Formulas:** [Contracting cap](../../../derived/formulas.md#contracting--contracting-cap) and [what raises it](../../../derived/formulas.md#contracting--raising-the-contracting-cap).
 
 # Agency income and upkeep
 
@@ -124,9 +130,13 @@ In every [Advance turn](../foundation/engine-contract.md#player-actions-and-turn
 
 The Agency's income is its funding and the [Work contribution](agents-spec.md#work) of each Agent working on Contracting. So Contracting pays more for a better Agent and less for a worn-down one. Chance plays no part in it, so that it is a dependable source of money.
 
+**Formulas:** [income](../../../derived/formulas.md#money-and-funding--income), [Contracting income](../../../derived/formulas.md#contracting--contracting-income), and [income of one Agent on Contracting](../../../derived/formulas.md#contracting--income-of-one-agent-each-turn).
+
 ## Upkeep
 
 Every Serving Agent costs the same in each Advance turn, whether or not they are working. Upkeep is always paid in full, even when the Agency cannot afford it.
+
+**Formula:** [upkeep each turn](../../../derived/formulas.md#hiring-and-upkeep--upkeep-each-turn).
 
 # Hiring Agents
 
@@ -154,6 +164,8 @@ Every Upgrade improves exactly one value, which its `effect` names, for the whol
 | `health_recovery` | Rate Upgrade | The percent of their [Health](attributes.md#glossary) that an Agent on [Recovery](agents-spec.md#assignments) regains in each Advance turn. |
 
 An Upgrade that improves the Agents improves all of them alike, those hired after the purchase included.
+
+**Formula:** [what an Upgrade adds in all](../../../derived/formulas.md#upgrades--what-an-upgrade-adds-in-all).
 
 # TODOs
 

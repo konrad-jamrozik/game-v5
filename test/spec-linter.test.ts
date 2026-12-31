@@ -1022,6 +1022,56 @@ describe('specification linter', () => {
     })
   })
 
+  describe('what leads to a formula', () => {
+    const alpha = 'docs/specs/design/foundation/alpha.md'
+    const formulas: SourceFile = {
+      path: 'docs/derived/formulas.md',
+      content: lines([
+        '# Formulas',
+        '',
+        '## Price',
+        '',
+        '| What | Formula |',
+        '| --- | --- |',
+        '| Fare | = 2 × weight |',
+      ]),
+    }
+    const codes = (text: string): readonly string[] =>
+      diagnosticCodes([...mutate(validCorpus(), alpha, 'Contract.', text), formulas])
+
+    test.each([
+      ['a sentence that names a formula', 'The fare is worked out by a formula.'],
+      [
+        'a cell that names one',
+        'What costs what:\n\n| What | How |\n| --- | --- |\n| Fare | Worked out by a formula |',
+      ],
+      ['a sentence whose link leads elsewhere', 'The [fare](#rule) is worked out by a formula.'],
+    ])('rejects %s', (_name, text) => {
+      expect(codes(text)).toEqual(['SPEC616'])
+    })
+
+    test.each([
+      ['a link to a row of the formulas', 'The fare comes from [a formula](../../../derived/formulas.md#price--fare).'],
+      [
+        'a link to a row of its own',
+        'See [its formula](#alpha-behavior--fare).\n\n| What | Formula |\n| --- | --- |\n| Fare | = 2 |',
+      ],
+    ])('accepts %s', (_name, text) => {
+      expect(codes(text)).toEqual([])
+    })
+
+    test('rejects a link to a row that is not there', () => {
+      expect(codes('The fare comes from [a formula](../../../derived/formulas.md#price--toll).')).toContain('SPEC304')
+      expect(codes('The fare comes from [a formula](#alpha-behavior--fare).')).toContain('SPEC606')
+    })
+
+    test('lets the documents about documents name a formula', () => {
+      const conventions = 'docs/specs/governance/conventions/spec-conventions.md'
+      const text = 'Every formula has an address.'
+      expect(diagnosticCodes(mutate(validCorpus(), conventions, 'The implicit inventory.', text))).toEqual([])
+    })
+  })
+
   describe('word budgets', () => {
     const alpha = 'docs/specs/design/foundation/alpha.md'
 

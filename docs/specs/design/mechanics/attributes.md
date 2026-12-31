@@ -61,6 +61,8 @@ The rules read the Attribute level alone, never the word and never the Attribute
 
 Attribute points raise it. Each Attribute level costs more of them than the one before it, so that the first come fast and the last take a career. An [Agent](domain-model.md#agency-and-agents) earns them [by the Missions they live through](agents-spec.md#mission-growth) and [by learning at the base](agents-spec.md#training-growth), as many for each of the twelve Attributes. An [Enemy](domain-model.md#combatants) earns none and stays as good as their kind is.
 
+**Formulas:** [Attribute level](../../../derived/formulas.md#growth--attribute-level), [Attribute points from one level to the next](../../../derived/formulas.md#growth--attribute-points-from-a-whole-attribute-level-to-the-next), and [Average level](../../../derived/formulas.md#attributes--average-level).
+
 # Stats
 
 A Stat follows from an Attribute level by one short rule, so that a Player who asks can check it. The rules are of three kinds:
@@ -70,6 +72,8 @@ A Stat follows from an Attribute level by one short rule, so that a Player who a
 - **The content states it for a trained soldier.** What a Weapon does in the hands of one is told by its own numbers, and the Level factor makes them better or worse for everybody else, e.g. a shot straighter. It never makes them nothing, so that the best shooter still misses sometimes.
 
 A trained soldier is as good as an [Enemy](domain-model.md#combatants) who is a Soldier, and that is special for this and for nothing else.
+
+**Formulas of the Stats that follow from each Attribute:** [Toughness](../../../derived/formulas.md#toughness), [Strength](../../../derived/formulas.md#strength), [Speed](../../../derived/formulas.md#speed), [Endurance](../../../derived/formulas.md#endurance), [Shooting accuracy](../../../derived/formulas.md#shooting-accuracy), [Throwing accuracy](../../../derived/formulas.md#throwing-accuracy), [Melee skill](../../../derived/formulas.md#melee-skill), [Stealth](../../../derived/formulas.md#stealth), [Perception](../../../derived/formulas.md#perception), [Composure](../../../derived/formulas.md#composure), [Willpower](../../../derived/formulas.md#willpower), and [Reflexes](../../../derived/formulas.md#reflexes).
 
 # Combatant archetypes
 

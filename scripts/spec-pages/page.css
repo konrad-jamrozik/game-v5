@@ -87,9 +87,16 @@ main > h4 {
   text-decoration: none;
   opacity: 0;
 }
-:is(h2, h3, h4):hover .here,
+:is(h2, h3, h4, tr):hover .here,
 .here:focus-visible {
   opacity: 1;
+}
+tr:target {
+  background: var(--raised);
+}
+.formula {
+  margin-top: 6px;
+  color: var(--soft);
 }
 p {
   margin: 0 0 14px;
