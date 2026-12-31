@@ -14,7 +14,7 @@ const MODE = 'Combat mode'
 const ANSWERS: readonly (readonly [column: string, starts: readonly string[]])[] = [
   ['Campaign mode', ['Autopilot run', 'Campaign estimator', 'Player', NONE]],
   ['Autopilot AI', ['Basic', NONE]],
-  [MODE, ['Tactical – Simultaneous', 'Tactical – Turn-based', 'Modeled odds', 'Mission dice', 'Assumed share', NONE]],
+  [MODE, ['Tactical – Simultaneous', 'Tactical – Turn-based', 'Modeled odds', 'Assumed odds', 'Averages', NONE]],
   ['Combat rating', ['Baseline', 'Variant', NONE]],
   ['Values', ['Baseline', 'Variant']],
 ]

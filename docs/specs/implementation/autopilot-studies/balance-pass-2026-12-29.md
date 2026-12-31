@@ -46,7 +46,7 @@ The Balancing request that the Game designer approved on 2026-12-29:
 | --- | --- |
 | The question | Does the odds model work? How far is the game from each target, and why? |
 | The levels | Level 1 for every [Balance category](../mandatory/balancing.md#glossary): comment on everything, try out nothing, change nothing. Changes that you have decided already are made: less equipment, no Ground factor, and the odds and the quick settling for the [Autopilot](../../design/foundation/engine-contract.md#autopilot). |
-| The Variants | None with another value. Only the cheats of the [Limit cases](../mandatory/balance-pass.md#glossary), e.g. Mission dice. |
+| The Variants | None with another value. Only the cheats of the [Limit cases](../mandatory/balance-pass.md#glossary), e.g. Assumed odds. |
 | The runs | About 2,900 [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map) in steps 7 and 8. The Limit cases in step 5. In steps 10 and 12, 12 [Campaigns](../../design/foundation/core-concepts.md#campaign-and-session) with Tactical combats and 200 with [Modeled odds](../mandatory/result-basis.md#modeled-odds). |
 | The time | 30 hours from the start of step 1, for everything, i.e. building and runs, with one core left free |
 
@@ -60,7 +60,7 @@ The [Balance pass](../mandatory/balance-pass.md#glossary) itself is `b-pjh8`. Th
 | --- | --- | --- | --- |
 | `o-d4o0` | The [Odds sample](../../design/mechanics/odds-of-a-mission.md#glossary): 2,860 Tactical combats, each of another team, 2,293 to learn from and 567 to test by | `4882443` | `odds1` |
 | `tyie` | 12 Campaigns of 100 [Turns](../../design/foundation/engine-contract.md#player-actions-and-turns) with 248 Tactical combats, each fought again with Agents who always hit and with Enemies who always hit | `792cb69` | `plan5-1` to `plan5-12` |
-| 16 [Launches](../../design/ui/screens/autopilot-simulator.md#glossary), each named beside [its result](#what-a-won-mission-costs) | The Limit cases, 40 Campaigns each, in which [Mission dice](../../design/foundation/variants.md#glossary) decide | `792cb69` | `plan5-1` to `plan5-40` |
+| 16 [Launches](../../design/ui/screens/autopilot-simulator.md#glossary), each named beside [its result](#what-a-won-mission-costs) | The Limit cases, 40 Campaigns each, with [Assumed odds](../../design/foundation/variants.md#glossary) | `792cb69` | `plan5-1` to `plan5-40` |
 | `mrpm` | 12 Campaigns of 100 Turns with 262 Tactical combats | `29c1aba` | `pjh8-1` to `pjh8-12` |
 | `i273` | 200 Campaigns of at most 400 Turns with [Modeled odds](../../design/mechanics/odds-of-a-mission.md#glossary) | `29c1aba` | `pjh8-1` to `pjh8-200` |
 
@@ -74,7 +74,7 @@ Nothing was changed, so there is one measurement and no comparison.
 
 | Part of the chart | Campaign mode | Autopilot AI | Combat mode | Combat rating | Values |
 | --- | --- | --- | --- | --- | --- |
-| Fewest Missions Won | [Autopilot run](../../design/ui/screens/autopilot-simulator.md#glossary), 640 Campaigns | Basic, by 120% of the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) | [Mission dice](../mandatory/result-basis.md#mission-dice) | – | Variant, only with [Cheats](../../design/foundation/variants.md#glossary), `792cb69` |
+| Fewest Missions Won | [Autopilot run](../../design/ui/screens/autopilot-simulator.md#glossary), 640 Campaigns | Basic, by 120% of the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) | [Assumed odds](../mandatory/result-basis.md#assumed-odds) | – | Variant, only with [Cheats](../../design/foundation/variants.md#glossary), `792cb69` |
 | Weapons and Armor | – | – | – | Baseline | Baseline, `4882443` |
 | Combat rating and Odds of a Mission | – | – | [Tactical – Simultaneous](../mandatory/result-basis.md#tactical), 567 Combats of `o-d4o0` | Baseline | Baseline, `4882443` |
 | Panic, Response Missions, and Armor worn | Autopilot run, 12 Campaigns, `mrpm` | Basic, by odds of 70% | [Tactical – Simultaneous](../mandatory/result-basis.md#tactical) | – | Baseline, `29c1aba` |
@@ -260,16 +260,16 @@ It is a little too kind, because the 200 Campaigns ended at Turn 146.
 
 ### What a Won Mission costs
 
-In the Limit cases Mission dice decided the Missions, so only the losses and the share of the Missions Won differed. The share holds for the Missions on which the Basic Autopilot AI sent a team. It still left Mission sites alone, and those Expired: that is how Panic ended 21 of the 40 Campaigns in which every Mission was Won with the usual losses.
+In the Limit cases the odds were assumed, so only the losses and the share of the Missions Won differed. The share holds for the Missions on which the Basic Autopilot AI sent a team. It still left Mission sites alone, and those Expired: that is how Panic ended 21 of the 40 Campaigns in which every Mission was Won with the usual losses.
 
-![The number of Campaigns won of 40, by the share of the Missions Won. When nobody is hurt, it rises from none at 50% over 19 of 40 at 70% to all at 100%. With the usual losses, it stays near none up to 90% and reaches 19 of 40 at 100%.](../../../images/visuals/balance-pass-2026-12-29/won-mission-costs.svg 'With the usual losses, even a Player who wins every Mission wins only half of the Campaigns. Each dot stands for 40 Campaigns, with the Combat mode Mission dice.')
+![The number of Campaigns won of 40, by the share of the Missions Won. When nobody is hurt, it rises from none at 50% over 19 of 40 at 70% to all at 100%. With the usual losses, it stays near none up to 90% and reaches 19 of 40 at 100%.](../../../images/visuals/balance-pass-2026-12-29/won-mission-costs.svg 'With the usual losses, even a Player who wins every Mission wins only half of the Campaigns. Each dot stands for 40 Campaigns, with the Combat mode Assumed odds.')
 
 <!-- visual: basis -->
 
 | Part of the chart | Campaign mode | Autopilot AI | Combat mode | Combat rating | Values |
 | --- | --- | --- | --- | --- | --- |
-| Blue, nobody is hurt | Autopilot run, 40 Campaigns for each dot | Basic, by 120% of the Combat rating | [Mission dice](../mandatory/result-basis.md#mission-dice), no losses | Baseline, only to choose the Missions | Variant, only with this [Cheat](../../design/foundation/variants.md#glossary), `792cb69` |
-| Orange, usual losses | Autopilot run, 40 Campaigns for each dot | Basic, by 120% of the Combat rating | [Mission dice](../mandatory/result-basis.md#mission-dice), with the usual losses | Baseline, only to choose the Missions | Variant, only with this Cheat, `792cb69` |
+| Blue, nobody is hurt | Autopilot run, 40 Campaigns for each dot | Basic, by 120% of the Combat rating | [Assumed odds](../mandatory/result-basis.md#assumed-odds), no losses | Baseline, only to choose the Missions | Variant, only with this [Cheat](../../design/foundation/variants.md#glossary), `792cb69` |
+| Orange, usual losses | Autopilot run, 40 Campaigns for each dot | Basic, by 120% of the Combat rating | [Assumed odds](../mandatory/result-basis.md#assumed-odds), with the usual losses | Baseline, only to choose the Missions | Variant, only with this Cheat, `792cb69` |
 
 <!-- visual: legend -->
 
@@ -288,7 +288,7 @@ In the Limit cases Mission dice decided the Missions, so only the losses and the
 | Nobody is hurt | 0, `hw5k` | 6, `x06a` | 19, `976v` | 33, `yyh1` | 36, `047n` | 40, `6pip` |
 | [Usual losses](../mandatory/result-basis.md#glossary): in a Won Mission 6% dead, 5.4% [Incapacitated](../../design/mechanics/combat.md#condition-and-strength-in-a-fight), 31% hurt | 0, `2brc` | 0, `2u2a` | 0, `1na6` | 0, `ybfr` | 1, `y39n` | 19, `zsmg` |
 
-Mission dice hurt a strong team as much as a weak one, and a Tactical combat does not. Of a team that wins with at least twice the Combat rating of the Enemies 2.7% die, and of a weaker one that wins 8.5%. So the truth lies between the two lines.
+Assumed odds hurt a strong team as much as a weak one, and a Tactical combat does not. Of a team that wins with at least twice the Combat rating of the Enemies 2.7% die, and of a weaker one that wins 8.5%. So the truth lies between the two lines.
 
 With no Mission Won, money falls below zero at Turn 64 (`9mre`), and with the usual losses at Turn 83 (`1bmo`). With every Mission Won by a single Agent, all 40 Campaigns end in Victory (`sfy4`, and `lb40` with the usual losses).
 
@@ -530,7 +530,7 @@ The computer fought and played for 4 h 10 min, on 12 threads with one core left 
 
 | Part of the chart | Campaign mode | Autopilot AI | Combat mode | Combat rating | Values |
 | --- | --- | --- | --- | --- | --- |
-| Limit cases, 13:06 | Autopilot run, 640 and 12 Campaigns | Basic, by 120% of the Combat rating | [Mission dice](../mandatory/result-basis.md#mission-dice), and [Tactical – Simultaneous](../mandatory/result-basis.md#tactical) in the 12 | – | Variant, only with Cheats, and the [Baseline](../../design/foundation/variants.md#glossary) in the 12, `792cb69` |
+| Limit cases, 13:06 | Autopilot run, 640 and 12 Campaigns | Basic, by 120% of the Combat rating | [Assumed odds](../mandatory/result-basis.md#assumed-odds), and [Tactical – Simultaneous](../mandatory/result-basis.md#tactical) in the 12 | – | Variant, only with Cheats, and the [Baseline](../../design/foundation/variants.md#glossary) in the 12, `792cb69` |
 | Odds sample, 13:51 to 16:53 | – | – | [Tactical – Simultaneous](../mandatory/result-basis.md#tactical), 2,860 Combats, `o-d4o0` | – | Baseline, `4882443` |
 | Campaigns, 17:53 | Autopilot run, 200 and 12 Campaigns, `i273` and `mrpm` | Basic, by odds of 70% | [Modeled odds](../mandatory/result-basis.md#modeled-odds), and [Tactical – Simultaneous](../mandatory/result-basis.md#tactical) in the 12 | – | Baseline, `29c1aba` |
 | Fights watched again, 18:31 | – | – | [Tactical – Simultaneous](../mandatory/result-basis.md#tactical), 116 Combats of `o-d4o0` | – | Baseline, `4882443` |

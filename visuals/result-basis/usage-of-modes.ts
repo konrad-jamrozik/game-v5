@@ -20,10 +20,10 @@ const SINGLE_COMBATS = '– (single Combats)'
 const SIMULTANEOUS = ['Tactical – Simultaneous']
 
 const ROWS: readonly (readonly [step: PassStep, who: string, made: readonly Made[]])[] = [
-  [PROPOSE, 'The Game designer', [['The estimate, on the Values screen', 'Campaign estimator', ['Assumed share']]]],
+  [PROPOSE, 'The Game designer', [['The estimate, on the Values screen', 'Campaign estimator', ['Averages']]]],
   [SET_VALUES, 'The agent, in minutes', [['Nothing is played', NONE, [NONE]]]],
-  [ESTIMATE, 'The agent, in seconds', [['The estimate', 'Campaign estimator', ['Assumed share']]]],
-  [CHECK_LIMITS, 'The agent, in minutes', [['Limit cases, whole Campaigns', 'Autopilot run', ['Mission dice']]]],
+  [ESTIMATE, 'The agent, in seconds', [['The estimate', 'Campaign estimator', ['Averages']]]],
+  [CHECK_LIMITS, 'The agent, in minutes', [['Limit cases, whole Campaigns', 'Autopilot run', ['Assumed odds']]]],
   [
     FIGHT,
     'The agent, in hours',

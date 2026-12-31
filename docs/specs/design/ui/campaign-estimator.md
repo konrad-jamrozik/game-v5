@@ -5,7 +5,7 @@
 | Spec ID | ESTIM |
 | Family | UI |
 | Audience | Game designer, UI designer, Implementer |
-| Owns | Which questions the Campaign estimator answers, why it works with averages, what it assumes of the Player, how far it can be trusted, and where it is seen. |
+| Owns | Which questions the Campaign estimator answers, why it works with averages, how each average is obtained, how far it can be trusted, and where it is seen. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -20,7 +20,7 @@ It is an estimate and no result. It shows early that something is far off, and s
 
 | Term | Definition |
 | --- | --- |
-| Campaign estimator | The calculation that tells how a [Campaign](../foundation/core-concepts.md#campaign-and-session) goes on average, [Turn](../foundation/engine-contract.md#player-actions-and-turns) after Turn, from the values of the game and from what is assumed of the Player. |
+| Campaign estimator | The calculation that tells how a [Campaign](../foundation/core-concepts.md#campaign-and-session) goes on average, [Turn](../foundation/engine-contract.md#player-actions-and-turns) after Turn, from the values of the game and from [what a Player does on average](#how-the-averages-are-obtained). |
 
 # What it answers
 
@@ -36,17 +36,62 @@ Chance makes every Campaign different, e.g. by who is Killed. Hundreds of Campai
 
 This has a price: it knows only the average Agent. A Player sends their best Agents, who stand well above the average. So a real team is rather stronger than the estimated one.
 
-Whatever the rules of a Campaign decide is asked of those rules, e.g. what an Agent on Contracting earns. The Campaign estimator has no rules of its own for it, which could stay behind when the game changes.
+# How the averages are obtained
 
-# What it assumes of the Player
+An average is obtained in one of two ways. What the game does by itself is worked out from its values. What a Player does with it cannot be worked out, so it was counted in Campaigns that were played. The Game designer can also replace any of the counted averages by an assumption:
 
-The values do not tell how a Player plays. So that is assumed, and the Game designer can change each assumption. At first the Player is assumed to do what the Basic Autopilot AI does in its own Campaigns, so that the estimate can be laid beside them:
+| What is averaged | How the average is obtained | When it changes |
+| --- | --- | --- |
+| [What the rules decide](#what-the-rules-decide), e.g. the money of a Turn | Worked out by a formula. Nothing is played for it. | At once with every value of the game, also with that of a [Variant](../foundation/variants.md#glossary) |
+| [What the Player does, and how they fare](#what-the-player-does-and-how-they-fare), e.g. how many of their Missions they win | Counted in whole Campaigns that the Basic Autopilot AI played with [Tactical combats](../mechanics/tactical-combat.md#combat-map), averaged over all of them, and rounded. A few were adjusted by hand. | Only when an agent counts it anew and writes it into the Campaign estimator, so not with a value |
+| What the Game designer sets in place of a counted average | Not at all: it is an assumption then, and the estimate names it as one | When they set it |
 
-- **How many of their Missions they win:** every estimate comes three times, for the Player as assumed, for one who wins more, and for one who wins fewer. Where these lie far apart, the Combats decide the Campaign, and no price will.
-- **How many Agents they send:** a part of all of them, because the others work, train, or recover. Little matters as much. The more go, the stronger the Enemies whom they can defeat, and the fewer Response Mission sites Expire.
-- **On which Missions they go:** only on those for which their Combat rating is high enough. Every other Response Mission site Expires. So a weak Agency loses by Panic, as it does in a Campaign, and not by sending Agents where they cannot win. How high is enough is assumed lower than for a real team, because in a Campaign the best Agents go and not the average ones.
-- **How often they go on an Initiative Mission:** this matters much as well, because these Missions bring the most money. The Player wins one kind of them after the other for each [Faction](../mechanics/domain-model.md#factions), as a Victory demands. While they are too weak for the next kind, they go on the strongest one before it again.
-- **How they share out their Agents and their money:** in the same way in every Turn, e.g. a tenth of the Agents in Training, and as many of one Upgrade as of another. A clever Player does better, because they buy what they lack the most.
+Nothing else goes into them. In particular they come neither from the [Odds model](../mechanics/odds-of-a-mission.md#glossary) nor from Campaigns with [Assumed odds](../foundation/variants.md#glossary).
+
+## What the rules decide
+
+Whatever the rules of a Campaign decide is asked of those rules, e.g. what an Agent on Contracting earns. The Campaign estimator has no rules of its own for it, which could stay behind when the game changes. Where the game leaves something to chance, its average is worked out as well:
+
+- **A range:** its middle counts, e.g. for the progress that a [Lead](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) needs.
+- **A chance:** it counts as a part. E.g., where a Turn of Training succeeds in 60 of 100 cases, each Agent in Training gains 0.6 of what a success brings.
+- **When the Factions act:** each kind of [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) appears in each Turn as the part of one that is due on average, e.g. 0.3 of a Response Mission site.
+
+## What the Player does, and how they fare
+
+These averages were counted on 2026-12-29 in `mrpm`, i.e. 12 Campaigns of 100 Turns, in which the Basic Autopilot AI fought 262 Tactical combats. The Campaign estimator knows only average Agents, and a Player sends their best ones. So two averages could not be taken over as they were counted. They were adjusted until the estimate came out like these Campaigns:
+
+| Average | What the estimator uses | How it was obtained | What it does |
+| --- | --- | --- | --- |
+| Missions Won, of those on which a team goes | 90% | Counted: 88% | Every estimate comes three times: with this share, with 10 more of 100 Missions Won, and with 10 fewer. Where these lie far apart, the Combats decide the Campaign, and no price will. |
+| Agents [Killed](../mechanics/agents-spec.md#agent-statuses), of those who go on a Mission that is Won | 6% | Counted: about 6.5% | It lowers the number of Agents, and with it the Average level, which grows only in those who live. |
+| Agents Killed, of those who go on a Mission that is Lost | 40% | Counted: about 43% | The same, and their equipment is lost with them. |
+| Agents who go on each Mission, of all Agents | 25% | Adjusted | Little matters as much. The more go, the stronger the Enemies whom they can defeat, and the fewer Response Mission sites Expire. The others work, train, or recover. |
+| The Combat rating from which a team goes, in percent of that of the Enemies | 100% | Adjusted. A real team needs about 120%, but its Agents are about a quarter better than the average ones. | Every Response Mission site for which they are too weak Expires. So a weak Agency loses by Panic, as it does in a Campaign, and not by sending Agents where they cannot win. |
+| Turns from one Initiative Mission to the next, at least | 10 | An earlier guess of the agent that nobody has counted. It was kept, because the estimate fits with it. | These Missions bring the most money. The Player wins one kind of them after the other for each [Faction](../mechanics/domain-model.md#factions), as a Victory demands. While they are too weak for the next kind, they go on the strongest one before it again. |
+| Agents on [Contracting](../mechanics/agents-spec.md#assignments), of all Agents | 40% | Counted: about 36%. It was set a little higher, because the [Contracting cap](../mechanics/economy-and-upgrades.md#glossary) limits them in the estimate as well. | It brings money in every Turn. |
+| Agents in [Training](../mechanics/agents-spec.md#assignments), of all Agents | 10% | Counted: about 11% | It raises the Average level. |
+| Agents who investigate | 2 | Counted: about 2 | They find the [Initiative Mission sites](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions). |
+| Money for new Agents, of all that is left after the upkeep | 20% | Counted: about 20% | It sets how fast the Agency grows. |
+| Money for equipment, of all that is left after the upkeep | 5% | Counted: about 6% | It makes a team stronger. The rest of the money buys [Upgrades](../mechanics/domain-model.md#agency-and-agents), as many of one as of another. A clever Player does better, because they buy what they lack the most. |
+
+With these averages the estimate comes close to the Campaigns in which they were counted: after Turn 100, Panic is at 42% in both, and 19 Missions are Won in both. Nothing was adjusted by what came after Turn 100.
+
+## How a Turn is worked out
+
+The estimate begins with what a new Campaign has, and then goes through the same six steps in each Turn:
+
+1. **Spend the money:** the upkeep of a Turn is kept back. The rest is divided among new Agents, equipment, and Upgrades.
+2. **See who can go:** the team is a part of all Agents, and at most as many as the [Transport cap](../mechanics/domain-model.md#agency-and-agents) and the Mission site allow. What they carry follows from the money that was spent on equipment, and their Combat rating from that and from their Average level.
+3. **Find the Mission sites:** those of the Factions appear in parts, and an Initiative Mission site is found once the investigators have made enough progress.
+4. **Go on the Missions:** where the Combat rating is high enough, the team goes, and the average share counts as Won. Every other Response Mission site Expires.
+5. **Count what it brings:** money, Funding, and Panic change by the Won, the Lost, and the Expired part of each. Contracting and Funding bring their money too.
+6. **Count the Agents:** those who are Killed are taken off. What the others learn by Missions and Training is spread evenly over all Agents.
+
+What is left at the end is what the next Turn begins with. E.g., the Agency has 40 Agents, and 0.3 of a Response Mission site appears, for which they are strong enough:
+
+- **Who goes:** a team is 25% of 40, i.e. 10 Agents. To 0.3 of a Mission site go 0.3 × 10 = 3 Agents.
+- **Won and Lost:** 0.3 × 90% = 0.27 of a Mission is Won, and 0.03 is Lost.
+- **Killed:** 2.7 Agents went on the Won part, of whom 6% are Killed, and 0.3 on the Lost part, of whom 40% are Killed. That is 0.16 + 0.12 = 0.28 Agents in this Turn, or about one in every four Turns like it.
 
 # How far it can be trusted
 
@@ -54,9 +99,9 @@ The Campaign estimator is right about directions, and only rough about numbers:
 
 - **A comparison is better than a number:** two estimates that assume the same differ only by the values. So how much sooner something happens after a change is more certain than the Turn in which it happens.
 - **The first 100 Turns are better than later ones:** there it comes close to what the Basic Autopilot AI has in its Campaigns. Every mistake grows from Turn to Turn, because what is won today pays for tomorrow.
-- **It knows nothing of the Combats:** how many Missions are Won is assumed, so a better Weapon wins no more of them. It shows only in the Combat rating, and so in where the Player dares to go.
+- **It knows nothing of the Combats:** how many Missions are Won is set beforehand, so a better Weapon wins no more of them. It shows only in the Combat rating, and so in where the Player dares to go.
 
-When real Campaigns lie far from the estimate, the assumptions are corrected first, e.g. how many Agents a Lost Mission costs. The Campaign estimator itself stays as simple as it is. Whatever it cannot tell, a Campaign that is played tells better.
+When real Campaigns lie far from the estimate, what the Player does is counted anew first, e.g. how many Agents a Lost Mission costs. The Campaign estimator itself stays as simple as it is. Whatever it cannot tell, a Campaign that is played tells better.
 
 # Where it is seen
 

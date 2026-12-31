@@ -40,7 +40,7 @@ It also says how the graphical user interface looks as a whole, so that a new sc
 
 ## Campaign Estimator
 
-[Campaign Estimator](campaign-estimator.md) answers _how does a Campaign go on average with these values?_ It says what is assumed of the Player for it, and how far the estimate can be trusted.
+[Campaign Estimator](campaign-estimator.md) answers _how does a Campaign go on average with these values?_ It says how each average is obtained, and how far the estimate can be trusted.
 
 ## Screens
 

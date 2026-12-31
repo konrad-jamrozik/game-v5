@@ -357,9 +357,9 @@ describe('the drawings of the documents', () => {
       visualsOf(parseDocument({ path: study, content: `${image}\n\n${tables}${legend}\n\n${numbersTable(1)}` }))
         .findings
     const at = `${study}:1:`
-    expect(findingsWith(basisWith('[Mission dice](../mandatory/result-basis.md#mission-dice), no losses'))).toEqual([])
-    expect(findingsWith(basisWith('Mission dice, no losses'))).toEqual([
-      `${at} the Combat mode of "Line" must be a link to "result-basis.md#mission-dice".`,
+    expect(findingsWith(basisWith('[Assumed odds](../mandatory/result-basis.md#assumed-odds), no losses'))).toEqual([])
+    expect(findingsWith(basisWith('Assumed odds, no losses'))).toEqual([
+      `${at} the Combat mode of "Line" must be a link to "result-basis.md#assumed-odds".`,
     ])
     expect(findingsWith('')).toEqual([
       `${at} the chart "parcels/weight" needs a Result basis, i.e. a table marked "basis" directly below it.`,
@@ -368,7 +368,7 @@ describe('the drawings of the documents', () => {
       findingsWith(basisWith('[Tactical – Turn-based](../mandatory/result-basis.md#tactical), 3 Combats')),
     ).toEqual([])
     expect(findingsWith(basisWith('Dice'))).toEqual([
-      `${at} the Result basis of "Line" has "Dice" under "Combat mode", which begins with none of: Tactical – Simultaneous; Tactical – Turn-based; Modeled odds; Mission dice; Assumed share; –.`,
+      `${at} the Result basis of "Line" has "Dice" under "Combat mode", which begins with none of: Tactical – Simultaneous; Tactical – Turn-based; Modeled odds; Assumed odds; Averages; –.`,
     ])
     expect(findingsWith(basisWith('–').replace('Combat rating', 'Rating'))).toEqual([
       `${at} a Result basis has the columns Campaign mode, Autopilot AI, Combat mode, Combat rating, Values after its first one.`,
