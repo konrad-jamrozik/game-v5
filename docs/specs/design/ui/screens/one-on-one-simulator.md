@@ -48,7 +48,14 @@ The counts belong to the setup with which they were fought. Once a setup changes
 
 The Duels and the Compared Stats follow [the Variant that is tried](main-menu.md#the-variant-that-is-tried), which the screen names. Both setups, the Duel distance, the Combat mode, and how many Duels are fought are kept for the next [Session](../../foundation/core-concepts.md#campaign-and-session) in a [Global configuration](../../foundation/engine-contract.md#persisted-data) setting of the screen's own, so that a comparison is taken up where it was left.
 
+# Screenshot
+
+The One-on-one simulator as the game draws it:
+
+![One-on-one simulator Screenshot](../../../../images/screens/one-on-one-simulator.png)
+
+_Captured on 2026-12-31 12:14 UTC._
+
 # TODOs
 
-- TODO (later): A [Screenshot](../visual-design.md#glossary) of the One-on-one simulator.
 - TODO (decide): Whether a Duel can be watched on a [Map view](combat-simulator.md#glossary), as a fight of the [Test Suite Screen](test-suite-screen.md) is, so that the Game designer sees why a count came out as it did.

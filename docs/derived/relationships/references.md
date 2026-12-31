@@ -73,7 +73,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 15 | ESTIM Campaign Estimator | AGENT, ATTR, COMBAT, CORE, DOM, ECON, ENG, EQUIP, FACTION, MISSION, ODDS, TCOMBAT, VARIANT |
 | 15 | SITP Situation Panel | AGENT, CORE, DOM, ENG, GUI |
 | 15 | TSUM Turn Summary | AGENT, CORE, CSTATE, DOM, ENG, GUI |
-| 15 | VALUES Values Screen | AGENT, COMBAT, CORE, DOM, ENG, TCOMBAT, VARIANT |
+| 15 | VALUES Values Screen | AGENT, ATTR, COMBAT, CORE, DOM, ENG, TCOMBAT, TDETECT, VARIANT |
 | 16 | MVIEW Missions View | AGENT, ATTR, AVIEW, COMBAT, DOM, ENG, EQUIP, MISSION, TCOMBAT |
 | 16 | SOUNDS Sounds | CORE, CRPLAY, DOM, ENG, QCOMBAT, TCOMBAT, TSUM |
 | 16 | TUTOR Tutorials | AGENT, COMP, CORE, DOM, ENG, GUI, TSUM |
@@ -82,7 +82,7 @@ A → B means A is referenced by B: the text of B links to A. Layer 1 is drawn a
 | 18 | MAPED Combat Map Editor | CORE, CSIM, DOM, ENG, MAPGEN, TCOMBAT |
 | 18 | MSCR Mission Screen | CORE, CSIM, DOM, ENG, TCOMBAT, VIS |
 | 18 | MUSIC Music | CORE, CSIM, ENG, GUI, LIFE |
-| 18 | OSIM One-on-one Simulator | AGENT, ATTR, CORE, CSIM, DOM, DUEL, ENG, TCOMBAT, VARIANT, VIS |
+| 18 | OSIM One-on-one Simulator | AGENT, ATTR, CORE, CSIM, DOM, DUEL, ENG, TCOMBAT, VARIANT |
 | 18 | QSIM Quick Combat Simulator | COMBAT, CORE, CRPLAY, CSIM, DOM, QCOMBAT, TCOMBAT |
 | 18 | SSIM Shooting Simulator | COMBAT, CORE, CRPLAY, CSIM, DOM, ENG, NUMBERS, TCOMBAT |
 | 19 | CSCR Campaign Screen | AGENT, CORE, DOM, ENDING, ENG, GUI, MSCR, SITP, TCOMBAT, TSUM |

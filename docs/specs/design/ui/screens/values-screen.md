@@ -31,7 +31,7 @@ The Values screen is a tool of the Game designer, so [the gate of the simulators
 
 # Layout
 
-What the Game designer weighs against each other stands on one tab: what a Combat depends on, [the formula](../../../../derived/formulas.md#combat-rating) of the [Combat rating](../../mechanics/combat.md#condition-and-strength-in-a-fight), the Agents, the money, the [Leads](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), the Factions, and a whole [Campaign](../../foundation/core-concepts.md#campaign-and-session). A further tab has every number of the rules and of the [Basic Autopilot AI](../../autopilot-ais/basic-autopilot-ai.md#glossary) under the name that it has in a [Variant](../../foundation/variants.md#groups-of-values), so that also what no other tab shows can be found and changed.
+What the Game designer weighs against each other stands on one tab: what a Combat depends on, who notices whom in it, [the formula](../../../../derived/formulas.md#combat-rating) of the [Combat rating](../../mechanics/combat.md#condition-and-strength-in-a-fight), the Agents, the [Attribute points](../../mechanics/attributes.md#attribute-levels), the money, the [Leads](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions), the Factions, and a whole [Campaign](../../foundation/core-concepts.md#campaign-and-session). A further tab has every number of the rules and of the [Basic Autopilot AI](../../autopilot-ais/basic-autopilot-ai.md#glossary) under the name that it has in a [Variant](../../foundation/variants.md#groups-of-values), so that also what no other tab shows can be found and changed.
 
 A change is easily forgotten once another tab is open. So the changed values stand beside every tab, each with the value of the game, and each can be taken back there.
 
@@ -39,7 +39,9 @@ A change is easily forgotten once another tab is open. So the changed values sta
 
 The Game designer has questions, and no single value answers them. So each tab works out the answers beside its values:
 
+- **Stealth and Perception:** on which [Tiles](../../mechanics/tactical-combat.md#combat-map) in front of a [Combatant](../../mechanics/domain-model.md#combatants) does an opponent who steps there get noticed, and with which [Detection chance](../../mechanics/tactical-detection.md#glossary)? How do the [Stealth and the Perception](../../mechanics/attributes.md#the-twelve-attributes) of the two, the [Step type](../../mechanics/tactical-combat.md#position-and-sight), and cover change it? The screen draws it on bare ground, Tile by Tile, as a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) works it out.
 - **Agents:** for how many [Turns](../../foundation/engine-contract.md#player-actions-and-turns) in a row can an [Agent](../../mechanics/domain-model.md#agency-and-agents) work before they are too tired, and how long does their [Recovery](../../mechanics/agents-spec.md#assignments) take? After how many Missions are they a level better?
+- **[Attribute points](../../mechanics/attributes.md#glossary):** what does each [Attribute level](../../mechanics/attributes.md#attribute-levels) cost, and the whole way to it from level 0? How many times as much does a high level cost as a low one? After how many Missions, or Turns of [Training](../../mechanics/agents-spec.md#training-growth), does a new Agent reach each level?
 - **Money:** after how many Turns has a new Agent earned what it cost to hire them? How many Agents have to earn money so that all the others can be paid?
 - **Leads:** how many Turns does a team need for all [Leads](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) of a [Faction](../../mechanics/domain-model.md#factions), and for the whole way to a Victory?
 - **Factions:** from which Turn on does a Faction do what? How do [Panic](../../mechanics/domain-model.md#campaign-standing), the money, and the strength of the [Enemies](../../mechanics/domain-model.md#combatants) grow over a [Campaign](../../foundation/core-concepts.md#campaign-and-session)?
@@ -47,7 +49,9 @@ The Game designer has questions, and no single value answers them. So each tab w
 
 What follows is worked out by the [formulas of the game](../../../../derived/formulas.md), and never by some of the screen that only resemble them. Some answers also depend on what a Player does, or on chance. For these the Game designer sets what is assumed, e.g. how many of the Response Missions are won, and the screen shows what is to be expected on average. The tab "Campaign" goes by the [formulas of the Campaign estimator](../../designer-tools/campaign-estimator.md#how-a-turn-is-worked-out).
 
-On that tab, what is assumed and the values that matter the most stand beside lines that move as soon as something is changed. While a [Variant](../../foundation/variants.md#glossary) is tried, the lines of the game as it is stay beside them, because the difference is what counts.
+Some values are judged better by a drawing than by their number, e.g. what each Attribute level costs. Beside such a value stands a slider. While it is dragged, the drawings follow it at once, and once it is let go, the value becomes part of the [Variant](../../foundation/variants.md#glossary) that is tried, as a typed one does. So the Game designer feels out a value before they keep it.
+
+On the tab "Campaign", what is assumed and the values that matter the most stand beside lines that move as soon as something is changed. While a [Variant](../../foundation/variants.md#glossary) is tried, the lines of the game as it is stay beside them, because the difference is what counts.
 
 # The Test team
 

@@ -70,7 +70,7 @@ These Set-aside tasks need nothing from the Game designer at the moment.
 
 # What the specifications leave for later
 
-69 TODOs are planned for later and ask for no decision. Each stands in the specification that it belongs to.
+68 TODOs are planned for later and ask for no decision. Each stands in the specification that it belongs to.
 
 ## Conventions
 
@@ -163,8 +163,6 @@ These Set-aside tasks need nothing from the Game designer at the moment.
   - Opening an article from elsewhere in the graphical user interface, e.g. from the word "exhaustion" in the Agents View.
   - Searching the text of articles as well as their displayed titles.
   - Values of the current [Campaign](../../design/foundation/core-concepts.md#campaign-and-session) in a [Data sheet](../../design/ui/screens/compendium-view.md#subject-data-sheets), e.g. whether a Faction is Eliminated or how often an Upgrade was acquired.
-- [One-on-one Simulator](../../design/ui/screens/one-on-one-simulator.md#todos)
-  - A [Screenshot](../../design/ui/visual-design.md#glossary) of the One-on-one simulator.
 - [Quick Combat Simulator](../../design/ui/screens/quick-combat-simulator.md#todos)
   - Limited [Ammo](../../design/mechanics/combat.md#ammo) in the Quick combat simulator, other than through a [Tactical setup seed](../../design/ui/screens/quick-combat-simulator.md#seed).
 - [Tactical Recordings](../../design/ui/tactical-recordings.md#todos)
