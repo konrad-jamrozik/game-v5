@@ -48,6 +48,7 @@ The others are tools of the Game designer, hidden until the Game designer asks f
 
 - [Autopilot Simulator](screens/autopilot-simulator.md): an [Autopilot AI](../foundation/engine-contract.md#principals-and-access) plays whole Campaigns, which are summed up together, and each [Combat](../mechanics/combat.md#combat-rounds-and-results) of them is watched and fought again.
 - [Combat Simulator](screens/combat-simulator.md): two teams of the Game designer's choosing fight a [Tactical combat](../mechanics/tactical-combat.md#combat-map) on a [Combat map](../mechanics/tactical-combat.md#combat-map) in three dimensions, or [Quick combats](../mechanics/quick-combat.md#glossary) in its part for them, the [Quick Combat Simulator](screens/quick-combat-simulator.md).
+- [One-on-one Simulator](screens/one-on-one-simulator.md): two [Combatants](../mechanics/domain-model.md#combatants) of the Game designer's choosing are laid side by side, [Stat](../mechanics/attributes.md#glossary) by Stat, and fight [Duels](../designer-tools/duels.md#glossary).
 - [Shooting Simulator](screens/shooting-simulator.md): the shots of one shooter at one target are measured and tuned.
 - [Tactics Simulator](screens/tactics-simulator.md): the Game designer watches how the Tactical AI of each side fights in a small situation, and reads why.
 - [Test Suite Screen](screens/test-suite-screen.md): every fight by which the Tactical AI is judged is listed and watched again.

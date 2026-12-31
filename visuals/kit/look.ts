@@ -28,6 +28,12 @@ export const COLORS = {
   partlyText: '#EBD88F',
   onBlue: '#07131C',
   onAccent: '#1C0D02',
+  /**
+   * The colours of the Attribute levels below 4 and from 4 to below 8, as the game shows them. Those from 8 to below 10
+   * and from 10 on are `blue` and `orange`.
+   */
+  untrained: '#A89C86',
+  trained: '#23A889',
 } as const
 
 export type ColorName = keyof typeof COLORS
@@ -122,6 +128,11 @@ export const SHAPE_LOOKS = {
   goodFill: `fill:${COLORS.good}`,
   careFill: `fill:${COLORS.gold}`,
   badFill: `fill:${COLORS.bad}`,
+  /** The four ranges of an Attribute level, in the colours in which the game shows them. */
+  untrainedFill: `fill:${COLORS.untrained}`,
+  trainedFill: `fill:${COLORS.trained}`,
+  eliteFill: `fill:${COLORS.blue}`,
+  legendFill: `fill:${COLORS.orange}`,
   strongFill: `fill:${COLORS.strong}`,
   partlyFill: `fill:${COLORS.partly}`,
   partlyOpen: `fill:${COLORS.partly};stroke:${COLORS.partlyText};stroke-width:1.5;stroke-dasharray:6 5`,

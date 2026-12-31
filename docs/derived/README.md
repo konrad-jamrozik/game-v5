@@ -18,8 +18,8 @@ These informative views are derived from the registered Markdown specifications.
 | Design             | Foundation        | 18             |
 | Design             | Mechanics         | 21             |
 | Design             | Content           | 1              |
-| Design             | Designer Tools    | 1              |
-| Design             | UI                | 31             |
+| Design             | Designer Tools    | 2              |
+| Design             | UI                | 32             |
 | Design             | Autopilot AIs     | 2              |
 | Implementation     | Mandatory         | 11             |
 | Implementation     | Guidance          | 6              |
@@ -106,6 +106,7 @@ These informative views are derived from the registered Markdown specifications.
 
 | ID | Document | Owns |
 | --- | --- | --- |
+| DUEL | [Duels](../specs/design/designer-tools/duels.md) | What a Duel is, how the two Combatants of one are set up, on which ground and how it is fought, what is counted of many Duels, which Stats of the two are laid side by side, and how far the counts can be trusted. |
 | ESTIM | [Campaign Estimator](../specs/design/designer-tools/campaign-estimator.md) | Which questions the Campaign estimator answers, why it works with averages, how each average is obtained, by which formulas it goes from Turn to Turn, and how far it can be trusted. |
 
 ## UI
@@ -128,6 +129,7 @@ These informative views are derived from the registered Markdown specifications.
 | MSCR | [Mission Screen](../specs/design/ui/screens/mission-screen.md) | What the Mission screen is for, what of the Combat simulator it has and what it leaves out, and what it tells the Player of the Enemies. |
 | MUSIC | [Music](../specs/design/ui/music.md) | What the music of the graphical user interface is for and how it should feel, what the Soundtrack is and how a Track is added to it, when music plays, and what the Player decides about it. |
 | MVIEW | [Missions View](../specs/design/ui/screens/missions-view.md) | What the Missions View of the Campaign screen is for, what its Deploy grid is, and why it shows Mission sites, their Combat maps, teams, and the Items open to a team the way it does. |
+| OSIM | [One-on-one Simulator](../specs/design/ui/screens/one-on-one-simulator.md) | What the One-on-one simulator is for, how the two Combatants are set up on it, and what stands beside what, so that who is better and why read together. |
 | PCAT | [Piece Catalogue](../specs/design/ui/screens/piece-catalogue.md) | What the Piece catalogue of the Combat simulator is for, what a kind of Piece is set against in it, and why a Piece is broken there as in a fight. |
 | QSIM | [Quick Combat Simulator](../specs/design/ui/screens/quick-combat-simulator.md) | What the Quick combat simulator is for, why it stands apart from a Campaign, what it shares with the rest of the Combat simulator, how the teams it sets against each other come about, and what it tells of many Quick combats of the same teams. |
 | SITP | [Situation Panel](../specs/design/ui/screens/situation-panel.md) | What the Situation panel of the Campaign screen keeps in the Player's view, and why. |

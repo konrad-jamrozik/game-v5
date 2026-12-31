@@ -14,9 +14,13 @@ How a tool looks on a screen is no matter of this family. The UI family says tha
 
 [Campaign Estimator](campaign-estimator.md) answers _how does a Campaign go on average with these values?_ It says how each average is obtained, how the estimate goes [from Turn to Turn](campaign-estimator.md#how-a-turn-is-worked-out), and how far it can be trusted.
 
+## Duels
+
+[Duels](duels.md) answers _which of two Combatants is the better one, and why?_ It says how the two are set up, on which ground they fight, what is counted of many Duels, and which Stats of the two are laid side by side.
+
 # How they relate
 
-A tool works out its results by the rules of the game, so this family builds on Foundation and Mechanics. The UI family builds on it in turn: the Values Screen shows what the Campaign Estimator works out. The specifications of a Balance pass, in the Mandatory family, say when which tool is used.
+A tool works out its results by the rules of the game, so this family builds on Foundation and Mechanics. The UI family builds on it in turn: the Values Screen shows what the Campaign Estimator works out, and the One-on-one Simulator what Duels count. The specifications of a Balance pass, in the Mandatory family, say when which tool is used.
 
 <!-- generated:family-diagram:start -->
 
@@ -24,7 +28,7 @@ _Generated from the links between the specifications by `npm run docs:generate`;
 
 ## Within the family
 
-This family has a single specification, so there are no references within it.
+No specification of this family links another specification of it.
 
 ## Across families
 

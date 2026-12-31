@@ -57,6 +57,38 @@ The twelve are four of the body, the four Combat skills, and four of the mind an
 
 An Attribute level is read as a word first and as a number beside it. The word belongs to the whole part of the number, and the rest tells how far the Combatant is on the way to the next word. The Combat skills have words of their own, because nobody is a professional at being strong, e.g. "Average professional" beside "Average". Both lists of words run along the same numbers, so that an Attribute level is equally good whichever word it has. Past the last word the list goes on by counting, e.g. "Superhuman II".
 
+The two lists stand side by side, the highest Attribute level at the top, as on a ladder. Beside each Attribute level stand the Combatant archetypes whose Attribute level it is, so that a Player who reads a word knows whom it matches: a new [Agent](domain-model.md#agency-and-agents) stands where the AgentArchetype stands, and each kind of [Enemy](domain-model.md#combatants) where their EnemyArchetype stands.
+
+![A ladder of the Attribute levels from 0 at the bottom to 13 at the top. Each row gives the Attribute level, the word of a Combat skill, the word of any other Attribute, and who stands there, i.e. the Combatant archetypes of the game data whose Attribute level it is. Thick lines part the four ranges of colour: 0 to 3, 4 to 7, 8 and 9, and 10 and more.](../../../images/visuals/attributes/attribute-ladder.svg 'The words of the Attribute levels, in the colours in which the game shows them, and who stands there in the game data of today.')
+
+<!-- visual: legend -->
+
+| What is drawn | What it shows | Where it comes from |
+| --- | --- | --- |
+| The number at the left of a row | The whole part of an Attribute level | Decided: every whole number from 0 up has a word, and the ladder ends at the last word |
+| The two words of a row, in the colour of its range | The word of a Combat skill, and the word of any other Attribute, at that Attribute level | Decided by the Game designer, and listed in the table below |
+| The colour of a row, and the four boxes at the bottom | The range of the Attribute level: 0 to 3, 4 to 7, 8 and 9, and 10 and more | The colours in which the game shows an Attribute level on every screen |
+| The names at the right of a row | Who stands there: each Combatant archetype whose `level` is that Attribute level | Read from the game data of today, i.e. the [AgentArchetype](agents-spec.md#agentarchetype) and each [EnemyArchetype](combat.md#enemyarchetype) |
+
+<!-- visual: numbers -->
+
+| Attribute level | Word of a Combat skill | Word of any other Attribute |
+| --------------- | ---------------------- | --------------------------- |
+| 0               | Nonexistent            | Abysmal                     |
+| 1               | Dabbling               | Feeble                      |
+| 2               | Amateur                | Poor                        |
+| 3               | Aspirant               | Weak                        |
+| 4               | Junior professional    | Subpar                      |
+| 5               | Average professional   | Average                     |
+| 6               | Solid professional     | Solid                       |
+| 7               | Superb professional    | Superb                      |
+| 8               | Elite                  | Elite                       |
+| 9               | Super-elite            | Super-elite                 |
+| 10              | Master                 | World-class                 |
+| 11              | Grandmaster            | Epic                        |
+| 12              | Legend                 | Legendary                   |
+| 13              | Superhuman             | Superhuman                  |
+
 The rules read the Attribute level alone, never the word and never the Attribute points, and a part of an Attribute level brings a part of what a whole one does.
 
 Attribute points raise it. Each Attribute level costs more of them than the one before it, so that the first come fast and the last take a career. An [Agent](domain-model.md#agency-and-agents) earns them [by the Missions they live through](agents-spec.md#mission-growth) and [by learning at the base](agents-spec.md#training-growth), as many for each of the twelve Attributes. An [Enemy](domain-model.md#combatants) earns none and stays as good as their kind is.

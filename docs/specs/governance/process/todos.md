@@ -23,7 +23,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 
 # What waits for the Game designer
 
-20 Set-aside tasks and 5 TODOs go on only after the Game designer has decided or tried something.
+20 Set-aside tasks and 6 TODOs go on only after the Game designer has decided or tried something.
 
 ## Tasks
 
@@ -57,6 +57,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 - [Developer Access](../../design/foundation/developer-access.md#todos): Define the terms of the [Inspection contract](../../design/foundation/developer-access.md#inspection-contract) without duplicating shared definitions, and add them to the Glossary.
 - [Developer Access](../../design/foundation/developer-access.md#todos): State which further [Player cheat actions](../../design/foundation/developer-access.md#player-cheat-actions) are needed beyond adding money and adding Agents.
 - [Leads and Progression](../../design/mechanics/leads-and-progression.md#todos): Decide whether the [Turn report](../../design/foundation/campaign-state.md#glossary) holds the Faction that a Lead's completion made Eliminated, and the Campaign that a Lead's completion won, as it holds both for a Won Mission; today the player learns of them only from the Faction and from the [Campaign ending](../../design/mechanics/domain-model.md#campaign-standing).
+- [One-on-one Simulator](../../design/ui/screens/one-on-one-simulator.md#todos): Whether a Duel can be watched on a [Map view](../../design/ui/screens/combat-simulator.md#glossary), as a fight of the [Test Suite Screen](../../design/ui/screens/test-suite-screen.md) is, so that the Game designer sees why a count came out as it did.
 
 # What waits for something else
 
@@ -69,7 +70,7 @@ These Set-aside tasks need nothing from the Game designer at the moment.
 
 # What the specifications leave for later
 
-68 TODOs are planned for later and ask for no decision. Each stands in the specification that it belongs to.
+69 TODOs are planned for later and ask for no decision. Each stands in the specification that it belongs to.
 
 ## Conventions
 
@@ -162,6 +163,8 @@ These Set-aside tasks need nothing from the Game designer at the moment.
   - Opening an article from elsewhere in the graphical user interface, e.g. from the word "exhaustion" in the Agents View.
   - Searching the text of articles as well as their displayed titles.
   - Values of the current [Campaign](../../design/foundation/core-concepts.md#campaign-and-session) in a [Data sheet](../../design/ui/screens/compendium-view.md#subject-data-sheets), e.g. whether a Faction is Eliminated or how often an Upgrade was acquired.
+- [One-on-one Simulator](../../design/ui/screens/one-on-one-simulator.md#todos)
+  - A [Screenshot](../../design/ui/visual-design.md#glossary) of the One-on-one simulator.
 - [Quick Combat Simulator](../../design/ui/screens/quick-combat-simulator.md#todos)
   - Limited [Ammo](../../design/mechanics/combat.md#ammo) in the Quick combat simulator, other than through a [Tactical setup seed](../../design/ui/screens/quick-combat-simulator.md#seed).
 - [Tactical Recordings](../../design/ui/tactical-recordings.md#todos)

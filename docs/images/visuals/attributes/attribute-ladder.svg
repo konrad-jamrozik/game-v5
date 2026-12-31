@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="728" viewBox="0 0 1040 728" role="img" aria-label="A ladder of the Attribute levels from 0 at the bottom to 13 at the top. Each row gives the Attribute level, the word of a Combat skill, the word of any other Attribute, and who stands there, i.e. the Combatant archetypes of the game data whose Attribute level it is. Thick lines part the four ranges of colour: 0 to 3, 4 to 7, 8 and 9, and 10 and more." data-smallest-text="16">
+<!-- Drawn by visuals/attributes/attribute-ladder.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-note{font:400 18px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-title{font:600 23px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-eliteFill{fill:#4AA3DF}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-join{fill:none;stroke:#3A382F;stroke-width:4}
+.v-legendFill{fill:#F07015}
+.v-trainedFill{fill:#23A889}
+.v-untrainedFill{fill:#A89C86}
+.v-ink-blue{fill:#4AA3DF}
+.v-ink-orange{fill:#F07015}
+.v-ink-trained{fill:#23A889}
+.v-ink-untrained{fill:#A89C86}
+</style>
+<rect width="1040" height="728" fill="#0D0D0B"/>
+<rect class="v-untrainedFill" x="24" y="689" width="30" height="14"/>
+<rect class="v-trainedFill" x="224" y="689" width="30" height="14"/>
+<rect class="v-eliteFill" x="424" y="689" width="30" height="14"/>
+<rect class="v-legendFill" x="624" y="689" width="30" height="14"/>
+<path class="v-join" d="M24 70H1016"/>
+<path class="v-grid" d="M24 112H1016"/>
+<path class="v-grid" d="M24 154H1016"/>
+<path class="v-grid" d="M24 196H1016"/>
+<path class="v-join" d="M24 238H1016"/>
+<path class="v-grid" d="M24 280H1016"/>
+<path class="v-join" d="M24 322H1016"/>
+<path class="v-grid" d="M24 364H1016"/>
+<path class="v-grid" d="M24 406H1016"/>
+<path class="v-grid" d="M24 448H1016"/>
+<path class="v-join" d="M24 490H1016"/>
+<path class="v-grid" d="M24 532H1016"/>
+<path class="v-grid" d="M24 574H1016"/>
+<path class="v-grid" d="M24 616H1016"/>
+<text class="v-note" x="24" y="36" textLength="108.8" lengthAdjust="spacingAndGlyphs">Attribute level</text>
+<text class="v-note" x="150" y="36" textLength="171" lengthAdjust="spacingAndGlyphs">Word of a Combat skill</text>
+<text class="v-note" x="470" y="36" textLength="209.6" lengthAdjust="spacingAndGlyphs">Word of any other Attribute</text>
+<text class="v-note" x="740" y="36" textLength="135" lengthAdjust="spacingAndGlyphs">Who stands there</text>
+<text class="v-title v-ink-orange" x="30" y="99" textLength="15.9" lengthAdjust="spacingAndGlyphs">13</text>
+<text class="v-name v-ink-orange" x="150" y="99" textLength="88" lengthAdjust="spacingAndGlyphs">Superhuman</text>
+<text class="v-name v-ink-orange" x="470" y="99" textLength="88" lengthAdjust="spacingAndGlyphs">Superhuman</text>
+<text class="v-title v-ink-orange" x="30" y="141" textLength="15.8" lengthAdjust="spacingAndGlyphs">12</text>
+<text class="v-name v-ink-orange" x="150" y="141" textLength="50.7" lengthAdjust="spacingAndGlyphs">Legend</text>
+<text class="v-name v-ink-orange" x="470" y="141" textLength="73.4" lengthAdjust="spacingAndGlyphs">Legendary</text>
+<text class="v-title v-ink-orange" x="30" y="183" textLength="12.4" lengthAdjust="spacingAndGlyphs">11</text>
+<text class="v-name v-ink-orange" x="150" y="183" textLength="90.7" lengthAdjust="spacingAndGlyphs">Grandmaster</text>
+<text class="v-name v-ink-orange" x="470" y="183" textLength="29.8" lengthAdjust="spacingAndGlyphs">Epic</text>
+<text class="v-smallNote" x="740" y="181" textLength="73.3" lengthAdjust="spacingAndGlyphs">Cult leader</text>
+<text class="v-title v-ink-orange" x="30" y="225" textLength="16.4" lengthAdjust="spacingAndGlyphs">10</text>
+<text class="v-name v-ink-orange" x="150" y="225" textLength="47.1" lengthAdjust="spacingAndGlyphs">Master</text>
+<text class="v-name v-ink-orange" x="470" y="225" textLength="83.2" lengthAdjust="spacingAndGlyphs">World-class</text>
+<text class="v-smallNote" x="740" y="223" textLength="116.5" lengthAdjust="spacingAndGlyphs">High commander</text>
+<text class="v-title v-ink-blue" x="30" y="267" textLength="9.6" lengthAdjust="spacingAndGlyphs">9</text>
+<text class="v-name v-ink-blue" x="150" y="267" textLength="77.3" lengthAdjust="spacingAndGlyphs">Super-elite</text>
+<text class="v-name v-ink-blue" x="470" y="267" textLength="77.3" lengthAdjust="spacingAndGlyphs">Super-elite</text>
+<text class="v-smallNote" x="740" y="265" textLength="83.5" lengthAdjust="spacingAndGlyphs">Commander</text>
+<text class="v-title v-ink-blue" x="30" y="309" textLength="9.8" lengthAdjust="spacingAndGlyphs">8</text>
+<text class="v-name v-ink-blue" x="150" y="309" textLength="30.7" lengthAdjust="spacingAndGlyphs">Elite</text>
+<text class="v-name v-ink-blue" x="470" y="309" textLength="30.7" lengthAdjust="spacingAndGlyphs">Elite</text>
+<text class="v-smallNote" x="740" y="307" textLength="31.3" lengthAdjust="spacingAndGlyphs">Elite</text>
+<text class="v-title v-ink-trained" x="30" y="351" textLength="8.9" lengthAdjust="spacingAndGlyphs">7</text>
+<text class="v-name v-ink-trained" x="150" y="351" textLength="140" lengthAdjust="spacingAndGlyphs">Superb professional</text>
+<text class="v-name v-ink-trained" x="470" y="351" textLength="49" lengthAdjust="spacingAndGlyphs">Superb</text>
+<text class="v-title v-ink-trained" x="30" y="393" textLength="9.7" lengthAdjust="spacingAndGlyphs">6</text>
+<text class="v-name v-ink-trained" x="150" y="393" textLength="124.8" lengthAdjust="spacingAndGlyphs">Solid professional</text>
+<text class="v-name v-ink-trained" x="470" y="393" textLength="33.8" lengthAdjust="spacingAndGlyphs">Solid</text>
+<text class="v-smallNote" x="740" y="391" textLength="74.7" lengthAdjust="spacingAndGlyphs">Lieutenant</text>
+<text class="v-title v-ink-trained" x="30" y="435" textLength="9.7" lengthAdjust="spacingAndGlyphs">5</text>
+<text class="v-name v-ink-trained" x="150" y="435" textLength="148.1" lengthAdjust="spacingAndGlyphs">Average professional</text>
+<text class="v-name v-ink-trained" x="470" y="435" textLength="57.1" lengthAdjust="spacingAndGlyphs">Average</text>
+<text class="v-smallNote" x="740" y="433" textLength="48.2" lengthAdjust="spacingAndGlyphs">Soldier</text>
+<text class="v-title v-ink-trained" x="30" y="477" textLength="10.4" lengthAdjust="spacingAndGlyphs">4</text>
+<text class="v-name v-ink-trained" x="150" y="477" textLength="135.9" lengthAdjust="spacingAndGlyphs">Junior professional</text>
+<text class="v-name v-ink-trained" x="470" y="477" textLength="49.2" lengthAdjust="spacingAndGlyphs">Subpar</text>
+<text class="v-smallNote" x="740" y="475" textLength="53.2" lengthAdjust="spacingAndGlyphs">Handler</text>
+<text class="v-title v-ink-untrained" x="30" y="519" textLength="9.7" lengthAdjust="spacingAndGlyphs">3</text>
+<text class="v-name v-ink-untrained" x="150" y="519" textLength="58.7" lengthAdjust="spacingAndGlyphs">Aspirant</text>
+<text class="v-name v-ink-untrained" x="470" y="519" textLength="38.6" lengthAdjust="spacingAndGlyphs">Weak</text>
+<text class="v-smallNote" x="740" y="517" textLength="149.5" lengthAdjust="spacingAndGlyphs">Field agent, Operative</text>
+<text class="v-title v-ink-untrained" x="30" y="561" textLength="9.6" lengthAdjust="spacingAndGlyphs">2</text>
+<text class="v-name v-ink-untrained" x="150" y="561" textLength="59.4" lengthAdjust="spacingAndGlyphs">Amateur</text>
+<text class="v-name v-ink-untrained" x="470" y="561" textLength="32.2" lengthAdjust="spacingAndGlyphs">Poor</text>
+<text class="v-smallNote" x="740" y="559" textLength="48.5" lengthAdjust="spacingAndGlyphs">Initiate</text>
+<text class="v-title v-ink-untrained" x="30" y="603" textLength="6.2" lengthAdjust="spacingAndGlyphs">1</text>
+<text class="v-name v-ink-untrained" x="150" y="603" textLength="60.4" lengthAdjust="spacingAndGlyphs">Dabbling</text>
+<text class="v-name v-ink-untrained" x="470" y="603" textLength="45.9" lengthAdjust="spacingAndGlyphs">Feeble</text>
+<text class="v-title v-ink-untrained" x="30" y="645" textLength="10.2" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-name v-ink-untrained" x="150" y="645" textLength="84" lengthAdjust="spacingAndGlyphs">Nonexistent</text>
+<text class="v-name v-ink-untrained" x="470" y="645" textLength="58.9" lengthAdjust="spacingAndGlyphs">Abysmal</text>
+<text class="v-smallNote" x="64" y="702" textLength="37.7" lengthAdjust="spacingAndGlyphs">0 to 3</text>
+<text class="v-smallNote" x="264" y="702" textLength="36.8" lengthAdjust="spacingAndGlyphs">4 to 7</text>
+<text class="v-smallNote" x="464" y="702" textLength="47.9" lengthAdjust="spacingAndGlyphs">8 and 9</text>
+<text class="v-smallNote" x="664" y="702" textLength="81.6" lengthAdjust="spacingAndGlyphs">10 and more</text>
+</svg>
