@@ -23,7 +23,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 
 # What waits for the Game designer
 
-19 Set-aside tasks and 5 TODOs go on only after the Game designer has decided or tried something.
+20 Set-aside tasks and 5 TODOs go on only after the Game designer has decided or tried something.
 
 ## Tasks
 
@@ -41,6 +41,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 | [Make large Tactical combats faster without a screen](#make-large-tactical-combats-faster-without-a-screen) | Says whether one large fight may be profiled | 2026-12-27 |
 | [Tune the Turn-based Tactical combat](#tune-the-turn-based-tactical-combat) | Plays a Turn-based Tactical combat and says how it feels | 2026-12-23 |
 | [Specify the Balance report and open it on the Values screen](#specify-the-balance-report-and-open-it-on-the-values-screen) | Says whether the Balance Report specification is right | 2026-12-29 |
+| [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | Answers four questions, and then approves two Balancing requests | 2026-12-28 |
 | [Make the Combats of the game simpler than those of the simulators](#make-the-combats-of-the-game-simpler-than-those-of-the-simulators) | Looks at a Tactical combat at the size of the Reference window and names what is to go | 2026-12-29 |
 | [Let Agents grow apart from one another](#let-agents-grow-apart-from-one-another) | Says what an Agent is to get better at, and by what | 2026-12-27 |
 | [Add augmentations that raise Attributes](#add-augmentations-that-raise-attributes) | Says which augmentations there are and what they cost | 2026-12-30 |
@@ -64,7 +65,6 @@ These Set-aside tasks need nothing from the Game designer at the moment.
 | Task | Waits for | Added |
 | --- | --- | --- |
 | [Design a Faction suppression mechanic](#design-a-faction-suppression-mechanic) | [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | 2026-11-27 |
-| [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | [Specify the Balance report and open it on the Values screen](#specify-the-balance-report-and-open-it-on-the-values-screen) | 2026-12-28 |
 | [Let the agent balance the game alone](#let-the-agent-balance-the-game-alone) | [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | 2026-12-29 |
 
 # What the specifications leave for later
@@ -468,21 +468,30 @@ Finished when the Game designer can open a report on the Values screen, save a V
 - Added: 2026-12-28 01:10 PST
 - T3 thread: Attribute scale redesign
 - T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
-- Waits for: the task "Specify the Balance report and open it on the Values screen"
+- Waits for: the Game designer, who answers four questions, and then approves two Balancing requests
 
 Balance the whole Campaign, together with the Game designer, now that every Mission is a Tactical combat. The `balance-the-game` skill carries it out. It is a new [Balance pass](../../implementation/mandatory/balance-pass.md#balance-pass-loop), which begins with the Balance report of the first one, in [Balance Pass Audit Log, 2026-12-29](../../implementation/autopilot-studies/balance-pass-2026-12-29.md). The first one only measured, and on 2026-12-30 the Game designer gave it up. Its Balance report says how far the game is from each Balance target and why, and which changes the agent suggests.
 
-The Game designer wants to help with the balance, so do not start it alone. On 2026-12-29 they liked the report but did not want its suggestions applied yet, so "Specify the Balance report and open it on the Values screen" comes first. After that it goes on in this order:
+The Game designer wants to help with the balance, so do not start it alone. On 2026-12-29 they liked the report but did not want its suggestions applied before "Specify the Balance report and open it on the Values screen" is done. On 2026-12-31 they thought of beginning now, and asked what has to be settled first.
 
-1. They read that Balance report, or the page "First balance report", <https://claude.ai/artifact/WrPDtj61i5b9fA7nPqyPkr>, which tells the same with charts. At its end the page asks them six questions, A to F, which wait until then.
-2. They say which suggestions may be tried out, and give the Permission levels for them.
-3. They also decide whether the Basic Autopilot AI is repaired before the values are tuned. On 2026-12-28 they wanted it to wait, and the Balance report gives a reason to begin with it.
-4. The agent tries out what they approved and brings a new Balance report. This goes round until they accept a Variant, which then goes into the game through the `apply` skill.
+Four questions have to be answered before it begins. The suggestions are those of [the report](../../implementation/autopilot-studies/balance-pass-2026-12-29.md#suggested-changes):
 
-Two rules of the Balance passes are to be decided with it, which [the first one left open](../../implementation/autopilot-studies/balance-pass-2026-12-29.md#what-is-still-open):
+- **AA, the order:** whether it begins without the rest of "Specify the Balance report and open it on the Values screen". The agent recommends yes. Nothing in this work needs the report on that screen, and the Game designer reviews Balance Report by the next real report.
+- **A, the Basic Autopilot AI first:** whether its three faults of suggestion 6 are repaired before any value is tried. On 2026-12-28 the Game designer wanted this to wait. The agent recommends yes, because six Balance targets are measured by how it plays.
+- **AB, one Turn for a Response Mission site:** whether it is on purpose that those of operation levels 1 to 4 last a single Turn, so that suggestion 5 is left out. The agent recommends yes. By the estimates of the report, suggestion 5 brings the least of the first five, and the Basic Autopilot AI would first have to learn to call Agents back for such a Mission site. So this has to be known before it is repaired.
+- **D, the Balance targets:** whether the one for [Response Missions of level 3](../../implementation/mandatory/balance-pass.md#response-missions-of-level-3-that-are-won) counts until Turn 150 in place of Turn 100, while all others stay. The agent recommends yes, because with slower Factions the first of these Mission sites comes at about Turn 68. It takes a small change of the code, and the command allows no other Balance target once a Balance pass has begun.
 
-- Whether the Balance target for Response Missions of operation level 3 counts until Turn 150 in place of Turn 100. The agent recommends it if the Factions grow more slowly.
-- Whether the values that belong to no Balance category get one of their own, e.g. what an Upgrade does. The agent recommends it.
+Then it goes on in this order:
+
+1. The agent repairs the Basic Autopilot AI by the `improve-autopilot-ai` skill, with a Balancing request of its own.
+2. The next Balance pass begins with another Balancing request. The game is measured again, and suggestions 1 to 4 are tried, each alone and then together.
+3. The agent brings a new Balance report. This goes round until the Game designer accepts a Variant, which then goes into the game through the `apply` skill.
+
+The other questions of the page "First balance report", <https://claude.ai/artifact/WrPDtj61i5b9fA7nPqyPkr>, can wait:
+
+- **B, the Combat rating by the numbers of the fights,** and **C, the laser rifle and the shots at nobody:** they change how fights go or what foretells them, so they come after the values of the Campaign.
+- **E, a Balance category of its own** for the values that belong to none, e.g. what an Upgrade does: suggestions 1 to 4 change none of these. The agent recommends it for later.
+- **F, the planted mistake:** it comes after the next Balance pass.
 
 Finished when every Balance target holds, or the Game designer is content without that, with the values in the game data.
 
