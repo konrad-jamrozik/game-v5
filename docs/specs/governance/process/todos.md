@@ -429,7 +429,7 @@ On 2026-12-30 the Game designer said yes to the questions G to L of that page:
 
 Step 1 is done, and its review by the Game designer comes before step 2. None of the steps needs a Balancing run:
 
-1. Done on 2026-12-30: [Balance Report](../../implementation/mandatory/balance-report.md) specifies the report. The charts on the Autopilot simulator and on the Values screen do not show their [Result basis](../../implementation/mandatory/result-basis.md#what-every-result-says) yet, which belongs to step 4.
+1. Done on 2026-12-30: [Balance Report](../../implementation/mandatory/balance-report.md) specifies the report.
 2. Keep the report as data, with a command that builds the page. Build the first report again and compare it with the example.
 3. Turn nine of the eleven suggestions of the first report into Variants. The other two, the repair of the Basic Autopilot AI and no more shots at nobody, change code, so they cannot be Variants.
 4. Open a report on the Values screen, with its Variants and its charts, the measured ones beside the estimated ones.
