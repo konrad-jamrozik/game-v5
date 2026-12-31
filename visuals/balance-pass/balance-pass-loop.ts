@@ -115,7 +115,7 @@ export default function balancePassLoop(): Drawing {
   for (const corrected of [estimate, limits]) {
     canvas.arrow(around(right(campaigns, 30), 782, right(corrected, 80)), 'info')
   }
-  loop(797, 710, 'Correction', ['what a Player', 'really had, and', 'the Usual losses'], 'start')
+  loop(797, 710, 'Correction', ['what a Player', 'really had, and', 'really lost'], 'start')
   canvas.arrow(around(left(decide), 20, left(propose, 70)), 'back')
   loop(40, 1280, 'Loop 5', ['Not yet: updated', 'Variants, Combat', 'setups, or AIs'], 'start')
 

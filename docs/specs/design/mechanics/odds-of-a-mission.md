@@ -28,6 +28,7 @@ Odds of a Mission builds on [Combat](combat.md) and [Tactical Combat](tactical-c
 | Aftermath | What a fight [leaves behind](#aftermath): who of both sides is dead, [Incapacitated](combat.md#condition-and-strength-in-a-fight), or hurt, how [exhausted](agents-spec.md#condition-of-a-combatant) they are, and which rounds and [Explosives](tactical-combat.md#blasts) they have used. | Casualties or losses, naming all of it; toll |
 | Aftermath model | What the game draws the Aftermath of a [Mission](domain-model.md#leads-investigations-mission-sites-and-missions) by that nobody fights: a few formulas and their numbers, which were [found in the same Tactical combats](#how-the-aftermath-model-learns) as those of the Odds model. | Loss model; casualty model |
 | Modeled odds | The [Combat mode](tactical-combat.md#play) in which nobody fights: one draw against the Odds of a Mission decides whether it is Won, and the Aftermath model draws what becomes of everybody. | Settled quickly, naming the Combat mode |
+| Modeled aftermath | An Aftermath that the Aftermath model [has drawn](#what-decides-how-somebody-comes-out), because nobody fought. A Mission with Modeled odds always has one. |  |
 | Odds sample | Many different [Combat setups](tactical-combat.md#play), [each with another team](#which-teams-fight) and each fought once as a [Tactical combat](tactical-combat.md#combat-map), from which the Odds model and the Aftermath model learn and by which both are tested. | Training set; test set |
 | Actual win rate | How often a team really wins at a Mission site: the share of its Tactical combats there that are Won. Of several teams together it is that share of all their Tactical combats. The [Combat rating](combat.md#condition-and-strength-in-a-fight) and the Odds of a Mission foretell it. | Real win rate; true win rate |
 
@@ -127,7 +128,7 @@ The odds tell who wins, but a fight leaves more behind than a winner. So where a
 
 ## What decides how somebody comes out
 
-First the game draws how the fight ends. The odds say how likely it is Won. A team that has not won has Retreated or is Wiped, and Wiped is the likelier the fewer Agents it has, because then only a few have to fall for it.
+First the game draws how the fight ends. The odds say how likely it is Won. A team that has not won has Retreated or is Wiped, and Wiped is the likelier the fewer Agents it has, because then only a few have to fall for it. Where somebody has settled beforehand whether the Mission is Won, only the rest is drawn.
 
 Then everybody of both sides has a fate of their own: they are unhurt, hurt, Incapacitated, or dead. How likely each of these is depends on four things:
 

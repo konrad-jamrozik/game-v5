@@ -23,7 +23,17 @@ const ROWS: readonly (readonly [step: PassStep, who: string, made: readonly Made
   [PROPOSE, 'The Game designer', [['The estimate, on the Values screen', 'Campaign estimator', ['Averages']]]],
   [SET_VALUES, 'The agent, in minutes', [['Nothing is played', NONE, [NONE]]]],
   [ESTIMATE, 'The agent, in seconds', [['The estimate', 'Campaign estimator', ['Averages']]]],
-  [CHECK_LIMITS, 'The agent, in minutes', [['Limit cases, whole Campaigns', 'Autopilot run', ['Assumed odds']]]],
+  [
+    CHECK_LIMITS,
+    'The agent, in minutes',
+    [
+      [
+        'Limit cases, whole Campaigns',
+        'Autopilot run',
+        ['Assumed odds, with No aftermath', 'or with a Modeled aftermath'],
+      ],
+    ],
+  ],
   [
     FIGHT,
     'The agent, in hours',
@@ -39,7 +49,6 @@ const ROWS: readonly (readonly [step: PassStep, who: string, made: readonly Made
     [
       ['Many Campaigns, to search', 'Autopilot run', ['Modeled odds']],
       ['Fewer Campaigns, to confirm', 'Autopilot run', SIMULTANEOUS],
-      ['The Usual losses, counted in these', 'Autopilot run', SIMULTANEOUS],
     ],
   ],
 ]

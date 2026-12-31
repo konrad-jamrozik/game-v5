@@ -23,7 +23,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 
 # What waits for the Game designer
 
-18 Set-aside tasks and 7 TODOs go on only after the Game designer has decided or tried something.
+18 Set-aside tasks and 6 TODOs go on only after the Game designer has decided or tried something.
 
 ## Tasks
 
@@ -56,7 +56,6 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 - [Developer Access](../../design/foundation/developer-access.md#todos): State which further [Player cheat actions](../../design/foundation/developer-access.md#player-cheat-actions) are needed beyond adding money and adding Agents.
 - [Leads and Progression](../../design/mechanics/leads-and-progression.md#todos): Decide whether the [Turn report](../../design/foundation/campaign-state.md#glossary) holds the Faction that a Lead's completion made Eliminated, and the Campaign that a Lead's completion won, as it holds both for a Won Mission; today the player learns of them only from the Faction and from the [Campaign ending](../../design/mechanics/domain-model.md#campaign-standing).
 - [Campaign Estimator](../../design/ui/campaign-estimator.md#todos): Whether the Campaign estimator also counts the [Spoils of war](../../design/mechanics/equipment.md#glossary), as the agent recommends. They would then make the teams stronger and bring money, as they do in a Campaign.
-- [Result Basis](../../implementation/mandatory/result-basis.md#todos): Whether Assumed odds decide only who wins, while the [Aftermath model](../../design/mechanics/odds-of-a-mission.md#glossary) draws the rest, as the agent recommends. It would then be called "Modeled aftermath", as the Game designer proposed, and replace the Usual losses, which are one average for everybody. "No losses" would become "No aftermath".
 
 # What waits for something else
 
@@ -180,7 +179,7 @@ These Set-aside tasks need nothing from the Game designer at the moment.
 ## Mandatory
 
 - [Balance Pass](../../implementation/mandatory/balance-pass.md#todos)
-  - The command of a Balance pass still has the Tactical combats fought in which one side always hits, whenever it plays the full sample of the Limit cases. They are to be played with the fights, and only when something about fights has changed, as [Limit cases](../../implementation/mandatory/balance-pass.md#limit-cases) says.
+  - The command of a Balance pass never has the Tactical combats fought in which one side always hits. It is to have them fought in step 5 when something about fights has changed, as [Limit cases](../../implementation/mandatory/balance-pass.md#limit-cases) says. Until then only `npm run balance:limits -- --always-hit` does.
 - [Balance Report](../../implementation/mandatory/balance-report.md#todos)
   - The data of the report and the command that builds the page, in [Forms of the report](../../implementation/mandatory/balance-report.md#forms-of-the-report). Until then, the agent writes both by hand.
   - Suggestions as Variants, in [Suggestions](../../implementation/mandatory/balance-report.md#suggestions).

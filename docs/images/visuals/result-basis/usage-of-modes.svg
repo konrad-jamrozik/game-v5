@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1040" viewBox="0 0 1160 1040" role="img" aria-label="Steps 1 to 7 of the Balance pass loop, one below the other at the left, with its five loops. The columns say for each Step What is made, its Campaign mode, and its Combat mode. 1. Propose, the Game designer: the estimate, on the Values screen, by the Campaign estimator with Averages. 2. Set the values, the agent, in minutes: nothing is played. 3. Estimate, the agent, in seconds: the estimate, by the Campaign estimator with Averages. 4. Check the limits, the agent, in minutes: Limit cases, whole Campaigns, each an Autopilot run with Assumed odds. 5. Fight, the agent, in hours: Match-ups, the Odds sample, and Limit cases, one side always hits. All three are single Combats in Tactical – Simultaneous. 6. Play Campaigns, in minutes to hours: many Campaigns, to search, each an Autopilot run with Modeled odds. Fewer Campaigns, to confirm, each an Autopilot run in Tactical – Simultaneous. The Usual losses, counted in these. Then comes the Balance report. 7. Play and decide, the Game designer: one Campaign, as a Player, in Tactical – Simultaneous, or Modeled odds where they settle quickly. Loop 1, Loop 2, Loop 3, and Loop 4 lead from steps 3 to 6 back to step 2, and Loop 5 leads from step 7 back to step 1." data-smallest-text="16">
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="998" viewBox="0 0 1160 998" role="img" aria-label="Steps 1 to 7 of the Balance pass loop, one below the other at the left, with its five loops. The columns say for each Step What is made, its Campaign mode, and its Combat mode. 1. Propose, the Game designer: the estimate, on the Values screen, by the Campaign estimator with Averages. 2. Set the values, the agent, in minutes: nothing is played. 3. Estimate, the agent, in seconds: the estimate, by the Campaign estimator with Averages. 4. Check the limits, the agent, in minutes: Limit cases, whole Campaigns, each an Autopilot run with Assumed odds, with No aftermath or with a Modeled aftermath. 5. Fight, the agent, in hours: Match-ups, the Odds sample, and Limit cases, one side always hits. All three are single Combats in Tactical – Simultaneous. 6. Play Campaigns, in minutes to hours: many Campaigns, to search, each an Autopilot run with Modeled odds. Fewer Campaigns, to confirm, each an Autopilot run in Tactical – Simultaneous. Then comes the Balance report. 7. Play and decide, the Game designer: one Campaign, as a Player, in Tactical – Simultaneous, or Modeled odds where they settle quickly. Loop 1, Loop 2, Loop 3, and Loop 4 lead from steps 3 to 6 back to step 2, and Loop 5 leads from step 7 back to step 1." data-smallest-text="16">
 <!-- Drawn by visuals/result-basis/usage-of-modes.ts. Change that file and run npm run docs:generate; do not edit this one. -->
 <style>
 .v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
@@ -17,18 +17,17 @@
 .v-strongBox{fill:#151512;stroke:#E8E4D8;stroke-width:2.5}
 .v-middle{text-anchor:middle}
 </style>
-<rect width="1160" height="1040" fill="#0D0D0B"/>
+<rect width="1160" height="998" fill="#0D0D0B"/>
 <rect class="v-lane" x="422" y="52" width="738" height="84"/>
 <rect class="v-lane" x="422" y="170" width="738" height="84"/>
 <rect class="v-lane" x="422" y="288" width="738" height="84"/>
 <rect class="v-lane" x="422" y="406" width="738" height="84"/>
 <rect class="v-lane" x="422" y="524" width="738" height="134"/>
-<rect class="v-lane" x="422" y="692" width="738" height="134"/>
-<rect class="v-lane" x="422" y="940" width="738" height="84"/>
+<rect class="v-lane" x="422" y="692" width="738" height="92"/>
+<rect class="v-lane" x="422" y="898" width="738" height="84"/>
 <path class="v-grid" d="M440 570H1144"/>
 <path class="v-grid" d="M440 612H1144"/>
 <path class="v-grid" d="M440 738H1144"/>
-<path class="v-grid" d="M440 780H1144"/>
 <path class="v-go" d="M300 136V158"/>
 <path class="v-goHead" d="M300 168L295 157H305Z"/>
 <path class="v-go" d="M300 254V276"/>
@@ -39,28 +38,28 @@
 <path class="v-goHead" d="M300 522L295 511H305Z"/>
 <path class="v-go" d="M300 658V680"/>
 <path class="v-goHead" d="M300 690L295 679H305Z"/>
-<path class="v-go" d="M300 826V848"/>
-<path class="v-goHead" d="M300 858L295 847H305Z"/>
-<path class="v-go" d="M300 906V928"/>
-<path class="v-goHead" d="M300 938L295 927H305Z"/>
+<path class="v-go" d="M300 784V806"/>
+<path class="v-goHead" d="M300 816L295 805H305Z"/>
+<path class="v-go" d="M300 864V886"/>
+<path class="v-goHead" d="M300 896L295 885H305Z"/>
 <path class="v-back" d="M190 330H134V240H178"/>
 <path class="v-backHead" d="M188 240L177 245V235Z"/>
 <path class="v-back" d="M190 448H107V224H178"/>
 <path class="v-backHead" d="M188 224L177 229V219Z"/>
 <path class="v-back" d="M190 591H80V208H178"/>
 <path class="v-backHead" d="M188 208L177 213V203Z"/>
-<path class="v-back" d="M190 759H53V192H178"/>
+<path class="v-back" d="M190 738H53V192H178"/>
 <path class="v-backHead" d="M188 192L177 197V187Z"/>
-<path class="v-back" d="M190 982H26V94H178"/>
+<path class="v-back" d="M190 940H26V94H178"/>
 <path class="v-backHead" d="M188 94L177 99V89Z"/>
 <rect class="v-designer" x="192" y="54" width="216" height="80"/>
 <rect class="v-agent" x="190.8" y="170.8" width="218.5" height="82.5"/>
 <rect class="v-agent" x="190.8" y="288.8" width="218.5" height="82.5"/>
 <rect class="v-agent" x="190.8" y="406.8" width="218.5" height="82.5"/>
 <rect class="v-agent" x="190.8" y="524.8" width="218.5" height="132.5"/>
-<rect class="v-agent" x="190.8" y="692.8" width="218.5" height="132.5"/>
-<rect class="v-strongBox" x="190.8" y="860.8" width="218.5" height="44.5"/>
-<rect class="v-designer" x="192" y="942" width="216" height="80"/>
+<rect class="v-agent" x="190.8" y="692.8" width="218.5" height="90.5"/>
+<rect class="v-strongBox" x="190.8" y="818.8" width="218.5" height="44.5"/>
+<rect class="v-designer" x="192" y="900" width="216" height="80"/>
 <text class="v-smallNote" x="190" y="32" textLength="32" lengthAdjust="spacingAndGlyphs">Step</text>
 <text class="v-smallNote" x="440" y="32" textLength="92.1" lengthAdjust="spacingAndGlyphs">What is made</text>
 <text class="v-name" x="710" y="32" textLength="111.8" lengthAdjust="spacingAndGlyphs">Campaign mode</text>
@@ -84,7 +83,8 @@
 <text class="v-smallBody" x="204" y="456" textLength="146.8" lengthAdjust="spacingAndGlyphs">The agent, in minutes</text>
 <text class="v-smallBody" x="440" y="454" textLength="205.6" lengthAdjust="spacingAndGlyphs">Limit cases, whole Campaigns</text>
 <text class="v-smallStrong" x="710" y="454" textLength="90.9" lengthAdjust="spacingAndGlyphs">Autopilot run</text>
-<text class="v-smallStrong" x="890" y="454" textLength="102" lengthAdjust="spacingAndGlyphs">Assumed odds</text>
+<text class="v-smallStrong" x="890" y="444" textLength="235.7" lengthAdjust="spacingAndGlyphs">Assumed odds, with No aftermath</text>
+<text class="v-smallStrong" x="890" y="464" textLength="194.7" lengthAdjust="spacingAndGlyphs">or with a Modeled aftermath</text>
 <text class="v-name" x="204" y="551" textLength="51.6" lengthAdjust="spacingAndGlyphs">5. Fight</text>
 <text class="v-smallBody" x="204" y="574" textLength="130" lengthAdjust="spacingAndGlyphs">The agent, in hours</text>
 <text class="v-smallBody" x="440" y="555" textLength="72.7" lengthAdjust="spacingAndGlyphs">Match-ups</text>
@@ -104,19 +104,16 @@
 <text class="v-smallBody" x="440" y="765" textLength="200.4" lengthAdjust="spacingAndGlyphs">Fewer Campaigns, to confirm</text>
 <text class="v-smallStrong" x="710" y="765" textLength="90.9" lengthAdjust="spacingAndGlyphs">Autopilot run</text>
 <text class="v-smallStrong" x="890" y="765" textLength="164.6" lengthAdjust="spacingAndGlyphs">Tactical – Simultaneous</text>
-<text class="v-smallBody" x="440" y="807" textLength="234.7" lengthAdjust="spacingAndGlyphs">The Usual losses, counted in these</text>
-<text class="v-smallStrong" x="710" y="807" textLength="90.9" lengthAdjust="spacingAndGlyphs">Autopilot run</text>
-<text class="v-smallStrong" x="890" y="807" textLength="164.6" lengthAdjust="spacingAndGlyphs">Tactical – Simultaneous</text>
-<text class="v-title v-middle" x="300" y="891" textLength="118.3" lengthAdjust="spacingAndGlyphs">Balance report</text>
-<text class="v-name" x="204" y="967" textLength="125.5" lengthAdjust="spacingAndGlyphs">7. Play and decide</text>
-<text class="v-smallBody" x="204" y="990" textLength="131" lengthAdjust="spacingAndGlyphs">The Game designer</text>
-<text class="v-smallBody" x="440" y="988" textLength="98.2" lengthAdjust="spacingAndGlyphs">One Campaign</text>
-<text class="v-smallStrong" x="710" y="988" textLength="43.5" lengthAdjust="spacingAndGlyphs">Player</text>
-<text class="v-smallStrong" x="890" y="978" textLength="248.3" lengthAdjust="spacingAndGlyphs">Tactical – Simultaneous, or Modeled</text>
-<text class="v-smallStrong" x="890" y="998" textLength="210.9" lengthAdjust="spacingAndGlyphs">odds where they settle quickly</text>
+<text class="v-title v-middle" x="300" y="849" textLength="118.3" lengthAdjust="spacingAndGlyphs">Balance report</text>
+<text class="v-name" x="204" y="925" textLength="125.5" lengthAdjust="spacingAndGlyphs">7. Play and decide</text>
+<text class="v-smallBody" x="204" y="948" textLength="131" lengthAdjust="spacingAndGlyphs">The Game designer</text>
+<text class="v-smallBody" x="440" y="946" textLength="98.2" lengthAdjust="spacingAndGlyphs">One Campaign</text>
+<text class="v-smallStrong" x="710" y="946" textLength="43.5" lengthAdjust="spacingAndGlyphs">Player</text>
+<text class="v-smallStrong" x="890" y="936" textLength="248.3" lengthAdjust="spacingAndGlyphs">Tactical – Simultaneous, or Modeled</text>
+<text class="v-smallStrong" x="890" y="956" textLength="210.9" lengthAdjust="spacingAndGlyphs">odds where they settle quickly</text>
 <text class="v-name" x="143" y="354" textLength="43.2" lengthAdjust="spacingAndGlyphs">Loop 1</text>
 <text class="v-name" x="116" y="472" textLength="46.2" lengthAdjust="spacingAndGlyphs">Loop 2</text>
 <text class="v-name" x="89" y="615" textLength="46.2" lengthAdjust="spacingAndGlyphs">Loop 3</text>
-<text class="v-name" x="62" y="783" textLength="46.9" lengthAdjust="spacingAndGlyphs">Loop 4</text>
-<text class="v-name" x="35" y="1006" textLength="46.3" lengthAdjust="spacingAndGlyphs">Loop 5</text>
+<text class="v-name" x="62" y="762" textLength="46.9" lengthAdjust="spacingAndGlyphs">Loop 4</text>
+<text class="v-name" x="35" y="964" textLength="46.3" lengthAdjust="spacingAndGlyphs">Loop 5</text>
 </svg>

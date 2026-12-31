@@ -276,7 +276,7 @@ In the Limit cases the odds were assumed, so only the losses and the share of th
 | What is drawn | What it shows | Where it comes from |
 | --- | --- | --- |
 | Blue line and dots, nobody is hurt | How many of 40 Campaigns end in Victory when no Mission costs anybody anything | Counted at the end of whole Campaigns. For each Mission one number was drawn and compared with the share below, e.g. 70%. The share is the same for a strong team and for a weak one, and at every Mission site. |
-| Orange line and dots, usual losses | The same with the [Usual losses](../mandatory/result-basis.md#the-usual-losses). In a Won Mission each Agent has a chance of 6% to be dead, 5.4% to be [Incapacitated](../../design/mechanics/combat.md#condition-and-strength-in-a-fight), and 31.2% to be hurt. In a Lost one that ends Retreated it is 41%, 30.1%, and 19.9%. In one that ends Wiped, as 22.2% of the Lost ones do, it is 72.2% to be dead, and everybody else is Incapacitated. | Drawn for each Agent, with no regard to their level or their Armor. Exhaustion, rounds, and Explosives go down by the usual amounts too. All of it was counted in the 248 Tactical combats of 12 Autopilot runs before, `tyie`. |
+| Orange line and dots, usual losses | The same with the [usual losses](#what-the-usual-losses-were). In a Won Mission each Agent has a chance of 6% to be dead, 5.4% to be [Incapacitated](../../design/mechanics/combat.md#condition-and-strength-in-a-fight), and 31.2% to be hurt. In a Lost one that ends Retreated it is 41%, 30.1%, and 19.9%. In one that ends Wiped, as 22.2% of the Lost ones do, it is 72.2% to be dead, and everybody else is Incapacitated. | Drawn for each Agent, with no regard to their level or their Armor. Exhaustion, rounds, and Explosives go down by the usual amounts too. All of it was counted in the 248 Tactical combats of 12 Autopilot runs before, `tyie`. |
 | Axis below | Share of the Missions Won, of those on which a team went | Set beforehand, and not measured. A Mission site to which nobody went is not among them. It Expires and brings Panic. |
 | Axis at the left | Campaigns won, of 40 | Counted. Chance alone may move a dot in the middle by about 6 Campaigns. |
 | How far to trust it | It shows what the game allows, and not how it goes. Even at 100%, sites still Expired, and Panic ended 21 of the 40 Campaigns with the usual losses. | Another [Autopilot AI](../../design/foundation/engine-contract.md#principals-and-access), or a person who goes to more Mission sites, could win more often. The later runs, e.g. `i273`, go by the odds and not by the Combat rating. |
@@ -286,11 +286,29 @@ In the Limit cases the odds were assumed, so only the losses and the share of th
 | Missions Won | 50% | 60% | 70% | 80% | 90% | 100% |
 | --- | --- | --- | --- | --- | --- | --- |
 | Nobody is hurt | 0, `hw5k` | 6, `x06a` | 19, `976v` | 33, `yyh1` | 36, `047n` | 40, `6pip` |
-| [Usual losses](../mandatory/result-basis.md#glossary): in a Won Mission 6% dead, 5.4% [Incapacitated](../../design/mechanics/combat.md#condition-and-strength-in-a-fight), 31% hurt | 0, `2brc` | 0, `2u2a` | 0, `1na6` | 0, `ybfr` | 1, `y39n` | 19, `zsmg` |
+| [Usual losses](#what-the-usual-losses-were): in a Won Mission 6% dead, 5.4% [Incapacitated](../../design/mechanics/combat.md#condition-and-strength-in-a-fight), 31% hurt | 0, `2brc` | 0, `2u2a` | 0, `1na6` | 0, `ybfr` | 1, `y39n` | 19, `zsmg` |
 
 Assumed odds hurt a strong team as much as a weak one, and a Tactical combat does not. Of a team that wins with at least twice the Combat rating of the Enemies 2.7% die, and of a weaker one that wins 8.5%. So the truth lies between the two lines.
 
 With no Mission Won, money falls below zero at Turn 64 (`9mre`), and with the usual losses at Turn 83 (`1bmo`). With every Mission Won by a single Agent, all 40 Campaigns end in Victory (`sfy4`, and `lb40` with the usual losses).
+
+#### What the usual losses were
+
+They were one average for everybody, counted in the 248 Tactical combats of `tyie`. This was assumed for each Mission of these Limit cases:
+
+| What was assumed | Nobody is hurt | Usual losses, Won | Usual losses, Retreated | Usual losses, Wiped |
+| --- | --- | --- | --- | --- |
+| Chance to be dead | 0% | 6% | 41% | 72.2% |
+| Chance to be Incapacitated | 0% | 5.4% | 30.1% | 27.8% |
+| Chance to be hurt | 0% | 31.2% | 19.9% | 0% |
+| Chance to be unhurt | 100% | 57.4% | 9% | 0% |
+| Health that an Incapacitated Agent loses | – | 92% | 94.2% | 93.5% |
+| Health that a hurt Agent loses | – | 38.3% | 50.3% | – |
+| Exhaustion that everybody gains who lives | 0 points | 9.4 points | 8.6 points | 11.4 points |
+| Rounds used | 0% | 22.8% | 23.4% | 37.7% |
+| Explosives used | 0% | 29% | 30.7% | 15.2% |
+
+Since 2026-12-30 the [Modeled aftermath](../mandatory/result-basis.md#what-becomes-of-the-agents) has taken their place. It tells a strong team from a weak one, so the next Limit cases will come out otherwise, also with the same values.
 
 ## How well the winner was foretold
 
