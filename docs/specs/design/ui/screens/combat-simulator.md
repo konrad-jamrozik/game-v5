@@ -340,7 +340,7 @@ What happens there is a [Tactical combat](../../mechanics/tactical-combat.md#com
 
 The Combatant also has what nobody in the game has, so that the Game designer sees how it would break the ground before they decide whether it belongs in the game. None of it is a [GDR](../../foundation/core-concepts.md#game-build-and-content), and no fight knows it.
 
-- **Elerium grenade and Elerium bomb:** two Explosives with a larger [Blast](../../mechanics/tactical-combat.md#blasts) than any of the Game build. The Blast of the Elerium bomb is the larger one. Both show the Elerium that glows in them, so that nobody takes them for an Explosive of the Game build.
+- **Elerium grenade and Elerium bomb:** two Explosives with a larger [Blast](../../mechanics/tactical-combat.md#blasts) than any of the Game build. The Blast of the Elerium bomb is the larger one. Both show the Elerium in them, which glows [green](../visual-design.md#colours), so that nobody takes them for an Explosive of the Game build.
 - **Rail weapons:** the Combatant fires at the pointer for as long as the mouse button is held, so that the Game designer cuts through a building by moving the pointer. A shot goes through everything to the rim of the Combat map and leaves a round hole in each Piece on its way, while a shot of a Weapon is stopped by a Piece and breaks nothing. The Rail gun fires seldom and makes a wide hole with each shot, and the Rail minigun fires fast and makes a narrow one with each. What is heard of them is made while it plays and has no audio file, so it is no [Sound](../sounds.md#glossary) of the [Sound set](../sounds.md#sound-set).
 
 A hole is smaller than what the rules can break, which is a whole [Voxel column](../../mechanics/tactical-combat.md#glossary). If a shot broke whole Voxel columns, it would cut a slice out of a wall from its top to the floor, and nobody would see where it went through. So the Demolition simulator keeps the holes by itself, [Voxel](../../mechanics/tactical-combat.md#glossary) by Voxel. What nothing holds up any more falls, e.g. the crown of a tree whose trunk was shot through. The rules learn of a Voxel column once nothing of it is left. An Explosive breaks whole Voxel columns here too, as it does in a fight.
@@ -349,7 +349,6 @@ No rule knows the [roofs of a Combat map](../../mechanics/tactical-combat.md#com
 
 # TODOs
 
-- TODO (decide): Which of the three models that [Elerium models](https://claude.ai/artifact/RWviudAmGPDoUe2b4MXsNu) shows the Elerium grenade and the Elerium bomb of the [Demolition simulator](#what-the-game-does-not-have) get, and whether Elerium glows green. The Caged crystal, which glows green, is in the Demolition simulator until then, and is recommended.
 - TODO (later): Making a new Combatant archetype in the setup, and not only changing one of the Game build.
 - TODO (later): A [Screenshot](../visual-design.md#glossary) of the Combat simulator.
 - TODO (later): A fight that stops by itself at the moments at which steering it is worth most, e.g. when an opponent comes into view or when a Combatant falls.

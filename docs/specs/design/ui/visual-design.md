@@ -128,6 +128,7 @@ Each colour has one role, so that the same colour always means the same thing ac
 | Brass | `#C9A24A` | The casing a kinetic shot throws. |
 | Beam | `#7FD8F0` | The beam of an [energy shot](screens/quick-combat-replay.md#energy-shots) of the Quick combat replay, the light that gathers at its muzzle, and the glow and embers of its hit. Also the bar of the [Energy](../mechanics/tactical-strain.md#the-body) of a [Combatant](../mechanics/domain-model.md#combatants) in the [Combat simulator](screens/combat-simulator.md#symbols). |
 | Beam fringe | `#B99CFF` | The halo, the filaments, and the closing ring of a `focused_laser_rifle`. |
+| Elerium | `#A6FF5C` | Elerium itself, wherever it is drawn, e.g. in the [Elerium grenade and the Elerium bomb](screens/combat-simulator.md#what-the-game-does-not-have). It glows in this green, so that it stands out from fire and from every beam. |
 | Mono piece | `#B4B4B4` | Every [Piece](../mechanics/tactical-combat.md#pieces) in the [mono colours look](screens/combat-simulator.md#drawing-of-the-pieces). |
 | Mono ground | `#6E6E6E` | The ground of every [Tile](../mechanics/tactical-combat.md#combat-map) in that look. |
 | Sight | `#B44DFF` | The shade of the [Line of sight](../mechanics/tactical-combat.md#line-of-sight) of a [Combatant](../mechanics/domain-model.md#combatants) in the [Combat simulator](screens/combat-simulator.md#sight). |
