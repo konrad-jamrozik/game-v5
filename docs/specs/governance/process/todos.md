@@ -490,7 +490,6 @@ Balance the whole Campaign, together with the Game designer, now that every Miss
 The Game designer wants to help with the balance, so do not go on alone. No suggestion may be played before they have answered and have approved a new Balancing request. [The end of the audit log](../../implementation/autopilot-studies/balance-pass-2026-12-31.md#what-is-still-open) says for each question what a yes leads to and what the agent recommends:
 
 - **AH:** Which suggestions may go into the next Balancing request?
-- **AI:** May the Combat rating take its numbers from the Odds model?
 - **AJ:** May the three things about Tactical combats wait, i.e. the laser rifle, the shots at nobody, and the exhaustion in the odds?
 - **AK:** Shall half of the Agents still wear Armor after Turn 100?
 - **AL:** Shall what an Upgrade does and the start of a Campaign get a Balance category of their own?
@@ -501,7 +500,9 @@ Two more came up on 2026-12-31, when the Game designer asked why the Basic Autop
 - **AN:** May the next Balancing request begin with a repair of the Basic Autopilot AI, so that idle Agents research Leads and raid outposts again? Until Turn 150 it raids an outpost where it had already won only 0.14 times in a Campaign, although each such raid pays 4,000 money. In Turns 101 to 125 on average 23 of its 73 Agents are on Standby or in Training. It lets only one Lead that creates a Mission site be investigated at a time, and until about Turn 150 it puts 3 Agents on an Investigation. The agent recommends yes, and before any value is changed.
 - **AO:** Is it on purpose that a Player can raid outposts for ever, for 4,000 money each? The agent recommends to keep it until the repair of AN shows how much it brings.
 
-For question AI, the gap of 6 points holds only when the Combat rating of everybody is their Odds strength, and when the chance follows from it by another curve, with even odds at 1.39 times the Combat rating of the Enemies. The curve matters most: with the curve of today no new numbers close the gap, and with another curve the Combat rating of today is off by about 9 points.
+The Game designer answered question AI on 2026-12-31: no. Every part of a Combat rating is worked out by a formula from the game's own values, e.g. from the damage of a weapon. No number in it comes from fights, of an earlier Game build or of the present one, because both sides of a fight decide by the Combat rating when to retreat. Fights may only check it. Today the Combat rating of each weapon and of each Explosive, and what a level of each Attribute adds, still come from fights, as [Combat rating](../../design/mechanics/combat.md#combat-rating) says. So one question takes the place of AI:
+
+- **AP:** Shall the Combat rating of a weapon be 100 × √(its damage ÷ 14), where 14 is the damage of a Rifle? It rises with the price for all eight weapons that a Player can buy. In the 567 test fights of the kept Odds sample `o-d4o0` it names the winner in 76% of them, and the Combat rating of today in 77%, each with the even fight put where it fits best. It does not see how fast, how precisely, or how far a weapon shoots, so a weapon that is worse than its damage, e.g. the Laser rifle, has to be made better itself. The agent recommends yes, and will then propose formulas for the Explosives and the Attributes as well.
 
 The work goes on in this order:
 
