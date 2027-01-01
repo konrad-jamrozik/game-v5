@@ -67,7 +67,7 @@ The seeds of the Tactical combats stay the same. So when a result changes, it do
 
 [The formula](../../../../derived/formulas.md#combat-rating) of a [Combat rating](../../mechanics/combat.md#combat-rating) has to be right on average, and a Player has to be able to read it. Both are easier to judge when it can be changed. So the Game designer changes not only its numbers here but also its form, among those that [CombatRatingParameters](../../mechanics/combat.md#combatratingparameters) offers. The screen writes it out as it then is, and shows which Combat rating it gives an Agent of each level with each Weapon.
 
-Whatever is changed here holds for everything that is tried with the [Variant](../../foundation/variants.md#glossary). So a team considers retreating by it. The Odds of a Mission stay as they are, and so do the teams that the [Basic Autopilot AI](../../autopilot-ais/basic-autopilot-ai.md#glossary) chooses by them.
+Whatever is changed here holds for everything that is tried with the [Variant](../../foundation/variants.md#glossary). No fight goes otherwise by it. The Odds of a Mission stay as they are, and so do the teams that the [Basic Autopilot AI](../../autopilot-ais/basic-autopilot-ai.md#glossary) chooses by them.
 
 # How well the winner is foretold
 

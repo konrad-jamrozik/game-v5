@@ -128,7 +128,7 @@ So how long a lap takes depends on what may be changed. One that changes only pr
 
 The teams that fight follow from how fast Agents grow. So when that has changed much, the teams for each moment of a Campaign are [chosen anew](#which-match-ups-count) before anything is fought.
 
-Whatever shows [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map) that would now go otherwise must say that they no longer count. [A changed formula](../../../derived/formulas.md#combat-rating) of the Combat rating leaves them as they are but for one thing: a side considers retreating by it. So formulas may be compared on the old ones, but the one that is chosen must be checked on new ones.
+Whatever shows [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map) that would now go otherwise must say that they no longer count. [A changed formula](../../../derived/formulas.md#combat-rating) of the Combat rating leaves them all as they are, because no fight depends on it. So formulas may be compared, and the chosen one checked, on the old ones.
 
 ## Whether the game is wrong, or what measures it
 

@@ -208,3 +208,7 @@ Each of the six ways in which a side can come out of a fight has the same proper
 | `alone_hurt` | The same for being at least hurt, because a small team often wins with wounds but without losses. A side that is beaten has no such number. |
 | `toughness` | How many times as great the odds are for somebody with twice as much Health and armor as the others of their side. |
 | `harshness` | How much some fights are harsher than others, at least 0. At 0 chance decides about everybody by themselves. |
+
+# TODOs
+
+- TODO (decide): BD, how the game draws [who has harmed whom](#what-decides-how-somebody-comes-out) where nobody fights. Today whoever has the higher [Combat rating](combat.md#combat-rating) is the likelier to be drawn, and the Game designer wants the Combat rating out of it. Either everybody of the other side is equally likely, or whoever has the [Weapon](combat.md#weapon) that does more damage is the likelier. It changes only who is named, and nobody's fate. The agent recommends that everybody is equally likely.

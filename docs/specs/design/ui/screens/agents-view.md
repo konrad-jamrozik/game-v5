@@ -126,3 +126,7 @@ _Captured on 2026-12-28 02:17 UTC._
 ![Agent details Screenshot](../../../../images/screens/agent-details.png)
 
 _Captured on 2026-12-28 02:17 UTC._
+
+# TODOs
+
+- TODO (decide): BC, whether [Best kit](#equip-table) ranks the Weapons by what the [Odds model](../../mechanics/odds-of-a-mission.md#glossary) says of each, as the [Basic Autopilot AI](../../autopilot-ais/basic-autopilot-ai.md#glossary) does, and no longer by the [Combat rating](../../mechanics/combat.md#combat-rating). The Game designer wants no decision in the game to depend on the Combat rating. The agent recommends yes, because Best kit then hands out the Weapon with which a team wins most often.

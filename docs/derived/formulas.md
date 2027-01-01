@@ -418,8 +418,9 @@ Every formula by which the game works something out, with the numbers that it ha
 
 | What | Formula |
 | --- | --- |
-| The team retreats when both hold | Its Combat rating is below 0.4 × what it was at the start, and the Combat rating of the Enemies it knows of is at least 0.9 × that of the team now |
-| Getting away | Every Agent [able to fight](#able-to-fight) goes back to where the team came from; the [Tactical combat](compendium.md#tactical-combat) ends once all are there |
+| The team retreats when both hold | Its Health left is below 0.4 × what it was at the start, and the share of their Health that the Enemies have lost is at most the share that the team has lost + 0.1 |
+| Whose Health counts | That of everybody [able to fight](#able-to-fight), also of Enemies whom your team has not met; whoever is out of the fight counts as 0 |
+| Getting away | Every Agent able to fight goes back to where the team came from; the [Tactical combat](compendium.md#tactical-combat) ends once all are there |
 | Result | The Mission is lost |
 | [Exhaustion](#exhaustion) | Survivors gain as much as after any other Mission |
 

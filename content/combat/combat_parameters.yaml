@@ -1,6 +1,6 @@
 id: combat_parameters
 type: CombatParameters
 weapon_damage_range: 0.5 # a damage roll is base damage ±50%
-retreat_below_agent_rating_fraction: 0.4 # of the team's starting combat rating
-retreat_at_enemy_to_agent_rating: 0.9
+retreat_below_health_share: 0.4 # of the Health that the team had at the start of the fight
+retreat_enemy_loss_margin: 0.1 # a team fights on if the Enemies have lost a share of their Health larger than its own by more than this
 fallback_weapon: knife # the Weapon of an Agent who has no other

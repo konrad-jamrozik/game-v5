@@ -169,7 +169,7 @@ See also: [Retreat](#retreat) · [Able to fight](#able-to-fight) · [Missions](#
 
 Source: `content/compendium/compendium_articles/mechanics_combat_rating.yaml`
 
-A Combat rating tells how strong somebody is in general, so that you can compare [Agents](#agents), what they carry, and whole teams. It promises no win: how likely your team is to win at a [Mission site](#mission-sites), the [odds](#odds-of-a-mission) tell. Your team also weighs it during a [Tactical combat](#tactical-combat), to decide whether to [retreat](#retreat).
+A Combat rating tells how strong somebody is in general, so that you can compare [Agents](#agents), what they carry, and whole teams. It promises no win: how likely your team is to win at a [Mission site](#mission-sites), the [odds](#odds-of-a-mission) tell.
 
 | Formulas |  |
 | --- | --- |
@@ -717,12 +717,13 @@ See also: [Exhaustion](#exhaustion) · [Fit to start work](#fit-to-start-work) �
 
 Source: `content/compendium/compendium_articles/mechanics_retreat.yaml`
 
-Your team does not fight to the last [Agent](#agents). It weighs at every moment how the fight is going, and it retreats when it has lost much of its [Combat rating](#combat-rating) while the Enemies keep enough of theirs. A retreat loses the [Mission](#missions) but saves the survivors.
+Your team does not fight to the last [Agent](#agents). It weighs at every moment how the fight is going, and it retreats when it has lost much of its [Health](#health) while the Enemies have not lost clearly more of theirs. A retreat loses the [Mission](#missions) but saves the survivors.
 
 | Formulas |  |
 | --- | --- |
-| The team retreats when both hold | Its Combat rating is below 0.4 × what it was at the start, and the Combat rating of the Enemies it knows of is at least 0.9 × that of the team now |
-| Getting away | Every Agent [able to fight](#able-to-fight) goes back to where the team came from; the [Tactical combat](#tactical-combat) ends once all are there |
+| The team retreats when both hold | Its Health left is below 0.4 × what it was at the start, and the share of their Health that the Enemies have lost is at most the share that the team has lost + 0.1 |
+| Whose Health counts | That of everybody [able to fight](#able-to-fight), also of Enemies whom your team has not met; whoever is out of the fight counts as 0 |
+| Getting away | Every Agent able to fight goes back to where the team came from; the [Tactical combat](#tactical-combat) ends once all are there |
 | Result | The Mission is lost |
 | [Exhaustion](#exhaustion) | Survivors gain as much as after any other Mission |
 

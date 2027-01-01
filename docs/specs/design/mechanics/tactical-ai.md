@@ -283,7 +283,7 @@ Those who pin act first, then those who attack, and only then those who go in or
 
 # Retreat of the Agents' side
 
-Agents who are losing [leave the fight by themselves](combat.md#combat-end): when their side has grown too weak, measured by [Combat rating](combat.md#condition-and-strength-in-a-fight) against the opponents it knows of. Whoever plays may cancel that retreat, and the Tactical AI then starts none for the rest of the fight.
+Agents who are losing [leave the fight by themselves](combat.md#combat-end): when their side has lost too much of its [Health](attributes.md#glossary), measured against what the Enemies have lost. This is the one decision that reads more than the side knows: it counts all Enemies as they are, whether the side has met them or not. Whoever plays may cancel that retreat, and the Tactical AI then starts none for the rest of the fight.
 
 **Formula:** [when a team retreats](../../../derived/formulas.md#retreat--the-team-retreats-when-both-hold).
 

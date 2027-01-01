@@ -6,8 +6,7 @@ title: Combat rating
 terms: [Combat rating, Combat ratings]
 body: >-
   A Combat rating tells how strong somebody is in general, so that you can compare Agents, what they carry, and whole
-  teams. It promises no win: how likely your team is to win at a Mission site, the odds tell. Your team also weighs it
-  during a Tactical combat, to decide whether to retreat.
+  teams. It promises no win: how likely your team is to win at a Mission site, the odds tell.
 formulas:
   - label: 'Combat rating of a Combatant'
     text: '= W × A × E × H × T, rounded to the nearest whole number'

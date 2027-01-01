@@ -135,8 +135,8 @@ CombatParameters bundles the numbers that both kinds of Combat share: how far da
 | Property | Meaning |
 | --- | --- |
 | `weapon_damage_range` | How far the damage of one hit may lie below or above the attacker's effective weapon damage, as a fraction of it, from 0 to 1. Raise it, and hits vary more. |
-| `retreat_below_agent_rating_fraction` | The fraction of its Combat rating at Combat start below which a team considers retreating. Raise it, and teams give up sooner; at 0 they never do. |
-| `retreat_at_enemy_to_agent_rating` | How many times as high as its own the Combat rating of the Enemies' side must be for a team that considers retreating to do so. Raise it, and teams fight on against longer odds. |
+| `retreat_below_health_share` | The share of the [Health](attributes.md#glossary) it had at Combat start below which a team considers retreating, from 0 to 1. Raise it, and teams give up sooner; at 0 they never do. |
+| `retreat_enemy_loss_margin` | By how much the share of their Health that the Enemies have lost must exceed the share that the team has lost for a team that considers retreating to fight on, from 0 to 1. Raise it, and teams give up sooner. |
 | `fallback_weapon` | The identifier of the Fallback Weapon: a Weapon without a `price` and without an `ammo_type`. |
 
 ## CombatRatingParameters
@@ -160,7 +160,7 @@ An Enemy is a Combatant like an Agent, but they belong to their Mission site alo
 
 # Combat rating
 
-A Combat rating estimates how much a side counts for in a [Tactical combat](tactical-combat.md), so that the player can compare Agents, what they carry, and whole teams. In the fight, the Agents' side weighs both sides by it when it considers retreating.
+A Combat rating estimates how much a side counts for in a [Tactical combat](tactical-combat.md), so that the player can compare Agents, what they carry, and whole teams. Nothing that happens in a fight depends on it.
 
 Every Combatant has a Combat rating of their own, and a side has the sum. So an Agent adds the same to every team, whoever else is in it, and somebody dead or Incapacitated adds nothing. Agents and Enemies are rated alike, by four things:
 
@@ -171,7 +171,7 @@ Every Combatant has a Combat rating of their own, and a side has the sum. So an 
 
 A Combat rating is a rough estimate and no promise. It is put together by nothing but plain arithmetic, powers, and roots, so that the player can read how it comes about. It takes everything for what it is worth on average over all kinds of Mission, while some Weapons are at their best on wide ground and others inside a house. It reads the Weapon and never the Ammo. And it knows nothing of the place: Enemies who wait in rooms that they know are harder to beat than the same Enemies on a street, and yet their Combat rating is the same.
 
-**Informative rationale:** The Game designer decided on 2026-12-31 that every part of a Combat rating is worked out by [a formula](../../../derived/formulas.md#combat-rating) from the values of the game, and that fights may only check it. Both sides of a fight decide by the Combat rating when to retreat, so a Combat rating that is taken from fights would in part measure itself. That is not done yet: today the Combat rating of each Weapon and of each Explosive, and what each Attribute level adds, were [found from fights](../../implementation/autopilot-studies/balance-pass-2026-12-29.md#how-well-the-winner-was-foretold). Health and armor count by the square root of their sum, because where everybody can shoot at everybody, twice as many Combatants make up for opponents who each bear four times the harm, which is known as Lanchester's square law.
+**Informative rationale:** The Game designer decided on 2026-12-31 that every part of a Combat rating is worked out by [a formula](../../../derived/formulas.md#combat-rating) from the values of the game, and that fights may only check it. That is not done yet: today the Combat rating of each Weapon and of each Explosive, and what each Attribute level adds, were [found from fights](../../implementation/autopilot-studies/balance-pass-2026-12-29.md#how-well-the-winner-was-foretold). Health and armor count by the square root of their sum, because where everybody can shoot at everybody, twice as many Combatants make up for opponents who each bear four times the harm, which is known as Lanchester's square law.
 
 **Formulas:** [Combat rating of a Combatant](../../../derived/formulas.md#combat-rating--combat-rating-of-a-combatant) and [Combat rating of a side](../../../derived/formulas.md#combat-rating--combat-rating-of-a-side).
 
@@ -211,7 +211,9 @@ How much a hit hurts depends on the Weapon of the attacker, give or take a rando
 
 A Combat stops the moment one side can no longer fight, and that side has lost. Where the last Combatants of both sides fall together, the Agents have won.
 
-It also stops when the Agents are losing badly enough to withdraw. A team retreats only when two things come together: it has lost much of the Combat rating it began with, and the Enemies' side is too strong for what is left of it. So a badly hurt team still finishes off Enemies that are worse off.
+It also stops when the Agents are losing badly enough to withdraw. A team retreats only when two things come together: it has lost much of the [Health](attributes.md#glossary) it began with, and the Enemies have not lost a clearly larger share of theirs. So a badly hurt team still finishes off Enemies who are worse off. Whoever is not Able to fight counts as having no Health left, and every Enemy of the fight counts, also one whom the team has not met yet.
+
+**Informative rationale:** The Game designer decided on 2027-01-01 that no [Combat rating](#combat-rating) decides when a team retreats. The share that each side has lost shows by itself who is winning, and a player can follow it without knowing how strong anybody is.
 
 **Formulas:** [when a team retreats](../../../derived/formulas.md#retreat--the-team-retreats-when-both-hold) and [who is Able to fight](../../../derived/formulas.md#able-to-fight).
 
