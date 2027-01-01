@@ -790,12 +790,16 @@ The Game designer had left these open, and may want one of them otherwise:
 
 # What is still open
 
-The Game designer answers by letter, e.g. "AH: yes, but without the lower prices of Armor". "Yes to all" means what the agent recommends in each. Nothing of this begins before the answer. Question AI, whether the Combat rating may take its numbers from the Odds model, is gone: the Game designer answered no on 2026-12-31, so suggestion 7 is dropped. What was asked since then stands in [TODOs](../../governance/process/todos.md#balance-the-campaign-with-tactical-combat).
+The Game designer has answered all questions but one:
+
+- **AH, which suggestions are tried:** on 2027-01-01 only suggestion 6, more Agents on research. First the Basic Autopilot AI is repaired.
+- **AI, whether the Combat rating takes its numbers from the Odds model:** no, on 2026-12-31. So suggestion 7 is dropped.
+- **AJ, whether suggestion 8 waits:** yes, on 2027-01-01, for the shots at nobody and the exhaustion in the odds. The laser rifle has become a question of its own.
+- **AL, a [Balance category](../mandatory/balancing.md#glossary) for Upgrades and the start of a Campaign:** yes, on 2027-01-01.
+- **AM, when they plant a mistake:** after the next Balance pass.
+
+What was asked since then stands in [TODOs](../../governance/process/todos.md#balance-the-campaign-with-tactical-combat).
 
 | Letter | Question | What a yes leads to | What the agent recommends |
 | --- | --- | --- | --- |
-| AH | Which [suggestions](#suggested-changes) may go into the next Balancing request? | One request with all runs, about two and a half hours of the computer. Each accepted suggestion is played alone, and at last those together that helped. Nothing gets into the game without a second yes. | The first six: slower Factions, less funding lost, faster Recovery, earlier rifles, cheaper Armor, and more Agents on research. None of them changes a Tactical combat, so the Odds sample stays valid. |
-| AJ | May the three things about Tactical combats wait, i.e. [suggestion 8](#suggested-changes)? | Nothing is done about them until the Balance targets for whole Campaigns are met. | Yes, because each of them makes all Tactical combats outdated from which the odds were learned. |
 | AK | Shall half of the Agents still [wear Armor after Turn 100](../mandatory/balance-pass.md#agents-who-wear-armor-after-turn-100)? | The Balance target stays, and only cheaper Armor can reach it. With a no it goes, and Armor is something for the second half of a Campaign. | Yes, because Armor that nobody should buy is no choice for a Player. |
-| AL | Shall some values that belong to no [Balance category](../mandatory/balancing.md#glossary) get one of their own? | "Upgrades and the start of a Campaign" becomes a Balance category, fixed like all others at first. It holds what an Upgrade does, the [Agent cap](../../design/mechanics/domain-model.md#agency-and-agents) at the start, and the first Agents with their Weapons and Armor. | Yes, because until then nobody may change these values or say anything about them. |
-| AM | When does the Game designer [plant a mistake](../mandatory/balance-pass.md#how-far-the-agent-is-trusted)? | They spoil one value in secret, and a new thread has to find it. That shows how far the agent can be trusted to balance the game alone. | After the next Balance pass. Only then is it time to talk about a Balance pass overnight. |

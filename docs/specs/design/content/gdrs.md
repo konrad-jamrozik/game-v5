@@ -65,7 +65,7 @@ Some Items stand on no rung, e.g. the shotgun and the rocket. Nobody in a Campai
 
 A few Leads lie beside the Victory path, because each opens something to the Agency and leads to no other Lead. One is discovered from campaign creation and concerns no Faction, and its completion unlocks [Contracting](../mechanics/agents-spec.md#assignments). The others are the interrogations of a Soldier of each Faction, which the first Won Mission against a Soldier brings.
 
-The Agency can win a [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) from a locate Lead any number of times, because these Leads have `investigate_again` `always`. The exception is the locate Lead of the last tier: a Faction's headquarters is won only once. Every Lead that creates no Mission site is completed once.
+The Agency can win a [Mission site](../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) from a locate Lead any number of times, because these Leads have `investigate_again` `always`. That is on purpose, also where each Won Mission pays well, e.g. a raid on an outpost. The exception is the locate Lead of the last tier: a Faction's headquarters is won only once. Every Lead that creates no Mission site is completed once.
 
 ## Missions GDRs
 

@@ -47,8 +47,9 @@ The Game designer names these when they say what an agent may do, so each holds 
 | The logic of [Quick combat](../../design/mechanics/quick-combat.md#glossary) | How a Quick combat is worked out, with its numbers. No [Campaign](../../design/foundation/core-concepts.md#campaign-and-session) has one, so it is only opened for the sake of the simulators. |
 | The Tactical AI | How the [Combatants](../../design/mechanics/domain-model.md#combatants) of a Tactical combat decide, with the values that they weigh |
 | The Basic Autopilot AI | How it plays a [Campaign](../../design/foundation/core-concepts.md#campaign-and-session), with its [Tuning parameters](../../design/autopilot-ais/basic-autopilot-ai.md#glossary) |
+| Upgrades and the start of a Campaign | What an Upgrade does and how often it can be bought, the [Agent cap](../../design/mechanics/domain-model.md#agency-and-agents) at the start, and how many Agents a Campaign starts with, in which Weapons and Armor. What an Upgrade costs belongs to the prices. |
 
-What seems to belong to none of them is treated as a category of its own at level 0, and the agent asks the Game designer where it belongs. E.g., the number of Agents with which a Campaign starts belongs to none of them.
+What seems to belong to none of them is treated as a category of its own at level 0, and the agent asks the Game designer where it belongs. E.g., how good a new Agent is belongs to none of them.
 
 Nobody chooses the numbers of the Odds model and of the Aftermath model, because they are found in Tactical combats. So no Permission level opens them for a change by hand. A Variant may hold them whatever the level of their Balance category is, but only as they were found in Tactical combats that were fought with the other values of the same Variant. What the Game designer opens with that Balance category is how the two models work.
 
