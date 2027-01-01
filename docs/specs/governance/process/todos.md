@@ -23,7 +23,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 
 # What waits for the Game designer
 
-18 Set-aside tasks and 7 TODOs go on only after the Game designer has decided or tried something.
+18 Set-aside tasks and 9 TODOs go on only after the Game designer has decided or tried something.
 
 ## Tasks
 
@@ -57,6 +57,8 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 - [Leads and Progression](../../design/mechanics/leads-and-progression.md#todos): Decide whether the [Turn report](../../design/foundation/campaign-state.md#glossary) holds the Faction that a Lead's completion made Eliminated, and the Campaign that a Lead's completion won, as it holds both for a Won Mission; today the player learns of them only from the Faction and from the [Campaign ending](../../design/mechanics/domain-model.md#campaign-standing).
 - [One-on-one Simulator](../../design/ui/screens/one-on-one-simulator.md#todos): Whether a Duel can be watched on a [Map view](../../design/ui/screens/combat-simulator.md#glossary), as a fight of the [Test Suite Screen](../../design/ui/screens/test-suite-screen.md) is, so that the Game designer sees why a count came out as it did.
 - [Values Screen](../../design/ui/screens/values-screen.md#todos): Which more drawings with sliders from earlier pages come to the Values screen:
+- [Balance Pass](../../implementation/mandatory/balance-pass.md#todos): AQ, a better promise for the Combat rating. [The formula of how often a side should win](../../design/mechanics/combat.md#what-a-higher-combat-rating-is-worth--combats-that-the-side-should-win) promises 50 wins of 100 to a team with the same Combat rating as the Enemies. In the kept Odds sample `o-d4o0` teams within 5% of that won 27 of 100, and a team needed 1.3 times their Combat rating to win every second Combat. Shall the formula become (S ÷ 1.3)⁴ ÷ (1 + (S ÷ 1.3)⁴)? Then [the largest gap](../../implementation/mandatory/balance-pass.md#combat-rating-largest-gap-in-points) falls from 27 points to 7 in the 567 Combats of the test, without any change to a Combat rating. The 1.3 was found in the other 2,293 Combats of that sample, so it is a number from fights. But it stands in no Combat rating and nothing in the game reads it, only the tools. The agent recommends yes.
+- [Balance Pass](../../implementation/mandatory/balance-pass.md#todos): AS, the exact numbers of a new [Balance target](../../implementation/mandatory/balance-pass.md#balance-targets), "what is rated higher wins more often". On 2026-12-31 the Game designer agreed to have it. The agent proposes for teams: sorted by their share of the Combat rating of the Enemies and divided into five groups of equal size, each group wins more often than the one below it. Today it would be met, with 7, 31, 58, 75, and 85 wins of 100. For Weapons, Armor, and Explosives: no pair in which the one that is rated higher wins less often in the [Match-ups](../../implementation/mandatory/balance-pass.md#match-ups).
 
 # What waits for something else
 

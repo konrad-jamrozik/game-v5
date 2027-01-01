@@ -140,6 +140,8 @@ export const SHAPE_LOOKS = {
   secondDot: `fill:${COLORS.orange};stroke:${COLORS.ground};stroke-width:2`,
   thirdDot: `fill:${COLORS.soft};stroke:${COLORS.ground};stroke-width:2`,
   secondBand: `fill:${COLORS.orange};opacity:.2`,
+  /** What a Balance target allows, behind the marks of a chart. */
+  thirdBand: `fill:${COLORS.soft};opacity:.25`,
   /** Together with `secondBand` and `secondFill`: from far better than enough, in blue, to far from enough, in orange. */
   firstDeep: `fill:${COLORS.blue};opacity:.5`,
   firstBand: `fill:${COLORS.blue};opacity:.25`,

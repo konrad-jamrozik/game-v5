@@ -107,7 +107,7 @@ Nothing that decides a Tactical combat has changed since the first Balance pass,
 
 | Chart | The chart of 2026-12-29 | What it shows |
 | --- | --- | --- |
-| Did as many win as should? | [![Two rising lines of five dots each. The upper one lies on the dashed diagonal, and the lower one below it.](../../../images/visuals/balance-pass-2026-12-29/foretold-winner.svg)](balance-pass-2026-12-29.md#how-well-the-winner-was-foretold) | The Odds of a Mission are off by 2 points at most, where 5 are allowed, and the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) by 27, where 10 are allowed. |
+| Did as many win as should? | [![Two charts beside each other. The five dots of the Combat rating lie above a grey band, and those of the odds within theirs.](../../../images/visuals/balance-pass-2026-12-29/foretold-winner.svg)](balance-pass-2026-12-29.md#how-well-the-winner-was-foretold) | The Odds of a Mission are off by 2 points at most, where 5 are allowed, and the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) by 27, where 10 are allowed. |
 
 ### The odds in Campaigns
 
@@ -147,7 +147,7 @@ They still go like Campaigns with Tactical combats. The Basic Autopilot AI playe
 
 Panic, the Response Missions of level 3, the Campaigns won, and the fewest Missions Won came closer to their Balance targets. All Campaigns of the game as it is count here. The command `npm run balance:targets` counts only the last run of each kind. It tells 13% of the Campaigns won, 28% Panic, and 39% at level 3, so chance alone moves these numbers by several points.
 
-![Eleven Balance targets below each other, each on a scale of its own, with the numbers of Now and Before at the right. One is met: Odds of a Mission, largest gap in points. Closest to its wanted range is the Turn of the Victory, 360 beside 250 to 350. Panic after Turn 100 fell from 42% to 34%, and Response Missions of level 3 that are Won rose from 7% to 37%. Campaigns won rose from none to 15%, where at least 80% are wanted. Nobody wears Armor after Turn 100 in most Campaigns. The last row, Victories with at most 70% of the Missions Won, has a single empty square: This one is missing.](../../../images/visuals/balance-pass-2026-12-31/targets.svg 'One Balance target is met, and the most important ones came closer. Where a dot lies on the wide bar, the Balance target is met. The diamond shows where it was in the first Balance report.')
+![Eleven Balance targets in six groups below each other, each on a scale of its own, with the numbers of Now and Before at the right. One is met: Odds of a Mission, largest gap in points. Closest to its wanted range is the Turn of the Victory, 360 beside 250 to 350. Panic after Turn 100 fell from 42% to 34%, and Response Missions of level 3 that are Won rose from 7% to 37%. Campaigns won rose from none to 15%, where at least 80% are wanted. Nobody wears Armor after Turn 100 in most Campaigns. The last row, Victories with at most 70% of the Missions Won, has a single empty square: This one is missing.](../../../images/visuals/balance-pass-2026-12-31/targets.svg 'One Balance target is met, and the most important ones came closer. Where a dot lies on the wide bar, the Balance target is met. The diamond shows where it was in the first Balance report.')
 
 <!-- visual: basis -->
 
@@ -174,37 +174,37 @@ Panic, the Response Missions of level 3, the Campaigns won, and the fewest Missi
 
 <!-- visual: numbers -->
 
-| Balance target | Scale | Wanted | Measured | In the first Balance report | Chance | Result | Otherwise |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Fewest Missions Won with which a Victory is possible](../mandatory/balance-pass.md#fewest-missions-won-with-which-a-victory-is-possible) | 0 to 100% | At most 70% | 90% | 100% | – | Missed | 60% with No aftermath |
-| [Weapons that cost more and win less](../mandatory/balance-pass.md#items-that-cost-more-and-win-less) | 28 pairs | None | – | – | – | Not measured | – |
-| [Weapons that cost more and are not rated higher](../mandatory/balance-pass.md#items-that-cost-more-and-are-not-rated-higher) | 28 pairs | None | 5 of 28 | 5 of 28 | – | Missed | – |
-| [Combat rating, largest gap in points](../mandatory/balance-pass.md#combat-rating-largest-gap-in-points) | 0 to 40 | At most 10 | 27 points | 27 points | 15 to 39 | Missed | – |
-| [Odds of a Mission, largest gap in points](../mandatory/balance-pass.md#odds-of-a-mission-largest-gap-in-points) | 0 to 40 | At most 5 | 2 points | 2 points | 0 to 16 | Met | – |
-| [Panic after Turn 100](../mandatory/balance-pass.md#panic-after-turn-100) | 0 to 100% | At most 20% | 34% | 42% | 25% to 39% | Missed | – |
-| [Response Missions of level 3 that are Won](../mandatory/balance-pass.md#response-missions-of-level-3-that-are-won) | 0 to 100% | At least 50% | 37% | 7% | 31% to 44% | Missed | – |
-| [Agents who wear Armor after Turn 100](../mandatory/balance-pass.md#agents-who-wear-armor-after-turn-100) | 0 to 100% | At least 50% | 0% | 0% | – | Missed | – |
-| [Campaigns won](../mandatory/balance-pass.md#campaigns-won) | 0 to 100% | At least 80% | 15% | 0% | 12% to 18% | Missed | – |
-| [Turn of the Victory](../mandatory/balance-pass.md#turn-of-the-victory) | 0 to 500 | 250 to 350 | 360 | – | 351 to 371 | Missed | – |
-| [Victories with at most 70% of the Missions Won](../mandatory/balance-pass.md#victories-with-at-most-70-of-the-missions-won) | 1 Victory | At least one | 0 | 0 | – | Missed | – |
+| Balance target | Group | Scale | Wanted | Measured | In the first Balance report | Chance | Result | Otherwise |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Combat rating, largest gap in points](../mandatory/balance-pass.md#combat-rating-largest-gap-in-points) | Combat rating | 0 to 40 | At most 10 | 27 points | 27 points | 15 to 39 | Missed | – |
+| [Weapons that cost more and are not rated higher](../mandatory/balance-pass.md#items-that-cost-more-and-are-not-rated-higher) | Combat rating | 28 pairs | None | 5 of 28 | 5 of 28 | – | Missed | – |
+| [Odds of a Mission, largest gap in points](../mandatory/balance-pass.md#odds-of-a-mission-largest-gap-in-points) | Odds of a Mission | 0 to 40 | At most 5 | 2 points | 2 points | 0 to 16 | Met | – |
+| [Weapons that cost more and win less](../mandatory/balance-pass.md#items-that-cost-more-and-win-less) | Prices of Weapons and Armor | 28 pairs | None | – | – | – | Not measured | – |
+| [Fewest Missions Won with which a Victory is possible](../mandatory/balance-pass.md#fewest-missions-won-with-which-a-victory-is-possible) | What a Campaign allows | 0 to 100% | At most 70% | 90% | 100% | – | Missed | 60% with No aftermath |
+| [Panic after Turn 100](../mandatory/balance-pass.md#panic-after-turn-100) | First 150 Turns | 0 to 100% | At most 20% | 34% | 42% | 25% to 39% | Missed | – |
+| [Response Missions of level 3 that are Won](../mandatory/balance-pass.md#response-missions-of-level-3-that-are-won) | First 150 Turns | 0 to 100% | At least 50% | 37% | 7% | 31% to 44% | Missed | – |
+| [Agents who wear Armor after Turn 100](../mandatory/balance-pass.md#agents-who-wear-armor-after-turn-100) | First 150 Turns | 0 to 100% | At least 50% | 0% | 0% | – | Missed | – |
+| [Campaigns won](../mandatory/balance-pass.md#campaigns-won) | Whole Campaigns | 0 to 100% | At least 80% | 15% | 0% | 12% to 18% | Missed | – |
+| [Turn of the Victory](../mandatory/balance-pass.md#turn-of-the-victory) | Whole Campaigns | 0 to 500 | 250 to 350 | 360 | – | 351 to 371 | Missed | – |
+| [Victories with at most 70% of the Missions Won](../mandatory/balance-pass.md#victories-with-at-most-70-of-the-missions-won) | Whole Campaigns | 1 Victory | At least one | 0 | 0 | – | Missed | – |
 
 What probably keeps each of them from being met:
 
 <!-- visual: verdicts good="Met" bad="Missed" -->
 
-| Balance target | Result | Likely cause |
-| --- | --- | --- |
-| [Fewest Missions Won with which a Victory is possible](../mandatory/balance-pass.md#fewest-missions-won-with-which-a-victory-is-possible) | Missed | [Even a Won Mission costs a lot](#what-a-won-mission-costs): Agents who die or recover are missing at the next Mission site. |
-| [Weapons that cost more and win less](../mandatory/balance-pass.md#items-that-cost-more-and-win-less) | Not measured | No [Match-up run](../../design/ui/screens/values-screen.md#glossary) was part of the request. |
-| [Weapons that cost more and are not rated higher](../mandatory/balance-pass.md#items-that-cost-more-and-are-not-rated-higher) | Missed | The Combat rating weighs Weapons otherwise than Tactical combats do. |
-| [Combat rating, largest gap in points](../mandatory/balance-pass.md#combat-rating-largest-gap-in-points) | Missed | The same, and nothing about it has changed. |
-| [Odds of a Mission, largest gap in points](../mandatory/balance-pass.md#odds-of-a-mission-largest-gap-in-points) | Met | – |
-| [Panic after Turn 100](../mandatory/balance-pass.md#panic-after-turn-100) | Missed | Mission sites of levels 3 and 4 [come up before anybody can win them](#the-factions-are-still-ahead). |
-| [Response Missions of level 3 that are Won](../mandatory/balance-pass.md#response-missions-of-level-3-that-are-won) | Missed | The same: with Modeled odds 9% of those until Turn 100 are Won, and 59% of those after it. |
-| [Agents who wear Armor after Turn 100](../mandatory/balance-pass.md#agents-who-wear-armor-after-turn-100) | Missed | [Armor costs too much for what it does](basic-autopilot-ai-study-2026-12-31-armor-money-bankruptcy.md#why-it-hardly-ever-buys-armor), and the Basic Autopilot AI is right not to buy it. |
-| [Campaigns won](../mandatory/balance-pass.md#campaigns-won) | Missed | 54% are lost by Panic, and 27% by [an operation of level 5](#the-first-operation-of-level-5). |
-| [Turn of the Victory](../mandatory/balance-pass.md#turn-of-the-victory) | Missed | Close. Whoever has grown strong [only waits for research](#who-has-grown-strong-waits-for-research). |
-| [Victories with at most 70% of the Missions Won](../mandatory/balance-pass.md#victories-with-at-most-70-of-the-missions-won) | Missed | The Victory with the fewest had 91% of its Missions Won. The Basic Autopilot AI goes only where the odds are 70%, so it seldom loses one. |
+| Balance target | Group | Result | Likely cause |
+| --- | --- | --- | --- |
+| [Combat rating, largest gap in points](../mandatory/balance-pass.md#combat-rating-largest-gap-in-points) | Combat rating | Missed | It promises even odds for equal Combat ratings, and nothing about it has changed. |
+| [Weapons that cost more and are not rated higher](../mandatory/balance-pass.md#items-that-cost-more-and-are-not-rated-higher) | Combat rating | Missed | The Combat rating weighs Weapons otherwise than Tactical combats do. |
+| [Odds of a Mission, largest gap in points](../mandatory/balance-pass.md#odds-of-a-mission-largest-gap-in-points) | Odds of a Mission | Met | – |
+| [Weapons that cost more and win less](../mandatory/balance-pass.md#items-that-cost-more-and-win-less) | Prices of Weapons and Armor | Not measured | No [Match-up run](../../design/ui/screens/values-screen.md#glossary) was part of the request. |
+| [Fewest Missions Won with which a Victory is possible](../mandatory/balance-pass.md#fewest-missions-won-with-which-a-victory-is-possible) | What a Campaign allows | Missed | [Even a Won Mission costs a lot](#what-a-won-mission-costs): Agents who die or recover are missing at the next Mission site. |
+| [Panic after Turn 100](../mandatory/balance-pass.md#panic-after-turn-100) | First 150 Turns | Missed | Mission sites of levels 3 and 4 [come up before anybody can win them](#the-factions-are-still-ahead). |
+| [Response Missions of level 3 that are Won](../mandatory/balance-pass.md#response-missions-of-level-3-that-are-won) | First 150 Turns | Missed | The same: with Modeled odds 9% of those until Turn 100 are Won, and 59% of those after it. |
+| [Agents who wear Armor after Turn 100](../mandatory/balance-pass.md#agents-who-wear-armor-after-turn-100) | First 150 Turns | Missed | [Armor costs too much for what it does](basic-autopilot-ai-study-2026-12-31-armor-money-bankruptcy.md#why-it-hardly-ever-buys-armor), and the Basic Autopilot AI is right not to buy it. |
+| [Campaigns won](../mandatory/balance-pass.md#campaigns-won) | Whole Campaigns | Missed | 54% are lost by Panic, and 27% by [an operation of level 5](#the-first-operation-of-level-5). |
+| [Turn of the Victory](../mandatory/balance-pass.md#turn-of-the-victory) | Whole Campaigns | Missed | Close. Whoever has grown strong [only waits for research](#who-has-grown-strong-waits-for-research). |
+| [Victories with at most 70% of the Missions Won](../mandatory/balance-pass.md#victories-with-at-most-70-of-the-missions-won) | Whole Campaigns | Missed | The Victory with the fewest had 91% of its Missions Won. The Basic Autopilot AI goes only where the odds are 70%, so it seldom loses one. |
 
 None of the 21 pairs of Armor is rated in the wrong order, as before. Whether the one that costs more wins less was not measured either. [Explosives](../../design/mechanics/tactical-combat.md#blasts) have no pairs, because a Player can buy only the Frag grenade.
 

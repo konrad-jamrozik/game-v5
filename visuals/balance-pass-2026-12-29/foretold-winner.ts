@@ -1,77 +1,96 @@
-import { Canvas, type Drawing } from '../kit/canvas.ts'
-import { curve, digits, dot, linear, plot, steps, type Series } from '../kit/chart.ts'
+import { Canvas, n, type Drawing } from '../kit/canvas.ts'
+import { digits, dot, legend, linear, plot, steps, type Series } from '../kit/chart.ts'
 import { numberIn, numbersOf, type VisualInput } from '../kit/input.ts'
 
-const AREA = { x: 60, y: 44, w: 640, h: 400 }
-const NOTES = 760
+const TOP = 100
+const SIDE = 420
 
-const WAYS: readonly { readonly name: string; readonly series: Series; readonly gap: string }[] = [
-  { name: 'Odds of a Mission', series: 'first', gap: 'Off by 2.1 points at most' },
-  { name: 'Combat rating', series: 'second', gap: 'Off by 27.1 points at most' },
+interface Way {
+  readonly name: string
+  readonly series: Series
+  readonly left: number
+  /** How many points its Balance target lets it be off. */
+  readonly allowed: number
+}
+
+const WAYS: readonly Way[] = [
+  { name: 'Combat rating', series: 'second', left: 60, allowed: 10 },
+  { name: 'Odds of a Mission', series: 'first', left: 616, allowed: 5 },
 ]
 
+/**
+ * What was promised at the left and what came true below, so that whatever promises too much lies above the line. Each way
+ * of foretelling has a chart of its own, because their Balance targets allow different gaps.
+ */
 export default function foretoldWinner(input: VisualInput): Drawing {
-  const canvas = new Canvas(1060, 504)
-  const chart = plot(
+  const canvas = new Canvas(1060, 618)
+  for (const way of WAYS) chartOf(canvas, way, input)
+  legend(canvas, 60, 602, [
+    { mark: 'bar', style: 'thirdBand', text: 'Allowed by the Balance target' },
+    { mark: 'line', style: 'ideal', text: 'As many win as should' },
+    { mark: 'line', style: 'third', text: 'How far chance may shift a dot' },
+  ])
+  return canvas.finish()
+}
+
+function chartOf(canvas: Canvas, { name, series, left, allowed }: Way, input: VisualInput): void {
+  const { x, y } = plot(
     canvas,
-    AREA,
-    { scale: linear(0, 100, AREA.x, AREA.x + AREA.w), ticks: steps(0, 100, 20), title: 'Should win, of 100 teams' },
-    { scale: linear(0, 100, AREA.y + AREA.h, AREA.y), ticks: steps(0, 100, 20), title: 'Did win, of 100 teams' },
+    { x: left, y: TOP, w: SIDE, h: SIDE },
+    { scale: linear(0, 100, left, left + SIDE), ticks: steps(0, 100, 20), title: 'Did win, of 100 teams' },
+    { scale: linear(0, 100, TOP + SIDE, TOP), ticks: steps(0, 100, 20), title: 'Should win, of 100 teams' },
   )
-  const { x, y } = chart
+  const corners = [
+    [0, 0],
+    [0, allowed],
+    [100 - allowed, 100],
+    [100, 100],
+    [100, 100 - allowed],
+    [allowed, 0],
+  ] as const
+  const band = corners.map(([did, should]) => `${n(x(did))} ${n(y(should))}`).join('L')
+  canvas.path(`M${band}Z`, 'thirdBand', { ground: true })
   canvas.line(
     [
       { x: x(0), y: y(0) },
       { x: x(100), y: y(100) },
     ],
     'ideal',
+    { free: true },
   )
-  const { rows } = numbersOf(input)
-  for (const { name, series } of WAYS.toReversed()) {
-    const points = rows
-      .filter(([way]) => way === name)
-      .map(([, should, did, chance, fights]) => ({
-        should: numberIn(should),
-        did: numberIn(did),
-        chance: numberIn(chance),
-        fights: numberIn(fights),
-      }))
-    curve(
-      chart,
-      points.map(({ should, did }) => [should, did] as const),
-      series,
+  canvas.text(x(3), y(92), 'Promises too much', 'smallNote')
+  canvas.text(x(97), y(5), 'Promises too little', 'smallNote', { anchor: 'end' })
+  const points = numbersOf(input)
+    .rows.filter(([way]) => way === name)
+    .map(([, should, did, off, chance, fights]) => ({
+      should: numberIn(should),
+      did: numberIn(did),
+      off: numberIn(off),
+      chance: numberIn(chance),
+      fights: numberIn(fights),
+    }))
+  for (const { should, did, off, chance, fights } of points) {
+    const at = { x: x(did), y: y(should) }
+    canvas.line(
+      [
+        { x: x(Math.max(0, did - chance)), y: at.y },
+        { x: x(Math.min(100, did + chance)), y: at.y },
+      ],
+      series === 'first' ? 'firstThin' : 'secondThin',
+      { free: true },
     )
-    for (const { should, did, chance, fights } of points) {
-      canvas.line(
-        [
-          { x: x(should), y: y(Math.max(0, did - chance)) },
-          { x: x(should), y: y(Math.min(100, did + chance)) },
-        ],
-        `${series}Thin` === 'firstThin' ? 'firstThin' : 'secondThin',
-      )
-      const tip = `${name}: ${String(should)} of 100 should win, and ${String(did)} did\n${digits(fights)} Tactical combats`
-      dot(canvas, { x: x(should), y: y(did) }, series, tip)
-    }
+    const tip = `${name}: ${String(should)} of 100 should win, and ${String(did)} did\nOff by ${String(off)} points, where ${String(allowed)} are allowed\n${digits(fights)} Tactical combats`
+    dot(canvas, at, series, tip)
+    // At the edge, the number stands beside the axis and not on it.
+    const atEdge = did < 3
+    canvas.text(at.x + (atEdge ? 10 : 0), at.y - 14, off.toFixed(1), 'tick', {
+      anchor: atEdge ? 'start' : 'middle',
+      color: 'ink',
+      halo: true,
+      silent: true,
+    })
   }
-  notes(canvas)
-  return canvas.finish()
-}
-
-/** Names the colours beside the chart, with what each way of foretelling came to. */
-function notes(canvas: Canvas): void {
-  let at = 130
-  for (const { name, series, gap } of WAYS) {
-    canvas.dot({ x: NOTES + 8, y: at - 7 }, 8, `${series}Dot`)
-    canvas.text(NOTES + 30, at, name, 'title')
-    canvas.text(NOTES + 30, at + 26, gap, 'note')
-    at += 84
-  }
-  canvas.line(
-    [
-      { x: NOTES - 8, y: at - 6 },
-      { x: NOTES + 18, y: at - 6 },
-    ],
-    'ideal',
-  )
-  canvas.text(NOTES + 30, at, 'As many win as should', 'note', { silent: true })
+  const most = Math.max(...points.map(({ off }) => off))
+  canvas.text(left, 28, name, 'name')
+  canvas.text(left, 54, `Off by ${String(most)} points at most, where ${String(allowed)} are allowed`, 'smallNote')
 }

@@ -9,6 +9,8 @@ const VALUES = 872
 const VALUES_BEFORE = 978
 const TOP = 72
 const ROW = 58
+/** How much room the name of a group takes above its rows. */
+const GROUP = 46
 const SQUARE = 10
 const SQUARE_STEP = 13.5
 
@@ -22,7 +24,19 @@ export interface TargetsLook {
   readonly before?: string
 }
 
-/** Each Balance target in a row with a scale of its own: what is wanted as a bar, and what was measured as a dot. */
+/** How many of some Balance targets have each result, e.g. "1 missed, 1 not measured". */
+function tally(results: readonly string[]): string {
+  return ['Met', 'Missed', 'Not measured']
+    .map((result) => [results.filter((each) => each === result).length, result.toLowerCase()] as const)
+    .filter(([count]) => count > 0)
+    .map(([count, result]) => `${String(count)} ${result}`)
+    .join(', ')
+}
+
+/**
+ * Each Balance target in a row with a scale of its own: what is wanted as a bar, and what was measured as a dot. The rows
+ * stand in groups, in the order of the table, each under its name.
+ */
 export function targetsChart(input: VisualInput, { other, before }: TargetsLook): Drawing {
   const numbers = numbersOf(input)
   const { rows, links = [] } = numbers
@@ -36,7 +50,8 @@ export function targetsChart(input: VisualInput, { other, before }: TargetsLook)
     'Result',
     'Otherwise',
   ].map((heading) => column(numbers, heading))
-  const canvas = new Canvas(1060, TOP + rows.length * ROW + 4)
+  const groups = column(numbers, 'Group')
+  const canvas = new Canvas(1060, TOP + new Set(groups).size * GROUP + rows.length * ROW + 4)
   legend(canvas, 16, 20, [
     { mark: 'bar', style: 'thirdFill', text: 'Wanted' },
     { mark: 'dot', style: 'secondDot', text: 'Measured, missed' },
@@ -49,7 +64,15 @@ export function targetsChart(input: VisualInput, { other, before }: TargetsLook)
     canvas.text(VALUES, TOP - 20, 'Now', 'smallNote')
     canvas.text(VALUES_BEFORE, TOP - 20, 'Before', 'smallNote')
   }
+  let next = TOP
   for (const index of rows.keys()) {
+    const group = groups[index] ?? ''
+    if (group !== groups[index - 1]) {
+      canvas.text(16, next + 8, group, 'name')
+      const inGroup = (results ?? []).filter((_result, place) => groups[place] === group)
+      canvas.text(TRACK.x, next + 8, tally(inGroup), 'smallNote', { silent: true })
+      next += GROUP
+    }
     const [name = '', scale = '', wanted = '', measured = '', chance = '', result = '', otherwise = ''] = [
       names,
       scales,
@@ -60,7 +83,8 @@ export function targetsChart(input: VisualInput, { other, before }: TargetsLook)
       others,
     ].map((cells) => cells?.[index])
     const was = earlier[index] ?? ''
-    const y = TOP + index * ROW
+    const y = next
+    next += ROW
     const series: Series = result === 'Met' ? 'first' : 'second'
     const tip = `${name}\nWanted: ${wanted}\nMeasured: ${measured}${was === '' ? '' : `\n${before ?? ''}: ${was}`}\n${result}`
     const [value] = numbersIn(measured)
