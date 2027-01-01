@@ -39,7 +39,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 | [Give the Tactical AI another design for real-time fights](#give-the-tactical-ai-another-design-for-real-time-fights) | Decides whether Turn-based stays and whether steps 1 and 2 begin | 2026-12-25 |
 | [Tune the Turn-based Tactical combat](#tune-the-turn-based-tactical-combat) | Plays a Turn-based Tactical combat and says how it feels | 2026-12-23 |
 | [Specify the Balance report and open it on the Values screen](#specify-the-balance-report-and-open-it-on-the-values-screen) | Says whether the Balance Report specification is right | 2026-12-29 |
-| [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | Answers the six questions below | 2026-12-28 |
+| [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | Answers the eight questions below | 2026-12-28 |
 | [Make the Combats of the game simpler than those of the simulators](#make-the-combats-of-the-game-simpler-than-those-of-the-simulators) | Looks at a Tactical combat at the size of the Reference window and names what is to go | 2026-12-29 |
 | [Let Agents grow apart from one another](#let-agents-grow-apart-from-one-another) | Says what an Agent is to get better at, and by what | 2026-12-27 |
 | [Add augmentations that raise Attributes](#add-augmentations-that-raise-attributes) | Says which augmentations there are and what they cost | 2026-12-30 |
@@ -483,7 +483,7 @@ Finished when the Game designer can open a report on the Values screen, save a V
 - Added: 2026-12-28 01:10 PST
 - T3 thread: Attribute scale redesign
 - T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
-- Waits for: the Game designer, who answers the six questions below
+- Waits for: the Game designer, who answers the eight questions below
 
 Balance the whole Campaign, together with the Game designer, now that every Mission is a Tactical combat. The `balance-the-game` skill carries it out, as a [Balance pass](../../implementation/mandatory/balance-pass.md#balance-pass-loop). The first one only measured, and on 2026-12-30 the Game designer gave it up. The second one is open. [Its audit log](../../implementation/autopilot-studies/balance-pass-2026-12-31.md) says how far the game is from each Balance target and why, and [which changes the agent suggests](../../implementation/autopilot-studies/balance-pass-2026-12-31.md#suggested-changes).
 
@@ -495,6 +495,13 @@ The Game designer wants to help with the balance, so do not go on alone. No sugg
 - **AK:** Shall half of the Agents still wear Armor after Turn 100?
 - **AL:** Shall what an Upgrade does and the start of a Campaign get a Balance category of their own?
 - **AM:** When does the Game designer plant a mistake?
+
+Two more came up on 2026-12-31, when the Game designer asked why the Basic Autopilot AI leaves so many Agents idle. The agent counted it in the 600 kept Campaigns `2ipn`, `82qk`, and `91e2`, and played nothing:
+
+- **AN:** May the next Balancing request begin with a repair of the Basic Autopilot AI, so that idle Agents research Leads and raid outposts again? Until Turn 150 it raids an outpost where it had already won only 0.14 times in a Campaign, although each such raid pays 4,000 money. In Turns 101 to 125 on average 23 of its 73 Agents are on Standby or in Training. It lets only one Lead that creates a Mission site be investigated at a time, and until about Turn 150 it puts 3 Agents on an Investigation. The agent recommends yes, and before any value is changed.
+- **AO:** Is it on purpose that a Player can raid outposts for ever, for 4,000 money each? The agent recommends to keep it until the repair of AN shows how much it brings.
+
+For question AI, the gap of 6 points holds only when the Combat rating of everybody is their Odds strength, and when the chance follows from it by another curve, with even odds at 1.39 times the Combat rating of the Enemies. The curve matters most: with the curve of today no new numbers close the gap, and with another curve the Combat rating of today is off by about 9 points.
 
 The work goes on in this order:
 
