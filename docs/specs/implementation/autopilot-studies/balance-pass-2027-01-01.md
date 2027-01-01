@@ -12,7 +12,7 @@
 
 The third [Balance pass](../mandatory/balance-pass.md#glossary) is the first [Combat rating pass](../mandatory/combat-rating-pass.md#glossary). It asks whether the Combat rating tells the truth about the game as it is at commit `f79009a`. No value was changed for it.
 
-In Simultaneous fights, in which every Mission is fought, the Combat rating of a Weapon is mostly right. In Turn-based fights it is often wrong. No pair of Armors is out of order for sure, but most pairs of Explosives are out of order.
+In Simultaneous fights, in which every Mission is fought, the Combat rating of a Weapon is mostly right. In Turn-based fights it is often wrong. No pair of Armors is out of order for sure, and one pair of Explosives is.
 
 Three of the twelve Attributes help in none of the Rating duels. So no pair of Combatants was fought, because nobody could tell yet whether their Combat ratings are right.
 
@@ -54,6 +54,14 @@ Everything here comes from [Rating duels](../mandatory/combat-rating-evaluation.
 - **Out of order** is a pair of which the one that is rated higher, or that costs more, does not win more than half.
 - **For sure** means that a pair would stand out [even as the worst of all pairs of its kind](../mandatory/balance-pass.md#items-that-cost-more-and-win-less). Whatever is not called sure may be chance.
 
+### What a second count corrected
+
+Another agent, who did not know this report, counted all 46,416 fights again with programs of its own, and had 27,336 of them shown again. Nearly every number was the same. Three things had been wrong in the first version of this report and are corrected here:
+
+- **32 fights do not count.** Somebody with a C4 charge stood too far away to throw it, tried again in every [Tick](../../design/mechanics/tactical-combat.md#play), and never shot. [Correction 8 of the Rating duels](#what-would-change-in-the-rating-duels) would repair that. The Combat rating viewer still counts these fights, so it shows 6 pairs of [Explosives](#explosives) out of order, and not 4.
+- **Race to cover needs another repair** than the agent had suggested. [Correction 2](#what-would-change-in-the-rating-duels) is new.
+- **One pair of Weapons more is out of order in the open,** in Simultaneous fights. Each of the two had won exactly half, and the game had missed that by a rounding error.
+
 ### What was approved
 
 The Game designer approved this [Balancing request](../mandatory/balancing.md#glossary) on 2027-01-01, to be carried out once the Combat rating viewer and the Combat rating pass were in place:
@@ -64,7 +72,7 @@ The Game designer approved this [Balancing request](../mandatory/balancing.md#gl
 | Levels | "Level 1, Comment, for Prices, What equipment does, and the formula of the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight). Everything else stays at level 0." | The same. So this report tells what the rules of a fight do, and suggests nothing about them. |
 | Variants | "None. The values of the game stay as they are." | None |
 | Runs | "First 36,000 [Rating duels](../mandatory/combat-rating-evaluation.md#glossary) for the Attribute check, then 10,416 for equipment. If every Attribute helps somewhere, also 24,000 for 400 pairs of Combatants." | 36,000 and 10,416. The 24,000 were not fought, because three Attributes help nowhere. |
-| Time | "About 10 minutes of fighting, and at most 1 hour with the report" | 8 min 53 s of fighting. The report was ready after about 1 h 20 min, i.e. 20 minutes later than approved. |
+| Time | "About 10 minutes of fighting, and at most 1 hour with the report" | 8 min 53 s of fighting. The report was ready after about 1 h 10 min, i.e. 10 minutes later than approved, and [corrected](#what-a-second-count-corrected) about 2 hours later. |
 
 ### What was played
 
@@ -75,7 +83,7 @@ The [Balance pass](../mandatory/balance-pass.md#glossary) is `b-a15s`, and every
 | [`r-utbg/1`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/1) to [`r-utbg/12`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/12) | [Two levels more of one Attribute](../mandatory/combat-rating-evaluation.md#the-check-that-every-attribute-matters), for each of the twelve | 3,000 each, 36,000 in all |
 | [`r-utbg/13`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/13) to [`r-utbg/67`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/67) | [The Weapon](../mandatory/combat-rating-evaluation.md#how-to-evaluate-the-combat-rating-of-equipment), each of 11 against each other one | 144 each, 7,920 in all |
 | [`r-utbg/68`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/68) to [`r-utbg/95`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/95) | The Armor, each of 8 against each other one | 72 each, 2,016 in all |
-| [`r-utbg/96`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/96) to [`r-utbg/105`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/105) | The Explosive, each of 5 against each other one | 48 each, 480 in all |
+| [`r-utbg/96`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/96) to [`r-utbg/105`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/105) | The Explosive, each of 5 against each other one | 48 each, 480 in all. [32 of them do not count](#what-a-second-count-corrected). |
 
 ## How right the Combat rating is
 
@@ -290,49 +298,49 @@ The more an Armor protects, the more often it wins, with one exception. In Simul
 
 ### Explosives
 
-Here the order is mostly wrong. The Rocket wins far more often than all others, although the C4 charge is rated higher and the Frag grenade just as high.
+Here the Combat rating tells little. The Rocket wins far more often than all others, although the C4 charge is rated higher and the Frag grenade just as high. The [Stun](../../design/mechanics/tactical-strain.md#the-body) grenade is rated lowest, and only the Rocket wins more often. [Two things](#an-early-blast-and-stun-are-worth-more-than-the-combat-ratings-say) explain that.
 
-![Five rows, one for each Explosive, from the highest Combat rating to the lowest. Beside each name stand its Combat rating and its Price. Two dots in each row, Simultaneous and Turn-based, show its Wins against all other Explosives, of 100 fights, and the number for Both stands at the right. The dots of the Rocket lie far to the right of all others, at 96 and 67. The C4 charge, which is rated highest, wins 24 and 51.](../../../images/visuals/balance-pass-2027-01-01/explosives-by-combat-mode.svg 'The Rocket wins most, and the C4 charge is rated highest. The highest Combat rating stands first, so each colour should move to the left from row to row.')
+![Five rows, one for each Explosive, from the highest Combat rating to the lowest. Beside each name stand its Combat rating and its Price. Two dots in each row, Simultaneous and Turn-based, show its Wins against all other Explosives, of 100 fights, and the number for Both stands at the right. The dots of the Rocket lie far to the right of all others, at 96 and 67. The C4 charge, which is rated highest, wins 36 and 51, and the Stun grenade, which is rated lowest, 55 and 50.](../../../images/visuals/balance-pass-2027-01-01/explosives-by-combat-mode.svg 'The Rocket wins most, and after it the Stun grenade, but the C4 charge is rated highest. The highest Combat rating stands first, so each colour should move to the left from row to row.')
 
 <!-- visual: basis -->
 
 | Part of the chart | Campaign mode | Autopilot AI | Combat mode | Combat rating | Values |
 | --- | --- | --- | --- | --- | --- |
-| Simultaneous | – | – | [Tactical – Simultaneous](../mandatory/result-basis.md#tactical), 240 Rating duels of `r-utbg` | Baseline, only for the order | Baseline, `f79009a` |
+| Simultaneous | – | – | [Tactical – Simultaneous](../mandatory/result-basis.md#tactical), 208 Rating duels of `r-utbg` | Baseline, only for the order | Baseline, `f79009a` |
 | Turn-based | – | – | [Tactical – Turn-based](../mandatory/result-basis.md#tactical), 240 Rating duels of `r-utbg` | Baseline, only for the order | Baseline, `f79009a` |
 
 <!-- visual: legend -->
 
 | What is drawn | What it shows | Where it comes from |
 | --- | --- | --- |
-| Blue dots, Simultaneous, and orange dots, Turn-based | How often whoever had one of this Explosive won against all four others together. Both had a Rifle as well. | Fought: 96 Rating duels for each dot, in the Rating pairs [`r-utbg/96`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/96) to [`r-utbg/105`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/105) |
+| Blue dots, Simultaneous, and orange dots, Turn-based | How often whoever had one of this Explosive won against all four others together. Both had a Rifle as well. | Fought: 96 Rating duels for each orange dot, 88 for each blue one, and 64 for the blue one of the C4 charge, in the Rating pairs [`r-utbg/96`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/96) to [`r-utbg/105`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/105). [The 32 that do not count](#what-a-second-count-corrected) are left out. |
 | Dashed line | 50 wins of 100 fights | – |
-| Both, the numbers at the right | The same over both Combat modes | The same 192 Rating duels |
+| Both, the numbers at the right | The same over both Combat modes | The same 184 Rating duels, and 160 for the C4 charge |
 | Axis below, Wins against all other Explosives, of 100 fights | – | [Counted](../mandatory/combat-rating-evaluation.md#how-the-wins-are-counted) |
 | Rows | The Explosives by their Combat rating. Only the Frag grenade has a Price, because nobody can buy the others. | [The values of that day](https://github.com/konrad-jamrozik/game-v5-impl-web/blob/f79009a98a5e3d7b0a336f135f5cd15fbdae7de6/content/tactical-combat/explosives.yaml) |
-| How far to trust it | Chance may shift a dot by 10. | [By the formula for a share](../mandatory/balance-pass.md#how-many-runs--how-far-chance-moves-a-share) |
+| How far to trust it | Chance may shift a dot by 7 to 9. | [By the formula for a share](../mandatory/balance-pass.md#how-many-runs--how-far-chance-moves-a-share) |
 
 <!-- visual: numbers -->
 
 | Explosive          | Combat rating | Price | Simultaneous | Turn-based | Both |
 | ------------------ | ------------- | ----- | ------------ | ---------- | ---- |
-| C4 charge          | 135           | –     | 24           | 51         | 38   |
-| Frag grenade       | 130           | 10    | 31           | 50         | 41   |
-| Rocket             | 130           | –     | 96           | 67         | 81   |
-| Incendiary grenade | 115           | –     | 42           | 32         | 37   |
-| Stun grenade       | 110           | –     | 57           | 50         | 54   |
+| C4 charge          | 135           | –     | 36           | 51         | 45   |
+| Frag grenade       | 130           | 10    | 26           | 50         | 38   |
+| Rocket             | 130           | –     | 96           | 67         | 80   |
+| Incendiary grenade | 115           | –     | 38           | 32         | 34   |
+| Stun grenade       | 110           | –     | 55           | 50         | 52   |
 
 ## Balance targets
 
 Of the eight [Balance targets](../mandatory/balance-pass.md#glossary) that this Balance pass was about, one is met, three are missed, three are open, and one was not measured. Open means that some pairs are out of order, but chance may be the reason for each of them.
 
-![Eight Balance targets in two groups, Combat rating, and Prices of Weapons and Armor. Each has a row of squares, one for each pair, and at the right its result. An orange square is a pair Out of order for sure, a pale orange one is Out of order, but that may be chance, and the others are In order. Dashed squares are Not measured. Missed: 11 of 53 pairs of Weapons and 6 of 9 pairs of Explosives that are rated higher and do not win more, and 5 of 28 pairs of Weapons that cost more and are not rated higher.](../../../images/visuals/balance-pass-2027-01-01/targets.svg 'Some Weapons and Explosives are out of order for sure, and no Armor is. Each square is a pair, and orange ones are out of order.')
+![Eight Balance targets in two groups, Combat rating, and Prices of Weapons and Armor. Each has a row of squares, one for each pair, and at the right its result. An orange square is a pair Out of order for sure, a pale orange one is Out of order, but that may be chance, and the others are In order. Dashed squares are Not measured. Missed: 11 of 53 pairs of Weapons and 4 of 9 pairs of Explosives that are rated higher and do not win more, and 5 of 28 pairs of Weapons that cost more and are not rated higher.](../../../images/visuals/balance-pass-2027-01-01/targets.svg 'Some Weapons and Explosives are out of order for sure, and no Armor is. Each square is a pair, and orange ones are out of order.')
 
 <!-- visual: basis -->
 
 | Part of the chart | Campaign mode | Autopilot AI | Combat mode | Combat rating | Values |
 | --- | --- | --- | --- | --- | --- |
-| Rated higher, and costs more and wins less | – | – | [Tactical – Simultaneous](../mandatory/result-basis.md#tactical), half of 10,416 Rating duels of `r-utbg`, and [Tactical – Turn-based](../mandatory/result-basis.md#tactical), the other half | Baseline | Baseline, `f79009a` |
+| Rated higher, and costs more and wins less | – | – | [Tactical – Simultaneous](../mandatory/result-basis.md#tactical), 5,176 Rating duels of `r-utbg`, and [Tactical – Turn-based](../mandatory/result-basis.md#tactical), 5,208 | Baseline | Baseline, `f79009a` |
 | Costs more and is not rated higher | – | – | – | Baseline | Baseline, `f79009a` |
 
 <!-- visual: legend -->
@@ -351,7 +359,7 @@ Of the eight [Balance targets](../mandatory/balance-pass.md#glossary) that this 
 | --- | --- | --- | --- | --- | --- |
 | [Weapons that are rated higher and do not win more](../mandatory/balance-pass.md#items-that-are-rated-higher-and-do-not-win-more) | Combat rating | 53 pairs | 11 | 5 | Missed |
 | [Armors that are rated higher and do not win more](../mandatory/balance-pass.md#items-that-are-rated-higher-and-do-not-win-more) | Combat rating | 28 pairs | 3 | 0 | Open |
-| [Explosives that are rated higher and do not win more](../mandatory/balance-pass.md#items-that-are-rated-higher-and-do-not-win-more) | Combat rating | 9 pairs | 6 | 1 | Missed |
+| [Explosives that are rated higher and do not win more](../mandatory/balance-pass.md#items-that-are-rated-higher-and-do-not-win-more) | Combat rating | 9 pairs | 4 | 1 | Missed |
 | [Combatants who are rated higher and do not win more](../mandatory/balance-pass.md#combatants-who-are-rated-higher-and-do-not-win-more) | Combat rating | 5 groups | – | – | Not measured |
 | [Weapons that cost more and are not rated higher](../mandatory/balance-pass.md#items-that-cost-more-and-are-not-rated-higher) | Combat rating | 28 pairs | 5 | 5 | Missed |
 | [Armors that cost more and are not rated higher](../mandatory/balance-pass.md#items-that-cost-more-and-are-not-rated-higher) | Combat rating | 21 pairs | 0 | 0 | Met |
@@ -366,7 +374,7 @@ Explosives have no pairs of prices, because only the Frag grenade can be bought.
 | --- | --- | --- | --- |
 | [Weapons that are rated higher and do not win more](../mandatory/balance-pass.md#items-that-are-rated-higher-and-do-not-win-more) | Combat rating | Missed | [One number stands for two Combat modes](#one-number-stands-for-two-combat-modes). In Simultaneous fights [the formula](#the-formula-the-price-or-the-weapon) is wrong for one pair of [Campaign](../../design/foundation/core-concepts.md#campaign-and-session) Weapons for sure. |
 | [Armors that are rated higher and do not win more](../mandatory/balance-pass.md#items-that-are-rated-higher-and-do-not-win-more) | Combat rating | Open | [A closed helmet](#a-closed-helmet-is-easy-to-hit), in two of the three pairs |
-| [Explosives that are rated higher and do not win more](../mandatory/balance-pass.md#items-that-are-rated-higher-and-do-not-win-more) | Combat rating | Missed | [How soon an Explosive bursts](#how-soon-an-explosive-bursts-is-not-counted) does not count in its Combat rating. |
+| [Explosives that are rated higher and do not win more](../mandatory/balance-pass.md#items-that-are-rated-higher-and-do-not-win-more) | Combat rating | Missed | [An early Blast and Stun](#an-early-blast-and-stun-are-worth-more-than-the-combat-ratings-say) are worth more than the Combat ratings say. |
 | [Combatants who are rated higher and do not win more](../mandatory/balance-pass.md#combatants-who-are-rated-higher-and-do-not-win-more) | Combat rating | Not measured | [Three Attributes help nowhere](#three-attributes-help-nowhere), so nobody could be judged. |
 | [Weapons that cost more and are not rated higher](../mandatory/balance-pass.md#items-that-cost-more-and-are-not-rated-higher) | Combat rating | Missed | [The Combat ratings of today were found from fights](#todays-combat-ratings-were-found-from-fights). |
 | [Armors that cost more and are not rated higher](../mandatory/balance-pass.md#items-that-cost-more-and-are-not-rated-higher) | Combat rating | Met | – |
@@ -380,7 +388,7 @@ How many pairs of Weapons are out of order depends on which of the same Rating d
 | All | 11 | 5 | 2 | 0 |
 | Simultaneous | 6 | 2 | 5 | 1 |
 | Turn-based | 21 | 12 | 4 | 2 |
-| Simultaneous, in the open | 13 | 8 | 11 | 8 |
+| Simultaneous, in the open | 14 | 8 | 11 | 8 |
 | Simultaneous, behind half-walls | 11 | 6 | 4 | 0 |
 | Turn-based, in the open | 19 | 7 | 9 | 3 |
 | Turn-based, behind half-walls | 21 | 17 | 3 | 3 |
@@ -388,7 +396,7 @@ How many pairs of Weapons are out of order depends on which of the same Rating d
 | Middle, 12 Tiles | 11 | 1 | 3 | 0 |
 | Far, 20 Tiles | 16 | 7 | 1 | 0 |
 
-With Simultaneous fights alone, 6 pairs of Armors are out of order, none of them for sure, and 7 pairs of Explosives, 3 of them for sure.
+With Simultaneous fights alone, 6 pairs of Armors are out of order, none of them for sure, and 6 pairs of Explosives, 2 of them for sure.
 
 ## Why they are missed
 
@@ -403,15 +411,19 @@ The two Combat modes reward different Weapons:
 
 So the Laser pistol beats the Machine gun in 85 of 100 Simultaneous fights, and in 16 of 100 Turn-based ones ([`r-utbg/45`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/45)). In 39 of the 55 pairs of Weapons the two Combat modes differ by more than chance explains. In 8 of them each Weapon wins for sure in one of the two: [`r-utbg/27`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/27), [`r-utbg/35`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/35), [`r-utbg/40`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/40), [`r-utbg/44`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/44), [`r-utbg/45`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/45), [`r-utbg/54`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/54), [`r-utbg/57`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/57), and [`r-utbg/63`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/63). Whatever a formula says about these 8, it is wrong in one Combat mode.
 
-This is the largest cause. Of the 11 pairs that are out of order, 7 are in order once only the Simultaneous fights count. Two others are out of order then.
+This is the largest cause. In the 11 pairs that are out of order, all taken together, the Weapon that is rated higher wins 52 of 100 Simultaneous fights, and only 28 of 100 Turn-based ones.
 
-The first [Phase](../../design/mechanics/combat.md#combat-rounds-and-results) decides a Turn-based fight as well. In the open at 6 Tiles whoever has it wins 84 of 100 fights, and Hand to hand 88. [Each of the two has it equally often](../mandatory/combat-rating-evaluation.md#rules-of-every-rating-duel), so it favours no Weapon, but it hides part of what a Weapon is worth. In Simultaneous fights both sides win equally often. Only Hand to hand the Agents' side wins 66 of 100, because [both often fall at once](#what-would-change-in-the-rating-duels).
+The first [Phase](../../design/mechanics/combat.md#combat-rounds-and-results) decides a Turn-based fight as well. In the open at 6 Tiles whoever has it wins 84 of 100 fights, at 12 Tiles 61, and at 20 Tiles 45. Hand to hand they win 88. [Each of the two has it equally often](../mandatory/combat-rating-evaluation.md#rules-of-every-rating-duel), so it favours no Weapon, but it hides part of what a Weapon is worth. In Simultaneous fights both sides win equally often. Only Hand to hand the Agents' side wins 66 of 100, because [both often fall at once](#what-would-change-in-the-rating-duels).
 
 ### In the open the first shots decide
 
 [Shots that pass close do Composure damage](../../design/mechanics/tactical-strain.md#composure-damage), and whoever has enough of it is [Ducking](../../design/mechanics/tactical-combat.md#state-of-a-combatant) and does not shoot. With a Composure of 5, [three close shots do that](../../../derived/formulas.md#composure--ducking-threshold). From then on [one close shot in 7 TU](../../../derived/formulas.md#composure--fading-in-each-time-unit) is enough, and they never come up again.
 
-So in a Simultaneous fight in the open, whoever places the first few shots near the other usually wins, however weak their Weapon is. In 430 of the 1,980 fights of two Weapons there, one of the two never shot, and they lost every one of these. Behind half-walls a Weapon has to hit a small target, and there the Weapons win that get precise:
+So in a Simultaneous fight in the open, whoever places the first few shots near the other usually wins, however weak their Weapon is. In 1,694 of the 1,980 fights of two Weapons there, one of the two was Ducking before the other, and they lost 94 of 100 of these. In 430 fights one of the two never shot, and they lost every one.
+
+Armor helps little there as well. Of two Armors the one that is rated higher wins 53 of 100 Simultaneous fights in the open, and 67 behind half-walls.
+
+Behind half-walls whoever is Ducking first loses only 58 of 100. A Weapon has to hit a small target, and there the Weapons win that get precise:
 
 ![Eleven rows, one for each Weapon, from the highest Combat rating to the lowest. Beside each name stand its Combat rating and its Price. Two dots in each row, In the open and Behind half-walls, show its Wins against all other Weapons, of 100 Simultaneous fights, and the number for Both stands at the right. The Basic pistol wins 69 in the open and 11 behind half-walls, and the Combat pistol 53 and 17. The Augmented rifle wins 27 and 66.](../../../images/visuals/balance-pass-2027-01-01/weapons-by-cover.svg 'In the open the Basic pistol for 6 money wins more often than either rifle with a laser for 800 or 1,000. The highest Combat rating stands first, so each colour should move to the left from row to row.')
 
@@ -494,11 +506,12 @@ The Combat rating of each Weapon is no result of its values. It was [found from 
 
 That those fights were Missions, and so Simultaneous, probably explains why the Combat ratings fit the Simultaneous Rating duels better.
 
-### How soon an Explosive bursts is not counted
+### An early Blast and Stun are worth more than the Combat ratings say
 
-At 12 Tiles a Rocket bursts 10.4 TU after somebody has begun to send it, and a C4 charge after 30 TU, by [the values of that day](https://github.com/konrad-jamrozik/game-v5-impl-web/blob/f79009a98a5e3d7b0a336f135f5cd15fbdae7de6/content/tactical-combat/explosives.yaml). Between them lie the Incendiary grenade with 14.6, the [Stun](../../design/mechanics/tactical-strain.md#the-body) grenade with 16.1, and the Frag grenade with 20.6 TU.
+The Combat rating of each Explosive [was found from fights](../../design/mechanics/combat.md#combat-rating) as well. Two things that an Explosive does seem to count for too little in it:
 
-Whoever is hit first is often out of the fight before their own Explosive bursts. In all 24 Simultaneous fights between the Rocket and the C4 charge the Rocket won, 18 times within 10.4 TU ([`r-utbg/105`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/105)). Yet the C4 charge is rated 135, and the Rocket 130. In a Turn-based fight [each Explosive bursts at once](../../design/mechanics/tactical-combat.md#release), and there the C4 charge wins 51 of 100 fights against the other four, and not 24.
+- **How soon it bursts:** at 12 Tiles a Rocket bursts 10.4 TU after somebody has begun to send it, and a C4 charge after 30 TU, by [the values of that day](https://github.com/konrad-jamrozik/game-v5-impl-web/blob/f79009a98a5e3d7b0a336f135f5cd15fbdae7de6/content/tactical-combat/explosives.yaml). Between them lie the Incendiary grenade with 14.6, the Stun grenade with 16.1, and the Frag grenade with 20.6 TU. Whoever is hit first is often out of the fight before their own Explosive bursts. In all 16 Simultaneous fights between the Rocket and the C4 charge the Rocket won, 10 times within 10.4 TU ([`r-utbg/105`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/105)). Yet the C4 charge is rated 135, and the Rocket 130. In a Turn-based fight [each Explosive bursts at once](../../design/mechanics/tactical-combat.md#release), and there the C4 charge wins 51 of 100 fights against the other four, and not 36.
+- **[Stun](../../design/mechanics/tactical-strain.md#stun):** it counts whatever Armor somebody wears, and whoever has as much Stun as [Health](../../design/mechanics/attributes.md#glossary) left is out of the fight. Where a Stun grenade burst, that happened at once in 73 of 84 fights between two with level 3 or 5, and in 11 of 48 with level 8. The Stun grenade is rated lowest, with 110. Yet three of the four pairs that are out of order are about it: it wins 65 of 100 fights against the Frag grenade, 67 against the Incendiary grenade, and 60 against the C4 charge ([`r-utbg/97`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/97), [`r-utbg/98`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/98), [`r-utbg/104`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/104)).
 
 ### A closed helmet is easy to hit
 
@@ -518,8 +531,8 @@ None of these was tried. The first two decide how the Combat rating is judged, a
 
 | Nr | Change | Today | Suggested | Why | What it should bring | How sure | To be measured again |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Let the Simultaneous fights alone decide whether a Combat rating is right | Both Combat modes [count the same](../mandatory/combat-rating-evaluation.md#rules-of-every-rating-duel) | Only the Simultaneous Rating duels count for the Balance targets. The Turn-based ones are still fought and shown beside them. | [Every Mission is Simultaneous](../../design/mechanics/tactical-combat.md#time), and [for 8 pairs of Weapons no number is right in both](#one-number-stands-for-two-combat-modes). | Pairs that are rated higher and do not win more: Weapons 6 in place of 11, Armors 6 in place of 3, and Explosives 7 in place of 6 | Sure. It was counted in the same Rating duels. | Nothing |
-| 2 | Repair the Rating duels in which an Attribute cannot show what it is worth | [Seven things](#what-would-change-in-the-rating-duels) that hide or reverse the worth of an Attribute | The seven corrections in the same table | [Three Attributes help nowhere](#three-attributes-help-nowhere), and [four do harm in some Rating duels](#where-more-of-an-attribute-does-harm). | Every Attribute helps somewhere, and Combatants can be judged. | Sure of the causes. That these numbers are enough is a guess. | The Attributes, i.e. 40,800 Rating duels. Those of the equipment still count. |
+| 1 | Let the Simultaneous fights alone decide whether a Combat rating is right | Both Combat modes [count the same](../mandatory/combat-rating-evaluation.md#rules-of-every-rating-duel) | Only the Simultaneous Rating duels count for the Balance targets. The Turn-based ones are still fought and shown beside them. | [Every Mission is Simultaneous](../../design/mechanics/tactical-combat.md#time), and [for 8 pairs of Weapons no number is right in both](#one-number-stands-for-two-combat-modes). | Pairs that are rated higher and do not win more: Weapons 6 in place of 11, Armors 6 in place of 3, and Explosives 6 in place of 4 | Sure. It was counted in the same Rating duels. | Nothing |
+| 2 | Repair the Rating duels in which an Attribute or an Explosive cannot show what it is worth | [Eight things](#what-would-change-in-the-rating-duels) that hide or reverse what somebody is worth | The eight corrections in the same table | [Three Attributes help nowhere](#three-attributes-help-nowhere), and [four do harm in some Rating duels](#where-more-of-an-attribute-does-harm). | Every Attribute helps somewhere, and Combatants can be judged. | Sure of the causes. That these numbers are enough is a guess. | The Attributes, i.e. 40,800 Rating duels. Those of the equipment still count, but for [the 32 that do not](#what-a-second-count-corrected). |
 | 3 | Give each Weapon a Combat rating by a formula over its values | [A number from fights](../../design/mechanics/combat.md#combat-rating) | At most five formulas are written down and judged by the Rating duels of `r-utbg`. The simplest one that holds is then confirmed by new ones. The first is that of question AQ in [TODOs](../../governance/process/todos.md#balance-the-campaign-with-tactical-combat). | [Today's Combat ratings](#todays-combat-ratings-were-found-from-fights) contradict the values, e.g. those of the Augmented laser rifle. | Fewer than 6 pairs of Weapons out of order in Simultaneous fights, and a Combat rating that a Player can follow | A guess. AQ counts what a Weapon does in a whole [Phase](../../design/mechanics/combat.md#combat-rounds-and-results). The agent thinks that a formula for Simultaneous fights also has to count how soon the first shot comes. | 10,416 Rating duels of the equipment, with another seed |
 
 ### What would change in the Rating duels
@@ -528,13 +541,14 @@ Only the Game designer changes [the list of the Rating duels](../mandatory/comba
 
 | Nr | What | Today | Suggested | For which Attribute |
 | --- | --- | --- | --- | --- |
-| 1 | [Shaken](../mandatory/combat-rating-evaluation.md#tired-and-out-of-breath) | Both stand in the open, with the [Morale damage](../../design/mechanics/tactical-strain.md#the-nerve) of an [exhaustion](../../design/mechanics/agents-spec.md#condition-of-a-combatant) of 80, which is 25 | Both Kneel behind half-walls, with 20 Morale damage more, [as if a friend had just fallen](../../../derived/formulas.md#willpower--somebody-of-their-side-falls) | Willpower |
-| 2 | [Race to cover](../mandatory/combat-rating-evaluation.md#tired-and-out-of-breath) | The wall between the two lanes ends 5 Tiles before the end | It ends 15 Tiles before the end, so that whoever arrives first has time to aim at the other | Endurance |
-| 3 | [Creeping up on a guard](../mandatory/combat-rating-evaluation.md#unnoticed) | The way ends behind the third half-wall, 8 Tiles from the guard | It ends behind the second, 12 Tiles from the guard, which is [as near as two levels more of Stealth lead unnoticed](../mandatory/combat-rating-evaluation.md#unnoticed). The third goes. | Stealth |
+| 1 | [Shaken](../mandatory/combat-rating-evaluation.md#tired-and-out-of-breath) | Both stand in the open, with the [Morale damage](../../design/mechanics/tactical-strain.md#the-nerve) of an [exhaustion](../../design/mechanics/agents-spec.md#condition-of-a-combatant) of 80, which is 25 | Both Kneel behind half-walls, with 20 Morale damage more, [as if a friend had just fallen](../../../derived/formulas.md#willpower--somebody-of-their-side-falls). That is 45 in all, and [the Nerve threshold](../../../derived/formulas.md#willpower--nerve-threshold) of a Willpower of 4 is 40. So their first wound already leads to a [Nerve check](../../design/mechanics/tactical-strain.md#losing-ones-nerve). | Willpower |
+| 2 | [Race to cover](../mandatory/combat-rating-evaluation.md#tired-and-out-of-breath) | Both begin rested. Whoever runs out of breath walks 10 Tiles, and that gives the other [too little time to aim](#three-attributes-help-nowhere). | Both begin with an exhaustion of 80, as in Shaken. Then [breath comes back half as fast](../../../derived/formulas.md#exhaustion--energy-recovery-in-a-fight), and whoever runs out of it walks 20 Tiles. So the other is behind cover 32 TU sooner, and not 16. | Endurance |
+| 3 | [Creeping up on a guard](../mandatory/combat-rating-evaluation.md#unnoticed) | The way ends behind the third half-wall, 8 Tiles from the guard. All 200 who had two levels more of Stealth came to the second one unnoticed, and 4 of the 200 others. But only 2 of these 400 came to the third one unnoticed. | It ends behind the second, 12 Tiles from the guard. The third goes. | Stealth |
 | 4 | [Which Shot type](../mandatory/combat-rating-evaluation.md#fixed-behaviours) somebody chooses | The best one for themselves | The best one for somebody who is as good as the two are on average, so that both choose alike with the same Weapon | Reflexes |
-| 5 | Walking toward each other, Round the corner, and Race to cover | Both set out at the same moment | Each sets out 0 to 3 TU later, by chance | Strength and Speed |
+| 5 | Walking toward each other, Round the corner, and Race to cover | Both set out at the same moment, so [all repetitions are alike up to the first shot](#where-more-of-an-attribute-does-harm) | Each sets out 0 to 3 TU later, by chance | Strength and Speed |
 | 6 | Both fall in the same [Tick](../../design/mechanics/tactical-combat.md#play) | That is Won for the Agents' side, as [in a Mission](../../design/mechanics/tactical-combat.md#end-of-a-tactical-combat) | Half a win for each | Melee skill. Hand to hand, both fall at once in 1 of 3 Simultaneous fights. |
 | 7 | [With Explosives](../mandatory/combat-rating-evaluation.md#with-explosives), in the check of the Attributes | 200 fights for each Attribute and Rating duel | 400 | Throwing accuracy |
+| 8 | [Throw, then shoot](../mandatory/combat-rating-evaluation.md#fixed-behaviours), for somebody whose Explosive does not reach the other | In a Turn-based fight they shoot instead. In a Simultaneous one they try to send it again in every Tick, and never shoot. | They shoot instead in both Combat modes | None. It is for [the C4 charge](#what-a-second-count-corrected), which somebody with a Strength of 3 cannot throw 12 Tiles far. |
 
 ## Does every Attribute matter?
 
@@ -560,7 +574,7 @@ That was the first half of the question of this Balance pass, and the answer is 
 | Bold number, `*` in the numbers | The Attribute helps here for sure. | Chance would move the best of 14 such cells by up to 10. |
 | All | The same over all Rating duels, where [each of the six groups counts the same](../mandatory/combat-rating-evaluation.md#how-the-wins-are-counted) | The same Rating duels |
 | Combat rating | How many times as high it is with the two levels more | [The formula](../../../derived/formulas.md#combat-rating--combat-rating-of-a-combatant) |
-| How far to trust it | Chance may shift a cell by 7. | [By the formula for a share](../mandatory/balance-pass.md#how-many-runs--how-far-chance-moves-a-share) |
+| How far to trust it | Chance may shift a cell by 7. But in a Simultaneous fight hardly anything before the first attack is left to chance. So the same fight begins 50 times alike, and a cell tells of few situations. | [By the formula for a share](../mandatory/balance-pass.md#how-many-runs--how-far-chance-moves-a-share) |
 
 <!-- visual: numbers -->
 
@@ -581,8 +595,8 @@ That was the first half of the question of this Balance pass, and the answer is 
 
 ### Three Attributes help nowhere
 
-- **Willpower:** it only matters once somebody makes a [Nerve check](../../design/mechanics/tactical-strain.md#losing-ones-nerve). In 2,800 of the 3,000 fights nobody did ([`r-utbg/11`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/11)). Only in Shaken did it happen: 25 of 200 lost their nerve, all with less Willpower, and all of them lost the fight. But whoever has more Willpower wins only 52 of 100 of these fights, because [in the open the first shots decide](#in-the-open-the-first-shots-decide), and not the nerve.
-- **Endurance:** in Race to cover whoever has more of it shoots first, in Simultaneous fights 92 TU before the other on average. Yet they win only 51 of 100 of these fights and 65 of the Turn-based ones ([`r-utbg/4`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/4)). The other runs only the last 5 Tiles in sight, and that is too short a time to aim at them and hit.
+- **Willpower:** it only matters once somebody makes a [Nerve check](../../design/mechanics/tactical-strain.md#losing-ones-nerve). In 2,800 of the 3,000 fights nobody did ([`r-utbg/11`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/11)). Only in Shaken did it happen: 25 of 200 lost their nerve, all with less Willpower, and all of them lost the fight. But whoever has more Willpower wins only 52 of 100 of these fights. The [Nerve check](../../design/mechanics/tactical-strain.md#the-nerve) comes too late: half of those who made one had lost 65% of their Health or more by then, and [the first shots had decided the fight](#in-the-open-the-first-shots-decide). Of the 72 who kept their nerve, only 3 won.
+- **Endurance:** in Race to cover whoever has more of it is behind cover 16 TU before the other. But in a Simultaneous fight it takes them 19.6 TU to kneel down and aim. So in all 100 of these fights their first shot came 3.6 TU after the other was behind cover as well. They win 51 of 100 of them, and 65 of the Turn-based ones ([`r-utbg/4`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/4)).
 - **Throwing accuracy:** it probably helps. In the two Rating duels With Explosives together it wins 59 of 100 fights, where chance would move that by 5 ([`r-utbg/6`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/6)). But neither of the two alone has enough fights to be sure.
 
 A Combat rating counts all three for [1% a level](../../../derived/formulas.md#combat-rating--a-for-their-attributes), i.e. for very little.
@@ -592,7 +606,7 @@ A Combat rating counts all three for [1% a level](../../../derived/formulas.md#c
 The first three come from how the Rating duels are set up, and suggestion 2, [the repair of the Rating duels](#suggested-changes), would correct them. The last one is a rule of a fight, and is only reported:
 
 - **Reflexes, in the open:** with more of it, [Full auto](../../design/mechanics/tactical-combat.md#shot-types) does the most damage in a Phase, and without it the [Hip shot](../../design/mechanics/tactical-combat.md#shots). So the quicker one aims for about 10 TU, and the other shoots after 3. At 12 Tiles the quicker one wins 2 of 100 Simultaneous fights ([`r-utbg/12`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/12)).
-- **Strength, Walking toward each other:** both set out in the same Tick, so the same coincidence decides nearly every fight. Whoever is stronger notices the other in the middle of a step, and wins 10 of 100 Simultaneous fights ([`r-utbg/2`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/2)).
+- **Strength, Walking toward each other:** both set out in the same Tick, and in all repetitions of a Simultaneous fight the first shot comes at the same moment. So the same coincidence decides nearly every one of them. Whoever is stronger notices the other in the middle of a step, and wins 10 of 100 Simultaneous fights ([`r-utbg/2`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/2)).
 - **Stealth, Creeping up on a guard:** whoever has more of it is noticed later. But then they are in the open between two half-walls and never get to shoot, so they win 31 of 100 fights ([`r-utbg/8`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/8)).
 - **Composure, behind half-walls:** whoever is not Ducking goes on shooting at somebody who is, and hardly ever hits. Each shot [widens the Spread of their weapon](../../design/mechanics/tactical-combat.md#spread), and when the other comes up, they shoot worse. So they win 27 to 37 of 100 fights ([`r-utbg/10`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/10)).
 
@@ -605,7 +619,8 @@ The agent repairs none of this. The last column says which Balance pass it calls
 | The Laser pistol for 300 money wins 78 against the Laser rifle for 800, and 54 against the Augmented laser rifle for 1,000. | [`r-utbg/57`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/57), [`r-utbg/66`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/66) | Sure for the Laser rifle | What equipment does, or Prices. Question AR in [TODOs](../../governance/process/todos.md#balance-the-campaign-with-tactical-combat) is about it. |
 | The Machine gun for 140 money wins 47 against the Rifle for 30, and 48 against the Augmented rifle for 80. | [`r-utbg/21`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/21), [`r-utbg/22`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/22) | That it is hardly better is sure. That it is worse may be chance. | What equipment does, or Prices |
 | The Reinforced battle suit for 2,100 money wins 36 against the Battle suit for 1,200. | [`r-utbg/88`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/88) | Likely. [Against all Armors together](#armors) it is sure. | What equipment does, or How a Combat works, because of [the helmet](#a-closed-helmet-is-easy-to-hit) |
-| The C4 charge is rated highest and wins 24 against the other Explosives. The Rocket wins 96. | [`r-utbg/99`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/99), [`r-utbg/100`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/100), [`r-utbg/101`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/101), [`r-utbg/105`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/105) | Sure | The formula of the Combat rating, for Explosives |
+| The C4 charge is rated highest and wins none against the Rocket. | [`r-utbg/105`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/105) | Sure | The formula of the Combat rating, for Explosives |
+| The Stun grenade is rated lowest and wins 79 against the Frag grenade, 67 against the Incendiary grenade, and 75 against the C4 charge. | [`r-utbg/97`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/97), [`r-utbg/98`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/98), [`r-utbg/104`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/104) | Sure for the Frag grenade | The same |
 
 Three more facts come from How a Combat works. That [Balance category](../mandatory/balancing.md#glossary) was fixed for this Balance pass, so the agent only reports them and does not say whether they are right. [Question BH](#what-is-still-open) asks whether it may:
 
@@ -617,11 +632,10 @@ Three more facts come from How a Combat works. That [Balance category](../mandat
 
 The agent had not expected any of these:
 
-- **The Combat mode and the cover matter more than the distance.** The wins of a Weapon differ by 10 on average between its best distance and its worst, and by 21 between the two Combat modes. In Simultaneous fights they differ by 27 between the open and half-walls.
+- **The cover matters even more than the Combat mode,** and [the distance](#weapons) least of all. In Simultaneous fights the wins of a Weapon differ by 27 on average between the open and half-walls.
 - **The cheapest pistol rules the open ground,** and the Sniper rifle never shoots at all in half of its Simultaneous fights.
-- **Three Attributes help in none of the 14 Rating duels.** The agent had foretold that every one helps somewhere.
 
-Nine fights are worth watching. Pressing a name opens the fight on the Combat rating viewer:
+Ten fights are worth watching. Pressing a name opens the fight on the Combat rating viewer:
 
 | Fight | Who meets, and where | Why it is worth watching |
 | --- | --- | --- |
@@ -632,8 +646,9 @@ Nine fights are worth watching. Pressing a name opens the fight on the Combat ra
 | [`r-utbg/12/5`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/12/5) | Reflexes 6 against 4, in the open, 12 Tiles, Simultaneous | The quicker one still aims when the other has shot, and never gets to shoot. The other shoots 40 times. |
 | [`r-utbg/10/13`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/10/13) | Composure 6 against 4, behind half-walls, 6 Tiles, Simultaneous | The one with more Composure hits with 1 of 51 shots, and the other with 4 of 10. |
 | [`r-utbg/8/37`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/8/37) | Stealth 6 against 4, Creeping up on a guard, Simultaneous | The guard shoots 204 times and hits 5 times, and the other never shoots. |
-| [`r-utbg/4/53`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/4/53) | Endurance 6 against 4, Race to cover, Simultaneous | Whoever has more Endurance is behind cover 16 TU before the other and loses all the same. |
-| [`r-utbg/104/13`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/104/13) | Stun grenade against C4 charge, over half-walls, Simultaneous | It lasts 1,112 TU and took the computer longest of all. The one with the C4 charge never shoots. |
+| [`r-utbg/4/53`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/4/53) | Endurance 6 against 4, Race to cover, Simultaneous | Whoever has more Endurance is behind cover 16 TU before the other, first shoots when the other is behind cover as well, and loses. |
+| [`r-utbg/97/9`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/97/9) | Frag grenade against Stun grenade, in the open, Simultaneous | The Stun grenade bursts 4.5 TU before the Frag grenade would, and knocks out somebody who has not been wounded at all. |
+| [`r-utbg/104/13`](https://konrad-jamrozik.github.io/game-v5-impl-web/?combat-rating-viewer#duels=r-utbg/104/13) | Stun grenade against C4 charge, over half-walls, Simultaneous | One of [the 32 that do not count](#what-a-second-count-corrected). The one with the C4 charge tries to send it for 1,112 TU and never shoots. |
 
 ## Where the time went
 
@@ -646,9 +661,9 @@ The Balance pass took 12 min 58 s from the first command to the last, on 2027-01
 | Were the estimates wrong? | The agent had told the Game designer 10 minutes of fighting, and 8 min 53 s were used for two thirds of it. [What it foretold](#what-was-foretold-and-what-came-out) about the Attributes was wrong, and because of that the 24,000 fights of Combatants were planned in vain. They cost no time. |
 | Did the processor work hard enough? | Of 32 threads 30 were available. The command asked for 12, because more fights at once wait for the same memory. All 12 had a job, 27.7 were free, and it really got 13.0. At the end the threads stood idle for 0.2 s. 5,256 Rating duels ended in a minute. |
 | How much did it help to work side by side? | Not tried |
-| What should change next time? | The agent can begin with the next command at once, which would have saved up to 2 min 40 s. The report took far longer than the fights, over an hour. [A command that writes its tables and charts](../mandatory/balance-report.md#todos) would save part of that. |
+| What should change next time? | The agent can begin with the next command at once, which would have saved up to 2 min 40 s. The report took far longer than the fights, over an hour. [A command that writes its tables and charts](../mandatory/balance-report.md#todos) would save part of that. Another agent counted everything again only after the report was published, so [it had to be corrected](#what-a-second-count-corrected). Next time that comes first. |
 
-These ten fights took the longest. The last eight stand at the very beginning of the run, probably because each thread had just started:
+These ten fights took the longest. In the first two somebody tries in every Tick to send their C4 charge, and both are among [the 32 that do not count](#what-a-second-count-corrected). The last eight stand at the very beginning of the run, probably because each thread had just started:
 
 | Fight | What differs | Took |
 | --- | --- | --- |
@@ -673,7 +688,7 @@ The agent wrote this down before the first fight, from the values alone:
 | Weapons that are rated higher and do not win more, of 53 pairs | 16 | 11 | Too high |
 | The same, in how many the Sniper rifle, the Submachine gun, or the Laser pistol takes part | Most | 6 of 11 | Right, but only just |
 | Armors that are rated higher and do not win more, of 28 pairs | 1 | 3 | Close, and within chance |
-| Explosives that are rated higher and do not win more, of 9 pairs | 3 | 6 | Too low |
+| Explosives that are rated higher and do not win more, of 9 pairs | 3 | 4 | Close |
 | Weapons that cost more and win less, of 28 pairs | 3 | 2 | Close |
 | Armors that cost more and win less, of 21 pairs | None | 3 | Within chance |
 | Combatants who are rated higher win, from the lowest of five groups to the highest | 53, 59, 66, 74, and 84 of 100 fights | Not fought | – |
@@ -687,6 +702,7 @@ Nobody had asked the Game designer about these. Nothing of the game was decided.
 | The fights of the Combatants | None was fought. The approval had made them depend on every Attribute helping somewhere, and it did not. |
 | Which Combat mode the report shows | Both, side by side. What holds only in one of them is always said. |
 | How the causes were found | By having kept fights shown again, shot by shot. That fights nothing new and measures nothing new. |
+| The mistake behind [the 32 fights that do not count](#what-a-second-count-corrected) | It is not repaired yet, because only the Game designer changes a [Fixed behaviour](../mandatory/combat-rating-evaluation.md#fixed-behaviours). |
 | What counts as sure for an Attribute | The best of its 14 cells has to stand out [even as the best of 14](../mandatory/balance-pass.md#how-each-balance-target-is-measured). |
 | How long the report may be | It has nine charts, because the Game designer wanted to see the fights from many sides. Whoever has only a minute reads the first paragraph and the questions. |
 
@@ -697,7 +713,7 @@ Four questions wait for the Game designer. "Yes to all" is a full answer, and it
 | Letter | Question | What a yes leads to | What the agent recommends |
 | --- | --- | --- | --- |
 | BE | Do only the Simultaneous Rating duels count for the Balance targets of the Combat rating? See [suggestion 1](#suggested-changes). | The Balance targets count half as many fights, and the Turn-based ones are shown beside them. If the game keeps the Turn-based Combat mode one day, this has to be asked again. | Yes, because every Mission is Simultaneous, and no number can be right in both. |
-| BF | Are [the seven corrections of the Rating duels](#what-would-change-in-the-rating-duels) right? | The agent makes them and has the Attributes checked again. Once each of them helps somewhere, it has the 400 pairs of Combatants fought. | Yes. Without the first, the second, and the seventh no Combatant can ever be judged. Each may also be refused by its number. |
+| BF | Are [the eight corrections of the Rating duels](#what-would-change-in-the-rating-duels) right? | The agent makes them and has the Attributes checked again. Once each of them helps somewhere, it has the 400 pairs of Combatants fought. | Yes. Without the first, the second, and the seventh no Combatant can ever be judged. Each may also be refused by its number. |
 | BG | May the agent try up to five other formulas for the Combat rating of a Weapon? See [suggestion 3](#suggested-changes). | The formulas are written down and judged by `r-utbg`, which takes seconds. The best one is confirmed by new Rating duels and then shown to the Game designer. It answers question AQ with fights. | Yes, because today's Combat ratings have no formula behind them. |
 | BH | May a later Balance pass look at [why somebody who is shot at first in the open never comes up again](#in-the-open-the-first-shots-decide)? | The [Balance category](../mandatory/balancing.md#glossary) How a Combat works gets level 1. The agent writes down what it would change, and plays nothing for it. | Yes, because it makes a pistol for 6 money better in the open than a rifle for 800. |
 

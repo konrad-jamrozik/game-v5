@@ -88,6 +88,7 @@ The fights show more than who wins. Before anything is called wrong by one of th
 | The same two end otherwise in [Simultaneous](../../design/mechanics/tactical-combat.md#play) fights than in [Turn-based](../../design/mechanics/tactical-combat.md#play) ones | A rule of one of the two [Combat modes](../../design/mechanics/tactical-combat.md#play) |
 | Whoever is on the Agents' side wins more often | A mistake in the rules or in the Rating duels, because both sides are alike there |
 | Many fights end without a winner | A rule, or a [Fixed behaviour](combat-rating-evaluation.md#fixed-behaviours) that keeps the two apart |
+| One of the two never attacks, or a fight lasts far longer than the others | A [Fixed behaviour](combat-rating-evaluation.md#fixed-behaviours) that cannot go on. Look for such fights before anything is counted, and watch one of them, because they say nothing about a Combat rating. |
 
 # How another formula is tried
 

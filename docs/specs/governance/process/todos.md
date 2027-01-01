@@ -507,7 +507,7 @@ Every part of a Combat rating is to be worked out by a formula from the game's o
 The third Balance pass is the first [Combat rating pass](../../implementation/mandatory/combat-rating-pass.md), and it is open too. It goes on beside everything else here, because it needs no Campaign. [The end of its audit log](../../implementation/autopilot-studies/balance-pass-2027-01-01.md#what-is-still-open) says what each yes leads to, and holds the Balancing request that a yes to all four questions approves. The agent recommends a yes to each:
 
 - **BE:** Do only the Simultaneous Rating duels count for the Balance targets of the Combat rating?
-- **BF:** Are [the seven corrections of the Rating duels](../../implementation/autopilot-studies/balance-pass-2027-01-01.md#what-would-change-in-the-rating-duels) right? No Combatants are judged before that is settled.
+- **BF:** Are [the eight corrections of the Rating duels](../../implementation/autopilot-studies/balance-pass-2027-01-01.md#what-would-change-in-the-rating-duels) right? No Combatants are judged before that is settled.
 - **BG:** May the agent try up to five other formulas for the Combat rating of a Weapon, beginning with that of question AQ?
 - **BH:** May a later Balance pass look at [what the first shots do in the open](../../implementation/autopilot-studies/balance-pass-2027-01-01.md#in-the-open-the-first-shots-decide)?
 
