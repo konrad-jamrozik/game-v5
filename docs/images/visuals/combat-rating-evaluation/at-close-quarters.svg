@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="376" viewBox="0 0 860 376" role="img" aria-label="Two maps beside each other. Round the corner: two long walls run from opposite sides to beyond the middle, and each of the two walks along their own wall, hidden from the other, until both have passed the end of it. Hand to hand: a room of 5 by 3 Tiles with a wall all around, in which the two stand 2 Tiles apart." data-smallest-text="16">
+<!-- Drawn by visuals/combat-rating-evaluation/at-close-quarters.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-firstFill{fill:#4AA3DF}
+.v-goHead{fill:#E8E4D8}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-group{fill:#151512}
+.v-hit{fill:transparent}
+.v-ideal{fill:none;stroke:#E8E4D8;stroke-width:1.5;stroke-dasharray:5 5}
+.v-secondDot{fill:#F07015;stroke:#0D0D0B;stroke-width:2}
+.v-secondFill{fill:#F07015}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="860" height="376" fill="#0D0D0B"/>
+<rect class="v-group" x="20" y="42" width="448" height="288"/>
+<path class="v-grid" d="M20 42h448M20 74h448M20 106h448M20 138h448M20 170h448M20 202h448M20 234h448M20 266h448M20 298h448M20 330h448M20 42v288M52 42v288M84 42v288M116 42v288M148 42v288M180 42v288M212 42v288M244 42v288M276 42v288M308 42v288M340 42v288M372 42v288M404 42v288M436 42v288M468 42v288"/>
+<path class="v-ideal" d="M68 282L292 282"/>
+<path class="v-ideal" d="M420 90L196 90"/>
+<rect class="v-group" x="560" y="42" width="224" height="160"/>
+<path class="v-grid" d="M560 42h224M560 74h224M560 106h224M560 138h224M560 170h224M560 202h224M560 42v160M592 42v160M624 42v160M656 42v160M688 42v160M720 42v160M752 42v160M784 42v160"/>
+<path class="v-goHead" d="M17 263h262v6h-262Z"/>
+<path class="v-goHead" d="M209 103h262v6h-262Z"/>
+<path class="v-goHead" d="M300 282L289 287L289 277Z"/>
+<path class="v-goHead" d="M188 90L199 85L199 95Z"/>
+<path class="v-firstFill" d="M83.2 282L72 288.8L72 275.2Z"/>
+<circle class="v-firstDot" cx="68" cy="282" r="8"/>
+<path class="v-secondFill" d="M404.8 90L416 83.2L416 96.8Z"/>
+<circle class="v-secondDot" cx="420" cy="90" r="8"/>
+<path class="v-goHead" d="M589 71h166v6h-166Z"/>
+<path class="v-goHead" d="M589 167h166v6h-166Z"/>
+<path class="v-goHead" d="M589 71h6v102h-6Z"/>
+<path class="v-goHead" d="M749 71h6v102h-6Z"/>
+<path class="v-firstFill" d="M655.2 122L644 128.8L644 115.2Z"/>
+<circle class="v-firstDot" cx="640" cy="122" r="8"/>
+<path class="v-secondFill" d="M688.8 122L700 115.2L700 128.8Z"/>
+<circle class="v-secondDot" cx="704" cy="122" r="8"/>
+<path class="v-base" d="M640 213v10M704 213v10M640 218H704"/>
+<circle class="v-firstDot" cx="30" cy="355" r="7"/>
+<circle class="v-secondDot" cx="170" cy="355" r="7"/>
+<path class="v-goHead" d="M308 352h20v6h-20Z"/>
+<path class="v-ideal" d="M390 355h20"/>
+<text class="v-name" x="20" y="28" textLength="120.2" lengthAdjust="spacingAndGlyphs">Round the corner</text>
+<text class="v-name" x="560" y="28" textLength="91.6" lengthAdjust="spacingAndGlyphs">Hand to hand</text>
+<text class="v-smallNote v-middle" x="672" y="238" textLength="44.2" lengthAdjust="spacingAndGlyphs">2 Tiles</text>
+<text class="v-smallNote" x="46" y="360" textLength="82.2" lengthAdjust="spacingAndGlyphs">Agents’ side</text>
+<text class="v-smallNote" x="186" y="360" textLength="93.4" lengthAdjust="spacingAndGlyphs">Enemies’ side</text>
+<text class="v-smallNote" x="334" y="360" textLength="29.1" lengthAdjust="spacingAndGlyphs">Wall</text>
+<text class="v-smallNote" x="416" y="360" textLength="140.1" lengthAdjust="spacingAndGlyphs">The way that they go</text>
+</svg>

@@ -32,6 +32,10 @@ The first fights for the Agents' side and the second for the [Enemies' side](../
 
 The ground is a bare floor that the Duel builds and that is not content. It has room enough round the two that neither has to stop at its edge. Nothing on it gives cover, so that what the two are decides, and nothing of the ground does.
 
+![The ground of a Duel, seen from above: a bare floor with an Agent at the left and an Enemy at the right, who face each other 12 Tiles apart. There are 8 Tiles of floor behind and beside each of them.](../../../images/visuals/duels/ground.svg 'The ground of a Duel with a Duel distance of 12 Tiles. Any distance from 1 to 40 Tiles can be chosen.')
+
+The distance is set at the bottom left of the [One-on-one simulator](../ui/screens/one-on-one-simulator.md#screenshot), which opens with 12 Tiles.
+
 The two begin on one line, the Duel distance apart, each facing the other and in the open. From there the Tactical AI plays both sides as it plays a Mission: it decides whether each moves, kneels, shoots, throws, or strikes.
 
 # Fighting many Duels

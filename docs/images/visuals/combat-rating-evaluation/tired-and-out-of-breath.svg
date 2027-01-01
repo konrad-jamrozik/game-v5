@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="530" viewBox="0 0 1060 530" role="img" aria-label="Two maps below each other. Race to cover: two lanes of 60 Tiles, 12 Tiles apart, with a wall between them that ends 5 Tiles before the end. An arrow leads along each lane to a half-wall at its end. Shaken: two stand 12 Tiles apart on bare floor." data-smallest-text="16">
+<!-- Drawn by visuals/combat-rating-evaluation/tired-and-out-of-breath.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-careFill{fill:#E3C14B}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-firstFill{fill:#4AA3DF}
+.v-goHead{fill:#E8E4D8}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-group{fill:#151512}
+.v-hit{fill:transparent}
+.v-ideal{fill:none;stroke:#E8E4D8;stroke-width:1.5;stroke-dasharray:5 5}
+.v-secondDot{fill:#F07015;stroke:#0D0D0B;stroke-width:2}
+.v-secondFill{fill:#F07015}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1060" height="530" fill="#0D0D0B"/>
+<rect class="v-group" x="20" y="42" width="945" height="225"/>
+<path class="v-grid" d="M20 42h945M20 57h945M20 72h945M20 87h945M20 102h945M20 117h945M20 132h945M20 147h945M20 162h945M20 177h945M20 192h945M20 207h945M20 222h945M20 237h945M20 252h945M20 267h945M20 42v225M35 42v225M50 42v225M65 42v225M80 42v225M95 42v225M110 42v225M125 42v225M140 42v225M155 42v225M170 42v225M185 42v225M200 42v225M215 42v225M230 42v225M245 42v225M260 42v225M275 42v225M290 42v225M305 42v225M320 42v225M335 42v225M350 42v225M365 42v225M380 42v225M395 42v225M410 42v225M425 42v225M440 42v225M455 42v225M470 42v225M485 42v225M500 42v225M515 42v225M530 42v225M545 42v225M560 42v225M575 42v225M590 42v225M605 42v225M620 42v225M635 42v225M650 42v225M665 42v225M680 42v225M695 42v225M710 42v225M725 42v225M740 42v225M755 42v225M770 42v225M785 42v225M800 42v225M815 42v225M830 42v225M845 42v225M860 42v225M875 42v225M890 42v225M905 42v225M920 42v225M935 42v225M950 42v225M965 42v225"/>
+<path class="v-ideal" d="M42.5 244.5L942.5 244.5"/>
+<path class="v-ideal" d="M42.5 64.5L942.5 64.5"/>
+<rect class="v-group" x="20" y="362" width="360" height="72"/>
+<path class="v-grid" d="M20 362h360M20 386h360M20 410h360M20 434h360M20 362v72M44 362v72M68 362v72M92 362v72M116 362v72M140 362v72M164 362v72M188 362v72M212 362v72M236 362v72M260 362v72M284 362v72M308 362v72M332 362v72M356 362v72M380 362v72"/>
+<path class="v-goHead" d="M17 159h861v6h-861Z"/>
+<path class="v-careFill" d="M932.5 234.5h20v5h-20Z"/>
+<path class="v-careFill" d="M932.5 69.5h20v5h-20Z"/>
+<path class="v-goHead" d="M950.5 244.5L939.5 249.5L939.5 239.5Z"/>
+<path class="v-goHead" d="M950.5 64.5L939.5 69.5L939.5 59.5Z"/>
+<path class="v-firstFill" d="M53.9 244.5L45.5 249.6L45.5 239.4Z"/>
+<circle class="v-firstDot" cx="42.5" cy="244.5" r="6"/>
+<path class="v-secondFill" d="M53.9 64.5L45.5 69.6L45.5 59.4Z"/>
+<circle class="v-secondDot" cx="42.5" cy="64.5" r="6"/>
+<path class="v-base" d="M42.5 278v10M942.5 278v10M42.5 283H942.5"/>
+<path class="v-base" d="M976 64.5h10M976 244.5h10M981 64.5V244.5"/>
+<path class="v-firstFill" d="M71.2 398L60 404.8L60 391.2Z"/>
+<circle class="v-firstDot" cx="56" cy="398" r="8"/>
+<path class="v-secondFill" d="M328.8 398L340 391.2L340 404.8Z"/>
+<circle class="v-secondDot" cx="344" cy="398" r="8"/>
+<path class="v-base" d="M56 445v10M344 445v10M56 450H344"/>
+<circle class="v-firstDot" cx="30" cy="509" r="7"/>
+<circle class="v-secondDot" cx="170" cy="509" r="7"/>
+<path class="v-goHead" d="M308 506h20v6h-20Z"/>
+<path class="v-careFill" d="M390 506.5h20v5h-20Z"/>
+<path class="v-ideal" d="M506 509h20"/>
+<text class="v-name" x="20" y="28" textLength="95.8" lengthAdjust="spacingAndGlyphs">Race to cover</text>
+<text class="v-smallNote v-middle" x="492.5" y="303" textLength="52.8" lengthAdjust="spacingAndGlyphs">60 Tiles</text>
+<text class="v-smallNote" x="993" y="160.5" textLength="49.7" lengthAdjust="spacingAndGlyphs">12 Tiles</text>
+<text class="v-name" x="20" y="348" textLength="51.3" lengthAdjust="spacingAndGlyphs">Shaken</text>
+<text class="v-smallNote v-middle" x="200" y="470" textLength="49.7" lengthAdjust="spacingAndGlyphs">12 Tiles</text>
+<text class="v-smallNote" x="46" y="514" textLength="82.2" lengthAdjust="spacingAndGlyphs">Agents’ side</text>
+<text class="v-smallNote" x="186" y="514" textLength="93.4" lengthAdjust="spacingAndGlyphs">Enemies’ side</text>
+<text class="v-smallNote" x="334" y="514" textLength="29.1" lengthAdjust="spacingAndGlyphs">Wall</text>
+<text class="v-smallNote" x="416" y="514" textLength="60.5" lengthAdjust="spacingAndGlyphs">Half-wall</text>
+<text class="v-smallNote" x="532" y="514" textLength="140.1" lengthAdjust="spacingAndGlyphs">The way that they go</text>
+</svg>

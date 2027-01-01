@@ -30,7 +30,7 @@ Odds of a Mission builds on [Combat](combat.md) and [Tactical Combat](tactical-c
 | Modeled odds | The [Combat mode](tactical-combat.md#play) in which nobody fights: one draw against the Odds of a Mission decides whether it is Won, and the Aftermath model draws what becomes of everybody. | Settled quickly, naming the Combat mode |
 | Modeled aftermath | An Aftermath that the Aftermath model [has drawn](#what-decides-how-somebody-comes-out), because nobody fought. A Mission with Modeled odds always has one. |  |
 | Odds sample | Many different [Combat setups](tactical-combat.md#play), [each with another team](#which-teams-fight) and each fought once as a [Tactical combat](tactical-combat.md#combat-map), from which the Odds model and the Aftermath model learn and by which both are tested. | Training set; test set |
-| Actual win rate | How often a team really wins at a Mission site: the share of its Tactical combats there that are Won. Of several teams together it is that share of all their Tactical combats. The [Combat rating](combat.md#condition-and-strength-in-a-fight) and the Odds of a Mission foretell it. | Real win rate; true win rate |
+| Actual win rate | How often a team really wins at a Mission site: the share of its Tactical combats there that are Won. Of several teams together it is that share of all their Tactical combats. The Odds of a Mission foretell it. | Real win rate; true win rate |
 
 # How the Odds model works
 
@@ -64,7 +64,7 @@ A second number says how fast the odds rise when a team is stronger than that. W
 
 The Odds model is short, so that a few thousand Tactical combats are enough to learn from. It leaves out on purpose:
 
-- **The Combat rating:** it is kept simple, so that the player can read it, and may be wrong at a single Mission site. The model reads the same Agents by itself and weighs everything anew. So an error of the Combat rating does not become an error of the odds, wherever enough fights tell better. And whoever changes a Combat rating does not change the odds with it.
+- **The [Combat rating](combat.md#condition-and-strength-in-a-fight):** it is kept simple, so that the player can read it, and may be wrong at a single Mission site. The model reads the same Agents by itself and weighs everything anew. So an error of the Combat rating does not become an error of the odds, wherever enough fights tell better. And whoever changes a Combat rating does not change the odds with it.
 - **What suits which place:** a Weapon counts the same at every Mission site, although some are at their best on wide ground and others inside a house. So does each further Agent, although in narrow rooms only a few can shoot at once.
 - **Single Attributes:** all twelve count alike, because an Agent of a [Campaign](../foundation/core-concepts.md#campaign-and-session) gets better in all of them together.
 - **How the team is made up:** neither the number of its Agents, beside how strong they are, nor how much of that strength its best two hold made the odds any better. The same goes for whether the Armor suits the Weapons of the Enemies.

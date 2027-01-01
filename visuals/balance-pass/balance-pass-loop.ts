@@ -58,7 +58,7 @@ export default function balancePassLoop(): Drawing {
   const fight = place(
     716,
     FIGHT,
-    ['What is not worth its price? Do the Combat rating', 'and the Odds of a Mission foretell the winner?'],
+    ['What is not worth its price? Is the Combat rating', 'right, and are the Odds of a Mission?'],
     'In hours',
   )
   const campaigns = place(

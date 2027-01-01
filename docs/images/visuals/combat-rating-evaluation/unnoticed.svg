@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="544" viewBox="0 0 1030 544" role="img" aria-label="Two maps below each other. Walking toward each other: two stand 30 Tiles apart on bare floor, and an arrow leads from each toward the other. Creeping up on a guard: one stands still at the right and looks to the left, 24 Tiles from the other, who goes from one half-wall to the next along a dashed line and stops behind the third, 8 Tiles from the guard." data-smallest-text="16">
+<!-- Drawn by visuals/combat-rating-evaluation/unnoticed.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-careFill{fill:#E3C14B}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-firstFill{fill:#4AA3DF}
+.v-goHead{fill:#E8E4D8}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-group{fill:#151512}
+.v-hit{fill:transparent}
+.v-ideal{fill:none;stroke:#E8E4D8;stroke-width:1.5;stroke-dasharray:5 5}
+.v-secondDot{fill:#F07015;stroke:#0D0D0B;stroke-width:2}
+.v-secondFill{fill:#F07015}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1030" height="544" fill="#0D0D0B"/>
+<rect class="v-group" x="20" y="42" width="990" height="90"/>
+<path class="v-grid" d="M20 42h990M20 72h990M20 102h990M20 132h990M20 42v90M50 42v90M80 42v90M110 42v90M140 42v90M170 42v90M200 42v90M230 42v90M260 42v90M290 42v90M320 42v90M350 42v90M380 42v90M410 42v90M440 42v90M470 42v90M500 42v90M530 42v90M560 42v90M590 42v90M620 42v90M650 42v90M680 42v90M710 42v90M740 42v90M770 42v90M800 42v90M830 42v90M860 42v90M890 42v90M920 42v90M950 42v90M980 42v90M1010 42v90"/>
+<path class="v-ideal" d="M65 87L245 87"/>
+<path class="v-ideal" d="M965 87L785 87"/>
+<rect class="v-group" x="20" y="236" width="810" height="180"/>
+<path class="v-grid" d="M20 236h810M20 266h810M20 296h810M20 326h810M20 356h810M20 386h810M20 416h810M20 236v180M50 236v180M80 236v180M110 236v180M140 236v180M170 236v180M200 236v180M230 236v180M260 236v180M290 236v180M320 236v180M350 236v180M380 236v180M410 236v180M440 236v180M470 236v180M500 236v180M530 236v180M560 236v180M590 236v180M620 236v180M650 236v180M680 236v180M710 236v180M740 236v180M770 236v180M800 236v180M830 236v180"/>
+<path class="v-ideal" d="M65 341L275 341L305 311L305 341L425 341L425 311L545 311"/>
+<path class="v-goHead" d="M253 87L242 92L242 82Z"/>
+<path class="v-goHead" d="M777 87L788 82L788 92Z"/>
+<path class="v-firstFill" d="M80.2 87L69 93.8L69 80.2Z"/>
+<circle class="v-firstDot" cx="65" cy="87" r="8"/>
+<path class="v-secondFill" d="M949.8 87L961 80.2L961 93.8Z"/>
+<circle class="v-secondDot" cx="965" cy="87" r="8"/>
+<path class="v-base" d="M65 143v10M965 143v10M65 148H965"/>
+<path class="v-careFill" d="M317.5 293.5h5v35h-5Z"/>
+<path class="v-careFill" d="M437.5 323.5h5v35h-5Z"/>
+<path class="v-careFill" d="M557.5 293.5h5v35h-5Z"/>
+<path class="v-goHead" d="M553 311L542 316L542 306Z"/>
+<path class="v-firstFill" d="M80.2 341L69 347.8L69 334.2Z"/>
+<circle class="v-firstDot" cx="65" cy="341" r="8"/>
+<path class="v-secondFill" d="M769.8 341L781 334.2L781 347.8Z"/>
+<circle class="v-secondDot" cx="785" cy="341" r="8"/>
+<path class="v-base" d="M545 427v10M785 427v10M545 432H785"/>
+<path class="v-base" d="M65 467v10M785 467v10M65 472H785"/>
+<circle class="v-firstDot" cx="30" cy="525" r="7"/>
+<circle class="v-secondDot" cx="170" cy="525" r="7"/>
+<path class="v-careFill" d="M308 522.5h20v5h-20Z"/>
+<path class="v-ideal" d="M424 525h20"/>
+<text class="v-name" x="20" y="28" textLength="187.5" lengthAdjust="spacingAndGlyphs">Walking toward each other</text>
+<text class="v-smallNote v-middle" x="515" y="168" textLength="131.5" lengthAdjust="spacingAndGlyphs">30 Tiles at the start</text>
+<text class="v-name" x="20" y="222" textLength="161.2" lengthAdjust="spacingAndGlyphs">Creeping up on a guard</text>
+<text class="v-smallNote v-middle" x="665" y="452" textLength="115.3" lengthAdjust="spacingAndGlyphs">8 Tiles at the end</text>
+<text class="v-smallNote v-middle" x="425" y="492" textLength="131.6" lengthAdjust="spacingAndGlyphs">24 Tiles at the start</text>
+<text class="v-smallNote" x="46" y="530" textLength="82.2" lengthAdjust="spacingAndGlyphs">Agents’ side</text>
+<text class="v-smallNote" x="186" y="530" textLength="93.4" lengthAdjust="spacingAndGlyphs">Enemies’ side</text>
+<text class="v-smallNote" x="334" y="530" textLength="60.5" lengthAdjust="spacingAndGlyphs">Half-wall</text>
+<text class="v-smallNote" x="450" y="530" textLength="140.1" lengthAdjust="spacingAndGlyphs">The way that they go</text>
+</svg>

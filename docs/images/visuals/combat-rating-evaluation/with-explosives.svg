@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="346" viewBox="0 0 1060 346" role="img" aria-label="Two maps beside each other, each with the two 12 Tiles apart and a circle round each of them, which shows how far the Blast of a Frag grenade reaches. Throw in the open: nothing stands between them. Throw over half-walls: a half-wall stands right in front of each." data-smallest-text="16">
+<!-- Drawn by visuals/combat-rating-evaluation/with-explosives.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-careFill{fill:#E3C14B}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-firstFill{fill:#4AA3DF}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-group{fill:#151512}
+.v-hit{fill:transparent}
+.v-secondDot{fill:#F07015;stroke:#0D0D0B;stroke-width:2}
+.v-secondFill{fill:#F07015}
+.v-thirdBand{fill:#B8B3A6;opacity:.25}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1060" height="346" fill="#0D0D0B"/>
+<rect class="v-group" x="20" y="42" width="504" height="216"/>
+<path class="v-grid" d="M20 42h504M20 66h504M20 90h504M20 114h504M20 138h504M20 162h504M20 186h504M20 210h504M20 234h504M20 258h504M20 42v216M44 42v216M68 42v216M92 42v216M116 42v216M140 42v216M164 42v216M188 42v216M212 42v216M236 42v216M260 42v216M284 42v216M308 42v216M332 42v216M356 42v216M380 42v216M404 42v216M428 42v216M452 42v216M476 42v216M500 42v216M524 42v216"/>
+<rect class="v-group" x="540" y="42" width="504" height="216"/>
+<path class="v-grid" d="M540 42h504M540 66h504M540 90h504M540 114h504M540 138h504M540 162h504M540 186h504M540 210h504M540 234h504M540 258h504M540 42v216M564 42v216M588 42v216M612 42v216M636 42v216M660 42v216M684 42v216M708 42v216M732 42v216M756 42v216M780 42v216M804 42v216M828 42v216M852 42v216M876 42v216M900 42v216M924 42v216M948 42v216M972 42v216M996 42v216M1020 42v216M1044 42v216"/>
+<path class="v-thirdBand" d="M44 150a84 84 0 1 0 168 0a84 84 0 1 0 -168 0Z"/>
+<path class="v-thirdBand" d="M332 150a84 84 0 1 0 168 0a84 84 0 1 0 -168 0Z"/>
+<path class="v-firstFill" d="M143.2 150L132 156.8L132 143.2Z"/>
+<circle class="v-firstDot" cx="128" cy="150" r="8"/>
+<path class="v-secondFill" d="M400.8 150L412 143.2L412 156.8Z"/>
+<circle class="v-secondDot" cx="416" cy="150" r="8"/>
+<path class="v-base" d="M128 269v10M416 269v10M128 274H416"/>
+<path class="v-thirdBand" d="M564 150a84 84 0 1 0 168 0a84 84 0 1 0 -168 0Z"/>
+<path class="v-thirdBand" d="M852 150a84 84 0 1 0 168 0a84 84 0 1 0 -168 0Z"/>
+<path class="v-careFill" d="M657.5 135.5h5v29h-5Z"/>
+<path class="v-careFill" d="M921.5 135.5h5v29h-5Z"/>
+<path class="v-firstFill" d="M663.2 150L652 156.8L652 143.2Z"/>
+<circle class="v-firstDot" cx="648" cy="150" r="8"/>
+<path class="v-secondFill" d="M920.8 150L932 143.2L932 156.8Z"/>
+<circle class="v-secondDot" cx="936" cy="150" r="8"/>
+<path class="v-base" d="M648 269v10M936 269v10M648 274H936"/>
+<circle class="v-firstDot" cx="30" cy="325" r="7"/>
+<circle class="v-secondDot" cx="170" cy="325" r="7"/>
+<path class="v-careFill" d="M308 322.5h20v5h-20Z"/>
+<path class="v-thirdBand" d="M425 325a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/>
+<text class="v-name" x="20" y="28" textLength="125.4" lengthAdjust="spacingAndGlyphs">Throw in the open</text>
+<text class="v-smallNote v-middle" x="272" y="294" textLength="49.7" lengthAdjust="spacingAndGlyphs">12 Tiles</text>
+<text class="v-name" x="540" y="28" textLength="152.2" lengthAdjust="spacingAndGlyphs">Throw over half-walls</text>
+<text class="v-smallNote v-middle" x="792" y="294" textLength="49.7" lengthAdjust="spacingAndGlyphs">12 Tiles</text>
+<text class="v-smallNote" x="46" y="330" textLength="82.2" lengthAdjust="spacingAndGlyphs">Agents’ side</text>
+<text class="v-smallNote" x="186" y="330" textLength="93.4" lengthAdjust="spacingAndGlyphs">Enemies’ side</text>
+<text class="v-smallNote" x="334" y="330" textLength="60.5" lengthAdjust="spacingAndGlyphs">Half-wall</text>
+<text class="v-smallNote" x="450" y="330" textLength="157" lengthAdjust="spacingAndGlyphs">Blast of a Frag grenade</text>
+</svg>

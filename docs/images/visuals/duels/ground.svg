@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-label="The ground of a Duel, seen from above: a bare floor with an Agent at the left and an Enemy at the right, who face each other 12 Tiles apart. There are 8 Tiles of floor behind and beside each of them." data-smallest-text="16">
+<!-- Drawn by visuals/duels/ground.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-firstFill{fill:#4AA3DF}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-group{fill:#151512}
+.v-hit{fill:transparent}
+.v-secondDot{fill:#F07015;stroke:#0D0D0B;stroke-width:2}
+.v-secondFill{fill:#F07015}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="800" height="520" fill="#0D0D0B"/>
+<rect class="v-group" x="20" y="42" width="667" height="391"/>
+<path class="v-grid" d="M20 42h667M20 65h667M20 88h667M20 111h667M20 134h667M20 157h667M20 180h667M20 203h667M20 226h667M20 249h667M20 272h667M20 295h667M20 318h667M20 341h667M20 364h667M20 387h667M20 410h667M20 433h667M20 42v391M43 42v391M66 42v391M89 42v391M112 42v391M135 42v391M158 42v391M181 42v391M204 42v391M227 42v391M250 42v391M273 42v391M296 42v391M319 42v391M342 42v391M365 42v391M388 42v391M411 42v391M434 42v391M457 42v391M480 42v391M503 42v391M526 42v391M549 42v391M572 42v391M595 42v391M618 42v391M641 42v391M664 42v391M687 42v391"/>
+<path class="v-firstFill" d="M230.7 237.5L219.5 244.3L219.5 230.7Z"/>
+<circle class="v-firstDot" cx="215.5" cy="237.5" r="8"/>
+<path class="v-secondFill" d="M476.3 237.5L487.5 230.7L487.5 244.3Z"/>
+<circle class="v-secondDot" cx="491.5" cy="237.5" r="8"/>
+<path class="v-base" d="M215.5 444v10M491.5 444v10M215.5 449H491.5"/>
+<circle class="v-firstDot" cx="30" cy="499" r="7"/>
+<circle class="v-secondDot" cx="170" cy="499" r="7"/>
+<text class="v-name" x="20" y="28" textLength="143.8" lengthAdjust="spacingAndGlyphs">The ground of a Duel</text>
+<text class="v-smallNote v-middle" x="353.5" y="469" textLength="83.9" lengthAdjust="spacingAndGlyphs">12 Tiles here</text>
+<text class="v-smallNote" x="46" y="504" textLength="82.2" lengthAdjust="spacingAndGlyphs">Agents’ side</text>
+<text class="v-smallNote" x="186" y="504" textLength="93.4" lengthAdjust="spacingAndGlyphs">Enemies’ side</text>
+</svg>

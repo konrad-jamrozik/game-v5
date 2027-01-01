@@ -171,30 +171,18 @@ Every Combatant has a Combat rating of their own, and a side has the sum. So an 
 
 A Combat rating is a rough estimate and no promise. It is put together by nothing but plain arithmetic, powers, and roots, so that the player can read how it comes about. It takes everything for what it is worth on average over all kinds of Mission, while some Weapons are at their best on wide ground and others inside a house. It reads the Weapon and never the Ammo. And it knows nothing of the place: Enemies who wait in rooms that they know are harder to beat than the same Enemies on a street, and yet their Combat rating is the same.
 
-**Informative rationale:** The values are measured. In the Implementation, `npm run match-ups:fight` fights the Tactical combats of teams that a player might send, at every kind of Mission site. `npm run rating:compare` tells how well the Combat ratings foretell who wins them, and `npm run rating:fit` finds the values that foretell it best. The audit log of 2026-12-29 shows [how well they foretold it that day](../../implementation/autopilot-studies/balance-pass-2026-12-29.md#how-well-the-winner-was-foretold). Of the forms tried, the plain sum foretold it best, and one that counted a larger side for more than its sum foretold it worse. Health and armor count by the square root of their sum, because where everybody can shoot at everybody, twice as many Combatants make up for opponents who each bear four times the harm, which is known as Lanchester's square law. The measured exponent lay near one half too. In narrow rooms only a few can shoot at once, so numbers are worth less there, and a Combat rating cannot know that.
+**Informative rationale:** The Game designer decided on 2026-12-31 that every part of a Combat rating is worked out by [a formula](../../../derived/formulas.md#combat-rating) from the values of the game, and that fights may only check it. Both sides of a fight decide by the Combat rating when to retreat, so a Combat rating that is taken from fights would in part measure itself. That is not done yet: today the Combat rating of each Weapon and of each Explosive, and what each Attribute level adds, were [found from fights](../../implementation/autopilot-studies/balance-pass-2026-12-29.md#how-well-the-winner-was-foretold). Health and armor count by the square root of their sum, because where everybody can shoot at everybody, twice as many Combatants make up for opponents who each bear four times the harm, which is known as Lanchester's square law.
 
 **Formulas:** [Combat rating of a Combatant](../../../derived/formulas.md#combat-rating--combat-rating-of-a-combatant) and [Combat rating of a side](../../../derived/formulas.md#combat-rating--combat-rating-of-a-side).
 
 ## What a higher Combat rating is worth
 
-A Combat rating is like the points that a unit costs in a tabletop wargame, e.g. in Warhammer 40,000. It is one simple number, which has to be right on average, over all the Missions that a player might really start, and not in every Combat. The higher the Combat rating of a side is as a share of that of the other side, the more often it [should win on average](#what-a-higher-combat-rating-is-worth--combats-that-the-side-should-win):
+A Combat rating is like the points that a unit costs in a tabletop wargame, e.g. in Warhammer 40,000. It is one simple number, which has to be right on average and not in every Combat.
 
-| Share of the other side's Combat rating | Combats that the side should win |
-| --------------------------------------- | -------------------------------- |
-| 50%                                     | 6%                               |
-| 80%                                     | 29%                              |
-| 100%                                    | 50%                              |
-| 120%                                    | 67%                              |
-| 150%                                    | 84%                              |
-| 200%                                    | 94%                              |
+- **For one Combatant, and for one thing that they carry:** the higher of two Combat ratings belongs to the one that wins more often when the two meet one against one, on ground that favours neither. [Combat Rating Evaluation](../../implementation/mandatory/combat-rating-evaluation.md) says by which fights that is checked.
+- **For a side:** it is the sum over its Combatants and nothing else. It says how much was brought, and promises nothing about who wins. The ground decides too much of that, e.g. whether the Enemies wait in rooms that they know. So a side with the higher Combat rating may well lose, and equal Combat ratings do not mean even odds.
 
-| What | Formula |
-| --- | --- |
-| Combats that the side should win | = S⁴ ÷ (1 + S⁴), where S is its Combat rating ÷ that of the other side. The numbers of the Combat rating are found so that this comes true as nearly as possible. |
-
-At a single kind of Mission site it may be far otherwise. E.g., a team that is only as strong as Enemies who wait in rooms that they know will mostly lose. So equal Combat ratings do not mean even odds.
-
-Twice the Combat rating so means clearly stronger in general. [Whether this team will win here](odds-of-a-mission.md) is another question. If the Combat rating answered it too, the same team would count for something else at each Mission site, and nobody could tell why.
+[Whether this team will win here](odds-of-a-mission.md) is another question. If the Combat rating answered it too, the same team would count for something else at each Mission site, and nobody could tell why.
 
 ## How the parts are put together
 
@@ -205,7 +193,7 @@ Whether a better Weapon helps a good Combatant more than a bad one is a question
 
 Whichever is chosen, nobody counts for less than nothing. Health, armor, and exhaustion always multiply, because they say how long somebody stays in the fight, and what they can do counts only for as long.
 
-The player should be able to read [the formula](../../../derived/formulas.md#combat-rating--combat-rating-of-a-combatant). So its numbers should be round, e.g. 1.25 and never 1.2875, and its parts few. Something is added to it only where that clearly helps to foretell who wins. A simple one that foretells it a little worse is better than an exact one that nobody understands.
+The player should be able to read [the formula](../../../derived/formulas.md#combat-rating--combat-rating-of-a-combatant). So its numbers should be round, e.g. 1.25 and never 1.2875, and its parts few. Something is added to it only where a Combatant or something that they carry would otherwise clearly be rated wrongly. A simple one that is right a little less often is better than an exact one that nobody understands.
 
 ## Rested and Equipment Combat ratings
 

@@ -19,11 +19,7 @@ export default function learningAndTesting(): Drawing {
   const fight = above(294, 'agent', 'Fight them all', ['each team one Tactical combat'])
   const learn = box(236, 436, 320, 'agent', 'Learn', ['from most of them'])
   const test = box(656, 436, 320, 'agent', 'Test', ['with the others'])
-  const matchUps = box(44, 578, 160, 'agent', 'Match-ups', ['for the Combat', 'rating'])
-  const adjust = box(236, 578, 320, 'agent', 'Adjust the numbers', [
-    'of the Odds model, the Aftermath',
-    'model, and the Combat rating',
-  ])
+  const adjust = box(236, 578, 320, 'agent', 'Adjust the numbers', ['of the Odds model and the', 'Aftermath model'])
   const compare = box(656, 578, 320, 'agent', 'Compare', ['what they foretell with', 'the Actual win rate'])
   const real = above(746, 'agent', 'Test once more', ['with Combats of real Campaigns'])
   const done = end(canvas, { x: MIDDLE - 125, y: 890, w: 250, h: 50 }, 'The numbers are right')
@@ -35,7 +31,6 @@ export default function learningAndTesting(): Drawing {
   canvas.arrow([bottom(fight), { x: MIDDLE, y: branch }, { x: 816, y: branch }, top(test)])
   canvas.arrow([bottom(learn), top(adjust)])
   canvas.arrow([bottom(test), top(compare)])
-  canvas.arrow([right(matchUps), left(adjust)])
   canvas.arrow([right(adjust, 34), left(compare, 34)])
   canvas.arrow([left(compare, 66), right(adjust, 66)], 'back')
   canvas.text(MIDDLE, 667, 'too far off', 'note', { anchor: 'middle' })

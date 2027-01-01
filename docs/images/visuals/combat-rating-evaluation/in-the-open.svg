@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="236" viewBox="0 0 1040 236" role="img" aria-label="Three maps of bare floor beside each other, with an Agent at the left of each and an Enemy at the right, who face each other. Near: 6 Tiles apart. Middle: 12 Tiles apart. Far: 20 Tiles apart." data-smallest-text="16">
+<!-- Drawn by visuals/combat-rating-evaluation/in-the-open.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-firstFill{fill:#4AA3DF}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-group{fill:#151512}
+.v-hit{fill:transparent}
+.v-secondDot{fill:#F07015;stroke:#0D0D0B;stroke-width:2}
+.v-secondFill{fill:#F07015}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1040" height="236" fill="#0D0D0B"/>
+<rect class="v-group" x="20" y="42" width="180" height="100"/>
+<path class="v-grid" d="M20 42h180M20 62h180M20 82h180M20 102h180M20 122h180M20 142h180M20 42v100M40 42v100M60 42v100M80 42v100M100 42v100M120 42v100M140 42v100M160 42v100M180 42v100M200 42v100"/>
+<rect class="v-group" x="224" y="42" width="300" height="100"/>
+<path class="v-grid" d="M224 42h300M224 62h300M224 82h300M224 102h300M224 122h300M224 142h300M224 42v100M244 42v100M264 42v100M284 42v100M304 42v100M324 42v100M344 42v100M364 42v100M384 42v100M404 42v100M424 42v100M444 42v100M464 42v100M484 42v100M504 42v100M524 42v100"/>
+<rect class="v-group" x="548" y="42" width="460" height="100"/>
+<path class="v-grid" d="M548 42h460M548 62h460M548 82h460M548 102h460M548 122h460M548 142h460M548 42v100M568 42v100M588 42v100M608 42v100M628 42v100M648 42v100M668 42v100M688 42v100M708 42v100M728 42v100M748 42v100M768 42v100M788 42v100M808 42v100M828 42v100M848 42v100M868 42v100M888 42v100M908 42v100M928 42v100M948 42v100M968 42v100M988 42v100M1008 42v100"/>
+<path class="v-firstFill" d="M65.2 92L54 98.8L54 85.2Z"/>
+<circle class="v-firstDot" cx="50" cy="92" r="8"/>
+<path class="v-secondFill" d="M154.8 92L166 85.2L166 98.8Z"/>
+<circle class="v-secondDot" cx="170" cy="92" r="8"/>
+<path class="v-base" d="M50 153v10M170 153v10M50 158H170"/>
+<path class="v-firstFill" d="M269.2 92L258 98.8L258 85.2Z"/>
+<circle class="v-firstDot" cx="254" cy="92" r="8"/>
+<path class="v-secondFill" d="M478.8 92L490 85.2L490 98.8Z"/>
+<circle class="v-secondDot" cx="494" cy="92" r="8"/>
+<path class="v-base" d="M254 153v10M494 153v10M254 158H494"/>
+<path class="v-firstFill" d="M593.2 92L582 98.8L582 85.2Z"/>
+<circle class="v-firstDot" cx="578" cy="92" r="8"/>
+<path class="v-secondFill" d="M962.8 92L974 85.2L974 98.8Z"/>
+<circle class="v-secondDot" cx="978" cy="92" r="8"/>
+<path class="v-base" d="M578 153v10M978 153v10M578 158H978"/>
+<circle class="v-firstDot" cx="30" cy="215" r="7"/>
+<circle class="v-secondDot" cx="170" cy="215" r="7"/>
+<text class="v-name" x="20" y="28" textLength="33.1" lengthAdjust="spacingAndGlyphs">Near</text>
+<text class="v-smallNote v-middle" x="110" y="178" textLength="43.9" lengthAdjust="spacingAndGlyphs">6 Tiles</text>
+<text class="v-name" x="224" y="28" textLength="44.4" lengthAdjust="spacingAndGlyphs">Middle</text>
+<text class="v-smallNote v-middle" x="374" y="178" textLength="49.7" lengthAdjust="spacingAndGlyphs">12 Tiles</text>
+<text class="v-name" x="548" y="28" textLength="22.9" lengthAdjust="spacingAndGlyphs">Far</text>
+<text class="v-smallNote v-middle" x="778" y="178" textLength="53.1" lengthAdjust="spacingAndGlyphs">20 Tiles</text>
+<text class="v-smallNote" x="46" y="220" textLength="82.2" lengthAdjust="spacingAndGlyphs">Agents’ side</text>
+<text class="v-smallNote" x="186" y="220" textLength="93.4" lengthAdjust="spacingAndGlyphs">Enemies’ side</text>
+</svg>

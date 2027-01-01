@@ -32,6 +32,10 @@ The Development loop needs a few things from the Implementation that no play of 
 
 [Balance Pass](balance-pass.md) answers _when is the game balanced, and how do the Game designer and an agent bring it there?_ It is balanced when every Balance target holds and it is fun. The Game designer proposes, an agent tries it out alone, and the Game designer decides, until a Variant goes into the game.
 
+## Combat Rating Evaluation
+
+[Combat Rating Evaluation](combat-rating-evaluation.md) answers _is this Combat rating right?_ Two who differ in what is judged fight one against one, on small maps that favour neither and by fixed rules instead of the Tactical AI.
+
 ## Balance Report
 
 [Balance Report](balance-report.md) answers _what does the agent bring the Game designer when it has tried everything out?_ The verdict first, then the causes, the suggestions, and the questions to decide, in the same parts and with the same charts every time.
