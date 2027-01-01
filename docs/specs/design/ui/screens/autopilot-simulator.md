@@ -103,7 +103,7 @@ A report names a few Autopilot runs out of thousands, and the Game designer has 
 - **What it was played for:** in the words of whoever launched it, and, where it belongs to a larger piece of work, which step and which part of that work it was.
 - **Notes:** what a report says of this very Autopilot run, or of one of its Combats. Whoever names one in a report also notes it here, so that the Game designer never has to look for the reason in another place.
 
-The Game designer searches the table, e.g. by a name that a report gave them, and puts it in order by any column. From it they load an Autopilot run, i.e. they see it as it was played, and nothing is played again. They can also have it [played once more](#replay).
+The Game designer searches the table, e.g. by a name that a report gave them, and puts it in order by any column. They also filter it by any column, e.g. to see only the Autopilot runs of one step. And they set how wide each column is, which [no other table](../visual-design.md#tables) lets them do, because what an Autopilot run was played for may take a whole sentence. From the table they load an Autopilot run, i.e. they see it as it was played, and nothing is played again. They can also have it [played once more](#replay).
 
 # Replay
 
