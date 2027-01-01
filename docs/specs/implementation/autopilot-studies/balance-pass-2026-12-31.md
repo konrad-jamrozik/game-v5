@@ -785,7 +785,7 @@ The Game designer had left these open, and may want one of them otherwise:
 | --- | --- |
 | Which Campaigns count | All of the game as it is. Those of `b-7ofw` alone would tell 13% Campaigns won and 28% Panic, by chance a little too low in both. |
 | Suggestions without a Variant | [A suggestion that changes only values](../mandatory/balance-report.md#suggestions) should be a Variant too. The Game designer wanted no other Variants, so each is written only when its suggestion is accepted. |
-| The Match-ups of Weapons, Armor, and Explosives | None was played. They take 4 to 5 hours, and no equipment has changed since the first Balance report. |
+| The [Match-ups](../mandatory/balance-pass.md#glossary) of Weapons, Armor, and Explosives | None was played. They take 4 to 5 hours, and no equipment has changed since the first Balance report. |
 | The Odds sample | It still counts. 16 of its Tactical combats were fought once more, and all ended as before. |
 
 # What is still open

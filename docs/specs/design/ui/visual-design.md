@@ -152,7 +152,7 @@ Wherever a colour runs smoothly from neutral to green as a value grows better, i
 
 ## Chart series colours
 
-A chart with several series needs more hues than the roles above can spare, and each must stay apart from its neighbours in a stacked bar. These colours are used only for the series named here, of the [Agency charts](screens/charts-view.md#agency-charts) and of the [Autopilot simulator](screens/autopilot-simulator.md#comparison). Related series share a hue family, e.g. every income is green and every expenditure red, so that the Player reads the kind of a series before its legend.
+A chart with several series needs more hues than the roles above can spare, and each must stay apart from its neighbours in a stacked bar. These colours are used only for the series named here, of the [Agency charts](screens/charts-view.md#agency-charts), of the [Autopilot simulator](screens/autopilot-simulator.md#comparison), and of the [Combat rating viewer](screens/combat-rating-viewer.md#charts). Related series share a hue family, e.g. every income is green and every expenditure red, so that the Player reads the kind of a series before its legend.
 
 | Chart | Series | Value |
 | --- | --- | --- |
@@ -190,6 +190,7 @@ A chart with several series needs more hues than the roles above can spare, and 
 | Combat outcomes | Retreated | `#C49318` |
 | Combat outcomes | Wiped | `#D93A3A` |
 | [Tactical combats](../mechanics/tactical-combat.md#combat-map) that are compared | Each | `#4AA3DF` |
+| Shares of wins | One line or dot for each of what is told apart, e.g. for each distance, in this order. Each keeps its colour while others are left out. | `#338CED`, `#E76624`, `#00A888`, `#D28E05`, `#E24D8B`, `#0AAC23` |
 
 ## Typography
 

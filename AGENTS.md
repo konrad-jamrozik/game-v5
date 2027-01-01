@@ -23,7 +23,8 @@ When a request of the Game designer fits a line of this table, follow its proced
 | Something about the game changed, e.g. "the report shows the wrong damage" or "set the price of the rifle to 40" | The `apply` skill |
 | The game balanced, or judged by how balanced it is, e.g. "Balance the Weapons" or "can a Campaign be won?" | The `balance-the-game` skill; a Balancing request comes first |
 | Something changed in how a Balance pass reports, e.g. "show this chart too" | [Balance Report](docs/specs/implementation/mandatory/balance-report.md) |
-| The Combat rating or the Odds of a Mission made right, e.g. "this rifle is rated too low" or "the odds of strong teams are too low" | [Foretell the winner better](.claude/skills/foretell-the-winner.md); a Balancing request comes first |
+| The Combat rating judged or made right while the rest of the game stays as it is, e.g. "this rifle is rated too low" or "balance the Combat rating" | The `balance-the-game` skill, with the steps of a [Combat Rating Pass](docs/specs/implementation/mandatory/combat-rating-pass.md); a Balancing request comes first |
+| The Odds of a Mission made right, e.g. "the odds of strong teams are too low" | [Foretell the winner better](.claude/skills/foretell-the-winner.md); a Balancing request comes first |
 | An Autopilot AI made better, or explained, e.g. "why does it lose?" or "is the new AI better?" | The `improve-autopilot-ai` skill; a Balancing request comes first |
 | Another question that takes many Campaigns, e.g. "how soon does Panic end a Campaign?" | [Run a study](.claude/skills/run-a-study.md); a Balancing request comes first |
 | The Tactical AI made better, e.g. "they run into the open" or "there is a new Flag" | [Tactical AI Tests](docs/specs/implementation/mandatory/tactical-ai-tests.md), as [Implementing the game](#implementing-the-game) says |
@@ -43,7 +44,7 @@ The Game designer names what they saw in the game, and so does an agent in chat.
 | `k3f9`, `k3f9-7`, `k3f9-7/12` | A Launch, its seventh Autopilot run, and the twelfth Combat of that run | `npm run autopilot:read -- <name>` |
 | `p2w8`, `p2w8/T7` | A What-if, once the Game designer has persisted it to disk, and its seventh Tactical combat | `npm run autopilot:read -- <name>` |
 | `m-k3f9` | A Match-up run | `npm run rating:compare -- <name>` |
-| `r-k3f9` | A Rating duel run | `npm run rating:duels -- <name>` |
+| `r-k3f9`, `r-k3f9/12`, `r-k3f9/12/3` | A Rating duel run, its twelfth Rating pair, and the third fight of that pair | `npm run rating:duels -- <name>` |
 | `o-k3f9` | An Odds sample | `npm run odds:compare -- <name>` |
 | `b-k3f9` | A Balance pass | `npm run balance:pass -- <name>` |
 | `t-k3f9` | A Test run of the Tactical AI | `npm run ai:test -- <name>` |

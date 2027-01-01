@@ -19,9 +19,9 @@ These informative views are derived from the registered Markdown specifications.
 | Design             | Mechanics         | 21             |
 | Design             | Content           | 1              |
 | Design             | Designer Tools    | 2              |
-| Design             | UI                | 32             |
+| Design             | UI                | 33             |
 | Design             | Autopilot AIs     | 2              |
-| Implementation     | Mandatory         | 12             |
+| Implementation     | Mandatory         | 13             |
 | Implementation     | Guidance          | 6              |
 | Implementation     | Recipes           | 2              |
 | Implementation     | Autopilot Studies | 5              |
@@ -118,6 +118,7 @@ These informative views are derived from the registered Markdown specifications.
 | CLI | [Command-Line Interface](../specs/design/ui/cli.md) | What the command-line interface is for, and how far it reaches. |
 | COMPV | [Compendium View](../specs/design/ui/screens/compendium-view.md) | What the Compendium View of the Campaign screen is for, how the Player finds an article and moves from one to the next, why its lists and its Data sheets are the way they are, and which names the section of an article may have. |
 | CRPLAY | [Quick Combat Replay](../specs/design/ui/screens/quick-combat-replay.md) | What the Quick combat replay is for, how it draws the Combatants and their attacks on the Battlefield, what each way of playing it serves, and what its colours of an attack tell. |
+| CRVIEW | [Combat Rating Viewer](../specs/design/ui/screens/combat-rating-viewer.md) | What the Combat rating viewer is for, how the Game designer finds a Rating duel run on it, and how its Rating pairs are shown, grouped, and watched, so that the Game designer sees for themselves where a Combat rating is right and where it is not. |
 | CSCR | [Campaign Screen](../specs/design/ui/screens/campaign-screen.md) | What the Campaign screen of the graphical user interface is for, how the Player moves from one Detail view to another and back, and why its globe, its status bar, its Autopilot controls, and its Missions dialog show what they do. |
 | CSIM | [Combat Simulator](../specs/design/ui/screens/combat-simulator.md) | What the Combat simulator is for, which questions about a Tactical combat it answers, how a Combat map is chosen for one, why its Map view and its Combat panel work as they do, how its Map view draws the Pieces, the Combatants, the Blasts, and the marks of a fight, and what the Demolition simulator is for. |
 | CVIEW | [Charts View](../specs/design/ui/screens/charts-view.md) | What the Charts View of the Campaign screen is for, and which question of the Player each chart answers. |
@@ -143,7 +144,7 @@ These informative views are derived from the registered Markdown specifications.
 | TSUM | [Turn Summary](../specs/design/ui/screens/turn-summary.md) | What the Turn summary dialog of the Campaign screen is for, what a Summary event is, when the Turn summary is shown and why, and what the Special events are for and what the SpecialEvent GDRs mean. |
 | TUTOR | [Tutorials](../specs/design/ui/tutorials.md) | How and why the graphical user interface teaches the Player: what the Tutorial intro and the Tutorial bubbles are for and how they should feel, when a Tutorial bubble is there, what the TutorialBubble GDRs mean, and where one may stand. |
 | UVIEW | [Upgrades View](../specs/design/ui/screens/upgrades-view.md) | What the Upgrades View of the Campaign screen is for, and what it tells the Player of an Upgrade. |
-| VALUES | [Values Screen](../specs/design/ui/screens/values-screen.md) | What the Values screen is for, why it shows the values of the game beside what follows from them, how it shows what a team is worth at every kind of Mission site, how another formula of the Combat rating is tried on it, what a Match-up is, and how the screen tells how well the winner is foretold. |
+| VALUES | [Values Screen](../specs/design/ui/screens/values-screen.md) | What the Values screen is for, why it shows the values of the game beside what follows from them, how it shows what a team is worth at every kind of Mission site, and how another formula of the Combat rating is tried on it. |
 | VIS | [Visual Design](../specs/design/ui/visual-design.md) | How the graphical user interface looks: its visual direction, Design tokens, and the styling of its components and charts. |
 
 ## Autopilot AIs
@@ -160,7 +161,8 @@ These informative views are derived from the registered Markdown specifications.
 | BALANCE | [Balancing](../specs/implementation/mandatory/balancing.md) | What an agent may measure, try out, and change of the balance of the game, how the Game designer approves it, and where the results go. |
 | BPASS | [Balance Pass](../specs/implementation/mandatory/balance-pass.md) | When the game is balanced, through which steps the Game designer and an agent bring it there, by which Combats and Campaigns that is measured, who chooses the Combat setups, how the agent itself is checked, and what a Balance pass keeps in its audit log. |
 | BREP | [Balance Report](../specs/implementation/mandatory/balance-report.md) | What the agent reports to the Game designer in a Balance pass: the parts of the report and their order, its charts, how its suggestions are written, and in which forms it is kept. |
-| CREVAL | [Combat Rating Evaluation](../specs/implementation/mandatory/combat-rating-evaluation.md) | How it is found out whether the Combat rating of a Weapon, an Armor, an Explosive, or a Combatant is right: by which fights of one against one, on which ground, and what both do in them. |
+| CREVAL | [Combat Rating Evaluation](../specs/implementation/mandatory/combat-rating-evaluation.md) | How it is found out whether the Combat rating of a Weapon, an Armor, an Explosive, or a Combatant is right: by which fights of one against one, on which ground, what both do in them, and how their wins are counted. |
+| CRPASS | [Combat Rating Pass](../specs/implementation/mandatory/combat-rating-pass.md) | Through which steps the formula of the Combat rating is judged and made right while the rest of the game stays as it is, how it is told whether the formula is wrong or something else in the game, and how another formula is tried. |
 | CTEST | [Campaign Tests](../specs/implementation/mandatory/campaign-tests.md) | How much play an automated test or a verification run of an Implementation may simulate with an Autopilot AI, and what it may check. |
 | LICENSE | [Implementation License](../specs/implementation/mandatory/implementation-license.md) | The license under which each Implementation is published, and the files that state it. |
 | PLACE | [Implementation Placement](../specs/implementation/mandatory/implementation-placement.md) | Where each implementation and everything it needs reside, relative to the Spec repo, and which parts of it have a folder of their own. |

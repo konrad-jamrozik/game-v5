@@ -29,7 +29,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 
 | Task | What the Game designer does | Added |
 | --- | --- | --- |
-| [Move what the tools do out of the UI specifications](#move-what-the-tools-do-out-of-the-ui-specifications) | Says whether five more documents are split, question Z | 2026-12-31 |
+| [Move what the tools do out of the UI specifications](#move-what-the-tools-do-out-of-the-ui-specifications) | Says whether four more documents are split, question Z | 2026-12-31 |
 | [Give the specifications the visuals of the artifacts](#give-the-specifications-the-visuals-of-the-artifacts) | Looks at the upgraded pages, says what they want changed, and whether it goes on | 2026-12-29 |
 | [Decide what becomes of the page with the Tactical AI tests in pictures](#decide-what-becomes-of-the-page-with-the-tactical-ai-tests-in-pictures) | Chooses one of three ways | 2026-12-30 |
 | [Look over what was built in late December](#look-over-what-was-built-in-late-december) | Tries out the Combat maps, the Flag, and the development tools | 2026-12-29 |
@@ -155,6 +155,8 @@ These Set-aside tasks need nothing from the Game designer at the moment.
 
 - [Autopilot Simulator](../../design/ui/screens/autopilot-simulator.md#todos)
   - A [Screenshot](../../design/ui/visual-design.md#glossary) of the Autopilot simulator.
+- [Combat Rating Viewer](../../design/ui/screens/combat-rating-viewer.md#todos)
+  - A [Screenshot](../../design/ui/visual-design.md#glossary) of the Combat rating viewer.
 - [Combat Simulator](../../design/ui/screens/combat-simulator.md#todos)
   - Making a new Combatant archetype in the setup, and not only changing one of the Game build.
   - A [Screenshot](../../design/ui/visual-design.md#glossary) of the Combat simulator.
@@ -181,7 +183,6 @@ These Set-aside tasks need nothing from the Game designer at the moment.
 ## Mandatory
 
 - [Balance Pass](../../implementation/mandatory/balance-pass.md#todos)
-  - The Values screen still lays beside each other how often teams should have won by their Combat rating and how often they did, although this is a [former Balance target](../../implementation/mandatory/balance-pass.md#former-balance-targets). It is to show what the newest Rating duels told in its place.
   - The command of a Balance pass never has the Tactical combats fought in which one side always hits. It is to have them fought in step 5 when something about fights has changed, as [Limit cases](../../implementation/mandatory/balance-pass.md#limit-cases) says. Until then only `npm run balance:limits -- --always-hit` does.
 - [Balance Report](../../implementation/mandatory/balance-report.md#todos)
   - The data of the report and the command that builds the page, in [Forms of the report](../../implementation/mandatory/balance-report.md#forms-of-the-report). Until then, the agent writes both by hand.
@@ -189,7 +190,7 @@ These Set-aside tasks need nothing from the Game designer at the moment.
   - A Balance report that opens on the Values screen, in [Charts](../../implementation/mandatory/balance-report.md#charts) and in [Forms of the report](../../implementation/mandatory/balance-report.md#forms-of-the-report).
   - The part for each Variant, in [Variants that were tried](../../implementation/mandatory/balance-report.md#variants-that-were-tried).
 - [Combat Rating Evaluation](../../implementation/mandatory/combat-rating-evaluation.md#todos)
-  - The first Rating duels, with the values of the game as they are, which the Game designer approved on 2027-01-01. First they want a screen on which they can look at every Rating duel, and a documented procedure for judging the Combat rating. Then comes [the check that every Attribute matters](../../implementation/mandatory/combat-rating-evaluation.md#the-check-that-every-attribute-matters), with 36,000 Rating duels, and, if each Attribute helps somewhere, 10,416 for the equipment and 24,000 for 400 pairs of Combatants.
+  - The first Rating duels, with the values of the game as they are, which the Game designer approved on 2027-01-01. They are fought in the first [Combat rating pass](../../implementation/mandatory/combat-rating-pass.md), as soon as the [Combat rating viewer](../../design/ui/screens/combat-rating-viewer.md) is in the game: 36,000 for the Attributes, 10,416 for the equipment, and 24,000 for 400 pairs of Combatants.
 
 <!-- generated:todo-list:end -->
 
@@ -198,21 +199,20 @@ These Set-aside tasks need nothing from the Game designer at the moment.
 - Added: 2026-12-31 01:20 PST
 - T3 thread: Pending plans and to-dos
 - T3 thread ID: `09c52429-96f7-4471-bdd9-f3d196e26566`
-- Waits for: the Game designer, who says whether five more documents are split, question Z
+- Waits for: the Game designer, who says whether four more documents are split, question Z
 
-On 2026-12-31 the Game designer saw the formulas of the Campaign estimator under UI and called it a mistake: UI is to talk only about UI. The [Campaign Estimator](../../design/designer-tools/campaign-estimator.md) has moved to the Family Designer Tools since then, and [the rule](../conventions/spec-conventions.md#a-screen-and-what-it-shows) says which side of a tool stands where. An agent then held the other documents under UI against that rule, and these break it too:
+On 2026-12-31 the Game designer saw the formulas of the Campaign estimator under UI and called it a mistake: UI is to talk only about UI. The [Campaign Estimator](../../design/designer-tools/campaign-estimator.md) has moved to the Family Designer Tools since then, and [the rule](../conventions/spec-conventions.md#a-screen-and-what-it-shows) says which side of a tool stands where. An agent then held the other documents under UI against that rule. Values Screen broke it with its Match-ups, which [Balance Pass](../../implementation/mandatory/balance-pass.md#match-ups) says now, and these still break it:
 
 | Document under UI | What in it is not about UI | Where the agent would put it |
 | --- | --- | --- |
 | [Tactical Recordings](../../design/ui/tactical-recordings.md) | All of it: what is kept of a fight, what a Flag and a Cut-out are, and the folder | The whole document in Designer Tools |
 | [Autopilot Simulator](../../design/ui/screens/autopilot-simulator.md) | What an Autopilot run, a Launch, a Speed-up, and a What-if are, and how they are played, named, and kept | A new document Autopilot Runs in Designer Tools |
 | [Test Suite Screen](../../design/ui/screens/test-suite-screen.md) | What a Tactical AI test, a Test tier, a Test expectation, and a Test run are, and how a Test run is kept | A new document Tactical AI Test Suite in Designer Tools |
-| [Values Screen](../../design/ui/screens/values-screen.md) | What a Match-up is, and how it is measured how well the winner is foretold | A new document Match-ups in Designer Tools |
 | [Tactics Simulator](../../design/ui/screens/tactics-simulator.md) | What a Drill is, and what makes one good | A new document Drills in Designer Tools |
 
 Each screen keeps its document, which then says only what is seen there and why. The words move as they are, and no rule changes. One effect is that [Autopilot AI Expectations](../../design/autopilot-ais/autopilot-ai-expectations.md) no longer builds on a screen, which the [table of Families](../conventions/spec-conventions.md#specification-kinds-and-families) does not allow.
 
-It was not done at once because it takes five documents apart and makes four new ones, and because about 250 comments in the code of the Implementation name sections of these documents, which have to follow.
+It was not done at once because it takes four documents apart and makes three new ones, and because about 250 comments in the code of the Implementation name sections of these documents, which have to follow.
 
 The [Completion estimate](../../design/ui/gui.md#completion-estimate) of the GUI has a small table of formulas as well. The agent would leave it, because only the GUI works it out and no tool does.
 

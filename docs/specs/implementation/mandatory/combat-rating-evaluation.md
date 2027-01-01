@@ -5,7 +5,7 @@
 | Spec ID | CREVAL |
 | Family | Mandatory |
 | Audience | Game designer, Engine designer, Implementer |
-| Owns | How it is found out whether the Combat rating of a Weapon, an Armor, an Explosive, or a Combatant is right: by which fights of one against one, on which ground, and what both do in them. |
+| Owns | How it is found out whether the Combat rating of a Weapon, an Armor, an Explosive, or a Combatant is right: by which fights of one against one, on which ground, what both do in them, and how their wins are counted. |
 | Conventions | [Specification Conventions](../../governance/conventions/spec-conventions.md), [Implementation Specification Conventions](../../governance/conventions/implementation-spec-conventions.md) |
 
 # Overview
@@ -16,12 +16,16 @@ So there is a fixed list of such fights. Each has a small Combat map, which look
 
 The fights only check. Every part of a Combat rating comes from [a formula](../../../derived/formulas.md#combat-rating) over the values of the game, and no number in it is ever taken from a fight.
 
+[Combat Rating Pass](combat-rating-pass.md) says when they are fought and what follows from them. The Game designer looks at what came out on the [Combat rating viewer](../../design/ui/screens/combat-rating-viewer.md).
+
 # Glossary
 
 | Term | Definition |
 | --- | --- |
 | Rating duel | A [Tactical combat](../../design/mechanics/tactical-combat.md#combat-map) of one [Combatant](../../design/mechanics/domain-model.md#combatants) against another on ground that favours neither, in which both follow a Fixed behaviour. It is fought only to check [Combat ratings](../../design/mechanics/combat.md#condition-and-strength-in-a-fight). |
 | Fixed behaviour | A short list of rules that says everything a Combatant does in a Rating duel, in place of the Tactical AI. |
+| Rating duel run | The Rating duels that one command had fought at once and that are kept together under one name, e.g. `r-k3f9`. |
+| Rating pair | Two who meet in the Rating duels of a Rating duel run and differ in what is judged: in one [Item](../../design/mechanics/equipment.md#glossary), in one [Attribute](../../design/mechanics/attributes.md#glossary), or, where Combatants are judged, in everything. |
 
 A Rating duel is no [Duel](../../design/designer-tools/duels.md#glossary): in a Duel the Tactical AI plays both sides, and the ground is always bare.
 
@@ -78,6 +82,37 @@ It holds on average. A single pair may go the other way.
 Before any pair is judged, the list itself is checked. Two Combatants who are alike fight, and then one of them gets two levels more in a single Attribute. That one has to win more often in at least one Rating duel. This is done for each of the twelve Attributes. Both carry a Machine gun, a Battle suit, and two Frag grenades. So they have something to throw, and more than they can carry with ease, and throwing and Strength can show at all.
 
 Without it, a wrong Combat rating could pass. E.g., if nobody in the list ever threw anything, [a formula](../../../derived/formulas.md#combat-rating) that counts Throwing accuracy for far too much would never be found out. So an Attribute that helps nowhere means that the list lacks a Rating duel, or that the rules of the game do not reward the Attribute. In both cases the Game designer is told, and no pair is judged before that is settled.
+
+# How the wins are counted
+
+A question may concern all fights of a [Rating duel run](#glossary) or only a few of them, e.g. those with a shotgun at 20 Tiles. The wins are always counted in the same way:
+
+- **Whose wins:** of each [Rating pair](#glossary) the wins of one of the two are counted, usually of the one who is rated higher. Another question needs another choice, e.g. the one who costs more, or the one who has more Stealth. A Rating pair in which both have the same of it is left out.
+- **What counts how much:** each Rating duel counts the same within its group, and each of the six groups counts the same. So a Rating duel does not count for more because it was fought more often.
+- **How far chance goes:** two Items meet again and again, so there it follows from [how many fights there were](balance-pass.md#how-many-runs--how-far-chance-moves-a-share). Combatants are drawn, so there it is also chance who they are, and it follows from how much the Rating pairs differ among each other:
+
+| What | Formula |
+| --- | --- |
+| How far chance moves the share of wins of several Rating pairs of Combatants | = 1.96 × standard deviation of their shares ÷ √(how many Rating pairs), to either side, in 95 of 100 cases |
+
+Who won does not say why. So for each fight a run also keeps how long it took, who attacked first, how many shots each of the two fired and how many of these hit, and how much [Health](../../design/mechanics/attributes.md#glossary) each had left.
+
+## What each difference is worth
+
+Two Combatants who are drawn differ in everything at once. So no single Rating pair tells what three levels more of Stealth are worth, but all of them together do. For each of the twelve Attributes, and for the Weapon, the Armor, and the Explosives, it is worked out how many more fights somebody wins who is better in this alone.
+
+It is worked out twice, once from who really won, and once from the Combat ratings. Where the two lie further apart than chance explains, [the formula](../../../derived/formulas.md#combat-rating) counts that difference for too much or for too little:
+
+| What | Formula |
+| --- | --- |
+| Share of wins of the first of a Rating pair | = ½ + b₁ × d₁ + b₂ × d₂ + …, where each d says how far the two differ in one thing, and each b what that is worth |
+| d, for an Attribute | = level of the first − level of the second |
+| d, for the Armor | = armor points of the first − armor points of the second |
+| d, for the Weapon, and for the Explosives | = ln(their part of the Combat rating of the first ÷ that of the second) |
+| b, for all of them at once | = those numbers with which the first row comes as close as possible to what all Rating pairs won, by the [method of least squares](https://en.wikipedia.org/wiki/Least_squares) |
+| What the Combat rating counts each thing for, in the same unit | = the same b, found with ½ + k × ln(Combat rating of the first ÷ that of the second) in place of the share of wins. The one number k only turns Combat ratings into shares. It is the one that comes closest to what all Rating pairs won. |
+
+These numbers only check. None of them may be taken over into [the formula](../../../derived/formulas.md#combat-rating), because it would then hold a number from fights.
 
 # List of the Rating duels
 
@@ -207,16 +242,19 @@ A Fixed behaviour is changed only by the Game designer. After a change, every ea
 
 Rating duels are fought by a command, and nobody starts it for a result before the Game designer has approved a [Balancing request](balancing.md#balancing-request). Everything else in this table needs no approval, because it only reads, counts, or shows:
 
-| What is wanted | Command in the [Implementation repo](implementation-placement.md#glossary) |
+| What is wanted | How, in the [Implementation repo](implementation-placement.md#glossary) |
 | --- | --- |
-| Have them fought | `npm run rating:duels -- --judge attributes,weapons,armors,explosives,combatants --why "<what for>"` |
+| Have them fought | `npm run rating:duels -- --judge attributes,weapons,armors,explosives,combatants --why "<what for>"`. In a [Balance pass](balance-pass.md#the-command-of-a-balance-pass), its own command does this. |
 | Only count how many it would be | The same with `--dry` |
-| Read what a run told, e.g. `r-k3f9` | `npm run rating:duels -- r-k3f9` |
-| Watch one of its fights in the game | `npm run rating:duels -- r-k3f9 --show 12/3` prints a link to the third fight of the twelfth pair |
+| See what a run told | Load it on the [Combat rating viewer](../../design/ui/screens/combat-rating-viewer.md), or read it with `npm run rating:duels -- r-k3f9` |
+| Know more of one Rating pair | Choose it on the viewer, or read it with `npm run rating:duels -- r-k3f9/12` |
+| Watch one of its fights | Press it on the viewer, or open the link that `npm run rating:duels -- r-k3f9/12/3` prints |
 | Look at one of the maps and at what both do on it | `npm run rating:duels -- --ground corner` prints a link to a fight of two who are alike |
 
-A run is kept [in the folder](../../design/ui/tactical-recordings.md#folder) of everything that is played. After [a formula of the Combat rating](../../../derived/formulas.md#combat-rating) has changed, the same run can be read again, and tells at once how the new formula stands. A fight counts no longer once a value has changed that decides how it goes.
+- **Names:** the Rating pairs of a run are numbered, and so are the fights of each. So `r-k3f9/12/3` is the third fight of the twelfth Rating pair of the run `r-k3f9`.
+- **In which order:** the Attributes come first. Where more of one of them helps nowhere, the command has no Combatants fight, because [they could not be judged](#the-check-that-every-attribute-matters).
+- **What is kept:** a run stays [in the folder](../../design/ui/tactical-recordings.md#folder) of everything that is played. After [a formula of the Combat rating](../../../derived/formulas.md#combat-rating) has changed, the same run can be read again, and tells at once how the new formula stands. A fight counts no longer once a value has changed that decides how it goes.
 
 # TODOs
 
-- TODO (later): The first Rating duels, with the values of the game as they are, which the Game designer approved on 2027-01-01. First they want a screen on which they can look at every Rating duel, and a documented procedure for judging the Combat rating. Then comes [the check that every Attribute matters](#the-check-that-every-attribute-matters), with 36,000 Rating duels, and, if each Attribute helps somewhere, 10,416 for the equipment and 24,000 for 400 pairs of Combatants.
+- TODO (later): The first Rating duels, with the values of the game as they are, which the Game designer approved on 2027-01-01. They are fought in the first [Combat rating pass](combat-rating-pass.md), as soon as the [Combat rating viewer](../../design/ui/screens/combat-rating-viewer.md) is in the game: 36,000 for the Attributes, 10,416 for the equipment, and 24,000 for 400 pairs of Combatants.

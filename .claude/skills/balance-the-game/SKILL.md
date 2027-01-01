@@ -9,6 +9,8 @@ Two specifications own the rules of this work. [Balancing](../../../docs/specs/i
 
 A Balance pass is done only when a Variant is in the game, so it may need this skill several times. Each time is one lap of loop 5: it begins with a Balancing request, i.e. step 1 of the [Balance pass loop](../../../docs/specs/implementation/mandatory/balance-pass.md#balance-pass-loop), and ends with a Balance report and what the Game designer decides about it, i.e. steps 7 and 8. The numbers of the sections below are those of this skill.
 
+Where the Game designer wants only the Combat rating judged or made right, e.g. "balance the Combat rating", and everything else in the game stays as it is, the work is a [Combat rating pass](../../../docs/specs/implementation/mandatory/combat-rating-pass.md). Read that in full as well: it has its own steps, its own levels, and its own way to find the causes. Sections 2, 3, 4, and 8 below hold for it too, with `--tiers 1` as the only thing that is played. Sections 5 and 6 do not.
+
 "Balance the Weapons" is all that the Game designer has to say. The answer to it is a Balancing request, i.e. section 2, and nothing is played before they approve it. One exact change that they name themselves, e.g. "set the price of the rifle to 40", is no Balance pass: use the `apply` skill.
 
 Every command below runs in `game-v5-impl-web`. Start one at a time, since each keeps most of the computer busy. The beginning of its script names all of its options.
@@ -50,7 +52,7 @@ Say before each run what you expect of it, in numbers. The command takes this wi
 | `--tiers` | What is played | It takes |
 | --- | --- | --- |
 | `limits` | The [Limit cases](../../../docs/specs/implementation/mandatory/balance-pass.md#limit-cases) | Part of an hour |
-| `1` | [Rating duels](../../../docs/specs/implementation/mandatory/combat-rating-evaluation.md), which judge the Weapons, the Armors, the Explosives, and the Combatants one against one | About 10 minutes |
+| `1` | [Rating duels](../../../docs/specs/implementation/mandatory/combat-rating-evaluation.md), which judge the Attributes, the Weapons, the Armors, the Explosives, and the Combatants one against one. The Game designer looks at them on the [Combat rating viewer](../../../docs/specs/design/ui/screens/combat-rating-viewer.md). | About 10 minutes |
 | `2` | An [Odds sample](../../../docs/specs/design/mechanics/odds-of-a-mission.md#glossary) of 300 teams | Half an hour |
 | `3` | 12 Campaigns with Tactical combats, 150 Turns of each | Some minutes |
 | `4` | An Expectations run | Some minutes |

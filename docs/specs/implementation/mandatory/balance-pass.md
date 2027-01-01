@@ -29,12 +29,16 @@ The Game designer says when the game is balanced: they set a Balance target for 
 | Balance report | What the agent brings the Game designer when it is done with the approved Variants: the results, their causes, and its suggestions, in the [same parts](balance-report.md#parts) every time. It ends the part of the agent, and not the Balance pass. There is a [list of every Balance report so far](#every-balance-pass-and-balance-report-so-far). |
 | Balance pass audit log | The specification that keeps everything of one Balance pass, also [what was rejected and why](#balance-pass-audit-log). There is a [list of every audit log so far](#every-balance-pass-and-balance-report-so-far). |
 | Limit case | The game played as far as it can go in one direction, so that it shows [what is possible at all](#limit-cases), e.g. a Campaign in which every Mission is Won. |
+| Match-up | A few [Combat setups](../../design/mechanics/tactical-combat.md#play) that are alike but for one thing, e.g. the Weapon of everybody in the team. Each is fought again and again, so that it shows [what this one thing is worth](#match-ups). |
+| Match-up run | The Combats of many Match-ups that were fought at once by one command and are kept together under one name. |
 
 # Balance pass loop
 
 The Game designer is needed twice: they propose at the beginning, and they play and decide at the end. In between the agent works alone. Whatever looks wrong leads back to the values, because they are changed in one place only, and from there the later steps are gone through again.
 
 > **The same loop in detail:** [what is simulated in each step, in which Campaign mode and which Combat mode](result-basis.md#usage-of-modes-in-a-balance-pass)
+>
+> **Where only the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) is in question, and the rest of the game stays as it is:** [a shorter Balance pass with steps of its own](combat-rating-pass.md#steps)
 
 ![Eight steps from top to bottom. 1. Propose, by the Game designer: they look at the last Balance report, try values, and approve what the agent may change and play. What goes to the agent, alone from here on, is the approved Balancing request: Variants, Combat setups, Permission levels, and time. 2. Set the values, in minutes, of the next Variant, within the approved levels. The game itself stays as it is. It hands on the updated values. 3. Estimate, in seconds: do the Agents grow as fast as the Enemies? It is worked out, and nothing is played. It hands on what a Player has by each Turn. 4. Check the limits, in minutes: could a Player who wins e.g. 70% of the Missions win the Campaign at all? It hands on the updated Combat setups to fight. 5. Fight, in hours: what is not worth its price? Is the Combat rating right, and are the Odds of a Mission? It hands on the updated Combat rating formula, Odds and Aftermath models. 6. Play Campaigns, in minutes to hours: the Basic Autopilot AI plays many Campaigns. Why do they miss a Balance target? It hands on the Campaign results: every Balance target holds, or the time is over. The Balance report follows, with the results of each Variant, and suggested updates of values, Combat setups, formulas, and AIs. 7. Play and decide, by the Game designer: is it fun? No number can tell that. Which Variant, Combat setups, and changes of the AIs are right? Yes, the loop ends. Final decision: the chosen Variant and updates. 8. Finish, by the agent, in minutes: everything that was approved goes into the game, and the audit log is written. With the updated game, and the audit log: Balance pass done. Five loops lead back. Loop 1, from step 3 to step 2: Agents or money grow too slowly or too fast. Loop 2, from step 4 to step 2: too few or too many Campaigns can be won. Loop 3, from step 5 to step 2: a Weapon or an Enemy is too strong or too weak. Loop 4, from step 6 to step 2: the Campaigns miss a Balance target. Loop 5, from step 7 to step 1. Not yet: updated Variants, Combat setups, or AIs. A correction leads from step 6 to steps 3 and 4: what a Player really had, and really lost.](../../../images/visuals/balance-pass/balance-pass-loop.svg 'From the last Balance report to an updated game. An orange frame means that the Game designer does it. Blue lines are the five loops, and a white arrow says what one step hands to the next.')
 
@@ -121,7 +125,7 @@ Not every change leads through all steps again. A Combat or a Campaign tells onl
 | How a Combat works, or the Tactical AI | Stays | Stays, until the [Aftermath model](../../design/mechanics/odds-of-a-mission.md#glossary) has learned anew | Again, all of it | Again |
 | The Enemies or the [Combat map](../../design/mechanics/tactical-combat.md#combat-map) of one kind of [Mission site](../../design/mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) | Again, for the Enemies | Again | Again, only there | Again |
 | What one kind of [Enemy](../../design/mechanics/domain-model.md#combatants) is like | Again | Again | Again, wherever they appear | Again |
-| The [formula](../../../derived/formulas.md#combat-rating) of the Combat rating | Only the comparison with the Enemies | Stays | The same Combats serve again, and a few new ones check the result | Again |
+| The [formula](../../../derived/formulas.md#combat-rating) of the Combat rating | Only the comparison with the Enemies | Stays | The same [Rating duels](combat-rating-evaluation.md#glossary) serve again, and [new ones confirm the result](combat-rating-pass.md#how-another-formula-is-tried) | Stays |
 | The Basic Autopilot AI | Stays | Again | Stays | Again |
 
 So how long a lap takes depends on what may be changed. One that changes only prices and [the formula](../../../derived/formulas.md#combat-rating) of the Combat rating is cheap, because most Tactical combats serve again. One that changes what equipment does is expensive. That should therefore be settled early, while prices and rewards can move until the end.
@@ -160,7 +164,7 @@ What is learned from Combats depends on which Combats are fought. So it has to b
 The rules stand where the Combats are described for which they are made:
 
 - **For an [Odds sample](../../design/mechanics/odds-of-a-mission.md#glossary),** [Which teams fight](../../design/mechanics/odds-of-a-mission.md#which-teams-fight) says how its many different teams are drawn.
-- **For [Match-ups](../../design/ui/screens/values-screen.md#glossary),** [Which Match-ups count](#which-match-ups-count) says how their teams are built, and what is changed in them.
+- **For [Match-ups](#glossary),** [Which Match-ups count](#which-match-ups-count) says how their teams are built, and what is changed in them.
 - **For both,** [Whether they were the right Combats](#whether-they-were-the-right-combats) says how a wrong choice is noticed and repaired.
 
 ## Who changes them
@@ -446,7 +450,7 @@ They split the balance into two tasks that can be solved one after the other. Th
 
 # Match-ups
 
-What a Weapon is worth cannot be read off its values, and not off a single [Combat](../../design/mechanics/combat.md#combat-rounds-and-results) either. It shows when the same team meets the same [Enemies](../../design/mechanics/domain-model.md#combatants) many times with each Weapon. So what a single thing brings a whole team must be measured by [Match-ups](../../design/ui/screens/values-screen.md#glossary). In a Match-up that thing alone is changed, and everything else stays as it is, also the seeds. So whatever changes in the wins comes from that one thing. But the Tactical AI plays both sides, so a better Tactical AI can change what a Weapon seems to be worth. That is why no Balance target is measured by Match-ups, and equipment is judged by [Rating duels](combat-rating-evaluation.md).
+What a Weapon is worth cannot be read off its values, and not off a single [Combat](../../design/mechanics/combat.md#combat-rounds-and-results) either. It shows when the same team meets the same [Enemies](../../design/mechanics/domain-model.md#combatants) many times with each Weapon. So what a single thing brings a whole team must be measured by [Match-ups](#glossary). In a Match-up that thing alone is changed, and everything else stays as it is, also the seeds. So whatever changes in the wins comes from that one thing. But the Tactical AI plays both sides, so a better Tactical AI can change what a Weapon seems to be worth. That is why no Balance target is measured by Match-ups, and equipment is judged by [Rating duels](combat-rating-evaluation.md).
 
 How well the Odds of a Mission foretell the winner is another question. It takes many different teams and not the same one again and again. So an Odds sample answers it, whose teams are [chosen in another way](../../design/mechanics/odds-of-a-mission.md#which-teams-fight). And whether a [Combat rating](../../design/mechanics/combat.md#what-a-higher-combat-rating-is-worth) is right is checked by [Rating duels](combat-rating-evaluation.md), in which there are no teams and no Tactical AI.
 
@@ -520,7 +524,7 @@ Of each Balance tier the two samples hold so much:
 | Balance tier | The small sample | The full sample |
 | --- | --- | --- |
 | Before them: the Limit cases | 10 Campaigns for each share of the Missions Won from 60% to 90% | 40 Campaigns for each Limit case |
-| 1. Weapons and Armor | 1 Combat of each team | 4 Combats of each team |
+| 1. Weapons and Armor | [Rating duels](combat-rating-evaluation.md#glossary), with 200 [Rating pairs](combat-rating-evaluation.md#glossary) of Combatants | Rating duels, with 400 Rating pairs of Combatants |
 | 2. Single Missions | 100 Combats | 300 Combats |
 | 3. The first 150 Turns | 40 Campaigns with Modeled odds | 12 Campaigns with Tactical combats |
 | 4. Whole Campaigns | 40 Campaigns with Modeled odds | 200 of the same kind |
@@ -599,7 +603,7 @@ The agent can only be left alone like that when nothing depends on the agent bei
 | `wait` | Says that the Game designer is waited for from now on |
 | `end` | Ends the part of the agent, and the approval with it. The Balance report is written then, and the Balance pass itself goes on with step 7. A further lap of loop 5 begins with `begin` and gets a name of its own. |
 
-Every [Autopilot run](../../design/ui/screens/autopilot-simulator.md#glossary) that it plays, also of a Variant that is rejected, is [kept](../../design/ui/screens/autopilot-simulator.md#keeping), and its [Launch](../../design/ui/screens/autopilot-simulator.md#glossary) says for which Balance pass, which step of the [Balance pass loop](#balance-pass-loop), and which Balance tier it was played, and whether it was a small sample or the full one. So the Game designer finds them in the [Recordings](../../design/ui/screens/autopilot-simulator.md#recordings) of the [Autopilot simulator](../../design/ui/screens/autopilot-simulator.md#glossary) and reads in each what the Autopilot AI did in every Turn.
+Every [Autopilot run](../../design/ui/screens/autopilot-simulator.md#glossary) that it plays, also of a Variant that is rejected, is [kept](../../design/ui/screens/autopilot-simulator.md#keeping), and its [Launch](../../design/ui/screens/autopilot-simulator.md#glossary) says for which Balance pass, which step of the [Balance pass loop](#balance-pass-loop), and which Balance tier it was played, and whether it was a small sample or the full one. So the Game designer finds them in the [Recordings](../../design/ui/screens/autopilot-simulator.md#recordings) of the [Autopilot simulator](../../design/ui/screens/autopilot-simulator.md#glossary) and reads in each what the Autopilot AI did in every Turn. A [Rating duel run](combat-rating-evaluation.md#glossary) says the same, and is found on the [Combat rating viewer](../../design/ui/screens/combat-rating-viewer.md#finding-a-run).
 
 Without a step it prints how far the agent is and where the time went. Before each run the agent must say what it expects of the result, and the command does not begin without that.
 
@@ -647,5 +651,4 @@ What a Balance report said stays as it was, because it is the record of its day.
 
 # TODOs
 
-- TODO (later): The Values screen still lays beside each other how often teams should have won by their Combat rating and how often they did, although this is a [former Balance target](#former-balance-targets). It is to show what the newest Rating duels told in its place.
 - TODO (later): The command of a Balance pass never has the Tactical combats fought in which one side always hits. It is to have them fought in step 5 when something about fights has changed, as [Limit cases](#limit-cases) says. Until then only `npm run balance:limits -- --always-hit` does.

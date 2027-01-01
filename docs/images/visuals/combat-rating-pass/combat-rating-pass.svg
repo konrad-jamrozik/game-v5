@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1842" viewBox="0 0 1000 1842" role="img" aria-label="Nine steps from top to bottom. 1. Approve, by the Game designer: is the formula only judged, or may others be tried? What goes to the agent, alone from here on, is the approved Balancing request. 2. Check the Attributes, in minutes: does more of each Attribute win more often in at least one Rating duel? Each of them matters somewhere. 3. Fight, in minutes: every Item meets every other one of its kind, and many pairs of Combatants meet. It hands on a Rating duel run. 4. Look: who is rated higher and does not win more? Against whom, and on which ground? It hands on what is out of order. 5. Find the cause: is the formula wrong, or something else in the game? The formula is wrong, and others may be tried. 6. Try other formulas, in seconds: the same fights judge each of them. Nothing new is fought. It hands on the simplest formula that holds. 7. Confirm, in minutes: does it hold in new Rating duels too? It does. The Balance report follows, with everything that is out of order, and the formula that the agent suggests. 8. Look and decide, by the Game designer: they look at the pairs and watch the fights in the Combat rating viewer. Which formula is right? Yes: this formula, or that of today. 9. Finish, by the agent: the formula goes into the game, and the audit log is written. With both of them: Combat rating pass done. Three ways lead back. From step 2 to step 1. It helps nowhere: a fight is missing in the list, or a rule is wrong. From step 7 to step 6. It does not hold: only chance liked this formula. From step 8 to step 1. Not yet: another formula, or other fights. One way leads from step 5 past steps 6 and 7 to the Balance report. Something else: a price, a Weapon, or a rule is wrong." data-smallest-text="16">
+<!-- Drawn by visuals/combat-rating-pass/combat-rating-pass.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-body{font:400 18px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-note{font:400 18px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-title{font:600 23px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-agent{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-back{fill:none;stroke:#4AA3DF;stroke-width:2}
+.v-backHead{fill:#4AA3DF}
+.v-designer{fill:#151512;stroke:#FF7A1A;stroke-width:4}
+.v-final{fill:#22211C}
+.v-go{fill:none;stroke:#E8E4D8;stroke-width:2}
+.v-goHead{fill:#E8E4D8}
+.v-info{fill:none;stroke:#9C978A;stroke-width:2;stroke-dasharray:6 5}
+.v-infoHead{fill:#9C978A}
+.v-lane{fill:#151512}
+.v-strongBox{fill:#151512;stroke:#E8E4D8;stroke-width:2.5}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+.v-ink-soft{fill:#B8B3A6}
+</style>
+<rect width="1000" height="1842" fill="#0D0D0B"/>
+<rect class="v-lane" x="0" y="0" width="1000" height="140"/>
+<rect class="v-lane" x="0" y="206" width="1000" height="1078"/>
+<rect class="v-lane" x="0" y="1350" width="1000" height="140"/>
+<rect class="v-lane" x="0" y="1556" width="1000" height="140"/>
+<path class="v-go" d="M500 122V212"/>
+<path class="v-goHead" d="M500 222L495 211H505Z"/>
+<path class="v-go" d="M500 328V376"/>
+<path class="v-goHead" d="M500 386L495 375H505Z"/>
+<path class="v-go" d="M500 492V540"/>
+<path class="v-goHead" d="M500 550L495 539H505Z"/>
+<path class="v-go" d="M500 656V704"/>
+<path class="v-goHead" d="M500 714L495 703H505Z"/>
+<path class="v-go" d="M500 820V868"/>
+<path class="v-goHead" d="M500 878L495 867H505Z"/>
+<path class="v-go" d="M500 984V1032"/>
+<path class="v-goHead" d="M500 1042L495 1031H505Z"/>
+<path class="v-go" d="M500 1148V1198"/>
+<path class="v-goHead" d="M500 1208L495 1197H505Z"/>
+<path class="v-go" d="M500 1266V1356"/>
+<path class="v-goHead" d="M500 1366L495 1355H505Z"/>
+<path class="v-go" d="M500 1472V1562"/>
+<path class="v-goHead" d="M500 1572L495 1561H505Z"/>
+<path class="v-go" d="M500 1678V1734"/>
+<path class="v-goHead" d="M500 1744L495 1733H505Z"/>
+<path class="v-back" d="M270 276H212V94H258"/>
+<path class="v-backHead" d="M268 94L257 99V89Z"/>
+<path class="v-back" d="M270 1096H212V956H258"/>
+<path class="v-backHead" d="M268 956L257 961V951Z"/>
+<path class="v-back" d="M270 1420H20V58H258"/>
+<path class="v-backHead" d="M268 58L257 63V53Z"/>
+<path class="v-info" d="M730 768H782V1238H742"/>
+<path class="v-infoHead" d="M732 1238L743 1233V1243Z"/>
+<path class="v-back" d="M355.1 1820H383.1"/>
+<path class="v-backHead" d="M393.1 1820L382.1 1825V1815Z"/>
+<path class="v-info" d="M510.4 1820H538.4"/>
+<path class="v-infoHead" d="M548.4 1820L537.4 1825V1815Z"/>
+<rect class="v-designer" x="272" y="20" width="456" height="100"/>
+<rect class="v-agent" x="270.8" y="224.8" width="458.5" height="102.5"/>
+<rect class="v-agent" x="270.8" y="388.8" width="458.5" height="102.5"/>
+<rect class="v-agent" x="270.8" y="552.8" width="458.5" height="102.5"/>
+<rect class="v-agent" x="270.8" y="716.8" width="458.5" height="102.5"/>
+<rect class="v-agent" x="270.8" y="880.8" width="458.5" height="102.5"/>
+<rect class="v-agent" x="270.8" y="1044.8" width="458.5" height="102.5"/>
+<rect class="v-strongBox" x="270.8" y="1210.8" width="458.5" height="54.5"/>
+<rect class="v-designer" x="272" y="1370" width="456" height="100"/>
+<rect class="v-agent" x="270.8" y="1574.8" width="458.5" height="102.5"/>
+<rect class="v-final" x="340" y="1746" width="320" height="46"/>
+<rect class="v-designer" x="18" y="1813" width="26" height="15"/>
+<rect class="v-agent" x="217.7" y="1811.8" width="28.5" height="17.5"/>
+<text class="v-title v-ink-soft" x="40" y="32" textLength="153.8" lengthAdjust="spacingAndGlyphs">The Game designer</text>
+<text class="v-title v-ink-soft" x="40" y="238" textLength="132.7" lengthAdjust="spacingAndGlyphs">The agent, alone</text>
+<text class="v-title v-ink-soft" x="40" y="1382" textLength="153.8" lengthAdjust="spacingAndGlyphs">The Game designer</text>
+<text class="v-title v-ink-soft" x="40" y="1588" textLength="79.9" lengthAdjust="spacingAndGlyphs">The agent</text>
+<text class="v-title" x="288" y="51" textLength="81.8" lengthAdjust="spacingAndGlyphs">1. Approve</text>
+<text class="v-body" x="288" y="78" textLength="309.5" lengthAdjust="spacingAndGlyphs">Is the formula only judged, or may others</text>
+<text class="v-body" x="288" y="100" textLength="67.4" lengthAdjust="spacingAndGlyphs">be tried?</text>
+<text class="v-title" x="288" y="257" textLength="183.3" lengthAdjust="spacingAndGlyphs">2. Check the Attributes</text>
+<text class="v-note v-end" x="712" y="257" textLength="80.4" lengthAdjust="spacingAndGlyphs">In minutes</text>
+<text class="v-body" x="288" y="284" textLength="335.2" lengthAdjust="spacingAndGlyphs">Does more of each Attribute win more often</text>
+<text class="v-body" x="288" y="306" textLength="204.4" lengthAdjust="spacingAndGlyphs">in at least one Rating duel?</text>
+<text class="v-title" x="288" y="421" textLength="59.3" lengthAdjust="spacingAndGlyphs">3. Fight</text>
+<text class="v-note v-end" x="712" y="421" textLength="80.4" lengthAdjust="spacingAndGlyphs">In minutes</text>
+<text class="v-body" x="288" y="448" textLength="340.3" lengthAdjust="spacingAndGlyphs">Every Item meets every other one of its kind,</text>
+<text class="v-body" x="288" y="470" textLength="280.6" lengthAdjust="spacingAndGlyphs">and many pairs of Combatants meet.</text>
+<text class="v-title" x="288" y="585" textLength="58.5" lengthAdjust="spacingAndGlyphs">4. Look</text>
+<text class="v-body" x="288" y="612" textLength="332.9" lengthAdjust="spacingAndGlyphs">Who is rated higher and does not win more?</text>
+<text class="v-body" x="288" y="634" textLength="283.1" lengthAdjust="spacingAndGlyphs">Against whom, and on which ground?</text>
+<text class="v-title" x="288" y="749" textLength="136.2" lengthAdjust="spacingAndGlyphs">5. Find the cause</text>
+<text class="v-body" x="288" y="776" textLength="301.7" lengthAdjust="spacingAndGlyphs">Is the formula wrong, or something else</text>
+<text class="v-body" x="288" y="798" textLength="97.5" lengthAdjust="spacingAndGlyphs">in the game?</text>
+<text class="v-title" x="288" y="913" textLength="169.2" lengthAdjust="spacingAndGlyphs">6. Try other formulas</text>
+<text class="v-note v-end" x="712" y="913" textLength="82.3" lengthAdjust="spacingAndGlyphs">In seconds</text>
+<text class="v-body" x="288" y="940" textLength="277.7" lengthAdjust="spacingAndGlyphs">The same fights judge each of them.</text>
+<text class="v-body" x="288" y="962" textLength="172.6" lengthAdjust="spacingAndGlyphs">Nothing new is fought.</text>
+<text class="v-title" x="288" y="1077" textLength="81.9" lengthAdjust="spacingAndGlyphs">7. Confirm</text>
+<text class="v-note v-end" x="712" y="1077" textLength="80.4" lengthAdjust="spacingAndGlyphs">In minutes</text>
+<text class="v-body" x="288" y="1104" textLength="278.4" lengthAdjust="spacingAndGlyphs">Does it hold in new Rating duels too?</text>
+<text class="v-title v-middle" x="500" y="1246" textLength="118.3" lengthAdjust="spacingAndGlyphs">Balance report</text>
+<text class="v-title" x="288" y="1401" textLength="150.2" lengthAdjust="spacingAndGlyphs">8. Look and decide</text>
+<text class="v-body" x="288" y="1428" textLength="369.6" lengthAdjust="spacingAndGlyphs">They look at the pairs and watch the fights in the</text>
+<text class="v-body" x="288" y="1450" textLength="348.9" lengthAdjust="spacingAndGlyphs">Combat rating viewer. Which formula is right?</text>
+<text class="v-title" x="288" y="1607" textLength="66.9" lengthAdjust="spacingAndGlyphs">9. Finish</text>
+<text class="v-body" x="288" y="1634" textLength="246.7" lengthAdjust="spacingAndGlyphs">The formula goes into the game,</text>
+<text class="v-body" x="288" y="1656" textLength="207.6" lengthAdjust="spacingAndGlyphs">and the audit log is written.</text>
+<text class="v-title v-middle" x="500" y="1777" textLength="200" lengthAdjust="spacingAndGlyphs">Combat rating pass done</text>
+<text class="v-note" x="514" y="177" textLength="216.4" lengthAdjust="spacingAndGlyphs">Approved Balancing request</text>
+<text class="v-note" x="514" y="353" textLength="166.4" lengthAdjust="spacingAndGlyphs">Each of them matters</text>
+<text class="v-note" x="514" y="374" textLength="90" lengthAdjust="spacingAndGlyphs">somewhere</text>
+<text class="v-note" x="514" y="526" textLength="115.2" lengthAdjust="spacingAndGlyphs">Rating duel run</text>
+<text class="v-note" x="514" y="690" textLength="151.2" lengthAdjust="spacingAndGlyphs">What is out of order</text>
+<text class="v-note" x="514" y="845" textLength="165.1" lengthAdjust="spacingAndGlyphs">The formula is wrong,</text>
+<text class="v-note" x="514" y="866" textLength="180.2" lengthAdjust="spacingAndGlyphs">and others may be tried</text>
+<text class="v-note" x="514" y="1009" textLength="161.9" lengthAdjust="spacingAndGlyphs">The simplest formula</text>
+<text class="v-note" x="514" y="1030" textLength="76.6" lengthAdjust="spacingAndGlyphs">that holds</text>
+<text class="v-note" x="514" y="1183" textLength="51.9" lengthAdjust="spacingAndGlyphs">It does</text>
+<text class="v-note" x="514" y="1312" textLength="233.1" lengthAdjust="spacingAndGlyphs">Everything that is out of order,</text>
+<text class="v-note" x="514" y="1333" textLength="305.7" lengthAdjust="spacingAndGlyphs">and the formula that the agent suggests</text>
+<text class="v-note" x="514" y="1518" textLength="134.6" lengthAdjust="spacingAndGlyphs">Yes: this formula,</text>
+<text class="v-note" x="514" y="1539" textLength="117.3" lengthAdjust="spacingAndGlyphs">or that of today</text>
+<text class="v-name" x="40" y="290" textLength="115.8" lengthAdjust="spacingAndGlyphs">It helps nowhere</text>
+<text class="v-note" x="40" y="311" textLength="146.5" lengthAdjust="spacingAndGlyphs">a fight is missing in</text>
+<text class="v-note" x="40" y="332" textLength="122.6" lengthAdjust="spacingAndGlyphs">the list, or a rule</text>
+<text class="v-note" x="40" y="353" textLength="64.5" lengthAdjust="spacingAndGlyphs">is wrong</text>
+<text class="v-name" x="40" y="1000" textLength="107.5" lengthAdjust="spacingAndGlyphs">It does not hold</text>
+<text class="v-note" x="40" y="1021" textLength="131.2" lengthAdjust="spacingAndGlyphs">only chance liked</text>
+<text class="v-note" x="40" y="1042" textLength="92.3" lengthAdjust="spacingAndGlyphs">this formula</text>
+<text class="v-name" x="40" y="1444" textLength="49.9" lengthAdjust="spacingAndGlyphs">Not yet</text>
+<text class="v-note" x="40" y="1465" textLength="128.2" lengthAdjust="spacingAndGlyphs">another formula,</text>
+<text class="v-note" x="40" y="1486" textLength="109.6" lengthAdjust="spacingAndGlyphs">or other fights</text>
+<text class="v-name" x="797" y="952" textLength="106.6" lengthAdjust="spacingAndGlyphs">Something else</text>
+<text class="v-note" x="797" y="973" textLength="140.6" lengthAdjust="spacingAndGlyphs">a price, a Weapon,</text>
+<text class="v-note" x="797" y="994" textLength="129.8" lengthAdjust="spacingAndGlyphs">or a rule is wrong</text>
+<text class="v-smallNote" x="56" y="1826" textLength="131" lengthAdjust="spacingAndGlyphs">The Game designer</text>
+<text class="v-smallNote" x="257" y="1826" textLength="68.1" lengthAdjust="spacingAndGlyphs">The agent</text>
+<text class="v-smallNote" x="405.1" y="1826" textLength="75.3" lengthAdjust="spacingAndGlyphs">A way back</text>
+<text class="v-smallNote" x="560.4" y="1826" textLength="112.7" lengthAdjust="spacingAndGlyphs">Only information</text>
+</svg>
