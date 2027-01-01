@@ -23,7 +23,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 
 # What waits for the Game designer
 
-18 Set-aside tasks and 9 TODOs go on only after the Game designer has decided or tried something.
+17 Set-aside tasks and 7 TODOs go on only after the Game designer has decided or tried something.
 
 ## Tasks
 
@@ -33,13 +33,12 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 | [Give the specifications the visuals of the artifacts](#give-the-specifications-the-visuals-of-the-artifacts) | Looks at the upgraded pages, says what they want changed, and whether it goes on | 2026-12-29 |
 | [Decide what becomes of the page with the Tactical AI tests in pictures](#decide-what-becomes-of-the-page-with-the-tactical-ai-tests-in-pictures) | Chooses one of three ways | 2026-12-30 |
 | [Look over what was built in late December](#look-over-what-was-built-in-late-december) | Tries out the Combat maps, the Flag, and the development tools | 2026-12-29 |
-| [Answer the small open offers](#answer-the-small-open-offers) | Says yes or no to each of five offers | 2026-12-29 |
-| [Settle the open decisions from slimming the specifications](#settle-the-open-decisions-from-slimming-the-specifications) | Decides what still stands of the 14 decisions of a page, once an agent has checked them again | 2026-11-24 |
+| [Answer the small open offers](#answer-the-small-open-offers) | Says yes or no to each of six offers | 2026-12-29 |
 | [Let a quick shooter pay a smaller Shot cost](#let-a-quick-shooter-pay-a-smaller-shot-cost) | Says which Attribute makes a shot cheaper, and which part of it | 2026-12-23 |
 | [Give the Tactical AI another design for real-time fights](#give-the-tactical-ai-another-design-for-real-time-fights) | Decides whether Turn-based stays and whether steps 1 and 2 begin | 2026-12-25 |
 | [Tune the Turn-based Tactical combat](#tune-the-turn-based-tactical-combat) | Plays a Turn-based Tactical combat and says how it feels | 2026-12-23 |
 | [Specify the Balance report and open it on the Values screen](#specify-the-balance-report-and-open-it-on-the-values-screen) | Says whether the Balance Report specification is right | 2026-12-29 |
-| [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | Answers the ten questions below | 2026-12-28 |
+| [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | Answers the nine questions below | 2026-12-28 |
 | [Make the Combats of the game simpler than those of the simulators](#make-the-combats-of-the-game-simpler-than-those-of-the-simulators) | Looks at a Tactical combat at the size of the Reference window and names what is to go | 2026-12-29 |
 | [Let Agents grow apart from one another](#let-agents-grow-apart-from-one-another) | Says what an Agent is to get better at, and by what | 2026-12-27 |
 | [Add augmentations that raise Attributes](#add-augmentations-that-raise-attributes) | Says which augmentations there are and what they cost | 2026-12-30 |
@@ -57,8 +56,6 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 - [Leads and Progression](../../design/mechanics/leads-and-progression.md#todos): Decide whether the [Turn report](../../design/foundation/campaign-state.md#glossary) holds the Faction that a Lead's completion made Eliminated, and the Campaign that a Lead's completion won, as it holds both for a Won Mission; today the player learns of them only from the Faction and from the [Campaign ending](../../design/mechanics/domain-model.md#campaign-standing).
 - [One-on-one Simulator](../../design/ui/screens/one-on-one-simulator.md#todos): Whether a Duel can be watched on a [Map view](../../design/ui/screens/combat-simulator.md#glossary), as a fight of the [Test Suite Screen](../../design/ui/screens/test-suite-screen.md) is, so that the Game designer sees why a count came out as it did.
 - [Values Screen](../../design/ui/screens/values-screen.md#todos): Which more drawings with sliders from earlier pages come to the Values screen:
-- [Combat Rating Evaluation](../../implementation/mandatory/combat-rating-evaluation.md#todos): BA, whether the Rating duels may be fought for the first time, with the values of the game as they are. First [the check that every Attribute matters](../../implementation/mandatory/combat-rating-evaluation.md#the-check-that-every-attribute-matters), which takes 36,000 Rating duels. Then, if each Attribute helps somewhere, 10,416 for the equipment and 24,000 for 400 pairs of Combatants. All of it takes about 10 minutes. A yes leads to the first answer to which Combat ratings are wrong. No value is changed or tried. The agent recommends yes.
-- [Combat Rating Evaluation](../../implementation/mandatory/combat-rating-evaluation.md#todos): BB, whether four corrections of the rules are right, which the agent made because some Rating duels were never decided without them. All but two Rating duels are in [Plain view](../../implementation/mandatory/combat-rating-evaluation.md#rules-of-every-rating-duel). Whoever [comes round the corner](../../implementation/mandatory/combat-rating-evaluation.md#fixed-behaviours) stops at the end of their wall. [Hand to hand](../../implementation/mandatory/combat-rating-evaluation.md#at-close-quarters) has bare floor in place of a closed room, because no Combat map may have Tiles that nobody can reach. Whoever is Ducking in a Turn-based fight [chooses their shot](../../implementation/mandatory/combat-rating-evaluation.md#fixed-behaviours) as if they were up. The agent recommends yes.
 
 # What waits for something else
 
@@ -74,7 +71,7 @@ These Set-aside tasks need nothing from the Game designer at the moment.
 
 # What the specifications leave for later
 
-69 TODOs are planned for later and ask for no decision. Each stands in the specification that it belongs to.
+70 TODOs are planned for later and ask for no decision. Each stands in the specification that it belongs to.
 
 ## Conventions
 
@@ -191,6 +188,8 @@ These Set-aside tasks need nothing from the Game designer at the moment.
   - Suggestions as Variants, in [Suggestions](../../implementation/mandatory/balance-report.md#suggestions).
   - A Balance report that opens on the Values screen, in [Charts](../../implementation/mandatory/balance-report.md#charts) and in [Forms of the report](../../implementation/mandatory/balance-report.md#forms-of-the-report).
   - The part for each Variant, in [Variants that were tried](../../implementation/mandatory/balance-report.md#variants-that-were-tried).
+- [Combat Rating Evaluation](../../implementation/mandatory/combat-rating-evaluation.md#todos)
+  - The first Rating duels, with the values of the game as they are, which the Game designer approved on 2027-01-01. First they want a screen on which they can look at every Rating duel, and a documented procedure for judging the Combat rating. Then comes [the check that every Attribute matters](../../implementation/mandatory/combat-rating-evaluation.md#the-check-that-every-attribute-matters), with 36,000 Rating duels, and, if each Attribute helps somewhere, 10,416 for the equipment and 24,000 for 400 pairs of Combatants.
 
 <!-- generated:todo-list:end -->
 
@@ -303,8 +302,8 @@ Finished when the Game designer has decided about each, and the specifications, 
 The Game designer looks over what agents built and decided alone between 2026-12-27 and 2026-12-29. An agent cannot do this for them, and only carries out what they want changed:
 
 - **The 21 Combat maps:** play a Campaign, fight on them, and say whether they are right. What was built is on the page "Tactical combat integration plan", <https://claude.ai/artifact/DibwgaBKHApbrfthiBUz7Y>, with what the agent chose under "What I chose for you while I built".
-- **The first Flag:** press F9 in a fight at a moment that they dislike, with Dev mode on. The agent makes a Tactical AI test of it.
-- **The development tools:** the page "Development tools review", <https://claude.ai/artifact/23np5FAptYogKiY7AEicoF>, says which tools to open first and numbers 127 decisions of the agent. On 2026-12-29 nothing was marked on it yet.
+- **The first Flag:** press F9 in a fight at a moment that they dislike, with Dev mode on. The agent makes a Tactical AI test of it. On 2027-01-01 there was no Flag yet.
+- **The development tools:** the page "Development tools review", <https://claude.ai/artifact/23np5FAptYogKiY7AEicoF>, says which tools to open first and numbers 127 decisions of the agent. On 2027-01-01 nothing was marked on it yet.
 
 Finished when the Game designer has said what they want changed, or that it stays as it is, for each of the three.
 
@@ -313,7 +312,7 @@ Finished when the Game designer has said what they want changed, or that it stay
 - Added: 2026-12-29 23:30 PST
 - T3 thread: Pending plans and to-dos
 - T3 thread ID: `09c52429-96f7-4471-bdd9-f3d196e26566`
-- Waits for: the Game designer, who says yes or no to each of five offers
+- Waits for: the Game designer, who says yes or no to each of six offers
 
 Agents offered each of the following at the end of a T3 thread, and the Game designer has not answered yet. Each needs only a yes or a no, and is small enough for one change:
 
@@ -322,20 +321,9 @@ Agents offered each of the following at the end of a T3 thread, and the Game des
 - **Show Time Units on the Test suite screen** in place of Combat rounds in the Simultaneous Combat mode. From the same thread.
 - **Correct the label "If lost or expired"** in the Missions View. It suggests that both cost the same, but a Lost Mission usually costs less than an Expired one. From the thread "Compendium full formulas", ID `5008fb1a-ff53-4c0d-8ce5-86b96e48ec55`.
 - **Add two invariants to the specifications:** an opponent of whom a side has no Contact changes nothing that this side decides; and the same setup, seed, and inputs always give the same Tactical combat. From the thread "Reducing Game Spec to High-Level", ID `2abd1f07-d3c5-4279-931a-8b79efa72072`.
+- **Two small edits to GDRs:** say that each Faction operation level is served by at least three MissionSiteArchetypes of kind response, in place of three, so that a fourth does not make the text wrong; and rename the heading "GDR catalog" to "Content intent", because no catalog stands under it. They are all that is left of the page "Fourteen open specification decisions", <https://claude.ai/artifact/PDobEiPRZ1Vvh3Gr6ix6Ru>. An agent held the other twelve against the specifications on 2027-01-01, and none of them asks for a change any more. From the thread "Merging Spec and Code Repositories", ID `82296efa-3238-472a-9f0e-8ceb41fe87d2`.
 
 Remove each one from this list once it is done or declined. Finished when none is left.
-
-# Settle the open decisions from slimming the specifications
-
-- Added: 2026-11-24 22:21 PST
-- T3 thread: Merging Spec and Code Repositories
-- T3 thread ID: `82296efa-3238-472a-9f0e-8ceb41fe87d2`
-- Waits for: the Game designer, who decides what still stands of the 14 decisions of a page, once an agent has checked them again
-
-Settle the open decisions left from slimming the specifications. The 14 decisions the code cannot settle are on the page "Fourteen open specification decisions", <https://claude.ai/artifact/PDobEiPRZ1Vvh3Gr6ix6Ru>, each with a recommendation. The page is of 2026-11-23, i.e. older than the cut of the Design specifications of 2026-12-18 and than Attributes in the Campaign, so check first whether each decision still stands, e.g. decision 36 is about Combat experience, which no Design specification mentions any more. Two changes are recommended, still stand, and are not yet applied:
-
-- GDRs: say that each Faction operation level is served by at least three MissionSiteArchetypes of kind response, rather than exactly three.
-- GDRs: rename the heading "GDR catalog" to "Content intent".
 
 # Design a Faction suppression mechanic
 
@@ -355,7 +343,7 @@ Open questions for the specification:
 - What the player sees, e.g. a Faction's "escalates no sooner than Turn N", since a delay the player cannot see is not one they can plan around.
 - How it interacts with the Basic Autopilot AI, which already farms Won rungs to lower Panic, and with Operation level spacing, which already keeps level 5 operations 20 Turns apart.
 
-Before designing it, look at the numbers again: the studies above are older than Tactical combat in the Campaign, and in the first Balance pass most Campaigns were lost to Panic, around Turn 146. That Balance pass also suggests to let the Factions grow more slowly, which serves the same purpose, so decide about both together. See "Balance the Campaign with Tactical combat".
+Before designing it, look at the numbers again: the studies above are older than Tactical combat in the Campaign, and in the second Balance pass [54% of the Campaigns were lost by Panic and 27% by an operation of level 5](../../implementation/autopilot-studies/balance-pass-2026-12-31.md#balance-targets). That Balance pass also suggests to [let the Factions grow more slowly](../../implementation/autopilot-studies/balance-pass-2026-12-31.md#suggested-changes), which serves the same purpose, so decide about both together. See "Balance the Campaign with Tactical combat".
 
 Finished when Factions specifies the mechanic with its GDR values, the Implementation follows it, and a Balancing run shows whether existential defeats near Turn 150 fall.
 
@@ -487,7 +475,7 @@ Step 1 is done. Its review by the Game designer and the next Balance pass come b
 
 1. Done on 2026-12-30: [Balance Report](../../implementation/mandatory/balance-report.md) specifies the report.
 2. Keep the report as data, with a command that builds the page. Build the first report again and compare it with the example.
-3. Turn nine of the eleven suggestions of the first report into Variants. The other two, the repair of the Basic Autopilot AI and no more shots at nobody, change code, so they cannot be Variants.
+3. Turn the suggestions of the newest Balance report into Variants. A suggestion that changes code cannot be one, e.g. no more shots at nobody.
 4. Open a report on the Values screen, with its Variants and its charts, the measured ones beside the estimated ones.
 5. Keep a list of the Game designer's own Variants, with a tick for those that the next Balance pass tries out.
 6. Let the Balancing request and the command of a Balance pass take these Variants, and give the report a part for each.
@@ -499,14 +487,14 @@ Finished when the Game designer can open a report on the Values screen, save a V
 - Added: 2026-12-28 01:10 PST
 - T3 thread: Attribute scale redesign
 - T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
-- Waits for: the Game designer, who answers the ten questions below
+- Waits for: the Game designer, who answers the nine questions below
 
 Balance the whole Campaign, together with the Game designer, now that every Mission is a Tactical combat. The `balance-the-game` skill carries it out, as a [Balance pass](../../implementation/mandatory/balance-pass.md#balance-pass-loop). The first one only measured, and on 2026-12-30 the Game designer gave it up. The second one is open. [Its audit log](../../implementation/autopilot-studies/balance-pass-2026-12-31.md) says how far the game is from each Balance target and why, and [which changes the agent suggests](../../implementation/autopilot-studies/balance-pass-2026-12-31.md#suggested-changes).
 
 The Game designer wants to help with the balance, so do not go on alone. No suggestion may be played before they have answered and have approved a new Balancing request. [The end of the audit log](../../implementation/autopilot-studies/balance-pass-2026-12-31.md#what-is-still-open) says for each question what a yes leads to and what the agent recommends:
 
-- **AH:** Which suggestions may go into the next Balancing request?
-- **AJ:** May the three things about Tactical combats wait, i.e. the laser rifle, the shots at nobody, and the exhaustion in the odds?
+- **AH:** Which suggestions may go into the next Balancing request? The agent recommends the first six. Suggestion 7, a Combat rating from the Odds model, is out since the answer to question AI.
+- **AJ:** May the shots at nobody and the exhaustion in the odds wait until the Balance targets for whole Campaigns are met? The agent recommends yes. The laser rifle, which the audit log names here too, belongs to question AR now.
 - **AK:** Shall half of the Agents still wear Armor after Turn 100?
 - **AL:** Shall what an Upgrade does and the start of a Campaign get a Balance category of their own?
 - **AM:** When does the Game designer plant a mistake?
@@ -516,19 +504,17 @@ Two more came up on 2026-12-31, when the Game designer asked why the Basic Autop
 - **AN:** May the next Balancing request begin with a repair of the Basic Autopilot AI, so that idle Agents research Leads and raid outposts again? Until Turn 150 it raids an outpost where it had already won only 0.14 times in a Campaign, although each such raid pays 4,000 money. In Turns 101 to 125 on average 23 of its 73 Agents are on Standby or in Training. It lets only one Lead that creates a Mission site be investigated at a time, and until about Turn 150 it puts 3 Agents on an Investigation. The agent recommends yes, and before any value is changed.
 - **AO:** Is it on purpose that a Player can raid outposts for ever, for 4,000 money each? The agent recommends to keep it until the repair of AN shows how much it brings.
 
-The Game designer answered question AI on 2026-12-31: no. Every part of a Combat rating is worked out by a formula from the game's own values, e.g. from the damage of a weapon. No number in it comes from fights, of an earlier Game build or of the present one. Fights may only check it. Today the Combat rating of each weapon and of each Explosive, and what a level of each Attribute adds, still come from fights, as [Combat rating](../../design/mechanics/combat.md#combat-rating) says. So three questions take the place of AI. [Weapon rating formula](https://claude.ai/artifact/VtxGfr9CRRZXPeGNpexBuX) says for each what a yes leads to, and shows the formula, the changes, and how the weapons were compared:
+Every part of a Combat rating is to be worked out by a formula from the game's own values, e.g. from the damage of a weapon, and fights may only check it. The Game designer decided this on 2026-12-31, as their answer to question AI. Today the Combat rating of each weapon and of each Explosive, and what a level of each Attribute adds, still come from fights, as [Combat rating](../../design/mechanics/combat.md#combat-rating) says. So two questions take the place of AI. [Weapon rating formula](https://claude.ai/artifact/VtxGfr9CRRZXPeGNpexBuX) shows the formula, the changes, and how the weapons were compared. Both are easier to answer once the first [Rating duels](../../implementation/mandatory/combat-rating-evaluation.md) have been fought, because these can be read again with the new formula:
 
 - **AQ:** Shall the Combat rating of a weapon come from [the formula over all of its shooting values](https://claude.ai/artifact/VtxGfr9CRRZXPeGNpexBuX#formula)? The agent recommends yes, and will then propose formulas for the Explosives and the Attributes as well.
-- **AR:** Are [the changes of the Laser pistol, the Laser rifle, and the Augmented laser rifle](https://claude.ai/artifact/VtxGfr9CRRZXPeGNpexBuX#changes) the right ones to try? The agent recommends yes. They take the place of what AJ says about the laser rifle.
-
-The Game designer answered question AS on 2027-01-01: the changed laser Weapons are fought in [Rating duels](../../implementation/mandatory/combat-rating-evaluation.md) and not in Match-ups. They need the answers to AQ and AR, and then a Balancing request of their own.
+- **AR:** Are [the changes of the Laser pistol, the Laser rifle, and the Augmented laser rifle](https://claude.ai/artifact/VtxGfr9CRRZXPeGNpexBuX#changes) the right ones to try? The agent recommends yes. After a yes, the changed laser weapons are fought in Rating duels, which needs a Balancing request of its own.
 
 The work goes on in this order:
 
 1. The agent repairs the Basic Autopilot AI. Done on 2026-12-31: one of three repairs is in the game, as [the study](../../implementation/autopilot-studies/basic-autopilot-ai-study-2026-12-31-armor-money-bankruptcy.md) tells.
 2. The agent measures the game anew and writes the new Balance report. Done on 2026-12-31.
 3. The Game designer chooses what is tried next, and this goes round until they accept a Variant, which then goes into the game through the `apply` skill.
-4. Whatever changes how fights go comes together: the faster Tactical AI of "Make large Tactical combats faster without a screen", the three things of question AJ, and [the retreat by Health](../../design/mechanics/combat.md#combat-end), which is in the game since 2027-01-01. Then the Odds model and the Modeled aftermath learn anew once, and not after each of them.
+4. Whatever changes how fights go comes together: the faster Tactical AI of "Make large Tactical combats faster without a screen", the two things of question AJ, the laser weapons of question AR, and [the retreat by Health](../../design/mechanics/combat.md#combat-end), which is in the game since 2027-01-01. Then the Odds model and the Modeled aftermath learn anew once, and not after each of them.
 
 Finished when every Balance target holds, or the Game designer is content without that, with the values in the game data.
 

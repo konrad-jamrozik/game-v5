@@ -790,12 +790,11 @@ The Game designer had left these open, and may want one of them otherwise:
 
 # What is still open
 
-The Game designer answers by letter, e.g. "AH: yes, but without the lower prices of Armor". "Yes to all" means what the agent recommends in each. Nothing of this begins before the answer.
+The Game designer answers by letter, e.g. "AH: yes, but without the lower prices of Armor". "Yes to all" means what the agent recommends in each. Nothing of this begins before the answer. Question AI, whether the Combat rating may take its numbers from the Odds model, is gone: the Game designer answered no on 2026-12-31, so suggestion 7 is dropped. What was asked since then stands in [TODOs](../../governance/process/todos.md#balance-the-campaign-with-tactical-combat).
 
 | Letter | Question | What a yes leads to | What the agent recommends |
 | --- | --- | --- | --- |
 | AH | Which [suggestions](#suggested-changes) may go into the next Balancing request? | One request with all runs, about two and a half hours of the computer. Each accepted suggestion is played alone, and at last those together that helped. Nothing gets into the game without a second yes. | The first six: slower Factions, less funding lost, faster Recovery, earlier rifles, cheaper Armor, and more Agents on research. None of them changes a Tactical combat, so the Odds sample stays valid. |
-| AI | May the Combat rating take its numbers from the Odds model, i.e. [suggestion 7](#suggested-changes)? | It goes into the same request, with about 500 Tactical combats of half an hour. | Yes, because the Player sees this number on every Item and every Agent. |
 | AJ | May the three things about Tactical combats wait, i.e. [suggestion 8](#suggested-changes)? | Nothing is done about them until the Balance targets for whole Campaigns are met. | Yes, because each of them makes all Tactical combats outdated from which the odds were learned. |
 | AK | Shall half of the Agents still [wear Armor after Turn 100](../mandatory/balance-pass.md#agents-who-wear-armor-after-turn-100)? | The Balance target stays, and only cheaper Armor can reach it. With a no it goes, and Armor is something for the second half of a Campaign. | Yes, because Armor that nobody should buy is no choice for a Player. |
 | AL | Shall some values that belong to no [Balance category](../mandatory/balancing.md#glossary) get one of their own? | "Upgrades and the start of a Campaign" becomes a Balance category, fixed like all others at first. It holds what an Upgrade does, the [Agent cap](../../design/mechanics/domain-model.md#agency-and-agents) at the start, and the first Agents with their Weapons and Armor. | Yes, because until then nobody may change these values or say anything about them. |
