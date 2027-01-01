@@ -567,6 +567,8 @@ The agent can only be left alone like that when nothing depends on the agent bei
 | `wait` | Says that the Game designer is waited for from now on |
 | `end` | Ends the part of the agent, and the approval with it. The Balance report is written then, and the Balance pass itself goes on with step 7. A further lap of loop 5 begins with `begin` and gets a name of its own. |
 
+Every [Autopilot run](../../design/ui/screens/autopilot-simulator.md#glossary) that it plays, also of a Variant that is rejected, is [kept](../../design/ui/screens/autopilot-simulator.md#keeping), and its [Launch](../../design/ui/screens/autopilot-simulator.md#glossary) says for which Balance pass, which step of the [Balance pass loop](#balance-pass-loop), and which Balance tier it was played, and whether it was a small sample or the full one. So the Game designer finds them in the [Recordings](../../design/ui/screens/autopilot-simulator.md#recordings) of the [Autopilot simulator](../../design/ui/screens/autopilot-simulator.md#glossary) and reads in each what the Autopilot AI did in every Turn.
+
 Without a step it prints how far the agent is and where the time went. Before each run the agent must say what it expects of the result, and the command does not begin without that.
 
 It refuses the following before anything is played, and says why:

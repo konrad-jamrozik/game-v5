@@ -34,7 +34,7 @@ A [Balance report](balance-pass.md#glossary) must have these parts in this order
 | What the agent would change | The [suggestions](#suggestions), the most important one first. They may concern the values, the [Combat setups](balance-pass.md#combat-setups), the [formulas](../../../derived/formulas.md), and the AIs. |
 | The question of this pass | The answer to what the Game designer had asked in the Balancing request, e.g. whether the rifle is worth more than the combat pistol. It has the chart that suits the question. |
 | What makes no sense | A table of oddities in the values, also where no Balance target shows them, each with how sure the agent is |
-| Surprises | What the agent had not expected, and a table of links to a few Combats and to three [Autopilot runs](../../design/ui/screens/autopilot-simulator.md#glossary), each with the reason why it is worth watching |
+| Surprises | What the agent had not expected, and a table of links to a few Combats and to three [Autopilot runs](../../design/ui/screens/autopilot-simulator.md#glossary), each with the reason why it is worth watching. The agent must also write each reason into the notes of the [Recordings](../../design/ui/screens/autopilot-simulator.md#recordings), with `npm run autopilot:note`. |
 | What was run | The chart of the time, the [six questions](#where-the-time-went) about it, the ten slowest Combats, and what was approved beside what was used |
 | What was foretold | Each prediction that was written down before a run, beside what came out, and whether it was close or wrong |
 | What to decide next | One question for each decision, with a letter, what a yes leads to, and what the agent recommends. An example of a whole answer stands above them. |

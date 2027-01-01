@@ -5,7 +5,7 @@
 | Spec ID | ASIM |
 | Family | UI |
 | Audience | UI designer, AI designer, Implementer |
-| Owns | What the Autopilot simulator is for, what it keeps of the Campaigns that are played on it, what a Launch tells of all its Campaigns together and of its own speed, and how the Game designer learns from one Combat whether it had to end as it did. |
+| Owns | What the Autopilot simulator is for, what it keeps of the Campaigns that are played on it, how the Game designer finds one of them again, what a Launch tells of all its Campaigns together and of its own speed, and how the Game designer learns from one Combat whether it had to end as it did. |
 | Conventions | [Specification Conventions](../../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -26,6 +26,7 @@ Other questions are about the game as a whole, e.g. how often it is won, or what
 | Speed-up | The time that the Autopilot runs of a Launch would have taken one after the other, divided by the time that they took at once. | Acceleration, naming a Speed-up |
 | Efficiency | The Speed-up of a Launch divided by the number of its Autopilot runs that went on at once. At 100% they did not slow each other down. |  |
 | Ready odds | Of a [Response Mission site](../../mechanics/domain-model.md#leads-investigations-mission-sites-and-missions) when it appears: the [Odds of a Mission](../../mechanics/odds-of-a-mission.md#glossary) of the strongest [Deployable Agents](../../mechanics/missions.md#glossary) within the free [Transport cap](../../mechanics/domain-model.md#agency-and-agents) and its [Team limit](../../mechanics/missions.md#glossary). |  |
+| Recordings | The table, on the Autopilot simulator, of every Autopilot run that is kept, whoever launched it. |  |
 | What-if | One Combat of an Autopilot run that is fought again many times at once, each time on another seed, and what came of these fights. | Rerun; experiment, naming a What-if |
 
 # Opening the Autopilot simulator
@@ -85,7 +86,7 @@ Two Launches always differ a little by chance. So the summary marks each number 
 
 An Autopilot run may take long, so it must not be lost with the browser tab. Each one is kept on disk as soon as it ends: in the browser, and in the [folder](../tactical-recordings.md#folder) into which the [Tactical recordings](../tactical-recordings.md#glossary) are written, where whoever works for the Game designer, e.g. an LLM, can read it. The Game designer finds it again on the Autopilot simulator at any later time, until they delete it.
 
-Like a [Tactical recording](../tactical-recordings.md#what-is-recorded), an Autopilot run holds two things, because the rules change from one [Game build](../../foundation/core-concepts.md#game-build-and-content) to the next: what it is played again from, and what was seen of it, i.e. how its Campaign stood at every Turn, and each of its Combats from beginning to end. So it can be read, and its Combats watched, even when a later Game build would play it otherwise.
+Like a [Tactical recording](../tactical-recordings.md#what-is-recorded), an Autopilot run holds two things, because the rules change from one [Game build](../../foundation/core-concepts.md#game-build-and-content) to the next: what it is played again from, and what was seen of it, i.e. how its Campaign stood at every Turn, every [Player action](../../foundation/engine-contract.md#player-actions-and-turns) of the Autopilot AI, what came of each Turn, and each of its Combats from beginning to end. So the Game designer opens it and reads at once what the Autopilot AI did in any Turn, without a [Replay](#replay). It can be read, and its Combats watched, even when a later Game build would play it otherwise.
 
 Nearly all the room that an Autopilot run takes on disk is taken by its Combats. So a large Launch keeps only those of its first Autopilot runs. And once all that are kept take too much, those of the oldest Autopilot runs make room for new ones. Everything else of these Autopilot runs stays, and such a Combat can still be fought again.
 
@@ -93,11 +94,24 @@ Nearly all the room that an Autopilot run takes on disk is taken by its Combats.
 
 The Game designer has to tell somebody else, e.g. an LLM, which Campaign or which fight they mean. So each Launch, each Autopilot run, each Combat, and each What-if has a short name, e.g. `k3f9-7/12` for the twelfth Combat of the seventh Autopilot run of the Launch `k3f9`. An address that holds the name opens the Autopilot simulator there, and whoever reads the folder finds the same thing by the same name.
 
+# Recordings
+
+A report names a few Autopilot runs out of thousands, and the Game designer has to find them, see what each was played for, and look into it. So the Recordings show all of them in one table, with a line for each:
+
+- **When and how long:** when it was played, how long that took, and how many [Turns](../../foundation/engine-contract.md#player-actions-and-turns) it had.
+- **How it was played:** who played the [Campaign](../../foundation/core-concepts.md#campaign-and-session), what decided its Missions, and whether it was the game as it is or a [Variant](../../foundation/variants.md#glossary).
+- **What it was played for:** in the words of whoever launched it, and, where it belongs to a larger piece of work, which step and which part of that work it was.
+- **Notes:** what a report says of this very Autopilot run, or of one of its Combats. Whoever names one in a report also notes it here, so that the Game designer never has to look for the reason in another place.
+
+The Game designer searches the table, e.g. by a name that a report gave them, and puts it in order by any column. From it they load an Autopilot run, i.e. they see it as it was played, and nothing is played again. They can also have it [played once more](#replay).
+
 # Replay
 
 [The same seed gives the same Campaign](../../foundation/determinism-and-randomness.md#determinism), so an Autopilot run can be played again and goes exactly as it went. Another Game build may play it otherwise, because a rule or the Autopilot AI has changed. So the Autopilot simulator compares the two Turn by Turn and Combat by Combat, and says from when on they differ. One that goes otherwise is kept beside the first, so that the Game designer sees what the change did.
 
 An Autopilot run that was stopped is played again up to that Turn and then goes on, so that the Game designer can still learn how it ends.
+
+A single Campaign may have gone as it did only by chance. So the Game designer can also have another one played with all the same but the [Campaign seed](../../foundation/determinism-and-randomness.md#glossary), and see whether it goes alike.
 
 # Watching a Combat
 

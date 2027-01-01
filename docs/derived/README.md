@@ -113,7 +113,7 @@ These informative views are derived from the registered Markdown specifications.
 
 | ID | Document | Owns |
 | --- | --- | --- |
-| ASIM | [Autopilot Simulator](../specs/design/ui/screens/autopilot-simulator.md) | What the Autopilot simulator is for, what it keeps of the Campaigns that are played on it, what a Launch tells of all its Campaigns together and of its own speed, and how the Game designer learns from one Combat whether it had to end as it did. |
+| ASIM | [Autopilot Simulator](../specs/design/ui/screens/autopilot-simulator.md) | What the Autopilot simulator is for, what it keeps of the Campaigns that are played on it, how the Game designer finds one of them again, what a Launch tells of all its Campaigns together and of its own speed, and how the Game designer learns from one Combat whether it had to end as it did. |
 | AVIEW | [Agents View](../specs/design/ui/screens/agents-view.md) | What the Agents View of the Campaign screen is for, the terms of its arrangements of Agents, which question each of its tables and grids answers, and why it lets the Player order, equip, and look over Agents the way it does. |
 | CLI | [Command-Line Interface](../specs/design/ui/cli.md) | What the command-line interface is for, and how far it reaches. |
 | COMPV | [Compendium View](../specs/design/ui/screens/compendium-view.md) | What the Compendium View of the Campaign screen is for, how the Player finds an article and moves from one to the next, why its lists and its Data sheets are the way they are, and which names the section of an article may have. |
