@@ -21,7 +21,8 @@ It is an unfinished tool of the Game designer, hidden until it is asked for. The
 | Term | Definition |
 | --- | --- |
 | Combat simulator | The screen of the GUI that shows a [Combat map](../../mechanics/tactical-combat.md#combat-map) in the Map view, and on which the Game designer builds and tries [Tactical combat](../../mechanics/tactical-combat.md#combat-map). |
-| Demolition simulator | The screen of the GUI on which one [Combatant](../../mechanics/domain-model.md#combatants), whom nobody fights, [uses Explosives](#demolition-simulator) wherever the Game designer points, to show how the [Pieces](../../mechanics/tactical-combat.md#pieces) of a [Combat map](../../mechanics/tactical-combat.md#combat-map) break. |
+| Demolition simulator | The screen of the GUI on which one [Combatant](../../mechanics/domain-model.md#combatants), whom nobody fights, [uses Explosives and Rail weapons](#demolition-simulator) wherever the Game designer points, to show how the [Pieces](../../mechanics/tactical-combat.md#pieces) of a [Combat map](../../mechanics/tactical-combat.md#combat-map) break. |
+| Rail weapon | The Rail gun or the Rail minigun, which [only the Demolition simulator has](#what-the-game-does-not-have): each of its shots goes through every [Piece](../../mechanics/tactical-combat.md#pieces) on its way and breaks it there. It is no [Weapon](../../mechanics/combat.md#weapon), since the [Game build](../../foundation/core-concepts.md#game-build-and-content) has neither. |
 | Map selection | The screen over the Combat simulator on which the Game designer [chooses the Combat map](#map-selection). |
 | Map view | The drawing of one Combat map in three dimensions, which the Game designer turns, zooms, and moves. |
 | Crown | A part of a [Tile object](../../mechanics/tactical-combat.md#pieces) whose PieceMaterial, as the variant of its [Piece](../../mechanics/tactical-combat.md#pieces) puts it in place, stops no shot, and that reaches out over the [Tiles](../../mechanics/tactical-combat.md#combat-map) around those the Tile object fills, e.g. the leaves of a tree, which stand over the trunk that stops a shot. |
@@ -331,9 +332,18 @@ Each of the three is shown and hidden by itself. While the Map view shows only w
 
 # Demolition simulator
 
-How the ground breaks is shown best with no fight around it. The Demolition simulator is the Combat simulator with nothing in it but one [Combatant](../../mechanics/domain-model.md#combatants) and a [Combat map](../../mechanics/tactical-combat.md#combat-map). The Game designer puts the Combatant on any free [Tile](../../mechanics/tactical-combat.md#combat-map), chooses an [Explosive](../../mechanics/tactical-combat.md#blasts) of the Game build, and points at the Tile to use it on. The screen opens with the Combatant in place and the time running, so that it can be shown at once to somebody who does not know the game.
+How the ground breaks is shown best with no fight around it. The Demolition simulator is the Combat simulator with nothing in it but one [Combatant](../../mechanics/domain-model.md#combatants) and a [Combat map](../../mechanics/tactical-combat.md#combat-map). The Game designer puts the Combatant on any free [Tile](../../mechanics/tactical-combat.md#combat-map), chooses what they use, and points at where to use it. The screen opens with the Combatant in place and the time running, so that it can be shown at once to somebody who does not know the game.
 
-What happens there is a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) by the rules, so that what is shown is what a fight does: the Combatant must be near enough, and only a [Blast](../../mechanics/tactical-combat.md#blasts) breaks a [Piece](../../mechanics/tactical-combat.md#pieces). Only what would end the show is taken away: nothing harms the Combatant, their Explosives never run out, no opponent is seen, and the Combat map is made whole again whenever the Game designer asks for it.
+What happens there is a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) by the rules, so that an [Explosive](../../mechanics/tactical-combat.md#blasts) of the Game build does there what it does in a fight, and the Combatant must be near enough to use it. What would end the show is taken away: nothing harms the Combatant, their Explosives never run out, no opponent is seen, and the Combat map is made whole again whenever the Game designer asks for it.
+
+## What the game does not have
+
+The Combatant also has what nobody in the game has, so that the Game designer sees how it would break the ground before they decide whether it belongs in the game. None of it is a [GDR](../../foundation/core-concepts.md#game-build-and-content), and no fight knows it.
+
+- **Elerium grenade and Elerium bomb:** two Explosives with a larger [Blast](../../mechanics/tactical-combat.md#blasts) than any of the Game build. The Blast of the Elerium bomb is the larger one.
+- **Rail weapons:** the Combatant fires at the pointer for as long as the mouse button is held, so that the Game designer cuts through a building by moving the pointer. A shot goes through everything to the rim of the Combat map and breaks each [Voxel column](../../mechanics/tactical-combat.md#glossary) on its way, while a shot of a Weapon is stopped by a Piece and breaks nothing. The Rail gun fires seldom and breaks much with each shot, and the Rail minigun fires fast and breaks little with each.
+
+No rule knows the [roofs of a Combat map](../../mechanics/tactical-combat.md#combatmap), so in a fight only a Blast opens a roof, and the rest of it stays up when the walls under it are gone. Here it comes down with them, because a roof that hangs in the air would hide what is broken and look wrong.
 
 # TODOs
 
