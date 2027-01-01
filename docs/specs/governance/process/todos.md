@@ -23,7 +23,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 
 # What waits for the Game designer
 
-18 Set-aside tasks and 11 TODOs go on only after the Game designer has decided or tried something.
+18 Set-aside tasks and 10 TODOs go on only after the Game designer has decided or tried something.
 
 ## Tasks
 
@@ -32,7 +32,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 | [Move what the tools do out of the UI specifications](#move-what-the-tools-do-out-of-the-ui-specifications) | Says whether five more documents are split, question Z | 2026-12-31 |
 | [Give the specifications the visuals of the artifacts](#give-the-specifications-the-visuals-of-the-artifacts) | Looks at the upgraded pages, says what they want changed, and whether it goes on | 2026-12-29 |
 | [Decide what becomes of the page with the Tactical AI tests in pictures](#decide-what-becomes-of-the-page-with-the-tactical-ai-tests-in-pictures) | Chooses one of three ways | 2026-12-30 |
-| [Look over what was built in late December](#look-over-what-was-built-in-late-december) | Tries out the Combat maps, the Flag, and the development tools, and decides about the Match-ups | 2026-12-29 |
+| [Look over what was built in late December](#look-over-what-was-built-in-late-december) | Tries out the Combat maps, the Flag, and the development tools | 2026-12-29 |
 | [Answer the small open offers](#answer-the-small-open-offers) | Says yes or no to each of five offers | 2026-12-29 |
 | [Settle the open decisions from slimming the specifications](#settle-the-open-decisions-from-slimming-the-specifications) | Decides what still stands of the 14 decisions of a page, once an agent has checked them again | 2026-11-24 |
 | [Let a quick shooter pay a smaller Shot cost](#let-a-quick-shooter-pay-a-smaller-shot-cost) | Says which Attribute makes a shot cheaper, and which part of it | 2026-12-23 |
@@ -58,9 +58,8 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 - [Combat Simulator](../../design/ui/screens/combat-simulator.md#todos): Which of the three models that [Elerium models](https://claude.ai/artifact/RWviudAmGPDoUe2b4MXsNu) shows the Elerium grenade and the Elerium bomb of the [Demolition simulator](../../design/ui/screens/combat-simulator.md#what-the-game-does-not-have) get, and whether Elerium glows green. The Caged crystal, which glows green, is in the Demolition simulator until then, and is recommended.
 - [One-on-one Simulator](../../design/ui/screens/one-on-one-simulator.md#todos): Whether a Duel can be watched on a [Map view](../../design/ui/screens/combat-simulator.md#glossary), as a fight of the [Test Suite Screen](../../design/ui/screens/test-suite-screen.md) is, so that the Game designer sees why a count came out as it did.
 - [Values Screen](../../design/ui/screens/values-screen.md#todos): Which more drawings with sliders from earlier pages come to the Values screen:
-- [Combat Rating Evaluation](../../implementation/mandatory/combat-rating-evaluation.md#todos): AY, whether [Items that cost more and win less](../../implementation/mandatory/balance-pass.md#items-that-cost-more-and-win-less) is to be counted in Rating duels too. Today teams fight for it in [Match-ups](../../implementation/mandatory/balance-pass.md#match-ups), and the Tactical AI plays them, so a change of the Tactical AI can change which Weapon looks worth its price. The agent recommends yes, as soon as there are Rating duels. Match-ups then no longer judge equipment.
-- [Combat Rating Evaluation](../../implementation/mandatory/combat-rating-evaluation.md#todos): AZ, whether the maps, the distances, and the Fixed behaviours of the [list](../../implementation/mandatory/combat-rating-evaluation.md#list-of-the-rating-duels) are right, before they are built. The Game designer asked for three distances, for the same with half-walls, and for two who walk toward each other. The agent chose the numbers of Tiles and added the other six. The agent recommends yes.
-- [Combat Rating Evaluation](../../implementation/mandatory/combat-rating-evaluation.md#todos): AX, whether the Tactical AI is to learn to use Stealth. Rating duels no longer need it, because nobody in them is played by the Tactical AI. So it is a question of how the game plays: today the Tactical AI never reads the Stealth of anybody, and [nobody holds their fire until an opponent is near](../../design/mechanics/tactical-ai.md#strengths-and-weaknesses). So an Agent with a high Stealth goes about a fight like any other. The agent recommends yes, but as a task of its own, after the Combat ratings are settled, and by [Tactical AI Tests](../../implementation/mandatory/tactical-ai-tests.md) first.
+- [Combat Rating Evaluation](../../implementation/mandatory/combat-rating-evaluation.md#todos): BA, whether the Rating duels may be fought for the first time, with the values of the game as they are. First [the check that every Attribute matters](../../implementation/mandatory/combat-rating-evaluation.md#the-check-that-every-attribute-matters), which takes 36,000 Rating duels. Then, if each Attribute helps somewhere, 10,416 for the equipment and 24,000 for 400 pairs of Combatants. All of it takes about 10 minutes. A yes leads to the first answer to which Combat ratings are wrong. No value is changed or tried. The agent recommends yes.
+- [Combat Rating Evaluation](../../implementation/mandatory/combat-rating-evaluation.md#todos): BB, whether four corrections of the rules are right, which the agent made because some Rating duels were never decided without them. All but two Rating duels are in [Plain view](../../implementation/mandatory/combat-rating-evaluation.md#rules-of-every-rating-duel). Whoever [comes round the corner](../../implementation/mandatory/combat-rating-evaluation.md#fixed-behaviours) stops at the end of their wall. [Hand to hand](../../implementation/mandatory/combat-rating-evaluation.md#at-close-quarters) has bare floor in place of a closed room, because no Combat map may have Tiles that nobody can reach. Whoever is Ducking in a Turn-based fight [chooses their shot](../../implementation/mandatory/combat-rating-evaluation.md#fixed-behaviours) as if they were up. The agent recommends yes.
 
 # What waits for something else
 
@@ -70,12 +69,13 @@ These Set-aside tasks need nothing from the Game designer at the moment.
 | --- | --- | --- |
 | [Bring the combat terms closer to military usage](#bring-the-combat-terms-closer-to-military-usage) | [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | 2026-12-29 |
 | [Design a Faction suppression mechanic](#design-a-faction-suppression-mechanic) | [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | 2026-11-27 |
+| [Teach the Tactical AI to use Stealth](#teach-the-tactical-ai-to-use-stealth) | [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | 2027-01-01 |
 | [Make large Tactical combats faster without a screen](#make-large-tactical-combats-faster-without-a-screen) | [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | 2026-12-27 |
 | [Let the agent balance the game alone](#let-the-agent-balance-the-game-alone) | [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | 2026-12-29 |
 
 # What the specifications leave for later
 
-70 TODOs are planned for later and ask for no decision. Each stands in the specification that it belongs to.
+69 TODOs are planned for later and ask for no decision. Each stands in the specification that it belongs to.
 
 ## Conventions
 
@@ -185,15 +185,13 @@ These Set-aside tasks need nothing from the Game designer at the moment.
 ## Mandatory
 
 - [Balance Pass](../../implementation/mandatory/balance-pass.md#todos)
-  - `npm run balance:targets` still prints the [former Balance target](../../implementation/mandatory/balance-pass.md#former-balance-targets) of the Combat rating of a team, and the Values screen still lays beside each other how often teams should have won by it and how often they did. Both go when there are [Rating duels](../../implementation/mandatory/combat-rating-evaluation.md#todos).
+  - The Values screen still lays beside each other how often teams should have won by their Combat rating and how often they did, although this is a [former Balance target](../../implementation/mandatory/balance-pass.md#former-balance-targets). It is to show what the newest Rating duels told in its place.
   - The command of a Balance pass never has the Tactical combats fought in which one side always hits. It is to have them fought in step 5 when something about fights has changed, as [Limit cases](../../implementation/mandatory/balance-pass.md#limit-cases) says. Until then only `npm run balance:limits -- --always-hit` does.
 - [Balance Report](../../implementation/mandatory/balance-report.md#todos)
   - The data of the report and the command that builds the page, in [Forms of the report](../../implementation/mandatory/balance-report.md#forms-of-the-report). Until then, the agent writes both by hand.
   - Suggestions as Variants, in [Suggestions](../../implementation/mandatory/balance-report.md#suggestions).
   - A Balance report that opens on the Values screen, in [Charts](../../implementation/mandatory/balance-report.md#charts) and in [Forms of the report](../../implementation/mandatory/balance-report.md#forms-of-the-report).
   - The part for each Variant, in [Variants that were tried](../../implementation/mandatory/balance-report.md#variants-that-were-tried).
-- [Combat Rating Evaluation](../../implementation/mandatory/combat-rating-evaluation.md#todos)
-  - The [Implementation repo](../../implementation/mandatory/implementation-placement.md#glossary) has no Rating duels yet. They need the maps of the [list](../../implementation/mandatory/combat-rating-evaluation.md#list-of-the-rating-duels), the [Fixed behaviours](../../implementation/mandatory/combat-rating-evaluation.md#fixed-behaviours), a command that fights them, and a way to watch one of them in the game. Fighting them needs an approved [Balancing request](../../implementation/mandatory/balancing.md#balancing-request).
 
 <!-- generated:todo-list:end -->
 
@@ -301,16 +299,15 @@ Finished when the Game designer has decided about each, and the specifications, 
 - Added: 2026-12-29 23:30 PST
 - T3 thread: Simulator tooling cleanup
 - T3 thread ID: `1d1f503f-7601-4bb6-b847-31a000e8c126`
-- Waits for: the Game designer, who tries out the Combat maps, the Flag, and the development tools, and decides about the Match-ups
+- Waits for: the Game designer, who tries out the Combat maps, the Flag, and the development tools
 
 The Game designer looks over what agents built and decided alone between 2026-12-27 and 2026-12-29. An agent cannot do this for them, and only carries out what they want changed:
 
 - **The 21 Combat maps:** play a Campaign, fight on them, and say whether they are right. What was built is on the page "Tactical combat integration plan", <https://claude.ai/artifact/DibwgaBKHApbrfthiBUz7Y>, with what the agent chose under "What I chose for you while I built".
 - **The first Flag:** press F9 in a fight at a moment that they dislike, with Dev mode on. The agent makes a Tactical AI test of it.
 - **The development tools:** the page "Development tools review", <https://claude.ai/artifact/23np5FAptYogKiY7AEicoF>, says which tools to open first and numbers 127 decisions of the agent. On 2026-12-29 nothing was marked on it yet.
-- **The Match-ups:** say whether to fight them during one night, 4 to 5 hours for about 1,700 teams, after a look at the teams on the same page. They tell whether the Weapon, Armor, or Explosive that costs more also wins more often. They need an approved Balancing request. The other run that the page asks for is no longer needed, because the first Balance pass played the Limit cases and the Campaigns.
 
-Finished when the Game designer has said what they want changed, or that it stays as it is, for each of the four.
+Finished when the Game designer has said what they want changed, or that it stays as it is, for each of the three.
 
 # Answer the small open offers
 
@@ -410,6 +407,19 @@ Open questions for the Game designer:
 - Whether to begin with steps 1 and 2.
 
 Finished when the Tactical AI passes its whole Test run in both Combat modes and the large fight meets its Responsiveness target.
+
+# Teach the Tactical AI to use Stealth
+
+- Added: 2027-01-01 02:40 PST
+- T3 thread: Combat rating target bands
+- T3 thread ID: `868570d1-ff7f-4ffd-8322-bd40b1079954`
+- Waits for: the task "Balance the Campaign with Tactical combat"
+
+Today the Tactical AI never reads the Stealth of anybody, and [nobody holds their fire until an opponent is near](../../design/mechanics/tactical-ai.md#strengths-and-weaknesses). So an Agent with a high Stealth goes about a fight like any other. The Game designer agreed on 2027-01-01 that the Tactical AI is to learn it, later and as a task of its own. [Rating duels](../../implementation/mandatory/combat-rating-evaluation.md#fixed-behaviours) do not need it, because the Tactical AI plays nobody in them.
+
+Begin with [Tactical AI Tests](../../implementation/mandatory/tactical-ai-tests.md) that show what is wanted, e.g. that somebody with a high Stealth goes round a guard and shoots from near. See them fail, and only then change the Tactical AI.
+
+Finished when these tests pass in both Combat modes, and no other Tactical AI test that passed before fails.
 
 # Make large Tactical combats faster without a screen
 
@@ -511,7 +521,8 @@ The Game designer answered question AI on 2026-12-31: no. Every part of a Combat
 
 - **AQ:** Shall the Combat rating of a weapon come from [the formula over all of its shooting values](https://claude.ai/artifact/VtxGfr9CRRZXPeGNpexBuX#formula)? The agent recommends yes, and will then propose formulas for the Explosives and the Attributes as well.
 - **AR:** Are [the changes of the Laser pistol, the Laser rifle, and the Augmented laser rifle](https://claude.ai/artifact/VtxGfr9CRRZXPeGNpexBuX#changes) the right ones to try? The agent recommends yes. They take the place of what AJ says about the laser rifle.
-- **AS:** May the agent have them fought in Match-ups, as [the Balancing request](https://claude.ai/artifact/VtxGfr9CRRZXPeGNpexBuX#as) says? The agent recommends yes.
+
+The Game designer answered question AS on 2027-01-01: the changed laser Weapons are fought in [Rating duels](../../implementation/mandatory/combat-rating-evaluation.md) and not in Match-ups. They need the answers to AQ and AR, and then a Balancing request of their own.
 
 The work goes on in this order:
 

@@ -38,7 +38,7 @@ const ROWS: readonly (readonly [step: PassStep, who: string, made: readonly Made
     FIGHT,
     'The agent, in hours',
     [
-      ['Match-ups', SINGLE_COMBATS, SIMULTANEOUS],
+      ['Rating duels', SINGLE_COMBATS, ['Tactical – Simultaneous,', 'half of them Turn-based']],
       ['Odds sample', SINGLE_COMBATS, SIMULTANEOUS],
       ['Limit cases, one side always hits', SINGLE_COMBATS, SIMULTANEOUS],
     ],

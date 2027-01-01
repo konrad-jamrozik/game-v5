@@ -31,4 +31,4 @@ Where an Item that costs more wins less often, do not hide that in the Combat ra
 
 ## Report
 
-Report as [Balance Report](../../docs/specs/implementation/mandatory/balance-report.md) says. Name the Match-up runs and the Odds samples, which of them found the numbers, and which one judged them. A value that the Game designer accepts goes into the game through the `apply` skill.
+Report as [Balance Report](../../docs/specs/implementation/mandatory/balance-report.md) says. Name the Rating duel runs and the Odds samples, which of them found the numbers, and which one judged them. A value that the Game designer accepts goes into the game through the `apply` skill.

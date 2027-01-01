@@ -46,7 +46,7 @@ This table says what is done in each step. What is simulated in it is shown in [
 | 2. Set the values | The agent | Takes the next Variant, one change at a time. It is one of the Game designer or, where the approval allows it, one of the agent. Before the first one, the game is measured as it is, as far as that is not known yet. | The command of a Balance pass finds nothing in the Variant that was not approved |
 | 3. Estimate | The agent | Works out with the [Campaign estimator](../../design/designer-tools/campaign-estimator.md) what a Player has by each [Turn](../../design/foundation/engine-contract.md#player-actions-and-turns), and lays the [Combat rating](../../design/mechanics/combat.md#condition-and-strength-in-a-fight) of such a team beside that of the [Enemies](../../design/mechanics/domain-model.md#combatants). This takes seconds and plays nothing. | The growth has the shape that the Game designer wants |
 | 4. Check the limits | The agent | Has the Basic Autopilot AI play the [Limit cases](#limit-cases) with [Assumed odds](../../design/foundation/variants.md#glossary), once with [No aftermath and once with a Modeled aftermath](result-basis.md#what-becomes-of-the-agents). Draws the [Combat setups](#combat-setups) anew where a Player would now have other teams. | The Limit cases allow what the Balance targets ask for |
-| 5. Fight | The agent | Fights [Match-ups](#match-ups) and an [Odds sample](../../design/mechanics/odds-of-a-mission.md#glossary), names what is not worth its price, and finds numbers with which the [Odds of a Mission](../../design/mechanics/odds-of-a-mission.md#glossary) foretell the winner better. Where something about fights has changed, also has the [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map) fought in which [one side always hits](#limit-cases). | The Balance targets of tiers 1 and 2 hold |
+| 5. Fight | The agent | Has [Rating duels](combat-rating-evaluation.md) and an [Odds sample](../../design/mechanics/odds-of-a-mission.md#glossary) fought, names what is not worth its price or is rated wrongly, and finds numbers with which the [Odds of a Mission](../../design/mechanics/odds-of-a-mission.md#glossary) foretell the winner better. Where something about fights has changed, also has the [Tactical combats](../../design/mechanics/tactical-combat.md#combat-map) fought in which [one side always hits](#limit-cases). | The Balance targets of tiers 1 and 2 hold |
 | 6. Play Campaigns | The agent | Has the Basic Autopilot AI play many Campaigns, and finds out why they miss a Balance target. What helped is confirmed on seeds that had no part in finding it, and with Tactical combats. These also show whether the [Modeled aftermath](../../design/mechanics/odds-of-a-mission.md#glossary) of step 4 was right. | The Balance targets of tiers 3 and 4 hold, or [the agent has to stop](#when-the-agent-stops) for another reason |
 | 7. Play and decide | The Game designer | Read the [Balance report](balance-report.md#parts), play a Campaign themselves, watch three that the agent names, and answer each suggestion with yes or no | They say yes to a Variant. With "not yet", loop 5 leads back to step 1. |
 | 8. Finish | The agent | Puts everything that was approved into the game by the `apply` skill, and completes the [audit log](#balance-pass-audit-log) | Both are published, and the Balance pass is done |
@@ -230,19 +230,19 @@ In the [Limit cases](#limit-cases) nobody fights, and it is assumed which share 
 
 ### Items that cost more and win less
 
-Two [Items](../../design/mechanics/equipment.md#glossary) of one kind that a Player can buy, and of which one costs more, are a pair. This is the number of pairs of which the one that costs more wins fewer Tactical combats, with the same team and against the same Enemies.
+Two [Items](../../design/mechanics/equipment.md#glossary) of one kind that a Player can buy, and of which one costs more, are a pair. This is the number of pairs of which the one that costs more does not win more than half of the fights of one against one, in which nothing else differs.
 
 | Question | Answer |
 | --- | --- |
-| What is played | [Match-ups](#match-ups) at every kind of Mission site, with 4 Combats of each team. They take hours, so only those are fought again that a change has made worthless. |
-| Which Items | The Weapons, the Armors, and the [Explosives](../../design/mechanics/tactical-combat.md#blasts), each kind by itself and with a number of its own |
+| What is played | The [Rating duels for equipment](combat-rating-evaluation.md#how-to-evaluate-the-combat-rating-of-equipment), which take about a minute |
+| Which Items | The Weapons that shoot, the Armors, and the [Explosives](../../design/mechanics/tactical-combat.md#blasts), each kind by itself and with a number of its own |
 | Step of the loop | [5. Fight](#balance-pass-loop) |
 | [Campaign mode](result-basis.md#campaign-modes) | None. They are single Combats. |
-| Autopilot AI | None. The teams are built by [what a Player could have](#which-match-ups-count). |
-| [Combat mode](result-basis.md#combat-modes) | [Tactical – Simultaneous](result-basis.md#tactical) |
+| Autopilot AI | None, and no Tactical AI either. Both [Combatants](../../design/mechanics/domain-model.md#combatants) follow a [Fixed behaviour](combat-rating-evaluation.md#fixed-behaviours). |
+| [Combat mode](result-basis.md#combat-modes) | Half [Tactical – Simultaneous](result-basis.md#tactical) and half Tactical – [Turn-based](../../design/mechanics/tactical-combat.md#play) |
 | Values | The game as it is, or the Variant that is tried |
-| How the number comes about | In each Match-up, the team in which everybody has the one Item is compared with the team in which everybody has the other. All Match-ups together tell [how many times as likely](https://github.com/konrad-jamrozik/game-v5-impl-web/blob/main/src/simulators/match-ups/comparing.ts) the one is to win as the other. A pair counts where the more expensive Item wins less often, and chance alone would not explain it. |
-| How far chance may move it | Only pairs that would stand out even as the worst of all pairs of their kind are certain. The others may be chance. |
+| How the number comes about | All [Rating duels](combat-rating-evaluation.md#glossary) of a pair [count together](https://github.com/konrad-jamrozik/game-v5-impl-web/blob/main/src/simulators/rating-duels/comparing.ts). Neither of the two having won counts as half a win for each. |
+| How far chance may move it | [By the formula for a share](#how-many-runs--how-far-chance-moves-a-share), for each pair, and further than that because the worst of many counts. Only pairs that would stand out even as the worst of all pairs of their kind are certain. The others may be chance. |
 | Played by | `npm run balance:targets -- --play 1` |
 
 ### Items that cost more and are not rated higher
@@ -269,15 +269,15 @@ Two Items of one kind with different Combat ratings are a pair. This is the numb
 | Question | Answer |
 | --- | --- |
 | What is played | The [Rating duels for equipment](combat-rating-evaluation.md#how-to-evaluate-the-combat-rating-of-equipment) |
-| Which Items | The Weapons that shoot, the Armors, and the Explosives, each kind by itself and with a number of its own |
+| Which Items | The same as for the pairs [that win less](#items-that-cost-more-and-win-less) |
 | Step of the loop | [5. Fight](#balance-pass-loop) |
 | [Campaign mode](result-basis.md#campaign-modes) | None. They are single Combats. |
 | Autopilot AI | None, and no Tactical AI either. Both [Combatants](../../design/mechanics/domain-model.md#combatants) follow a [Fixed behaviour](combat-rating-evaluation.md#fixed-behaviours). |
 | [Combat mode](result-basis.md#combat-modes) | Half [Tactical – Simultaneous](result-basis.md#tactical) and half Tactical – [Turn-based](../../design/mechanics/tactical-combat.md#play) |
 | Values | The game as it is, or the Variant that is tried |
-| How the number comes about | All [Rating duels](combat-rating-evaluation.md#glossary) of a pair count together. Neither of the two having won counts as half a win for each. |
-| How far chance may move it | [By the formula for a share](#how-many-runs--how-far-chance-moves-a-share), for each pair, and further than that because the worst of many counts |
-| Played by | Nothing yet. The command is [still to be built](combat-rating-evaluation.md#todos). |
+| How the number comes about | The same as for the pairs [that win less](#items-that-cost-more-and-win-less), with the Combat rating in place of the price |
+| How far chance may move it | The same as for the pairs [that win less](#items-that-cost-more-and-win-less) |
+| Played by | `npm run balance:targets -- --play 1` |
 
 ### Combatants who are rated higher and do not win more
 
@@ -293,7 +293,7 @@ Pairs of different Combatants fight one against one. They are sorted by how many
 | Values | The game as it is, or the Variant that is tried |
 | How the number comes about | In each group, the wins of all those who are rated higher count together. Each of the six groups of Rating duels counts the same. |
 | How far chance may move it | [By the formula for a share](#how-many-runs--how-far-chance-moves-a-share), for each group |
-| Played by | Nothing yet. The command is [still to be built](combat-rating-evaluation.md#todos). |
+| Played by | `npm run balance:targets -- --play 1` |
 
 ### Odds of a Mission, largest gap in points
 
@@ -446,7 +446,7 @@ They split the balance into two tasks that can be solved one after the other. Th
 
 # Match-ups
 
-What a Weapon is worth cannot be read off its values, and not off a single [Combat](../../design/mechanics/combat.md#combat-rounds-and-results) either. It shows when the same team meets the same [Enemies](../../design/mechanics/domain-model.md#combatants) many times with each Weapon. So what a single thing is worth must be measured by [Match-ups](../../design/ui/screens/values-screen.md#glossary). In a Match-up that thing alone is changed, and everything else stays as it is, also the seeds. So whatever changes in the wins comes from that one thing.
+What a Weapon is worth cannot be read off its values, and not off a single [Combat](../../design/mechanics/combat.md#combat-rounds-and-results) either. It shows when the same team meets the same [Enemies](../../design/mechanics/domain-model.md#combatants) many times with each Weapon. So what a single thing brings a whole team must be measured by [Match-ups](../../design/ui/screens/values-screen.md#glossary). In a Match-up that thing alone is changed, and everything else stays as it is, also the seeds. So whatever changes in the wins comes from that one thing. But the Tactical AI plays both sides, so a better Tactical AI can change what a Weapon seems to be worth. That is why no Balance target is measured by Match-ups, and equipment is judged by [Rating duels](combat-rating-evaluation.md).
 
 How well the Odds of a Mission foretell the winner is another question. It takes many different teams and not the same one again and again. So an Odds sample answers it, whose teams are [chosen in another way](../../design/mechanics/odds-of-a-mission.md#which-teams-fight). And whether a [Combat rating](../../design/mechanics/combat.md#what-a-higher-combat-rating-is-worth) is right is checked by [Rating duels](combat-rating-evaluation.md), in which there are no teams and no Tactical AI.
 
@@ -647,5 +647,5 @@ What a Balance report said stays as it was, because it is the record of its day.
 
 # TODOs
 
-- TODO (later): `npm run balance:targets` still prints the [former Balance target](#former-balance-targets) of the Combat rating of a team, and the Values screen still lays beside each other how often teams should have won by it and how often they did. Both go when there are [Rating duels](combat-rating-evaluation.md#todos).
+- TODO (later): The Values screen still lays beside each other how often teams should have won by their Combat rating and how often they did, although this is a [former Balance target](#former-balance-targets). It is to show what the newest Rating duels told in its place.
 - TODO (later): The command of a Balance pass never has the Tactical combats fought in which one side always hits. It is to have them fought in step 5 when something about fights has changed, as [Limit cases](#limit-cases) says. Until then only `npm run balance:limits -- --always-hit` does.

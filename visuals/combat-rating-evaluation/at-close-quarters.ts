@@ -18,10 +18,6 @@ export default function atCloseQuarters(): Drawing {
 
   const room = new DuelMap(canvas, { x: 560, y: 28, size: SIZE, columns: 7, rows: 5 }, 'Hand to hand')
   const [left, right] = [tile(2, 2), tile(4, 2)]
-  room.wall('wall', 'below', tile(1, 0), tile(5, 0))
-  room.wall('wall', 'below', tile(1, 3), tile(5, 3))
-  room.wall('wall', 'right', tile(0, 1), tile(0, 3))
-  room.wall('wall', 'right', tile(5, 1), tile(5, 3))
   room.agent(left, right)
   room.enemy(right, left)
   room.distance(left, right, '2 Tiles')

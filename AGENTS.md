@@ -43,6 +43,7 @@ The Game designer names what they saw in the game, and so does an agent in chat.
 | `k3f9`, `k3f9-7`, `k3f9-7/12` | A Launch, its seventh Autopilot run, and the twelfth Combat of that run | `npm run autopilot:read -- <name>` |
 | `p2w8`, `p2w8/T7` | A What-if, once the Game designer has persisted it to disk, and its seventh Tactical combat | `npm run autopilot:read -- <name>` |
 | `m-k3f9` | A Match-up run | `npm run rating:compare -- <name>` |
+| `r-k3f9` | A Rating duel run | `npm run rating:duels -- <name>` |
 | `o-k3f9` | An Odds sample | `npm run odds:compare -- <name>` |
 | `b-k3f9` | A Balance pass | `npm run balance:pass -- <name>` |
 | `t-k3f9` | A Test run of the Tactical AI | `npm run ai:test -- <name>` |

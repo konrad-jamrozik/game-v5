@@ -50,7 +50,7 @@ Say before each run what you expect of it, in numbers. The command takes this wi
 | `--tiers` | What is played | It takes |
 | --- | --- | --- |
 | `limits` | The [Limit cases](../../../docs/specs/implementation/mandatory/balance-pass.md#limit-cases) | Part of an hour |
-| `1` | [Match-ups](../../../docs/specs/implementation/mandatory/balance-pass.md#match-ups) in which the Weapons, the Armors, and the Explosives change | Some hours |
+| `1` | [Rating duels](../../../docs/specs/implementation/mandatory/combat-rating-evaluation.md), which judge the Weapons, the Armors, the Explosives, and the Combatants one against one | About 10 minutes |
 | `2` | An [Odds sample](../../../docs/specs/design/mechanics/odds-of-a-mission.md#glossary) of 300 teams | Half an hour |
 | `3` | 12 Campaigns with Tactical combats, 150 Turns of each | Some minutes |
 | `4` | An Expectations run | Some minutes |

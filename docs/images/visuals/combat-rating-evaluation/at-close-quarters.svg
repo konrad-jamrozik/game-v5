@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="376" viewBox="0 0 860 376" role="img" aria-label="Two maps beside each other. Round the corner: two long walls run from opposite sides to beyond the middle, and each of the two walks along their own wall, hidden from the other, until both have passed the end of it. Hand to hand: a room of 5 by 3 Tiles with a wall all around, in which the two stand 2 Tiles apart." data-smallest-text="16">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="376" viewBox="0 0 860 376" role="img" aria-label="Two maps beside each other. Round the corner: two long walls run from opposite sides to beyond the middle, and each of the two walks along their own wall, hidden from the other, to the Tile just past its end. Hand to hand: bare floor of 7 by 5 Tiles, on which the two stand 2 Tiles apart." data-smallest-text="16">
 <!-- Drawn by visuals/combat-rating-evaluation/at-close-quarters.ts. Change that file and run npm run docs:generate; do not edit this one. -->
 <style>
 .v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
@@ -30,10 +30,6 @@
 <circle class="v-firstDot" cx="68" cy="282" r="8"/>
 <path class="v-secondFill" d="M404.8 90L416 83.2L416 96.8Z"/>
 <circle class="v-secondDot" cx="420" cy="90" r="8"/>
-<path class="v-goHead" d="M589 71h166v6h-166Z"/>
-<path class="v-goHead" d="M589 167h166v6h-166Z"/>
-<path class="v-goHead" d="M589 71h6v102h-6Z"/>
-<path class="v-goHead" d="M749 71h6v102h-6Z"/>
 <path class="v-firstFill" d="M655.2 122L644 128.8L644 115.2Z"/>
 <circle class="v-firstDot" cx="640" cy="122" r="8"/>
 <path class="v-secondFill" d="M688.8 122L700 115.2L700 128.8Z"/>
