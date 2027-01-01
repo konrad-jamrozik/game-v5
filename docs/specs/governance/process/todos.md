@@ -39,7 +39,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 | [Give the Tactical AI another design for real-time fights](#give-the-tactical-ai-another-design-for-real-time-fights) | Decides whether Turn-based stays and whether steps 1 and 2 begin | 2026-12-25 |
 | [Tune the Turn-based Tactical combat](#tune-the-turn-based-tactical-combat) | Plays a Turn-based Tactical combat and says how it feels | 2026-12-23 |
 | [Specify the Balance report and open it on the Values screen](#specify-the-balance-report-and-open-it-on-the-values-screen) | Says whether the Balance Report specification is right | 2026-12-29 |
-| [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | Answers the eight questions below | 2026-12-28 |
+| [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | Answers the ten questions below | 2026-12-28 |
 | [Make the Combats of the game simpler than those of the simulators](#make-the-combats-of-the-game-simpler-than-those-of-the-simulators) | Looks at a Tactical combat at the size of the Reference window and names what is to go | 2026-12-29 |
 | [Let Agents grow apart from one another](#let-agents-grow-apart-from-one-another) | Says what an Agent is to get better at, and by what | 2026-12-27 |
 | [Add augmentations that raise Attributes](#add-augmentations-that-raise-attributes) | Says which augmentations there are and what they cost | 2026-12-30 |
@@ -485,7 +485,7 @@ Finished when the Game designer can open a report on the Values screen, save a V
 - Added: 2026-12-28 01:10 PST
 - T3 thread: Attribute scale redesign
 - T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
-- Waits for: the Game designer, who answers the eight questions below
+- Waits for: the Game designer, who answers the ten questions below
 
 Balance the whole Campaign, together with the Game designer, now that every Mission is a Tactical combat. The `balance-the-game` skill carries it out, as a [Balance pass](../../implementation/mandatory/balance-pass.md#balance-pass-loop). The first one only measured, and on 2026-12-30 the Game designer gave it up. The second one is open. [Its audit log](../../implementation/autopilot-studies/balance-pass-2026-12-31.md) says how far the game is from each Balance target and why, and [which changes the agent suggests](../../implementation/autopilot-studies/balance-pass-2026-12-31.md#suggested-changes).
 
@@ -502,9 +502,11 @@ Two more came up on 2026-12-31, when the Game designer asked why the Basic Autop
 - **AN:** May the next Balancing request begin with a repair of the Basic Autopilot AI, so that idle Agents research Leads and raid outposts again? Until Turn 150 it raids an outpost where it had already won only 0.14 times in a Campaign, although each such raid pays 4,000 money. In Turns 101 to 125 on average 23 of its 73 Agents are on Standby or in Training. It lets only one Lead that creates a Mission site be investigated at a time, and until about Turn 150 it puts 3 Agents on an Investigation. The agent recommends yes, and before any value is changed.
 - **AO:** Is it on purpose that a Player can raid outposts for ever, for 4,000 money each? The agent recommends to keep it until the repair of AN shows how much it brings.
 
-The Game designer answered question AI on 2026-12-31: no. Every part of a Combat rating is worked out by a formula from the game's own values, e.g. from the damage of a weapon. No number in it comes from fights, of an earlier Game build or of the present one, because both sides of a fight decide by the Combat rating when to retreat. Fights may only check it. Today the Combat rating of each weapon and of each Explosive, and what a level of each Attribute adds, still come from fights, as [Combat rating](../../design/mechanics/combat.md#combat-rating) says. So one question takes the place of AI:
+The Game designer answered question AI on 2026-12-31: no. Every part of a Combat rating is worked out by a formula from the game's own values, e.g. from the damage of a weapon. No number in it comes from fights, of an earlier Game build or of the present one, because both sides of a fight decide by the Combat rating when to retreat. Fights may only check it. Today the Combat rating of each weapon and of each Explosive, and what a level of each Attribute adds, still come from fights, as [Combat rating](../../design/mechanics/combat.md#combat-rating) says. So three questions take the place of AI. [Weapon rating formula](https://claude.ai/artifact/VtxGfr9CRRZXPeGNpexBuX) says for each what a yes leads to, and shows the formula, the changes, and how the weapons were compared:
 
-- **AP:** Shall the Combat rating of a weapon be 100 × √(its damage ÷ 14), where 14 is the damage of a Rifle? It rises with the price for all eight weapons that a Player can buy. In the 567 test fights of the kept Odds sample `o-d4o0` it names the winner in 76% of them, and the Combat rating of today in 77%, each with the even fight put where it fits best. It does not see how fast, how precisely, or how far a weapon shoots, so a weapon that is worse than its damage, e.g. the Laser rifle, has to be made better itself. The agent recommends yes, and will then propose formulas for the Explosives and the Attributes as well.
+- **AQ:** Shall the Combat rating of a weapon come from [the formula over all of its shooting values](https://claude.ai/artifact/VtxGfr9CRRZXPeGNpexBuX#formula)? The agent recommends yes, and will then propose formulas for the Explosives and the Attributes as well.
+- **AR:** Are [the changes of the Laser pistol, the Laser rifle, and the Augmented laser rifle](https://claude.ai/artifact/VtxGfr9CRRZXPeGNpexBuX#changes) the right ones to try? The agent recommends yes. They take the place of what AJ says about the laser rifle.
+- **AS:** May the agent have them fought in Match-ups, as [the Balancing request](https://claude.ai/artifact/VtxGfr9CRRZXPeGNpexBuX#as) says? The agent recommends yes.
 
 The work goes on in this order:
 
