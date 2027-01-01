@@ -38,7 +38,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 | [Give the Tactical AI another design for real-time fights](#give-the-tactical-ai-another-design-for-real-time-fights) | Decides whether Turn-based stays and whether steps 1 and 2 begin | 2026-12-25 |
 | [Tune the Turn-based Tactical combat](#tune-the-turn-based-tactical-combat) | Plays a Turn-based Tactical combat and says how it feels | 2026-12-23 |
 | [Specify the Balance report and open it on the Values screen](#specify-the-balance-report-and-open-it-on-the-values-screen) | Says whether the Balance Report specification is right | 2026-12-29 |
-| [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | Approves the Balancing request for the Basic Autopilot AI, and answers question AK | 2026-12-28 |
+| [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | Approves the Balancing request for the Basic Autopilot AI | 2026-12-28 |
 | [Make the Combats of the game simpler than those of the simulators](#make-the-combats-of-the-game-simpler-than-those-of-the-simulators) | Looks at a Tactical combat at the size of the Reference window and names what is to go | 2026-12-29 |
 | [Let Agents grow apart from one another](#let-agents-grow-apart-from-one-another) | Says what an Agent is to get better at, and by what | 2026-12-27 |
 | [Add augmentations that raise Attributes](#add-augmentations-that-raise-attributes) | Says which augmentations there are and what they cost | 2026-12-30 |
@@ -487,7 +487,7 @@ Finished when the Game designer can open a report on the Values screen, save a V
 - Added: 2026-12-28 01:10 PST
 - T3 thread: Attribute scale redesign
 - T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
-- Waits for: the Game designer, who approves the Balancing request for the Basic Autopilot AI, and answers question AK
+- Waits for: the Game designer, who approves the Balancing request for the Basic Autopilot AI
 
 Balance the whole Campaign, together with the Game designer, now that every Mission is a Tactical combat. The `balance-the-game` skill carries it out, as a [Balance pass](../../implementation/mandatory/balance-pass.md#balance-pass-loop). The first one only measured, and on 2026-12-30 the Game designer gave it up. The second one is open. [Its audit log](../../implementation/autopilot-studies/balance-pass-2026-12-31.md) says how far the game is from each Balance target and why, and [which changes the agent suggests](../../implementation/autopilot-studies/balance-pass-2026-12-31.md#suggested-changes).
 
@@ -497,9 +497,9 @@ The Game designer wants to help with the balance, so do not go on alone. On 2027
 - **Later, and together:** the shots at nobody and the exhaustion in the odds wait until the Balance targets for whole Campaigns are met.
 - **After the next Balance pass:** the Game designer plants a mistake, as "Let the agent balance the game alone" says.
 
-The agent has asked for the runs in a Balancing request, and plays nothing before it is approved. One question about the targets is open. [The end of the audit log](../../implementation/autopilot-studies/balance-pass-2026-12-31.md#what-is-still-open) says what a yes leads to and what the agent recommends:
+The agent has asked for the runs in a Balancing request, and plays nothing before it is approved. One question about the targets waits. [The end of the audit log](../../implementation/autopilot-studies/balance-pass-2026-12-31.md#what-is-still-open) says what a yes leads to and what the agent recommends:
 
-- **AK:** Shall half of the Agents still wear Armor after Turn 100?
+- **AK:** Shall half of the Agents still wear Armor after Turn 100? On 2027-01-01 the Game designer agreed to answer this once the repair of the Basic Autopilot AI has been measured, because Armor may be worth more to it then.
 
 Every part of a Combat rating is to be worked out by a formula from the game's own values, e.g. from the damage of a weapon, and fights may only check it. The Game designer decided this on 2026-12-31, as their answer to question AI. Today the Combat rating of each weapon and of each Explosive, and what a level of each Attribute adds, still come from fights, as [Combat rating](../../design/mechanics/combat.md#combat-rating) says. So two questions take the place of AI. [Weapon rating formula](https://claude.ai/artifact/VtxGfr9CRRZXPeGNpexBuX) shows the formula, the changes, and how the weapons were compared. Both are easier to answer once the first [Rating duels](../../implementation/mandatory/combat-rating-evaluation.md) have been fought, because these can be read again with the new formula:
 
