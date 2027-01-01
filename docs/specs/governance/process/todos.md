@@ -23,7 +23,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 
 # What waits for the Game designer
 
-18 Set-aside tasks and 10 TODOs go on only after the Game designer has decided or tried something.
+18 Set-aside tasks and 11 TODOs go on only after the Game designer has decided or tried something.
 
 ## Tasks
 
@@ -55,6 +55,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 - [Developer Access](../../design/foundation/developer-access.md#todos): Define the terms of the [Inspection contract](../../design/foundation/developer-access.md#inspection-contract) without duplicating shared definitions, and add them to the Glossary.
 - [Developer Access](../../design/foundation/developer-access.md#todos): State which further [Player cheat actions](../../design/foundation/developer-access.md#player-cheat-actions) are needed beyond adding money and adding Agents.
 - [Leads and Progression](../../design/mechanics/leads-and-progression.md#todos): Decide whether the [Turn report](../../design/foundation/campaign-state.md#glossary) holds the Faction that a Lead's completion made Eliminated, and the Campaign that a Lead's completion won, as it holds both for a Won Mission; today the player learns of them only from the Faction and from the [Campaign ending](../../design/mechanics/domain-model.md#campaign-standing).
+- [Combat Simulator](../../design/ui/screens/combat-simulator.md#todos): Which of the three models that [Elerium models](https://claude.ai/artifact/RWviudAmGPDoUe2b4MXsNu) shows the Elerium grenade and the Elerium bomb of the [Demolition simulator](../../design/ui/screens/combat-simulator.md#what-the-game-does-not-have) get, and whether Elerium glows green. The Caged crystal, which glows green, is in the Demolition simulator until then, and is recommended.
 - [One-on-one Simulator](../../design/ui/screens/one-on-one-simulator.md#todos): Whether a Duel can be watched on a [Map view](../../design/ui/screens/combat-simulator.md#glossary), as a fight of the [Test Suite Screen](../../design/ui/screens/test-suite-screen.md) is, so that the Game designer sees why a count came out as it did.
 - [Values Screen](../../design/ui/screens/values-screen.md#todos): Which more drawings with sliders from earlier pages come to the Values screen:
 - [Combat Rating Evaluation](../../implementation/mandatory/combat-rating-evaluation.md#todos): AY, whether [Items that cost more and win less](../../implementation/mandatory/balance-pass.md#items-that-cost-more-and-win-less) is to be counted in Rating duels too. Today teams fight for it in [Match-ups](../../implementation/mandatory/balance-pass.md#match-ups), and the Tactical AI plays them, so a change of the Tactical AI can change which Weapon looks worth its price. The agent recommends yes, as soon as there are Rating duels. Match-ups then no longer judge equipment.
