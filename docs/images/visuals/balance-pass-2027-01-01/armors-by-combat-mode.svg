@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="396" viewBox="0 0 1060 396" role="img" aria-label="Eight rows, one for each Armor, from the highest Combat rating to the lowest. Beside each name stand its Combat rating and its Price. Two dots in each row, Simultaneous and Turn-based, show its Wins against all other Armors, of 100 fights, and the number for Both stands at the right. From the Augmented battle suit to the Standard uniform the dots move to the left, except for the Reinforced battle suit, whose Simultaneous dot lies further to the left than the three below it." data-smallest-text="14">
+<!-- Drawn by visuals/balance-pass-2027-01-01/armors-by-combat-mode.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-axis{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#9C978A}
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-hit{fill:transparent}
+.v-ideal{fill:none;stroke:#E8E4D8;stroke-width:1.5;stroke-dasharray:5 5}
+.v-join{fill:none;stroke:#3A382F;stroke-width:4}
+.v-secondDot{fill:#F07015;stroke:#0D0D0B;stroke-width:2}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+.v-ink-ink{fill:#E8E4D8}
+</style>
+<rect width="1060" height="396" fill="#0D0D0B"/>
+<path class="v-base" d="M352 78V334"/>
+<path class="v-grid" d="M507 78V334"/>
+<path class="v-grid" d="M662 78V334"/>
+<path class="v-grid" d="M817 78V334"/>
+<path class="v-grid" d="M972 78V334"/>
+<path class="v-ideal" d="M662 78V334"/>
+<path class="v-join" d="M755 94H854.2"/>
+<path class="v-join" d="M649.6 126H755"/>
+<path class="v-join" d="M755 158H761.2"/>
+<path class="v-join" d="M674.4 190H693"/>
+<path class="v-join" d="M631 222H674.4"/>
+<path class="v-join" d="M606.2 254H649.6"/>
+<path class="v-join" d="M507 286H569"/>
+<path class="v-join" d="M482.2 318H562.8"/>
+<path class="v-firstDot" d="M352 19a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-secondDot" d="M497.6 19a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<g class="v-tip"><title>Augmented battle suit
+Simultaneous: 65 of 100 fights
+Turn-based: 81 of 100 fights</title><circle class="v-firstDot" cx="755" cy="94" r="7"/><circle class="v-hit" cx="755" cy="94" r="13"/></g>
+<g class="v-tip"><title>Augmented battle suit
+Simultaneous: 65 of 100 fights
+Turn-based: 81 of 100 fights</title><circle class="v-secondDot" cx="854.2" cy="94" r="7"/><circle class="v-hit" cx="854.2" cy="94" r="13"/></g>
+<g class="v-tip"><title>Reinforced battle suit
+Simultaneous: 48 of 100 fights
+Turn-based: 65 of 100 fights</title><circle class="v-firstDot" cx="649.6" cy="126" r="7"/><circle class="v-hit" cx="649.6" cy="126" r="13"/></g>
+<g class="v-tip"><title>Reinforced battle suit
+Simultaneous: 48 of 100 fights
+Turn-based: 65 of 100 fights</title><circle class="v-secondDot" cx="755" cy="126" r="7"/><circle class="v-hit" cx="755" cy="126" r="13"/></g>
+<g class="v-tip"><title>Battle suit
+Simultaneous: 65 of 100 fights
+Turn-based: 66 of 100 fights</title><circle class="v-firstDot" cx="755" cy="158" r="7"/><circle class="v-hit" cx="755" cy="158" r="13"/></g>
+<g class="v-tip"><title>Battle suit
+Simultaneous: 65 of 100 fights
+Turn-based: 66 of 100 fights</title><circle class="v-secondDot" cx="761.2" cy="158" r="7"/><circle class="v-hit" cx="761.2" cy="158" r="13"/></g>
+<g class="v-tip"><title>Tactical armor
+Simultaneous: 52 of 100 fights
+Turn-based: 55 of 100 fights</title><circle class="v-firstDot" cx="674.4" cy="190" r="7"/><circle class="v-hit" cx="674.4" cy="190" r="13"/></g>
+<g class="v-tip"><title>Tactical armor
+Simultaneous: 52 of 100 fights
+Turn-based: 55 of 100 fights</title><circle class="v-secondDot" cx="693" cy="190" r="7"/><circle class="v-hit" cx="693" cy="190" r="13"/></g>
+<g class="v-tip"><title>Reinforced ballistic vest
+Simultaneous: 52 of 100 fights
+Turn-based: 45 of 100 fights</title><circle class="v-firstDot" cx="674.4" cy="222" r="7"/><circle class="v-hit" cx="674.4" cy="222" r="13"/></g>
+<g class="v-tip"><title>Reinforced ballistic vest
+Simultaneous: 52 of 100 fights
+Turn-based: 45 of 100 fights</title><circle class="v-secondDot" cx="631" cy="222" r="7"/><circle class="v-hit" cx="631" cy="222" r="13"/></g>
+<g class="v-tip"><title>Ballistic vest
+Simultaneous: 48 of 100 fights
+Turn-based: 41 of 100 fights</title><circle class="v-firstDot" cx="649.6" cy="254" r="7"/><circle class="v-hit" cx="649.6" cy="254" r="13"/></g>
+<g class="v-tip"><title>Ballistic vest
+Simultaneous: 48 of 100 fights
+Turn-based: 41 of 100 fights</title><circle class="v-secondDot" cx="606.2" cy="254" r="7"/><circle class="v-hit" cx="606.2" cy="254" r="13"/></g>
+<g class="v-tip"><title>Padded jacket
+Simultaneous: 35 of 100 fights
+Turn-based: 25 of 100 fights</title><circle class="v-firstDot" cx="569" cy="286" r="7"/><circle class="v-hit" cx="569" cy="286" r="13"/></g>
+<g class="v-tip"><title>Padded jacket
+Simultaneous: 35 of 100 fights
+Turn-based: 25 of 100 fights</title><circle class="v-secondDot" cx="507" cy="286" r="7"/><circle class="v-hit" cx="507" cy="286" r="13"/></g>
+<g class="v-tip"><title>Standard uniform
+Simultaneous: 34 of 100 fights
+Turn-based: 21 of 100 fights</title><circle class="v-firstDot" cx="562.8" cy="318" r="7"/><circle class="v-hit" cx="562.8" cy="318" r="13"/></g>
+<g class="v-tip"><title>Standard uniform
+Simultaneous: 34 of 100 fights
+Turn-based: 21 of 100 fights</title><circle class="v-secondDot" cx="482.2" cy="318" r="7"/><circle class="v-hit" cx="482.2" cy="318" r="13"/></g>
+<text class="v-smallNote" x="374" y="24" textLength="93.6" lengthAdjust="spacingAndGlyphs">Simultaneous</text>
+<text class="v-smallNote" x="519.6" y="24" textLength="79.1" lengthAdjust="spacingAndGlyphs">Turn-based</text>
+<text class="v-smallNote v-end" x="258" y="46" textLength="53.6" lengthAdjust="spacingAndGlyphs">Combat</text>
+<text class="v-smallNote v-end" x="258" y="64" textLength="40.5" lengthAdjust="spacingAndGlyphs">rating</text>
+<text class="v-smallNote v-end" x="322" y="64" textLength="35.7" lengthAdjust="spacingAndGlyphs">Price</text>
+<text class="v-smallNote v-end" x="1044" y="64" textLength="32.7" lengthAdjust="spacingAndGlyphs">Both</text>
+<text class="v-tick v-middle" x="352" y="356" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-middle" x="507" y="356" textLength="16.8" lengthAdjust="spacingAndGlyphs">25</text>
+<text class="v-tick v-middle" x="662" y="356" textLength="16.8" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-tick v-middle" x="817" y="356" textLength="16.8" lengthAdjust="spacingAndGlyphs">75</text>
+<text class="v-tick v-middle" x="972" y="356" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-axis v-end" x="972" y="380" textLength="290.4" lengthAdjust="spacingAndGlyphs">Wins against all other Armors, of 100 fights</text>
+<text class="v-smallBody v-end" x="196" y="100" textLength="151.4" lengthAdjust="spacingAndGlyphs">Augmented battle suit</text>
+<text class="v-tick v-end" x="258" y="99" textLength="25.2" lengthAdjust="spacingAndGlyphs">161</text>
+<text class="v-tick v-end" x="322" y="99" textLength="42" lengthAdjust="spacingAndGlyphs">4,000</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="99" textLength="16.8" lengthAdjust="spacingAndGlyphs">73</text>
+<text class="v-smallBody v-end" x="196" y="132" textLength="147.9" lengthAdjust="spacingAndGlyphs">Reinforced battle suit</text>
+<text class="v-tick v-end" x="258" y="131" textLength="25.2" lengthAdjust="spacingAndGlyphs">148</text>
+<text class="v-tick v-end" x="322" y="131" textLength="42" lengthAdjust="spacingAndGlyphs">2,100</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="131" textLength="16.8" lengthAdjust="spacingAndGlyphs">57</text>
+<text class="v-smallBody v-end" x="196" y="164" textLength="70.4" lengthAdjust="spacingAndGlyphs">Battle suit</text>
+<text class="v-tick v-end" x="258" y="163" textLength="25.2" lengthAdjust="spacingAndGlyphs">141</text>
+<text class="v-tick v-end" x="322" y="163" textLength="42" lengthAdjust="spacingAndGlyphs">1,200</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="163" textLength="16.8" lengthAdjust="spacingAndGlyphs">65</text>
+<text class="v-smallBody v-end" x="196" y="196" textLength="99.1" lengthAdjust="spacingAndGlyphs">Tactical armor</text>
+<text class="v-tick v-end" x="258" y="195" textLength="25.2" lengthAdjust="spacingAndGlyphs">134</text>
+<text class="v-tick v-end" x="322" y="195" textLength="25.2" lengthAdjust="spacingAndGlyphs">500</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="195" textLength="16.8" lengthAdjust="spacingAndGlyphs">54</text>
+<text class="v-smallBody v-end" x="196" y="228" textLength="164.7" lengthAdjust="spacingAndGlyphs">Reinforced ballistic vest</text>
+<text class="v-tick v-end" x="258" y="227" textLength="25.2" lengthAdjust="spacingAndGlyphs">122</text>
+<text class="v-tick v-end" x="322" y="227" textLength="25.2" lengthAdjust="spacingAndGlyphs">270</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="227" textLength="16.8" lengthAdjust="spacingAndGlyphs">48</text>
+<text class="v-smallBody v-end" x="196" y="260" textLength="87.1" lengthAdjust="spacingAndGlyphs">Ballistic vest</text>
+<text class="v-tick v-end" x="258" y="259" textLength="25.2" lengthAdjust="spacingAndGlyphs">118</text>
+<text class="v-tick v-end" x="322" y="259" textLength="25.2" lengthAdjust="spacingAndGlyphs">200</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="259" textLength="16.8" lengthAdjust="spacingAndGlyphs">45</text>
+<text class="v-smallBody v-end" x="196" y="292" textLength="96.9" lengthAdjust="spacingAndGlyphs">Padded jacket</text>
+<text class="v-tick v-end" x="258" y="291" textLength="25.2" lengthAdjust="spacingAndGlyphs">105</text>
+<text class="v-tick v-end" x="322" y="291" textLength="16.8" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="291" textLength="16.8" lengthAdjust="spacingAndGlyphs">30</text>
+<text class="v-smallBody v-end" x="196" y="324" textLength="119.6" lengthAdjust="spacingAndGlyphs">Standard uniform</text>
+<text class="v-tick v-end" x="258" y="323" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-tick v-end" x="322" y="323" textLength="8.4" lengthAdjust="spacingAndGlyphs">–</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="323" textLength="16.8" lengthAdjust="spacingAndGlyphs">28</text>
+</svg>

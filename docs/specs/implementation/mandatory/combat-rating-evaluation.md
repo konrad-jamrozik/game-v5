@@ -254,7 +254,3 @@ Rating duels are fought by a command, and nobody starts it for a result before t
 - **Names:** the Rating pairs of a run are numbered, and so are the fights of each. So `r-k3f9/12/3` is the third fight of the twelfth Rating pair of the run `r-k3f9`.
 - **In which order:** the Attributes come first. Where more of one of them helps nowhere, the command has no Combatants fight, because [they could not be judged](#the-check-that-every-attribute-matters).
 - **What is kept:** a run stays [in the folder](../../design/ui/tactical-recordings.md#folder) of everything that is played. After [a formula of the Combat rating](../../../derived/formulas.md#combat-rating) has changed, the same run can be read again, and tells at once how the new formula stands. A fight counts no longer once a value has changed that decides how it goes.
-
-# TODOs
-
-- TODO (later): The first Rating duels, with the values of the game as they are, which the Game designer approved on 2027-01-01. They are fought in the first [Combat rating pass](combat-rating-pass.md), as soon as the [Combat rating viewer](../../design/ui/screens/combat-rating-viewer.md) is in the game: 36,000 for the Attributes, 10,416 for the equipment, and 24,000 for 400 pairs of Combatants.

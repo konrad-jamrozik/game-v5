@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="300" viewBox="0 0 1060 300" role="img" aria-label="Five rows, one for each Explosive, from the highest Combat rating to the lowest. Beside each name stand its Combat rating and its Price. Two dots in each row, Simultaneous and Turn-based, show its Wins against all other Explosives, of 100 fights, and the number for Both stands at the right. The dots of the Rocket lie far to the right of all others, at 96 and 67. The C4 charge, which is rated highest, wins 24 and 51." data-smallest-text="14">
+<!-- Drawn by visuals/balance-pass-2027-01-01/explosives-by-combat-mode.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-axis{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#9C978A}
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-hit{fill:transparent}
+.v-ideal{fill:none;stroke:#E8E4D8;stroke-width:1.5;stroke-dasharray:5 5}
+.v-join{fill:none;stroke:#3A382F;stroke-width:4}
+.v-secondDot{fill:#F07015;stroke:#0D0D0B;stroke-width:2}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+.v-ink-ink{fill:#E8E4D8}
+</style>
+<rect width="1060" height="300" fill="#0D0D0B"/>
+<path class="v-base" d="M352 78V238"/>
+<path class="v-grid" d="M507 78V238"/>
+<path class="v-grid" d="M662 78V238"/>
+<path class="v-grid" d="M817 78V238"/>
+<path class="v-grid" d="M972 78V238"/>
+<path class="v-ideal" d="M662 78V238"/>
+<path class="v-join" d="M500.8 94H668.2"/>
+<path class="v-join" d="M544.2 126H662"/>
+<path class="v-join" d="M767.4 158H947.2"/>
+<path class="v-join" d="M550.4 190H612.4"/>
+<path class="v-join" d="M662 222H705.4"/>
+<path class="v-firstDot" d="M352 19a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-secondDot" d="M497.6 19a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<g class="v-tip"><title>C4 charge
+Simultaneous: 24 of 100 fights
+Turn-based: 51 of 100 fights</title><circle class="v-firstDot" cx="500.8" cy="94" r="7"/><circle class="v-hit" cx="500.8" cy="94" r="13"/></g>
+<g class="v-tip"><title>C4 charge
+Simultaneous: 24 of 100 fights
+Turn-based: 51 of 100 fights</title><circle class="v-secondDot" cx="668.2" cy="94" r="7"/><circle class="v-hit" cx="668.2" cy="94" r="13"/></g>
+<g class="v-tip"><title>Frag grenade
+Simultaneous: 31 of 100 fights
+Turn-based: 50 of 100 fights</title><circle class="v-firstDot" cx="544.2" cy="126" r="7"/><circle class="v-hit" cx="544.2" cy="126" r="13"/></g>
+<g class="v-tip"><title>Frag grenade
+Simultaneous: 31 of 100 fights
+Turn-based: 50 of 100 fights</title><circle class="v-secondDot" cx="662" cy="126" r="7"/><circle class="v-hit" cx="662" cy="126" r="13"/></g>
+<g class="v-tip"><title>Rocket
+Simultaneous: 96 of 100 fights
+Turn-based: 67 of 100 fights</title><circle class="v-firstDot" cx="947.2" cy="158" r="7"/><circle class="v-hit" cx="947.2" cy="158" r="13"/></g>
+<g class="v-tip"><title>Rocket
+Simultaneous: 96 of 100 fights
+Turn-based: 67 of 100 fights</title><circle class="v-secondDot" cx="767.4" cy="158" r="7"/><circle class="v-hit" cx="767.4" cy="158" r="13"/></g>
+<g class="v-tip"><title>Incendiary grenade
+Simultaneous: 42 of 100 fights
+Turn-based: 32 of 100 fights</title><circle class="v-firstDot" cx="612.4" cy="190" r="7"/><circle class="v-hit" cx="612.4" cy="190" r="13"/></g>
+<g class="v-tip"><title>Incendiary grenade
+Simultaneous: 42 of 100 fights
+Turn-based: 32 of 100 fights</title><circle class="v-secondDot" cx="550.4" cy="190" r="7"/><circle class="v-hit" cx="550.4" cy="190" r="13"/></g>
+<g class="v-tip"><title>Stun grenade
+Simultaneous: 57 of 100 fights
+Turn-based: 50 of 100 fights</title><circle class="v-firstDot" cx="705.4" cy="222" r="7"/><circle class="v-hit" cx="705.4" cy="222" r="13"/></g>
+<g class="v-tip"><title>Stun grenade
+Simultaneous: 57 of 100 fights
+Turn-based: 50 of 100 fights</title><circle class="v-secondDot" cx="662" cy="222" r="7"/><circle class="v-hit" cx="662" cy="222" r="13"/></g>
+<text class="v-smallNote" x="374" y="24" textLength="93.6" lengthAdjust="spacingAndGlyphs">Simultaneous</text>
+<text class="v-smallNote" x="519.6" y="24" textLength="79.1" lengthAdjust="spacingAndGlyphs">Turn-based</text>
+<text class="v-smallNote v-end" x="258" y="46" textLength="53.6" lengthAdjust="spacingAndGlyphs">Combat</text>
+<text class="v-smallNote v-end" x="258" y="64" textLength="40.5" lengthAdjust="spacingAndGlyphs">rating</text>
+<text class="v-smallNote v-end" x="322" y="64" textLength="35.7" lengthAdjust="spacingAndGlyphs">Price</text>
+<text class="v-smallNote v-end" x="1044" y="64" textLength="32.7" lengthAdjust="spacingAndGlyphs">Both</text>
+<text class="v-tick v-middle" x="352" y="260" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-middle" x="507" y="260" textLength="16.8" lengthAdjust="spacingAndGlyphs">25</text>
+<text class="v-tick v-middle" x="662" y="260" textLength="16.8" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-tick v-middle" x="817" y="260" textLength="16.8" lengthAdjust="spacingAndGlyphs">75</text>
+<text class="v-tick v-middle" x="972" y="260" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-axis v-end" x="972" y="284" textLength="313.2" lengthAdjust="spacingAndGlyphs">Wins against all other Explosives, of 100 fights</text>
+<text class="v-smallBody v-end" x="196" y="100" textLength="68.7" lengthAdjust="spacingAndGlyphs">C4 charge</text>
+<text class="v-tick v-end" x="258" y="99" textLength="25.2" lengthAdjust="spacingAndGlyphs">135</text>
+<text class="v-tick v-end" x="322" y="99" textLength="8.4" lengthAdjust="spacingAndGlyphs">–</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="99" textLength="16.8" lengthAdjust="spacingAndGlyphs">38</text>
+<text class="v-smallBody v-end" x="196" y="132" textLength="90.4" lengthAdjust="spacingAndGlyphs">Frag grenade</text>
+<text class="v-tick v-end" x="258" y="131" textLength="25.2" lengthAdjust="spacingAndGlyphs">130</text>
+<text class="v-tick v-end" x="322" y="131" textLength="16.8" lengthAdjust="spacingAndGlyphs">10</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="131" textLength="16.8" lengthAdjust="spacingAndGlyphs">41</text>
+<text class="v-smallBody v-end" x="196" y="164" textLength="48.5" lengthAdjust="spacingAndGlyphs">Rocket</text>
+<text class="v-tick v-end" x="258" y="163" textLength="25.2" lengthAdjust="spacingAndGlyphs">130</text>
+<text class="v-tick v-end" x="322" y="163" textLength="8.4" lengthAdjust="spacingAndGlyphs">–</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="163" textLength="16.8" lengthAdjust="spacingAndGlyphs">81</text>
+<text class="v-smallBody v-end" x="196" y="196" textLength="130.6" lengthAdjust="spacingAndGlyphs">Incendiary grenade</text>
+<text class="v-tick v-end" x="258" y="195" textLength="25.2" lengthAdjust="spacingAndGlyphs">115</text>
+<text class="v-tick v-end" x="322" y="195" textLength="8.4" lengthAdjust="spacingAndGlyphs">–</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="195" textLength="16.8" lengthAdjust="spacingAndGlyphs">37</text>
+<text class="v-smallBody v-end" x="196" y="228" textLength="91.2" lengthAdjust="spacingAndGlyphs">Stun grenade</text>
+<text class="v-tick v-end" x="258" y="227" textLength="25.2" lengthAdjust="spacingAndGlyphs">110</text>
+<text class="v-tick v-end" x="322" y="227" textLength="8.4" lengthAdjust="spacingAndGlyphs">–</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="227" textLength="16.8" lengthAdjust="spacingAndGlyphs">54</text>
+</svg>

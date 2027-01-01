@@ -38,7 +38,7 @@ _Generated from the Set-aside tasks below and from the TODOs of all specificatio
 | [Give the Tactical AI another design for real-time fights](#give-the-tactical-ai-another-design-for-real-time-fights) | Decides whether Turn-based stays and whether steps 1 and 2 begin | 2026-12-25 |
 | [Tune the Turn-based Tactical combat](#tune-the-turn-based-tactical-combat) | Plays a Turn-based Tactical combat and says how it feels | 2026-12-23 |
 | [Specify the Balance report and open it on the Values screen](#specify-the-balance-report-and-open-it-on-the-values-screen) | Says whether the Balance Report specification is right | 2026-12-29 |
-| [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | Approves the Balancing request for the Basic Autopilot AI | 2026-12-28 |
+| [Balance the Campaign with Tactical combat](#balance-the-campaign-with-tactical-combat) | Approves the Balancing request for the Basic Autopilot AI, and answers questions BE to BH about the Combat rating | 2026-12-28 |
 | [Make the Combats of the game simpler than those of the simulators](#make-the-combats-of-the-game-simpler-than-those-of-the-simulators) | Looks at a Tactical combat at the size of the Reference window and names what is to go | 2026-12-29 |
 | [Let Agents grow apart from one another](#let-agents-grow-apart-from-one-another) | Says what an Agent is to get better at, and by what | 2026-12-27 |
 | [Add augmentations that raise Attributes](#add-augmentations-that-raise-attributes) | Says which augmentations there are and what they cost | 2026-12-30 |
@@ -71,7 +71,7 @@ These Set-aside tasks need nothing from the Game designer at the moment.
 
 # What the specifications leave for later
 
-70 TODOs are planned for later and ask for no decision. Each stands in the specification that it belongs to.
+69 TODOs are planned for later and ask for no decision. Each stands in the specification that it belongs to.
 
 ## Conventions
 
@@ -189,8 +189,6 @@ These Set-aside tasks need nothing from the Game designer at the moment.
   - Suggestions as Variants, in [Suggestions](../../implementation/mandatory/balance-report.md#suggestions).
   - A Balance report that opens on the Values screen, in [Charts](../../implementation/mandatory/balance-report.md#charts) and in [Forms of the report](../../implementation/mandatory/balance-report.md#forms-of-the-report).
   - The part for each Variant, in [Variants that were tried](../../implementation/mandatory/balance-report.md#variants-that-were-tried).
-- [Combat Rating Evaluation](../../implementation/mandatory/combat-rating-evaluation.md#todos)
-  - The first Rating duels, with the values of the game as they are, which the Game designer approved on 2027-01-01. They are fought in the first [Combat rating pass](../../implementation/mandatory/combat-rating-pass.md), as soon as the [Combat rating viewer](../../design/ui/screens/combat-rating-viewer.md) is in the game: 36,000 for the Attributes, 10,416 for the equipment, and 24,000 for 400 pairs of Combatants.
 
 <!-- generated:todo-list:end -->
 
@@ -487,7 +485,7 @@ Finished when the Game designer can open a report on the Values screen, save a V
 - Added: 2026-12-28 01:10 PST
 - T3 thread: Attribute scale redesign
 - T3 thread ID: `560977c0-fe1a-4087-8a3f-21f059983ba4`
-- Waits for: the Game designer, who approves the Balancing request for the Basic Autopilot AI
+- Waits for: the Game designer, who approves the Balancing request for the Basic Autopilot AI, and answers questions BE to BH about the Combat rating
 
 Balance the whole Campaign, together with the Game designer, now that every Mission is a Tactical combat. The `balance-the-game` skill carries it out, as a [Balance pass](../../implementation/mandatory/balance-pass.md#balance-pass-loop). The first one only measured, and on 2026-12-30 the Game designer gave it up. The second one is open. [Its audit log](../../implementation/autopilot-studies/balance-pass-2026-12-31.md) says how far the game is from each Balance target and why, and [which changes the agent suggests](../../implementation/autopilot-studies/balance-pass-2026-12-31.md#suggested-changes).
 
@@ -501,10 +499,17 @@ The agent has asked for the runs in a Balancing request, and plays nothing befor
 
 - **AK:** Shall half of the Agents still wear Armor after Turn 100? On 2027-01-01 the Game designer agreed to answer this once the repair of the Basic Autopilot AI has been measured, because Armor may be worth more to it then.
 
-Every part of a Combat rating is to be worked out by a formula from the game's own values, e.g. from the damage of a weapon, and fights may only check it. The Game designer decided this on 2026-12-31, as their answer to question AI. Today the Combat rating of each weapon and of each Explosive, and what a level of each Attribute adds, still come from fights, as [Combat rating](../../design/mechanics/combat.md#combat-rating) says. So two questions take the place of AI. [Weapon rating formula](https://claude.ai/artifact/VtxGfr9CRRZXPeGNpexBuX) shows the formula, the changes, and how the weapons were compared. Both are easier to answer once the first [Rating duels](../../implementation/mandatory/combat-rating-evaluation.md) have been fought, because these can be read again with the new formula:
+Every part of a Combat rating is to be worked out by a formula from the game's own values, e.g. from the damage of a weapon, and fights may only check it. The Game designer decided this on 2026-12-31, as their answer to question AI. Today the Combat rating of each weapon and of each Explosive, and what a level of each Attribute adds, still come from fights, as [Combat rating](../../design/mechanics/combat.md#combat-rating) says. So two questions take the place of AI. [Weapon rating formula](https://claude.ai/artifact/VtxGfr9CRRZXPeGNpexBuX) shows the formula, the changes, and how the weapons were compared. Since 2027-01-01 there are [Rating duels](../../implementation/mandatory/combat-rating-evaluation.md) that can judge any formula, and question BG below asks whether that may be done:
 
 - **AQ:** Shall the Combat rating of a weapon come from [the formula over all of its shooting values](https://claude.ai/artifact/VtxGfr9CRRZXPeGNpexBuX#formula)? The agent recommends yes, and will then propose formulas for the Explosives and the Attributes as well.
 - **AR:** Are [the changes of the Laser pistol, the Laser rifle, and the Augmented laser rifle](https://claude.ai/artifact/VtxGfr9CRRZXPeGNpexBuX#changes) the right ones to try? The agent recommends yes. After a yes, the changed laser weapons are fought in Rating duels, which needs a Balancing request of its own.
+
+The third Balance pass is the first [Combat rating pass](../../implementation/mandatory/combat-rating-pass.md), and it is open too. It goes on beside everything else here, because it needs no Campaign. [The end of its audit log](../../implementation/autopilot-studies/balance-pass-2027-01-01.md#what-is-still-open) says what each yes leads to, and holds the Balancing request that a yes to all four questions approves. The agent recommends a yes to each:
+
+- **BE:** Do only the Simultaneous Rating duels count for the Balance targets of the Combat rating?
+- **BF:** Are [the seven corrections of the Rating duels](../../implementation/autopilot-studies/balance-pass-2027-01-01.md#what-would-change-in-the-rating-duels) right? No Combatants are judged before that is settled.
+- **BG:** May the agent try up to five other formulas for the Combat rating of a Weapon, beginning with that of question AQ?
+- **BH:** May a later Balance pass look at [what the first shots do in the open](../../implementation/autopilot-studies/balance-pass-2027-01-01.md#in-the-open-the-first-shots-decide)?
 
 The work goes on in this order:
 

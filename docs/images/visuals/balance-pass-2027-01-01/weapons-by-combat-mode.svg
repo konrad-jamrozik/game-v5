@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="492" viewBox="0 0 1060 492" role="img" aria-label="Eleven rows, one for each Weapon, from the highest Combat rating to the lowest. Beside each name stand its Combat rating and its Price. Two dots in each row, Simultaneous and Turn-based, show its Wins against all other Weapons, of 100 fights, and the number for Both stands at the right. The widest gaps belong to the Sniper rifle, the Basic pistol, the Machine gun, and the Laser pistol." data-smallest-text="14">
+<!-- Drawn by visuals/balance-pass-2027-01-01/weapons-by-combat-mode.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-axis{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#9C978A}
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-hit{fill:transparent}
+.v-ideal{fill:none;stroke:#E8E4D8;stroke-width:1.5;stroke-dasharray:5 5}
+.v-join{fill:none;stroke:#3A382F;stroke-width:4}
+.v-secondDot{fill:#F07015;stroke:#0D0D0B;stroke-width:2}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+.v-ink-ink{fill:#E8E4D8}
+</style>
+<rect width="1060" height="492" fill="#0D0D0B"/>
+<path class="v-base" d="M352 78V430"/>
+<path class="v-grid" d="M507 78V430"/>
+<path class="v-grid" d="M662 78V430"/>
+<path class="v-grid" d="M817 78V430"/>
+<path class="v-grid" d="M972 78V430"/>
+<path class="v-ideal" d="M662 78V430"/>
+<path class="v-join" d="M637.2 94H829.4"/>
+<path class="v-join" d="M742.6 126H767.4"/>
+<path class="v-join" d="M668.2 158H823.2"/>
+<path class="v-join" d="M792.2 190H817"/>
+<path class="v-join" d="M612.4 222H637.2"/>
+<path class="v-join" d="M637.2 254H761.2"/>
+<path class="v-join" d="M606.2 286H804.6"/>
+<path class="v-join" d="M457.4 318H569"/>
+<path class="v-join" d="M581.4 350H693"/>
+<path class="v-join" d="M389.2 382H600"/>
+<path class="v-join" d="M432.6 414H699.2"/>
+<path class="v-firstDot" d="M352 19a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<path class="v-secondDot" d="M497.6 19a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/>
+<g class="v-tip"><title>Laser pistol
+Simultaneous: 77 of 100 fights
+Turn-based: 46 of 100 fights</title><circle class="v-firstDot" cx="829.4" cy="94" r="7"/><circle class="v-hit" cx="829.4" cy="94" r="13"/></g>
+<g class="v-tip"><title>Laser pistol
+Simultaneous: 77 of 100 fights
+Turn-based: 46 of 100 fights</title><circle class="v-secondDot" cx="637.2" cy="94" r="7"/><circle class="v-hit" cx="637.2" cy="94" r="13"/></g>
+<g class="v-tip"><title>Laser rifle
+Simultaneous: 63 of 100 fights
+Turn-based: 67 of 100 fights</title><circle class="v-firstDot" cx="742.6" cy="126" r="7"/><circle class="v-hit" cx="742.6" cy="126" r="13"/></g>
+<g class="v-tip"><title>Laser rifle
+Simultaneous: 63 of 100 fights
+Turn-based: 67 of 100 fights</title><circle class="v-secondDot" cx="767.4" cy="126" r="7"/><circle class="v-hit" cx="767.4" cy="126" r="13"/></g>
+<g class="v-tip"><title>Submachine gun
+Simultaneous: 76 of 100 fights
+Turn-based: 51 of 100 fights</title><circle class="v-firstDot" cx="823.2" cy="158" r="7"/><circle class="v-hit" cx="823.2" cy="158" r="13"/></g>
+<g class="v-tip"><title>Submachine gun
+Simultaneous: 76 of 100 fights
+Turn-based: 51 of 100 fights</title><circle class="v-secondDot" cx="668.2" cy="158" r="7"/><circle class="v-hit" cx="668.2" cy="158" r="13"/></g>
+<g class="v-tip"><title>Augmented laser rifle
+Simultaneous: 75 of 100 fights
+Turn-based: 71 of 100 fights</title><circle class="v-firstDot" cx="817" cy="190" r="7"/><circle class="v-hit" cx="817" cy="190" r="13"/></g>
+<g class="v-tip"><title>Augmented laser rifle
+Simultaneous: 75 of 100 fights
+Turn-based: 71 of 100 fights</title><circle class="v-secondDot" cx="792.2" cy="190" r="7"/><circle class="v-hit" cx="792.2" cy="190" r="13"/></g>
+<g class="v-tip"><title>Shotgun
+Simultaneous: 46 of 100 fights
+Turn-based: 42 of 100 fights</title><circle class="v-firstDot" cx="637.2" cy="222" r="7"/><circle class="v-hit" cx="637.2" cy="222" r="13"/></g>
+<g class="v-tip"><title>Shotgun
+Simultaneous: 46 of 100 fights
+Turn-based: 42 of 100 fights</title><circle class="v-secondDot" cx="612.4" cy="222" r="7"/><circle class="v-hit" cx="612.4" cy="222" r="13"/></g>
+<g class="v-tip"><title>Augmented rifle
+Simultaneous: 46 of 100 fights
+Turn-based: 66 of 100 fights</title><circle class="v-firstDot" cx="637.2" cy="254" r="7"/><circle class="v-hit" cx="637.2" cy="254" r="13"/></g>
+<g class="v-tip"><title>Augmented rifle
+Simultaneous: 46 of 100 fights
+Turn-based: 66 of 100 fights</title><circle class="v-secondDot" cx="761.2" cy="254" r="7"/><circle class="v-hit" cx="761.2" cy="254" r="13"/></g>
+<g class="v-tip"><title>Machine gun
+Simultaneous: 41 of 100 fights
+Turn-based: 73 of 100 fights</title><circle class="v-firstDot" cx="606.2" cy="286" r="7"/><circle class="v-hit" cx="606.2" cy="286" r="13"/></g>
+<g class="v-tip"><title>Machine gun
+Simultaneous: 41 of 100 fights
+Turn-based: 73 of 100 fights</title><circle class="v-secondDot" cx="804.6" cy="286" r="7"/><circle class="v-hit" cx="804.6" cy="286" r="13"/></g>
+<g class="v-tip"><title>Combat pistol
+Simultaneous: 35 of 100 fights
+Turn-based: 17 of 100 fights</title><circle class="v-firstDot" cx="569" cy="318" r="7"/><circle class="v-hit" cx="569" cy="318" r="13"/></g>
+<g class="v-tip"><title>Combat pistol
+Simultaneous: 35 of 100 fights
+Turn-based: 17 of 100 fights</title><circle class="v-secondDot" cx="457.4" cy="318" r="7"/><circle class="v-hit" cx="457.4" cy="318" r="13"/></g>
+<g class="v-tip"><title>Rifle
+Simultaneous: 37 of 100 fights
+Turn-based: 55 of 100 fights</title><circle class="v-firstDot" cx="581.4" cy="350" r="7"/><circle class="v-hit" cx="581.4" cy="350" r="13"/></g>
+<g class="v-tip"><title>Rifle
+Simultaneous: 37 of 100 fights
+Turn-based: 55 of 100 fights</title><circle class="v-secondDot" cx="693" cy="350" r="7"/><circle class="v-hit" cx="693" cy="350" r="13"/></g>
+<g class="v-tip"><title>Basic pistol
+Simultaneous: 40 of 100 fights
+Turn-based: 6 of 100 fights</title><circle class="v-firstDot" cx="600" cy="382" r="7"/><circle class="v-hit" cx="600" cy="382" r="13"/></g>
+<g class="v-tip"><title>Basic pistol
+Simultaneous: 40 of 100 fights
+Turn-based: 6 of 100 fights</title><circle class="v-secondDot" cx="389.2" cy="382" r="7"/><circle class="v-hit" cx="389.2" cy="382" r="13"/></g>
+<g class="v-tip"><title>Sniper rifle
+Simultaneous: 13 of 100 fights
+Turn-based: 56 of 100 fights</title><circle class="v-firstDot" cx="432.6" cy="414" r="7"/><circle class="v-hit" cx="432.6" cy="414" r="13"/></g>
+<g class="v-tip"><title>Sniper rifle
+Simultaneous: 13 of 100 fights
+Turn-based: 56 of 100 fights</title><circle class="v-secondDot" cx="699.2" cy="414" r="7"/><circle class="v-hit" cx="699.2" cy="414" r="13"/></g>
+<text class="v-smallNote" x="374" y="24" textLength="93.6" lengthAdjust="spacingAndGlyphs">Simultaneous</text>
+<text class="v-smallNote" x="519.6" y="24" textLength="79.1" lengthAdjust="spacingAndGlyphs">Turn-based</text>
+<text class="v-smallNote v-end" x="258" y="46" textLength="53.6" lengthAdjust="spacingAndGlyphs">Combat</text>
+<text class="v-smallNote v-end" x="258" y="64" textLength="40.5" lengthAdjust="spacingAndGlyphs">rating</text>
+<text class="v-smallNote v-end" x="322" y="64" textLength="35.7" lengthAdjust="spacingAndGlyphs">Price</text>
+<text class="v-smallNote v-end" x="1044" y="64" textLength="32.7" lengthAdjust="spacingAndGlyphs">Both</text>
+<text class="v-tick v-middle" x="352" y="452" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-middle" x="507" y="452" textLength="16.8" lengthAdjust="spacingAndGlyphs">25</text>
+<text class="v-tick v-middle" x="662" y="452" textLength="16.8" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-tick v-middle" x="817" y="452" textLength="16.8" lengthAdjust="spacingAndGlyphs">75</text>
+<text class="v-tick v-middle" x="972" y="452" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-axis v-end" x="972" y="476" textLength="303.8" lengthAdjust="spacingAndGlyphs">Wins against all other Weapons, of 100 fights</text>
+<text class="v-smallBody v-end" x="196" y="100" textLength="80.1" lengthAdjust="spacingAndGlyphs">Laser pistol</text>
+<text class="v-tick v-end" x="258" y="99" textLength="25.2" lengthAdjust="spacingAndGlyphs">145</text>
+<text class="v-tick v-end" x="322" y="99" textLength="25.2" lengthAdjust="spacingAndGlyphs">300</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="99" textLength="16.8" lengthAdjust="spacingAndGlyphs">62</text>
+<text class="v-smallBody v-end" x="196" y="132" textLength="69.3" lengthAdjust="spacingAndGlyphs">Laser rifle</text>
+<text class="v-tick v-end" x="258" y="131" textLength="25.2" lengthAdjust="spacingAndGlyphs">135</text>
+<text class="v-tick v-end" x="322" y="131" textLength="25.2" lengthAdjust="spacingAndGlyphs">800</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="131" textLength="16.8" lengthAdjust="spacingAndGlyphs">65</text>
+<text class="v-smallBody v-end" x="196" y="164" textLength="113.5" lengthAdjust="spacingAndGlyphs">Submachine gun</text>
+<text class="v-tick v-end" x="258" y="163" textLength="25.2" lengthAdjust="spacingAndGlyphs">125</text>
+<text class="v-tick v-end" x="322" y="163" textLength="8.4" lengthAdjust="spacingAndGlyphs">–</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="163" textLength="16.8" lengthAdjust="spacingAndGlyphs">64</text>
+<text class="v-smallBody v-end" x="196" y="196" textLength="146.2" lengthAdjust="spacingAndGlyphs">Augmented laser rifle</text>
+<text class="v-tick v-end" x="258" y="195" textLength="25.2" lengthAdjust="spacingAndGlyphs">125</text>
+<text class="v-tick v-end" x="322" y="195" textLength="42" lengthAdjust="spacingAndGlyphs">1,000</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="195" textLength="16.8" lengthAdjust="spacingAndGlyphs">73</text>
+<text class="v-smallBody v-end" x="196" y="228" textLength="57.4" lengthAdjust="spacingAndGlyphs">Shotgun</text>
+<text class="v-tick v-end" x="258" y="227" textLength="25.2" lengthAdjust="spacingAndGlyphs">115</text>
+<text class="v-tick v-end" x="322" y="227" textLength="8.4" lengthAdjust="spacingAndGlyphs">–</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="227" textLength="16.8" lengthAdjust="spacingAndGlyphs">44</text>
+<text class="v-smallBody v-end" x="196" y="260" textLength="109.7" lengthAdjust="spacingAndGlyphs">Augmented rifle</text>
+<text class="v-tick v-end" x="258" y="259" textLength="25.2" lengthAdjust="spacingAndGlyphs">110</text>
+<text class="v-tick v-end" x="322" y="259" textLength="16.8" lengthAdjust="spacingAndGlyphs">80</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="259" textLength="16.8" lengthAdjust="spacingAndGlyphs">56</text>
+<text class="v-smallBody v-end" x="196" y="292" textLength="85.5" lengthAdjust="spacingAndGlyphs">Machine gun</text>
+<text class="v-tick v-end" x="258" y="291" textLength="25.2" lengthAdjust="spacingAndGlyphs">110</text>
+<text class="v-tick v-end" x="322" y="291" textLength="25.2" lengthAdjust="spacingAndGlyphs">140</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="291" textLength="16.8" lengthAdjust="spacingAndGlyphs">57</text>
+<text class="v-smallBody v-end" x="196" y="324" textLength="95" lengthAdjust="spacingAndGlyphs">Combat pistol</text>
+<text class="v-tick v-end" x="258" y="323" textLength="25.2" lengthAdjust="spacingAndGlyphs">105</text>
+<text class="v-tick v-end" x="322" y="323" textLength="16.8" lengthAdjust="spacingAndGlyphs">10</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="323" textLength="16.8" lengthAdjust="spacingAndGlyphs">26</text>
+<text class="v-smallBody v-end" x="196" y="356" textLength="31.3" lengthAdjust="spacingAndGlyphs">Rifle</text>
+<text class="v-tick v-end" x="258" y="355" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-tick v-end" x="322" y="355" textLength="16.8" lengthAdjust="spacingAndGlyphs">30</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="355" textLength="16.8" lengthAdjust="spacingAndGlyphs">46</text>
+<text class="v-smallBody v-end" x="196" y="388" textLength="79.1" lengthAdjust="spacingAndGlyphs">Basic pistol</text>
+<text class="v-tick v-end" x="258" y="387" textLength="16.8" lengthAdjust="spacingAndGlyphs">85</text>
+<text class="v-tick v-end" x="322" y="387" textLength="8.4" lengthAdjust="spacingAndGlyphs">6</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="387" textLength="16.8" lengthAdjust="spacingAndGlyphs">23</text>
+<text class="v-smallBody v-end" x="196" y="420" textLength="75.1" lengthAdjust="spacingAndGlyphs">Sniper rifle</text>
+<text class="v-tick v-end" x="258" y="419" textLength="16.8" lengthAdjust="spacingAndGlyphs">80</text>
+<text class="v-tick v-end" x="322" y="419" textLength="8.4" lengthAdjust="spacingAndGlyphs">–</text>
+<text class="v-tick v-end v-ink-ink" x="1044" y="419" textLength="16.8" lengthAdjust="spacingAndGlyphs">35</text>
+</svg>

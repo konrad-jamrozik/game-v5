@@ -630,6 +630,7 @@ The newest one stands first. A Balance report is a section of the audit log, and
 
 | Audit log | How it stands | Its Balance reports |
 | --- | --- | --- |
+| [Balance Pass Audit Log, 2027-01-01](../autopilot-studies/balance-pass-2027-01-01.md) | Still open | [2027-01-01](../autopilot-studies/balance-pass-2027-01-01.md#the-balance-report-of-2027-01-01) |
 | [Balance Pass Audit Log, 2026-12-31](../autopilot-studies/balance-pass-2026-12-31.md) | Still open | [2026-12-31](../autopilot-studies/balance-pass-2026-12-31.md#the-balance-report-of-2026-12-31), also as [its page](https://claude.ai/artifact/9TaE8GcpbYpUS4DsjkFEZT) |
 | [Balance Pass Audit Log, 2026-12-29](../autopilot-studies/balance-pass-2026-12-29.md) | Given up | [2026-12-29](../autopilot-studies/balance-pass-2026-12-29.md#the-balance-report-of-2026-12-29), also as [its page](https://claude.ai/artifact/WrPDtj61i5b9fA7nPqyPkr) |
 

@@ -30,11 +30,15 @@ It also keeps the audit log of each Balance pass, which needs no acceptance, bec
 
 [Balance Pass Audit Log, 2026-12-31](balance-pass-2026-12-31.md) answers _how far is the game from its Balance targets now that the first Missions teach the most, new Agents differ, and the Basic Autopilot AI no longer runs out of money?_ It found that a Campaign can be won now, but that the Factions are still ahead of the Agency when the first dangerous Mission sites come up. It suggests eight changes, and this second Balance pass waits for the answers of the Game designer.
 
+## Balance Pass Audit Log, 2027-01-01
+
+[Balance Pass Audit Log, 2027-01-01](balance-pass-2027-01-01.md) answers _does whatever is rated higher or costs more also win more, and does every Attribute matter?_ It found that the Combat rating of a Weapon is mostly right in Simultaneous fights and often wrong in Turn-based ones, and that three Attributes help in no Rating duel. This first Combat rating pass waits for the answers of the Game designer.
+
 A study answers either a general question or one the Game designer names, e.g. whether to deploy more Agents on Missions. A further study is added as a document of its own, named by its date and by the subject of a named question, rather than by changing an earlier one, so that each stays the record of its time. Only the audit log of a Balance pass grows, with each further Balance report, until the Balance pass is done or given up.
 
 # How they relate
 
-A study measures the Autopilot AIs of the Autopilot AIs family with the Autopilot Simulator of the UI family, against their Autopilot AI Expectations, and makes Balancing runs under Balancing of the Mandatory family. The audit log of a Balance pass tells how the whole game was measured by the Balance targets, which Balance Pass of the Mandatory family owns. The Autopilot Lab that the studies of November 2026 name was the tool for it before the Autopilot Simulator.
+A study measures the Autopilot AIs of the Autopilot AIs family with the Autopilot Simulator of the UI family, against their Autopilot AI Expectations, and makes Balancing runs under Balancing of the Mandatory family. The audit log of a Balance pass tells how the whole game, or only its Combat rating, was measured by the Balance targets, which Balance Pass of the Mandatory family owns. The Autopilot Lab that the studies of November 2026 name was the tool for it before the Autopilot Simulator.
 
 <!-- generated:family-diagram:start -->
 

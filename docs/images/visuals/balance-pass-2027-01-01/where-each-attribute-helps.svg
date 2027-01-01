@@ -1,0 +1,813 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1138.63992" height="570" viewBox="0 0 1138.63992 570" role="img" aria-label="A table with a row for each of the twelve Attributes and a column for each of the 14 Rating duels in six groups: In the open, Behind half-walls, With Explosives, Unnoticed, At close quarters, and Tired and out of breath. Each cell says how often whoever has two levels more wins. At the right stand All and the Combat rating. Shooting accuracy is blue in every column but Hand to hand. The rows of Willpower, Throwing accuracy, and Endurance have no bold number. Orange cells stand mostly in the rows of Composure and Reflexes." data-smallest-text="16">
+<!-- Drawn by visuals/balance-pass-2027-01-01/where-each-attribute-helps.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-smallStrong{font:600 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-value{font:500 16px "JetBrains Mono", Consolas, monospace;fill:#E8E4D8}
+.v-firstBand{fill:#4AA3DF;opacity:.25}
+.v-firstDeep{fill:#4AA3DF;opacity:.5}
+.v-raised{fill:#22211C}
+.v-secondBand{fill:#F07015;opacity:.2}
+.v-secondDeep{fill:#F07015;opacity:.45}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1138.63992" height="570" fill="#0D0D0B"/>
+<g class="v-tip"><title>Two levels more Shooting accuracy
+In the open, Near
+Wins 68 of 100 fights
+More than chance explains</title><rect class="v-firstBand" x="159" y="143" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Shooting accuracy
+In the open, Middle
+Wins 75 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="209" y="143" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Shooting accuracy
+In the open, Far
+Wins 88 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="265.5" y="143" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Shooting accuracy
+Behind half-walls, Near
+Wins 67 of 100 fights
+More than chance explains</title><rect class="v-firstBand" x="315.5" y="143" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Shooting accuracy
+Behind half-walls, Middle
+Wins 74 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="365.5" y="143" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Shooting accuracy
+Behind half-walls, Far
+Wins 67 of 100 fights
+More than chance explains</title><rect class="v-firstBand" x="422" y="143" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Shooting accuracy
+With Explosives, Throw in the open
+Wins 68 of 100 fights
+More than chance explains</title><rect class="v-firstBand" x="472" y="143" width="53.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Shooting accuracy
+With Explosives, Throw over half-walls
+Wins 62 of 100 fights
+More than chance explains</title><rect class="v-firstBand" x="527.2" y="143" width="76.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Shooting accuracy
+Unnoticed, Walking toward each other
+Wins 83 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="605.4" y="143" width="64.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Shooting accuracy
+Unnoticed, Creeping up on a guard
+Wins 62 of 100 fights
+More than chance explains</title><rect class="v-firstBand" x="671.8" y="143" width="71.7" height="30"/></g>
+<g class="v-tip"><title>Two levels more Shooting accuracy
+At close quarters, Round the corner
+Wins 71 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="745.5" y="143" width="55.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Shooting accuracy
+At close quarters, Hand to hand
+Wins 49 of 100 fights</title><rect class="v-raised" x="802.7" y="143" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Shooting accuracy
+Tired and out of breath, Race to cover
+Wins 67 of 100 fights
+More than chance explains</title><rect class="v-firstBand" x="852.7" y="143" width="48.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Shooting accuracy
+Tired and out of breath, Shaken
+Wins 76 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="903.1" y="143" width="60.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Composure
+In the open, Near
+Wins 76 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="159" y="175" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Composure
+In the open, Middle
+Wins 67 of 100 fights
+More than chance explains</title><rect class="v-firstBand" x="209" y="175" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Composure
+In the open, Far
+Wins 66 of 100 fights
+More than chance explains</title><rect class="v-firstBand" x="265.5" y="175" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Composure
+Behind half-walls, Near
+Wins 31 of 100 fights</title><rect class="v-secondBand" x="315.5" y="175" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Composure
+Behind half-walls, Middle
+Wins 27 of 100 fights</title><rect class="v-secondDeep" x="365.5" y="175" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Composure
+Behind half-walls, Far
+Wins 37 of 100 fights</title><rect class="v-secondBand" x="422" y="175" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Composure
+With Explosives, Throw in the open
+Wins 54 of 100 fights</title><rect class="v-raised" x="472" y="175" width="53.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Composure
+With Explosives, Throw over half-walls
+Wins 65 of 100 fights
+More than chance explains</title><rect class="v-firstBand" x="527.2" y="175" width="76.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Composure
+Unnoticed, Walking toward each other
+Wins 64 of 100 fights
+More than chance explains</title><rect class="v-firstBand" x="605.4" y="175" width="64.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Composure
+Unnoticed, Creeping up on a guard
+Wins 46 of 100 fights</title><rect class="v-raised" x="671.8" y="175" width="71.7" height="30"/></g>
+<g class="v-tip"><title>Two levels more Composure
+At close quarters, Round the corner
+Wins 73 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="745.5" y="175" width="55.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Composure
+At close quarters, Hand to hand
+Wins 50 of 100 fights</title><rect class="v-raised" x="802.7" y="175" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Composure
+Tired and out of breath, Race to cover
+Wins 27 of 100 fights</title><rect class="v-secondDeep" x="852.7" y="175" width="48.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Composure
+Tired and out of breath, Shaken
+Wins 73 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="903.1" y="175" width="60.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Toughness
+In the open, Near
+Wins 51 of 100 fights</title><rect class="v-raised" x="159" y="207" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Toughness
+In the open, Middle
+Wins 59 of 100 fights</title><rect class="v-firstBand" x="209" y="207" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Toughness
+In the open, Far
+Wins 55 of 100 fights</title><rect class="v-firstBand" x="265.5" y="207" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Toughness
+Behind half-walls, Near
+Wins 66 of 100 fights
+More than chance explains</title><rect class="v-firstBand" x="315.5" y="207" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Toughness
+Behind half-walls, Middle
+Wins 53 of 100 fights</title><rect class="v-raised" x="365.5" y="207" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Toughness
+Behind half-walls, Far
+Wins 62 of 100 fights
+More than chance explains</title><rect class="v-firstBand" x="422" y="207" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Toughness
+With Explosives, Throw in the open
+Wins 57 of 100 fights</title><rect class="v-firstBand" x="472" y="207" width="53.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Toughness
+With Explosives, Throw over half-walls
+Wins 69 of 100 fights
+More than chance explains</title><rect class="v-firstBand" x="527.2" y="207" width="76.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Toughness
+Unnoticed, Walking toward each other
+Wins 56 of 100 fights</title><rect class="v-firstBand" x="605.4" y="207" width="64.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Toughness
+Unnoticed, Creeping up on a guard
+Wins 53 of 100 fights</title><rect class="v-raised" x="671.8" y="207" width="71.7" height="30"/></g>
+<g class="v-tip"><title>Two levels more Toughness
+At close quarters, Round the corner
+Wins 57 of 100 fights</title><rect class="v-firstBand" x="745.5" y="207" width="55.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Toughness
+At close quarters, Hand to hand
+Wins 75 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="802.7" y="207" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Toughness
+Tired and out of breath, Race to cover
+Wins 55 of 100 fights</title><rect class="v-firstBand" x="852.7" y="207" width="48.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Toughness
+Tired and out of breath, Shaken
+Wins 56 of 100 fights</title><rect class="v-firstBand" x="903.1" y="207" width="60.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Reflexes
+In the open, Near
+Wins 44 of 100 fights</title><rect class="v-secondBand" x="159" y="239" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Reflexes
+In the open, Middle
+Wins 24 of 100 fights</title><rect class="v-secondDeep" x="209" y="239" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Reflexes
+In the open, Far
+Wins 42 of 100 fights</title><rect class="v-secondBand" x="265.5" y="239" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Reflexes
+Behind half-walls, Near
+Wins 79 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="315.5" y="239" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Reflexes
+Behind half-walls, Middle
+Wins 68 of 100 fights
+More than chance explains</title><rect class="v-firstBand" x="365.5" y="239" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Reflexes
+Behind half-walls, Far
+Wins 50 of 100 fights</title><rect class="v-raised" x="422" y="239" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Reflexes
+With Explosives, Throw in the open
+Wins 50 of 100 fights</title><rect class="v-raised" x="472" y="239" width="53.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Reflexes
+With Explosives, Throw over half-walls
+Wins 70 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="527.2" y="239" width="76.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Reflexes
+Unnoticed, Walking toward each other
+Wins 25 of 100 fights</title><rect class="v-secondDeep" x="605.4" y="239" width="64.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Reflexes
+Unnoticed, Creeping up on a guard
+Wins 53 of 100 fights</title><rect class="v-raised" x="671.8" y="239" width="71.7" height="30"/></g>
+<g class="v-tip"><title>Two levels more Reflexes
+At close quarters, Round the corner
+Wins 76 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="745.5" y="239" width="55.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Reflexes
+At close quarters, Hand to hand
+Wins 76 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="802.7" y="239" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Reflexes
+Tired and out of breath, Race to cover
+Wins 60 of 100 fights
+More than chance explains</title><rect class="v-firstBand" x="852.7" y="239" width="48.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Reflexes
+Tired and out of breath, Shaken
+Wins 26 of 100 fights</title><rect class="v-secondDeep" x="903.1" y="239" width="60.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Perception
+In the open, Near
+Wins 47 of 100 fights</title><rect class="v-raised" x="159" y="271" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Perception
+In the open, Middle
+Wins 52 of 100 fights</title><rect class="v-raised" x="209" y="271" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Perception
+In the open, Far
+Wins 51 of 100 fights</title><rect class="v-raised" x="265.5" y="271" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Perception
+Behind half-walls, Near
+Wins 55 of 100 fights</title><rect class="v-firstBand" x="315.5" y="271" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Perception
+Behind half-walls, Middle
+Wins 49 of 100 fights</title><rect class="v-raised" x="365.5" y="271" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Perception
+Behind half-walls, Far
+Wins 49 of 100 fights</title><rect class="v-raised" x="422" y="271" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Perception
+With Explosives, Throw in the open
+Wins 49 of 100 fights</title><rect class="v-raised" x="472" y="271" width="53.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Perception
+With Explosives, Throw over half-walls
+Wins 54 of 100 fights</title><rect class="v-raised" x="527.2" y="271" width="76.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Perception
+Unnoticed, Walking toward each other
+Wins 76 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="605.4" y="271" width="64.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Perception
+Unnoticed, Creeping up on a guard
+Wins 63 of 100 fights
+More than chance explains</title><rect class="v-firstBand" x="671.8" y="271" width="71.7" height="30"/></g>
+<g class="v-tip"><title>Two levels more Perception
+At close quarters, Round the corner
+Wins 50 of 100 fights</title><rect class="v-raised" x="745.5" y="271" width="55.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Perception
+At close quarters, Hand to hand
+Wins 52 of 100 fights</title><rect class="v-raised" x="802.7" y="271" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Perception
+Tired and out of breath, Race to cover
+Wins 46 of 100 fights</title><rect class="v-raised" x="852.7" y="271" width="48.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Perception
+Tired and out of breath, Shaken
+Wins 54 of 100 fights</title><rect class="v-raised" x="903.1" y="271" width="60.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Stealth
+In the open, Near
+Wins 49 of 100 fights</title><rect class="v-raised" x="159" y="303" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Stealth
+In the open, Middle
+Wins 52 of 100 fights</title><rect class="v-raised" x="209" y="303" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Stealth
+In the open, Far
+Wins 47 of 100 fights</title><rect class="v-raised" x="265.5" y="303" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Stealth
+Behind half-walls, Near
+Wins 57 of 100 fights</title><rect class="v-firstBand" x="315.5" y="303" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Stealth
+Behind half-walls, Middle
+Wins 47 of 100 fights</title><rect class="v-raised" x="365.5" y="303" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Stealth
+Behind half-walls, Far
+Wins 53 of 100 fights</title><rect class="v-raised" x="422" y="303" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Stealth
+With Explosives, Throw in the open
+Wins 48 of 100 fights</title><rect class="v-raised" x="472" y="303" width="53.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Stealth
+With Explosives, Throw over half-walls
+Wins 48 of 100 fights</title><rect class="v-raised" x="527.2" y="303" width="76.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Stealth
+Unnoticed, Walking toward each other
+Wins 79 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="605.4" y="303" width="64.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Stealth
+Unnoticed, Creeping up on a guard
+Wins 31 of 100 fights</title><rect class="v-secondBand" x="671.8" y="303" width="71.7" height="30"/></g>
+<g class="v-tip"><title>Two levels more Stealth
+At close quarters, Round the corner
+Wins 54 of 100 fights</title><rect class="v-raised" x="745.5" y="303" width="55.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Stealth
+At close quarters, Hand to hand
+Wins 50 of 100 fights</title><rect class="v-raised" x="802.7" y="303" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Stealth
+Tired and out of breath, Race to cover
+Wins 48 of 100 fights</title><rect class="v-raised" x="852.7" y="303" width="48.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Stealth
+Tired and out of breath, Shaken
+Wins 42 of 100 fights</title><rect class="v-secondBand" x="903.1" y="303" width="60.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Speed
+In the open, Near
+Wins 52 of 100 fights</title><rect class="v-raised" x="159" y="335" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Speed
+In the open, Middle
+Wins 54 of 100 fights</title><rect class="v-raised" x="209" y="335" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Speed
+In the open, Far
+Wins 49 of 100 fights</title><rect class="v-raised" x="265.5" y="335" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Speed
+Behind half-walls, Near
+Wins 48 of 100 fights</title><rect class="v-raised" x="315.5" y="335" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Speed
+Behind half-walls, Middle
+Wins 48 of 100 fights</title><rect class="v-raised" x="365.5" y="335" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Speed
+Behind half-walls, Far
+Wins 47 of 100 fights</title><rect class="v-raised" x="422" y="335" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Speed
+With Explosives, Throw in the open
+Wins 56 of 100 fights</title><rect class="v-firstBand" x="472" y="335" width="53.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Speed
+With Explosives, Throw over half-walls
+Wins 50 of 100 fights</title><rect class="v-raised" x="527.2" y="335" width="76.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Speed
+Unnoticed, Walking toward each other
+Wins 47 of 100 fights</title><rect class="v-raised" x="605.4" y="335" width="64.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Speed
+Unnoticed, Creeping up on a guard
+Wins 51 of 100 fights</title><rect class="v-raised" x="671.8" y="335" width="71.7" height="30"/></g>
+<g class="v-tip"><title>Two levels more Speed
+At close quarters, Round the corner
+Wins 78 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="745.5" y="335" width="55.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Speed
+At close quarters, Hand to hand
+Wins 49 of 100 fights</title><rect class="v-raised" x="802.7" y="335" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Speed
+Tired and out of breath, Race to cover
+Wins 70 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="852.7" y="335" width="48.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Speed
+Tired and out of breath, Shaken
+Wins 52 of 100 fights</title><rect class="v-raised" x="903.1" y="335" width="60.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Strength
+In the open, Near
+Wins 49 of 100 fights</title><rect class="v-raised" x="159" y="367" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Strength
+In the open, Middle
+Wins 57 of 100 fights</title><rect class="v-firstBand" x="209" y="367" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Strength
+In the open, Far
+Wins 45 of 100 fights</title><rect class="v-secondBand" x="265.5" y="367" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Strength
+Behind half-walls, Near
+Wins 48 of 100 fights</title><rect class="v-raised" x="315.5" y="367" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Strength
+Behind half-walls, Middle
+Wins 48 of 100 fights</title><rect class="v-raised" x="365.5" y="367" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Strength
+Behind half-walls, Far
+Wins 49 of 100 fights</title><rect class="v-raised" x="422" y="367" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Strength
+With Explosives, Throw in the open
+Wins 55 of 100 fights</title><rect class="v-firstBand" x="472" y="367" width="53.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Strength
+With Explosives, Throw over half-walls
+Wins 48 of 100 fights</title><rect class="v-raised" x="527.2" y="367" width="76.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Strength
+Unnoticed, Walking toward each other
+Wins 30 of 100 fights</title><rect class="v-secondDeep" x="605.4" y="367" width="64.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Strength
+Unnoticed, Creeping up on a guard
+Wins 47 of 100 fights</title><rect class="v-raised" x="671.8" y="367" width="71.7" height="30"/></g>
+<g class="v-tip"><title>Two levels more Strength
+At close quarters, Round the corner
+Wins 75 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="745.5" y="367" width="55.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Strength
+At close quarters, Hand to hand
+Wins 48 of 100 fights</title><rect class="v-raised" x="802.7" y="367" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Strength
+Tired and out of breath, Race to cover
+Wins 85 of 100 fights
+More than chance explains</title><rect class="v-firstDeep" x="852.7" y="367" width="48.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Strength
+Tired and out of breath, Shaken
+Wins 52 of 100 fights</title><rect class="v-raised" x="903.1" y="367" width="60.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Willpower
+In the open, Near
+Wins 51 of 100 fights</title><rect class="v-raised" x="159" y="399" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Willpower
+In the open, Middle
+Wins 54 of 100 fights</title><rect class="v-raised" x="209" y="399" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Willpower
+In the open, Far
+Wins 59 of 100 fights</title><rect class="v-firstBand" x="265.5" y="399" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Willpower
+Behind half-walls, Near
+Wins 45 of 100 fights</title><rect class="v-secondBand" x="315.5" y="399" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Willpower
+Behind half-walls, Middle
+Wins 54 of 100 fights</title><rect class="v-raised" x="365.5" y="399" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Willpower
+Behind half-walls, Far
+Wins 49 of 100 fights</title><rect class="v-raised" x="422" y="399" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Willpower
+With Explosives, Throw in the open
+Wins 52 of 100 fights</title><rect class="v-raised" x="472" y="399" width="53.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Willpower
+With Explosives, Throw over half-walls
+Wins 54 of 100 fights</title><rect class="v-raised" x="527.2" y="399" width="76.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Willpower
+Unnoticed, Walking toward each other
+Wins 51 of 100 fights</title><rect class="v-raised" x="605.4" y="399" width="64.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Willpower
+Unnoticed, Creeping up on a guard
+Wins 52 of 100 fights</title><rect class="v-raised" x="671.8" y="399" width="71.7" height="30"/></g>
+<g class="v-tip"><title>Two levels more Willpower
+At close quarters, Round the corner
+Wins 57 of 100 fights</title><rect class="v-firstBand" x="745.5" y="399" width="55.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Willpower
+At close quarters, Hand to hand
+Wins 50 of 100 fights</title><rect class="v-raised" x="802.7" y="399" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Willpower
+Tired and out of breath, Race to cover
+Wins 51 of 100 fights</title><rect class="v-raised" x="852.7" y="399" width="48.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Willpower
+Tired and out of breath, Shaken
+Wins 52 of 100 fights</title><rect class="v-raised" x="903.1" y="399" width="60.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Throwing accuracy
+In the open, Near
+Wins 48 of 100 fights</title><rect class="v-raised" x="159" y="431" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Throwing accuracy
+In the open, Middle
+Wins 51 of 100 fights</title><rect class="v-raised" x="209" y="431" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Throwing accuracy
+In the open, Far
+Wins 46 of 100 fights</title><rect class="v-raised" x="265.5" y="431" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Throwing accuracy
+Behind half-walls, Near
+Wins 56 of 100 fights</title><rect class="v-firstBand" x="315.5" y="431" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Throwing accuracy
+Behind half-walls, Middle
+Wins 43 of 100 fights</title><rect class="v-secondBand" x="365.5" y="431" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Throwing accuracy
+Behind half-walls, Far
+Wins 50 of 100 fights</title><rect class="v-raised" x="422" y="431" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Throwing accuracy
+With Explosives, Throw in the open
+Wins 57 of 100 fights</title><rect class="v-firstBand" x="472" y="431" width="53.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Throwing accuracy
+With Explosives, Throw over half-walls
+Wins 60 of 100 fights</title><rect class="v-firstBand" x="527.2" y="431" width="76.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Throwing accuracy
+Unnoticed, Walking toward each other
+Wins 46 of 100 fights</title><rect class="v-raised" x="605.4" y="431" width="64.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Throwing accuracy
+Unnoticed, Creeping up on a guard
+Wins 52 of 100 fights</title><rect class="v-raised" x="671.8" y="431" width="71.7" height="30"/></g>
+<g class="v-tip"><title>Two levels more Throwing accuracy
+At close quarters, Round the corner
+Wins 54 of 100 fights</title><rect class="v-raised" x="745.5" y="431" width="55.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Throwing accuracy
+At close quarters, Hand to hand
+Wins 55 of 100 fights</title><rect class="v-firstBand" x="802.7" y="431" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Throwing accuracy
+Tired and out of breath, Race to cover
+Wins 47 of 100 fights</title><rect class="v-raised" x="852.7" y="431" width="48.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Throwing accuracy
+Tired and out of breath, Shaken
+Wins 54 of 100 fights</title><rect class="v-raised" x="903.1" y="431" width="60.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Endurance
+In the open, Near
+Wins 47 of 100 fights</title><rect class="v-raised" x="159" y="463" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Endurance
+In the open, Middle
+Wins 53 of 100 fights</title><rect class="v-raised" x="209" y="463" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Endurance
+In the open, Far
+Wins 51 of 100 fights</title><rect class="v-raised" x="265.5" y="463" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Endurance
+Behind half-walls, Near
+Wins 51 of 100 fights</title><rect class="v-raised" x="315.5" y="463" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Endurance
+Behind half-walls, Middle
+Wins 56 of 100 fights</title><rect class="v-firstBand" x="365.5" y="463" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Endurance
+Behind half-walls, Far
+Wins 47 of 100 fights</title><rect class="v-raised" x="422" y="463" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Endurance
+With Explosives, Throw in the open
+Wins 47 of 100 fights</title><rect class="v-raised" x="472" y="463" width="53.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Endurance
+With Explosives, Throw over half-walls
+Wins 47 of 100 fights</title><rect class="v-raised" x="527.2" y="463" width="76.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Endurance
+Unnoticed, Walking toward each other
+Wins 55 of 100 fights</title><rect class="v-firstBand" x="605.4" y="463" width="64.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Endurance
+Unnoticed, Creeping up on a guard
+Wins 49 of 100 fights</title><rect class="v-raised" x="671.8" y="463" width="71.7" height="30"/></g>
+<g class="v-tip"><title>Two levels more Endurance
+At close quarters, Round the corner
+Wins 50 of 100 fights</title><rect class="v-raised" x="745.5" y="463" width="55.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Endurance
+At close quarters, Hand to hand
+Wins 52 of 100 fights</title><rect class="v-raised" x="802.7" y="463" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Endurance
+Tired and out of breath, Race to cover
+Wins 58 of 100 fights</title><rect class="v-firstBand" x="852.7" y="463" width="48.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Endurance
+Tired and out of breath, Shaken
+Wins 48 of 100 fights</title><rect class="v-raised" x="903.1" y="463" width="60.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Melee skill
+In the open, Near
+Wins 52 of 100 fights</title><rect class="v-raised" x="159" y="495" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Melee skill
+In the open, Middle
+Wins 55 of 100 fights</title><rect class="v-firstBand" x="209" y="495" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Melee skill
+In the open, Far
+Wins 51 of 100 fights</title><rect class="v-raised" x="265.5" y="495" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Melee skill
+Behind half-walls, Near
+Wins 49 of 100 fights</title><rect class="v-raised" x="315.5" y="495" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Melee skill
+Behind half-walls, Middle
+Wins 44 of 100 fights</title><rect class="v-secondBand" x="365.5" y="495" width="54.5" height="30"/></g>
+<g class="v-tip"><title>Two levels more Melee skill
+Behind half-walls, Far
+Wins 47 of 100 fights</title><rect class="v-raised" x="422" y="495" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Melee skill
+With Explosives, Throw in the open
+Wins 44 of 100 fights</title><rect class="v-secondBand" x="472" y="495" width="53.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Melee skill
+With Explosives, Throw over half-walls
+Wins 49 of 100 fights</title><rect class="v-raised" x="527.2" y="495" width="76.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Melee skill
+Unnoticed, Walking toward each other
+Wins 48 of 100 fights</title><rect class="v-raised" x="605.4" y="495" width="64.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Melee skill
+Unnoticed, Creeping up on a guard
+Wins 47 of 100 fights</title><rect class="v-raised" x="671.8" y="495" width="71.7" height="30"/></g>
+<g class="v-tip"><title>Two levels more Melee skill
+At close quarters, Round the corner
+Wins 52 of 100 fights</title><rect class="v-raised" x="745.5" y="495" width="55.2" height="30"/></g>
+<g class="v-tip"><title>Two levels more Melee skill
+At close quarters, Hand to hand
+Wins 68 of 100 fights
+More than chance explains</title><rect class="v-firstBand" x="802.7" y="495" width="48" height="30"/></g>
+<g class="v-tip"><title>Two levels more Melee skill
+Tired and out of breath, Race to cover
+Wins 46 of 100 fights</title><rect class="v-raised" x="852.7" y="495" width="48.4" height="30"/></g>
+<g class="v-tip"><title>Two levels more Melee skill
+Tired and out of breath, Shaken
+Wins 50 of 100 fights</title><rect class="v-raised" x="903.1" y="495" width="60.5" height="30"/></g>
+<path class="v-firstDeep" d="M158 546h24v14h-24Z"/>
+<path class="v-firstBand" d="M303.6 546h24v14h-24Z"/>
+<path class="v-raised" d="M418.7 546h24v14h-24Z"/>
+<path class="v-secondBand" d="M534.9 546h24v14h-24Z"/>
+<path class="v-secondDeep" d="M648 546h24v14h-24Z"/>
+<text class="v-smallNote v-middle" x="183" y="130" textLength="32.8" lengthAdjust="spacingAndGlyphs">Near</text>
+<text class="v-smallStrong v-middle" x="236.3" y="22" textLength="76.7" lengthAdjust="spacingAndGlyphs">In the open</text>
+<text class="v-smallNote v-middle" x="236.3" y="130" textLength="44.5" lengthAdjust="spacingAndGlyphs">Middle</text>
+<text class="v-smallNote v-middle" x="289.5" y="130" textLength="22.7" lengthAdjust="spacingAndGlyphs">Far</text>
+<text class="v-smallNote v-middle" x="339.5" y="130" textLength="32.8" lengthAdjust="spacingAndGlyphs">Near</text>
+<text class="v-smallStrong v-middle" x="392.8" y="22" textLength="119.8" lengthAdjust="spacingAndGlyphs">Behind half-walls</text>
+<text class="v-smallNote v-middle" x="392.8" y="130" textLength="44.5" lengthAdjust="spacingAndGlyphs">Middle</text>
+<text class="v-smallNote v-middle" x="446" y="130" textLength="22.7" lengthAdjust="spacingAndGlyphs">Far</text>
+<text class="v-smallNote v-middle" x="498.6" y="94" textLength="43.2" lengthAdjust="spacingAndGlyphs">Throw</text>
+<text class="v-smallNote v-middle" x="498.6" y="112" textLength="38.3" lengthAdjust="spacingAndGlyphs">in the</text>
+<text class="v-smallNote v-middle" x="498.6" y="130" textLength="34.2" lengthAdjust="spacingAndGlyphs">open</text>
+<text class="v-smallStrong v-middle" x="537.7" y="22" textLength="110.4" lengthAdjust="spacingAndGlyphs">With Explosives</text>
+<text class="v-smallNote v-middle" x="565.3" y="94" textLength="43.2" lengthAdjust="spacingAndGlyphs">Throw</text>
+<text class="v-smallNote v-middle" x="565.3" y="112" textLength="30.2" lengthAdjust="spacingAndGlyphs">over</text>
+<text class="v-smallNote v-middle" x="565.3" y="130" textLength="66.2" lengthAdjust="spacingAndGlyphs">half-walls</text>
+<text class="v-smallNote v-middle" x="637.6" y="76" textLength="54.4" lengthAdjust="spacingAndGlyphs">Walking</text>
+<text class="v-smallNote v-middle" x="637.6" y="94" textLength="48.1" lengthAdjust="spacingAndGlyphs">toward</text>
+<text class="v-smallNote v-middle" x="637.6" y="112" textLength="33.1" lengthAdjust="spacingAndGlyphs">each</text>
+<text class="v-smallNote v-middle" x="637.6" y="130" textLength="37" lengthAdjust="spacingAndGlyphs">other</text>
+<text class="v-smallStrong v-middle" x="674.5" y="22" textLength="71.6" lengthAdjust="spacingAndGlyphs">Unnoticed</text>
+<text class="v-smallNote v-middle" x="707.7" y="94" textLength="61.7" lengthAdjust="spacingAndGlyphs">Creeping</text>
+<text class="v-smallNote v-middle" x="707.7" y="112" textLength="48.6" lengthAdjust="spacingAndGlyphs">up on a</text>
+<text class="v-smallNote v-middle" x="707.7" y="130" textLength="39.3" lengthAdjust="spacingAndGlyphs">guard</text>
+<text class="v-smallNote v-middle" x="773.1" y="94" textLength="43.8" lengthAdjust="spacingAndGlyphs">Round</text>
+<text class="v-smallNote v-middle" x="773.1" y="112" textLength="22.6" lengthAdjust="spacingAndGlyphs">the</text>
+<text class="v-smallNote v-middle" x="773.1" y="130" textLength="45.2" lengthAdjust="spacingAndGlyphs">corner</text>
+<text class="v-smallStrong v-middle" x="798.1" y="22" textLength="56.5" lengthAdjust="spacingAndGlyphs">At close</text>
+<text class="v-smallStrong v-middle" x="798.1" y="40" textLength="59.7" lengthAdjust="spacingAndGlyphs">quarters</text>
+<text class="v-smallNote v-middle" x="826.7" y="94" textLength="35.5" lengthAdjust="spacingAndGlyphs">Hand</text>
+<text class="v-smallNote v-middle" x="826.7" y="112" textLength="14.3" lengthAdjust="spacingAndGlyphs">to</text>
+<text class="v-smallNote v-middle" x="826.7" y="130" textLength="33.6" lengthAdjust="spacingAndGlyphs">hand</text>
+<text class="v-smallNote v-middle" x="876.9" y="94" textLength="34.3" lengthAdjust="spacingAndGlyphs">Race</text>
+<text class="v-smallNote v-middle" x="876.9" y="112" textLength="14.3" lengthAdjust="spacingAndGlyphs">to</text>
+<text class="v-smallNote v-middle" x="876.9" y="130" textLength="38.4" lengthAdjust="spacingAndGlyphs">cover</text>
+<text class="v-smallStrong v-middle" x="908.2" y="22" textLength="91.5" lengthAdjust="spacingAndGlyphs">Tired and out</text>
+<text class="v-smallStrong v-middle" x="908.2" y="40" textLength="63.8" lengthAdjust="spacingAndGlyphs">of breath</text>
+<text class="v-smallNote v-middle" x="933.4" y="130" textLength="50.5" lengthAdjust="spacingAndGlyphs">Shaken</text>
+<text class="v-smallNote v-end" x="1048.6" y="130" textLength="16.8" lengthAdjust="spacingAndGlyphs">All</text>
+<text class="v-smallNote v-end" x="1124.6" y="112" textLength="53.6" lengthAdjust="spacingAndGlyphs">Combat</text>
+<text class="v-smallNote v-end" x="1124.6" y="130" textLength="40.5" lengthAdjust="spacingAndGlyphs">rating</text>
+<text class="v-smallBody v-end" x="146" y="164" textLength="126.9" lengthAdjust="spacingAndGlyphs">Shooting accuracy</text>
+<text class="v-smallStrong v-middle" x="183" y="164" textLength="16.7" lengthAdjust="spacingAndGlyphs">68</text>
+<text class="v-smallStrong v-middle" x="236.3" y="164" textLength="16" lengthAdjust="spacingAndGlyphs">75</text>
+<text class="v-smallStrong v-middle" x="289.5" y="164" textLength="16.8" lengthAdjust="spacingAndGlyphs">88</text>
+<text class="v-smallStrong v-middle" x="339.5" y="164" textLength="16" lengthAdjust="spacingAndGlyphs">67</text>
+<text class="v-smallStrong v-middle" x="392.8" y="164" textLength="16.9" lengthAdjust="spacingAndGlyphs">74</text>
+<text class="v-smallStrong v-middle" x="446" y="164" textLength="16" lengthAdjust="spacingAndGlyphs">67</text>
+<text class="v-smallStrong v-middle" x="498.6" y="164" textLength="16.7" lengthAdjust="spacingAndGlyphs">68</text>
+<text class="v-smallStrong v-middle" x="565.3" y="164" textLength="17" lengthAdjust="spacingAndGlyphs">62</text>
+<text class="v-smallStrong v-middle" x="637.6" y="164" textLength="16.8" lengthAdjust="spacingAndGlyphs">83</text>
+<text class="v-smallStrong v-middle" x="707.7" y="164" textLength="17" lengthAdjust="spacingAndGlyphs">62</text>
+<text class="v-smallStrong v-middle" x="773.1" y="164" textLength="13.3" lengthAdjust="spacingAndGlyphs">71</text>
+<text class="v-smallNote v-middle" x="826.7" y="164" textLength="16.9" lengthAdjust="spacingAndGlyphs">49</text>
+<text class="v-smallStrong v-middle" x="876.9" y="164" textLength="16" lengthAdjust="spacingAndGlyphs">67</text>
+<text class="v-smallStrong v-middle" x="933.4" y="164" textLength="16" lengthAdjust="spacingAndGlyphs">76</text>
+<text class="v-value v-end" x="1048.6" y="164" textLength="19.2" lengthAdjust="spacingAndGlyphs">69</text>
+<text class="v-value v-end" x="1124.6" y="164" textLength="48" lengthAdjust="spacingAndGlyphs">1.23×</text>
+<text class="v-smallBody v-end" x="146" y="196" textLength="78.6" lengthAdjust="spacingAndGlyphs">Composure</text>
+<text class="v-smallStrong v-middle" x="183" y="196" textLength="16" lengthAdjust="spacingAndGlyphs">76</text>
+<text class="v-smallStrong v-middle" x="236.3" y="196" textLength="16" lengthAdjust="spacingAndGlyphs">67</text>
+<text class="v-smallStrong v-middle" x="289.5" y="196" textLength="16.7" lengthAdjust="spacingAndGlyphs">66</text>
+<text class="v-smallNote v-middle" x="339.5" y="196" textLength="13.6" lengthAdjust="spacingAndGlyphs">31</text>
+<text class="v-smallNote v-middle" x="392.8" y="196" textLength="15.9" lengthAdjust="spacingAndGlyphs">27</text>
+<text class="v-smallNote v-middle" x="446" y="196" textLength="15.6" lengthAdjust="spacingAndGlyphs">37</text>
+<text class="v-smallNote v-middle" x="498.6" y="196" textLength="16.8" lengthAdjust="spacingAndGlyphs">54</text>
+<text class="v-smallStrong v-middle" x="565.3" y="196" textLength="16.7" lengthAdjust="spacingAndGlyphs">65</text>
+<text class="v-smallStrong v-middle" x="637.6" y="196" textLength="17.6" lengthAdjust="spacingAndGlyphs">64</text>
+<text class="v-smallNote v-middle" x="707.7" y="196" textLength="16.8" lengthAdjust="spacingAndGlyphs">46</text>
+<text class="v-smallStrong v-middle" x="773.1" y="196" textLength="16.1" lengthAdjust="spacingAndGlyphs">73</text>
+<text class="v-smallNote v-middle" x="826.7" y="196" textLength="17" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-smallNote v-middle" x="876.9" y="196" textLength="15.9" lengthAdjust="spacingAndGlyphs">27</text>
+<text class="v-smallStrong v-middle" x="933.4" y="196" textLength="16.1" lengthAdjust="spacingAndGlyphs">73</text>
+<text class="v-value v-end" x="1048.6" y="196" textLength="19.2" lengthAdjust="spacingAndGlyphs">54</text>
+<text class="v-value v-end" x="1124.6" y="196" textLength="48" lengthAdjust="spacingAndGlyphs">1.14×</text>
+<text class="v-smallBody v-end" x="146" y="228" textLength="75" lengthAdjust="spacingAndGlyphs">Toughness</text>
+<text class="v-smallNote v-middle" x="183" y="228" textLength="13.6" lengthAdjust="spacingAndGlyphs">51</text>
+<text class="v-smallNote v-middle" x="236.3" y="228" textLength="16.3" lengthAdjust="spacingAndGlyphs">59</text>
+<text class="v-smallNote v-middle" x="289.5" y="228" textLength="16.2" lengthAdjust="spacingAndGlyphs">55</text>
+<text class="v-smallStrong v-middle" x="339.5" y="228" textLength="16.7" lengthAdjust="spacingAndGlyphs">66</text>
+<text class="v-smallNote v-middle" x="392.8" y="228" textLength="16.2" lengthAdjust="spacingAndGlyphs">53</text>
+<text class="v-smallStrong v-middle" x="446" y="228" textLength="17" lengthAdjust="spacingAndGlyphs">62</text>
+<text class="v-smallNote v-middle" x="498.6" y="228" textLength="15.6" lengthAdjust="spacingAndGlyphs">57</text>
+<text class="v-smallStrong v-middle" x="565.3" y="228" textLength="16.6" lengthAdjust="spacingAndGlyphs">69</text>
+<text class="v-smallNote v-middle" x="637.6" y="228" textLength="16.2" lengthAdjust="spacingAndGlyphs">56</text>
+<text class="v-smallNote v-middle" x="707.7" y="228" textLength="16.2" lengthAdjust="spacingAndGlyphs">53</text>
+<text class="v-smallNote v-middle" x="773.1" y="228" textLength="15.6" lengthAdjust="spacingAndGlyphs">57</text>
+<text class="v-smallStrong v-middle" x="826.7" y="228" textLength="16" lengthAdjust="spacingAndGlyphs">75</text>
+<text class="v-smallNote v-middle" x="876.9" y="228" textLength="16.2" lengthAdjust="spacingAndGlyphs">55</text>
+<text class="v-smallNote v-middle" x="933.4" y="228" textLength="16.2" lengthAdjust="spacingAndGlyphs">56</text>
+<text class="v-value v-end" x="1048.6" y="228" textLength="19.2" lengthAdjust="spacingAndGlyphs">59</text>
+<text class="v-value v-end" x="1124.6" y="228" textLength="48" lengthAdjust="spacingAndGlyphs">1.13×</text>
+<text class="v-smallBody v-end" x="146" y="260" textLength="59.2" lengthAdjust="spacingAndGlyphs">Reflexes</text>
+<text class="v-smallNote v-middle" x="183" y="260" textLength="17.4" lengthAdjust="spacingAndGlyphs">44</text>
+<text class="v-smallNote v-middle" x="236.3" y="260" textLength="17.1" lengthAdjust="spacingAndGlyphs">24</text>
+<text class="v-smallNote v-middle" x="289.5" y="260" textLength="17.1" lengthAdjust="spacingAndGlyphs">42</text>
+<text class="v-smallStrong v-middle" x="339.5" y="260" textLength="16" lengthAdjust="spacingAndGlyphs">79</text>
+<text class="v-smallStrong v-middle" x="392.8" y="260" textLength="16.7" lengthAdjust="spacingAndGlyphs">68</text>
+<text class="v-smallNote v-middle" x="446" y="260" textLength="17" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-smallNote v-middle" x="498.6" y="260" textLength="17" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-smallStrong v-middle" x="565.3" y="260" textLength="16.6" lengthAdjust="spacingAndGlyphs">70</text>
+<text class="v-smallNote v-middle" x="637.6" y="260" textLength="16.5" lengthAdjust="spacingAndGlyphs">25</text>
+<text class="v-smallNote v-middle" x="707.7" y="260" textLength="16.2" lengthAdjust="spacingAndGlyphs">53</text>
+<text class="v-smallStrong v-middle" x="773.1" y="260" textLength="16" lengthAdjust="spacingAndGlyphs">76</text>
+<text class="v-smallStrong v-middle" x="826.7" y="260" textLength="16" lengthAdjust="spacingAndGlyphs">76</text>
+<text class="v-smallStrong v-middle" x="876.9" y="260" textLength="17.3" lengthAdjust="spacingAndGlyphs">60</text>
+<text class="v-smallNote v-middle" x="933.4" y="260" textLength="16.6" lengthAdjust="spacingAndGlyphs">26</text>
+<text class="v-value v-end" x="1048.6" y="260" textLength="19.2" lengthAdjust="spacingAndGlyphs">53</text>
+<text class="v-value v-end" x="1124.6" y="260" textLength="48" lengthAdjust="spacingAndGlyphs">1.08×</text>
+<text class="v-smallBody v-end" x="146" y="292" textLength="75.6" lengthAdjust="spacingAndGlyphs">Perception</text>
+<text class="v-smallNote v-middle" x="183" y="292" textLength="16.1" lengthAdjust="spacingAndGlyphs">47</text>
+<text class="v-smallNote v-middle" x="236.3" y="292" textLength="16.5" lengthAdjust="spacingAndGlyphs">52</text>
+<text class="v-smallNote v-middle" x="289.5" y="292" textLength="13.6" lengthAdjust="spacingAndGlyphs">51</text>
+<text class="v-smallNote v-middle" x="339.5" y="292" textLength="16.2" lengthAdjust="spacingAndGlyphs">55</text>
+<text class="v-smallNote v-middle" x="392.8" y="292" textLength="16.9" lengthAdjust="spacingAndGlyphs">49</text>
+<text class="v-smallNote v-middle" x="446" y="292" textLength="16.9" lengthAdjust="spacingAndGlyphs">49</text>
+<text class="v-smallNote v-middle" x="498.6" y="292" textLength="16.9" lengthAdjust="spacingAndGlyphs">49</text>
+<text class="v-smallNote v-middle" x="565.3" y="292" textLength="16.8" lengthAdjust="spacingAndGlyphs">54</text>
+<text class="v-smallStrong v-middle" x="637.6" y="292" textLength="16" lengthAdjust="spacingAndGlyphs">76</text>
+<text class="v-smallStrong v-middle" x="707.7" y="292" textLength="16.7" lengthAdjust="spacingAndGlyphs">63</text>
+<text class="v-smallNote v-middle" x="773.1" y="292" textLength="17" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-smallNote v-middle" x="826.7" y="292" textLength="16.5" lengthAdjust="spacingAndGlyphs">52</text>
+<text class="v-smallNote v-middle" x="876.9" y="292" textLength="16.8" lengthAdjust="spacingAndGlyphs">46</text>
+<text class="v-smallNote v-middle" x="933.4" y="292" textLength="16.8" lengthAdjust="spacingAndGlyphs">54</text>
+<text class="v-value v-end" x="1048.6" y="292" textLength="19.2" lengthAdjust="spacingAndGlyphs">54</text>
+<text class="v-value v-end" x="1124.6" y="292" textLength="48" lengthAdjust="spacingAndGlyphs">1.06×</text>
+<text class="v-smallBody v-end" x="146" y="324" textLength="49.3" lengthAdjust="spacingAndGlyphs">Stealth</text>
+<text class="v-smallNote v-middle" x="183" y="324" textLength="16.9" lengthAdjust="spacingAndGlyphs">49</text>
+<text class="v-smallNote v-middle" x="236.3" y="324" textLength="16.5" lengthAdjust="spacingAndGlyphs">52</text>
+<text class="v-smallNote v-middle" x="289.5" y="324" textLength="16.1" lengthAdjust="spacingAndGlyphs">47</text>
+<text class="v-smallNote v-middle" x="339.5" y="324" textLength="15.6" lengthAdjust="spacingAndGlyphs">57</text>
+<text class="v-smallNote v-middle" x="392.8" y="324" textLength="16.1" lengthAdjust="spacingAndGlyphs">47</text>
+<text class="v-smallNote v-middle" x="446" y="324" textLength="16.2" lengthAdjust="spacingAndGlyphs">53</text>
+<text class="v-smallNote v-middle" x="498.6" y="324" textLength="16.9" lengthAdjust="spacingAndGlyphs">48</text>
+<text class="v-smallNote v-middle" x="565.3" y="324" textLength="16.9" lengthAdjust="spacingAndGlyphs">48</text>
+<text class="v-smallStrong v-middle" x="637.6" y="324" textLength="16" lengthAdjust="spacingAndGlyphs">79</text>
+<text class="v-smallNote v-middle" x="707.7" y="324" textLength="13.6" lengthAdjust="spacingAndGlyphs">31</text>
+<text class="v-smallNote v-middle" x="773.1" y="324" textLength="16.8" lengthAdjust="spacingAndGlyphs">54</text>
+<text class="v-smallNote v-middle" x="826.7" y="324" textLength="17" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-smallNote v-middle" x="876.9" y="324" textLength="16.9" lengthAdjust="spacingAndGlyphs">48</text>
+<text class="v-smallNote v-middle" x="933.4" y="324" textLength="17.1" lengthAdjust="spacingAndGlyphs">42</text>
+<text class="v-value v-end" x="1048.6" y="324" textLength="19.2" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-value v-end" x="1124.6" y="324" textLength="48" lengthAdjust="spacingAndGlyphs">1.04×</text>
+<text class="v-smallBody v-end" x="146" y="356" textLength="43.3" lengthAdjust="spacingAndGlyphs">Speed</text>
+<text class="v-smallNote v-middle" x="183" y="356" textLength="16.5" lengthAdjust="spacingAndGlyphs">52</text>
+<text class="v-smallNote v-middle" x="236.3" y="356" textLength="16.8" lengthAdjust="spacingAndGlyphs">54</text>
+<text class="v-smallNote v-middle" x="289.5" y="356" textLength="16.9" lengthAdjust="spacingAndGlyphs">49</text>
+<text class="v-smallNote v-middle" x="339.5" y="356" textLength="16.9" lengthAdjust="spacingAndGlyphs">48</text>
+<text class="v-smallNote v-middle" x="392.8" y="356" textLength="16.9" lengthAdjust="spacingAndGlyphs">48</text>
+<text class="v-smallNote v-middle" x="446" y="356" textLength="16.1" lengthAdjust="spacingAndGlyphs">47</text>
+<text class="v-smallNote v-middle" x="498.6" y="356" textLength="16.2" lengthAdjust="spacingAndGlyphs">56</text>
+<text class="v-smallNote v-middle" x="565.3" y="356" textLength="17" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-smallNote v-middle" x="637.6" y="356" textLength="16.1" lengthAdjust="spacingAndGlyphs">47</text>
+<text class="v-smallNote v-middle" x="707.7" y="356" textLength="13.6" lengthAdjust="spacingAndGlyphs">51</text>
+<text class="v-smallStrong v-middle" x="773.1" y="356" textLength="16.1" lengthAdjust="spacingAndGlyphs">78</text>
+<text class="v-smallNote v-middle" x="826.7" y="356" textLength="16.9" lengthAdjust="spacingAndGlyphs">49</text>
+<text class="v-smallStrong v-middle" x="876.9" y="356" textLength="16.6" lengthAdjust="spacingAndGlyphs">70</text>
+<text class="v-smallNote v-middle" x="933.4" y="356" textLength="16.5" lengthAdjust="spacingAndGlyphs">52</text>
+<text class="v-value v-end" x="1048.6" y="356" textLength="19.2" lengthAdjust="spacingAndGlyphs">54</text>
+<text class="v-value v-end" x="1124.6" y="356" textLength="48" lengthAdjust="spacingAndGlyphs">1.02×</text>
+<text class="v-smallBody v-end" x="146" y="388" textLength="60.2" lengthAdjust="spacingAndGlyphs">Strength</text>
+<text class="v-smallNote v-middle" x="183" y="388" textLength="16.9" lengthAdjust="spacingAndGlyphs">49</text>
+<text class="v-smallNote v-middle" x="236.3" y="388" textLength="15.6" lengthAdjust="spacingAndGlyphs">57</text>
+<text class="v-smallNote v-middle" x="289.5" y="388" textLength="16.8" lengthAdjust="spacingAndGlyphs">45</text>
+<text class="v-smallNote v-middle" x="339.5" y="388" textLength="16.9" lengthAdjust="spacingAndGlyphs">48</text>
+<text class="v-smallNote v-middle" x="392.8" y="388" textLength="16.9" lengthAdjust="spacingAndGlyphs">48</text>
+<text class="v-smallNote v-middle" x="446" y="388" textLength="16.9" lengthAdjust="spacingAndGlyphs">49</text>
+<text class="v-smallNote v-middle" x="498.6" y="388" textLength="16.2" lengthAdjust="spacingAndGlyphs">55</text>
+<text class="v-smallNote v-middle" x="565.3" y="388" textLength="16.9" lengthAdjust="spacingAndGlyphs">48</text>
+<text class="v-smallNote v-middle" x="637.6" y="388" textLength="17" lengthAdjust="spacingAndGlyphs">30</text>
+<text class="v-smallNote v-middle" x="707.7" y="388" textLength="16.1" lengthAdjust="spacingAndGlyphs">47</text>
+<text class="v-smallStrong v-middle" x="773.1" y="388" textLength="16" lengthAdjust="spacingAndGlyphs">75</text>
+<text class="v-smallNote v-middle" x="826.7" y="388" textLength="16.9" lengthAdjust="spacingAndGlyphs">48</text>
+<text class="v-smallStrong v-middle" x="876.9" y="388" textLength="16.8" lengthAdjust="spacingAndGlyphs">85</text>
+<text class="v-smallNote v-middle" x="933.4" y="388" textLength="16.5" lengthAdjust="spacingAndGlyphs">52</text>
+<text class="v-value v-end" x="1048.6" y="388" textLength="19.2" lengthAdjust="spacingAndGlyphs">53</text>
+<text class="v-value v-end" x="1124.6" y="388" textLength="48" lengthAdjust="spacingAndGlyphs">1.02×</text>
+<text class="v-smallBody v-end" x="146" y="420" textLength="67.9" lengthAdjust="spacingAndGlyphs">Willpower</text>
+<text class="v-smallNote v-middle" x="183" y="420" textLength="13.6" lengthAdjust="spacingAndGlyphs">51</text>
+<text class="v-smallNote v-middle" x="236.3" y="420" textLength="16.8" lengthAdjust="spacingAndGlyphs">54</text>
+<text class="v-smallNote v-middle" x="289.5" y="420" textLength="16.3" lengthAdjust="spacingAndGlyphs">59</text>
+<text class="v-smallNote v-middle" x="339.5" y="420" textLength="16.8" lengthAdjust="spacingAndGlyphs">45</text>
+<text class="v-smallNote v-middle" x="392.8" y="420" textLength="16.8" lengthAdjust="spacingAndGlyphs">54</text>
+<text class="v-smallNote v-middle" x="446" y="420" textLength="16.9" lengthAdjust="spacingAndGlyphs">49</text>
+<text class="v-smallNote v-middle" x="498.6" y="420" textLength="16.5" lengthAdjust="spacingAndGlyphs">52</text>
+<text class="v-smallNote v-middle" x="565.3" y="420" textLength="16.8" lengthAdjust="spacingAndGlyphs">54</text>
+<text class="v-smallNote v-middle" x="637.6" y="420" textLength="13.6" lengthAdjust="spacingAndGlyphs">51</text>
+<text class="v-smallNote v-middle" x="707.7" y="420" textLength="16.5" lengthAdjust="spacingAndGlyphs">52</text>
+<text class="v-smallNote v-middle" x="773.1" y="420" textLength="15.6" lengthAdjust="spacingAndGlyphs">57</text>
+<text class="v-smallNote v-middle" x="826.7" y="420" textLength="17" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-smallNote v-middle" x="876.9" y="420" textLength="13.6" lengthAdjust="spacingAndGlyphs">51</text>
+<text class="v-smallNote v-middle" x="933.4" y="420" textLength="16.5" lengthAdjust="spacingAndGlyphs">52</text>
+<text class="v-value v-end" x="1048.6" y="420" textLength="19.2" lengthAdjust="spacingAndGlyphs">52</text>
+<text class="v-value v-end" x="1124.6" y="420" textLength="48" lengthAdjust="spacingAndGlyphs">1.02×</text>
+<text class="v-smallBody v-end" x="146" y="452" textLength="129.4" lengthAdjust="spacingAndGlyphs">Throwing accuracy</text>
+<text class="v-smallNote v-middle" x="183" y="452" textLength="16.9" lengthAdjust="spacingAndGlyphs">48</text>
+<text class="v-smallNote v-middle" x="236.3" y="452" textLength="13.6" lengthAdjust="spacingAndGlyphs">51</text>
+<text class="v-smallNote v-middle" x="289.5" y="452" textLength="16.8" lengthAdjust="spacingAndGlyphs">46</text>
+<text class="v-smallNote v-middle" x="339.5" y="452" textLength="16.2" lengthAdjust="spacingAndGlyphs">56</text>
+<text class="v-smallNote v-middle" x="392.8" y="452" textLength="16.8" lengthAdjust="spacingAndGlyphs">43</text>
+<text class="v-smallNote v-middle" x="446" y="452" textLength="17" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-smallNote v-middle" x="498.6" y="452" textLength="15.6" lengthAdjust="spacingAndGlyphs">57</text>
+<text class="v-smallNote v-middle" x="565.3" y="452" textLength="17" lengthAdjust="spacingAndGlyphs">60</text>
+<text class="v-smallNote v-middle" x="637.6" y="452" textLength="16.8" lengthAdjust="spacingAndGlyphs">46</text>
+<text class="v-smallNote v-middle" x="707.7" y="452" textLength="16.5" lengthAdjust="spacingAndGlyphs">52</text>
+<text class="v-smallNote v-middle" x="773.1" y="452" textLength="16.8" lengthAdjust="spacingAndGlyphs">54</text>
+<text class="v-smallNote v-middle" x="826.7" y="452" textLength="16.2" lengthAdjust="spacingAndGlyphs">55</text>
+<text class="v-smallNote v-middle" x="876.9" y="452" textLength="16.1" lengthAdjust="spacingAndGlyphs">47</text>
+<text class="v-smallNote v-middle" x="933.4" y="452" textLength="16.8" lengthAdjust="spacingAndGlyphs">54</text>
+<text class="v-value v-end" x="1048.6" y="452" textLength="19.2" lengthAdjust="spacingAndGlyphs">52</text>
+<text class="v-value v-end" x="1124.6" y="452" textLength="48" lengthAdjust="spacingAndGlyphs">1.02×</text>
+<text class="v-smallBody v-end" x="146" y="484" textLength="74" lengthAdjust="spacingAndGlyphs">Endurance</text>
+<text class="v-smallNote v-middle" x="183" y="484" textLength="16.1" lengthAdjust="spacingAndGlyphs">47</text>
+<text class="v-smallNote v-middle" x="236.3" y="484" textLength="16.2" lengthAdjust="spacingAndGlyphs">53</text>
+<text class="v-smallNote v-middle" x="289.5" y="484" textLength="13.6" lengthAdjust="spacingAndGlyphs">51</text>
+<text class="v-smallNote v-middle" x="339.5" y="484" textLength="13.6" lengthAdjust="spacingAndGlyphs">51</text>
+<text class="v-smallNote v-middle" x="392.8" y="484" textLength="16.2" lengthAdjust="spacingAndGlyphs">56</text>
+<text class="v-smallNote v-middle" x="446" y="484" textLength="16.1" lengthAdjust="spacingAndGlyphs">47</text>
+<text class="v-smallNote v-middle" x="498.6" y="484" textLength="16.1" lengthAdjust="spacingAndGlyphs">47</text>
+<text class="v-smallNote v-middle" x="565.3" y="484" textLength="16.1" lengthAdjust="spacingAndGlyphs">47</text>
+<text class="v-smallNote v-middle" x="637.6" y="484" textLength="16.2" lengthAdjust="spacingAndGlyphs">55</text>
+<text class="v-smallNote v-middle" x="707.7" y="484" textLength="16.9" lengthAdjust="spacingAndGlyphs">49</text>
+<text class="v-smallNote v-middle" x="773.1" y="484" textLength="17" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-smallNote v-middle" x="826.7" y="484" textLength="16.5" lengthAdjust="spacingAndGlyphs">52</text>
+<text class="v-smallNote v-middle" x="876.9" y="484" textLength="16.3" lengthAdjust="spacingAndGlyphs">58</text>
+<text class="v-smallNote v-middle" x="933.4" y="484" textLength="16.9" lengthAdjust="spacingAndGlyphs">48</text>
+<text class="v-value v-end" x="1048.6" y="484" textLength="19.2" lengthAdjust="spacingAndGlyphs">51</text>
+<text class="v-value v-end" x="1124.6" y="484" textLength="48" lengthAdjust="spacingAndGlyphs">1.02×</text>
+<text class="v-smallBody v-end" x="146" y="516" textLength="70" lengthAdjust="spacingAndGlyphs">Melee skill</text>
+<text class="v-smallNote v-middle" x="183" y="516" textLength="16.5" lengthAdjust="spacingAndGlyphs">52</text>
+<text class="v-smallNote v-middle" x="236.3" y="516" textLength="16.2" lengthAdjust="spacingAndGlyphs">55</text>
+<text class="v-smallNote v-middle" x="289.5" y="516" textLength="13.6" lengthAdjust="spacingAndGlyphs">51</text>
+<text class="v-smallNote v-middle" x="339.5" y="516" textLength="16.9" lengthAdjust="spacingAndGlyphs">49</text>
+<text class="v-smallNote v-middle" x="392.8" y="516" textLength="17.4" lengthAdjust="spacingAndGlyphs">44</text>
+<text class="v-smallNote v-middle" x="446" y="516" textLength="16.1" lengthAdjust="spacingAndGlyphs">47</text>
+<text class="v-smallNote v-middle" x="498.6" y="516" textLength="17.4" lengthAdjust="spacingAndGlyphs">44</text>
+<text class="v-smallNote v-middle" x="565.3" y="516" textLength="16.9" lengthAdjust="spacingAndGlyphs">49</text>
+<text class="v-smallNote v-middle" x="637.6" y="516" textLength="16.9" lengthAdjust="spacingAndGlyphs">48</text>
+<text class="v-smallNote v-middle" x="707.7" y="516" textLength="16.1" lengthAdjust="spacingAndGlyphs">47</text>
+<text class="v-smallNote v-middle" x="773.1" y="516" textLength="16.5" lengthAdjust="spacingAndGlyphs">52</text>
+<text class="v-smallStrong v-middle" x="826.7" y="516" textLength="16.7" lengthAdjust="spacingAndGlyphs">68</text>
+<text class="v-smallNote v-middle" x="876.9" y="516" textLength="16.8" lengthAdjust="spacingAndGlyphs">46</text>
+<text class="v-smallNote v-middle" x="933.4" y="516" textLength="17" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-value v-end" x="1048.6" y="516" textLength="19.2" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-value v-end" x="1124.6" y="516" textLength="48" lengthAdjust="spacingAndGlyphs">1.02×</text>
+<text class="v-smallNote" x="190" y="558" textLength="83.6" lengthAdjust="spacingAndGlyphs">70 and more</text>
+<text class="v-smallNote" x="335.6" y="558" textLength="53.2" lengthAdjust="spacingAndGlyphs">55 to 69</text>
+<text class="v-smallNote" x="450.7" y="558" textLength="54.2" lengthAdjust="spacingAndGlyphs">46 to 54</text>
+<text class="v-smallNote" x="566.9" y="558" textLength="51" lengthAdjust="spacingAndGlyphs">31 to 45</text>
+<text class="v-smallNote" x="680" y="558" textLength="75.7" lengthAdjust="spacingAndGlyphs">30 and less</text>
+</svg>

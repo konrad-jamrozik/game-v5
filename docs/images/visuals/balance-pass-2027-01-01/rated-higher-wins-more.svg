@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="454" viewBox="0 0 1060 454" role="img" aria-label="Two charts beside each other. In each, the axis below says How many times as high the Combat rating is, and the axis at the left says Wins of the Weapon that is rated higher, of 100 fights. At 50 a dashed line says Both win equally often. By Combat mode: the line Simultaneous rises from 54 to 85. The line Turn-based stays just below 50 up to 1.13 times, and then lies between 62 and 68. By distance: the lines Near, 6 Tiles, Middle, 12 Tiles, and Far, 20 Tiles lie close together, and only at the right end the line Far stays behind." data-smallest-text="14">
+<!-- Drawn by visuals/balance-pass-2027-01-01/rated-higher-wins-more.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-axis{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#9C978A}
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-tick{font:400 14px "JetBrains Mono", Consolas, monospace;fill:#9C978A}
+.v-base{fill:none;stroke:#9C978A;stroke-width:1.2}
+.v-first{fill:none;stroke:#4AA3DF;stroke-width:2.5;stroke-linejoin:round}
+.v-firstDot{fill:#4AA3DF;stroke:#0D0D0B;stroke-width:2}
+.v-grid{fill:none;stroke:#2B2A24;stroke-width:1}
+.v-hit{fill:transparent}
+.v-ideal{fill:none;stroke:#E8E4D8;stroke-width:1.5;stroke-dasharray:5 5}
+.v-second{fill:none;stroke:#F07015;stroke-width:2.5;stroke-linejoin:round}
+.v-secondDot{fill:#F07015;stroke:#0D0D0B;stroke-width:2}
+.v-third{fill:none;stroke:#B8B3A6;stroke-width:2.5;stroke-linejoin:round}
+.v-thirdDot{fill:#B8B3A6;stroke:#0D0D0B;stroke-width:2}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1060" height="454" fill="#0D0D0B"/>
+<path class="v-base" d="M56 392H486"/>
+<path class="v-grid" d="M56 317H486"/>
+<path class="v-grid" d="M56 242H486"/>
+<path class="v-grid" d="M56 167H486"/>
+<path class="v-grid" d="M56 92H486"/>
+<path class="v-ideal" d="M56 242H486"/>
+<path class="v-first" d="M107.9 230L164.9 185L233.2 167L310.2 170L446.6 137"/>
+<path class="v-second" d="M107.9 248L164.9 245L233.2 191L310.2 206L446.6 188"/>
+<path class="v-base" d="M604 392H1034"/>
+<path class="v-grid" d="M604 317H1034"/>
+<path class="v-grid" d="M604 242H1034"/>
+<path class="v-grid" d="M604 167H1034"/>
+<path class="v-grid" d="M604 92H1034"/>
+<path class="v-ideal" d="M604 242H1034"/>
+<path class="v-first" d="M655.9 236L712.9 215L781.2 182L858.2 185L994.6 146"/>
+<path class="v-second" d="M655.9 236L712.9 218L781.2 182L858.2 188L994.6 155"/>
+<path class="v-third" d="M655.9 242L712.9 215L781.2 173L858.2 191L994.6 182"/>
+<path class="v-first" d="M56 51h30"/>
+<path class="v-second" d="M217.6 51h30"/>
+<g class="v-tip"><title>Simultaneous
+1.06 times as high: wins 54 of 100 fights, ±3
+11 pairs of Weapons</title><circle class="v-firstDot" cx="107.9" cy="230" r="7"/><circle class="v-hit" cx="107.9" cy="230" r="13"/></g>
+<g class="v-tip"><title>Simultaneous
+1.13 times as high: wins 69 of 100 fights, ±3
+10 pairs of Weapons</title><circle class="v-firstDot" cx="164.9" cy="185" r="7"/><circle class="v-hit" cx="164.9" cy="185" r="13"/></g>
+<g class="v-tip"><title>Simultaneous
+1.22 times as high: wins 75 of 100 fights, ±2
+11 pairs of Weapons</title><circle class="v-firstDot" cx="233.2" cy="167" r="7"/><circle class="v-hit" cx="233.2" cy="167" r="13"/></g>
+<g class="v-tip"><title>Simultaneous
+1.33 times as high: wins 74 of 100 fights, ±3
+10 pairs of Weapons</title><circle class="v-firstDot" cx="310.2" cy="170" r="7"/><circle class="v-hit" cx="310.2" cy="170" r="13"/></g>
+<g class="v-tip"><title>Simultaneous
+1.55 times as high: wins 85 of 100 fights, ±2
+11 pairs of Weapons</title><circle class="v-firstDot" cx="446.6" cy="137" r="7"/><circle class="v-hit" cx="446.6" cy="137" r="13"/></g>
+<g class="v-tip"><title>Turn-based
+1.06 times as high: wins 48 of 100 fights, ±3
+11 pairs of Weapons</title><circle class="v-secondDot" cx="107.9" cy="248" r="7"/><circle class="v-hit" cx="107.9" cy="248" r="13"/></g>
+<g class="v-tip"><title>Turn-based
+1.13 times as high: wins 49 of 100 fights, ±3
+10 pairs of Weapons</title><circle class="v-secondDot" cx="164.9" cy="245" r="7"/><circle class="v-hit" cx="164.9" cy="245" r="13"/></g>
+<g class="v-tip"><title>Turn-based
+1.22 times as high: wins 67 of 100 fights, ±3
+11 pairs of Weapons</title><circle class="v-secondDot" cx="233.2" cy="191" r="7"/><circle class="v-hit" cx="233.2" cy="191" r="13"/></g>
+<g class="v-tip"><title>Turn-based
+1.33 times as high: wins 62 of 100 fights, ±3
+10 pairs of Weapons</title><circle class="v-secondDot" cx="310.2" cy="206" r="7"/><circle class="v-hit" cx="310.2" cy="206" r="13"/></g>
+<g class="v-tip"><title>Turn-based
+1.55 times as high: wins 68 of 100 fights, ±3
+11 pairs of Weapons</title><circle class="v-secondDot" cx="446.6" cy="188" r="7"/><circle class="v-hit" cx="446.6" cy="188" r="13"/></g>
+<path class="v-first" d="M604 51h30"/>
+<path class="v-second" d="M756 51h30"/>
+<path class="v-third" d="M925.6 51h30"/>
+<g class="v-tip"><title>Near, 6 Tiles
+1.06 times as high: wins 52 of 100 fights, ±4
+11 pairs of Weapons</title><circle class="v-firstDot" cx="655.9" cy="236" r="7"/><circle class="v-hit" cx="655.9" cy="236" r="13"/></g>
+<g class="v-tip"><title>Near, 6 Tiles
+1.13 times as high: wins 59 of 100 fights, ±4
+10 pairs of Weapons</title><circle class="v-firstDot" cx="712.9" cy="215" r="7"/><circle class="v-hit" cx="712.9" cy="215" r="13"/></g>
+<g class="v-tip"><title>Near, 6 Tiles
+1.22 times as high: wins 70 of 100 fights, ±3
+11 pairs of Weapons</title><circle class="v-firstDot" cx="781.2" cy="182" r="7"/><circle class="v-hit" cx="781.2" cy="182" r="13"/></g>
+<g class="v-tip"><title>Near, 6 Tiles
+1.33 times as high: wins 69 of 100 fights, ±4
+10 pairs of Weapons</title><circle class="v-firstDot" cx="858.2" cy="185" r="7"/><circle class="v-hit" cx="858.2" cy="185" r="13"/></g>
+<g class="v-tip"><title>Near, 6 Tiles
+1.55 times as high: wins 82 of 100 fights, ±3
+11 pairs of Weapons</title><circle class="v-firstDot" cx="994.6" cy="146" r="7"/><circle class="v-hit" cx="994.6" cy="146" r="13"/></g>
+<g class="v-tip"><title>Middle, 12 Tiles
+1.06 times as high: wins 52 of 100 fights, ±4
+11 pairs of Weapons</title><circle class="v-secondDot" cx="655.9" cy="236" r="7"/><circle class="v-hit" cx="655.9" cy="236" r="13"/></g>
+<g class="v-tip"><title>Middle, 12 Tiles
+1.13 times as high: wins 58 of 100 fights, ±4
+10 pairs of Weapons</title><circle class="v-secondDot" cx="712.9" cy="218" r="7"/><circle class="v-hit" cx="712.9" cy="218" r="13"/></g>
+<g class="v-tip"><title>Middle, 12 Tiles
+1.22 times as high: wins 70 of 100 fights, ±4
+11 pairs of Weapons</title><circle class="v-secondDot" cx="781.2" cy="182" r="7"/><circle class="v-hit" cx="781.2" cy="182" r="13"/></g>
+<g class="v-tip"><title>Middle, 12 Tiles
+1.33 times as high: wins 68 of 100 fights, ±4
+10 pairs of Weapons</title><circle class="v-secondDot" cx="858.2" cy="188" r="7"/><circle class="v-hit" cx="858.2" cy="188" r="13"/></g>
+<g class="v-tip"><title>Middle, 12 Tiles
+1.55 times as high: wins 79 of 100 fights, ±3
+11 pairs of Weapons</title><circle class="v-secondDot" cx="994.6" cy="155" r="7"/><circle class="v-hit" cx="994.6" cy="155" r="13"/></g>
+<g class="v-tip"><title>Far, 20 Tiles
+1.06 times as high: wins 50 of 100 fights, ±3
+11 pairs of Weapons</title><circle class="v-thirdDot" cx="655.9" cy="242" r="7"/><circle class="v-hit" cx="655.9" cy="242" r="13"/></g>
+<g class="v-tip"><title>Far, 20 Tiles
+1.13 times as high: wins 59 of 100 fights, ±4
+10 pairs of Weapons</title><circle class="v-thirdDot" cx="712.9" cy="215" r="7"/><circle class="v-hit" cx="712.9" cy="215" r="13"/></g>
+<g class="v-tip"><title>Far, 20 Tiles
+1.22 times as high: wins 73 of 100 fights, ±3
+11 pairs of Weapons</title><circle class="v-thirdDot" cx="781.2" cy="173" r="7"/><circle class="v-hit" cx="781.2" cy="173" r="13"/></g>
+<g class="v-tip"><title>Far, 20 Tiles
+1.33 times as high: wins 67 of 100 fights, ±4
+10 pairs of Weapons</title><circle class="v-thirdDot" cx="858.2" cy="191" r="7"/><circle class="v-hit" cx="858.2" cy="191" r="13"/></g>
+<g class="v-tip"><title>Far, 20 Tiles
+1.55 times as high: wins 70 of 100 fights, ±3
+11 pairs of Weapons</title><circle class="v-thirdDot" cx="994.6" cy="182" r="7"/><circle class="v-hit" cx="994.6" cy="182" r="13"/></g>
+<text class="v-name" x="56" y="24" textLength="116.9" lengthAdjust="spacingAndGlyphs">By Combat mode</text>
+<text class="v-smallNote" x="94" y="56" textLength="93.6" lengthAdjust="spacingAndGlyphs">Simultaneous</text>
+<text class="v-smallNote" x="255.6" y="56" textLength="79.1" lengthAdjust="spacingAndGlyphs">Turn-based</text>
+<text class="v-tick v-end" x="46" y="397" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-end" x="46" y="322" textLength="16.8" lengthAdjust="spacingAndGlyphs">25</text>
+<text class="v-tick v-end" x="46" y="247" textLength="16.8" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-tick v-end" x="46" y="172" textLength="16.8" lengthAdjust="spacingAndGlyphs">75</text>
+<text class="v-tick v-end" x="46" y="97" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-tick v-middle" x="56" y="414" textLength="16.8" lengthAdjust="spacingAndGlyphs">1×</text>
+<text class="v-tick v-middle" x="141" y="414" textLength="33.6" lengthAdjust="spacingAndGlyphs">1.1×</text>
+<text class="v-tick v-middle" x="218.5" y="414" textLength="33.6" lengthAdjust="spacingAndGlyphs">1.2×</text>
+<text class="v-tick v-middle" x="289.9" y="414" textLength="33.6" lengthAdjust="spacingAndGlyphs">1.3×</text>
+<text class="v-tick v-middle" x="355.9" y="414" textLength="33.6" lengthAdjust="spacingAndGlyphs">1.4×</text>
+<text class="v-tick v-middle" x="417.4" y="414" textLength="33.6" lengthAdjust="spacingAndGlyphs">1.5×</text>
+<text class="v-tick v-middle" x="474.9" y="414" textLength="33.6" lengthAdjust="spacingAndGlyphs">1.6×</text>
+<text class="v-axis v-end" x="486" y="438" textLength="304.5" lengthAdjust="spacingAndGlyphs">How many times as high the Combat rating is</text>
+<text class="v-axis" x="56" y="76" textLength="359.6" lengthAdjust="spacingAndGlyphs">Wins of the Weapon that is rated higher, of 100 fights</text>
+<text class="v-smallNote v-end" x="478" y="266" textLength="151" lengthAdjust="spacingAndGlyphs">Both win equally often</text>
+<text class="v-name" x="604" y="24" textLength="81.1" lengthAdjust="spacingAndGlyphs">By distance</text>
+<text class="v-smallNote" x="642" y="56" textLength="84" lengthAdjust="spacingAndGlyphs">Near, 6 Tiles</text>
+<text class="v-smallNote" x="794" y="56" textLength="101.5" lengthAdjust="spacingAndGlyphs">Middle, 12 Tiles</text>
+<text class="v-smallNote" x="963.6" y="56" textLength="83.1" lengthAdjust="spacingAndGlyphs">Far, 20 Tiles</text>
+<text class="v-tick v-end" x="594" y="397" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text class="v-tick v-end" x="594" y="322" textLength="16.8" lengthAdjust="spacingAndGlyphs">25</text>
+<text class="v-tick v-end" x="594" y="247" textLength="16.8" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-tick v-end" x="594" y="172" textLength="16.8" lengthAdjust="spacingAndGlyphs">75</text>
+<text class="v-tick v-end" x="594" y="97" textLength="25.2" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-tick v-middle" x="604" y="414" textLength="16.8" lengthAdjust="spacingAndGlyphs">1×</text>
+<text class="v-tick v-middle" x="689" y="414" textLength="33.6" lengthAdjust="spacingAndGlyphs">1.1×</text>
+<text class="v-tick v-middle" x="766.5" y="414" textLength="33.6" lengthAdjust="spacingAndGlyphs">1.2×</text>
+<text class="v-tick v-middle" x="837.9" y="414" textLength="33.6" lengthAdjust="spacingAndGlyphs">1.3×</text>
+<text class="v-tick v-middle" x="903.9" y="414" textLength="33.6" lengthAdjust="spacingAndGlyphs">1.4×</text>
+<text class="v-tick v-middle" x="965.4" y="414" textLength="33.6" lengthAdjust="spacingAndGlyphs">1.5×</text>
+<text class="v-tick v-middle" x="1022.9" y="414" textLength="33.6" lengthAdjust="spacingAndGlyphs">1.6×</text>
+<text class="v-axis v-end" x="1034" y="438" textLength="304.5" lengthAdjust="spacingAndGlyphs">How many times as high the Combat rating is</text>
+<text class="v-axis" x="604" y="76" textLength="359.6" lengthAdjust="spacingAndGlyphs">Wins of the Weapon that is rated higher, of 100 fights</text>
+<text class="v-smallNote v-end" x="1026" y="266" textLength="151" lengthAdjust="spacingAndGlyphs">Both win equally often</text>
+</svg>

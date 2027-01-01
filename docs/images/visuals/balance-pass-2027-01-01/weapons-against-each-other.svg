@@ -1,0 +1,402 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="474" viewBox="0 0 1060 474" role="img" aria-label="A table of eleven by eleven cells, with the same Weapons in the rows and in the columns, from the highest Combat rating to the lowest. Each cell says how often the Weapon of its row wins against that of its column, and the cells from one corner to the other are empty. To the right of these most cells are blue, and below them most are orange. Five numbers to the right are bold and orange: the Laser rifle against the Augmented laser rifle, the Shotgun against the Augmented rifle and against the Machine gun, the Combat pistol against the Rifle, and the Basic pistol against the Sniper rifle." data-smallest-text="16">
+<!-- Drawn by visuals/balance-pass-2027-01-01/weapons-against-each-other.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-smallStrong{font:600 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-value{font:500 16px "JetBrains Mono", Consolas, monospace;fill:#E8E4D8}
+.v-firstBand{fill:#4AA3DF;opacity:.25}
+.v-firstDeep{fill:#4AA3DF;opacity:.5}
+.v-raised{fill:#22211C}
+.v-secondBand{fill:#F07015;opacity:.2}
+.v-secondDeep{fill:#F07015;opacity:.45}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1060" height="474" fill="#0D0D0B"/>
+<g class="v-tip"><title>Laser pistol against Laser rifle
+Wins 55 of 100 fights</title><rect class="v-firstBand" x="305" y="79" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser pistol against Submachine gun
+Wins 49 of 100 fights</title><rect class="v-raised" x="379" y="79" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser pistol against Augmented laser rifle
+Wins 39 of 100 fights</title><rect class="v-secondBand" x="453" y="79" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser pistol against Shotgun
+Wins 65 of 100 fights</title><rect class="v-firstBand" x="527" y="79" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser pistol against Augmented rifle
+Wins 45 of 100 fights</title><rect class="v-secondBand" x="601" y="79" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser pistol against Machine gun
+Wins 51 of 100 fights</title><rect class="v-raised" x="675" y="79" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser pistol against Combat pistol
+Wins 89 of 100 fights</title><rect class="v-firstDeep" x="749" y="79" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser pistol against Rifle
+Wins 60 of 100 fights</title><rect class="v-firstBand" x="823" y="79" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser pistol against Basic pistol
+Wins 93 of 100 fights</title><rect class="v-firstDeep" x="897" y="79" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser pistol against Sniper rifle
+Wins 72 of 100 fights</title><rect class="v-firstDeep" x="971" y="79" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser rifle against Laser pistol
+Wins 45 of 100 fights</title><rect class="v-secondBand" x="231" y="111" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser rifle against Submachine gun
+Wins 43 of 100 fights</title><rect class="v-secondBand" x="379" y="111" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser rifle against Augmented laser rifle
+Wins 38 of 100 fights</title><rect class="v-secondBand" x="453" y="111" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser rifle against Shotgun
+Wins 76 of 100 fights</title><rect class="v-firstDeep" x="527" y="111" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser rifle against Augmented rifle
+Wins 63 of 100 fights</title><rect class="v-firstBand" x="601" y="111" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser rifle against Machine gun
+Wins 61 of 100 fights</title><rect class="v-firstBand" x="675" y="111" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser rifle against Combat pistol
+Wins 85 of 100 fights</title><rect class="v-firstDeep" x="749" y="111" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser rifle against Rifle
+Wins 75 of 100 fights</title><rect class="v-firstDeep" x="823" y="111" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser rifle against Basic pistol
+Wins 83 of 100 fights</title><rect class="v-firstDeep" x="897" y="111" width="72" height="30"/></g>
+<g class="v-tip"><title>Laser rifle against Sniper rifle
+Wins 81 of 100 fights</title><rect class="v-firstDeep" x="971" y="111" width="72" height="30"/></g>
+<g class="v-tip"><title>Submachine gun against Laser pistol
+Wins 51 of 100 fights</title><rect class="v-raised" x="231" y="143" width="72" height="30"/></g>
+<g class="v-tip"><title>Submachine gun against Laser rifle
+Wins 57 of 100 fights</title><rect class="v-firstBand" x="305" y="143" width="72" height="30"/></g>
+<g class="v-tip"><title>Submachine gun against Augmented laser rifle
+Wins 50 of 100 fights</title><rect class="v-raised" x="453" y="143" width="72" height="30"/></g>
+<g class="v-tip"><title>Submachine gun against Shotgun
+Wins 60 of 100 fights</title><rect class="v-firstBand" x="527" y="143" width="72" height="30"/></g>
+<g class="v-tip"><title>Submachine gun against Augmented rifle
+Wins 59 of 100 fights</title><rect class="v-firstBand" x="601" y="143" width="72" height="30"/></g>
+<g class="v-tip"><title>Submachine gun against Machine gun
+Wins 55 of 100 fights</title><rect class="v-firstBand" x="675" y="143" width="72" height="30"/></g>
+<g class="v-tip"><title>Submachine gun against Combat pistol
+Wins 86 of 100 fights</title><rect class="v-firstDeep" x="749" y="143" width="72" height="30"/></g>
+<g class="v-tip"><title>Submachine gun against Rifle
+Wins 66 of 100 fights</title><rect class="v-firstBand" x="823" y="143" width="72" height="30"/></g>
+<g class="v-tip"><title>Submachine gun against Basic pistol
+Wins 84 of 100 fights</title><rect class="v-firstDeep" x="897" y="143" width="72" height="30"/></g>
+<g class="v-tip"><title>Submachine gun against Sniper rifle
+Wins 68 of 100 fights</title><rect class="v-firstBand" x="971" y="143" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented laser rifle against Laser pistol
+Wins 61 of 100 fights</title><rect class="v-firstBand" x="231" y="175" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented laser rifle against Laser rifle
+Wins 63 of 100 fights</title><rect class="v-firstBand" x="305" y="175" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented laser rifle against Submachine gun
+Wins 50 of 100 fights</title><rect class="v-raised" x="379" y="175" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented laser rifle against Shotgun
+Wins 78 of 100 fights</title><rect class="v-firstDeep" x="527" y="175" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented laser rifle against Augmented rifle
+Wins 74 of 100 fights</title><rect class="v-firstDeep" x="601" y="175" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented laser rifle against Machine gun
+Wins 69 of 100 fights</title><rect class="v-firstBand" x="675" y="175" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented laser rifle against Combat pistol
+Wins 88 of 100 fights</title><rect class="v-firstDeep" x="749" y="175" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented laser rifle against Rifle
+Wins 78 of 100 fights</title><rect class="v-firstDeep" x="823" y="175" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented laser rifle against Basic pistol
+Wins 84 of 100 fights</title><rect class="v-firstDeep" x="897" y="175" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented laser rifle against Sniper rifle
+Wins 81 of 100 fights</title><rect class="v-firstDeep" x="971" y="175" width="72" height="30"/></g>
+<g class="v-tip"><title>Shotgun against Laser pistol
+Wins 35 of 100 fights</title><rect class="v-secondBand" x="231" y="207" width="72" height="30"/></g>
+<g class="v-tip"><title>Shotgun against Laser rifle
+Wins 24 of 100 fights</title><rect class="v-secondDeep" x="305" y="207" width="72" height="30"/></g>
+<g class="v-tip"><title>Shotgun against Submachine gun
+Wins 40 of 100 fights</title><rect class="v-secondBand" x="379" y="207" width="72" height="30"/></g>
+<g class="v-tip"><title>Shotgun against Augmented laser rifle
+Wins 22 of 100 fights</title><rect class="v-secondDeep" x="453" y="207" width="72" height="30"/></g>
+<g class="v-tip"><title>Shotgun against Augmented rifle
+Wins 36 of 100 fights</title><rect class="v-secondBand" x="601" y="207" width="72" height="30"/></g>
+<g class="v-tip"><title>Shotgun against Machine gun
+Wins 38 of 100 fights</title><rect class="v-secondBand" x="675" y="207" width="72" height="30"/></g>
+<g class="v-tip"><title>Shotgun against Combat pistol
+Wins 72 of 100 fights</title><rect class="v-firstDeep" x="749" y="207" width="72" height="30"/></g>
+<g class="v-tip"><title>Shotgun against Rifle
+Wins 45 of 100 fights</title><rect class="v-secondBand" x="823" y="207" width="72" height="30"/></g>
+<g class="v-tip"><title>Shotgun against Basic pistol
+Wins 77 of 100 fights</title><rect class="v-firstDeep" x="897" y="207" width="72" height="30"/></g>
+<g class="v-tip"><title>Shotgun against Sniper rifle
+Wins 51 of 100 fights</title><rect class="v-raised" x="971" y="207" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented rifle against Laser pistol
+Wins 55 of 100 fights</title><rect class="v-firstBand" x="231" y="239" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented rifle against Laser rifle
+Wins 37 of 100 fights</title><rect class="v-secondBand" x="305" y="239" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented rifle against Submachine gun
+Wins 41 of 100 fights</title><rect class="v-secondBand" x="379" y="239" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented rifle against Augmented laser rifle
+Wins 26 of 100 fights</title><rect class="v-secondDeep" x="453" y="239" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented rifle against Shotgun
+Wins 64 of 100 fights</title><rect class="v-firstBand" x="527" y="239" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented rifle against Machine gun
+Wins 45 of 100 fights</title><rect class="v-secondBand" x="675" y="239" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented rifle against Combat pistol
+Wins 76 of 100 fights</title><rect class="v-firstDeep" x="749" y="239" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented rifle against Rifle
+Wins 68 of 100 fights</title><rect class="v-firstBand" x="823" y="239" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented rifle against Basic pistol
+Wins 74 of 100 fights</title><rect class="v-firstDeep" x="897" y="239" width="72" height="30"/></g>
+<g class="v-tip"><title>Augmented rifle against Sniper rifle
+Wins 77 of 100 fights</title><rect class="v-firstDeep" x="971" y="239" width="72" height="30"/></g>
+<g class="v-tip"><title>Machine gun against Laser pistol
+Wins 49 of 100 fights</title><rect class="v-raised" x="231" y="271" width="72" height="30"/></g>
+<g class="v-tip"><title>Machine gun against Laser rifle
+Wins 39 of 100 fights</title><rect class="v-secondBand" x="305" y="271" width="72" height="30"/></g>
+<g class="v-tip"><title>Machine gun against Submachine gun
+Wins 45 of 100 fights</title><rect class="v-secondBand" x="379" y="271" width="72" height="30"/></g>
+<g class="v-tip"><title>Machine gun against Augmented laser rifle
+Wins 31 of 100 fights</title><rect class="v-secondBand" x="453" y="271" width="72" height="30"/></g>
+<g class="v-tip"><title>Machine gun against Shotgun
+Wins 63 of 100 fights</title><rect class="v-firstBand" x="527" y="271" width="72" height="30"/></g>
+<g class="v-tip"><title>Machine gun against Augmented rifle
+Wins 55 of 100 fights</title><rect class="v-firstBand" x="601" y="271" width="72" height="30"/></g>
+<g class="v-tip"><title>Machine gun against Combat pistol
+Wins 74 of 100 fights</title><rect class="v-firstDeep" x="749" y="271" width="72" height="30"/></g>
+<g class="v-tip"><title>Machine gun against Rifle
+Wins 58 of 100 fights</title><rect class="v-firstBand" x="823" y="271" width="72" height="30"/></g>
+<g class="v-tip"><title>Machine gun against Basic pistol
+Wins 76 of 100 fights</title><rect class="v-firstDeep" x="897" y="271" width="72" height="30"/></g>
+<g class="v-tip"><title>Machine gun against Sniper rifle
+Wins 78 of 100 fights</title><rect class="v-firstDeep" x="971" y="271" width="72" height="30"/></g>
+<g class="v-tip"><title>Combat pistol against Laser pistol
+Wins 11 of 100 fights</title><rect class="v-secondDeep" x="231" y="303" width="72" height="30"/></g>
+<g class="v-tip"><title>Combat pistol against Laser rifle
+Wins 15 of 100 fights</title><rect class="v-secondDeep" x="305" y="303" width="72" height="30"/></g>
+<g class="v-tip"><title>Combat pistol against Submachine gun
+Wins 14 of 100 fights</title><rect class="v-secondDeep" x="379" y="303" width="72" height="30"/></g>
+<g class="v-tip"><title>Combat pistol against Augmented laser rifle
+Wins 12 of 100 fights</title><rect class="v-secondDeep" x="453" y="303" width="72" height="30"/></g>
+<g class="v-tip"><title>Combat pistol against Shotgun
+Wins 28 of 100 fights</title><rect class="v-secondDeep" x="527" y="303" width="72" height="30"/></g>
+<g class="v-tip"><title>Combat pistol against Augmented rifle
+Wins 24 of 100 fights</title><rect class="v-secondDeep" x="601" y="303" width="72" height="30"/></g>
+<g class="v-tip"><title>Combat pistol against Machine gun
+Wins 26 of 100 fights</title><rect class="v-secondDeep" x="675" y="303" width="72" height="30"/></g>
+<g class="v-tip"><title>Combat pistol against Rifle
+Wins 30 of 100 fights</title><rect class="v-secondDeep" x="823" y="303" width="72" height="30"/></g>
+<g class="v-tip"><title>Combat pistol against Basic pistol
+Wins 57 of 100 fights</title><rect class="v-firstBand" x="897" y="303" width="72" height="30"/></g>
+<g class="v-tip"><title>Combat pistol against Sniper rifle
+Wins 41 of 100 fights</title><rect class="v-secondBand" x="971" y="303" width="72" height="30"/></g>
+<g class="v-tip"><title>Rifle against Laser pistol
+Wins 40 of 100 fights</title><rect class="v-secondBand" x="231" y="335" width="72" height="30"/></g>
+<g class="v-tip"><title>Rifle against Laser rifle
+Wins 25 of 100 fights</title><rect class="v-secondDeep" x="305" y="335" width="72" height="30"/></g>
+<g class="v-tip"><title>Rifle against Submachine gun
+Wins 34 of 100 fights</title><rect class="v-secondBand" x="379" y="335" width="72" height="30"/></g>
+<g class="v-tip"><title>Rifle against Augmented laser rifle
+Wins 22 of 100 fights</title><rect class="v-secondDeep" x="453" y="335" width="72" height="30"/></g>
+<g class="v-tip"><title>Rifle against Shotgun
+Wins 55 of 100 fights</title><rect class="v-firstBand" x="527" y="335" width="72" height="30"/></g>
+<g class="v-tip"><title>Rifle against Augmented rifle
+Wins 32 of 100 fights</title><rect class="v-secondBand" x="601" y="335" width="72" height="30"/></g>
+<g class="v-tip"><title>Rifle against Machine gun
+Wins 42 of 100 fights</title><rect class="v-secondBand" x="675" y="335" width="72" height="30"/></g>
+<g class="v-tip"><title>Rifle against Combat pistol
+Wins 70 of 100 fights</title><rect class="v-firstDeep" x="749" y="335" width="72" height="30"/></g>
+<g class="v-tip"><title>Rifle against Basic pistol
+Wins 75 of 100 fights</title><rect class="v-firstDeep" x="897" y="335" width="72" height="30"/></g>
+<g class="v-tip"><title>Rifle against Sniper rifle
+Wins 67 of 100 fights</title><rect class="v-firstBand" x="971" y="335" width="72" height="30"/></g>
+<g class="v-tip"><title>Basic pistol against Laser pistol
+Wins 7 of 100 fights</title><rect class="v-secondDeep" x="231" y="367" width="72" height="30"/></g>
+<g class="v-tip"><title>Basic pistol against Laser rifle
+Wins 17 of 100 fights</title><rect class="v-secondDeep" x="305" y="367" width="72" height="30"/></g>
+<g class="v-tip"><title>Basic pistol against Submachine gun
+Wins 16 of 100 fights</title><rect class="v-secondDeep" x="379" y="367" width="72" height="30"/></g>
+<g class="v-tip"><title>Basic pistol against Augmented laser rifle
+Wins 16 of 100 fights</title><rect class="v-secondDeep" x="453" y="367" width="72" height="30"/></g>
+<g class="v-tip"><title>Basic pistol against Shotgun
+Wins 23 of 100 fights</title><rect class="v-secondDeep" x="527" y="367" width="72" height="30"/></g>
+<g class="v-tip"><title>Basic pistol against Augmented rifle
+Wins 26 of 100 fights</title><rect class="v-secondDeep" x="601" y="367" width="72" height="30"/></g>
+<g class="v-tip"><title>Basic pistol against Machine gun
+Wins 24 of 100 fights</title><rect class="v-secondDeep" x="675" y="367" width="72" height="30"/></g>
+<g class="v-tip"><title>Basic pistol against Combat pistol
+Wins 43 of 100 fights</title><rect class="v-secondBand" x="749" y="367" width="72" height="30"/></g>
+<g class="v-tip"><title>Basic pistol against Rifle
+Wins 25 of 100 fights</title><rect class="v-secondDeep" x="823" y="367" width="72" height="30"/></g>
+<g class="v-tip"><title>Basic pistol against Sniper rifle
+Wins 35 of 100 fights</title><rect class="v-secondBand" x="971" y="367" width="72" height="30"/></g>
+<g class="v-tip"><title>Sniper rifle against Laser pistol
+Wins 28 of 100 fights</title><rect class="v-secondDeep" x="231" y="399" width="72" height="30"/></g>
+<g class="v-tip"><title>Sniper rifle against Laser rifle
+Wins 19 of 100 fights</title><rect class="v-secondDeep" x="305" y="399" width="72" height="30"/></g>
+<g class="v-tip"><title>Sniper rifle against Submachine gun
+Wins 32 of 100 fights</title><rect class="v-secondBand" x="379" y="399" width="72" height="30"/></g>
+<g class="v-tip"><title>Sniper rifle against Augmented laser rifle
+Wins 19 of 100 fights</title><rect class="v-secondDeep" x="453" y="399" width="72" height="30"/></g>
+<g class="v-tip"><title>Sniper rifle against Shotgun
+Wins 49 of 100 fights</title><rect class="v-raised" x="527" y="399" width="72" height="30"/></g>
+<g class="v-tip"><title>Sniper rifle against Augmented rifle
+Wins 23 of 100 fights</title><rect class="v-secondDeep" x="601" y="399" width="72" height="30"/></g>
+<g class="v-tip"><title>Sniper rifle against Machine gun
+Wins 22 of 100 fights</title><rect class="v-secondDeep" x="675" y="399" width="72" height="30"/></g>
+<g class="v-tip"><title>Sniper rifle against Combat pistol
+Wins 59 of 100 fights</title><rect class="v-firstBand" x="749" y="399" width="72" height="30"/></g>
+<g class="v-tip"><title>Sniper rifle against Rifle
+Wins 33 of 100 fights</title><rect class="v-secondBand" x="823" y="399" width="72" height="30"/></g>
+<g class="v-tip"><title>Sniper rifle against Basic pistol
+Wins 65 of 100 fights</title><rect class="v-firstBand" x="897" y="399" width="72" height="30"/></g>
+<path class="v-firstDeep" d="M230 450h24v14h-24Z"/>
+<path class="v-firstBand" d="M375.6 450h24v14h-24Z"/>
+<path class="v-raised" d="M490.7 450h24v14h-24Z"/>
+<path class="v-secondBand" d="M606.9 450h24v14h-24Z"/>
+<path class="v-secondDeep" d="M720 450h24v14h-24Z"/>
+<text class="v-smallNote v-middle" x="267" y="48" textLength="38.7" lengthAdjust="spacingAndGlyphs">Laser</text>
+<text class="v-smallNote v-middle" x="267" y="66" textLength="38.2" lengthAdjust="spacingAndGlyphs">pistol</text>
+<text class="v-smallNote v-middle" x="341" y="48" textLength="38.7" lengthAdjust="spacingAndGlyphs">Laser</text>
+<text class="v-smallNote v-middle" x="341" y="66" textLength="27.4" lengthAdjust="spacingAndGlyphs">rifle</text>
+<text class="v-smallNote v-middle" x="415" y="48" textLength="84.9" lengthAdjust="spacingAndGlyphs">Submachine</text>
+<text class="v-smallNote v-middle" x="415" y="66" textLength="25.4" lengthAdjust="spacingAndGlyphs">gun</text>
+<text class="v-smallNote v-middle" x="489" y="30" textLength="79.1" lengthAdjust="spacingAndGlyphs">Augmented</text>
+<text class="v-smallNote v-middle" x="489" y="48" textLength="33.4" lengthAdjust="spacingAndGlyphs">laser</text>
+<text class="v-smallNote v-middle" x="489" y="66" textLength="27.4" lengthAdjust="spacingAndGlyphs">rifle</text>
+<text class="v-smallNote v-middle" x="563" y="66" textLength="57.4" lengthAdjust="spacingAndGlyphs">Shotgun</text>
+<text class="v-smallNote v-middle" x="637" y="48" textLength="79.1" lengthAdjust="spacingAndGlyphs">Augmented</text>
+<text class="v-smallNote v-middle" x="637" y="66" textLength="27.4" lengthAdjust="spacingAndGlyphs">rifle</text>
+<text class="v-smallNote v-middle" x="711" y="48" textLength="56.9" lengthAdjust="spacingAndGlyphs">Machine</text>
+<text class="v-smallNote v-middle" x="711" y="66" textLength="25.4" lengthAdjust="spacingAndGlyphs">gun</text>
+<text class="v-smallNote v-middle" x="785" y="48" textLength="53.6" lengthAdjust="spacingAndGlyphs">Combat</text>
+<text class="v-smallNote v-middle" x="785" y="66" textLength="38.2" lengthAdjust="spacingAndGlyphs">pistol</text>
+<text class="v-smallNote v-middle" x="859" y="66" textLength="31.3" lengthAdjust="spacingAndGlyphs">Rifle</text>
+<text class="v-smallNote v-middle" x="933" y="48" textLength="37.7" lengthAdjust="spacingAndGlyphs">Basic</text>
+<text class="v-smallNote v-middle" x="933" y="66" textLength="38.2" lengthAdjust="spacingAndGlyphs">pistol</text>
+<text class="v-smallNote v-middle" x="1007" y="48" textLength="44.6" lengthAdjust="spacingAndGlyphs">Sniper</text>
+<text class="v-smallNote v-middle" x="1007" y="66" textLength="27.4" lengthAdjust="spacingAndGlyphs">rifle</text>
+<text class="v-smallNote v-end" x="214" y="48" textLength="53.6" lengthAdjust="spacingAndGlyphs">Combat</text>
+<text class="v-smallNote v-end" x="214" y="66" textLength="40.5" lengthAdjust="spacingAndGlyphs">rating</text>
+<text class="v-smallBody v-end" x="166" y="100" textLength="80.1" lengthAdjust="spacingAndGlyphs">Laser pistol</text>
+<text class="v-value v-end" x="214" y="100" textLength="28.8" lengthAdjust="spacingAndGlyphs">145</text>
+<text class="v-smallNote v-middle" x="341" y="100" textLength="16.2" lengthAdjust="spacingAndGlyphs">55</text>
+<text class="v-smallNote v-middle" x="415" y="100" textLength="16.9" lengthAdjust="spacingAndGlyphs">49</text>
+<text class="v-smallNote v-middle" x="489" y="100" textLength="16.3" lengthAdjust="spacingAndGlyphs">39</text>
+<text class="v-smallNote v-middle" x="563" y="100" textLength="16.2" lengthAdjust="spacingAndGlyphs">65</text>
+<text class="v-smallNote v-middle" x="637" y="100" textLength="16.8" lengthAdjust="spacingAndGlyphs">45</text>
+<text class="v-smallNote v-middle" x="711" y="100" textLength="13.6" lengthAdjust="spacingAndGlyphs">51</text>
+<text class="v-smallNote v-middle" x="785" y="100" textLength="16.4" lengthAdjust="spacingAndGlyphs">89</text>
+<text class="v-smallNote v-middle" x="859" y="100" textLength="17" lengthAdjust="spacingAndGlyphs">60</text>
+<text class="v-smallNote v-middle" x="933" y="100" textLength="16.3" lengthAdjust="spacingAndGlyphs">93</text>
+<text class="v-smallNote v-middle" x="1007" y="100" textLength="15.9" lengthAdjust="spacingAndGlyphs">72</text>
+<text class="v-smallBody v-end" x="166" y="132" textLength="69.3" lengthAdjust="spacingAndGlyphs">Laser rifle</text>
+<text class="v-value v-end" x="214" y="132" textLength="28.8" lengthAdjust="spacingAndGlyphs">135</text>
+<text class="v-smallNote v-middle" x="267" y="132" textLength="16.8" lengthAdjust="spacingAndGlyphs">45</text>
+<text class="v-smallNote v-middle" x="415" y="132" textLength="16.8" lengthAdjust="spacingAndGlyphs">43</text>
+<text class="v-smallStrong v-middle" x="489" y="132" textLength="16.8" lengthAdjust="spacingAndGlyphs">38</text>
+<text class="v-smallNote v-middle" x="563" y="132" textLength="15.6" lengthAdjust="spacingAndGlyphs">76</text>
+<text class="v-smallNote v-middle" x="637" y="132" textLength="16.2" lengthAdjust="spacingAndGlyphs">63</text>
+<text class="v-smallNote v-middle" x="711" y="132" textLength="13.6" lengthAdjust="spacingAndGlyphs">61</text>
+<text class="v-smallNote v-middle" x="785" y="132" textLength="16.3" lengthAdjust="spacingAndGlyphs">85</text>
+<text class="v-smallNote v-middle" x="859" y="132" textLength="15.6" lengthAdjust="spacingAndGlyphs">75</text>
+<text class="v-smallNote v-middle" x="933" y="132" textLength="16.3" lengthAdjust="spacingAndGlyphs">83</text>
+<text class="v-smallNote v-middle" x="1007" y="132" textLength="13.7" lengthAdjust="spacingAndGlyphs">81</text>
+<text class="v-smallBody v-end" x="166" y="164" textLength="113.5" lengthAdjust="spacingAndGlyphs">Submachine gun</text>
+<text class="v-value v-end" x="214" y="164" textLength="28.8" lengthAdjust="spacingAndGlyphs">125</text>
+<text class="v-smallNote v-middle" x="267" y="164" textLength="13.6" lengthAdjust="spacingAndGlyphs">51</text>
+<text class="v-smallNote v-middle" x="341" y="164" textLength="15.6" lengthAdjust="spacingAndGlyphs">57</text>
+<text class="v-smallNote v-middle" x="489" y="164" textLength="17" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-smallNote v-middle" x="563" y="164" textLength="17" lengthAdjust="spacingAndGlyphs">60</text>
+<text class="v-smallNote v-middle" x="637" y="164" textLength="16.3" lengthAdjust="spacingAndGlyphs">59</text>
+<text class="v-smallNote v-middle" x="711" y="164" textLength="16.2" lengthAdjust="spacingAndGlyphs">55</text>
+<text class="v-smallNote v-middle" x="785" y="164" textLength="16.3" lengthAdjust="spacingAndGlyphs">86</text>
+<text class="v-smallNote v-middle" x="859" y="164" textLength="16.2" lengthAdjust="spacingAndGlyphs">66</text>
+<text class="v-smallNote v-middle" x="933" y="164" textLength="16.9" lengthAdjust="spacingAndGlyphs">84</text>
+<text class="v-smallNote v-middle" x="1007" y="164" textLength="16.3" lengthAdjust="spacingAndGlyphs">68</text>
+<text class="v-smallBody v-end" x="166" y="196" textLength="146.2" lengthAdjust="spacingAndGlyphs">Augmented laser rifle</text>
+<text class="v-value v-end" x="214" y="196" textLength="28.8" lengthAdjust="spacingAndGlyphs">125</text>
+<text class="v-smallNote v-middle" x="267" y="196" textLength="13.6" lengthAdjust="spacingAndGlyphs">61</text>
+<text class="v-smallStrong v-middle" x="341" y="196" textLength="16.7" lengthAdjust="spacingAndGlyphs">63</text>
+<text class="v-smallNote v-middle" x="415" y="196" textLength="17" lengthAdjust="spacingAndGlyphs">50</text>
+<text class="v-smallNote v-middle" x="563" y="196" textLength="15.7" lengthAdjust="spacingAndGlyphs">78</text>
+<text class="v-smallNote v-middle" x="637" y="196" textLength="16.1" lengthAdjust="spacingAndGlyphs">74</text>
+<text class="v-smallNote v-middle" x="711" y="196" textLength="16.3" lengthAdjust="spacingAndGlyphs">69</text>
+<text class="v-smallNote v-middle" x="785" y="196" textLength="16.4" lengthAdjust="spacingAndGlyphs">88</text>
+<text class="v-smallNote v-middle" x="859" y="196" textLength="15.7" lengthAdjust="spacingAndGlyphs">78</text>
+<text class="v-smallNote v-middle" x="933" y="196" textLength="16.9" lengthAdjust="spacingAndGlyphs">84</text>
+<text class="v-smallNote v-middle" x="1007" y="196" textLength="13.7" lengthAdjust="spacingAndGlyphs">81</text>
+<text class="v-smallBody v-end" x="166" y="228" textLength="57.4" lengthAdjust="spacingAndGlyphs">Shotgun</text>
+<text class="v-value v-end" x="214" y="228" textLength="28.8" lengthAdjust="spacingAndGlyphs">115</text>
+<text class="v-smallNote v-middle" x="267" y="228" textLength="16.2" lengthAdjust="spacingAndGlyphs">35</text>
+<text class="v-smallNote v-middle" x="341" y="228" textLength="17.1" lengthAdjust="spacingAndGlyphs">24</text>
+<text class="v-smallNote v-middle" x="415" y="228" textLength="17.6" lengthAdjust="spacingAndGlyphs">40</text>
+<text class="v-smallNote v-middle" x="489" y="228" textLength="16.9" lengthAdjust="spacingAndGlyphs">22</text>
+<text class="v-smallStrong v-middle" x="637" y="228" textLength="16.7" lengthAdjust="spacingAndGlyphs">36</text>
+<text class="v-smallStrong v-middle" x="711" y="228" textLength="16.8" lengthAdjust="spacingAndGlyphs">38</text>
+<text class="v-smallNote v-middle" x="785" y="228" textLength="15.9" lengthAdjust="spacingAndGlyphs">72</text>
+<text class="v-smallNote v-middle" x="859" y="228" textLength="16.8" lengthAdjust="spacingAndGlyphs">45</text>
+<text class="v-smallNote v-middle" x="933" y="228" textLength="14.9" lengthAdjust="spacingAndGlyphs">77</text>
+<text class="v-smallNote v-middle" x="1007" y="228" textLength="13.6" lengthAdjust="spacingAndGlyphs">51</text>
+<text class="v-smallBody v-end" x="166" y="260" textLength="109.7" lengthAdjust="spacingAndGlyphs">Augmented rifle</text>
+<text class="v-value v-end" x="214" y="260" textLength="28.8" lengthAdjust="spacingAndGlyphs">110</text>
+<text class="v-smallNote v-middle" x="267" y="260" textLength="16.2" lengthAdjust="spacingAndGlyphs">55</text>
+<text class="v-smallNote v-middle" x="341" y="260" textLength="15.6" lengthAdjust="spacingAndGlyphs">37</text>
+<text class="v-smallNote v-middle" x="415" y="260" textLength="14.2" lengthAdjust="spacingAndGlyphs">41</text>
+<text class="v-smallNote v-middle" x="489" y="260" textLength="16.6" lengthAdjust="spacingAndGlyphs">26</text>
+<text class="v-smallStrong v-middle" x="563" y="260" textLength="17.6" lengthAdjust="spacingAndGlyphs">64</text>
+<text class="v-smallNote v-middle" x="711" y="260" textLength="16.8" lengthAdjust="spacingAndGlyphs">45</text>
+<text class="v-smallNote v-middle" x="785" y="260" textLength="15.6" lengthAdjust="spacingAndGlyphs">76</text>
+<text class="v-smallNote v-middle" x="859" y="260" textLength="16.3" lengthAdjust="spacingAndGlyphs">68</text>
+<text class="v-smallNote v-middle" x="933" y="260" textLength="16.1" lengthAdjust="spacingAndGlyphs">74</text>
+<text class="v-smallNote v-middle" x="1007" y="260" textLength="14.9" lengthAdjust="spacingAndGlyphs">77</text>
+<text class="v-smallBody v-end" x="166" y="292" textLength="85.5" lengthAdjust="spacingAndGlyphs">Machine gun</text>
+<text class="v-value v-end" x="214" y="292" textLength="28.8" lengthAdjust="spacingAndGlyphs">110</text>
+<text class="v-smallNote v-middle" x="267" y="292" textLength="16.9" lengthAdjust="spacingAndGlyphs">49</text>
+<text class="v-smallNote v-middle" x="341" y="292" textLength="16.3" lengthAdjust="spacingAndGlyphs">39</text>
+<text class="v-smallNote v-middle" x="415" y="292" textLength="16.8" lengthAdjust="spacingAndGlyphs">45</text>
+<text class="v-smallNote v-middle" x="489" y="292" textLength="13.6" lengthAdjust="spacingAndGlyphs">31</text>
+<text class="v-smallStrong v-middle" x="563" y="292" textLength="16.7" lengthAdjust="spacingAndGlyphs">63</text>
+<text class="v-smallNote v-middle" x="637" y="292" textLength="16.2" lengthAdjust="spacingAndGlyphs">55</text>
+<text class="v-smallNote v-middle" x="785" y="292" textLength="16.1" lengthAdjust="spacingAndGlyphs">74</text>
+<text class="v-smallNote v-middle" x="859" y="292" textLength="16.3" lengthAdjust="spacingAndGlyphs">58</text>
+<text class="v-smallNote v-middle" x="933" y="292" textLength="15.6" lengthAdjust="spacingAndGlyphs">76</text>
+<text class="v-smallNote v-middle" x="1007" y="292" textLength="15.7" lengthAdjust="spacingAndGlyphs">78</text>
+<text class="v-smallBody v-end" x="166" y="324" textLength="95" lengthAdjust="spacingAndGlyphs">Combat pistol</text>
+<text class="v-value v-end" x="214" y="324" textLength="28.8" lengthAdjust="spacingAndGlyphs">105</text>
+<text class="v-smallNote v-middle" x="267" y="324" textLength="11" lengthAdjust="spacingAndGlyphs">11</text>
+<text class="v-smallNote v-middle" x="341" y="324" textLength="13.6" lengthAdjust="spacingAndGlyphs">15</text>
+<text class="v-smallNote v-middle" x="415" y="324" textLength="14.2" lengthAdjust="spacingAndGlyphs">14</text>
+<text class="v-smallNote v-middle" x="489" y="324" textLength="14" lengthAdjust="spacingAndGlyphs">12</text>
+<text class="v-smallNote v-middle" x="563" y="324" textLength="16.7" lengthAdjust="spacingAndGlyphs">28</text>
+<text class="v-smallNote v-middle" x="637" y="324" textLength="17.1" lengthAdjust="spacingAndGlyphs">24</text>
+<text class="v-smallNote v-middle" x="711" y="324" textLength="16.6" lengthAdjust="spacingAndGlyphs">26</text>
+<text class="v-smallStrong v-middle" x="859" y="324" textLength="17.3" lengthAdjust="spacingAndGlyphs">30</text>
+<text class="v-smallNote v-middle" x="933" y="324" textLength="15.6" lengthAdjust="spacingAndGlyphs">57</text>
+<text class="v-smallNote v-middle" x="1007" y="324" textLength="14.2" lengthAdjust="spacingAndGlyphs">41</text>
+<text class="v-smallBody v-end" x="166" y="356" textLength="31.3" lengthAdjust="spacingAndGlyphs">Rifle</text>
+<text class="v-value v-end" x="214" y="356" textLength="28.8" lengthAdjust="spacingAndGlyphs">100</text>
+<text class="v-smallNote v-middle" x="267" y="356" textLength="17.6" lengthAdjust="spacingAndGlyphs">40</text>
+<text class="v-smallNote v-middle" x="341" y="356" textLength="16.5" lengthAdjust="spacingAndGlyphs">25</text>
+<text class="v-smallNote v-middle" x="415" y="356" textLength="16.8" lengthAdjust="spacingAndGlyphs">34</text>
+<text class="v-smallNote v-middle" x="489" y="356" textLength="16.9" lengthAdjust="spacingAndGlyphs">22</text>
+<text class="v-smallNote v-middle" x="563" y="356" textLength="16.2" lengthAdjust="spacingAndGlyphs">55</text>
+<text class="v-smallNote v-middle" x="637" y="356" textLength="16.6" lengthAdjust="spacingAndGlyphs">32</text>
+<text class="v-smallNote v-middle" x="711" y="356" textLength="17.1" lengthAdjust="spacingAndGlyphs">42</text>
+<text class="v-smallStrong v-middle" x="785" y="356" textLength="16.6" lengthAdjust="spacingAndGlyphs">70</text>
+<text class="v-smallNote v-middle" x="933" y="356" textLength="15.6" lengthAdjust="spacingAndGlyphs">75</text>
+<text class="v-smallNote v-middle" x="1007" y="356" textLength="15.6" lengthAdjust="spacingAndGlyphs">67</text>
+<text class="v-smallBody v-end" x="166" y="388" textLength="79.1" lengthAdjust="spacingAndGlyphs">Basic pistol</text>
+<text class="v-value v-end" x="214" y="388" textLength="19.2" lengthAdjust="spacingAndGlyphs">85</text>
+<text class="v-smallNote v-middle" x="267" y="388" textLength="7.5" lengthAdjust="spacingAndGlyphs">7</text>
+<text class="v-smallNote v-middle" x="341" y="388" textLength="13" lengthAdjust="spacingAndGlyphs">17</text>
+<text class="v-smallNote v-middle" x="415" y="388" textLength="13.6" lengthAdjust="spacingAndGlyphs">16</text>
+<text class="v-smallNote v-middle" x="489" y="388" textLength="13.6" lengthAdjust="spacingAndGlyphs">16</text>
+<text class="v-smallNote v-middle" x="563" y="388" textLength="16.6" lengthAdjust="spacingAndGlyphs">23</text>
+<text class="v-smallNote v-middle" x="637" y="388" textLength="16.6" lengthAdjust="spacingAndGlyphs">26</text>
+<text class="v-smallNote v-middle" x="711" y="388" textLength="17.1" lengthAdjust="spacingAndGlyphs">24</text>
+<text class="v-smallNote v-middle" x="785" y="388" textLength="16.8" lengthAdjust="spacingAndGlyphs">43</text>
+<text class="v-smallNote v-middle" x="859" y="388" textLength="16.5" lengthAdjust="spacingAndGlyphs">25</text>
+<text class="v-smallStrong v-middle" x="1007" y="388" textLength="16.7" lengthAdjust="spacingAndGlyphs">35</text>
+<text class="v-smallBody v-end" x="166" y="420" textLength="75.1" lengthAdjust="spacingAndGlyphs">Sniper rifle</text>
+<text class="v-value v-end" x="214" y="420" textLength="19.2" lengthAdjust="spacingAndGlyphs">80</text>
+<text class="v-smallNote v-middle" x="267" y="420" textLength="16.7" lengthAdjust="spacingAndGlyphs">28</text>
+<text class="v-smallNote v-middle" x="341" y="420" textLength="13.7" lengthAdjust="spacingAndGlyphs">19</text>
+<text class="v-smallNote v-middle" x="415" y="420" textLength="16.6" lengthAdjust="spacingAndGlyphs">32</text>
+<text class="v-smallNote v-middle" x="489" y="420" textLength="13.7" lengthAdjust="spacingAndGlyphs">19</text>
+<text class="v-smallNote v-middle" x="563" y="420" textLength="16.9" lengthAdjust="spacingAndGlyphs">49</text>
+<text class="v-smallNote v-middle" x="637" y="420" textLength="16.6" lengthAdjust="spacingAndGlyphs">23</text>
+<text class="v-smallNote v-middle" x="711" y="420" textLength="16.9" lengthAdjust="spacingAndGlyphs">22</text>
+<text class="v-smallNote v-middle" x="785" y="420" textLength="16.3" lengthAdjust="spacingAndGlyphs">59</text>
+<text class="v-smallNote v-middle" x="859" y="420" textLength="16.2" lengthAdjust="spacingAndGlyphs">33</text>
+<text class="v-smallStrong v-middle" x="933" y="420" textLength="16.7" lengthAdjust="spacingAndGlyphs">65</text>
+<text class="v-smallNote" x="262" y="462" textLength="83.6" lengthAdjust="spacingAndGlyphs">70 and more</text>
+<text class="v-smallNote" x="407.6" y="462" textLength="53.2" lengthAdjust="spacingAndGlyphs">55 to 69</text>
+<text class="v-smallNote" x="522.7" y="462" textLength="54.2" lengthAdjust="spacingAndGlyphs">46 to 54</text>
+<text class="v-smallNote" x="638.9" y="462" textLength="51" lengthAdjust="spacingAndGlyphs">31 to 45</text>
+<text class="v-smallNote" x="752" y="462" textLength="75.7" lengthAdjust="spacingAndGlyphs">30 and less</text>
+</svg>

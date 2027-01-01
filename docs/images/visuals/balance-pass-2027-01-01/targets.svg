@@ -1,0 +1,626 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="508" viewBox="0 0 1060 508" role="img" aria-label="Eight Balance targets in two groups, Combat rating, and Prices of Weapons and Armor. Each has a row of squares, one for each pair, and at the right its result. An orange square is a pair Out of order for sure, a pale orange one is Out of order, but that may be chance, and the others are In order. Dashed squares are Not measured. Missed: 11 of 53 pairs of Weapons and 6 of 9 pairs of Explosives that are rated higher and do not win more, and 5 of 28 pairs of Weapons that cost more and are not rated higher." data-smallest-text="16">
+<!-- Drawn by visuals/balance-pass-2027-01-01/targets.ts. Change that file and run npm run docs:generate; do not edit this one. -->
+<style>
+.v-name{font:600 20px "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallBody{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-smallNote{font:400 16px Barlow, "Segoe UI", sans-serif;fill:#B8B3A6}
+.v-smallStrong{font:600 16px Barlow, "Segoe UI", sans-serif;fill:#E8E4D8}
+.v-ask{fill:#0D0D0B;stroke:#9C978A;stroke-width:1.5}
+.v-box{fill:#151512;stroke:#B8B3A6;stroke-width:1.5}
+.v-goneMark{fill:#0D0D0B;stroke:#9C978A;stroke-width:2;stroke-dasharray:3 3}
+.v-hit{fill:transparent}
+.v-secondDeep{fill:#F07015;opacity:.45}
+.v-secondFill{fill:#F07015}
+.v-end{text-anchor:end}
+.v-middle{text-anchor:middle}
+</style>
+<rect width="1060" height="508" fill="#0D0D0B"/>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-secondFill" x="466" y="98.3" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-secondFill" x="479.5" y="98.3" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-secondFill" x="493" y="98.3" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-secondFill" x="506.5" y="98.3" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-secondFill" x="520" y="98.3" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-secondDeep" x="533.5" y="98.3" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-secondDeep" x="547" y="98.3" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-secondDeep" x="560.5" y="98.3" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-secondDeep" x="574" y="98.3" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-secondDeep" x="587.5" y="98.3" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-secondDeep" x="601" y="98.3" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="615.3" y="99" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="628.8" y="99" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="642.3" y="99" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="655.8" y="99" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="669.3" y="99" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="682.8" y="99" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="696.3" y="99" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="709.8" y="99" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="723.3" y="99" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="736.8" y="99" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="750.3" y="99" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="763.8" y="99" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="777.3" y="99" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="790.8" y="99" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="804.3" y="99" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="817.8" y="99" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="831.3" y="99" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="466.8" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="480.3" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="493.8" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="507.3" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="520.8" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="534.3" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="547.8" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="561.3" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="574.8" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="588.3" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="601.8" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="615.3" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="628.8" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="642.3" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="655.8" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="669.3" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="682.8" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="696.3" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="709.8" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="723.3" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="736.8" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="750.3" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="763.8" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="777.3" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that are rated higher and do not win more
+11 of 53 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="790.8" y="112.5" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-secondDeep" x="466" y="151" width="10" height="10"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-secondDeep" x="479.5" y="151" width="10" height="10"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-secondDeep" x="493" y="151" width="10" height="10"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="507.3" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="520.8" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="534.3" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="547.8" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="561.3" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="574.8" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="588.3" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="601.8" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="615.3" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="628.8" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="642.3" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="655.8" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="669.3" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="682.8" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="696.3" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="709.8" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="723.3" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="736.8" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="750.3" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="763.8" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="777.3" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="790.8" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="804.3" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="817.8" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that are rated higher and do not win more
+3 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="831.3" y="151.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Explosives that are rated higher and do not win more
+6 of 9 out of order, 1 of them for sure
+Missed</title><rect class="v-secondFill" x="466" y="197" width="10" height="10"/></g>
+<g class="v-tip"><title>Explosives that are rated higher and do not win more
+6 of 9 out of order, 1 of them for sure
+Missed</title><rect class="v-secondDeep" x="479.5" y="197" width="10" height="10"/></g>
+<g class="v-tip"><title>Explosives that are rated higher and do not win more
+6 of 9 out of order, 1 of them for sure
+Missed</title><rect class="v-secondDeep" x="493" y="197" width="10" height="10"/></g>
+<g class="v-tip"><title>Explosives that are rated higher and do not win more
+6 of 9 out of order, 1 of them for sure
+Missed</title><rect class="v-secondDeep" x="506.5" y="197" width="10" height="10"/></g>
+<g class="v-tip"><title>Explosives that are rated higher and do not win more
+6 of 9 out of order, 1 of them for sure
+Missed</title><rect class="v-secondDeep" x="520" y="197" width="10" height="10"/></g>
+<g class="v-tip"><title>Explosives that are rated higher and do not win more
+6 of 9 out of order, 1 of them for sure
+Missed</title><rect class="v-secondDeep" x="533.5" y="197" width="10" height="10"/></g>
+<g class="v-tip"><title>Explosives that are rated higher and do not win more
+6 of 9 out of order, 1 of them for sure
+Missed</title><rect class="v-box" x="547.8" y="197.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Explosives that are rated higher and do not win more
+6 of 9 out of order, 1 of them for sure
+Missed</title><rect class="v-box" x="561.3" y="197.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Explosives that are rated higher and do not win more
+6 of 9 out of order, 1 of them for sure
+Missed</title><rect class="v-box" x="574.8" y="197.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Combatants who are rated higher and do not win more
+Not measured</title><rect class="v-goneMark" x="466" y="243" width="10" height="10"/></g>
+<g class="v-tip"><title>Combatants who are rated higher and do not win more
+Not measured</title><rect class="v-goneMark" x="479.5" y="243" width="10" height="10"/></g>
+<g class="v-tip"><title>Combatants who are rated higher and do not win more
+Not measured</title><rect class="v-goneMark" x="493" y="243" width="10" height="10"/></g>
+<g class="v-tip"><title>Combatants who are rated higher and do not win more
+Not measured</title><rect class="v-goneMark" x="506.5" y="243" width="10" height="10"/></g>
+<g class="v-tip"><title>Combatants who are rated higher and do not win more
+Not measured</title><rect class="v-goneMark" x="520" y="243" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-secondFill" x="466" y="289" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-secondFill" x="479.5" y="289" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-secondFill" x="493" y="289" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-secondFill" x="506.5" y="289" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-secondFill" x="520" y="289" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="534.3" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="547.8" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="561.3" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="574.8" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="588.3" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="601.8" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="615.3" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="628.8" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="642.3" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="655.8" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="669.3" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="682.8" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="696.3" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="709.8" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="723.3" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="736.8" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="750.3" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="763.8" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="777.3" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="790.8" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="804.3" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="817.8" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and are not rated higher
+5 of 28 out of order, 5 of them for sure
+Missed</title><rect class="v-box" x="831.3" y="289.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="466.8" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="480.3" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="493.8" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="507.3" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="520.8" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="534.3" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="547.8" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="561.3" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="574.8" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="588.3" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="601.8" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="615.3" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="628.8" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="642.3" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="655.8" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="669.3" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="682.8" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="696.3" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="709.8" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="723.3" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and are not rated higher
+0 of 21 out of order, 0 of them for sure
+Met</title><rect class="v-box" x="736.8" y="335.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-secondDeep" x="466" y="415" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-secondDeep" x="479.5" y="415" width="10" height="10"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="493.8" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="507.3" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="520.8" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="534.3" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="547.8" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="561.3" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="574.8" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="588.3" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="601.8" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="615.3" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="628.8" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="642.3" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="655.8" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="669.3" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="682.8" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="696.3" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="709.8" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="723.3" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="736.8" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="750.3" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="763.8" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="777.3" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="790.8" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="804.3" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="817.8" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Weapons that cost more and win less
+2 of 28 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="831.3" y="415.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-secondDeep" x="466" y="461" width="10" height="10"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-secondDeep" x="479.5" y="461" width="10" height="10"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-secondDeep" x="493" y="461" width="10" height="10"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="507.3" y="461.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="520.8" y="461.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="534.3" y="461.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="547.8" y="461.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="561.3" y="461.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="574.8" y="461.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="588.3" y="461.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="601.8" y="461.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="615.3" y="461.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="628.8" y="461.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="642.3" y="461.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="655.8" y="461.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="669.3" y="461.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="682.8" y="461.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="696.3" y="461.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="709.8" y="461.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="723.3" y="461.8" width="8.5" height="8.5"/></g>
+<g class="v-tip"><title>Armors that cost more and win less
+3 of 21 out of order, 0 of them for sure
+Open</title><rect class="v-box" x="736.8" y="461.8" width="8.5" height="8.5"/></g>
+<path class="v-secondFill" d="M16 10h24v14h-24Z"/>
+<path class="v-secondDeep" d="M216 10h24v14h-24Z"/>
+<path class="v-box" d="M525.4 10h24v14h-24Z"/>
+<path class="v-goneMark" d="M640.2 10h24v14h-24Z"/>
+<g class="ask" data-href="../mandatory/balance-pass.md#items-that-are-rated-higher-and-do-not-win-more" data-name="Weapons that are rated higher and do not win more"><circle class="v-hit" cx="439" cy="110" r="15"/><circle class="v-ask" cx="439" cy="110" r="9"/><text class="v-smallNote v-middle" x="439" y="115.7">?</text></g>
+<g class="ask" data-href="../mandatory/balance-pass.md#items-that-are-rated-higher-and-do-not-win-more" data-name="Armors that are rated higher and do not win more"><circle class="v-hit" cx="439" cy="156" r="15"/><circle class="v-ask" cx="439" cy="156" r="9"/><text class="v-smallNote v-middle" x="439" y="161.7">?</text></g>
+<g class="ask" data-href="../mandatory/balance-pass.md#items-that-are-rated-higher-and-do-not-win-more" data-name="Explosives that are rated higher and do not win more"><circle class="v-hit" cx="439" cy="202" r="15"/><circle class="v-ask" cx="439" cy="202" r="9"/><text class="v-smallNote v-middle" x="439" y="207.7">?</text></g>
+<g class="ask" data-href="../mandatory/balance-pass.md#combatants-who-are-rated-higher-and-do-not-win-more" data-name="Combatants who are rated higher and do not win more"><circle class="v-hit" cx="439" cy="248" r="15"/><circle class="v-ask" cx="439" cy="248" r="9"/><text class="v-smallNote v-middle" x="439" y="253.7">?</text></g>
+<g class="ask" data-href="../mandatory/balance-pass.md#items-that-cost-more-and-are-not-rated-higher" data-name="Weapons that cost more and are not rated higher"><circle class="v-hit" cx="439" cy="294" r="15"/><circle class="v-ask" cx="439" cy="294" r="9"/><text class="v-smallNote v-middle" x="439" y="299.7">?</text></g>
+<g class="ask" data-href="../mandatory/balance-pass.md#items-that-cost-more-and-are-not-rated-higher" data-name="Armors that cost more and are not rated higher"><circle class="v-hit" cx="439" cy="340" r="15"/><circle class="v-ask" cx="439" cy="340" r="9"/><text class="v-smallNote v-middle" x="439" y="345.7">?</text></g>
+<g class="ask" data-href="../mandatory/balance-pass.md#items-that-cost-more-and-win-less" data-name="Weapons that cost more and win less"><circle class="v-hit" cx="439" cy="420" r="15"/><circle class="v-ask" cx="439" cy="420" r="9"/><text class="v-smallNote v-middle" x="439" y="425.7">?</text></g>
+<g class="ask" data-href="../mandatory/balance-pass.md#items-that-cost-more-and-win-less" data-name="Armors that cost more and win less"><circle class="v-hit" cx="439" cy="466" r="15"/><circle class="v-ask" cx="439" cy="466" r="9"/><text class="v-smallNote v-middle" x="439" y="471.7">?</text></g>
+<text class="v-smallNote" x="48" y="22" textLength="138" lengthAdjust="spacingAndGlyphs">Out of order for sure</text>
+<text class="v-smallNote" x="248" y="22" textLength="247.5" lengthAdjust="spacingAndGlyphs">Out of order, but that may be chance</text>
+<text class="v-smallNote" x="557.4" y="22" textLength="52.8" lengthAdjust="spacingAndGlyphs">In order</text>
+<text class="v-smallNote" x="672.2" y="22" textLength="96.4" lengthAdjust="spacingAndGlyphs">Not measured</text>
+<text class="v-name" x="16" y="76" textLength="98.9" lengthAdjust="spacingAndGlyphs">Combat rating</text>
+<text class="v-smallBody v-end" x="424" y="115" textLength="347.1" lengthAdjust="spacingAndGlyphs">Weapons that are rated higher and do not win more</text>
+<text class="v-smallStrong" x="870" y="115" textLength="105.7" lengthAdjust="spacingAndGlyphs">Missed: 11 of 53</text>
+<text class="v-smallBody v-end" x="424" y="161" textLength="333.7" lengthAdjust="spacingAndGlyphs">Armors that are rated higher and do not win more</text>
+<text class="v-smallStrong" x="870" y="161" textLength="91" lengthAdjust="spacingAndGlyphs">Open: 3 of 28</text>
+<text class="v-smallBody v-end" x="424" y="207" textLength="356.5" lengthAdjust="spacingAndGlyphs">Explosives that are rated higher and do not win more</text>
+<text class="v-smallStrong" x="870" y="207" textLength="94.5" lengthAdjust="spacingAndGlyphs">Missed: 6 of 9</text>
+<text class="v-smallBody v-end" x="424" y="253" textLength="367.4" lengthAdjust="spacingAndGlyphs">Combatants who are rated higher and do not win more</text>
+<text class="v-smallStrong" x="870" y="253" textLength="97.7" lengthAdjust="spacingAndGlyphs">Not measured</text>
+<text class="v-smallBody v-end" x="424" y="299" textLength="333" lengthAdjust="spacingAndGlyphs">Weapons that cost more and are not rated higher</text>
+<text class="v-smallStrong" x="870" y="299" textLength="103.3" lengthAdjust="spacingAndGlyphs">Missed: 5 of 28</text>
+<text class="v-smallBody v-end" x="424" y="345" textLength="319.6" lengthAdjust="spacingAndGlyphs">Armors that cost more and are not rated higher</text>
+<text class="v-smallStrong" x="870" y="345" textLength="78.6" lengthAdjust="spacingAndGlyphs">Met: 0 of 21</text>
+<text class="v-name" x="16" y="386" textLength="206.4" lengthAdjust="spacingAndGlyphs">Prices of Weapons and Armor</text>
+<text class="v-smallBody v-end" x="424" y="425" textLength="252.7" lengthAdjust="spacingAndGlyphs">Weapons that cost more and win less</text>
+<text class="v-smallStrong" x="870" y="425" textLength="91.3" lengthAdjust="spacingAndGlyphs">Open: 2 of 28</text>
+<text class="v-smallBody v-end" x="424" y="471" textLength="239.3" lengthAdjust="spacingAndGlyphs">Armors that cost more and win less</text>
+<text class="v-smallStrong" x="870" y="471" textLength="88.1" lengthAdjust="spacingAndGlyphs">Open: 3 of 21</text>
+</svg>
