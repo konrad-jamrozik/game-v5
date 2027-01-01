@@ -5,7 +5,7 @@
 | Spec ID | CSIM |
 | Family | UI |
 | Audience | UI designer, Implementer |
-| Owns | What the Combat simulator is for, which questions about a Tactical combat it answers, how a Combat map is chosen for one, why its Map view and its Combat panel work as they do, and how its Map view draws the Pieces, the Combatants, the Blasts, and the marks of a fight. |
+| Owns | What the Combat simulator is for, which questions about a Tactical combat it answers, how a Combat map is chosen for one, why its Map view and its Combat panel work as they do, how its Map view draws the Pieces, the Combatants, the Blasts, and the marks of a fight, and what the Demolition simulator is for. |
 | Conventions | [Specification Conventions](../../../governance/conventions/spec-conventions.md), [Design Specification Conventions](../../../governance/conventions/design-spec-conventions.md) |
 
 # Overview
@@ -21,6 +21,7 @@ It is an unfinished tool of the Game designer, hidden until it is asked for. The
 | Term | Definition |
 | --- | --- |
 | Combat simulator | The screen of the GUI that shows a [Combat map](../../mechanics/tactical-combat.md#combat-map) in the Map view, and on which the Game designer builds and tries [Tactical combat](../../mechanics/tactical-combat.md#combat-map). |
+| Demolition simulator | The screen of the GUI on which one [Combatant](../../mechanics/domain-model.md#combatants), whom nobody fights, [uses Explosives](#demolition-simulator) wherever the Game designer points, to show how the [Pieces](../../mechanics/tactical-combat.md#pieces) of a [Combat map](../../mechanics/tactical-combat.md#combat-map) break. |
 | Map selection | The screen over the Combat simulator on which the Game designer [chooses the Combat map](#map-selection). |
 | Map view | The drawing of one Combat map in three dimensions, which the Game designer turns, zooms, and moves. |
 | Crown | A part of a [Tile object](../../mechanics/tactical-combat.md#pieces) whose PieceMaterial, as the variant of its [Piece](../../mechanics/tactical-combat.md#pieces) puts it in place, stops no shot, and that reaches out over the [Tiles](../../mechanics/tactical-combat.md#combat-map) around those the Tile object fills, e.g. the leaves of a tree, which stand over the trunk that stops a shot. |
@@ -327,6 +328,12 @@ A side that goes about its opponents together looks like a crowd in which each r
 - **Tactician marks:** the [Goal Tile](../../mechanics/tactical-ai.md#plan) of each Fire team that has one, and the [Search Tile](../../mechanics/tactical-ai.md#tactician) of a side that searches, are outlined.
 
 Each of the three is shown and hidden by itself. While the Map view shows only what one side knows, it shows none of the other side.
+
+# Demolition simulator
+
+How the ground breaks is shown best with no fight around it. The Demolition simulator is the Combat simulator with nothing in it but one [Combatant](../../mechanics/domain-model.md#combatants) and a [Combat map](../../mechanics/tactical-combat.md#combat-map). The Game designer puts the Combatant on any free [Tile](../../mechanics/tactical-combat.md#combat-map), chooses an [Explosive](../../mechanics/tactical-combat.md#blasts) of the Game build, and points at the Tile to use it on. The screen opens with the Combatant in place and the time running, so that it can be shown at once to somebody who does not know the game.
+
+What happens there is a [Tactical combat](../../mechanics/tactical-combat.md#combat-map) by the rules, so that what is shown is what a fight does: the Combatant must be near enough, and only a [Blast](../../mechanics/tactical-combat.md#blasts) breaks a [Piece](../../mechanics/tactical-combat.md#pieces). Only what would end the show is taken away: nothing harms the Combatant, their Explosives never run out, no opponent is seen, and the Combat map is made whole again whenever the Game designer asks for it.
 
 # TODOs
 
