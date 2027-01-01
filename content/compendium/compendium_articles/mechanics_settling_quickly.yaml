@@ -46,6 +46,8 @@ formulas:
     text: '= I + (Health before − I) × u^(1 ÷ {aftermath_model.health_left} − 1), where I is the most Health with which they would be Incapacitated, and u a number from 0 to 1, drawn for each'
   - label: 'Health left of whoever is Incapacitated'
     text: '= I × u, at least 1'
+  - label: 'Who has harmed whom'
+    text: 'For each Combatant who has lost Health one of the other side is drawn, all of them equally likely'
   - label: 'Exhaustion from the fight'
     text: '= E × {aftermath_model.exhaustion.strength}^log₂(S ÷ N) × (q ÷ (1 − q))^{aftermath_model.exhaustion.spread}, where the article of the Mission site states E, and q is a number from 0 to 1, drawn once for everybody; × {aftermath_model.exhaustion.lost} when the Mission is lost, and × {aftermath_model.exhaustion.out} for whoever is Incapacitated'
   - label: 'Rounds that an Agent uses'

@@ -141,7 +141,11 @@ Then everybody of both sides has a fate of their own: they are unhurt, hurt, Inc
 - **How many Agents the team has:** a large team can win although many of its Agents have fallen, and a team of two cannot. So where a small team has won, hardly anybody of it is dead.
 - **How much [Health](attributes.md#glossary) and armor somebody has** beside the others of their side: whoever has more falls less often.
 
-The game also draws how much Health the hurt have left, how exhausted everybody is, which rounds and Explosives they have used, and who has harmed whom. Each of these has the average that it had in the Tactical combats.
+The game also draws how much Health the hurt have left, how exhausted everybody is, and which rounds and Explosives they have used. Each of these has the average that it had in the Tactical combats.
+
+Last, the game draws [who has harmed whom](../../../derived/formulas.md#settling-a-mission-quickly--who-has-harmed-whom). For each [Combatant](domain-model.md#combatants) who has lost Health it names one of the other side, and everybody there is equally likely. This changes nobody's fate.
+
+**Informative rationale:** The Game designer decided that no losses are ever modeled by the [Combat rating](combat.md#combat-rating). Equal chances are the simplest way without it.
 
 **Formulas:** [chance to be Wiped](../../../derived/formulas.md#settling-a-mission-quickly--chance-that-a-lost-mission-is-wiped), [chance to be dead, Incapacitated, or hurt](../../../derived/formulas.md#settling-a-mission-quickly--chance-of-a-combatant-to-be-dead-to-be-out-of-the-fight-or-to-be-hurt), [Health left](../../../derived/formulas.md#settling-a-mission-quickly--health-left-of-whoever-is-hurt), [exhaustion from the fight](../../../derived/formulas.md#settling-a-mission-quickly--exhaustion-from-the-fight), [rounds used](../../../derived/formulas.md#settling-a-mission-quickly--rounds-that-an-agent-uses), and [Explosives used](../../../derived/formulas.md#settling-a-mission-quickly--chance-of-each-explosive-to-be-used).
 
@@ -208,7 +212,3 @@ Each of the six ways in which a side can come out of a fight has the same proper
 | `alone_hurt` | The same for being at least hurt, because a small team often wins with wounds but without losses. A side that is beaten has no such number. |
 | `toughness` | How many times as great the odds are for somebody with twice as much Health and armor as the others of their side. |
 | `harshness` | How much some fights are harsher than others, at least 0. At 0 chance decides about everybody by themselves. |
-
-# TODOs
-
-- TODO (decide): BD, how the game draws [who has harmed whom](#what-decides-how-somebody-comes-out) where nobody fights. Today whoever has the higher [Combat rating](combat.md#combat-rating) is the likelier to be drawn, and the Game designer wants the Combat rating out of it. Either everybody of the other side is equally likely, or whoever has the [Weapon](combat.md#weapon) that does more damage is the likelier. It changes only who is named, and nobody's fate. The agent recommends that everybody is equally likely.

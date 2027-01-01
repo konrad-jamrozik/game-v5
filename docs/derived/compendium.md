@@ -755,6 +755,7 @@ You need not have every [Mission](#missions) fought. For a Mission that you sett
 | Who is left | On a side that is not beaten at least one Combatant stays [able to fight](#able-to-fight), i.e. whoever had the most luck |
 | Health left of whoever is hurt | = I + (Health before − I) × u^(1 ÷ 0.522 − 1), where I is the most Health with which they would be Incapacitated, and u a number from 0 to 1, drawn for each |
 | Health left of whoever is Incapacitated | = I × u, at least 1 |
+| Who has harmed whom | For each Combatant who has lost Health one of the other side is drawn, all of them equally likely |
 | [Exhaustion](#exhaustion) from the fight | = E × 0.68^log₂(S ÷ N) × (q ÷ (1 − q))^0.184, where the article of the Mission site states E, and q is a number from 0 to 1, drawn once for everybody; × 0.731 when the Mission is lost, and × 0.486 for whoever is Incapacitated |
 | [Rounds](#equipment-and-storage) that an Agent uses | = −R × ln(u) × 9.87^(1 ÷ √n), at most what they carry, where the article of their weapon states R; × 0.755 when the Mission is lost |
 | Chance of each Explosive to be used | = 1 − e^(−2.47 × √n ÷ X) for your Agents, who carry X of them together, and 0.436 for the Enemies; e is 2.718 |

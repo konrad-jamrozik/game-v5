@@ -81,7 +81,7 @@ An Agent wears one Weapon and one Armor, so choosing one of them is one press. T
 
 Equipping and trading go hand in hand: the Equip table leads to the [Storage View](storage-view.md) and back, so that the Player who finds an [Item](../../mechanics/equipment.md#glossary) missing buys it there and returns. It also warns of each AmmoType that is [Ammo short](../../mechanics/equipment.md#glossary) and offers to buy all Missing Ammo at once. Missing Ammo counts every [Serving](../../mechanics/agents-spec.md#agent-statuses) Agent, and not only those in view, so that one purchase ends every warning that money can end. An AmmoType that is not [Unlocked](../../mechanics/equipment.md#glossary) cannot be bought, and the view says so, so that the Player knows why its warning stays.
 
-Best kit equips all Agents shown in one step from what is in [Storage](../../mechanics/equipment.md#glossary). The best Weapon is the one that raises a [Combat rating](../../mechanics/combat.md#condition-and-strength-in-a-fight) most, because price and damage do not tell how good it is. Those of the highest [Average level](../../mechanics/attributes.md#glossary) choose first, and nobody gets what would bring them above their [Carrying capacity](../../mechanics/tactical-strain.md#the-body), so that a heavy Item goes to somebody who is strong enough for it. Then the Explosives go round one at a time, so that everybody has one before anybody has a second.
+Best kit equips all Agents shown in one step from what is in [Storage](../../mechanics/equipment.md#glossary). The best Weapon is the one that raises a [Combat rating](../../mechanics/combat.md#condition-and-strength-in-a-fight) most, because price and damage do not tell how good it is. Only the player uses Best kit, and the Combat rating is what the player compares equipment by, so the two agree. Those of the highest [Average level](../../mechanics/attributes.md#glossary) choose first, and nobody gets what would bring them above their [Carrying capacity](../../mechanics/tactical-strain.md#the-body), so that a heavy Item goes to somebody who is strong enough for it. Then the Explosives go round one at a time, so that everybody has one before anybody has a second.
 
 # Equip grid
 
@@ -126,7 +126,3 @@ _Captured on 2026-12-28 02:17 UTC._
 ![Agent details Screenshot](../../../../images/screens/agent-details.png)
 
 _Captured on 2026-12-28 02:17 UTC._
-
-# TODOs
-
-- TODO (decide): BC, whether [Best kit](#equip-table) ranks the Weapons by what the [Odds model](../../mechanics/odds-of-a-mission.md#glossary) says of each, as the [Basic Autopilot AI](../../autopilot-ais/basic-autopilot-ai.md#glossary) does, and no longer by the [Combat rating](../../mechanics/combat.md#combat-rating). The Game designer wants no decision in the game to depend on the Combat rating. The agent recommends yes, because Best kit then hands out the Weapon with which a team wins most often.
